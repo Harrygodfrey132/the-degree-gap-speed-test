@@ -6,6 +6,13 @@ $srchFrm->developerTags['colClassPrefix'] = 'col-md-';
 $srchFrm->developerTags['fld_default_col'] = 3;
 ($srchFrm->getField('btn_clear'))->addFieldTagAttribute('onclick', 'clearSearch()');
 ?>
+<?php if ($isCourseRemoved == false) { ?>
+    <div class='page-alert'>
+        <div class="alert alert--info">
+            <span><?php echo Label::getLabel('LBL_INFO_FOR_DISABLED_COURSES_STATS'); ?></span>
+        </div>
+    </div>
+<?php } ?>
 <div class='page'>
     <div class='fixed_container'>
         <div class="row">
@@ -19,15 +26,6 @@ $srchFrm->developerTags['fld_default_col'] = 3;
                         </div>
                     </div>
                 </div>
-                <?php if ($isCourseRemoved == false) { ?>
-                    <div class="page__title">
-                        <div class="row">
-                            <span class="-color-secondary span-right">
-                                <?php echo Label::getLabel('LBL_INFO_FOR_DISABLED_COURSES_STATS') ?>
-                            </span>
-                        </div>
-                    </div>
-                <?php } ?>
                 <section class="section searchform_filter">
                     <div class="sectionhead">
                         <h4><?php echo Label::getLabel('LBL_Search...'); ?></h4>
