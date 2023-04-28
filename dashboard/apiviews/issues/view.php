@@ -1,0 +1,86 @@
+<?php
+
+defined('SYSTEM_INIT') or die('Invalid Usage.');
+$issueLogs = [];
+$issueLogs[] = [
+    'user_fullname' => $issue['learner_full_name'],
+    'title' => $issue['repiss_title'],
+    'comments' => $issue['repiss_comment'],
+    'reislo_added_on' => MyDate::showDate($issue['repiss_reported_on'], true)
+];
+
+$reportOptions = IssueReportOptions::getOptionsArray($siteLangId);
+foreach ($logs as $log) {
+    array_push($issueLogs, [
+        'user_fullname' => $log['user_fullname'],
+        'title' => $reportOptions[$log['reislo_action']] ?? Label::getLabel('LBL_NA'),
+        'comments' => $log['reislo_comment'],
+        'reislo_added_on' => MyDate::showDate($log['reislo_added_on'], true),
+    ]);
+}
+
+$details = [
+    [
+        'title' => Label::getLabel('LBL_ISSUE_LOGS'),
+        'layout_type' => 'logs',
+        'lists' => $issueLogs
+    ],
+    [
+        'title' => (AppConstant::GCLASS == $issue['repiss_record_type']) ? Label::getLabel('LBL_CLASS_DETAILS') : Label::getLabel('LBL_LESSON_DETAILS'),
+        'layout_type' => 'session',
+        'lists' => [
+            [
+                'title' => Label::getLabel('LBL_ORDER_ID'),
+                'value' => Order::formatOrderId($issue['ordles_order_id']),
+            ],
+            [
+                'title' => (AppConstant::GCLASS == $issue['repiss_record_type']) ? Label::getLabel('LBL_CLASS_ID') : Label::getLabel('LBL_LESSON_ID'),
+                'value' => $issue['ordles_id'],
+            ],
+            [
+                'title' => Label::getLabel('LBL_PRICE'),
+                'value' => MyUtility::formatMoney($issue['ordles_amount']),
+            ]
+        ]
+    ],
+    [
+        'title' => Label::getLabel('LBL_TEACHER_DETAILS'),
+        'layout_type' => 'teacher',
+        'lists' => [
+            [
+                'title' => Label::getLabel('LBL_JOIN_TIME'),
+                'value' => MyDate::showDate($issue['ordles_teacher_starttime'], true)
+            ],
+            [
+                'title' => Label::getLabel('LBL_END_TIME'),
+                'value' => MyDate::showDate($issue['ordles_teacher_endtime'], true)
+            ]
+        ]
+    ],
+    [
+        'title' => Label::getLabel('LBL_LEARNER_DETAILS'),
+        'layout_type' => 'learner',
+        'lists' => [
+            [
+                'title' => Label::getLabel('LBL_JOIN_TIME'),
+                'value' => MyDate::showDate($issue['ordles_student_starttime'], true)
+            ],
+            [
+                'title' => Label::getLabel('LBL_END_TIME'),
+                'value' => MyDate::showDate($issue['ordles_student_endtime'], true)
+            ]
+        ]
+    ]
+];
+MyUtility::dieJsonSuccess([
+    'msg' => Label::getLabel('API_ISSUE_DETAILS'),
+    'repiss_id' => $issue['repiss_id'],
+    'repiss_reported_on' => MyDate::showDate($issue['repiss_reported_on']),
+    'start_time' => MyDate::showDate($issue['ordles_lesson_starttime'], true),
+    'repiss_title' => $issue['repiss_title'],
+    'teacher_full_name' => $issue['teacher_full_name'],
+    'repiss_status' => Issue::getStatusArr($issue['repiss_status']),
+    'tlang_name' => $issue['ordles_tlang_name'],
+    'canEscalateIssue' => $issue['canEscalateIssue'],
+    'issue_details' => $details
+]);

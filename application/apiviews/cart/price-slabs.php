@@ -1,0 +1,12 @@
+<?php
+
+$price = $price - (($discount * $price) / 100);
+MyUtility::dieJsonSuccess([
+    'msg' => Label::getLabel('API_PRICE_SLABS'),
+    'price' => MyUtility::formatMoney($price, false),
+    'price_display' => MyUtility::formatMoney($price),
+    'total_price' => MyUtility::formatMoney($totalPrice, false),
+    'total_price_display' => MyUtility::formatMoney($totalPrice),
+    'subscription_text' => Label::getLabel('LBL_SUBSCRIPTION_HELP_TEXT'),
+    'subscription_weeks' => str_replace('{weeks}', $subWeek, Label::getLabel('LBL_REPEAT_ON_EVERY_{weeks}_WEEKS'))
+]);

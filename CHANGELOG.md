@@ -1,0 +1,61 @@
+# YoCoach V4 (YoCoach RV-3.0)
+
+## TV-4.3.1.20230426
+
+Features:
+
+    Task-108220 - Course Enable/Disable Feature.
+    Task-108376 - Misc Updates.
+    Task-108376 - made UI/CSS changes for enable/disable courses option in admin.
+    Task-108376 - Render v3 home page if course module is disabled otherwise render v4 home page.
+    Task-108351 - Set editor width to 100% in admin panel
+    Task-108351 - UI updates and fixes done on frontend and backend
+    Task-108351 - Minor code updates
+    Task-108351 - Update label keys and remove apostrophe sign.
+    Task-108351 - Fix font of text rendered through iframe.
+    Task-108351 - Update info text layout on all pages where info exists.
+    Task-108351 - Course > Media Tab > Change preview link to a button.
+    Task-108351 - Teachers list > Remove hyphen from courses count
+    Task-108351 - Video Content Page > Need to remove class page-title from h5 tag
+    Task-108351 - Forum > hide social logins if keys not present and add Apple Sign in option.
+    Task-108351 - Admin > Dashboard > Top Course Categories : Switch to any other date criteria. Selected range is also being updated in "Top Lesson Languages" heading simultaneously.
+    Task-108351 - Dashboard Pages > Implement view for 404 error.
+    Task-108351 - Admin > Courses > View > Scroll bar is not coming when the content height is increased.
+    Task-108351 - Disable admin change password for demo
+    Task-108351 - Reviewed the whole system to check the UI changes as we did for v3.1. Added required CSS accordingly.
+    Task-108351 - Changed the JS function to make the filters sticky on teacher listing page as we used on courses and group class pages.
+    Task-108260 - updated composer dependencies
+    Task-108260 - Removed user-uploads from setup files
+    Task-108458 - Replaced facebook/graph-sdk with nickdnk/graph-sdk
+    Task-103648 - Display error message while sending test email and send emails is no
+
+Updates: N/A
+
+Fixes:
+
+    #072546 - The date and time format is not correct when attaching resources to the lecture
+    #072545 - The special character is not rendering correctly in the admin header
+    #072542 - Buttons help text is coming twice on the courses related pages
+    #072541 - "Invalid request" error is coming when changing certificate language to Portuguese
+    #072540 - It keeps showing loading after the validation error if an invalid extension file is uploaded
+    #068334 - Notice Undefined index client_secret (Revert)
+
+## TV-4.3.0.20230425
+
+Features:
+
+    Task-107133 - Admin Settings Re-arrangement.
+    Task-107135 - Microsoft Translator Text API Implementation.
+    Task-107134 - DateTime format Managable from Admin.
+    Task-107138 - Default OG Tags for courses.
+    Task-107137 - Currency Management.
+    Task-108220 - Course Enable/Disable Feature.
+
+Updates: N/A
+
+Fixes:
+
+    #072402 - Course tag paste, write and save content functionality is not working the same
+    #072401 - Price Filter doesn't work properly with 0 value on course listing
+    #072400 - Learner is able to add more content by changing data length in the HTML
+    #072519 - Unable to edit content blocks 
