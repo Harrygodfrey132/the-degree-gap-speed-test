@@ -435,7 +435,14 @@ class FatMailer extends FatModel
         $this->setFrom($data['admin_email'], $data['admin_name']);
         $subject = Label::getLabel('LBL_COURSE_REMOVAL_REQUEST_FROM_({website-name})');
         $subject = str_replace('{website-name}', FatApp::getConfig('CONF_WEBSITE_NAME_' . $this->langId, FatUtility::VAR_STRING, ''), $subject);
-        if (!$this->sendByPhpMailer($subject, nl2br($data['message']))) {
+
+        $layout = $this->getLayout();
+        $body = '<table width="600" cellspacing="0" cellpadding="0" border="0" align="center"><tbody><tr><td style="background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;"><table width="100%" cellspacing="0" cellpadding="0" border="0" align="center"><tbody><tr><td style="padding:20px 0;"><h5 style="margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;"></h5><h2 style="margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: #5138EE;text-align:center;">Course Removal Request</h2></td></tr></tbody></table></td></tr><tr><td style="background:#fff;padding:40px 40px; text-align:left; vertical-align:top; border-bottom:1px solid #eee; font-size: 14px; line-height: 20px;color: #676767;">' . nl2br($data['message']) . '</td></tr></tbody></table>';
+        $this->setVariables(['{email_body}' => $body]);
+        $body = $this->replaceVariables($layout['etpl_body']);
+        $this->setCommonVariables();
+        $body = $this->replaceVariables($body);
+        if (!$this->sendByPhpMailer($subject, $body)) {
             return false;
         }
         return true;

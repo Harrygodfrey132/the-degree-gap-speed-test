@@ -2299,6 +2299,23 @@ ul {
 .error__content .list-group {
   margin-bottom: var(--margin-14); }
 
+.list-group--line .list-group--item {
+  position: relative;
+  padding-left: var(--padding-10);
+  font-size: var(--font-size-medium); }
+  .list-group--line .list-group--item::before {
+    content: '';
+    width: 16px;
+    height: 2px;
+    background-color: var(--color-primary);
+    display: block;
+    position: absolute;
+    top: 20px;
+    left: 0; }
+
+.list-group--item {
+  line-height: 40px; }
+
 .theme-preview {
   background-color: #eee;
   display: -webkit-box;

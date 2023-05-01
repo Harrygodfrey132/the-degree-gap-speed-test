@@ -32,11 +32,15 @@
                         $btn_clear = $frmSearch->getField('btn_clear');
                         $btn_clear->addFieldTagAttribute('onclick', 'clearSearch()');
                         echo $frmSearch->getFormHtml();
-                        ?>    
+                        ?>
                     </div>
-                </section> 
+                </section>
                 <section class="section">
-                    <div id="listing"> <?php echo Label::getLabel('LBL_PROCESSING'); ?></div>
+                    <div class="sectionbody">
+                        <div class="tablewrap">
+                            <div id="listing"> <?php echo Label::getLabel('LBL_PROCESSING'); ?></div>
+                        </div>
+                    </div>
                 </section>
             </div>
         </div>

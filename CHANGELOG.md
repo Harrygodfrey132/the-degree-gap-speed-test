@@ -1,5 +1,39 @@
 # YoCoach V4 (YoCoach RV-3.0)
 
+## TV-4.3.2.20230501
+
+Features:
+
+    Task-108376 - fixed hidden dropdown issue in action column in all forum pages in admin.
+    Task-108376 - update info msgs layout in reports
+    Task-108376 - updated library version and enabled courses in sample data
+    Task-108376 - applied a demo check for admin profile update
+    Task-108376 - fixed an update for php8.1
+
+Updates: N/A
+
+Fixes:
+
+    #072652 - Group classes are not visible on the frontend if availability is not added.
+    #072650 - Course delete request to tech team email format is not correct
+    #072636 - The course sold tile is coming in the teacher dashboard if the course module is disabled
+    #072630 - OG image upload option should not come for course meta tags
+    #072627 - A deprecated error is coming in many places due to PHP version upgrade
+    #072626 - Improve the design of the 404 page in the learner/teacher dashboard pages
+    #072625 - Extra space is coming above and below the services content block
+    #072624 - XML sitemap file link domain is coming incorrect
+    #072623 - Top rated teachers should come according to both rating and reviews count
+    #072621 - App labels module is not coming in the sub admin permissions when the course module enabled
+    #072620 - Admin is able to access the course orders page if the course module is disabled
+    #072607 - Course orders are not coming although the course module is enabled
+    #072606 - Warning and fatal errors are coming on the cron page
+    #072583 - Course review comment is not coming in the format it added
+    #072582 - Nothing is happening when submitting the course for approval in Portuguese language
+    #072581 - Special characters are not rendering correctly in homepage testimonials
+    #072544 - A duplicate entry error message is coming if the course title is the same as the existing published course
+    #072402 - Course tag paste, write and save content functionality is not working the same 
+    #072662 - Taken Action appears wrong on the issue detail page
+
 ## TV-4.3.1.20230426
 
 Features:

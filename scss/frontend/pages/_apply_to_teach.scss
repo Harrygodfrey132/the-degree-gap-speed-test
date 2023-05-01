@@ -132,32 +132,6 @@ $service:"service";
     }
 }
 
-$list__group:"list-group";
-.#{$list__group} {
-    &--line {
-        .#{$list__group} {
-            &--item {
-                position: relative;
-                padding-#{theme('direction.left', 'value')}: theme('padding.10');
-                font-size: theme('font.size.medium');
-                &::before {
-                    content: '';
-                    width: 16px;
-                    height: 2px;
-                    background-color: theme('color.primary');
-                    display: block;
-                    position: absolute;
-                    top: 20px;
-                    #{theme('direction.left', 'value')}: 0;
-                }
-            }
-        }
-    }
-    &--item {
-        line-height: 40px;
-    }
-}
-
 $media_group:'media_group';
 .#{$media_group} {
     position: relative;
