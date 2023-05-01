@@ -29,7 +29,11 @@
                     </div>
                 </section>
                 <section class="section">
-                    <div id="listing"> <?php echo Label::getLabel('LBL_PROCESSING'); ?></div>
+                    <div class="sectionbody">
+                        <div class="tablewrap">
+                            <div id="listing"> <?php echo Label::getLabel('LBL_PROCESSING'); ?></div>
+                        </div>
+                    </div>
                 </section>
             </div>
         </div>
