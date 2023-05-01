@@ -150,13 +150,16 @@ array_push($order['order_details'], [
     'lists' => $summaryItems
 ]);
 
+$orderPayments = [];
 $opayment = current($order['orderPayments']);
-$orderPayments = [
-    ['title' => Label::getLabel('LBL_DATETIME'), 'value' => $opayment['ordpay_datetime']],
-    ['title' => Label::getLabel('LBL_TXN_ID'), 'value' => $opayment['ordpay_txn_id']],
-    ['title' => Label::getLabel('LBL_AMOUNT'), 'value' => MyUtility::formatMoney($opayment['ordpay_amount'])],
-    ['title' => Label::getLabel('LBL_PAYMENT_METHOD'), 'value' => $payins[$opayment['ordpay_pmethod_id']] ?? 'NA'],
-];
+if (!empty($opayment)) {
+    $orderPayments = [
+        ['title' => Label::getLabel('LBL_DATETIME'), 'value' => $opayment['ordpay_datetime']],
+        ['title' => Label::getLabel('LBL_TXN_ID'), 'value' => $opayment['ordpay_txn_id']],
+        ['title' => Label::getLabel('LBL_AMOUNT'), 'value' => MyUtility::formatMoney($opayment['ordpay_amount'])],
+        ['title' => Label::getLabel('LBL_PAYMENT_METHOD'), 'value' => $payins[$opayment['ordpay_pmethod_id']] ?? 'NA'],
+    ];
+}
 
 array_push($order['order_details'], [
     'title' => Label::getLabel('LBL_PAYMENT_HISTORY'),
