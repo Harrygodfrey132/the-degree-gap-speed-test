@@ -361,7 +361,17 @@ class CartController extends LoggedUserController
             }
             $redirectUrl = MyUtility::makeFullUrl('Payment', 'success', [$orderId]);
         }
-        MyUtility::dieJsonSuccess(['msg' => Label::getLabel('MSG_REDIRECTING_TO_PAYMENT_GATEWAY'), 'redirectUrl' => $redirectUrl, 'order_id' => $orderId]);
+        $viewOrderId = $orderId;
+        $relatedOrderId = Order::getAttributesById($orderId, 'order_related_order_id');
+        if (!empty($relatedOrderId)) {
+            $viewOrderId = FatUtility::int($relatedOrderId);
+        }
+        MyUtility::dieJsonSuccess([
+            'order_id' => $orderId,
+            'redirectUrl' => $redirectUrl,
+            'view_order_id' => $viewOrderId,
+            'msg' => Label::getLabel('MSG_REDIRECTING_TO_PAYMENT_GATEWAY'),
+        ]);
     }
 
     /**
