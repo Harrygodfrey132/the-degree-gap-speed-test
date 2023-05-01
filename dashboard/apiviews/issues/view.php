@@ -9,11 +9,10 @@ $issueLogs[] = [
     'reislo_added_on' => MyDate::showDate($issue['repiss_reported_on'], true)
 ];
 
-$reportOptions = IssueReportOptions::getOptionsArray($siteLangId);
 foreach ($logs as $log) {
     array_push($issueLogs, [
         'user_fullname' => $log['user_fullname'],
-        'title' => $reportOptions[$log['reislo_action']] ?? Label::getLabel('LBL_NA'),
+        'title' => Issue::getActionsArr($log['reislo_action']),
         'comments' => $log['reislo_comment'],
         'reislo_added_on' => MyDate::showDate($log['reislo_added_on'], true),
     ]);
