@@ -53,10 +53,11 @@ class AdminBaseController extends AdminController
         if (!$translator->translateAndAutoFill($tabelName, $recordId, FatApp::getPostedData())) {
             FatUtility::dieJsonError($translator->getError());
         }
-
+        $table = ($tabelName == CertificateTemplate::DB_TBL) ? 'certificate' : '';
         FatUtility::dieJsonSuccess([
             'msg' => Label::getLabel('LBL_LANGUAGE_CONTENT_UPDATE'),
-            'fields' => $translator->getTranslatedFields()
+            'fields' => $translator->getTranslatedFields(),
+            'table' => $table
         ]);
     }
 }

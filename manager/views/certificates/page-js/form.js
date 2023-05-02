@@ -17,12 +17,12 @@
             return;
         }
         var data = fcom.frmData(frm);
-        data += "&heading=" + encodeURIComponent($.trim($('.contentHeadingJs').text()));
-        data += "&content_part_1=" + encodeURIComponent($.trim($('.contentPart1Js').text()));
-        data += "&learner=" + encodeURIComponent($.trim($('.contentLearnerJs').text()));
-        data += "&content_part_2=" + encodeURIComponent($.trim($('.contentPart2Js').text()));
-        data += "&trainer=" + encodeURIComponent($.trim($('.contentTrainerJs').text()));
-        data += "&certificate_number=" + encodeURIComponent($.trim($('.contentCertNoJs').text()));
+        data += "&heading=" + encodeURIComponent($.trim($('.heading-js').text()));
+        data += "&content_part_1=" + encodeURIComponent($.trim($('.content_part_1-js').text()));
+        data += "&learner=" + encodeURIComponent($.trim($('.learner-js').text()));
+        data += "&content_part_2=" + encodeURIComponent($.trim($('.content_part_2-js').text()));
+        data += "&trainer=" + encodeURIComponent($.trim($('.trainer-js').text()));
+        data += "&certificate_number=" + encodeURIComponent($.trim($('.certificate_number-js').text()));
         fcom.updateWithAjax(fcom.makeUrl('Certificates', 'setup'), data, function (t) {
             if (preview == 1) {
                 preview = 0;
@@ -45,12 +45,12 @@
         var data = fcom.frmData(document.frmCertificate);
         fcom.ajax(fcom.makeUrl('Certificates', 'getDefaultContent'), data, function(response) {
             if (response.data) {
-                $('.contentHeadingJs').text(response.data.heading);
-                $('.contentPart1Js').text(response.data.content_part_1);
-                $('.contentLearnerJs').text(response.data.learner);
-                $('.contentPart2Js').text(response.data.content_part_2);
-                $('.contentTrainerJs').text(response.data.trainer);
-                $('.contentCertNoJs').text(response.data.certificate_number);
+                $('.heading-js').text(response.data.heading);
+                $('.content_part_1-js').text(response.data.content_part_1);
+                $('.learner-js').text(response.data.learner);
+                $('.content_part_2-js').text(response.data.content_part_2);
+                $('.trainer-js').text(response.data.trainer);
+                $('.certificate_number-js').text(response.data.certificate_number);
             }
         }, { fOutMode: 'json' });
     }
