@@ -102,7 +102,7 @@ class CertificatesController extends AdminBaseController
         $data['certpl_lang_id'] = $langId;
 
         /* get template form */
-        $frm = $this->getForm($langId);
+        $frm = $this->getForm($langId, $certTplCode);
         $frm->fill($data);
 
         /* get certficate image form */
@@ -131,7 +131,6 @@ class CertificatesController extends AdminBaseController
     public function setup()
     {
         $this->objPrivilege->canEditCertificates();
-        $frm = $this->getForm();
         $post = FatApp::getPostedData();
         $post['certpl_body'] = json_encode([
             'heading' => $post['heading'],
@@ -141,12 +140,17 @@ class CertificatesController extends AdminBaseController
             'trainer' => $post['trainer'],
             'certificate_number' => $post['certificate_number'],
         ]);
+        $frm = $this->getForm($post['certpl_lang_id'], $post['certpl_code']);
         if (!$post = $frm->getFormDataFromArray($post)) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $template = new CertificateTemplate($post['certpl_id']);
         if (!$template->setup($post)) {
             FatUtility::dieJsonError($template->getError());
+        }
+        $translator = new Translator();
+        if (!$translator->validateAndTranslate(CertificateTemplate::DB_TBL, $post['certpl_code'], $post)) {
+            FatUtility::dieJsonError($translator->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('MSG_SETUP_SUCCESSFUL'));
     }
@@ -279,7 +283,7 @@ class CertificatesController extends AdminBaseController
      *
      * @return Form
      */
-    private function getForm(int $langId = 0): Form
+    private function getForm(int $langId = 0, string $recordId = ''): Form
     {
         $frm = new Form('frmCertificate');
         $frm->addHiddenField('', 'certpl_code')->requirements()->setRequired();
@@ -311,8 +315,8 @@ class CertificatesController extends AdminBaseController
         $frm->addSelectBox(Label::getLabel('LBL_STATUS', $langId), 'certpl_status', AppConstant::getActiveArr(null, $langId), '', [], '')
         ->requirements()
         ->setRequired();
-
-        $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_CHANGES', $langId));
+        Translator::addTranslatorActions($frm, $langId, $recordId, CertificateTemplate::DB_TBL);
+        $fld_submit = $frm->addSubmitButton('', 'btn_save', Label::getLabel('LBL_SAVE_CHANGES', $langId));
         $fld_button = $frm->addButton('', 'btn_preview', Label::getLabel('LBL_Save_&_Preview', $langId));
         $fld_reset = $frm->addButton('', 'btn_reset', Label::getLabel('LBL_RESET_TO_DEFAULT', $langId));
         $fld_submit->attachField($fld_button);

@@ -110,22 +110,22 @@ $fld->setFieldTagAttribute('onclick', 'resetToDefault()');
                                                             <img src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE, 0, Afile::SIZE_LARGE]) . '?time=' . time() ?>">
                                                         </div>
                                                         <div class="certificate-content">
-                                                            <h1 class="certificate-title contentHeadingJs" contenteditable="true">
+                                                            <h1 class="certificate-title heading-js" contenteditable="true">
                                                                 <?php echo CommonHelper::renderHtml($content['heading']) ?>
                                                             </h1>
                                                             <br>
-                                                            <div class="certificate-subtitle contentPart1Js" contenteditable="true">
+                                                            <div class="certificate-subtitle content_part_1-js" contenteditable="true">
                                                                 <?php echo CommonHelper::renderHtml($content['content_part_1']) ?>
                                                             </div>
-                                                            <div class="certificate-author contentLearnerJs" contenteditable="true">
+                                                            <div class="certificate-author learner-js" contenteditable="true">
                                                                 <?php echo CommonHelper::renderHtml($content['learner']) ?>
                                                             </div>
-                                                            <div class="certificate-meta contentPart2Js" contenteditable="true">
+                                                            <div class="certificate-meta content_part_2-js" contenteditable="true">
                                                                 <?php echo CommonHelper::renderHtml($content['content_part_2']) ?>
                                                             </div>
                                                             <div class="certificate-signs">
                                                                 <div class="certificate-signs__left">
-                                                                    <div class="style-bold contentTrainerJs" contenteditable="true">
+                                                                    <div class="style-bold trainer-js" contenteditable="true">
                                                                         <?php echo $content['trainer'] ?>
                                                                     </div>
                                                                 </div>
@@ -135,7 +135,7 @@ $fld->setFieldTagAttribute('onclick', 'resetToDefault()');
                                                                     </div>
                                                                 </div>
                                                                 <div class="certificate-signs__right">
-                                                                    <div class="style-bold contentCertNoJs" contenteditable="true">
+                                                                    <div class="style-bold certificate_number-js" contenteditable="true">
                                                                         <?php echo $content['certificate_number'] ?>
                                                                     </div>
                                                                 </div>
@@ -174,13 +174,36 @@ $fld->setFieldTagAttribute('onclick', 'resetToDefault()');
                                         </div>
                                     </div>
                                 </div>
+                                <?php if ($frm->getField('update_langs_data')) { ?>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="field-set">
+                                                <div class="caption-wraper">
+                                                    <label class="field_label">
+
+                                                    </label>
+                                                </div>
+                                                <div class="field-wraper">
+                                                    <div class="field_cover">
+                                                        <?php echo $frm->getFieldHtml('update_langs_data'); ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } ?>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="field-set">
                                             <div class="caption-wraper"><label class="field_label"></label></div>
                                             <div class="field-wraper">
                                                 <div class="field_cover">
-                                                    <?php echo $frm->getFieldHtml('btn_submit'); ?>
+                                                    <?php echo $frm->getFieldHtml('btn_save'); ?>
+                                                    <?php
+                                                    if ($frm->getField('autofill_lang')) {
+                                                        echo $frm->getFieldHtml('autofill_lang');
+                                                    }
+                                                    ?>
                                                 </div>
                                             </div>
                                         </div>

@@ -191,6 +191,9 @@ class Translator extends FatModel
             return $this->translateLabelText($recordId, $data);
         } elseif ($table == AppLabel::DB_TBL) {
             return $this->translateAppLabelText($recordId, $data);
+        } elseif ($table == CertificateTemplate::DB_TBL) {
+            $data = $this->getTextFromDb($recordId, $table);
+            return $this->translateCertificateText($recordId, $data);
         } else {
             $data = $this->getTextFromDb($recordId, $table);
             return $this->translate($table, $data, $recordId, false);
@@ -232,6 +235,8 @@ class Translator extends FatModel
                 return $this->translateBlogPostText($recordId, $post);
             case Category::DB_LANG_TBL:
                 return $this->translateCategoryText($recordId, $post);
+            case CertificateTemplate::DB_TBL:
+                return $this->translateCertificateText($recordId, $post);
             default:
                 return $this->translate($table, $post, $recordId);
         }
@@ -393,6 +398,37 @@ class Translator extends FatModel
         }
         return true;
     }
+
+
+    public function translateCertificateText(string $recordId, array $post)
+    {
+        $this->table = CertificateTemplate::DB_TBL;
+        $this->textList = json_decode($post['certpl_body'], true);
+        if (!$data = $this->getTranslatedText()) {
+            return false;
+        }
+        $srch = new SearchBase($this->table);
+        $srch->addCondition('certpl_code', '=', $recordId);
+        $srch->addCondition('certpl_lang_id', '!=', $post['certpl_lang_id']);
+        $srch->addMultipleFields(['certpl_lang_id', 'certpl_code']);
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet(), 'certpl_lang_id');
+        $data = $this->formatTranslatedFields($data);
+        $array = [];
+        foreach ($data as $langId => $fields) {
+            if (isset($records[$langId])) {
+                $array[$langId] = [
+                    'certpl_lang_id' => $records[$langId]['certpl_lang_id'],
+                    'certpl_code' => $records[$langId]['certpl_code'],
+                    'certpl_body' => json_encode($fields, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+                ];
+            }
+        }
+        if (!$this->updateContent($array, $recordId)) {
+            return false;
+        }
+        return true;
+    }
+
     /**
      * Translate label text
      *
@@ -743,6 +779,8 @@ class Translator extends FatModel
                 return ['catelang_cate_id' => $recordId,'catelang_lang_id' => $langId];
             case CourseLanguage::DB_TBL_LANG:
                 return ['clanglang_clang_id' => $recordId, 'clanglang_lang_id' => $langId];
+            case CertificateTemplate::DB_TBL:
+                return ['certpl_code' => $recordId, 'certpl_lang_id' => $langId];
             default:
                 $this->error = Label::getLabel('LBL_INVALID_TABLE');
                 return false;
