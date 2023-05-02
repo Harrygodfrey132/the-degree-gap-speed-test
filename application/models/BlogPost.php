@@ -98,14 +98,16 @@ class BlogPost extends MyAppModel
      * @param int $bpcategory_id
      * @return array
      */
-    public static function getBlogPostsUnderCategory(int $langId, int $bpcategory_id): array
+    public static function getPostsCount(int $langId, int $bpcategory_id): int
     {
         $srch = BlogPost::getSearchObject($langId, true, true, true);
-        $srch->joinTable(BlogPost::DB_LANG_TBL, 'INNER JOIN', 'bp_l.postlang_post_id = bp.post_id and bp_l.postlang_lang_id = ' . $langId, 'bp_l');
-        $srch->addCondition('postlang_post_id', 'is not', 'mysql_func_null', 'and', true);
         $srch->addCondition('ptc_bpcategory_id', '=', $bpcategory_id);
-        $srch->addGroupby('post_id');
-        return FatApp::getDb()->fetchAll($srch->getResultSet());
+        $srch->addGroupby('ptc_bpcategory_id');
+        $srch->addFld('COUNT(*) as posts');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return FatUtility::int($row['posts'] ?? 0);
     }
 
     public function updateImagesOrder(int $postId, array $order)
@@ -216,7 +218,7 @@ class BlogPost extends MyAppModel
         return true;
     }
 
-     /**
+    /**
      * Get Blogs For Grids
      * 
      * @return array
@@ -229,7 +231,7 @@ class BlogPost extends MyAppModel
         $srch->addCondition('bpc.bpcategory_active', '=', self::ACTIVE);
         $srch->doNotCalculateRecords();
         $srch->addGroupBy('bp.post_id');
-        $srch->addOrder('bp.post_id','DESC');
+        $srch->addOrder('bp.post_id', 'DESC');
         $srch->setPageSize(4);
         $posts = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($posts as $key => $post) {

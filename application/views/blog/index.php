@@ -27,23 +27,27 @@
     <div class="container container--fixed">
         <span class="overlay overlay--blog blog-toggle-js"></span>
         <nav class="nav-categories">
-            <?php if (!empty($featuredBlogCategories)) { ?>
+            <?php if (!empty($allcats)) { ?>
                 <ul>
                     <li class="<?php echo ($actionName == 'index') ? 'is-active' : ''; ?>"><a href="<?php echo MyUtility::makeUrl('Blog'); ?>"><?php echo Label::getLabel('LBL_All_Blogs'); ?></a></li>
                     <?php
-                    foreach ($featuredBlogCategories as $categoryId => $categoryName) {
-                        $childBlogCount = count(BlogPost::getBlogPostsUnderCategory($siteLangId, $categoryId));
+                    foreach ($allcats as $category) {
+                        if (FatUtility::int($category['bpcategory_featured']) == AppConstant::NO) {
+                            continue;
+                        }
+                        $categoryId = FatUtility::int($category['bpcategory_id']);
+                        $childBlogCount = BlogPost::getPostsCount($siteLangId, $categoryId);
                         ?>
                         <li class="<?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
                             <a href="<?php echo ($bpCategoryId != $categoryId) ? MyUtility::makeUrl('Blog', 'category', array($categoryId)) : 'javascript:void(0);'; ?>">
                                 <?php
-                                echo $categoryName;
+                                echo $category['bpcategory_name'];
                                 echo ($childBlogCount > 0) ? " (" . $childBlogCount . ")" : '';
                                 ?>
                             </a>
                         </li>
                     <?php } ?>
-                    <?php if (count($featuredBlogCategories) > 5) { ?>
+                    <?php if (count($allcats) > array_sum(array_column($allcats, 'bpcategory_featured'))) { ?>
                         <li class="toggle-group">
                             <a href="javascript:void(0)" class="categories-toggle toggle__trigger-js"><span></span></a>
                             <div class="categories-target toggle__target-js" style="display: none;">
