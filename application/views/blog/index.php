@@ -37,15 +37,32 @@
                         }
                         $categoryId = FatUtility::int($category['bpcategory_id']);
                         $childBlogCount = BlogPost::getPostsCount($siteLangId, $categoryId);
-                        ?>
-                        <li class="<?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
+                    ?>
+                        <li class="has-categories-dropdown <?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
                             <a href="<?php echo ($bpCategoryId != $categoryId) ? MyUtility::makeUrl('Blog', 'category', array($categoryId)) : 'javascript:void(0);'; ?>">
                                 <?php
                                 echo $category['bpcategory_name'];
                                 echo ($childBlogCount > 0) ? " (" . $childBlogCount . ")" : '';
                                 ?>
                             </a>
-                        </li>
+                            <span class="categories-touch-trigger cate-trigger-js"></span>
+                       
+
+
+                        <div class="has-categories-target cate-target-js">
+                            <nav class="nav nav--toggled">
+                                <ul>
+                                    <li><a href="#">Online Language Learning</a></li>
+                                    <li><a href="#">Online Tutoring</a></li>
+                                    <li><a href="#">E-Learning</a></li>
+                                    <li><a href="#">Online Language Learning</a></li>
+                                    <li><a href="#">Online Tutoring</a></li>
+                                    <li><a href="#">E-Learning</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </li>
+
                     <?php } ?>
                     <?php if (count($allcats) > array_sum(array_column($allcats, 'bpcategory_featured'))) { ?>
                         <li class="toggle-group">
@@ -75,13 +92,27 @@
     </div>
 </section>
 <script>
-    var bpCategoryId = <?php echo!empty($bpCategoryId) ? $bpCategoryId : 0; ?>;
+    var bpCategoryId = <?php echo !empty($bpCategoryId) ? $bpCategoryId : 0; ?>;
 </script>
 </div>
 <script>
     /* FOR BLOG CATEGORIES */
-    $('.blog-toggle-js').click(function () {
+    $('.blog-toggle-js').click(function() {
         $(this).toggleClass("is-active");
         $('html').toggleClass("show-categories-js");
     });
+
+
+        /* FOR FOOTER TOGGLES */
+        $('.cate-trigger-js').click(function(){
+         if($(this).hasClass('is-active')){
+             $(this).removeClass('is-active');
+             $(this).siblings('.cate-target-js').slideUp();return false;
+         }
+         $('.cate-trigger-js').removeClass('is-active');
+         $(this).addClass("is-active");
+            $('.cate-target-js').slideUp();
+            $(this).siblings('.cate-target-js').slideDown();
+       });
+
 </script>
