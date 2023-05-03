@@ -206,29 +206,6 @@ class OrdersController extends AdminBaseController
     }
 
     /**
-     * Get Order Purchased Lessons Form
-     * 
-     * @return Form
-     */
-    protected function getOrderPurchasedLessonsForm(): Form
-    {
-        $frm = new Form('orderPurchasedLessonsSearchForm');
-        $arr_options = ['-1' => Label::getLabel('LBL_Does_Not_Matter')] + AppConstant::getYesNoArr();
-        $frm->addTextBox(Label::getLabel('LBL_Teacher'), 'teacher', '', ['id' => 'teacher', 'autocomplete' => 'off']);
-        $frm->addTextBox(Label::getLabel('LBL_Learner'), 'learner', '', ['id' => 'learner', 'autocomplete' => 'off']);
-        $frm->addSelectBox(Label::getLabel('LBL_Free_Trial'), 'op_lpackage_is_free_trial', $arr_options, -1, [], '');
-        $frm->addSelectBox(Label::getLabel('Payment Status'), 'order_payment_status', Order::getPaymentArr(), -2, [], '');
-        $frm->addSelectBox(Label::getLabel('LBL_Class_Type'), 'class_type', AppConstant::getClassTypes(), '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addHiddenField('', 'page', 1);
-        $frm->addHiddenField('', 'order_user_id', '');
-        $frm->addHiddenField('', 'op_teacher_id', '');
-        $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
-        $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear_Search'));
-        $fld_submit->attachField($fld_cancel);
-        return $frm;
-    }
-
-    /**
      * Get Search Form
      * 
      * @return Form
