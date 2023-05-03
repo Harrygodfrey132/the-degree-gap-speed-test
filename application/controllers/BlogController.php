@@ -57,22 +57,14 @@ class BlogController extends MyAppController
 
     public function index()
     {
-        $bpCatObj = new BlogPostCategory();
-        $arrCategories = $bpCatObj->getFeaturedCategories($this->siteLangId);
-        $categories = $bpCatObj->makeAssociativeArray($arrCategories);
-        $this->set('featuredBlogCategories', $categories);
-        $this->set('allcats', BlogPostCategory::getBlogPostCatParentChildWiseArr($this->siteLangId));
+        $this->set('allcats', BlogPostCategory::getParentChilds($this->siteLangId));
         $this->_template->render();
     }
 
     public function category($categoryId)
     {
-        $bpCatObj = new BlogPostCategory();
-        $arrCategories = $bpCatObj->getFeaturedCategories($this->siteLangId);
-        $categories = $bpCatObj->makeAssociativeArray($arrCategories);
-        $this->set('featuredBlogCategories', $categories);
         $this->set('bpCategoryId', $categoryId);
-        $this->set('allcats', BlogPostCategory::getBlogPostCatParentChildWiseArr($this->siteLangId));
+        $this->set('allcats', BlogPostCategory::getParentChilds($this->siteLangId));
         $this->_template->render(true, true, 'blog/index.php');
     }
 
@@ -86,12 +78,14 @@ class BlogController extends MyAppController
         $srch->addMultipleFields([
             'bp.*', 'IFNULL(bp_l.post_title,post_identifier) as post_title',
             'bp_l.post_author_name', 'group_concat(bpcategory_id) categoryIds',
-            'group_concat(IFNULL(bpcategory_name, bpcategory_identifier) SEPARATOR "~") categoryNames',
-            'group_concat(GETBLOGCATCODE(bpcategory_id)) AS categoryCodes'
+            'group_concat(IFNULL(bpcategory_name, bpcategory_identifier) SEPARATOR "~") categoryNames'
         ]);
         $srch->addCondition('postlang_post_id', 'is not', 'mysql_func_null', 'and', true);
-        if ($categoryId = FatApp::getPostedData('categoryId', FatUtility::VAR_INT, 0)) {
-            $srch->addCondition('ptc_bpcategory_id', '=', $categoryId);
+        $categoryId = FatApp::getPostedData('categoryId', FatUtility::VAR_INT, 0);
+        if (!empty($categoryId)) {
+            $catIds = BlogPostCategory::getSubIds($categoryId);
+            array_push($catIds, $categoryId);
+            $srch->addCondition('ptc_bpcategory_id', 'IN', $catIds);
         }
         $keyword = trim(FatApp::getPostedData('keyword', FatUtility::VAR_STRING, ''));
         if (!empty($keyword)) {

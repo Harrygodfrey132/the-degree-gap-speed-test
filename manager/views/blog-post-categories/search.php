@@ -4,10 +4,12 @@ $arr_flds = [
     'dragdrop' => '',
     'listserial' => Label::getLabel('LBL_SRNO'),
     'bpcategory_identifier' => Label::getLabel('LBL_Category_Name'),
-    'child_count' => Label::getLabel('LBL_Subcategories'),
-    'bpcategory_featured' => Label::getLabel('LBL_featured'),
-    'bpcategory_active' => Label::getLabel('LBL_Status'),
 ];
+if (empty($parentData)) {
+    $arr_flds['child_count'] = Label::getLabel('LBL_Subcategories');
+    $arr_flds['bpcategory_featured'] = Label::getLabel('LBL_featured');
+}
+$arr_flds['bpcategory_active'] = Label::getLabel('LBL_Status');
 
 if (!$canEdit) {
     unset($arr_flds['dragdrop']);

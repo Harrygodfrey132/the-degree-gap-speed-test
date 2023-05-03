@@ -39,7 +39,7 @@ class Common
         $blogSrchFrm->fill($postedData);
         /* ] */
         /* Right Side Categories Data[ */
-        $categoriesArr = BlogPostCategory::getBlogPostCatParentChildWiseArr($siteLangId);
+        $categoriesArr = BlogPostCategory::getParentChilds($siteLangId);
         $template->set('categoriesArr', $categoriesArr);
         /* ] */
         $template->set('blogSrchFrm', $blogSrchFrm);

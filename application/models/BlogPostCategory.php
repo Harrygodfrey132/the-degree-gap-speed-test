@@ -151,121 +151,23 @@ class BlogPostCategory extends MyAppModel
     }
 
     /**
-     * Get Parent Tree Structure
-     * 
-     * @param int $bpCategory_id
-     * @param int $level
-     * @param string $nameSuffix
-     * @return type
-     */
-    public function getParentTreeStructure(int $bpCategory_id = 0, int $level = 0, string $nameSuffix = '')
-    {
-        $srch = static::getSearchObject();
-        $srch->addFld('bpc.bpcategory_id,bpc.bpcategory_identifier, bpc.bpcategory_parent');
-        $srch->addCondition('bpc.bpcategory_deleted', '=', AppConstant::NO);
-        $srch->addCondition('bpc.bpcategory_active', '=', AppConstant::ACTIVE);
-        $srch->addCondition('bpc.bpCategory_id', '=', FatUtility::int($bpCategory_id));
-        $rs = $srch->getResultSet();
-        $records = FatApp::getDb()->fetch($rs);
-        $name = '';
-        $seprator = '';
-        if ($level > 0) {
-            $seprator = ' &nbsp;&nbsp;&raquo;&raquo;&nbsp;&nbsp;';
-        }
-        if ($records) {
-            $name = $records['bpcategory_identifier'] . $seprator . $nameSuffix;
-            if ($records['bpcategory_parent'] > 0) {
-                $name = $this->getParentTreeStructure($records['bpcategory_parent'], $level + 1, $name);
-            }
-        }
-        return $name;
-    }
-
-    /**
-     * Check Category Active
-     * 
-     * @param int $categoryId
-     * @return type
-     */
-    public static function isCategoryActive(int $categoryId)
-    {
-        $categoryId = FatUtility::int($categoryId);
-        $srch = self::getSearchObject(false, 0, true);
-        $srch->addCondition('bpcategory_id', '=', $categoryId);
-        $rs = $srch->getResultSet();
-        return $srch->recordCount();
-    }
-
-    /**
-     * Make Associative Array
-     * 
-     * @param array $arr
-     * @param string $prefix
-     * @return string
-     */
-    public function makeAssociativeArray(array $arr, string $prefix = ' » ')
-    {
-        $out = [];
-        $tempArr = [];
-        foreach ($arr as $key => $value) {
-            $tempArr[] = $key;
-            $name = $value['bpcategory_name'];
-            $code = str_replace('_', '', $value['bpcategory_code']);
-            $hierarchyArr = str_split($code, 6);
-            $this_deleted = 0;
-            foreach ($hierarchyArr as $node) {
-                $node = FatUtility::int($node);
-                if (!in_array($node, $tempArr)) {
-                    $this_deleted = 1;
-                    break;
-                }
-            }
-            if ($this_deleted == 0) {
-                $level = strlen($code) / 6;
-                for ($i = 1; $i < $level; $i++) {
-                    $name = $prefix . $name;
-                }
-                $out[$key] = $name;
-            }
-        }
-        return $out;
-    }
-
-    /**
      * Get Categories For Select Box
      * 
      * @param int $langId
-     * @param int $ignoreCategoryId
+     * @param int $catId
      * @return array
      */
-    public function getCategoriesForSelectBox(int $langId, int $ignoreCategoryId = 0)
+    public function getForSelectBox(int $langId, int $catId = 0)
     {
-        $srch = static::getSearchObject();
-        $srch->joinTable(static::DB_TBL_LANG, 'LEFT OUTER JOIN', 'bpcategorylang_bpcategory_id = bpcategory_id AND bpcategorylang_lang_id = ' . $langId);
-        $srch->addMultipleFields(['bpcategory_id', 'IFNULL(bpcategory_name, bpcategory_identifier) AS bpcategory_name', 'GETBLOGCATCODE(bpcategory_id) AS bpcategory_code']);
-        $srch->addCondition('bpcategory_deleted', '=', 0);
-        $srch->addOrder('GETBLOGCATORDERCODE(bpcategory_id)');
-        if ($ignoreCategoryId > 0) {
-            $srch->addHaving('bpcategory_code', 'NOT LIKE', '%' . str_pad($ignoreCategoryId, 6, '0', STR_PAD_LEFT) . '%');
+        $cats = [];
+        $rows = static::getParentChilds($langId);
+        foreach ($rows as $row) {
+            if ($catId == $row['bpcategory_id']) {
+                continue;
+            }
+            $cats[$row['bpcategory_id']] = $row['bpcategory_name'];
         }
-        return FatApp::getDb()->fetchAll($srch->getResultSet(), 'bpcategory_id');
-    }
-
-    /**
-     * Get Featured Categories
-     * 
-     * @param int $langId
-     * @return array
-     */
-    public function getFeaturedCategories(int $langId)
-    {
-        $srch = static::getSearchObject();
-        $srch->joinTable(static::DB_TBL_LANG, 'LEFT OUTER JOIN', 'bpcategorylang_bpcategory_id = bpcategory_id AND bpcategorylang_lang_id = ' . $langId);
-        $srch->addCondition('bpcategory_parent', '=', 0);
-        $srch->addCondition('bpcategory_featured', '=', 1);
-        $srch->addMultipleFields(['bpcategory_id', 'IFNULL(bpcategory_name, bpcategory_identifier) AS bpcategory_name', 'GETBLOGCATCODE(bpcategory_id) AS bpcategory_code']);
-        $srch->addOrder('GETBLOGCATORDERCODE(bpcategory_id)');
-        return FatApp::getDb()->fetchAll($srch->getResultSet(), 'bpcategory_id');
+        return $cats;
     }
 
     /**
@@ -313,39 +215,23 @@ class BlogPostCategory extends MyAppModel
      * @param bool $forSelectBox
      * @return type
      */
-    public static function getBlogPostCatParentChildWiseArr(int $langId = 0, int $parentId = 0, bool $includeChildCat = true, bool $forSelectBox = false)
+    public static function getParentChilds(int $langId, int $parentId = 0)
     {
-        $parentId = FatUtility::int($parentId);
-        $langId = FatUtility::int($langId);
-        if (!$langId) {
-            trigger_error(Label::getLabel('MSG_Language_not_specified'), E_USER_ERROR);
+        $srch = new SearchBase(BlogPostCategory::DB_TBL, 'bpc');
+        $srch->joinTable(BlogPostCategory::DB_TBL_LANG, 'LEFT JOIN', 'bpcategorylang_bpcategory_id = bpc.bpcategory_id AND bpcategorylang_lang_id = ' . $langId, 'bpc_l');
+        $srch->addMultipleFields(['bpcategory_id', 'bpcategory_featured', 'IFNULL(bpcategory_name, bpcategory_identifier) as bpcategory_name']);
+        $srch->addCondition('bpcategory_active', '=', AppConstant::ACTIVE);
+        $srch->addCondition('bpcategory_deleted', '=', AppConstant::NO);
+        $srch->addCondition('bpcategory_parent', '=', $parentId);
+        $srch->addOrder('bpcategory_order', 'ASC');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $rows = FatApp::getDb()->fetchAll($srch->getResultSet());
+        foreach ($rows as &$row) {
+            $row['children'] = self::getParentChilds($langId, $row['bpcategory_id']);
+            $row['countChildBlogPosts'] = BlogPost::getPostsCount($langId, $row['bpcategory_id']);
         }
-        $bpCatSrch = new SearchBase(BlogPostCategory::DB_TBL, 'bpc');
-        $bpCatSrch->joinTable(BlogPostCategory::DB_TBL_LANG, 'LEFT OUTER JOIN', 'bpcategorylang_bpcategory_id = bpc.bpcategory_id AND bpcategorylang_lang_id = ' . $langId, 'bpc_l');
-        $bpCatSrch->addMultipleFields(['bpcategory_id', 'ifNull(bpcategory_name,bpcategory_identifier) as bpcategory_name']);
-        $bpCatSrch->addCondition('bpcategory_active', '=', AppConstant::ACTIVE);
-        $bpCatSrch->addOrder('GETBLOGCATORDERCODE(bpcategory_id)');
-        $bpCatSrch->addCondition('bpcategory_deleted', '=', 0);
-        $bpCatSrch->addCondition('bpcategory_parent', '=', $parentId);
-        $bpCatSrch->doNotCalculateRecords();
-        $bpCatSrch->doNotLimitRecords();
-        $bpCatSrch->addOrder('bpcategory_order', 'asc');
-        if ($forSelectBox) {
-            $categoriesArr = FatApp::getDb()->fetchAllAssoc($bpCatSrch->getResultSet());
-        } else {
-            $categoriesArr = FatApp::getDb()->fetchAll($bpCatSrch->getResultSet());
-        }
-        if (!$includeChildCat) {
-            return $categoriesArr;
-        }
-        if ($categoriesArr) {
-            foreach ($categoriesArr as &$cat) {
-                $cat['children'] = self::getBlogPostCatParentChildWiseArr($langId, $cat['bpcategory_id']);
-                $childPosts = BlogPost::getBlogPostsUnderCategory($langId, $cat['bpcategory_id']);
-                $cat['countChildBlogPosts'] = count($childPosts);
-            }
-        }
-        return $categoriesArr;
+        return $rows;
     }
 
     /**
@@ -365,6 +251,16 @@ class BlogPostCategory extends MyAppModel
             return true;
         }
         return false;
+    }
+
+    public static function getSubIds(int $categoryId)
+    {
+        $srch = new SearchBase(static::DB_TBL);
+        $srch->addCondition('bpcategory_deleted', '=', AppConstant::NO);
+        $srch->addCondition('bpcategory_parent', '=', $categoryId);
+        $srch->addFld('bpcategory_id');
+        $rows = FatApp::getDb()->fetchAll($srch->getResultSet());
+        return array_column($rows, 'bpcategory_id');
     }
 
 }

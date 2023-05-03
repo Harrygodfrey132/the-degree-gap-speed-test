@@ -82,7 +82,7 @@ class BlogPostCategoriesController extends AdminBaseController
         $this->objPrivilege->canEditBlogPostCategories();
         $bpcategory_id = FatUtility::int($bpcategory_id);
         $bpcategory_parent = FatUtility::int($bpcategory_parent);
-        $frm = $this->getForm($bpcategory_id, $this->siteLangId);
+        $frm = $this->getForm($this->siteLangId, $bpcategory_id);
         if (0 < $bpcategory_id) {
             $data = BlogPostCategory::getAttributesById($bpcategory_id);
             if ($data === false) {
@@ -144,7 +144,8 @@ class BlogPostCategoriesController extends AdminBaseController
     public function setup()
     {
         $this->objPrivilege->canEditBlogPostCategories();
-        $frm = $this->getForm(0, $this->siteLangId);
+        $catId = FatApp::getPostedData('bpcategory_id', FatUtility::VAR_INT, 0);
+        $frm = $this->getForm($this->siteLangId, $catId);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
         if (false === $post) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
@@ -327,21 +328,22 @@ class BlogPostCategoriesController extends AdminBaseController
     /**
      * Get Category Form
      * 
-     * @param int $bpcategory_id
      * @param int $langId
+     * @param int $catId
      * @return Form
      */
-    private function getForm(int $bpcategory_id, int $langId): Form
+    private function getForm(int $langId, int $catId): Form
     {
         $bpCatObj = new BlogPostCategory();
-        $arrCategories = $bpCatObj->getCategoriesForSelectBox($langId, $bpcategory_id);
-        $categories = $bpCatObj->makeAssociativeArray($arrCategories);
+        $categories = $bpCatObj->getForSelectBox($langId, $catId);
         $frm = new Form('frmBlogPostCategory', ['id' => 'frmBlogPostCategory']);
         $frm->addHiddenField('', 'bpcategory_id', 0);
         $frm->addRequiredField(Label::getLabel('LBL_Category_Identifier'), 'bpcategory_identifier');
         $frm->addSelectBox(Label::getLabel('LBL_Category_Parent'), 'bpcategory_parent', [0 => 'Root Category'] + $categories, '', ['class' => 'small'], '');
         $frm->addSelectBox(Label::getLabel('LBL_Category_Status'), 'bpcategory_active', AppConstant::getActiveArr(), '', ['class' => 'small'], '');
-        $frm->addCheckBox(Label::getLabel('LBL_Featured'), 'bpcategory_featured', 1, [], false, 0);
+        if (empty($catId)) {
+            $frm->addCheckBox(Label::getLabel('LBL_Featured'), 'bpcategory_featured', 1, [], false, 0);
+        }
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
         return $frm;
     }

@@ -19,7 +19,6 @@
                                 <?php
                                 $categoryIds = !empty($blogPost['categoryIds']) ? explode(',', $blogPost['categoryIds']) : array();
                                 $categoryNames = !empty($blogPost['categoryNames']) ? explode('~', $blogPost['categoryNames']) : array();
-                                $categoryCodes = !empty($blogPost['categoryCodes']) ? explode(',', $blogPost['categoryCodes']) : array();
                                 $categories = array_combine($categoryIds, $categoryNames);
                                 if (!empty($categories)) {
                                     foreach ($categories as $id => $name) {
