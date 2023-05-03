@@ -37,7 +37,7 @@
                         }
                         $categoryId = FatUtility::int($category['bpcategory_id']);
                         $childBlogCount = BlogPost::getPostsCount($siteLangId, $categoryId);
-                    ?>
+                        ?>
                         <li class="has-categories-dropdown <?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
                             <a href="<?php echo ($bpCategoryId != $categoryId) ? MyUtility::makeUrl('Blog', 'category', array($categoryId)) : 'javascript:void(0);'; ?>">
                                 <?php
@@ -46,23 +46,22 @@
                                 ?>
                             </a>
                             <span class="categories-touch-trigger cate-trigger-js"></span>
-                       
-
-
-                        <div class="has-categories-target cate-target-js">
-                            <nav class="nav nav--toggled">
-                                <ul>
-                                    <li><a href="#">Online Language Learning</a></li>
-                                    <li><a href="#">Online Tutoring</a></li>
-                                    <li><a href="#">E-Learning</a></li>
-                                    <li><a href="#">Online Language Learning</a></li>
-                                    <li><a href="#">Online Tutoring</a></li>
-                                    <li><a href="#">E-Learning</a></li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </li>
-
+                            <?php if (count($category['children']) > 0) { ?>
+                                <div class="has-categories-target cate-target-js">
+                                    <nav class="nav nav--toggled">
+                                        <ul>
+                                            <?php foreach ($category['children'] as $childCat) { ?>
+                                                <li>
+                                                    <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$childCat['bpcategory_id']]); ?>">
+                                                        <?php echo $childCat['bpcategory_name']; ?>
+                                                    </a>
+                                                </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </li>
+                        <?php } ?>
                     <?php } ?>
                     <?php if (count($allcats) > array_sum(array_column($allcats, 'bpcategory_featured'))) { ?>
                         <li class="toggle-group">
@@ -92,27 +91,28 @@
     </div>
 </section>
 <script>
-    var bpCategoryId = <?php echo !empty($bpCategoryId) ? $bpCategoryId : 0; ?>;
+    var bpCategoryId = <?php echo!empty($bpCategoryId) ? $bpCategoryId : 0; ?>;
 </script>
 </div>
 <script>
     /* FOR BLOG CATEGORIES */
-    $('.blog-toggle-js').click(function() {
+    $('.blog-toggle-js').click(function () {
         $(this).toggleClass("is-active");
         $('html').toggleClass("show-categories-js");
     });
 
 
-        /* FOR FOOTER TOGGLES */
-        $('.cate-trigger-js').click(function(){
-         if($(this).hasClass('is-active')){
-             $(this).removeClass('is-active');
-             $(this).siblings('.cate-target-js').slideUp();return false;
-         }
-         $('.cate-trigger-js').removeClass('is-active');
-         $(this).addClass("is-active");
-            $('.cate-target-js').slideUp();
-            $(this).siblings('.cate-target-js').slideDown();
-       });
+    /* FOR FOOTER TOGGLES */
+    $('.cate-trigger-js').click(function () {
+        if ($(this).hasClass('is-active')) {
+            $(this).removeClass('is-active');
+            $(this).siblings('.cate-target-js').slideUp();
+            return false;
+        }
+        $('.cate-trigger-js').removeClass('is-active');
+        $(this).addClass("is-active");
+        $('.cate-target-js').slideUp();
+        $(this).siblings('.cate-target-js').slideDown();
+    });
 
 </script>
