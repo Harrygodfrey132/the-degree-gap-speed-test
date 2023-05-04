@@ -17,3 +17,38 @@ INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `appl
 (NULL, '2', 'appAvailableCoupons', 'Available Coupons'), 
 (NULL, '2', 'appApply', 'Apply');
 
+--
+--task_104935_group_chat 23-01-2023
+--
+ALTER TABLE `tbl_threads` CHANGE `thread_start_date` `thread_created` DATETIME NOT NULL;
+ALTER TABLE `tbl_threads` ADD `thread_type` TINYINT(4) NULL DEFAULT NULL AFTER `thread_id`, ADD `thread_user_id` INT(11) NOT NULL DEFAULT '0' AFTER `thread_type`, ADD `thread_group_id` INT(11) NULL DEFAULT NULL AFTER `thread_user_id`;
+ALTER TABLE `tbl_threads` ADD `thread_updated` DATETIME NULL DEFAULT NULL AFTER `thread_created`;
+ALTER TABLE `tbl_thread_users` CHANGE `threaduser_id` `thusr_thread_id` INT(11) NOT NULL;
+ALTER TABLE `tbl_thread_users` CHANGE `threaduser_thread_id` `thusr_user_id` INT(11) NOT NULL;
+ALTER TABLE `tbl_thread_users` ADD `thusr_color` VARCHAR(10) NOT NULL AFTER `thusr_user_id`, ADD `thusr_read` TINYINT(4) NOT NULL DEFAULT 0 AFTER `thusr_color`, ADD `thusr_deleted` DATETIME NULL DEFAULT NULL AFTER `thusr_read`;
+ALTER TABLE `tbl_thread_users` ADD `thusr_last_read` DATETIME NULL DEFAULT NULL AFTER `thusr_read`;
+ALTER TABLE `tbl_thread_users` ADD `thusr_reminder` DATETIME NULL AFTER `thusr_last_read`; 
+UPDATE `tbl_threads` SET thread_type = 1 WHERE thread_type IS NULL;
+UPDATE `tbl_threads` SET thread_updated = NOW();
+UPDATE `tbl_thread_users` SET thusr_last_read = NOW();
+UPDATE `tbl_thread_users` SET thusr_reminder = NOW();
+UPDATE `tbl_thread_users` SET thusr_read = 1;
+
+CREATE TABLE `tbl_thread_msgs` (
+  `msg_id` bigint NOT NULL,
+  `msg_thread_id` int NOT NULL,
+  `msg_user_id` int NOT NULL,
+  `msg_text` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `msg_created` datetime NOT NULL,
+  `msg_deleted` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `tbl_thread_msgs`
+  ADD PRIMARY KEY (`msg_id`);
+
+ALTER TABLE `tbl_thread_msgs`
+MODIFY `msg_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+
+INSERT INTO  tbl_thread_msgs (msg_thread_id, msg_user_id, msg_text, msg_created)
+SELECT message_thread_id, message_from, message_text, message_date FROM  tbl_thread_messages;
+DROP TABLE `tbl_thread_messages`;

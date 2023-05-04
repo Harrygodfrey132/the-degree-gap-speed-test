@@ -272,18 +272,6 @@ $(document).ready(function () {
         });
         $(el).blur();
     };
-    generateThread = function (id) {
-        fcom.updateWithAjax(fcom.makeUrl('Messages', 'initiate', [id], confWebDashUrl), '', function (ans) {
-            if (ans.redirectUrl) {
-                if (ans.threadId) {
-                    sessionStorage.setItem('threadId', ans.threadId);
-                }
-                window.location.href = ans.redirectUrl;
-                return;
-            }
-            $.facebox(ans.html, '');
-        });
-    };
     sendMessage = function (frm) {
         if (!$(frm).validate()) {
             return;

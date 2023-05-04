@@ -5,7 +5,7 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $langId, FatUtility::VAR
 $bookingDuration = '';
 $disabledClass = '';
 $bookNowOnClickClick = 'onclick="cart.langSlots(' . $teacher['user_id'] . ',\'\',\'\');"';
-$contactClick = 'onclick="generateThread(' . $teacher['user_id'] . ');"';
+$contactClick = 'onclick="threadForm(' . $teacher['user_id'] . ',' . Thread::PRIVATE . ');"';
 if ($siteUserId == $teacher['user_id']) {
     $disabledClass = 'disabled';
     $bookNowOnClickClick = '';

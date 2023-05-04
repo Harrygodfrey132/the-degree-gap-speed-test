@@ -306,7 +306,6 @@ div.tagsinput div {
 
 .loadmore {
     margin: 0 auto;
-    padding: 4px 9px;
-    border-radius: 15px;
+    border-radius: theme('radius.round');
     z-index: 1;
 }

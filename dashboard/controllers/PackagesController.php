@@ -211,6 +211,13 @@ class PackagesController extends DashboardController
             if (0 >= $packageId) {
                 $class['grpcls_id'] = $record->getId();
             }
+            if (0 == $packageId) {
+                $thread =  new Thread(0);
+                if (!$thread->setupGroup($this->siteUserId, $record->getId())) {
+                    $db->rollbackTransaction();
+                    FatUtility::dieJsonError($thread->getError());
+                }
+            }
             $classes[] = $class;
             Meeting::checkLicense($class['grpcls_start_datetime'], $class['grpcls_end_datetime']);
         }

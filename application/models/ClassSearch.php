@@ -198,6 +198,7 @@ class ClassSearch extends YocoachSearch
             $row['canPlaback'] = $this->canPlayback($row);
             $row['canEdit'] = $this->canEdit($row);
             $row['showTimer'] = $this->showStartTimer($row);
+            $row['canMessage'] =  $this->canMessage($row);
             if ($single) {
                 $row['canEnd'] = $this->canEnd($row);
                 $row['grpcls_endtime_remaining_unix'] = $row['grpcls_endtime_unix'] - $currentTimeUnix;
@@ -257,6 +258,23 @@ class ClassSearch extends YocoachSearch
                 $class['ordcls_reviewed'] == AppConstant::NO && FatApp::getConfig('CONF_ALLOW_REVIEWS'));
     }
 
+    /**
+     * Can Message
+     * 
+     * @param array $class
+     * @return bool
+     */
+    private function canMessage(array $class): bool
+    {
+        if (
+            !(new Thread(0))->groupThreadExist($class['grpcls_id']) ||
+            ($this->userType == User::LEARNER && ($class['ordcls_status'] == OrderClass::CANCELLED))
+        ) {
+            return false;
+        }
+        return true;
+    }
+    
     /**
      * Can Report Class
      * 

@@ -132,6 +132,15 @@ class GroupClass extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        if ($recordId == 0) {
+            $thread =  new Thread(0);
+            if (!$thread->setupGroup($this->userId, $this->getMainTableRecordId())) {
+                $db->rollbackTransaction();
+                $this->error = $thread->getError();
+                return false;
+            }
+        }
+
         if (!empty($data['grpcls_banner']['name'])) {
             $file = new Afile(Afile::TYPE_GROUP_CLASS_BANNER);
             $classId = $this->getMainTableRecordId();

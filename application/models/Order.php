@@ -692,6 +692,10 @@ class Order extends MyAppModel
                     $this->error = $class->getError();
                     return false;
                 }
+                $thread = new Thread(0);
+                if ($thread->groupThreadExist($classData['ordcls_grpcls_id'])) {
+                    $thread->addThreadUsers([$this->userId]);
+                }
             }
         }
         return true;

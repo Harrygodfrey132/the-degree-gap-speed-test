@@ -22,7 +22,7 @@ if (count($teachers) == 0) {
         $naLabel = Label::getLabel('LBL_N/A');
         foreach ($teachers as $teacher) {
             $profileLink = MyUtility::makeUrl('Teachers', 'view', [$teacher['teacher_username']], CONF_WEBROOT_FRONTEND);
-            ?>
+        ?>
             <tr>
                 <td>
                     <div class="flex-cell">
@@ -67,7 +67,7 @@ if (count($teachers) == 0) {
                                         <span class="offers-box__item">
                                             <span class="offers-box__item-media margin-right-2">
                                                 <svg class="icon icon--offer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                                                <path d="M10.117,2.1,2.5,3.189,1.414,10.8l7.071,7.071a.769.769,0,0,0,1.088,0l7.616-7.616a.769.769,0,0,0,0-1.088ZM9.573,3.732l5.984,5.983L9.029,16.243,3.046,10.26l.815-5.712,5.712-.815Zm-1.631,4.9a1.539,1.539,0,1,0-2.177,0A1.539,1.539,0,0,0,7.942,8.628Z" transform="translate(2.586 1.9)"></path>
+                                                    <path d="M10.117,2.1,2.5,3.189,1.414,10.8l7.071,7.071a.769.769,0,0,0,1.088,0l7.616-7.616a.769.769,0,0,0,0-1.088ZM9.573,3.732l5.984,5.983L9.029,16.243,3.046,10.26l.815-5.712,5.712-.815Zm-1.631,4.9a1.539,1.539,0,1,0-2.177,0A1.539,1.539,0,0,0,7.942,8.628Z" transform="translate(2.586 1.9)"></path>
                                                 </svg>
                                             </span>
                                             <span class="offers-box__item-label"><?php echo str_replace(['{duration}', '{percentages}'], [$offer['duration'], $offer['offer']], $offerPriceLabel); ?></span>
@@ -90,7 +90,7 @@ if (count($teachers) == 0) {
                                         <span class="offers-box__item">
                                             <span class="offers-box__item-media margin-right-2">
                                                 <svg class="icon icon--offer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                                                <path d="M10.117,2.1,2.5,3.189,1.414,10.8l7.071,7.071a.769.769,0,0,0,1.088,0l7.616-7.616a.769.769,0,0,0,0-1.088ZM9.573,3.732l5.984,5.983L9.029,16.243,3.046,10.26l.815-5.712,5.712-.815Zm-1.631,4.9a1.539,1.539,0,1,0-2.177,0A1.539,1.539,0,0,0,7.942,8.628Z" transform="translate(2.586 1.9)"></path>
+                                                    <path d="M10.117,2.1,2.5,3.189,1.414,10.8l7.071,7.071a.769.769,0,0,0,1.088,0l7.616-7.616a.769.769,0,0,0,0-1.088ZM9.573,3.732l5.984,5.983L9.029,16.243,3.046,10.26l.815-5.712,5.712-.815Zm-1.631,4.9a1.539,1.539,0,1,0-2.177,0A1.539,1.539,0,0,0,7.942,8.628Z" transform="translate(2.586 1.9)"></path>
                                                 </svg>
                                             </span>
                                             <span class="offers-box__item-label"><?php echo str_replace(['{duration}', '{percentages}'], [$offer['duration'], $offer['offer']], $offerPriceLabel); ?></span>
@@ -112,7 +112,7 @@ if (count($teachers) == 0) {
                                     <span class="offers-box__item">
                                         <span class="offers-box__item-media margin-right-2">
                                             <svg class="icon icon--offer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                                            <path d="M10.117,2.1,2.5,3.189,1.414,10.8l7.071,7.071a.769.769,0,0,0,1.088,0l7.616-7.616a.769.769,0,0,0,0-1.088ZM9.573,3.732l5.984,5.983L9.029,16.243,3.046,10.26l.815-5.712,5.712-.815Zm-1.631,4.9a1.539,1.539,0,1,0-2.177,0A1.539,1.539,0,0,0,7.942,8.628Z" transform="translate(2.586 1.9)"></path>
+                                                <path d="M10.117,2.1,2.5,3.189,1.414,10.8l7.071,7.071a.769.769,0,0,0,1.088,0l7.616-7.616a.769.769,0,0,0,0-1.088ZM9.573,3.732l5.984,5.983L9.029,16.243,3.046,10.26l.815-5.712,5.712-.815Zm-1.631,4.9a1.539,1.539,0,1,0-2.177,0A1.539,1.539,0,0,0,7.942,8.628Z" transform="translate(2.586 1.9)"></path>
                                             </svg>
                                         </span>
                                         <span class="offers-box__item-label"><?php echo str_replace('{percentages}', $teacher['offpri_package_price'], $packageOfferLabel); ?></span>
@@ -129,9 +129,9 @@ if (count($teachers) == 0) {
                         <div class="flex-cell__label"><?php echo $actionLabel; ?></div>
                         <div class="flex-cell__content">
                             <div class="actions-group">
-                                <a href="javascript:void(0);" onClick="generateThread(<?php echo $teacher['offpri_teacher_id']; ?>);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                <a href="javascript:void(0);" onClick="threadForm(<?php echo $teacher['offpri_teacher_id']; ?>,<?php echo Thread::PRIVATE ?>);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                     <svg class="icon icon--messaging">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
                                     </svg>
                                     <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Message'); ?></div>
                                 </a>

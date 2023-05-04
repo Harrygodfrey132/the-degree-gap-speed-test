@@ -1,0 +1,301 @@
+<?php
+
+/**
+ * Chat controller is used to handle private and groupchat
+ * 
+ * @package YoCoach
+ * @author Fatbit Team
+ */
+class ChatsController extends DashboardController
+{
+
+    public function __construct(string $action)
+    {
+        parent::__construct($action);
+    }
+
+    public function index(int $threadId = 0)
+    {
+        $threadId = FatUtility::int(FatApp::getPostedData()['thread_id'] ?? $threadId);
+        $frmSrch = $this->getThreadSearchForm();
+        $this->set('frmSrch', $frmSrch);
+        $this->set('threadId', $threadId);
+        $this->_template->render();
+    }
+
+    /**
+     * Thread Search
+     */
+    public function threadSearch()
+    {
+        $frm = $this->getThreadSearchForm();
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
+
+        //threads
+        $privateThreads = Thread::getUserThreads($this->siteUserId, Thread::PRIVATE, $post);
+        $groupThreads = Thread::getUserThreads($this->siteUserId, Thread::GROUP, $post);
+        $threads =  array_merge($privateThreads, $groupThreads);
+        usort($threads, function ($a, $b) {
+            return new DateTime($b['thread_updated']) <=> new DateTime($a['thread_updated']);
+        });
+        $this->set('threads', $threads);
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Message Search
+     */
+    public function messageSearch()
+    {
+        $post = FatApp::getPostedData();
+        $threadId = FatUtility::int($post['thread_id']);
+        if (empty($threadId)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $frm = $this->getMessageForm();
+        $frm->fill(['thread_id' => $threadId]);
+        $thread = new Thread($threadId);
+        $thread->markRead($this->siteUserId);
+        $srch = new MessageSearch($this->siteUserId, $threadId);
+        $srch->applyPrimaryConditions();
+        $srch->addSearchListingFields();
+        $srch->addOrder('msg_id', 'DESC');
+        $srch->setPageNumber($post['page']);
+        $srch->setPageSize(AppConstant::PAGESIZE);
+        $this->sets([
+            'frm' => $frm,
+            'page' => $post['page'],
+            'records' => array_reverse($srch->fetchAndFormat()),
+            'recordCount' => $srch->recordCount(),
+            'heading' => $this->getThreadHeading($threadId),
+            'deleteDuration' => FatApp::getConfig('CONF_DELETE_ATTACHMENT_ALLOWED_DURATION')
+        ]);
+        $this->_template->render(false, false);
+    }
+
+
+    /**
+     * @param $threadId
+     * Get THread Heading
+     * @return array
+     */
+    private function getThreadHeading(int $threadId): array
+    {
+        $thread = Thread::getAttributesById($threadId, ['thread_type', 'thread_group_id']);
+        if ($thread['thread_type'] == Thread::GROUP) {
+            $group = GroupClass::getAttributesById($thread['thread_group_id'], ['grpcls_id', 'grpcls_title', 'grpcls_parent']);
+            $image  = '';
+            $title =  $group['grpcls_title'];
+        } else {
+            $receiver = Thread::getReceiver($threadId, $this->siteUserId);
+            $image = MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $receiver['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL);
+            $title = $receiver['user_name'];
+        }
+        return ['title' => $title, 'image' => $image , 'type' => $thread['thread_type']];
+    }
+
+    /**
+     * Thread form 
+     */
+    public function threadForm()
+    {
+        $post = FatApp::getPostedData();
+        if (empty($post['thread_type']) && empty($post['receiver'])) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $thread = new Thread(0);
+        if ($post['thread_type'] == Thread::PRIVATE) {
+            $thread->threadExist($post['receiver'], $this->siteUserId);
+        } else {
+            $thread->groupThreadExist($post['receiver']);
+        }
+        if ($thread->getMainTableRecordId() > 0) {
+            FatUtility::dieJsonSuccess(['threadId' => $thread->getMainTableRecordId()]);
+        }
+        $frm = $this->getThreadForm();
+        $frm->fill($post);
+        $this->set('frm', $frm);
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Setup Thread
+     * 1. Validate Thread Form
+     * 2. Setup New Thread
+     * 3. Setup Thread Message 
+     */
+    public function threadSetup()
+    {
+        /* Validate Thread Form */
+        $frm = $this->getThreadForm();
+        $post = FatApp::getPostedData();
+        if (!$post = $frm->getFormDataFromArray($post)) {
+            MyUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $db = FatApp::getDb();
+        $db->startTransaction();
+        /* Setup New Thread */
+        $thread = new Thread(0);
+        if ($post['thread_type'] == Thread::PRIVATE) {
+            $result = $thread->setupPrivate($this->siteUserId, $post['receiver']);
+        } else {
+            $result = $thread->setupGroup($this->siteUserId, $post['receiver']);
+        }
+        if (!$result) {
+            $db->rollbackTransaction();
+            MyUtility::dieJsonError($thread->getError());
+        }
+        /* Setup Thread Message */
+        $upload = $_FILES['upload'] ?? [];
+        $threadId = $thread->getMainTableRecordId();
+        $message = new ThreadMessage($threadId);
+        if (!$message->setupMessage($this->siteUserId, $post['message'], $upload)) {
+            $db->rollbackTransaction();
+            MyUtility::dieJsonError($message->getError());
+        }
+        $db->commitTransaction();
+        MyUtility::dieJsonSuccess(['threadId' => $threadId, 'msg' => Label::getLabel('MSG_MESSAGE_SENT!')]);
+    }
+
+    /**
+     * Message Form
+     */
+    public function messageForm()
+    {
+        $frm = $this->getMessageForm();
+        $frm->fill(FatApp::getPostedData());
+        $this->set('frm', $frm);
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Message Setup
+     */
+    public function messageSetup()
+    {
+        $frm = $this->getMessageForm();
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData() + $_FILES)) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $db = FatApp::getDb();
+        $db->startTransaction();
+        $threadId = $post['thread_id'];
+        $message = new ThreadMessage($threadId);
+        if (!$message->setupMessage($this->siteUserId, $post['message'], $post['upload'])) {
+            $db->rollbackTransaction();
+            FatUtility::dieJsonError($message->getError());
+        }
+        $db->commitTransaction();
+        MyUtility::dieJsonSuccess([
+            'threadId' => $threadId,
+            'msg' => Label::getLabel('MSG_MESSAGE_SENT!')
+        ]);
+    }
+
+    /**
+     * @param $msgId
+     * Download Attachment
+     */
+    public function downloadAttachment(int $msgId)
+    {
+        $msg = new ThreadMessage(0, $msgId);
+        if (!$msg->canDownload($this->siteUserId)) {
+            FatUtility::dieWithError($msg->getError());
+        }
+        $file = new Afile(Afile::TYPE_MESSAGE_ATTACHMENT);
+        $file->downloadByRecordId($msgId);
+    }
+
+    /**
+     * Remove Attachment
+     */
+    public function removeAttachment()
+    {
+        $msgId = FatApp::getPostedData('msg_id', FatUtility::VAR_INT, 0);
+        $threadId = FatApp::getPostedData('thread_id', FatUtility::VAR_INT, 0);
+        if (empty($msgId) || empty($threadId)) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $msg = new ThreadMessage($threadId);
+        if (!$msg->removeAttachment($msgId, $this->siteUserId)) {
+            MyUtility::dieJsonError($msg->getError());
+        }
+        MyUtility::dieJsonSuccess(Label::getLabel('LBL_ATTACHMENT_REMOVED'));
+    }
+
+    /**
+     * Thread Search Form
+     * @return Form
+     */
+    private function getThreadSearchForm(): Form
+    {
+        $frm = new Form('frmThreadSearch');
+        $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
+        $options = [1 => Label::getLabel('LBL_READ'), 0 => Label::getLabel('LBL_UNREAD')];
+        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', $options);
+        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEND'));
+        $fldCancel = $frm->addResetButton("", "btn_clear", Label::getLabel('LBL_Clear'), ['onclick' => 'clearSearch();', 'class' => 'btn--clear']);
+        $fldSubmit->attachField($fldCancel);
+        return $frm;
+    }
+
+
+    /**
+     * Get Thread Form
+     * @return Form
+     */
+    private function getThreadForm(): Form
+    {
+        $frm = new Form('frmThread');
+        $fld = $frm->addTextarea(Label::getLabel('LBL_MESSAGE'), 'message');
+        $fld->requirements()->setRequired(true);
+        $fld->requirements()->setLength(0, 1000);
+        $frm->addFileUpload('', 'upload');
+        $frm->addHiddenField('', 'receiver');
+        $frm->addHiddenField('', 'thread_type', Thread::PRIVATE);
+        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEND'));
+        return $frm;
+    }
+
+    /**
+     * Get Message Form
+     * 
+     * @return Form
+     */
+    private function getMessageForm(): Form
+    {
+        $frm = new Form('frmMessage');
+        $msg = $frm->addTextarea(Label::getLabel('LBL_MESSAGE'), 'message');
+        $msg->requirements()->setLength(0, 1000);
+        $upload = $frm->addFileUpload('', 'upload', []);
+        $required = new FormFieldRequirement($msg->getName(), $msg->getCaption());
+        $required->setLength(0, 1000);
+        $required->setRequired(true);
+        $optional = new FormFieldRequirement($msg->getName(), $msg->getCaption());
+        $optional->setRequired(false);
+        $upload->requirements()->addOnChangerequirementUpdate('', 'eq', $msg->getName(), $required);
+        $upload->requirements()->addOnChangerequirementUpdate('', 'ne', $msg->getName(), $optional);
+        $fld = $frm->addHiddenField(Label::getLabel('LBL_THREAD'), 'thread_id');
+        $fld->requirements()->setIntPositive();
+        $fld->requirements()->setRequired();
+        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEND'));
+        return $frm;
+    }
+
+    /**
+     * Get Unread Count OF Messages For a User
+     */
+    public function getUnreadCount()
+    {
+        $messCount = ThreadMessage::getUnreadCount($this->siteUserId);
+        FatUtility::dieJsonSuccess(['messCount' => $messCount]);
+    }
+
+    /**
+     * mail template view
+     */
+    public function getMailTemplate()
+    {
+        return;
+    }
+}
