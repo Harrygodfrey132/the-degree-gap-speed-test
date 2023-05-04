@@ -17,6 +17,9 @@ INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `appl
 (NULL, '2', 'appAvailableCoupons', 'Available Coupons'), 
 (NULL, '2', 'appApply', 'Apply');
 
+UPDATE `tbl_meeting_tools` SET `metool_info` = 'The higher-level component that represents the simplest way of getting started with the Lessonspace API is Launch API. It provides a series of convenience endpoints that allow you to create Spaces with various configuration options. It is for users looking for a way to quickly integrate Spaces into their platform.\r\nNote: Recording will work when enabled from both, LessonSpace API settings on LessonSpace and Admin panel on the meeting tool LessonSpace settings.' WHERE `tbl_meeting_tools`.`metool_id` = 2;
+
+
 --
 --task_104935_group_chat 23-01-2023
 --
@@ -52,3 +55,4 @@ MODIFY `msg_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 INSERT INTO  tbl_thread_msgs (msg_thread_id, msg_user_id, msg_text, msg_created)
 SELECT message_thread_id, message_from, message_text, message_date FROM  tbl_thread_messages;
 DROP TABLE `tbl_thread_messages`;
+

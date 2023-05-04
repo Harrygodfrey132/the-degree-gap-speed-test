@@ -5,7 +5,7 @@ $frm->setFormTagAttribute('onsubmit', 'meetingToolSetup(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $submitField = $frm->getField('btn_submit');
-$submitField->htmlBeforeField = "<p>" . html_entity_decode($metoolInfo) . "<p><br>";
+$submitField->htmlBeforeField = "<p>" . html_entity_decode(nl2br($metoolInfo)) . "<p><br>";
 ?>
 <section class="section">
     <div class="sectionhead">

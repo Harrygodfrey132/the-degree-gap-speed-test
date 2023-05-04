@@ -20,7 +20,13 @@ $systemCurrency = MyUtility::getSystemCurrency();
                     <?php echo Label::getLabel('LBL_MANAGE_PRICES_INFO_TEXT'); ?>
                 </p>
                 <p class="margin-top-1 margin-bottom-0 color-primary">
-                    <?php echo Label::getLabel('LBL_NOTE:_ENTER_ALL_PRICES_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']'; ?>
+                    <?php
+                    if (FatApp::getConfig('CONF_MANAGE_PRICES') == AppConstant::YES) {
+                        echo Label::getLabel('LBL_NOTE:_PRICES_ARE_MANAGED_BY_ADMIN_AND_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
+                    } else {
+                        echo Label::getLabel('LBL_NOTE:_ENTER_ALL_PRICES_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
+                    }
+                    ?>
                 </p>
             </div>
         </div>

@@ -30,9 +30,11 @@ $isCourseEnabled = Course::isEnabled();
                                 <?php if (!empty($teacher['user_featured'])) { ?>
                                     <div class="margin-right-auto">
                                         <div class="badge-secure is-hover">
-                                            <svg class="icon icon--featured" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 208">
+                                            <svg class="icon icon--featured" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384">
                                                 <g>
-                                                    <path d="m106.45,14c.95,0,1.91,0,2.86,0,.6.23,1.18.51,1.79.68,23.61,6.57,47.21,13.13,70.82,19.69,3.79,1.05,5.2,2.72,5.64,6.64,1.54,13.81,2.25,27.66,1.91,41.56-.33,13.31-1.64,26.49-4.75,39.46-2.29,9.54-5.34,18.81-10.79,27.05-14.31,21.61-33.88,36.67-58.08,45.72-7.91,2.96-7.96,2.81-15.94.03-.39-.14-.78-.3-1.16-.45-17.31-6.61-32.31-16.65-45.03-30.12-10.32-10.93-17.83-23.4-21.64-38.06-3.22-12.39-4.96-24.97-5.57-37.73-.76-15.98-.06-31.91,1.74-47.81.38-3.35,2.15-5.36,5.42-6.26,19.32-5.33,38.63-10.7,57.93-16.09,4.97-1.39,9.91-2.86,14.86-4.3Zm-5.62,93.75c-.65-.99-.92-1.62-1.38-2.07-6.22-6.25-12.44-12.5-18.7-18.71-3.05-3.02-6.35-3.01-9.41-.01-1.79,1.75-3.56,3.52-5.3,5.31-2.9,3-2.89,6.29.08,9.27,10.05,10.08,20.12,20.15,30.21,30.2,2.89,2.88,6.27,2.91,9.14.04,16.53-16.5,33.04-33.02,49.54-49.55,2.78-2.79,2.76-6.18.03-9.02-1.57-1.63-3.19-3.21-4.8-4.81-3.78-3.77-6.82-3.79-10.56-.05-12.43,12.42-24.86,24.85-37.28,37.29-.46.46-.79,1.05-1.57,2.12Z" />
+                                                    <path d="m202.11,0c7.6,1.24,15.29,2.11,22.79,3.79,56.77,12.76,101.83,60.76,111.26,118.29,11.45,69.9-25.96,137.29-92.18,162.05-55.47,20.74-106.31,9.96-150.42-29.48-25.32-22.64-39.92-51.66-45.46-85.21-9.59-58.06,19.35-119.27,70.33-149.04C137.55,9.24,158.02,2.4,180.13.6c.85-.07,1.68-.39,2.51-.6,6.49,0,12.97,0,19.46,0Zm65.58,128.01c-.13-7.98-4.29-12.25-10.99-13.22-10.85-1.58-21.69-3.17-32.55-4.67-2.95-.41-5.02-1.27-6.46-4.42-4.61-10.09-9.78-19.92-14.6-29.92-2.18-4.52-5.57-6.89-10.57-6.93-5.17-.05-8.64,2.37-10.88,7.04-4.86,10.12-9.99,20.1-14.79,30.25-1.16,2.44-2.64,3.55-5.22,3.9-10.99,1.49-21.94,3.22-32.93,4.66-5.12.67-9.18,2.68-10.92,7.73-1.73,5.02-.02,9.19,3.76,12.82,8.29,7.94,16.5,15.97,24.57,24.13,1.07,1.08,1.8,3.26,1.57,4.76-1.72,11.35-3.59,22.68-5.69,33.96-.96,5.19.04,9.47,4.33,12.61,4.36,3.19,8.81,2.5,13.34.06,9.87-5.31,19.86-10.42,29.71-15.77,2.23-1.21,3.94-1.17,6.14.02,10.3,5.57,20.68,10.99,31.05,16.43,4.13,2.16,8.24,1.99,11.98-.79,3.85-2.85,5.24-6.79,4.42-11.56-2-11.56-3.85-23.14-5.98-34.67-.42-2.29.08-3.66,1.69-5.21,8.19-7.87,16.4-15.72,24.31-23.87,2.37-2.44,3.78-5.83,4.73-7.34Z"/>
+                                                    <path d="m125.75,384c-6.03-1.71-9.2-5.91-11.49-11.64-5.13-12.84-10.83-25.46-16.31-38.17-.49-1.13-1.05-2.23-1.71-3.64-10.34,3.52-20.55,7-30.77,10.46-5.54,1.88-11.08,3.74-16.63,5.59-4.67,1.56-8.91.86-12.33-2.82-3.44-3.68-3.9-8.04-1.93-12.52,10.32-23.38,20.72-46.72,31.09-70.07.18-.41.42-.8.85-1.6,26.69,29.35,59.26,47.51,98.36,54.49-.62,1.54-1.07,2.77-1.6,3.97-8.27,18.69-16.64,37.35-24.79,56.1-1.93,4.43-4.41,8.02-9,9.85h-3.74Z"/>
+                                                    <path d="m255.25,384c-4.6-1.82-7.07-5.43-8.99-9.85-8.15-18.75-16.51-37.41-24.8-56.11-.5-1.13-.97-2.27-1.67-3.89,39-6.97,71.73-25.08,98.53-54.68,3.15,7.1,6.06,13.68,8.98,20.25,7.54,16.98,15.12,33.94,22.6,50.95,3.12,7.08.38,14.29-6.42,16.05-2.7.7-6.01.35-8.71-.53-14.56-4.73-29.01-9.78-43.5-14.72-.82-.28-1.65-.51-2.79-.86-.59,1.27-1.19,2.47-1.72,3.7-5.37,12.48-10.93,24.89-16.02,37.49-2.25,5.57-5.1,10.15-10.99,12.21h-4.49Z"/>
                                                 </g>
                                             </svg>
                                             <div class="tooltip tooltip--top tooltip--round bg-black no-wrap"><?php echo Label::getLabel('LBL_FEATURED'); ?></div>
@@ -85,7 +87,7 @@ $isCourseEnabled = Course::isEnabled();
                                     <div class="total-count"><span class="value"><?php echo $teacher['testat_students']; ?></span><?php echo Label::getLabel('LBL_Students') ?></div>
                                     <div class="total-count"><span class="value"><?php echo $teacher['testat_lessons'] + $teacher['testat_classes']; ?></span><?php echo Label::getLabel('LBL_SESSIONS'); ?></div>
                                     <?php if ($isCourseEnabled) { ?>
-                                    <div class="total-count"><span class="value"><?php echo $teacher['courses']; ?></span><?php echo Label::getLabel('LBL_COURSES'); ?></div>
+                                        <div class="total-count"><span class="value"><?php echo $teacher['courses']; ?></span><?php echo Label::getLabel('LBL_COURSES'); ?></div>
                                     <?php } ?>
                                 </div>
                             </div>
@@ -344,19 +346,21 @@ $isCourseEnabled = Course::isEnabled();
                             </h3>
                         </div>
                         <div class="panel-cover__body panel__body-target panel__body-target-js">
-                            <?php echo $this->includeTemplate('teachers/courses.php', [
+                            <?php
+                            echo $this->includeTemplate('teachers/courses.php', [
                                 'moreCourses' => $moreCourses,
                                 'checkoutForm' => $checkoutForm,
                                 'siteLangId' => $siteLangId,
                                 'siteUserId' => $siteUserId,
-                            ]); ?>
+                            ]);
+                            ?>
                         </div>
                     </div>
-                <?php } ?>
+<?php } ?>
             </div>
             <div class="profile-secondary">
 
-                <?php if (!empty(MyUtility::validateYoutubeUrl($teacher['user_video_link']))) { ?>
+<?php if (!empty(MyUtility::validateYoutubeUrl($teacher['user_video_link']))) { ?>
                     <div class="dummy-video">
                         <div class="video-media ratio ratio--16by9">
                             <iframe width="100%" height="100%" src="<?php echo MyUtility::validateYoutubeUrl($teacher['user_video_link']); ?>" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
@@ -376,7 +380,7 @@ $isCourseEnabled = Course::isEnabled();
                                 <svg class="icon icon--envelope">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#envelope'; ?>"></use>
                                 </svg>
-                                <?php echo Label::getLabel('LBL_CONTACT'); ?>
+<?php echo Label::getLabel('LBL_CONTACT'); ?>
                             </a>
                             <a href="#availbility" onclick="viewFullAvailbility()" class="color-primary btn--link scroll"><?php echo Label::getLabel('LBL_VIEW_FULL_AVAILBILITY'); ?></a>
                             <div class="-gap"></div>
@@ -402,7 +406,7 @@ $isCourseEnabled = Course::isEnabled();
                                     <span><?php echo Label::getLabel($btnText); ?></span>
                                 </a>
                                 <p><?php echo Label::getLabel('LBL_TRIAL_LESSON_ONE_TIME'); ?></p>
-                            <?php } ?>
+<?php } ?>
                         </div>
                     </div>
                 </div>
