@@ -38,14 +38,30 @@
                         $categoryId = FatUtility::int($category['bpcategory_id']);
                         $childBlogCount = BlogPost::getPostsCount($siteLangId, $categoryId);
                         ?>
-                        <li class="<?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
+                        <li class="has-categories-dropdown <?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
                             <a href="<?php echo ($bpCategoryId != $categoryId) ? MyUtility::makeUrl('Blog', 'category', array($categoryId)) : 'javascript:void(0);'; ?>">
                                 <?php
                                 echo $category['bpcategory_name'];
                                 echo ($childBlogCount > 0) ? " (" . $childBlogCount . ")" : '';
                                 ?>
                             </a>
-                        </li>
+                            <span class="categories-touch-trigger cate-trigger-js"></span>
+                            <?php if (count($category['children']) > 0) { ?>
+                                <div class="has-categories-target cate-target-js">
+                                    <nav class="nav nav--toggled">
+                                        <ul>
+                                            <?php foreach ($category['children'] as $childCat) { ?>
+                                                <li>
+                                                    <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$childCat['bpcategory_id']]); ?>">
+                                                        <?php echo $childCat['bpcategory_name']; ?>
+                                                    </a>
+                                                </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </li>
+                        <?php } ?>
                     <?php } ?>
                     <?php if (count($allcats) > array_sum(array_column($allcats, 'bpcategory_featured'))) { ?>
                         <li class="toggle-group">
@@ -84,4 +100,19 @@
         $(this).toggleClass("is-active");
         $('html').toggleClass("show-categories-js");
     });
+
+
+    /* FOR FOOTER TOGGLES */
+    $('.cate-trigger-js').click(function () {
+        if ($(this).hasClass('is-active')) {
+            $(this).removeClass('is-active');
+            $(this).siblings('.cate-target-js').slideUp();
+            return false;
+        }
+        $('.cate-trigger-js').removeClass('is-active');
+        $(this).addClass("is-active");
+        $('.cate-target-js').slideUp();
+        $(this).siblings('.cate-target-js').slideDown();
+    });
+
 </script>
