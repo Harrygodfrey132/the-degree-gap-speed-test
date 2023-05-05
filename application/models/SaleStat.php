@@ -105,7 +105,8 @@ class SaleStat extends FatModel
         $srch->addMultipleFields([
             'DATE(orders.order_addedon) AS slstat_date',
             'SUM(orders.order_net_amount) AS slstat_les_sales',
-            'SUM(order_discount_value) AS slstat_les_discount'
+            'SUM(order_discount_value) AS slstat_les_discount',
+            'SUM(order_credit_discount) AS slstat_les_credit_discount'
         ]);
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_LESSON, Order::TYPE_SUBSCR]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
@@ -118,6 +119,7 @@ class SaleStat extends FatModel
             $data[$row['slstat_date']]['slstat_date'] = $row['slstat_date'] ?? 0;
             $data[$row['slstat_date']]['slstat_les_sales'] = $row['slstat_les_sales'] ?? 0;
             $data[$row['slstat_date']]['slstat_les_discount'] = $row['slstat_les_discount'] ?? 0;
+            $data[$row['slstat_date']]['slstat_les_credit_discount'] = $row['slstat_les_credit_discount'] ?? 0;
         }
         return $data;
     }
@@ -162,7 +164,8 @@ class SaleStat extends FatModel
         $srch->addMultipleFields([
             'DATE(orders.order_addedon) AS slstat_date',
             'SUM(orders.order_net_amount) AS slstat_cls_sales',
-            'SUM(order_discount_value) AS slstat_cls_discount'
+            'SUM(order_discount_value) AS slstat_cls_discount',
+            'SUM(order_credit_discount) AS slstat_cls_credit_discount'
         ]);
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_GCLASS, Order::TYPE_PACKGE]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
@@ -175,6 +178,7 @@ class SaleStat extends FatModel
             $data[$row['slstat_date']]['slstat_date'] = $row['slstat_date'];
             $data[$row['slstat_date']]['slstat_cls_sales'] = $row['slstat_cls_sales'] ?? 0;
             $data[$row['slstat_date']]['slstat_cls_discount'] = $row['slstat_cls_discount'] ?? 0;
+            $data[$row['slstat_date']]['slstat_cls_credit_discount'] = $row['slstat_cls_credit_discount'] ?? 0;
         }
         return $data;
     }

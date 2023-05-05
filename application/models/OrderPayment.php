@@ -115,10 +115,32 @@ class OrderPayment extends FatModel
             $db->rollbackTransaction();
             return false;
         }
+        if (!$this->sendUserPurchaseCredits()) {
+            $db->rollbackTransaction();
+            return false;
+        }
         $db->commitTransaction();
         return true;
     }
 
+    /**
+     * Send First Purchase Credits for referred users
+     * 
+     * @return bool
+     */
+    private function sendUserPurchaseCredits()
+    {
+        $userId = $this->order['order_user_id'];
+        if (User::getOrderCount($userId) == AppConstant::YES) {
+            $referral = new Refer($userId);
+            if (!$referral->giveCreditsToUsers(Refer::TYPE_PURCHASE)) {
+                $this->error = $referral->getError();
+                return false;
+            }
+        }
+        return true;
+    }
+    
     /**
      * Related Order Payments
      * 

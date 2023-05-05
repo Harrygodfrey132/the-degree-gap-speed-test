@@ -27,7 +27,7 @@ if ($page == 1) {
                 <div class="col-9">
                     <div class="msg-list align-items-center">
                         <div class="msg-list__left">
-                            <div class="avtar avtar--xsmall avtar--round" data-title="<?php echo CommonHelper::getFirstChar($threadName); ?>">
+                            <div class="avtar avtar--xsmall avtar--round avtar--group">
 
                                 <?php if ($type == Thread::PRIVATE) {
                                     echo '<img src="' . $threadImage . '" alt="' . $threadName . '" />';

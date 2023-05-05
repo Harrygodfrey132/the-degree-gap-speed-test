@@ -399,6 +399,10 @@ class UsersController extends AdminBaseController
         if (!$user->updateStatus($status)) {
             FatUtility::dieJsonError($user->getError());
         }
+        $referral = new Refer($userId);
+        if (!$referral->giveCreditsToUsers(Refer::TYPE_REGISTRATION)) {
+            FatUtility::dieJsonError($referral->getError());
+        }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
 

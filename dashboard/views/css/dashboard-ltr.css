@@ -2016,6 +2016,112 @@ iframe#st_gdpr_iframe {
     margin-right: 0;
     margin-left: 10px; } }
 
+.white-box {
+  background-color: var(--color-white);
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-1);
+  -webkit-box-shadow: var(--boxShadow-all);
+          box-shadow: var(--boxShadow-all);
+  min-height: 300px;
+  padding: var(--padding-10); }
+  @media (max-width: 576px) {
+    .white-box {
+      padding: var(--padding-5); } }
+
+.field-share {
+  width: 100%;
+  position: relative; }
+  .field-share .tagit {
+    min-height: 58px;
+    padding: 5px;
+    padding-right: 8rem; }
+    .field-share .tagit li {
+      margin: 4px; }
+  @media (min-width: 576px) {
+    .field-share input[type="submit"] {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      margin: 0; } }
+  @media (max-width: 576px) {
+    .field-share input[type="submit"] {
+      width: 100%;
+      display: block;
+      margin: 10px 0 0; } }
+
+.flex-elements {
+  width: 100%;
+  position: relative; }
+  @media (min-width: 991px) {
+    .flex-elements {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-wrap: wrap;
+          flex-wrap: wrap;
+      -webkit-box-pack: justify;
+          -ms-flex-pack: justify;
+              justify-content: space-between; }
+      .flex-elements__large {
+        -webkit-box-flex: 1;
+            -ms-flex: 1;
+                flex: 1; }
+      .flex-elements__small {
+        padding-left: 2rem; } }
+
+.field-copy {
+  width: 100%;
+  position: relative; }
+  .field-copy input[type="text"] {
+    height: 60px;
+    padding-right: 4rem;
+    border: none;
+    background-color: #f2f2f2; }
+    .field-copy input[type="text"]:focus {
+      -webkit-box-shadow: none;
+              box-shadow: none; }
+  .field-copy .btn {
+    position: absolute;
+    right: 10px;
+    top: 10px; }
+
+.social-sharing {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap; }
+  .social-sharing .btn {
+    height: 60px;
+    width: 60px;
+    margin-left: 0.6rem; }
+    .social-sharing .btn--whatsapp {
+      background-color: #10c353;
+      color: #fff; }
+    .social-sharing .btn--facebook {
+      background-color: #3b5998;
+      color: #fff; }
+    .social-sharing .btn--twitter {
+      background-color: #00acee;
+      color: #fff; }
+    .social-sharing .btn--wechat {
+      background-color: #42c143;
+      color: #fff; }
+    .social-sharing .btn--telegram {
+      background-color: #0087c9;
+      color: #fff; }
+    @media (max-width: 991px) {
+      .social-sharing .btn {
+        margin-left: 0;
+        margin-right: 0.5rem;
+        margin-top: 1rem;
+        -webkit-box-flex: 1;
+            -ms-flex: 1;
+                flex: 1; }
+        .social-sharing .btn:last-child {
+          margin-right: 0; } }
+
 .screen-chat {
   position: absolute;
   left: 0;

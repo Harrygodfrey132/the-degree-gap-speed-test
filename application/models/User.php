@@ -754,6 +754,22 @@ class User extends MyAppModel
         return true;
     }
 
+    public static function getOrderCount($userId)
+    {
+        $srch = new SearchBase(Order::DB_TBL);
+        $srch->addCondition('order_user_id', '=', $userId);
+        $srch->addDirectCondition('order_type != ' . Order::TYPE_WALLET);
+        $srch->addFld('count(*) as total');
+        $srch->doNotCalculateRecords();
+        $order = FatApp::getDb()->fetch($srch->getResultSet());
+        return FatUtility::int($order['total']);
+    }
+
+    public static function getCreditsBalance(int $userId)
+    {
+        return UserSetting::getSettings($userId, ['user_credit_balance'])['user_credit_balance'];
+    }
+
     public static function getPhoto(int $userId): string
     {
         return MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $userId, Afile::SIZE_LARGE], CONF_WEBROOT_FRONT_URL) . '?t=' . time();

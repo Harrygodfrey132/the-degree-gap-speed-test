@@ -11,6 +11,7 @@ $columnArr = [
     'slstat_date' => Label::getLabel('LBL_DATE'),
     'slstat_total_sales' => Label::getLabel('LBL_GROSS_SALES'),
     'slstat_discount' => Label::getLabel('LBL_DISCOUNT'),
+    'slstat_credit_discount' => Label::getLabel('LBL_CREDIT_DISCOUNT'),
     'slstat_net_sales' => Label::getLabel('LBL_NET_SALES'),
 ];
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
@@ -35,6 +36,7 @@ foreach ($records as $row) {
             case 'slstat_total_sales':
             case 'slstat_net_sales':
             case 'slstat_discount':
+            case 'slstat_credit_discount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             default:

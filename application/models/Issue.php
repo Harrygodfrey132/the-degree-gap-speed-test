@@ -439,7 +439,7 @@ class Issue extends MyAppModel
             $refundComment = Label::getLabel('LBL_{percent}_REFUND_ON_LESSON_{recordid}');
         }
         /* Refund to Student */
-        $price = ($issue['ordles_amount'] - $issue['ordles_discount']);
+        $price = ($issue['ordles_amount'] - $issue['ordles_discount'] - $issue['ordles_credit_discount']);
         $refund = FatUtility::float(($refundPercent / 100) * $price);
         $issue['ordles_refund'] = $refund;
         if (!$this->upadateRefundAmount($issue)) {
@@ -520,7 +520,7 @@ class Issue extends MyAppModel
      */
     private function updatePaidStatus(array $issue): bool
     {
-        $earnings = $issue['ordles_amount'] - ($issue['ordles_discount'] + $issue['ordles_refund'] + $issue['paymentAmount']);
+        $earnings = $issue['ordles_amount'] - ($issue['ordles_discount'] + $issue['ordles_refund'] + $issue['paymentAmount']  + $issue['ordles_credit_discount']);
         if ($issue['repiss_record_type'] == AppConstant::LESSON) {
             $lesson = new Lesson($issue['repiss_record_id'], 0, 0);
             $lesson->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
@@ -755,7 +755,7 @@ class Issue extends MyAppModel
         $srch->joinTable(Issue::DB_TBL, 'LEFT JOIN', 'repiss.repiss_record_id = ordles.ordles_id', 'repiss');
         $srch->addMultipleFields([
             'ordles.ordles_id', 'ordles.ordles_teacher_paid', 'ordles.ordles_order_id',
-            'ordles.ordles_teacher_id', 'ordles.ordles_amount', 'ordles.ordles_discount', 'ordles.ordles_commission'
+            'ordles.ordles_teacher_id', 'ordles.ordles_amount', 'ordles.ordles_discount', 'ordles.ordles_commission', 'ordles.ordles_credit_discount'
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::COMPLETED);
         $srch->addDirectCondition('DATE_ADD(ordles_lesson_endtime, INTERVAL ' . $hours . ' HOUR) < NOW()', 'AND');
@@ -786,7 +786,7 @@ class Issue extends MyAppModel
             $whr = ['smt' => 'ordles_id = ?', 'vals' => [$lesson['ordles_id']]];
             $record = new TableRecord(Lesson::DB_TBL);
             $record->setFldValue('ordles_teacher_paid', $teacherAmount);
-            $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $teacherAmount);
+            $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $teacherAmount + $lesson['ordles_credit_discount']);
             $record->setFldValue('ordles_earnings', FatUtility::float($earnings));
             $record->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
             if (!$record->update($whr)) {
@@ -823,7 +823,7 @@ class Issue extends MyAppModel
                 . ' repiss.repiss_reported_by = orders.order_user_id', 'repiss');
         $srch->addMultipleFields([
             'ordcls.ordcls_order_id', 'ordcls.ordcls_grpcls_id', 'ordcls.ordcls_id', 'ordcls.ordcls_discount',
-            'ordcls.ordcls_commission', 'grpcls.grpcls_teacher_id', 'ordcls.ordcls_amount', 'ordcls.ordcls_teacher_paid'
+            'ordcls.ordcls_commission', 'grpcls.grpcls_teacher_id', 'ordcls.ordcls_amount', 'ordcls.ordcls_teacher_paid', 'ordcls.ordcls_credit_discount'
         ]);
         $srch->addDirectCondition('DATE_ADD(grpcls.grpcls_end_datetime, INTERVAL ' . $hours . ' HOUR) < "' . date('Y-m-d H:i:s') . '"', 'AND');
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::COMPLETED);
@@ -855,7 +855,7 @@ class Issue extends MyAppModel
             $whr = ['smt' => 'ordcls_id = ?', 'vals' => [$class['ordcls_id']]];
             $record = new TableRecord(OrderClass::DB_TBL);
             $record->setFldValue('ordcls_teacher_paid', $teacherAmount);
-            $earnings = $class['ordcls_amount'] - ($class['ordcls_discount'] + $teacherAmount);
+            $earnings = $class['ordcls_amount'] - ($class['ordcls_discount'] + $teacherAmount + $class['ordcls_credit_discount']);
             $record->setFldValue('ordcls_earnings', FatUtility::float($earnings));
             if (!$record->update($whr)) {
                 $this->error = $record->getError();

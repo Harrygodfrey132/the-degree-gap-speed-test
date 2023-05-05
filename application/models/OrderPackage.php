@@ -112,7 +112,7 @@ class OrderPackage extends MyAppModel
         $srch->addMultipleFields([
             'grpcls.grpcls_id', 'order_id', 'order_user_id', 'ordpkg_package_id',
             'grpcls_start_datetime', 'grpcls_booked_seats', 'ordcls_amount', 'order_net_amount',
-            'ordcls_discount', 'grpcls.grpcls_title as package_name',
+            'ordcls_discount', 'ordcls_credit_discount', 'grpcls.grpcls_title as package_name',
             'teacher.user_id as teacher_id',
             'teacher.user_first_name as teacher_first_name',
             'teacher.user_last_name as teacher_last_name',
@@ -172,7 +172,7 @@ class OrderPackage extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
-        $singleClsRefundAmt = $package['ordcls_amount'] - $package['ordcls_discount'];
+        $singleClsRefundAmt = $package['ordcls_amount'] - $package['ordcls_discount'] - $package['ordcls_credit_discount'];
         $totalRefundAmt = $singleClsRefundAmt * count($orderClses);
         $totalRefundAmt = min($totalRefundAmt, $package['order_net_amount']);
         $record = new TableRecord(OrderClass::DB_TBL);

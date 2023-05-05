@@ -9,6 +9,7 @@ $arr_flds = [
     'ordles_tlang_name' => Label::getLabel('LBL_LANGUAGE'),
     'ordles_amount' => Label::getLabel('LBL_TOTAL'),
     'ordles_discount' => Label::getLabel('LBL_DISCOUNT'),
+    'ordles_credit_discount' => Label::getLabel('LBL_CREDIT_DISCOUNT'),
     'ordles_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
@@ -45,6 +46,7 @@ foreach ($orders as $row) {
                 break;
             case 'ordles_amount':
             case 'ordles_discount':
+            case 'ordles_credit_discount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'ordles_net_amount':

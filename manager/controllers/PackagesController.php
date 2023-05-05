@@ -50,7 +50,7 @@ class PackagesController extends AdminBaseController
         $srch->addMultipleFields([
             'learner.user_first_name as learner_first_name', 'order_id',
             'learner.user_last_name as learner_last_name', 'order_net_amount', 'ordpkg_id',
-            'ordpkg_amount', 'ordpkg_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
+            'ordpkg_amount', 'ordpkg_discount', 'ordpkg_credit_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
         ]);
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
@@ -82,7 +82,7 @@ class PackagesController extends AdminBaseController
         $srch->addMultipleFields([
             'learner.user_first_name as learner_first_name', 'order_id',
             'learner.user_last_name as learner_last_name', 'order_net_amount', 'ordpkg_package_id',
-            'ordpkg_amount', 'ordpkg_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
+            'ordpkg_amount', 'ordpkg_discount',  'ordpkg_credit_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
         ]);
         $srch->addCondition('ordpkg.ordpkg_id', '=', $ordpkgId);
         $srch->applyPrimaryConditions();

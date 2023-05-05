@@ -24,6 +24,7 @@ class Configurations extends FatModel
     const FORM_REMEMBER_ME_SECURITY = 11;
     const FORM_PWA_SETTINGS = 12;
     const FORM_DASHBOARD_COURSES = 13;
+    const FORM_REFERRAL_SETTINGS = 14;
     const MODERATE = 0;
     const HIGH = 1;
 
@@ -81,7 +82,7 @@ class Configurations extends FatModel
             Configurations::FORM_SEO_AND_GOOGLE_TAGS => Label::getLabel('MSG_SEO_&_TAG_MANAGER'),
             Configurations::FORM_MAINTAINANCE_AND_SSL => Label::getLabel('MSG_MAINTAINANCE_&_SSL'),
             Configurations::FORM_REMEMBER_ME_SECURITY => Label::getLabel('MSG_REMEMBER_ME'),
-            Configurations::FORM_PWA_SETTINGS => Label::getLabel('MSG_PWA_SETTINGS'),
+            Configurations::FORM_PWA_SETTINGS => Label::getLabel('MSG_PWA_SETTINGS'), Configurations::FORM_REFERRAL_SETTINGS => Label::getLabel('MSG_REFERRAL_SETTINGS'),
         ];
         if (!Course::isEnabled()) {
             unset($configurationArr[Configurations::FORM_DASHBOARD_COURSES]);

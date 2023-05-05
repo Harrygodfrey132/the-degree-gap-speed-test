@@ -15,7 +15,7 @@ if (empty($threads)) {
 
         <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?>">
             <div class="msg-list__left">
-                <div class="avtar avtar--xsmall avtar--round" data-title="<?php echo CommonHelper::getFirstChar($title); ?>">
+                <div class="avtar avtar--xsmall avtar--round avtar--group">
                     <?php
                     if ($row['thread_type'] == Thread::PRIVATE) {
                         echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $id, Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" alt="' . $title . '" />';

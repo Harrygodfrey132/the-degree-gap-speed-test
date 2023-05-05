@@ -537,6 +537,7 @@ class LessonSearch extends YocoachSearch
             'ordles.ordles_duration' => 'ordles_duration',
             'ordles.ordles_amount' => 'ordles_amount',
             'ordles.ordles_discount' => 'ordles_discount',
+            'ordles.ordles_credit_discount' => 'ordles_credit_discount',
             'ordles.ordles_refund' => 'ordles_refund',
             'ordles.ordles_teacher_paid' => 'ordles_teacher_paid',
             'ordles.ordles_status' => 'ordles_status',

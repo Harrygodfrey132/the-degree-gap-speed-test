@@ -140,7 +140,7 @@ class Cronjob
      */
     public function sendUnreadMsgsNotifications(): string
     {
-        $thread = new Thread();
+        $thread = new Thread(0);
         return $thread->sendUnreadMsgsNotifications();
     }
 

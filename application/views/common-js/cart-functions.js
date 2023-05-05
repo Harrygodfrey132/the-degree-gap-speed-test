@@ -174,6 +174,17 @@ var cart = {
             $.facebox(response);
         });
     },
+    applyCredits: function (cb) {
+        var status = cb.checked ? 1 : 0;
+        document.checkoutForm.apply_credits.value = status;
+        if (!$(document.checkoutForm).validate()) {
+            return;
+        }
+        fcom.process();
+        fcom.ajax(fcom.makeUrl("Cart", "applyOrRemoveCredits"), fcom.frmData(document.checkoutForm), function (response) {
+            $.facebox(response);
+        });
+    },
     toggleLanguage: function () {
         $('.select-slot-target-js').slideUp();
         $('.select-slot-trigger-js').removeClass('is-active');

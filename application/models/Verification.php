@@ -140,6 +140,11 @@ class Verification extends FatModel
             $this->error = $user->getError();
             return false;
         }
+        $referral = new Refer($token['usrver_user_id']);
+        if (!$referral->giveCreditsToUsers(Refer::TYPE_REGISTRATION)) {
+            $this->error = $referral->getError();
+            return false;
+        }
         return true;
     }
 

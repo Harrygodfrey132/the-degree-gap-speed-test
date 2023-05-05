@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <script>
-    <?php if (!empty($flashcardEnabled)) { ?>
+    <?php if (isset($flashcardEnabled) && $flashcardEnabled) { ?>
         const FLASHCARD_VIEW = '<?php echo Flashcard::VIEW_SHORT; ?>';
         const FLASHCARD_TYPE = '<?php echo Flashcard::TYPE_GCLASS; ?>';
         const FLASHCARD_TYPE_ID = '<?php echo $class['ordcls_id']; ?>';

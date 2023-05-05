@@ -9,6 +9,7 @@ $arr_flds = [
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
+    'order_credit_discount' => Label::getLabel('LBL_CREDIT_DISCOUNT'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
@@ -45,6 +46,7 @@ foreach ($subscriptions as $row) {
             case 'order_net_amount':
             case 'ordles_discount':
             case 'order_discount_value':
+            case 'order_credit_discount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'order_payment_status':

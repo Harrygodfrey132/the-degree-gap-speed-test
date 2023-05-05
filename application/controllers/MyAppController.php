@@ -121,6 +121,7 @@ class MyAppController extends FatController
     protected function setLoggedUser()
     {
         UserAuth::isUserLogged();
+        UserAuth::setReferal();
         $this->siteUserType = User::LEARNER;
         $userId = API_CALL ? AppToken::getUserId() : UserAuth::getLoggedUserId();
         $this->siteUser = User::getDetail($userId);

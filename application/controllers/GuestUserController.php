@@ -140,6 +140,10 @@ class GuestUserController extends MyAppController
         }
         $autoLogin = false;
         $user = User::getByEmail($post['user_email']);
+        $referral = new Refer($user['user_id']);
+        if (!$referral->setUpReferalCredits(Refer::TYPE_REGISTRATION, UserAuth::getReferal())) {
+            MyUtility::dieJsonError($referral->getError());
+        }
         $response = $auth->sendSignupEmails($user);
         if (!empty($response)) {
             MyUtility::dieJsonSuccess([
@@ -150,9 +154,9 @@ class GuestUserController extends MyAppController
         }
         $redirectUrl = MyUtility::makeFullUrl();
         if (
-                FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
-                FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO &&
-                FatApp::getConfig('CONF_AUTO_LOGIN_REGISTRATION') == AppConstant::YES
+            FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
+            FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO &&
+            FatApp::getConfig('CONF_AUTO_LOGIN_REGISTRATION') == AppConstant::YES
         ) {
             $auth = new UserAuth();
             if (!$auth->login($post['user_email'], $post['user_password'], MyUtility::getUserIp())) {
@@ -768,12 +772,12 @@ class GuestUserController extends MyAppController
         $redirectUri = MyUtility::generateFullUrl('GuestUser', 'appleLogin', array(), '', false);
         $_SESSION['appleSignIn']['state'] = bin2hex(random_bytes(5));
         return 'https://appleid.apple.com/auth/authorize?' . http_build_query([
-                    'response_type' => 'code id_token',
-                    'response_mode' => 'form_post',
-                    'client_id' => $client_id,
-                    'redirect_uri' => $redirectUri,
-                    'state' => $_SESSION['appleSignIn']['state'],
-                    'scope' => 'name email',
+            'response_type' => 'code id_token',
+            'response_mode' => 'form_post',
+            'client_id' => $client_id,
+            'redirect_uri' => $redirectUri,
+            'state' => $_SESSION['appleSignIn']['state'],
+            'scope' => 'name email',
         ]);
     }
 

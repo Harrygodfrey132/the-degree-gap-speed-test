@@ -140,6 +140,16 @@
                     <span><?php echo Label::getLabel('LBL_Gift_Cards'); ?></span>
                 </a>
             </li>
+            <?php if (!FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') == AppConstant::NO) { ?>
+                <li class="menu__item <?php echo ($controllerName == "Refer") ? 'is-active' : ''; ?>">
+                    <a href="<?php echo MyUtility::makeUrl('refer'); ?>">
+                        <svg class="icon icon--gifts-cards margin-right-2">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#giftcards'; ?>"></use>
+                        </svg>
+                        <span><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?></span>
+                    </a>
+                </li>
+            <?php } ?>
             <li class="menu__item">
                 <a href="<?php echo MyUtility::makeUrl('Teachers', '', [], CONF_WEBROOT_FRONT_URL); ?>" target="_blank">
                     <svg class="icon icon--small icon--user-search margin-right-4">

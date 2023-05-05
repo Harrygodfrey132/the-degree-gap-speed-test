@@ -12,6 +12,7 @@ $pmethod = array_column($pmethods, 'pmethod_code', 'pmethod_id');
             <th><?php echo $orderIdLabel = Label::getLabel('LBL_ORDER_ID'); ?></th>
             <th><?php echo $orderTypeLabel = Label::getLabel('LBL_TYPE'); ?></th>
             <th><?php echo $orderItemsLabel = Label::getLabel('LBL_ITEMS'); ?></th>
+            <th><?php echo $totalCreditDiscountLabel = Label::getLabel('LBL_CREDIT_DISCOUNT'); ?></th>
             <th><?php echo $netAmountLabel = Label::getLabel('LBL_NET_AMOUNT'); ?></th>
             <th><?php echo $paymentStatusLabel = Label::getLabel('LBL_PAYMENT'); ?></th>
             <th><?php echo $statusLabel = Label::getLabel('LBL_STATUS'); ?></th>
@@ -44,6 +45,14 @@ $pmethod = array_column($pmethods, 'pmethod_code', 'pmethod_id');
                         <div class="flex-cell__label"> <?php echo $orderItemsLabel; ?> </div>
                         <div class="flex-cell__content">
                             <div style="max-width: 250px;"><?php echo $order['order_item_count']; ?></div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="flex-cell">
+                        <div class="flex-cell__label"><?php echo $totalCreditDiscountLabel; ?></div>
+                        <div class="flex-cell__content">
+                            <div style="max-width: 250px;"><?php echo MyUtility::formatMoney($order['order_credit_discount_value']); ?></div>
                         </div>
                     </div>
                 </td>
@@ -95,7 +104,7 @@ $pmethod = array_column($pmethods, 'pmethod_code', 'pmethod_id');
                             <div class="actions-group">
                                 <a href="javascript:view('<?php echo $order['order_id']; ?>', '<?php echo $order['order_type']; ?>');" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                     <svg class="icon icon--cancel icon--small">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#list'; ?>"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#list'; ?>"></use>
                                     </svg>
                                 </a>
                             </div>

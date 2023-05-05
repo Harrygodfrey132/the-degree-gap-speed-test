@@ -282,6 +282,24 @@ class CartController extends LoggedUserController
     }
 
     /**
+     * Apply Credits discount
+     */
+    public function applyOrRemoveCredits()
+    {
+        $orderType = FatApp::getPostedData('order_type', FatUtility::VAR_INT, 0);
+        $creditDiscountStatus = FatApp::getPostedData('apply_credits', FatUtility::VAR_INT, 0);
+        if (empty($orderType)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $cart = new Cart($this->siteUserId, $this->siteLangId);
+        if (!$cart->updateCreditDiscount($creditDiscountStatus)) {
+            MyUtility::dieJsonError($cart->getError());
+        }
+
+        $this->paymentSummary($orderType);
+    }
+
+    /**
      * Render Payment Summary
      * 
      * @param $orderType
@@ -297,7 +315,8 @@ class CartController extends LoggedUserController
             MyUtility::dieJsonError($cart->getError());
         }
         $couponCode = $cart->getCoupon()['coupon_code'] ?? '';
-        $checkoutFormData = ['order_type' => $orderType, 'coupon_code' => $couponCode];
+        $applyCredits = $cart->getCreditsAppliedStatus();
+        $checkoutFormData = ['order_type' => $orderType, 'coupon_code' => $couponCode, 'apply_credits' => $applyCredits];
         $pmethodId = FatApp::getPostedData('order_pmethod_id', FatUtility::VAR_STRING, '');
         if (!empty($pmethodId)) {
             $checkoutFormData['order_pmethod_id'] = $pmethodId;
@@ -312,9 +331,12 @@ class CartController extends LoggedUserController
             'cartTotal' => $cart->getTotal(),
             'cartDiscount' => $cart->getDiscount(),
             'appliedCoupon' => $cart->getCoupon(),
+            'appliedCredits' => $applyCredits,
+            'cartCreditDiscount' => $cart->getCreditDiscount(),
             'availableCoupons' => $coupon->getCouponList(),
             'currencyData' => MyUtility::getSystemCurrency(),
             'walletBalance' => User::getWalletBalance($this->siteUserId),
+            'creditBalance' => User::getCreditsBalance($this->siteUserId),
             'walletPayId' => PaymentMethod::getByCode(WalletPay::KEY)['pmethod_id'],
             'stepCompleted' => [1, 2, 3],
             'stepProcessing' => [4],
@@ -332,6 +354,12 @@ class CartController extends LoggedUserController
         if ($cart->getCount() < 1) {
             MyUtility::dieJsonError(Label::getLabel('LBL_CART_IS_EMPTY'));
         }
+        $cartNetAmount = $cart->getTotal() - $cart->getDiscount();
+        $cartCreditDiscount = $cart->getCreditDiscount();
+        if ($cartNetAmount <= $cartCreditDiscount) {
+            $cartCreditDiscount = $cartNetAmount;
+        }
+        $cartNetAmount = $cartNetAmount - $cartCreditDiscount;
         $frm = $cart->getCheckoutForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
@@ -340,6 +368,7 @@ class CartController extends LoggedUserController
         if (!$order->addItems($post['order_type'], $cart->getItems())) {
             MyUtility::dieJsonError($order->getError());
         }
+        $order->setCreditDiscount($cartCreditDiscount);
         if (!$order->applyCoupon($cart->getCoupon())) {
             MyUtility::dieJsonError($order->getError());
         }

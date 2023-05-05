@@ -606,7 +606,7 @@ class Lesson extends MyAppModel
         $srch->addCondition('order_status', '=', Order::STATUS_COMPLETED);
         $srch->addCondition('ordles_status', 'IN', [static::UNSCHEDULED, static::SCHEDULED]);
         $srch->addMultipleFields([
-            'ordles.ordles_lesson_starttime', 'ordles.ordles_amount', 'order_discount_value', 'order_net_amount', 'ordles_discount',
+            'ordles.ordles_lesson_starttime', 'ordles.ordles_amount', 'order_discount_value', 'order_net_amount', 'ordles_discount', 'ordles_credit_discount',
             'ordles.ordles_order_id', 'ordles.ordles_id', 'ordles.ordles_tlang_id', 'order_item_count',
             'ordles.ordles_lesson_endtime', 'ordles.ordles_teacher_id', 'ordles.ordles_teacher_id as teacher_id', 'order_total_amount',
             'teacher.user_first_name as teacher_first_name', 'teacher.user_last_name as teacher_last_name',
@@ -1161,7 +1161,7 @@ class Lesson extends MyAppModel
      */
     private function refundToLearner(array $lesson, float $refundPercent): bool
     {
-        $price = $lesson['ordles_amount'] - $lesson['ordles_discount'];
+        $price = $lesson['ordles_amount'] - $lesson['ordles_discount']  - $lesson['ordles_credit_discount'];
         $refund = FatUtility::float(($refundPercent / 100) * $price);
         $earnings = FatUtility::float($price - $refund);
         $this->setFldValue('ordles_refund', $refund);
