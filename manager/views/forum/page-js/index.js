@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmForumQuestSearch);
+    search(document.srchForm);
 });
 (function () {
     var active = 1;
@@ -13,18 +13,18 @@ $(document).ready(function () {
     };
 
     reloadList = function () {
-        search(document.frmForumQuestSearch);
+        search(document.srchForm);
     };
 
     goToSearchPage = function (pageno) {
-        var frm = document.frmQuesSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
 
     clearSearch = function () {
-        document.frmForumQuestSearch.reset();
-        search(document.frmForumQuestSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
 
 

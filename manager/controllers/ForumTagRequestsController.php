@@ -34,22 +34,18 @@ class ForumTagRequestsController extends AdminBaseController
         $srch = new ForumTagRequestSearch();
         $srch->joinWithUserTable();
         $srch->addMultipleFields([
-            'ftagreq_id',
-            'ftagreq_language_id',
-            'ftagreq_name',
-            'ftagreq_status',
-            'user_first_name',
-            'user_last_name',
+            'ftagreq_id', 'ftagreq_language_id', 'ftagreq_name',
+            'ftagreq_status', 'user_first_name', 'user_last_name'
         ]);
         $srch->addOrder('ftagreq_status', 'ASC');
         $srch->addOrder('ftagreq_id', 'DESC');
         if (!empty($post['keyword'])) {
             $srch->addCondition('ftagreq_name', 'like', '%' . $post['keyword'] . '%');
         }
-        if (0 < $post['lang_id']) {
+        if ($post['lang_id'] != '') {
             $srch->addCondition('ftagreq_language_id', '=', $post['lang_id']);
         }
-        if (-1 < $post['req_status']) {
+        if ($post['req_status'] != '') {
             $srch->addCondition('ftagreq_status', '=', $post['req_status']);
         }
         if (1 > $post['pageno']) {
@@ -58,6 +54,9 @@ class ForumTagRequestsController extends AdminBaseController
         $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->sets([
             "arrListing" => FatApp::getDb()->fetchAll($srch->getResultSet()),
             "languages" => Language::getAllNames(),
@@ -168,7 +167,7 @@ class ForumTagRequestsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('srchFrmftagreq');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '');
         $languages = Language::getAllNames();
         $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', $languages, '', [], Label::getLabel('LBL_SELECT'));

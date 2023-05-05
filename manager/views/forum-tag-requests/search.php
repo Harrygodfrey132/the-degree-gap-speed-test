@@ -80,6 +80,6 @@ if (count($arrListing) == 0) {
 }
 echo $tbl->getHtml();
 
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmftagreqPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => ceil($recordCount / $post['pagesize']), 'pageSize' => $post['pagesize'], 'page' => $post['pageno'], 'recordCount' => $recordCount];
 echo $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

@@ -34,7 +34,7 @@ class BlogComment extends MyAppModel
      */
     public static function getSearchObject(int $langId): SearchBase
     {
-        $srch = new SearchBase(static::DB_TBL);
+        $srch = new SearchBased(static::DB_TBL);
         $srch->joinTable(BlogPost::DB_TBL, 'left outer join', 'bpcomment_post_id = post_id');
         $srch->joinTable(BlogPost::DB_LANG_TBL, 'left outer join', 'post_id = postlang_post_id and postlang_lang_id = ' . $langId);
         $srch->addCondition('bpcomment_deleted', '=', AppConstant::NO);

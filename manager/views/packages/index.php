@@ -19,24 +19,29 @@ $srchFrm->getField('btn_reset')->addFieldtagAttribute('onclick', 'clearSearch();
                             <h5> <?php echo Label::getLabel('LBL_PACKAGE_ORDERS'); ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                            </div>
+                        </div>
                     </div>
-                </div> 
+                </div>
                 <section class="section searchform_filter">
                     <div class="sectionhead">
                         <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
                     </div>
                     <div class="sectionbody space togglewrap" style="display:none;">
-                        <?php echo $srchFrm->getFormHtml(); ?>    
-                    </div>
-                </section> 		
-                <section class="section">
-                    <div class="sectionbody">
-                        <div class="tablewrap" >
-                            <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?>             </div>
-                        </div> 
+                        <?php echo $srchFrm->getFormHtml(); ?>
                     </div>
                 </section>
-            </div>		
+                <section class="section">
+                    <div class="sectionbody">
+                        <div class="tablewrap">
+                            <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?> </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
         </div>
     </div>
 </div>

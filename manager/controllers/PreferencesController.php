@@ -46,7 +46,7 @@ class PreferencesController extends AdminBaseController
     {
         $searchForm = $this->getSearchForm();
         $post = $searchForm->getFormDataFromArray(FatApp::getPostedData());
-        $srch = new SearchBase(Preference::DB_TBL, 'prefer');
+        $srch = new SearchBased(Preference::DB_TBL, 'prefer');
         $srch->joinTable(Preference::DB_TBL_LANG, 'LEFT JOIN', 'preferlang.preferlang_prefer_id = prefer.prefer_id AND preferlang.preferlang_lang_id = ' . $this->siteLangId, 'preferlang');
         if (!empty($post['keyword'])) {
             $cond = $srch->addCondition('prefer_identifier', 'like', '%' . $post['keyword'] . '%');
@@ -58,6 +58,9 @@ class PreferencesController extends AdminBaseController
         $srch->addOrder('prefer_order', 'asc');
         $srch->doNotLimitRecords();
         $srch->doNotCalculateRecords();
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->sets([
             'arrListing' => FatApp::getDb()->fetchAll($srch->getResultSet()),
             'canEdit' => $this->objPrivilege->canEditPreferences(true),
@@ -73,7 +76,7 @@ class PreferencesController extends AdminBaseController
      */
     private function getSearchForm($type = 0): Form
     {
-        $frm = new Form('frmPreferenceSearch');
+        $frm = new Form('srchForm');
         $f1 = $frm->addTextBox(Label::getLabel('LBL_Preference_Identifier'), 'keyword', '');
         $f1 = $frm->addHiddenField('', 'type', $type);
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));

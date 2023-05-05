@@ -1,10 +1,10 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmReqSearch);
+    search(document.srchForm);
 });
 (function () {
     goToSearchPage = function (page) {
-        var frm = document.frmReqSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         search(frm);
     };
@@ -24,13 +24,13 @@ $(document).ready(function () {
         var data = 'id=' + id + '&status=' + status;
         if (confirm(langLbl.DoYouWantTo + ' ' + statusName + ' ' + langLbl.theRequest)) {
             fcom.updateWithAjax(fcom.makeUrl('WithdrawRequests', 'updateStatus'), data, function (t) {
-                document.frmReqSearch.page.value = document.frmReqSearchPaging.page.value;
-                search(document.frmReqSearch);
+                document.srchForm.page.value = document.srchFormPaging.page.value;
+                search(document.srchForm);
             });
         }
     };
     clearSearch = function () {
-        document.frmReqSearch.reset();
-        searchRequest(document.frmReqSearch);
+        document.srchForm.reset();
+        searchRequest(document.srchForm);
     };
 })();

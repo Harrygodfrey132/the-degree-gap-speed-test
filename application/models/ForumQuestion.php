@@ -47,14 +47,15 @@ class ForumQuestion extends MyAppModel
      *
      * return type array
      */
-    public static function getQuestionStatusArray(): array
+    public static function getQuestionStatusArray(int $key = null)
     {
-        return [
+        $arr = [
             static::FORUM_QUE_DRAFT => Label::getLabel('LBL_Drafted'),
             static::FORUM_QUE_PUBLISHED => Label::getLabel('LBL_Published'),
             static::FORUM_QUE_RESOLVED => Label::getLabel('LBL_Resolved'),
             static::FORUM_QUE_SPAMMED => Label::getLabel('LBL_Spammed'),
         ];
+        return AppConstant::returArrValue($arr, $key);
     }
 
     /**
@@ -75,13 +76,14 @@ class ForumQuestion extends MyAppModel
      *
      * return type array
      */
-    public static function getReportStatusArray(): array
+    public static function getReportStatusArray(int $key = null)
     {
-        return [
+        $arr = [
             static::QUEST_REPORTED_PENDING => Label::getLabel('LBL_Pending'),
             static::QUEST_REPORTED_ACCEPTED => Label::getLabel('LBL_Accepted'),
             static::QUEST_REPORTED_CANCELLED => Label::getLabel('LBL_Cancelled')
         ];
+        return AppConstant::returArrValue($arr, $key);
     }
 
     /**

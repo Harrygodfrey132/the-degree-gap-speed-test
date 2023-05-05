@@ -29,7 +29,7 @@ class AdminUsers extends MyAppModel
      */
     public static function getSearchObject(bool $isActive = true):SearchBase
     {
-        $srch = new SearchBase(static::DB_TBL);
+        $srch = new SearchBased(static::DB_TBL);
         if ($isActive == true) {
             $srch->addCondition('admin_active', '=', 1);
         }

@@ -1,6 +1,6 @@
 /* global fcom */
 $(document).ready(function () {
-    search(document.frmRatingReviewSearch);
+    search(document.srchForm);
     $("input[name='ratrev_user']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('Users', 'AutoCompleteJson'),
@@ -50,7 +50,7 @@ $(document).ready(function () {
 });
 (function () {
     goToSearchPage = function (pageno) {
-        var frm = document.frmRatingReviewSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
@@ -69,18 +69,18 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('RatingReviews', 'setup'), fcom.frmData(form), function (res) {
-            search(document.frmRatingReviewSearchPaging);
+            search(document.srchFormPaging);
             $.facebox.close();
         });
     };
     clearSearch = function () {
-        document.frmRatingReviewSearch.reset();
-        if (document.frmRatingReviewSearch.ratrev_user_id) {
-            document.frmRatingReviewSearch.ratrev_user_id.value = '';
+        document.srchForm.reset();
+        if (document.srchForm.ratrev_user_id) {
+            document.srchForm.ratrev_user_id.value = '';
         }
-        if (document.frmRatingReviewSearch.ratrev_teacher_id) {
-            document.frmRatingReviewSearch.ratrev_teacher_id.value = '';
+        if (document.srchForm.ratrev_teacher_id) {
+            document.srchForm.ratrev_teacher_id.value = '';
         }
-        search(document.frmRatingReviewSearch);
+        search(document.srchForm);
     };
 })();

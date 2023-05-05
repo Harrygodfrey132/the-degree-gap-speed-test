@@ -40,7 +40,7 @@ class ClassLanguagesController extends AdminBaseController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        $srch = new SearchBase(Order::DB_TBL, 'orders');
+        $srch = new SearchBased(Order::DB_TBL, 'orders');
         $srch->joinTable(OrderClass::DB_TBL, 'INNER JOIN', 'ordcls.ordcls_order_id = orders.order_id', 'ordcls');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
         $srch->joinTable(TeachLanguage::DB_TBL, 'INNER JOIN', 'tlang.tlang_id = grpcls.grpcls_tlang_id', 'tlang');
@@ -70,6 +70,9 @@ class ClassLanguagesController extends AdminBaseController
         $srch->setPageSize($post['pagesize']);
         $srch->addGroupBy('grpcls_tlang_id');
         $srch->addOrder('totalsold', 'DESC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('postedData', $post);
         $this->set("records", $records);
@@ -86,7 +89,7 @@ class ClassLanguagesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmClassLanguages');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'grpcls_tlang', '', ['id' => 'grpcls_tlang', 'autocomplete' => 'off']);
         $frm->addHiddenField('', 'grpcls_tlang_id', '', ['id' => 'grpcls_tlang_id', 'autocomplete' => 'off']);
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'order_addedon_from', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);

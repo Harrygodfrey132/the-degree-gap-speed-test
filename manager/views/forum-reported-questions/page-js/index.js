@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmReportedQueSearch);
+    search(document.srchForm);
 });
 (function () {
     var dv = '#listing';
@@ -11,14 +11,14 @@ $(document).ready(function () {
     };
 
     goToSearchPage = function (pageno) {
-        var frm = document.frmReportQueSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
 
     clearSearch = function () {
-        document.frmReportedQueSearch.reset();
-        search(document.frmReportedQueSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
 
     view = function (reportId) {
@@ -39,7 +39,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('ForumReportedQuestions', 'setupAction'), fcom.frmData(frm), function (res) {
             $.facebox.close();
-            search(document.frmReportQueSearchPaging);
+            search(document.srchFormPaging);
         });
     };
 

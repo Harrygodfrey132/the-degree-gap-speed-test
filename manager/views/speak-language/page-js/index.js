@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmSpokenLanguageSearch);
+    search(document.srchForm);
 });
 (function () {
     var active = 1;
@@ -21,7 +21,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('SpeakLanguage', 'setup'), fcom.frmData(frm), function (res) {
-            search(document.frmSpokenLanguageSearch);
+            search(document.srchForm);
             let element = $('.tabs_nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
@@ -41,7 +41,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('SpeakLanguage', 'langSetup'), fcom.frmData(frm), function (res) {
-            search(document.frmSpokenLanguageSearch);
+            search(document.srchForm);
             let element = $('.tabs_nav a.active').parent().next('li');
             if (element.length > 0) {
                 if (!element.find('a').hasClass('media-js')) {
@@ -61,7 +61,7 @@ $(document).ready(function () {
         }
         var data = 'sLangId=' + id;
         fcom.updateWithAjax(fcom.makeUrl('SpeakLanguage', 'deleteRecord'), data, function (res) {
-            search(document.frmSpokenLanguageSearch);
+            search(document.srchForm);
         });
     };
     activeStatus = function (obj) {
@@ -92,8 +92,8 @@ $(document).ready(function () {
     };
 
     clearSearch = function () {
-        document.frmSpeakLanguageSearch.reset();
-        search(document.frmSpeakLanguageSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
     mediaForm = function (sLangId) {
         fcom.ajax(fcom.makeUrl('SpeakLanguage', 'mediaForm', [sLangId]), '', function (response) {
@@ -120,7 +120,7 @@ $(document).ready(function () {
         $.loader.show();
         fcom.ajaxMultipart(fcom.makeUrl('SpeakLanguage', 'uploadFile', [slanguageId]), formData, function (res) {
             $.loader.hide();
-            search(document.frmSpokenLanguageSearch);
+            search(document.srchForm);
             mediaForm(slanguageId);
         }, { fOutMode: 'json' });
     }

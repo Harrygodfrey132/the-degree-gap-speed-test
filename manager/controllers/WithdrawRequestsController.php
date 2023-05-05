@@ -40,13 +40,12 @@ class WithdrawRequestsController extends AdminBaseController
         if (!$post = $searchForm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($searchForm->getValidationErrors()));
         }
-        $currency = MyUtility::getSystemCurrency();
-        $srch = new SearchBase(WithdrawRequest::DB_TBL, 'withdrawal');
+        $srch = new SearchBased(WithdrawRequest::DB_TBL, 'withdrawal');
         $srch->joinTable(User::DB_TBL, 'LEFT JOIN', 'withdrawal.withdrawal_user_id = tu.user_id', 'tu');
         $srch->joinTable(PaymentMethod::DB_TBL, 'INNER JOIN', 'pm.pmethod_id = withdrawal.withdrawal_payment_method_id', 'pm');
         $srch->addOrder('withdrawal_id', 'DESC');
         $srch->addMultipleFields([
-            'withdrawal.*', 'user_first_name', 'user_last_name', 'user_is_teacher','user_deleted',
+            'withdrawal.*', 'user_first_name', 'user_last_name', 'user_is_teacher', 'user_deleted',
             'user_email', 'user_username', 'pmethod_code', 'pmethod_fees', 'withdrawal_status'
         ]);
         if (isset($post['keyword']) && $post['keyword'] != '') {
@@ -79,6 +78,9 @@ class WithdrawRequestsController extends AdminBaseController
         }
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($records as $key => $record) {
             $record['txnfee'] = json_decode($record['pmethod_fees'], 1);
@@ -150,7 +152,7 @@ class WithdrawRequestsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmReqSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
         $fld = $frm->addIntegerField(Label::getLabel('LBL_MIN_PRICE'), 'minprice');
         $fld->requirements()->setFloatPositive(true);
@@ -160,7 +162,7 @@ class WithdrawRequestsController extends AdminBaseController
         $fld->requirements()->setFloatPositive(true);
         $fld->requirements()->setRequired(false);
         $fld->requirements()->setRange(1, 9999999999);
-        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', ['-1' => Label::getLabel('LBL_DOES_NOT_MATTER')] + WithdrawRequest::getStatuses(), '', [], '');
+        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', WithdrawRequest::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly', 'class' => 'field--calender']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_to', '', ['readonly' => 'readonly', 'class' => 'field--calender']);
         $frm->addHiddenField('', 'withdrawal_id', '');

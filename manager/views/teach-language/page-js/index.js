@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmTeachLanguageSearch);
+    search(document.srchForm);
 });
 (function () {
     var active = 1;
@@ -12,8 +12,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmTeachLanguageSearch.reset();
-        search(document.frmTeachLanguageSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('TeachLanguage', 'form', [id]), '', function (response) {
@@ -30,7 +30,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'setup'), fcom.frmData(frm), function (res) {
-            search(document.frmTeachLanguageSearch);
+            search(document.srchForm);
             let element = $('.tabs_nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
@@ -45,7 +45,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'langSetup'), fcom.frmData(frm), function (res) {
-            search(document.frmTeachLanguageSearch);
+            search(document.srchForm);
             let element = $('.tabs_nav a.active').parent().next('li');
             if (element.length > 0) {
                 if (!element.find('a').hasClass('media-js')) {
@@ -65,7 +65,7 @@ $(document).ready(function () {
         }
         var data = 'tLangId=' + id;
         fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'deleteRecord'), data, function (res) {
-            search(document.frmTeachLanguageSearch);
+            search(document.srchForm);
         });
     };
     activeStatus = function (obj) {

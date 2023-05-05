@@ -3,8 +3,8 @@
 
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
-    'faq_identifier' => Label::getLabel('LBL_Faq_Identifier'),
     'faq_title' => Label::getLabel('LBL_Faq_Title'),
+    'faqcat_name' => Label::getLabel('LBL_Category'),
     'faq_active' => Label::getLabel('LBL_Status'),
 ];
 if ($canEdit) {
@@ -73,7 +73,7 @@ if (count($arr_listing) == 0) {
 }
 echo $tbl->getHtml();
 $post['page'] = $page;
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmFaqearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
 ?>

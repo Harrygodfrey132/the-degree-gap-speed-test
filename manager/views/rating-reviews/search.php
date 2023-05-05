@@ -48,6 +48,6 @@ if (count($reviews) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($fields)], Label::getLabel('LBL_No_Records_Found'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmRatingReviewSearchPaging']);
+echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => $pageCount, 'page' => $postedData['pageno'], 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

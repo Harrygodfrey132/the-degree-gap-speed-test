@@ -56,6 +56,9 @@ class BlogPostsController extends AdminBaseController
         $srch->addGroupby('post_id');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("canEdit", $this->objPrivilege->canEditBlogPosts(true));
         $this->set("arr_listing", $records);
@@ -522,7 +525,7 @@ class BlogPostsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSearch', ['id' => 'frmSearch']);
+        $frm = new Form('srchForm', ['id' => 'srchForm']);
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['class' => 'search-input']);
         $frm->addSelectBox(Label::getLabel('LBL_Post_Status'), 'post_published', BlogPost::getStatuses(), '', ['class' => 'small'], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'page', 1);

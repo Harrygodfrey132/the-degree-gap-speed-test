@@ -32,6 +32,9 @@ class AdminUsersController extends AdminBaseController
     public function search()
     {
         $srch = AdminUsers::getSearchObject(false);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => FatApp::getPostedData(), 'srch' => $srch];
+        }
         $this->sets([
             'arr_listing' => FatApp::getDb()->fetchAll($srch->getResultSet()),
             'canEdit' => $this->objPrivilege->canEditAdminUsers(true),

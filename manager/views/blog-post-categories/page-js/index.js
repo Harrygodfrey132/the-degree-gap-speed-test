@@ -1,24 +1,24 @@
 
 /* global fcom, langLbl */
 $(document).ready(function () {
-    searchBlogPostCategories(document.frmSearch);
+    searchBlogPostCategories(document.srchForm);
 });
 (function () {
     var active = 1;
     var inActive = 0;
     goToSearchPage = function (page) {
-        var frm = document.frmCatSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchBlogPostCategories(frm);
     }
     reloadList = function () {
-        searchBlogPostCategories(document.frmCatSearchPaging);
+        searchBlogPostCategories(document.srchFormPaging);
     }
     addCategoryForm = function (id) {
         categoryForm(id);
     };
     categoryForm = function (id) {
-        var frm = document.frmCatSearchPaging;
+        var frm = document.srchFormPaging;
         var parent = $(frm.bpcategory_parent).val();
         if (typeof parent == undefined || parent == null) {
             parent = 0;
@@ -64,7 +64,7 @@ $(document).ready(function () {
         });
     };
     subcat_list = function (parent) {
-        var frm = document.frmCatSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.bpcategory_parent).val(parent);
         reloadList();
     };
@@ -82,8 +82,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        searchBlogPostCategories(document.frmSearch);
+        document.srchForm.reset();
+        searchBlogPostCategories(document.srchForm);
     };
     activeStatus = function (obj) {
         if (!confirm(langLbl.confirmUpdateStatus)) {

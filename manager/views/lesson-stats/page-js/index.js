@@ -1,7 +1,7 @@
 /* global fcom */
 
 $(document).ready(function () {
-    search(document.frmLessonStatus);
+    search(document.srchForm);
     $('input[name="user"]').autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('Users', 'AutoCompleteJson'),
@@ -30,12 +30,12 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmLessonStatus.user_id.value = '';
-        document.frmLessonStatus.reset();
-        search(document.frmLessonStatus);
+        document.srchForm.user_id.value = '';
+        document.srchForm.reset();
+        search(document.srchForm);
     };
     goToSearchPage = function (pageno) {
-        var frm = document.logPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
@@ -45,7 +45,7 @@ $(document).ready(function () {
         getLogData(fcom.frmData(frm));
     };
     viewLogs = function (userId, reportType, pageno) {
-        let data = fcom.frmData(document.logPaging);
+        let data = fcom.frmData(document.srchFormPaging);
         data += '&user_id=' + userId + "&reportType=" + reportType + '&pageno=' + pageno;
         getLogData(data);
     };
@@ -55,7 +55,7 @@ $(document).ready(function () {
         });
     };
     exportReport = function () {
-        document.viewLogPaging.action = fcom.makeUrl('LessonStats', 'export');
+        document.viewLogPaging.action = fcom.makeUrl('LessonStats', 'exportReport');
         document.viewLogPaging.method = "post";
         document.viewLogPaging.submit();
     };

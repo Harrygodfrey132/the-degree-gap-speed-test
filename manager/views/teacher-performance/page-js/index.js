@@ -1,6 +1,6 @@
 /* global fcom, SITE_ROOT_URL */
 $(document).ready(function () {
-    search(document.frmTeacherPerformance);
+    search(document.srchForm);
     $("input[name='keyword']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('Users', 'AutoCompleteJson'),
@@ -29,12 +29,12 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmTeacherPerformance.reset();
-        document.frmTeacherPerformance.user_id.value = '';
-        search(document.frmTeacherPerformance);
+        document.srchForm.reset();
+        document.srchForm.user_id.value = '';
+        search(document.srchForm);
     };
     goToSearchPage = function (pageno) {
-        var frm = document.frmTeacherPerformancePaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };

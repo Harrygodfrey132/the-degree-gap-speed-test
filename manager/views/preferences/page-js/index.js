@@ -1,11 +1,11 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmPreferenceSearch);
+    search(document.srchForm);
 });
 (function () {
     var dv = '#listing';
     goToSearchPage = function (page) {
-        var frm = document.frmPreferenceSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         search(frm);
     }
@@ -24,7 +24,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Preferences', 'setup'), fcom.frmData(frm), function (res) {
-            search(document.frmPreferenceSearch);
+            search(document.srchForm);
             let element = $('.tabs_nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
@@ -44,7 +44,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Preferences', 'langSetup'), fcom.frmData(frm), function (res) {
-            search(document.frmPreferenceSearch);
+            search(document.srchForm);
             let element = $('.tabs_nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
@@ -60,11 +60,11 @@ $(document).ready(function () {
         }
         var data = 'preferenceId=' + id;
         fcom.updateWithAjax(fcom.makeUrl('Preferences', 'deleteRecord'), data, function (res) {
-            search(document.frmPreferenceSearch);
+            search(document.srchForm);
         });
     };
     clearSearch = function () {
-        document.frmPreferenceSearch.reset();
-        search(document.frmPreferenceSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
 })();

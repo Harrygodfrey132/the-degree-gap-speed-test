@@ -5,9 +5,9 @@
     </div>
 </div>
 <div class='page'>
-    
+
     <div class='fixed_container'>
-        
+
         <div class="row">
             <div class="space">
                 <div class="page__title">
@@ -17,13 +17,14 @@
                             <h5><?php echo Label::getLabel('LBL_MANAGE_PREFERENCES'); ?> > <?php echo Preference::getPreferenceTypeArr()[$type]; ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
-                        <?php if ($canEdit) { ?>
-                            <div class="col-lg-auto">
-                                <div class="buttons-group">
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <?php if ($canEdit) { ?>
                                     <a href="javascript:void(0);" onclick="preferenceForm(0, '<?php echo $type; ?>');" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
-                                </div>
+                                <?php } ?>
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
                             </div>
-                        <?php } ?>
+                        </div>
                     </div>
                 </div>
             </div>

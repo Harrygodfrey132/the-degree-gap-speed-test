@@ -10,6 +10,11 @@
                             <h5><?php echo Label::getLabel('LBL_Meta_Tags_Setup'); ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="tabs_nav_container vertical">
@@ -17,9 +22,9 @@
                         <?php
                         $itr = 0;
                         foreach ($tabsArr as $metaType => $metaDetail) {
-                            ?>
+                        ?>
                             <li><a class="<?php echo ($activeTab == $metaType) ? 'active' : '' ?>" href="javascript:void(0)" onClick="listMetaTags(<?php echo "'$metaType'"; ?>)"><?php echo $metaDetail['name']; ?></a></li>
-                            <?php
+                        <?php
                             $itr++;
                         }
                         ?>

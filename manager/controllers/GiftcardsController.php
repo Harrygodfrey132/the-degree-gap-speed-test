@@ -50,6 +50,9 @@ class GiftcardsController extends AdminBaseController
         $srch->addOrder('order_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $orders = $srch->fetchAndFormat();
         $this->set('post', $post);
         $this->set('orders', $orders);
@@ -91,7 +94,7 @@ class GiftcardsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmGiftcardSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['id' => 'keyword', 'autocomplete' => 'off']);
         $frm->addSelectBox(Label::getLabel('LBL_Status'), 'giftcard_status', Giftcard::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_Payment_Status'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));

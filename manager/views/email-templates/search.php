@@ -4,6 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'etpl_name' => Label::getLabel('LBL_name'),
+    'etpl_subject' => Label::getLabel('LBL_subject'),
     'etpl_status' => Label::getLabel('LBL_Status'),
 ];
 $arr_flds['action'] = Label::getLabel('LBL_Action');
@@ -65,6 +66,6 @@ if (count($arr_listing) == 0) {
 }
 echo $tbl->getHtml();
 $postedData['page'] = $page;
-echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmEtplsSrchPaging']);
+echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

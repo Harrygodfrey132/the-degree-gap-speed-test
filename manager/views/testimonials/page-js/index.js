@@ -1,13 +1,13 @@
 /* global fcom, e, langLbl */
 $(document).ready(function () {
-    searchTestimonial(document.frmTestimonialSearch);
+    searchTestimonial(document.srchForm);
 });
 (function () {
     var active = 1;
     var inActive = 0;
     var dv = '#listing';
     goToSearchPage = function (page) {
-        var frm = document.frmTestimonialSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchTestimonial(frm);
     }

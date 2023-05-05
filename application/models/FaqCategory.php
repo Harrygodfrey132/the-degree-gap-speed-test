@@ -35,7 +35,7 @@ class FaqCategory extends MyAppModel
      */
     public static function getSearchObject(int $langId = 0, bool $isDeleted = true): SearchBase
     {
-        $srch = new SearchBase(static::DB_TBL, 'fc');
+        $srch = new SearchBased(static::DB_TBL, 'fc');
         if ($isDeleted == true) {
             $srch->addCondition('fc.faqcat_deleted', '=', AppConstant::NO);
         }

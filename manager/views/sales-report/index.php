@@ -21,6 +21,7 @@
                             <div class="buttons-group">
                                 <span class="-color-secondary span-right" id="regendatedtime"><?php echo $regendatedtime; ?></span>
                                 <a href="javascript:void(0);" onclick="regenerate();" class="btn-primary"><?php echo Label::getLabel('LBL_REGENERATE'); ?></a>
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
                             </div>
                         </div>
                     </div>

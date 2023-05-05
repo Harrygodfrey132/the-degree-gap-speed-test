@@ -39,5 +39,5 @@ if (count($records) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arrFlds)], Label::getLabel('LBL_No_Records_Found'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmTeacherPerformancePaging']);
+echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']);
 $this->includeTemplate('_partial/pagination.php', ['pageCount' => $pageCount, 'recordCount' => $recordCount, 'page' => $page], false);

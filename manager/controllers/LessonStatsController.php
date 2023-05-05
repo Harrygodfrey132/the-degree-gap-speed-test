@@ -52,8 +52,11 @@ class LessonStatsController extends AdminBaseController
         $srch->addGroupBy('sesslog_user_id');
         $srch->addHaving('rescheduledCount', '>', 0);
         $srch->addHaving('cancelledCount', '>', 0, 'OR');
-        $srch->setPageSize($post['pagesize']);
+        $srch->setPageSize(2);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->sets([
             'logs' => FatApp::getDb()->fetchAll($srch->getResultSet()),
             'post' => $post,
@@ -109,7 +112,7 @@ class LessonStatsController extends AdminBaseController
     /**
      * Export Lesson Stats
      */
-    public function export()
+    public function exportReport()
     {
         $frm = $this->getSearchForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
@@ -169,7 +172,7 @@ class LessonStatsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmLessonStatus');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_USER'), 'user', '', ['id' => 'user', 'autocomplete' => 'off']);
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'fromDate', '', ['readonly' => 'readonly']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'toDate', '', ['readonly' => 'readonly']);
@@ -178,7 +181,7 @@ class LessonStatsController extends AdminBaseController
         $frm->addHiddenField('', 'user_id')->requirements()->setIntPositive();
         $frm->addHiddenField('', 'reportType')->requirements()->setIntPositive();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
-        $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR_SEARCH'));
+        $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));
         return $frm;
     }
 
@@ -190,7 +193,7 @@ class LessonStatsController extends AdminBaseController
      */
     private function getSearchObj(array $post): SearchBase
     {
-        $srch = new SearchBase(SessionLog::DB_TBL, 'sesslog');
+        $srch = new SearchBased(SessionLog::DB_TBL, 'sesslog');
         $srch->addCondition('sesslog_user_type', 'IN', [User::LEARNER, User::TEACHER]);
         $srch->addCondition('sesslog_record_type', '=', AppConstant::LESSON);
         if (!empty($post['fromDate'])) {

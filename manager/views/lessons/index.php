@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $srchFrm->setFormTagAttribute('onsubmit', 'searchLesson(this); return(false);');
-$srchFrm->setFormTagAttribute('id', 'frmLessonSearch');
+$srchFrm->setFormTagAttribute('id', 'srchForm');
 $srchFrm->setFormTagAttribute('class', 'web_form');
 $srchFrm->developerTags['colClassPrefix'] = 'col-md-';
 $srchFrm->developerTags['fld_default_col'] = 3;
@@ -18,6 +18,11 @@ $srchFrm->getField('btn_reset')->addFieldtagAttribute('onclick', 'clearSearch();
                             <span class="page__icon"><i class="ion-android-star"></i></span>
                             <h5> <?php echo Label::getLabel('LBL_LESSON_ORDERS'); ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+                        </div>
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -1,18 +1,18 @@
 /* global fcom, langLbl, e */
 $(document).ready(function () {
-    searchCountry(document.frmCountrySearch);
+    searchCountry(document.srchForm);
 });
 (function () {
     var active = 1;
     var inActive = 0;
     var dv = '#listing';
     goToSearchPage = function (page) {
-        var frm = document.frmCountrySearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchCountry(frm);
     };
     reloadList = function () {
-        searchCountry(document.frmCountrySearchPaging);
+        searchCountry(document.srchFormPaging);
     };
     searchCountry = function (form) {
         fcom.ajax(fcom.makeUrl('Countries', 'search'), fcom.frmData(form), function (res) {
@@ -95,7 +95,7 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        searchCountry(document.frmSearch);
+        document.srchForm.reset();
+        searchCountry(document.srchForm);
     };
 })();

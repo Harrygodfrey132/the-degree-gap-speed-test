@@ -52,6 +52,9 @@ class OrdersController extends AdminBaseController
         $srch->addOrder('order_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->sets([
             'orders' => $srch->fetchAndFormat(),
             'post' => $post,
@@ -213,7 +216,7 @@ class OrdersController extends AdminBaseController
     private function getSearchForm(): Form
     {
         $orderType = Order::getTypeArr();
-        $frm = new Form('frmOrderSearch');
+        $frm = new Form('srchForm');
         $frm->addHiddenField('', 'order_user_id', '', ['id' => 'order_user_id', 'autocomplete' => 'off']);
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Search_By_Keyword')]);
         $frm->addTextBox(Label::getLabel('LBL_USER'), 'order_user', '', ['id' => 'order_user', 'autocomplete' => 'off']);

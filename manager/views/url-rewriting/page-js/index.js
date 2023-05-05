@@ -1,16 +1,16 @@
 /* global fcom */
 $(document).ready(function () {
-    searchUrls(document.frmSearch);
+    searchUrls(document.srchForm);
 });
 (function () {
     var dv = '#listing';
     goToSearchPage = function (pageno) {
-        var frm = document.frmUrlSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         searchUrls(frm);
     };
     reloadList = function () {
-        searchUrls(document.frmUrlSearchPaging);
+        searchUrls(document.srchFormPaging);
     };
     searchUrls = function (form) {
         fcom.ajax(fcom.makeUrl('UrlRewriting', 'search'), fcom.frmData(form), function (res) {
@@ -41,7 +41,7 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        searchUrls(document.frmSearch);
+        document.srchForm.reset();
+        searchUrls(document.srchForm);
     };
 })();	

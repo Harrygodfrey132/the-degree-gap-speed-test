@@ -1,6 +1,6 @@
 /* global fcom, SITE_ROOT_URL */
 $(document).ready(function () {
-    search(document.frmClassLanguages);
+    search(document.srchForm);
     $("input[name='grpcls_tlang']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'autoCompleteJson'),
@@ -29,12 +29,12 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmClassLanguages.reset();
-        document.frmClassLanguages.grpcls_tlang_id.value = '';
-        search(document.frmClassLanguages);
+        document.srchForm.reset();
+        document.srchForm.grpcls_tlang_id.value = '';
+        search(document.srchForm);
     };
     goToSearchPage = function (pageno) {
-        var frm = document.frmClassLanguagesPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };

@@ -42,7 +42,7 @@ class SettlementsController extends AdminBaseController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        $srch = new SearchBase('tbl_sales_stats', 'slstat');
+        $srch = new SearchBased('tbl_sales_stats', 'slstat');
         if (!empty($post['slstat_date_from'])) {
             $srch->addCondition('slstat_date', '>=', $post['slstat_date_from']);
         }
@@ -59,6 +59,9 @@ class SettlementsController extends AdminBaseController
         $srch->setPageSize($post['pagesize']);
         $srch->addOrder('slstat_date', 'DESC');
         $srch->addGroupBy('slstat_date');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('postedData', $post);
         $this->set("records", $records);
@@ -75,7 +78,7 @@ class SettlementsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSaleReport');
+        $frm = new Form('srchForm');
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'slstat_date_from', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'slstat_date_to', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setInt();

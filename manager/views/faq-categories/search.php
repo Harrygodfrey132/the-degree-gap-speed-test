@@ -97,7 +97,7 @@ echo $frm->getFieldHtml('status');
 echo $tbl->getHtml();
 ?>
 </form>
-<?php echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmFaqCatSearchPaging']); ?>
+<?php echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']); ?>
 <script>
     $(document).ready(function () {
         $('#faqcat').tableDnD({

@@ -41,7 +41,7 @@ class UrlRewritingController extends AdminBaseController
         if (!$post = $searchForm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($searchForm->getValidationErrors()));
         }
-        $srch = new SearchBase(SeoUrl::DB_TBL, 'seourl');
+        $srch = new SearchBased(SeoUrl::DB_TBL, 'seourl');
         if (!empty($post['keyword'])) {
             $condition = $srch->addCondition('seourl_original', 'like', '%' . $post['keyword'] . '%');
             $condition->attachCondition('seourl_custom', 'like', '%' . $post['keyword'] . '%', 'OR');
@@ -52,6 +52,9 @@ class UrlRewritingController extends AdminBaseController
         $srch->setPageNumber($post['pageno']);
         $srch->setPageSize($post['pagesize']);
         $srch->addOrder('seourl_id', 'DESC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->set('post', $post);
         $this->set('langCodes', Language::getCodes());
         $this->set("records", FatApp::getDb()->fetchAll($srch->getResultSet()));
@@ -152,7 +155,7 @@ class UrlRewritingController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword');
         $defaultLangId = FatApp::getConfig('CONF_DEFAULT_LANG', FatUtility::VAR_INT, 1);
         $frm->addSelectBox(Label::getLabel('LBL_Language'), 'seourl_lang_id', Language::getAllNames(), $defaultLangId, [], Label::getLabel('LBL_SELECT'));

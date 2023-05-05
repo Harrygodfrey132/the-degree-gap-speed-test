@@ -58,6 +58,9 @@ class PackagesController extends AdminBaseController
         $srch->addOrder('ordpkg_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $orders = $srch->fetchAndFormat();
         $this->set('post', $post);
         $this->set('orders', $orders);
@@ -104,7 +107,7 @@ class PackagesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('search');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_KEYWORD')]);
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'ordcls_tlang', '', ['id' => 'ordcls_tlang', 'autocomplete' => 'off']);
         $frm->addHiddenField('', 'ordcls_tlang_id', '', ['id' => 'ordcls_tlang_id', 'autocomplete' => 'off']);

@@ -1,6 +1,6 @@
 /* global fcom */
 $(document).ready(function () {
-    searchOrder(document.frmOrderSearch);
+    searchOrder(document.srchForm);
     $('input[name=\'order_user\']').autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('Users', 'AutoCompleteJson'),
@@ -25,12 +25,12 @@ $(document).ready(function () {
 (function () {
     var dv = '#listing';
     goToSearchPage = function (pageno) {
-        var frm = document.frmOrderSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         searchOrder(frm);
     }
     reloadList = function () {
-        searchOrder(document.frmOrderSearchPaging);
+        searchOrder(document.srchFormPaging);
     };
     searchOrder = function (form) {
         fcom.ajax(fcom.makeUrl('Orders', 'search'), fcom.frmData(form), function (res) {
@@ -42,12 +42,12 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Orders', 'cancelOrder'), {orderId: orderId}, function (res) {
-            searchOrder(document.frmOrderSearch);
+            searchOrder(document.srchForm);
         });
     };
     clearSearch = function () {
-        document.frmOrderSearch.reset();
+        document.srchForm.reset();
         $('input[name=\'order_user_id\']').val('');
-        searchOrder(document.frmOrderSearch);
+        searchOrder(document.srchForm);
     };
 })();

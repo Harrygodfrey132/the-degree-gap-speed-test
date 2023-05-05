@@ -10,13 +10,14 @@
                             <h5><?php echo Label::getLabel('LBL_Manage_Forum_Tags'); ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
-                        <?php if ($canEdit) { ?>
-                            <div class="col-lg-auto">
-                                <div class="buttons-group">
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <?php if ($canEdit) { ?>
                                     <a href="javascript:void(0);" onclick="form(0);" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW_TAG'); ?></a>
-                                </div>
+                                <?php } ?>
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
                             </div>
-                        <?php } ?>
+                        </div>
                     </div>
                 </div>
                 <section class="section searchform_filter">

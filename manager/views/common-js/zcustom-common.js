@@ -168,7 +168,19 @@ function isJson(str) {
             }, 1000);
         });
     };
-
+    exportCSV = function () {
+        if (typeof srchForm != 'undefined') {
+            if (!$(srchForm).validate()) {
+                return;
+            }
+            var data = fcom.frmData(srchForm) + '&export=1';
+        } else {
+            var data = 'export=1';
+        }
+        fcom.updateWithAjax(fcom.makeUrl(CONTROLLER, 'export'), data, function (res) {
+            window.location.href = fcom.makeUrl('Exports', 'download', [res.exportId]);
+        });
+    };
 })(jQuery);
 function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
     slidesToShow = (typeof slidesToShow != "undefined") ? parseInt(slidesToShow) : 4;

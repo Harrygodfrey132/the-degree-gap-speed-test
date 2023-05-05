@@ -40,7 +40,7 @@ class SpeakLanguageController extends AdminBaseController
         $data = FatApp::getPostedData();
         $searchForm = $this->getSearchForm();
         $post = $searchForm->getFormDataFromArray($data);
-        $srch = new SearchBase(SpeakLanguage::DB_TBL, 'slang');
+        $srch = new SearchBased(SpeakLanguage::DB_TBL, 'slang');
         $joinon = 'slanglang.slanglang_slang_id = slang.slang_id AND slanglang.slanglang_lang_id = ' . $this->siteLangId;
         $srch->joinTable(SpeakLanguage::DB_TBL_LANG, 'LEFT JOIN', $joinon, 'slanglang');
         if (!empty($post['keyword'])) {
@@ -51,6 +51,9 @@ class SpeakLanguageController extends AdminBaseController
         $srch->addOrder('slang_active', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->sets([
             'arrListing' => FatApp::getDb()->fetchAll($srch->getResultSet()),
             'canEdit' => $this->objPrivilege->canEditSpeakLanguage(true)
@@ -284,7 +287,7 @@ class SpeakLanguageController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSpeakLanguageSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE_IDENTIFIER'), 'keyword', '');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));

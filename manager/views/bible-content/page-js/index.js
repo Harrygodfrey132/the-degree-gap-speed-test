@@ -1,15 +1,15 @@
 /* global fcom */
 $(document).ready(function () {
-    searchPages(document.frmPagesSearch);
+    searchPages(document.srchForm);
 });
 (function () {
     goToSearchPage = function (page) {
-        var frm = document.frmPagesSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchPages(frm);
     };
     reloadList = function () {
-        searchPages(document.frmPagesSearchPaging);
+        searchPages(document.srchFormPaging);
     };
     searchPages = function (form) {
         var dv = '#pageListing';
@@ -89,8 +89,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmPagesSearch.reset();
-        searchPages(document.frmPagesSearch);
+        document.srchForm.reset();
+        searchPages(document.srchForm);
     };
     toggleStatus = function (obj) {
         if (!confirm("Do you really want to update status?")) {

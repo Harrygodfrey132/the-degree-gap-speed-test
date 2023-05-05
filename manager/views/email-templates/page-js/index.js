@@ -1,7 +1,7 @@
 /* global fcom, langLbl */
 
 $(document).ready(function () {
-    searchEtpls(document.frmEtplsSearch);
+    searchEtpls(document.srchForm);
 });
 (function () {
     var preview = 0;
@@ -9,12 +9,12 @@ $(document).ready(function () {
     var inActive = 0;
     var dv = '#listing';
     goToSearchPage = function (page) {
-        var frm = document.frmEtplsSrchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchEtpls(frm);
     };
     reloadList = function () {
-        searchEtpls(document.frmEtplsSrchPaging);
+        searchEtpls(document.srchFormPaging);
     };
     searchEtpls = function (form) {
         fcom.ajax(fcom.makeUrl('EmailTemplates', 'search'), fcom.frmData(form), function (res) {
@@ -98,8 +98,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmEtplsSearch.reset();
-        searchEtpls(document.frmEtplsSearch);
+        document.srchForm.reset();
+        searchEtpls(document.srchForm);
     };
     setupAndPreview = function () {
         preview = 1;

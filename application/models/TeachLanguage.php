@@ -40,7 +40,7 @@ class TeachLanguage extends MyAppModel
      */
     public static function getSearchObject(int $langId = 0, bool $active = true): SearchBase
     {
-        $srch = new SearchBase(static::DB_TBL, 'tlang');
+        $srch = new SearchBased(static::DB_TBL, 'tlang');
         if ($langId > 0) {
             $srch->joinTable(static::DB_TBL_LANG, 'LEFT OUTER JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id AND tlanglang_lang_id = ' . $langId, 'tlanglang');
         }

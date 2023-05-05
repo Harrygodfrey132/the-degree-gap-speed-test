@@ -1,6 +1,6 @@
 /* global fcom, SITE_ROOT_URL */
 $(document).ready(function () {
-    search(document.frmLessonLanguages);
+    search(document.srchForm);
     $("input[name='ordles_tlang']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'autoCompleteJson'),
@@ -29,12 +29,12 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmLessonLanguages.reset();
-        document.frmLessonLanguages.ordles_tlang_id.value = '';
-        search(document.frmLessonLanguages);
+        document.srchForm.reset();
+        document.srchForm.ordles_tlang_id.value = '';
+        search(document.srchForm);
     };
     goToSearchPage = function (pageno) {
-        var frm = document.frmLessonLanguagesPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };

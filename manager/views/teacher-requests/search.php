@@ -65,5 +65,5 @@ if (count($arrListing) == 0) {
 }
 echo $tbl->getHtml();
 $postedData['page'] = $page;
-echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmSearchPaging']);
+echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']);
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

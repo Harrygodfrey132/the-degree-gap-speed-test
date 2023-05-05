@@ -1,6 +1,6 @@
 /* global fcom */
 $(document).ready(function () {
-    searchLesson(document.frmLessonSearch);
+    searchLesson(document.srchForm);
     $("input[name='ordles_tlang']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'autoCompleteJson'),
@@ -26,12 +26,12 @@ $(document).ready(function () {
 (function () {
     var dv = '#listing';
     goToSearchPage = function (pageno) {
-        var frm = document.frmLessonSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         searchLesson(frm);
     };
     reloadList = function () {
-        searchLesson(document.frmLessonSearchPaging);
+        searchLesson(document.srchFormPaging);
     };
     searchLesson = function (form) {
         fcom.ajax(fcom.makeUrl('Lessons', 'search'), fcom.frmData(form), function (res) {
@@ -44,8 +44,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmLessonSearch.reset();
+        document.srchForm.reset();
         $("input[name='ordles_tlang_id']").val('');
-        searchLesson(document.frmLessonSearch);
+        searchLesson(document.srchForm);
     };
 })();

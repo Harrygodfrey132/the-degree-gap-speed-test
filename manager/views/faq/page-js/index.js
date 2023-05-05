@@ -1,18 +1,18 @@
 /* global fcom, langLbl, e */
 $(document).ready(function () {
-    searchFaq(document.frmFaqearch);
+    searchFaq(document.srchForm);
 });
 (function () {
     var active = 1;
     var inActive = 0;
     var dv = '#listing';
     goToSearchPage = function (page) {
-        var frm = document.frmFaqearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchFaq(frm);
     }
     reloadList = function () {
-        searchFaq(document.frmFaqearchPaging);
+        searchFaq(document.srchFormPaging);
     };
     searchFaq = function (form) {
         fcom.ajax(fcom.makeUrl('Faq', 'search'), fcom.frmData(form), function (res) {
@@ -103,7 +103,7 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmFaqearch.reset();
-        searchFaq(document.frmFaqearch);
+        document.srchForm.reset();
+        searchFaq(document.srchForm);
     };
 })();

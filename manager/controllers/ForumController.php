@@ -36,8 +36,6 @@ class ForumController extends AdminBaseController
     {
         $searchForm = $this->getSearchForm();
         $post = $searchForm->getFormDataFromArray(FatApp::getPostedData());
-        $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
-        $status = FatApp::getPostedData('fque_status', FatUtility::VAR_INT, -1);
         $pageNo = FatApp::getPostedData('pageno', FatUtility::VAR_INT, 1);
         $keyword = FatApp::getPostedData('keyword', null, '');
         $srch = new ForumQuestionSearch();
@@ -45,14 +43,12 @@ class ForumController extends AdminBaseController
         $srch->joinWithUsers();
         $srch->joinWithStats();
         $srch->addMultipleFields(ForumQuestionSearch::getListingFields());
-        if (-1 < $status) {
-            $srch->addStatusCondition((array) $status);
+        if ($post['fque_status'] != '') {
+            $srch->addCondition('fque_status', '=', $post['fque_status']);
         }
         $srchConds = [];
         if (0 < strlen($keyword)) {
-            $srchConds = [
-                'keyword' => $keyword,
-            ];
+            $srchConds = ['keyword' => $keyword,];
         }
         if (!empty($post['date_from'])) {
             $srchConds['date_from'] = MyDate::formatToSystemTimezone($post['date_from'] . ' 00:00:00');
@@ -71,6 +67,9 @@ class ForumController extends AdminBaseController
         $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $languages = Language::getAllNames();
         $this->sets([
@@ -93,7 +92,10 @@ class ForumController extends AdminBaseController
         $srch = new ForumQuestionSearch();
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'user_id = fque_user_id');
         $srch->addCondition('fque_id', '=', $quesId);
-        $srch->addMultipleFields(['fque_title', 'fque_description', 'fque_status', 'fque_added_on', 'CONCAT(user_first_name, " ", user_last_name) AS username']);
+        $srch->addMultipleFields([
+            'fque_title', 'fque_description', 'fque_status',
+            'fque_added_on', 'CONCAT(user_first_name, " ", user_last_name) AS username'
+        ]);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $records = FatApp::getDb()->fetch($srch->getResultSet());
@@ -120,12 +122,11 @@ class ForumController extends AdminBaseController
         $srch->setPageSize(FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
         $srch->setPageNumber($page);
         $srch->addMultipleFields([
-            'fquecom_id', 'fquecom_comment', 'fquecom_accepted', 'fquecom_added_on', 'fquecom_user_id', 'fquecom_status', 'fquecom_deleted',
-            'fque_id', 'fque_user_id', 'fque_title', 'fque_status', 'fque_deleted', 'fque_added_on',
-            'COALESCE(fstat_likes, 0) as fstat_likes',
-            'COALESCE(fstat_views, 0) as fstat_views',
-            'COALESCE(fstat_dislikes, 0) as fstat_dislikes',
-            'user_id', 'user_first_name', 'user_last_name'
+            'COALESCE(fstat_views, 0) as fstat_views', 'COALESCE(fstat_dislikes, 0) as fstat_dislikes',
+            'fquecom_id', 'fquecom_comment', 'fquecom_accepted', 'fquecom_added_on', 'fquecom_user_id',
+            'fquecom_status', 'fquecom_deleted', 'fque_id', 'fque_user_id', 'fque_title', 'fque_status',
+            'fque_deleted', 'fque_added_on', 'COALESCE(fstat_likes, 0) as fstat_likes', 'user_id',
+            'user_first_name', 'user_last_name'
         ]);
         $srch->addOrder('fquecom_id', 'DESC');
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -183,13 +184,11 @@ class ForumController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmForumQuestSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_keyword'), 'keyword', '');
-        $options = ForumQuestion::getQuestionStatusArray();
-        $options = ['-1' => Label::getLabel('LBL_Does_not_matter')] + $options;
-        $frm->addSelectBox(Label::getLabel('LBL_Status'), 'fque_status', $options, '', array(), '');
-        $languages = Language::getAllNames();
-        $fld = $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', $languages, '', [], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_Status'), 'fque_status', ForumQuestion::getQuestionStatusArray(), '', [], Label::getLabel('LBL_SELECT'));
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', Language::getAllNames(), '', [], Label::getLabel('LBL_SELECT'));
+        $fld->requirements()->setIntPositive();
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_till', '', ['readonly' => 'readonly']);
         $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));

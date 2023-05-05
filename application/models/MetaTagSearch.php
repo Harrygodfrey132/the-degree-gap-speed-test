@@ -6,7 +6,7 @@
  * @package YoCoach
  * @author Fatbit Team
  */
-class MetaTagSearch extends SearchBase
+class MetaTagSearch extends SearchBased
 {
 
     public function __construct(int $langId = 0, int $metaType = MetaTag::META_GROUP_DEFAULT)
@@ -45,8 +45,8 @@ class MetaTagSearch extends SearchBase
     /**
      * Join CMS Page
      * 
-     * @param int $metaType
      * @param int $langId
+     * @param int $metaType
      */
     public function joinCmsPage(int $langId, int $metaType = MetaTag::META_GROUP_DEFAULT)
     {
@@ -57,8 +57,8 @@ class MetaTagSearch extends SearchBase
     /**
      * Join Blog Categories
      * 
-     * @param int $metaType
      * @param int $langId
+     * @param int $metaType
      */
     public function joinBlogCategories(int $langId, int $metaType = MetaTag::META_GROUP_DEFAULT)
     {
@@ -69,8 +69,8 @@ class MetaTagSearch extends SearchBase
     /**
      * Join Blog Posts
      * 
-     * @param int $metaType
      * @param int $langId
+     * @param int $metaType
      */
     public function joinBlogPosts(int $langId, int $metaType = MetaTag::META_GROUP_DEFAULT)
     {

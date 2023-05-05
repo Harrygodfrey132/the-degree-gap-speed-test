@@ -38,7 +38,7 @@ class TeacherPerformanceController extends AdminBaseController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        $srch = new SearchBase(User::DB_TBL, 'teacher');
+        $srch = new SearchBased(User::DB_TBL, 'teacher');
         $srch->joinTable(User::DB_TBL_STAT, 'INNER JOIN', 'testat.testat_user_id = teacher.user_id', 'testat');
         $srch->addMultipleFields(['CONCAT(user_first_name, " ", user_last_name) as teacher_name',
             'testat_ratings', 'testat_reviewes', 'testat_students', 'testat_lessons', 'testat_classes', 'testat_courses']);
@@ -60,6 +60,9 @@ class TeacherPerformanceController extends AdminBaseController
         $srch->addOrder('testat_lessons', 'DESC');
         $srch->setPageNumber($post['pageno']);
         $srch->setPageSize($post['pagesize']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('postedData', $post);
         $this->set("records", $records);
@@ -76,7 +79,7 @@ class TeacherPerformanceController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmTeacherPerformance');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_USER'), 'keyword', '', ['id' => 'keyword', 'autocomplete' => 'off']);
         $frm->addHiddenField('', 'user_id', '', ['id' => 'user_id', 'autocomplete' => 'off']);
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setInt();

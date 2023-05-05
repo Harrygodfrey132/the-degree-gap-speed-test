@@ -6,7 +6,7 @@
  * @package YoCoach
  * @author Fatbit Team
  */
-class YocoachSearch extends SearchBase
+class YocoachSearch extends SearchBased
 {
 
     public $table;

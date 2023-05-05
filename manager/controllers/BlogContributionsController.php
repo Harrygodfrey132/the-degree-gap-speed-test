@@ -60,6 +60,9 @@ class BlogContributionsController extends AdminBaseController
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
         $srch->addOrder('bcontributions_id', 'DESC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("arr_listing", $records);
         $this->set('pageCount', $srch->pages());
@@ -192,7 +195,7 @@ class BlogContributionsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSearch', ['id' => 'frmSearch']);
+        $frm = new Form('srchForm', ['id' => 'srchForm']);
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['class' => 'search-input']);
         $frm->addSelectBox(Label::getLabel('LBL_Contribution_Status'), 'bcontributions_status', BlogPost::getContriStatuses(), '', ['class' => 'small'], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'page', 1);

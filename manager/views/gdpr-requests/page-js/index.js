@@ -1,6 +1,6 @@
 /* global fcom */
 $(document).ready(function () {
-    searchGdprRequests(document.frmSrch);
+    searchGdprRequests(document.srchForm);
 });
 (function () {
     searchGdprRequests = function (frm) {
@@ -9,7 +9,7 @@ $(document).ready(function () {
         });
     };
     reloadList = function () {
-        searchGdprRequests(document.frmSrch);
+        searchGdprRequests(document.srchForm);
     };
     view = function (requestId) {
         fcom.ajax(fcom.makeUrl('GdprRequests', 'view'), {id: requestId}, function (t) {
@@ -22,15 +22,15 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('GdprRequests', 'updateStatus'), fcom.frmData(frm), function (t) {
             $.facebox.close();
-            searchGdprRequests(document.frmSrch);
+            searchGdprRequests(document.srchForm);
         });
     };
     clearSearch = function () {
-        document.frmSrch.reset();
-        searchGdprRequests(document.frmSrch);
+        document.srchForm.reset();
+        searchGdprRequests(document.srchForm);
     };
     goToSearchPage = function (page) {
-        var frm = document.frmSrch;
+        var frm = document.srchForm;
         $(frm.page).val(page);
         searchGdprRequests(frm);
     };
