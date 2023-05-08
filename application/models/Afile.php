@@ -224,6 +224,10 @@ class Afile extends FatModel
      */
     private function validateUploadedFile(array $file): bool
     {
+        if (in_array($this->type, static::courseFileTypes()) && !Course::isEnabled()) {
+            $this->error = Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE');
+            return false;
+        }
         if (empty($file['name'])) {
             $this->error = Label::getLabel('FILE_INVALID_FILE_NAME');
             return false;
@@ -252,6 +256,20 @@ class Afile extends FatModel
             return false;
         }
         return true;
+    }
+
+    public function courseFileTypes()
+    {
+        return [
+            static::TYPE_CERTIFICATE_BACKGROUND_IMAGE,
+            static::TYPE_COURSE_IMAGE,
+            static::TYPE_CERTIFICATE_IMAGE,
+            static::TYPE_CERTIFICATE_PDF,
+            static::TYPE_CERTIFICATE_LOGO,
+            static::TYPE_COURSE_REQUEST_IMAGE,
+            static::TYPE_COURSE_REQUEST_PREVIEW_VIDEO,
+            static::TYPE_CATEGORY_IMAGE
+        ];
     }
 
     /**
@@ -436,6 +454,10 @@ class Afile extends FatModel
      */
     public function removeFile(int $recordId, $unlink = false): bool
     {
+        if (in_array($this->type, static::courseFileTypes()) && !Course::isEnabled()) {
+            $this->error = Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE');
+            return false;
+        }
         $file = $this->getFile($recordId);
         if (empty($file)) {
             $this->error = Label::getLabel('LBL_FILE_NOT_FOUND');
@@ -930,7 +952,6 @@ class Afile extends FatModel
         }
     }
 
-
     /**
      * Show Video
      *
@@ -960,6 +981,7 @@ class Afile extends FatModel
         }
         echo $fileData;
     }
+
     /**
      * Show Video
      *
@@ -989,7 +1011,6 @@ class Afile extends FatModel
         }
         echo $fileData;
     }
-
 
     private function getDefaultImage(): string
     {
