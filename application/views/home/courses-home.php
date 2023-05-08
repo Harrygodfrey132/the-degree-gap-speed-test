@@ -222,7 +222,7 @@ if (!empty($contentBlocks)) { ?>
                 echo $this->includeTemplate('home/_partial/testimonialList.php', ['testmonialList' => $testmonialList]);
                 break;
             case ExtraPage::BLOCK_SERVICES_WE_OFFERING:
-                echo '<section class="section section--services">';
+                echo '<section class="section ">';
                 echo html_entity_decode($row['epage_content']);
                 echo '</section>';
                 break;
