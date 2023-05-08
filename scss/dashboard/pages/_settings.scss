@@ -53,6 +53,13 @@ $infobar: "infobar";
       
         }
     }
+    
+    &__content-more{
+        & ul{list-style: decimal inside;
+            & li{padding: 5px 0;}
+        }
+    }
+    
 
 }
 

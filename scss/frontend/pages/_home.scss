@@ -220,7 +220,7 @@ $slideshow: "slideshow";
 .section__head{
     padding: 0 !important;
     text-align: center;
-    margin-bottom: theme('margin.14');
+    margin-bottom: theme('margin.5');
     
     @media (max-width:theme('breakpoints.lg','value')){
         & {

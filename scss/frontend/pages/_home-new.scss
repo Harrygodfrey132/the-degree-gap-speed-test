@@ -616,10 +616,9 @@ $auto-suggest: "auto-suggest";
 
 @media(min-width: theme('breakpoints.sm','value')){
     .home.home-index {
-        & .section{padding:calc(3rem + 1vw) 0;}
+        & .section{padding:calc(2rem + 1vw) 0;}
     }
 }
-
 
 
 
