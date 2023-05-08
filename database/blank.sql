@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Apr 28, 2023 at 04:14 PM
+-- Generation Time: May 04, 2023 at 05:52 PM
 -- Server version: 8.0.32-0ubuntu0.20.04.2
 -- PHP Version: 8.1.18
 
@@ -555,7 +555,17 @@ INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `appl
 (443, 2, 'appHaveCoupon', 'Have a Coupon?'),
 (444, 2, 'appApplyCoupon', 'Apply Coupon'),
 (445, 1, 'appIssueReported', 'Issue Reported'),
-(446, 2, 'appIssueReported', 'Issue Reported');
+(446, 2, 'appIssueReported', 'Issue Reported'),
+(459, 1, 'appPaymentMethods', 'Payment Methods'),
+(460, 1, 'appEnterCouponCode', 'Enter coupon code'),
+(461, 1, 'appRemove', 'Remove'),
+(462, 1, 'appAvailableCoupons', 'Available Coupons'),
+(463, 1, 'appApply', 'Apply'),
+(464, 2, 'appPaymentMethods', 'Payment Methods'),
+(465, 2, 'appEnterCouponCode', 'Enter coupon code'),
+(466, 2, 'appRemove', 'Remove'),
+(467, 2, 'appAvailableCoupons', 'Available Coupons'),
+(468, 2, 'appApply', 'Apply');
 
 -- --------------------------------------------------------
 
@@ -1259,10 +1269,10 @@ CREATE TABLE `tbl_certificate_templates` (
 --
 
 INSERT INTO `tbl_certificate_templates` (`certpl_id`, `certpl_lang_id`, `certpl_code`, `certpl_name`, `certpl_body`, `certpl_vars`, `certpl_status`, `certpl_created`, `certpl_updated`, `certpl_deleted`) VALUES
-(1, 1, 'course_completion_certificate', 'Course Completion Certificate', '{\"heading\":\"Certificate Of Completion\",\"content_part_1\":\"This is to certify that\",\"learner\":\"{learner-name}\",\"content_part_2\":\"has successfully completed \\\"{course-name}\\\" \\\"{course-language}\\\" online course on {course-completed-date} in duration {course-duration}.\",\"trainer\":\"Tutor: {teacher-name}\",\"certificate_number\":\"Certificate No.: {certificate-number}\"}', '{learner-name} Learner name <br>\r\n{teacher-name} Teacher name <br>\r\n{course-name} Course Title <br>\r\n{course-language} Course Language<br>\r\n{course-completed-date} Course Completed On <br>\r\n{certificate-number} Certificate Number<br>\r\n{course-duration} Course Duration<br><br>', 1, '2022-03-15 04:00:00', '2022-09-26 06:16:57', NULL),
-(2, 1, 'course_evaluation_certificate', 'Course Evaluation Certificate', '{\r\n    \"heading\": \"Certificate Of Completion\",\r\n    \"learner\": \"{learner-name}\",\r\n    \"trainer\": \"{teacher-name}\",\r\n    \"content_part_1\": \"This is to certify that\",\r\n    \"content_part_2\": \"has successfully completed \\\"{course-name}\\\" online course on {course-completed-date}.\",\r\n    \"certificate_number\": \"{certificate-number}\"\r\n}', '{learner-name} Learner name<br>\r\n{teacher-name} Teacher name <br>\r\n{course-name} Course Title<br>\r\n{course_grades} Course Grades <br>\r\n{course-language} Language Course <br>\r\n{course-completed-date} Course Completed On<br><br>', 0, '2022-03-15 04:00:00', '2022-03-16 09:47:34', '2022-08-16 06:42:25'),
-(3, 2, 'course_completion_certificate', 'Course Completion Certificate', '{\"heading\":\"Certificate Of Completion\",\"content_part_1\":\"This is to certify that\",\"learner\":\"{learner-name}\",\"content_part_2\":\"has successfully completed \\\"{course-name}\\\" \\\"{course-language}\\\" online course on {course-completed-date} in duration {course-duration}.\",\"trainer\":\"Tutor: {teacher-name}\",\"certificate_number\":\"Certificate No.: {certificate-number}\"}', '{learner-name} Learner name <br>\r\n{teacher-name} Teacher name <br>\r\n{course-name} Course Title <br>\r\n{course-language} Course Language<br>\r\n{course-completed-date} Course Completed On <br>\r\n{certificate-number} Certificate Number<br>\r\n{course-duration} Course Duration<br><br>', 1, '2022-03-15 04:00:00', '2022-05-09 10:53:38', NULL),
-(4, 2, 'course_evaluation_certificate', 'Course Evaluation Certificate', '{\r\n    \"heading\": \"شهادة إتمام\",\r\n    \"learner\": \"{learner-name}\",\r\n    \"trainer\": \"{teacher-name}\",\r\n    \"content_part_1\": \"هذا لتاكيد ان\",\r\n    \"content_part_2\": \"أكمل بنجاح الدورة التدريبية عبر الإنترنت \\\"{course-name}\\\" في {course-completed-date}.\",\r\n    \"certificate_number\": \"{certificate-number}\"\r\n}', '{learner-name} Learner name<br>\r\n{teacher-name} Teacher name <br>\r\n{course-name} Course Title<br>\r\n{course_grades} Course Grades <br>\r\n{course-language} Language Course <br>\r\n{course-completed-date} Course Completed On<br><br>', 0, '2022-03-15 04:00:00', '2022-03-16 10:45:49', '2022-08-16 06:42:25');
+(1, 1, 'course_completion_certificate', 'Course Completion Certificate', '{\"heading\":\"Certificate Of Completion\",\"content_part_1\":\"This is to certify that\",\"learner\":\"{learner_name}\",\"content_part_2\":\"has successfully completed \\\"{course_name}\\\" \\\"{course_language}\\\" online course on {course_completed_date} in duration {course_duration}.\",\"trainer\":\"Tutor: {teacher_name}\",\"certificate_number\":\"Certificate No.: {certificate_number}\"}', '{learner_name} Learner name <br>\r\n{teacher_name} Teacher name <br>\r\n{course_name} Course Title <br>\r\n{course_language} Course Language<br>\r\n{course_completed_date} Course Completed On <br>\r\n{certificate_number} Certificate Number<br>\r\n{course_duration} Course Duration<br><br>', 1, '2022-03-15 04:00:00', '2022-09-26 06:16:57', NULL),
+(2, 1, 'course_evaluation_certificate', 'Course Evaluation Certificate', '{\r\n    \"heading\": \"Certificate Of Completion\",\r\n    \"learner\": \"{learner_name}\",\r\n    \"trainer\": \"{teacher_name}\",\r\n    \"content_part_1\": \"This is to certify that\",\r\n    \"content_part_2\": \"has successfully completed \\\"{course_name}\\\" online course on {course_completed_date}.\",\r\n    \"certificate_number\": \"{certificate_number}\"\r\n}', '{learner_name} Learner name<br>\r\n{teacher_name} Teacher name <br>\r\n{course_name} Course Title<br>\r\n{course_grades} Course Grades <br>\r\n{course_language} Language Course <br>\r\n{course_completed_date} Course Completed On<br><br>', 0, '2022-03-15 04:00:00', '2022-03-16 09:47:34', '2022-08-16 06:42:25'),
+(3, 2, 'course_completion_certificate', 'Course Completion Certificate', '{\"heading\":\"Certificate Of Completion\",\"content_part_1\":\"This is to certify that\",\"learner\":\"{learner_name}\",\"content_part_2\":\"has successfully completed \\\"{course_name}\\\" \\\"{course_language}\\\" online course on {course_completed_date} in duration {course_duration}.\",\"trainer\":\"Tutor: {teacher_name}\",\"certificate_number\":\"Certificate No.: {certificate_number}\"}', '{learner_name} Learner name <br>\r\n{teacher_name} Teacher name <br>\r\n{course_name} Course Title <br>\r\n{course_language} Course Language<br>\r\n{course_completed_date} Course Completed On <br>\r\n{certificate_number} Certificate Number<br>\r\n{course_duration} Course Duration<br><br>', 1, '2022-03-15 04:00:00', '2022-05-09 10:53:38', NULL),
+(4, 2, 'course_evaluation_certificate', 'Course Evaluation Certificate', '{\r\n    \"heading\": \"Certificate Of Completion\",\r\n    \"learner\": \"{learner_name}\",\r\n    \"trainer\": \"{teacher_name}\",\r\n    \"content_part_1\": \"This is to certify that\",\r\n    \"content_part_2\": \"has successfully completed \\\"{course_name}\\\" online course on {course_completed_date}.\",\r\n    \"certificate_number\": \"{certificate_number}\"\r\n}', '{learner_name} Learner name<br>\r\n{teacher_name} Teacher name <br>\r\n{course_name} Course Title<br>\r\n{course_grades} Course Grades <br>\r\n{course_language} Language Course <br>\r\n{course_completed_date} Course Completed On<br><br>', 0, '2022-03-15 04:00:00', '2022-03-16 10:45:49', '2022-08-16 06:42:25');
 
 -- --------------------------------------------------------
 
@@ -1317,7 +1327,7 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 ('CONF_AUTO_LOGIN_REGISTRATION', '1', 0),
 ('conf_auto_restore_on', '1', 0),
 ('CONF_AVAILABILITY_UPDATE_WEEK_NO', '53', 0),
-('CONF_CANCEL_ORDER_DURATION', '10', 0),
+('CONF_CANCEL_ORDER_DURATION', '30', 0),
 ('CONF_CLASS_BOOKING_GAP', '0', 0),
 ('CONF_CLASS_CANCEL_DURATION', '10', 0),
 ('CONF_CLASS_REFUND_DURATION', '4', 0),
@@ -1342,7 +1352,7 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 ('CONF_DELETE_ATTACHMENT_ALLOWED_DURATION', '30', 0),
 ('CONF_EMAIL_VERIFICATION_REGISTRATION', '0', 0),
 ('CONF_ENABLE_COOKIES', '1', 0),
-('CONF_ENABLE_COURSES', '1', 0),
+('CONF_ENABLE_COURSES', '1', 1),
 ('CONF_ENABLE_FLASHCARD', '1', 0),
 ('CONF_ENABLE_FREE_TRIAL', '1', 0),
 ('CONF_ENABLE_LIVECHAT', '0', 0),
@@ -1428,7 +1438,7 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 ('CONF_WEBSITE_NAME_1', 'Site Name', 1),
 ('CONF_WEBSITE_NAME_2', 'اسم الموقع', 1),
 ('CONF_WELCOME_EMAIL_REGISTRATION', '1', 0),
-('CONF_YOCOACH_VERSION', 'TV-3.4.4.20230415', 1),
+('CONF_YOCOACH_VERSION', 'RV-4.1', 1),
 ('CONF_YOUTUBE_DATA_API_KEY', '', 0),
 ('CONF_ZOOM_FREE_MEETING_DURATION', '45', 0),
 ('FORUM_SEND_SYSTEM_NOTIFICATIONS', '1', 1),
@@ -9888,7 +9898,7 @@ CREATE TABLE `tbl_meeting_tools` (
 
 INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `metool_iframe`, `metool_settings`, `metool_info`) VALUES
 (1, 'AtomChat', 0, 1, '[{\"api_id\":{\"type\":\"text\",\"label\":\"LBL_api_id\",\"value\":\"Api Id\",\"options\":[],\"helptext\":\"API KEY\",\"placeholder\":\"API KEY\"}},{\"api_key\":{\"type\":\"text\",\"label\":\"LBL_api_key\",\"value\":\"Api Key\",\"options\":[],\"helptext\":\"API KEY\",\"placeholder\":\"API KEY\"}},{\"chat_auth\":{\"type\":\"text\",\"label\":\"LBL_chat_auth\",\"value\":\"Chat Auth\",\"options\":[],\"helptext\":\"Chat Auth\",\"placeholder\":\"Chat Auth\"}},{\"join_from_app\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"0\",\"options\":[],\"helptext\":\"Join From App\",\"placeholder\":\"Join From App\"}}]', 'AtomChat is the easiest way to add text chat and video calling to your website. Whether you want to build an online community, a marketplace, a forum, or a social network, AtomChat adds all the must-have features like text and video chatting easily to your Basic Javascript website.'),
-(2, 'LessonSpace', 1, 1, '[{\"api_key\":{\"type\":\"text\",\"label\":\"LBL_api_key\",\"value\":\"Api Key\",\"options\":[],\"helptext\":\"API KEY\",\"placeholder\":\"API KEY\"}},{\"enable_recording\":{\"type\":\"select\",\"label\":\"LBL_Recording\",\"value\":\"1\",\"options\":[\"No\",\"Yes\"],\"helptext\":\"Enable Session Recording\",\"placeholder\":\"Enable Recording\"}},{\"join_from_app\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"0\",\"options\":[],\"helptext\":\"Join From App\",\"placeholder\":\"Join From App\"}}]', 'The higher-level component that represents the simplest way of getting started with the Lessonspace API is Launch API. It provides a series of convenience endpoints that allow you to create Spaces with various configuration options. It is for users looking for a way to quickly integrate Spaces into their platform.'),
+(2, 'LessonSpace', 1, 1, '[{\"api_key\":{\"type\":\"text\",\"label\":\"LBL_api_key\",\"value\":\"Api Key\",\"options\":[],\"helptext\":\"API KEY\",\"placeholder\":\"API KEY\"}},{\"enable_recording\":{\"type\":\"select\",\"label\":\"LBL_Recording\",\"value\":\"1\",\"options\":[\"No\",\"Yes\"],\"helptext\":\"Enable Session Recording\",\"placeholder\":\"Enable Recording\"}},{\"join_from_app\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"0\",\"options\":[],\"helptext\":\"Join From App\",\"placeholder\":\"Join From App\"}}]', 'The higher-level component that represents the simplest way of getting started with the Lessonspace API is Launch API. It provides a series of convenience endpoints that allow you to create Spaces with various configuration options. It is for users looking for a way to quickly integrate Spaces into their platform.\r\nNote: Recording will work when enabled from both, LessonSpace API settings on LessonSpace and Admin panel on the meeting tool LessonSpace settings.'),
 (3, 'ZoomMeeting', 0, 1, '[{\"api_key\":{\"type\":\"text\",\"label\":\"LBL_API_KEY\",\"value\":\"Api Key\",\"options\":[],\"helptext\":\"API Key\",\"placeholder\":\"API Key\"}},{\"api_secret\":{\"type\":\"text\",\"label\":\"LBL_API_SECRET\",\"value\":\"Api Secret\",\"options\":[],\"helptext\":\"API Secret\",\"placeholder\":\"API Secret\"}},{\"jwt_token\":{\"type\":\"text\",\"label\":\"LBL_JWT_TOKEN\",\"value\":\"Jwt Token\",\"options\":[],\"helptext\":\"JWT Token\",\"placeholder\":\"JWT Token\"}},{\"license_count\":{\"type\":\"text\",\"label\":\"LBL_LICENSE_COUNT\",\"value\":\"1\",\"options\":[],\"helptext\":\"License Count\",\"placeholder\":\"License Count\"}},{\"free_meeting_duration\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"45\",\"options\":[],\"helptext\":\"Free Meeting Duration\",\"placeholder\":\"Free Meeting Duration\"}},{\"join_from_app\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"1\",\"options\":[],\"helptext\":\"Join From App\",\"placeholder\":\"Join From App\"}},{\"version\":{\"type\":\"text\",\"label\":\"LBL_ZOOM_VERSION\",\"value\":\"2.5.0\",\"options\":[],\"helptext\":\"Zoom Version\",\"placeholder\":\"Zoom Version\"}}]', 'The Zoom Developer Platform is an open platform that allows third-party developers to build applications and integrations upon Zoom’s video-first unified communications platform. Leverage APIs, Webhooks and SDKs to build custom applications and super-power your business with a powerful collaboration suite.');
 
 -- --------------------------------------------------------
@@ -11368,20 +11378,20 @@ CREATE TABLE `tbl_teach_languages` (
 --
 
 INSERT INTO `tbl_teach_languages` (`tlang_id`, `tlang_order`, `tlang_active`, `tlang_identifier`, `tlang_slug`, `tlang_min_price`, `tlang_max_price`, `tlang_hourly_price`) VALUES
-(1, 1, 1, 'English', 'English', '0.00', '9999.00', '0.00'),
-(2, 2, 1, 'Chinese', 'Chinese', '0.00', '9999.00', '0.00'),
-(3, 3, 1, 'Spanish', 'Spanish', '0.00', '9999.00', '0.00'),
-(4, 4, 1, 'Hindi', 'hindi', '0.00', '9999.00', '0.00'),
-(5, 5, 1, 'Arabic', 'Arabic', '0.00', '9999.00', '0.00'),
-(6, 7, 1, 'Portuguese', 'Portuguese', '0.00', '9999.00', '0.00'),
-(7, 8, 1, 'Russian', 'Russian', '0.00', '9999.00', '0.00'),
-(8, 9, 1, 'Japanese', 'Japanese', '0.00', '9999.00', '0.00'),
-(9, 11, 1, 'French', 'French', '0.00', '9999.00', '0.00'),
-(10, 0, 1, 'German', 'German', '0.00', '9999.00', '0.00'),
-(11, 0, 1, 'Italian', 'Italian', '0.00', '9999.00', '0.00'),
-(12, 0, 1, 'Hebrew', 'Hebrew', '0.00', '9999.00', '0.00'),
-(13, 0, 1, 'Finnish', 'Finnish', '0.00', '9999.00', '0.00'),
-(14, 0, 1, 'Swedish', 'Swedish', '0.00', '9999.00', '0.00');
+(1, 1, 1, 'English', 'English', '20.00', '999.00', '60.00'),
+(2, 2, 1, 'Chinese', 'Chinese', '20.00', '999.00', '60.00'),
+(3, 3, 1, 'Spanish', 'Spanish', '20.00', '999.00', '60.00'),
+(4, 4, 1, 'Hindi', 'hindi', '20.00', '999.00', '60.00'),
+(5, 5, 1, 'Arabic', 'Arabic', '20.00', '999.00', '60.00'),
+(6, 7, 1, 'Portuguese', 'Portuguese', '20.00', '999.00', '60.00'),
+(7, 8, 1, 'Russian', 'Russian', '20.00', '999.00', '60.00'),
+(8, 9, 1, 'Japanese', 'Japanese', '20.00', '999.00', '60.00'),
+(9, 11, 1, 'French', 'French', '20.00', '999.00', '60.00'),
+(10, 0, 1, 'German', 'German', '20.00', '999.00', '60.00'),
+(11, 0, 1, 'Italian', 'Italian', '20.00', '999.00', '60.00'),
+(12, 0, 1, 'Hebrew', 'Hebrew', '20.00', '999.00', '60.00'),
+(13, 0, 1, 'Finnish', 'Finnish', '20.00', '999.00', '60.00'),
+(14, 0, 1, 'Swedish', 'Swedish', '20.00', '999.00', '60.00');
 
 -- --------------------------------------------------------
 
@@ -12808,7 +12818,7 @@ ALTER TABLE `tbl_admin_commissions`
 -- AUTO_INCREMENT for table `tbl_app_labels`
 --
 ALTER TABLE `tbl_app_labels`
-  MODIFY `applbl_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=449;
+  MODIFY `applbl_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=474;
 
 --
 -- AUTO_INCREMENT for table `tbl_app_versions`
