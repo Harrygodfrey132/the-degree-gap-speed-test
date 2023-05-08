@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: May 08, 2023 at 04:16 PM
+-- Generation Time: May 08, 2023 at 05:26 PM
 -- Server version: 8.0.32-0ubuntu0.20.04.2
 -- PHP Version: 8.1.18
 
@@ -2695,12 +2695,12 @@ INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `et
 
 CREATE TABLE `tbl_extra_pages` (
   `epage_id` int NOT NULL,
-  `epage_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `epage_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `epage_block_type` tinyint NOT NULL,
   `epage_type` tinyint(1) NOT NULL,
   `epage_editable` tinyint(1) NOT NULL,
   `epage_active` tinyint(1) NOT NULL,
-  `epage_default_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `epage_default_content` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
   `epage_order` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2737,8 +2737,8 @@ INSERT INTO `tbl_extra_pages` (`epage_id`, `epage_identifier`, `epage_block_type
 CREATE TABLE `tbl_extra_pages_lang` (
   `epagelang_epage_id` int NOT NULL,
   `epagelang_lang_id` int NOT NULL,
-  `epage_label` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `epage_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
+  `epage_label` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `epage_content` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -4446,8 +4446,8 @@ INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `la
 (1134, 2, 'LBL_COURSE_PROGRESS', ''),
 (1135, 1, 'LBL_COURSE_PROGRESS_RESET_SUCCESSFULLY', 'Course Progress Reset Successfully'),
 (1136, 2, 'LBL_COURSE_PROGRESS_RESET_SUCCESSFULLY', ''),
-(1137, 1, 'LBL_COURSE_PURCHASED', 'Purchased Coupons'),
-(1138, 2, 'LBL_COURSE_PURCHASED', 'كوبونات تم شراؤها'),
+(1137, 1, 'LBL_COURSE_PURCHASED', 'Purchased Courses'),
+(1138, 2, 'LBL_COURSE_PURCHASED', 'الدورات المشتراة'),
 (1139, 1, 'LBL_COURSE_RATING_INFORMATION', 'Course Rating Information'),
 (1140, 2, 'LBL_COURSE_RATING_INFORMATION', ''),
 (1141, 1, 'LBL_COURSE_REFUND_REQUESTS', 'Course Refund Requests'),
