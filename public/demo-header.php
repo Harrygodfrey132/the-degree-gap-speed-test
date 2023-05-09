@@ -138,7 +138,7 @@
         top: 0;
         z-index: 12;
         width: 100%;
-        height: 60px;
+        height: 30px;
     }
     .preview-header a {
         color: inherit;
@@ -146,16 +146,17 @@
     .preview-progress__head{
         display: flex;
         align-items: center;
-        justify-content: space-between;
+
         font-size: 0.85rem;
-        padding-bottom: 0.4rem;
+
     }
     .progress-count{
         font-weight: 800;
         color: #ff793d;
+        padding:0 5px;
     }
     .preview-container{
-        min-height: 40px;
+        min-height: 30px;
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
@@ -166,6 +167,11 @@
         -ms-flex-pack: justify;
         justify-content: space-between;
     }
+
+    .is-preview-on .section-filters{
+        top:30px;
+    }
+
     @media(min-width:576px){
         .is-preview-on.home.home-index .header{
             position:relative;
@@ -176,7 +182,7 @@
         }
     }
     .is-preview-on .leftside{
-        padding-top: 132px;
+        padding-top: 98px;
     }
     @media(min-width:1199px){
         .is-preview-on.is-filter-fixed .section-filters{
@@ -210,8 +216,8 @@
         justify-content: center;
     }
     .preview-controls__action{
-        width: 60px;
-        height: 60px;
+        width: 30px;
+        height: 30px;
         position: relative;
         display: -webkit-box;
         display: -ms-flexbox;
@@ -237,8 +243,8 @@
         opacity: 1;
     }
     .control-svg{
-        width: 32px;
-        height: 32px;
+        width: 20px;
+        height: 20px;
         position: relative;
         overflow: hidden;
     }
@@ -250,11 +256,13 @@
         fill: currentColor;
     }
     .btn-preview{
-        padding: 0.6rem 1.2rem;
+        padding:3px 1.2rem;
         border: 1px solid transparent;
         font-size: 13px;
         border-radius:3px;
         background: #5138EE;
+        margin-top:1px;
+        margin-bottom:1px;
     }
     .btn-preview:hover{
         color: #000;
@@ -264,12 +272,12 @@
         margin-left: auto;
     }
     .preview-close{
-        width: 60px;
-        height: 60px;
+        width: 30px;
+        height: 30px;
         position: relative;
         margin-left: 1rem;
         text-align: center;
-        line-height: 60px;
+        line-height: 30px;
         overflow: hidden;
     }
     .preview-close::before{
@@ -280,7 +288,7 @@
         bottom: 0;
         margin: auto;
         content: "+";
-        font-size:3rem;
+        font-size:24px;
         font-weight: 500;
         transform: rotate(45deg);
         -webkit-transform: rotate(45deg);
@@ -312,8 +320,8 @@
         font-size: 11px;
     }
     .preview-controls__action--admin .control-svg{
-        width: 30px;
-        height: 30px;
+        width: 16px;
+        height: 16px;
     }
     @media(max-width:1199px){
         .preview-container__cell.preview-container__middle{
@@ -357,11 +365,6 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
                 <div class="preview-progress__head">
                     <span>Database Restore In</span>
                     <span><span class="progress-count" id="restoreCounter">00:00:00</span></span>
-                </div>
-                <div class="preview-progress__body">
-                    <div class="progress-ui">
-                        <div class="progress-ui__bar" role="progressbar" style="width:25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
                 </div>
             </a>
         </div>

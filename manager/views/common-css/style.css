@@ -11084,7 +11084,7 @@ body.page--front .page__cell #footer {
 }
 
 .is-preview-on .leftside{
-    padding-top: 120px;
+    padding-top: 98px;
 }
 
 
@@ -11122,3 +11122,6 @@ form.layout--ltr{text-align: left!important;}
 .site-stats .site-stats-item h5{margin-bottom: 1rem; color: #111;}
 .underline-link{text-decoration: underline;}
 .btn-primary-bordered{background-color: #fff; color: var(--secondary-color); border: 1px solid var(--secondary-color);}
+
+
+.is-preview-on #header{top:30px;}
