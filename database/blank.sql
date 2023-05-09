@@ -3,8 +3,8 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: May 08, 2023 at 05:26 PM
--- Server version: 8.0.32-0ubuntu0.20.04.2
+-- Generation Time: May 09, 2023 at 10:52 AM
+-- Server version: 8.0.33-0ubuntu0.20.04.1
 -- PHP Version: 8.1.18
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
@@ -2401,11 +2401,11 @@ INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_
 (13, 'cancel bank transfer pending orders', 'cancelBankTransPendingOrders', 1, 1),
 (14, 'Group Class/Package cancelled due to no bookings', 'cancelNotBookedClasses', 1, 1),
 (16, 'Completed courses payment settlement', 'completedCourseSettlement', 60, 1),
-(17, 'shuffle/revoke Zoom License', 'shuffleZoomLicense', 1, 1),
+(17, 'shuffle/revoke Zoom License', 'revokeLicenses', 1, 1),
 (18, 'Send Wallet Balance maintain Reminder for subscription before one day ', 'sendWalletBalanceReminder/2', 1, 1),
 (19, 'Send Wallet Balance maintain Reminder for subscription before 3 day', 'sendWalletBalanceReminder/3', 1, 1),
 (20, 'Send Wallet Balance maintain Reminder for subscription before 7 day', 'sendWalletBalanceReminder/4', 1, 1),
-(21, 'Restore Demo Database', 'restoreDb', 1440, 1),
+(21, 'Restore Demo Database', 'restoreDb', 2, 1),
 (22, 'Sync the currency converted rates ', 'syncCurrencyRates', 720, 1),
 (23, 'Delete old Email Logs', 'removeArchivedEmails', 1440, 1);
 
@@ -10255,7 +10255,7 @@ CREATE TABLE `tbl_order_packages` (
 CREATE TABLE `tbl_order_payments` (
   `ordpay_id` bigint NOT NULL,
   `ordpay_order_id` bigint NOT NULL,
-  `ordpay_amount` decimal(10,2) NOT NULL,
+  `ordpay_amount` decimal(20,8) NOT NULL,
   `ordpay_pmethod_id` int NOT NULL,
   `ordpay_txn_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ordpay_status` int NOT NULL,
