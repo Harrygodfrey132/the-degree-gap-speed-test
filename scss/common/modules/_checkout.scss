@@ -93,7 +93,7 @@
             
         }
         @media(max-width: theme('breakpoints.md','value')){
-            min-height:90vh; padding-bottom: 12rem;
+            min-height:75vh; max-height:75vh; padding-bottom: 12rem;
         }
     }
 
