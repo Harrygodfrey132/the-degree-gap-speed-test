@@ -147,6 +147,7 @@ class Configurations extends FatModel
         /* get courses and teachers count */
         $srch = new SearchBase(Course::DB_TBL);
         $srch->addMultipleFields(['course_id', 'course_user_id']);
+        $srch->addCondition('course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->doNotCalculateRecords();
         if ($courses = FatApp::getDb()->fetchAll($srch->getResultSet())) {
             $stats['teachers'] = count(array_unique(array_column($courses, 'course_user_id')));
