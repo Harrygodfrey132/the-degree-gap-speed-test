@@ -196,7 +196,7 @@ $payins[0] = Label::getLabel('LBL_N/A');
                                             case Order::TYPE_COURSE:
                                                 ?>
                                                 <strong><?php echo Label::getLabel('LBL_COURSE_TITLE'); ?> : </strong><?php echo $childeOrderDetails['course_title']; ?><br>
-                                                <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo ucwords($childeOrderDetails['user_first_name']. ' ' .$childeOrderDetails['user_last_name']); ?><br>
+                                                <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo ucwords($childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']); ?><br>
                                                 <strong><?php echo Label::getLabel('LBL_TEACHER_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['user_email']; ?><br>
                                                 <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['ordcrs_amount']); ?><br>
                                                 <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcrs_commission'] . '%'; ?><br>
@@ -215,7 +215,7 @@ $payins[0] = Label::getLabel('LBL_N/A');
                         <h4><?php echo Label::getLabel('LBL_ORDER_PAYMENT_HISTORY'); ?></h4>
                     </div>
                     <div class="sectionbody">
-                        <table class="table">
+                        <table class="table table--listing table--payement">
                             <tbody>
                                 <tr>
                                     <th width="15%"><?php echo Label::getLabel('LBL_DATE_ADDED'); ?></th>
@@ -254,11 +254,11 @@ $payins[0] = Label::getLabel('LBL_N/A');
                                 <?php foreach ($order['orderPayments'] as $row) { ?>
                                     <tr>
                                         <td><?php echo FatDate::format($row['ordpay_datetime'], true); ?></td>
-                                        <td><?php echo $row['ordpay_txn_id']; ?></td>
+                                        <td><div class="break-me"><?php echo $row['ordpay_txn_id']; ?></div></td>
                                         <td><?php echo Label::getLabel('LBL_' . $payins[$row['ordpay_pmethod_id']]); ?></td>
                                         <td><?php echo MyUtility::formatMoney($row['ordpay_amount']); ?></td>
                                         <td>
-                                            <div class="break-me collapse-text" style="overflow: auto;"><?php echo $row['ordpay_response']; ?></div>
+                                            <div class="break-me" ><?php echo $row['ordpay_response']; ?></div>
                                             <a class="collapse-btn" href="javascript:void(0)"><?php echo Label::getLabel('LBL_SHOW_MORE'); ?></a>
                                         </td>
                                     </tr>
