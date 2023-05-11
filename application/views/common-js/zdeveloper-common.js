@@ -431,4 +431,13 @@ $(document).ready(function () {
             debounceTimer = setTimeout(() => func.apply(context, args), delay);
         };
     };
+
+    callAnalyticsEvent = function (event_name, event_data = {}) {
+        if (!googleAnalyticsEnabled) {
+            return true;
+        }
+        gtag('event', event_name, event_data);
+        return true;
+    };
+
 });
