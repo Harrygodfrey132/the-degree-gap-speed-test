@@ -13,23 +13,19 @@ $systemCurrency = MyUtility::getSystemCurrency();
 ?>
 <div class="content-panel">
     <div class="content-panel__head">
-        <div class="d-lg-flex align-items-center justify-content-between">
-            <div>
-                <h5><?php echo Label::getLabel('LBL_Manage_Prices'); ?></h5>
-                <p class="margin-top-1 margin-bottom-0 style-italic">
-                    <?php echo Label::getLabel('LBL_MANAGE_PRICES_INFO_TEXT'); ?>
-                </p>
-                <p class="margin-top-1 margin-bottom-0 color-primary">
-                    <?php
-                    if (FatApp::getConfig('CONF_MANAGE_PRICES') == AppConstant::YES) {
-                        echo Label::getLabel('LBL_NOTE:_PRICES_ARE_MANAGED_BY_ADMIN_AND_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
-                    } else {
-                        echo Label::getLabel('LBL_NOTE:_ENTER_ALL_PRICES_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
-                    }
-                    ?>
-                </p>
-            </div>
-        </div>
+        <h5><?php echo Label::getLabel('LBL_Manage_Prices'); ?></h5>
+        <p class="margin-top-1 margin-bottom-0 style-italic">
+            <?php echo Label::getLabel('LBL_MANAGE_PRICES_INFO_TEXT'); ?>
+        </p>
+        <p class="alert alert--small alert--info margin-top-4">
+            <?php
+            if (FatApp::getConfig('CONF_MANAGE_PRICES') == AppConstant::YES) {
+                echo Label::getLabel('LBL_NOTE:_PRICES_ARE_MANAGED_BY_ADMIN_AND_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
+            } else {
+                echo Label::getLabel('LBL_NOTE:_ENTER_ALL_PRICES_ARE_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
+            }
+            ?>
+        </p>
     </div>
     <div class="content-panel__body">
         <?php echo $frm->getFormTag(); ?>
@@ -57,7 +53,9 @@ $systemCurrency = MyUtility::getSystemCurrency();
                             <?php $userLangs = array_column($userLangs, 'utlang_id', 'tlang_name'); ?>
                             <?php foreach ($userLangs as $langName => $langId) { ?>
                                 <tr class="table-controls__row has-price">
-                                    <td class="table-controls__colum first-child"> <?php echo $langName ?></td>
+                                    <td class="table-controls__colum first-child">
+                                        <?php echo $frm->getFieldHtml('tlang_name[' . $langId . ']'); ?>
+                                    </td>
                                     <td class="table-controls__colum color1">
                                         <div class="small-field">
                                             <?php echo $frm->getFieldHtml('utlang_price[' . $langId . ']'); ?>

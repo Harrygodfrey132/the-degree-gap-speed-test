@@ -21,7 +21,6 @@ class Commission extends MyAppModel
     public function __construct(int $id = 0)
     {
         parent::__construct(static::DB_TBL, 'comm_id', $id);
-        $this->objMainTableRecord->setSensitiveFields(['comm_is_mandatory']);
     }
 
     /**

@@ -16,6 +16,9 @@ class LanguagesController extends AdminBaseController
      */
     public function __construct(string $action)
     {
+        if (MyUtility::isDemoUrl()) {
+            FatUtility::exitWithErrorCode(404);
+        }
         parent::__construct($action);
         $this->objPrivilege->canViewLanguage();
         $this->set("canEdit", $this->objPrivilege->canEditLanguage(true));

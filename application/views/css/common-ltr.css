@@ -698,7 +698,8 @@ ul {
         overflow-x: hidden; } }
     @media (max-width: 767px) {
       .box--checkout .box__body {
-        min-height: 90vh;
+        min-height: 75vh;
+        max-height: 75vh;
         padding-bottom: 12rem; } }
   .box--checkout .box-foot {
     margin-top: auto;
@@ -16107,7 +16108,8 @@ a.ui-button:active {
   padding: 15px;
   border-radius: var(--radius-0);
   width: auto;
-  min-width: 400px; }
+  min-width: 400px;
+  z-index: 2 !important; }
 
 .ui-datepicker-header.ui-widget-header {
   background: 0 0;

@@ -57,6 +57,7 @@ $(document).ready(function () {
     $(document).bind('beforeReveal.facebox', function () { });
     $(document).bind('afterClose.facebox', function () {
         $('html').removeClass('show-facebox');
+        $('#facebox .content').empty();
     });
     setUpJsTabs = function () {
         $(".tabs-content-js").hide();
@@ -344,14 +345,14 @@ $(document).ready(function () {
     };
     resetIframe = function (frame) {
         var height = $(frame).contents().height();
-        $(frame).css({ height: height + 'px' });
+        $(frame).css({height: height + 'px'});
         $(frame).parent('.iframe-content').css('height', height + 'px');
     };
     resetIframes = function () {
         $('.iframe-content').each(function () {
             var iframe = $(this).children('iframe');
             var height = iframe.contents().height();
-            iframe.css({ height: height + 'px' });
+            iframe.css({height: height + 'px'});
             $(this).css('height', height + 'px');
         });
     };

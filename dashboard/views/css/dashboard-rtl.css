@@ -34,7 +34,7 @@ p {
   margin-bottom: 1rem;
   color: inherit;
   line-height: 1.8;
-  color: var(--color-gray-1000); }
+  color: var(--color-black); }
 
 .dashboard-learner {
   background-color: #EDEFF3; }
@@ -1190,6 +1190,10 @@ p {
   @media (max-width: 991px) {
     .infobar {
       padding: var(--padding-4); } }
+  .infobar__content-more ul {
+    list-style: decimal inside; }
+    .infobar__content-more ul li {
+      padding: 5px 0; }
 
 .infobar__media-icon--tick:after {
   content: "";

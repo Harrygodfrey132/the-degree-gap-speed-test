@@ -423,6 +423,10 @@ class TeacherController extends DashboardController
     {
         $frm = new Form('frmLangPrice');
         foreach ($langs as $lang) {
+            $langname = $frm->addHTML($lang['tlang_name'], 'tlang_name[' . $lang['utlang_id'] . ']', $lang['tlang_name']);
+            if (empty(FatApp::getConfig('CONF_MANAGE_PRICES'))) {
+                $langname->htmlAfterField = '<small>(' . str_replace(['{min}', '{max}'], [MyUtility::formatMoney(max($lang['tlang_min_price'], 1)), MyUtility::formatMoney($lang['tlang_max_price'])], Label::getLabel('LBL_Price_Between_{min}_AND_{max}')) . ')</small>';
+            }
             $fld = $frm->addTextBox($lang['tlang_name'], 'utlang_price[' . $lang['utlang_id'] . ']', $lang['utlang_price'],
                     ['data-lang_id' => $lang['utlang_id'], 'onkeyup' => 'updatePrice(this)',
                         'placeholder' => MyUtility::formatSystemMoney('0.00')]);
@@ -432,6 +436,7 @@ class TeacherController extends DashboardController
                 $fld->requirements()->setFloat();
             } else {
                 $fld->addFieldTagAttribute('disabled', 'disabled');
+                $fld->setFieldTagAttribute('class', 'border-0');
             }
         }
         $slotOptions = [];

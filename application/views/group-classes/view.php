@@ -29,7 +29,7 @@ $teacherName = $class['user_full_name'];
                 <div class="sticky-side-panel">
                     <div class="view-box">
                         <div class="view-box__head">
-                            <div class="profile-meta d-flex align-items-center">
+                            <a href="<?php echo MyUtility::makeUrl('Teachers', 'view', [$class['user_username']]) ?>" class="profile-meta d-flex align-items-center">
                                 <div class="profile-meta__media margin-right-4">
                                     <span class="avtar" data-title="M">
                                         <img src="<?php echo FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['grpcls_teacher_id'], Afile::SIZE_MEDIUM]), CONF_DEF_CACHE_TIME, '.jpg'); ?>" alt="<?php echo $class['user_first_name'] . ' ' . $class['user_last_name']; ?>" />
@@ -46,7 +46,7 @@ $teacherName = $class['user_full_name'];
                                         <span class="count"><?php echo $class['testat_reviewes'] . ' ' . Label::getLabel('LBL_REVIEW(s)'); ?></span>
                                     </div>
                                 </div>
-                            </div>
+                            </a>
                         </div>
                         <div class="view-box__body">
                             <div class="view-list">
