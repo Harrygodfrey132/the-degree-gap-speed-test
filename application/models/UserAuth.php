@@ -605,7 +605,7 @@ class UserAuth extends FatModel
      * @param string $email
      * @return bool|array
      */
-    public function facebookLogin(string $id, string $name, string $email = '')
+    public function facebookLogin(string $id, string $name, string $email = null)
     {
         if (empty($id)) {
             $this->error = Label::getLabel('ERR_INVALID_REQUEST');
