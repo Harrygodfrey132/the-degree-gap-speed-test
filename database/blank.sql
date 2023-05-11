@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: May 09, 2023 at 10:52 AM
+-- Generation Time: May 11, 2023 at 12:55 PM
 -- Server version: 8.0.33-0ubuntu0.20.04.1
 -- PHP Version: 8.1.18
 
@@ -556,16 +556,20 @@ INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `appl
 (444, 2, 'appApplyCoupon', 'Apply Coupon'),
 (445, 1, 'appIssueReported', 'Issue Reported'),
 (446, 2, 'appIssueReported', 'Issue Reported'),
-(459, 1, 'appPaymentMethods', 'Payment Methods'),
-(460, 1, 'appEnterCouponCode', 'Enter coupon code'),
-(461, 1, 'appRemove', 'Remove'),
-(462, 1, 'appAvailableCoupons', 'Available Coupons'),
-(463, 1, 'appApply', 'Apply'),
-(464, 2, 'appPaymentMethods', 'Payment Methods'),
-(465, 2, 'appEnterCouponCode', 'Enter coupon code'),
-(466, 2, 'appRemove', 'Remove'),
-(467, 2, 'appAvailableCoupons', 'Available Coupons'),
-(468, 2, 'appApply', 'Apply');
+(449, 1, 'appPaymentMethods', 'Payment Methods'),
+(450, 1, 'appEnterCouponCode', 'Enter coupon code'),
+(451, 1, 'appRemove', 'Remove'),
+(452, 1, 'appAvailableCoupons', 'Available Coupons'),
+(453, 1, 'appApply', 'Apply'),
+(454, 2, 'appPaymentMethods', 'Payment Methods'),
+(455, 2, 'appEnterCouponCode', 'Enter coupon code'),
+(456, 2, 'appRemove', 'Remove'),
+(457, 2, 'appAvailableCoupons', 'Available Coupons'),
+(458, 2, 'appApply', 'Apply'),
+(486, 1, 'appEmailAddress', 'Email Address'),
+(487, 2, 'appEmailAddress', 'Email Address'),
+(822, 1, 'appWalletBalanceIsInsufficient', 'Wallet Balance is Insufficient'),
+(823, 2, 'appWalletBalanceIsInsufficient', 'Wallet Balance is Insufficient');
 
 -- --------------------------------------------------------
 
@@ -2817,7 +2821,7 @@ CREATE TABLE `tbl_faq` (
 INSERT INTO `tbl_faq` (`faq_id`, `faq_identifier`, `faq_category`, `faq_active`, `faq_added_on`) VALUES
 (1, 'Can the teachers and students check the scheduled lessons as per their time zones?', 4, 1, '2023-03-12 08:51:41'),
 (2, 'Is there any feature to record audio and video?', 4, 1, '2023-03-12 08:54:31'),
-(3, 'Can a teacher reschedule a lesson if he/she misses it?', 1, 1, '2023-03-12 08:56:56'),
+(3, 'Can a learner/teacher reschedule a lesson?', 1, 1, '2023-03-12 08:56:56'),
 (4, 'How can teachers enhance their profiles and make it outstanding?', 1, 1, '2023-03-12 08:58:29'),
 (5, 'Is there any feature to record audio and video?', 1, 1, '2023-03-12 08:59:30'),
 (6, 'Can teachers teach lessons using a mobile device?', 2, 1, '2023-03-12 09:00:27'),
@@ -2896,22 +2900,22 @@ CREATE TABLE `tbl_faq_lang` (
 INSERT INTO `tbl_faq_lang` (`faqlang_faq_id`, `faqlang_lang_id`, `faq_title`, `faq_description`) VALUES
 (1, 1, 'Can the teachers and students check the scheduled lessons as per their time zones?', 'Yes, teachers and students can see the scheduled lessons as per their time zones, simplifying the problem for teachers and students located in different time zones. They can go to \"Settings\" and select their \"Time Zone\".'),
 (1, 2, 'هل يمكن للمعلمين والطلاب التحقق من الدروس المجدولة حسب مناطقهم الزمنية؟', 'نعم ، يمكن للمعلمين والطلاب رؤية الدروس المجدولة وفقا لمناطقهم الزمنية ، مما يبسط المشكلة للمعلمين والطلاب الموجودين في مناطق زمنية مختلفة. يمكنهم الانتقال إلى \"الإعدادات\" وتحديد \"المنطقة الزمنية\" الخاصة بهم.'),
-(2, 1, 'Is there any feature to record audio and video?', 'The audio/video recording feature depends on the third-party API integrated into the system. The API currently integrated is CometChat that does support the recording functionality. However, we are coming up with a new release of Platform with a new API - LessonFace that supports audio/video recording.'),
-(2, 2, 'هل هناك أي ميزة لتسجيل الصوت والفيديو؟', 'تعتمد ميزة تسجيل الصوت / الفيديو على واجهة برمجة تطبيقات الطرف الثالث المدمجة في النظام. واجهة برمجة التطبيقات المدمجة حاليا هي CometChat التي تدعم وظيفة التسجيل. ومع ذلك ، فإننا نأتي بإصدار جديد من النظام الأساسي مع واجهة برمجة تطبيقات جديدة - LessonFace تدعم تسجيل الصوت / الفيديو.'),
-(3, 1, 'Can a teacher reschedule a lesson if he/she misses it?', '\r\n<div>Yes, a teacher can reschedule a lesson if it is missed. To reschedule a lesson:</div>\r\n<ul>\r\n	<li>Sign in to the account. Go to \"Lessons\".</li>\r\n	<li>The missed lesson will be listed under the \"Lessons\".</li>\r\n	<li>Click on the \"Reschedule Lesson\" icon of the missed lesson.</li>\r\n	<li>A pop-up box will open. Mention a comment for rescheduling the lesson for the student and click \"Send\".</li>\r\n</ul>'),
-(3, 2, 'هل يمكن للمعلم إعادة جدولة الدرس إذا فاته؟', '\r\n<div>نعم ، يمكن للمدرس إعادة جدولة الدرس إذا فاته. لإعادة جدولة درس:</div>\r\n<ul>\r\n	<li>سجل الدخول إلى الحساب. انتقل إلى \"الدروس\".</li>\r\n	<li>سيتم إدراج الدرس الفائت ضمن \"الدروس\".</li>\r\n	<li>انقر على أيقونة \"إعادة جدولة الدرس\" للدرس الفائت.</li>\r\n	<li>سيتم فتح مربع منبثق. اذكر تعليقا لإعادة جدولة الدرس للطالب وانقر على \"إرسال\".</li>\r\n</ul> '),
+(2, 1, 'Is there any feature to record audio and video?', 'The audio/video recording feature depends on the third-party API integrated into the system. The API currently integrated is AtomChat that does support the recording functionality. However, we are coming up with a new release of Yo!Coach with a new API - LessonSpace that supports audio/video recording. '),
+(2, 2, 'هل هناك أي ميزة لتسجيل الصوت والفيديو؟', 'تعتمد ميزة تسجيل الصوت / الفيديو على واجهة برمجة تطبيقات الطرف الثالث المدمجة في النظام. واجهة برمجة التطبيقات المدمجة حاليًا هي AtomChat التي تدعم وظيفة التسجيل. ومع ذلك ، فإننا نتوصل إلى إصدار جديد من Yo! Coach بواجهة برمجة تطبيقات جديدة - LessonSpace الذي يدعم تسجيل الصوت / الفيديو.'),
+(3, 1, 'Can a learner/teacher reschedule a lesson?', '\r\n<div>Yes, a learner/teacher can reschedule/unschedule a lesson till allowed duration(set by Admin). To reschedule a lesson:</div>\r\n<ul>\r\n	<li>Sign in to the account. Go to \"Lessons\".</li>\r\n	<li>The scheduled lesson will be listed under the \"Lessons\".</li>\r\n	<li>Click on the \"Reschedule Lesson\" icon of the missed lesson.</li>\r\n	<li>A pop-up box will open. Mention a comment for rescheduling the lesson for the student and click \"Send\".</li>\r\n</ul>'),
+(3, 2, 'هل يمكن للمتعلم / المعلم إعادة جدولة الدرس؟', '<div> نعم ، يمكن للمتعلم / المعلم إعادة جدولة / إلغاء جدول الدرس حتى المدة المسموح بها (يحددها المسؤول). لإعادة جدولة الدرس: </div>\r\n<ul>\r\n<li> سجّل الدخول إلى الحساب. انتقل إلى \"الدروس\". </li>\r\n<li> سيتم إدراج الدرس المجدول ضمن \"الدروس\". </ li>\r\n<li> انقر على أيقونة \"إعادة جدولة الدرس\" الخاصة بالدرس الفائت. </ li>\r\n<li> سيفتح مربع منبثق. اذكر تعليقًا لإعادة جدولة الدرس للطالب وانقر على \"إرسال\". </ li>\r\n</ul>'),
 (4, 1, 'How can teachers enhance their profiles and make it outstanding?', 'Teachers can include the YouTube link of their introduction video to make it more attractive. They can also include relevant information about themselves like biography, skills, experience, and languages which also helps in making their profile outstanding.'),
 (4, 2, 'كيف يمكن للمعلمين تحسين ملفاتهم الشخصية وجعلها متميزة؟', 'يمكن للمدرسين تضمين رابط YouTube لفيديو التعريف الخاص بهم لجعله أكثر جاذبية. يمكنهم أيضا تضمين معلومات ذات صلة عن أنفسهم مثل السيرة الذاتية والمهارات والخبرة واللغات التي تساعد أيضا في جعل ملفهم الشخصي متميزا. '),
-(5, 1, 'Is there any feature to record audio and video?', 'The audio/video recording feature depends on the third-party API integrated into the system. The API currently integrated is CometChat that does support the recording functionality. However, we are coming up with a new release of Platform with a new API - LessonFace that supports audio/video recording. '),
-(5, 2, 'هل هناك أي ميزة لتسجيل الصوت والفيديو؟', 'تعتمد ميزة تسجيل الصوت / الفيديو على واجهة برمجة تطبيقات الطرف الثالث المدمجة في النظام. واجهة برمجة التطبيقات المدمجة حاليا هي CometChat التي تدعم وظيفة التسجيل. ومع ذلك ، فإننا نأتي بإصدار جديد من النظام الأساسي مع واجهة برمجة تطبيقات جديدة - LessonFace تدعم تسجيل الصوت / الفيديو.  '),
+(5, 1, 'Is there any feature to record audio and video?', 'The audio/video recording feature depends on the third-party API integrated into the system. The API currently integrated is AtomChat that does support the recording functionality. However, we are coming up with a new release of Yo!Coach with a new API - LessonSpace that supports audio/video recording. '),
+(5, 2, 'هل هناك أي ميزة لتسجيل الصوت والفيديو؟', 'تعتمد ميزة تسجيل الصوت / الفيديو على واجهة برمجة تطبيقات الطرف الثالث المدمجة في النظام. واجهة برمجة التطبيقات المدمجة حاليًا هي AtomChat التي تدعم وظيفة التسجيل. ومع ذلك ، فإننا نتوصل إلى إصدار جديد من Yo! Coach بواجهة برمجة تطبيقات جديدة - LessonSpace الذي يدعم تسجيل الصوت / الفيديو.'),
 (6, 1, 'Can teachers teach lessons using a mobile device?', 'Yes, Platform is mobile responsive and can be used on a mobile device. However, there is no mobile app for it currently.'),
 (6, 2, 'هل يمكن للمعلمين تدريس الدروس باستخدام جهاز محمول؟', 'نعم ، النظام الأساسي مستجيب للجوال ويمكن استخدامه على جهاز محمول. ومع ذلك ، لا يوجد تطبيق جوال له حاليا. '),
 (7, 1, 'How can students schedule a lesson?', '\r\n<div>To schedule a lesson:</div>\r\n<div>Sign in to the account. Go to \" Teachers\" which will open a list of teachers registered on the portal.</div>\r\n<div>Select a teacher with whom you want to schedule a lesson and go to his/her profile.</div>\r\n<div>Students can now either book a free trial session or purchase a lesson.</div>\r\n<div>Booking a free trial will open the availability calendar of the teacher. Students can then select a date and time from the calendar and confirm the booking.</div>\r\n<div>To purchase a lesson, students are required to make the payment, and further schedule the lesson as per the availability of the teacher.</div> '),
 (7, 2, 'كيف يمكن للطلاب جدولة الدرس؟', '\r\n<div>لجدولة درس:</div>\r\n<div>سجل الدخول إلى الحساب. انتقل إلى \" المعلمين\" الذي سيفتح قائمة بالمعلمين المسجلين على البوابة.</div>\r\n<div>حدد المعلم الذي تريد جدولة درس معه وانتقل إلى ملفه الشخصي.</div>\r\n<div>يمكن للطلاب الآن إما حجز جلسة تجريبية مجانية أو شراء درس.</div>\r\n<div>سيؤدي حجز نسخة تجريبية مجانية إلى فتح تقويم التوفر للمعلم. يمكن للطلاب بعد ذلك تحديد تاريخ ووقت من التقويم وتأكيد الحجز.</div>\r\n<div>لشراء درس ، يتعين على الطلاب إجراء الدفع ، وجدولة الدرس وفقا لتوافر المعلم.</div>'),
 (8, 1, 'How do new students get started?', '\r\n<div>To get started on the platform, students are required to register with their email account and verify it by clicking the link sent on their email address.</div>\r\n<div>After the verification, students can log in and set up their profile like picture, phone number, country, timezone, etc.</div>\r\n<div>Students can then search for the teachers as per their requirements by entering the subject/course name.</div>\r\n<div>After shortlisting the teachers, students can book a free trial session with them to have a better understanding of the teacher and see if they both can work together.</div>\r\n<div>Post that, the students can select a teacher that suits them and continue with their classes.</div>'),
 (8, 2, 'كيف يبدأ الطلاب الجدد؟', '\r\n<div>للبدء في النظام الأساسي ، يتعين على الطلاب التسجيل باستخدام حساب بريدهم الإلكتروني والتحقق منه بالنقر فوق الارتباط المرسل على عنوان بريدهم الإلكتروني.</div>\r\n<div>بعد التحقق ، يمكن للطلاب تسجيل الدخول وإعداد ملفهم الشخصي مثل الصورة ورقم الهاتف والبلد والمنطقة الزمنية وما إلى ذلك.</div>\r\n<div>يمكن للطلاب بعد ذلك البحث عن المعلمين وفقا لمتطلباتهم عن طريق إدخال اسم الموضوع / الدورة التدريبية.</div>\r\n<div>بعد وضع قائمة مختصرة بالمعلمين ، يمكن للطلاب حجز جلسة تجريبية مجانية معهم للحصول على فهم أفضل للمعلم ومعرفة ما إذا كان بإمكانهما العمل معا.</div>\r\n<div>بعد ذلك ، يمكن للطلاب اختيار المعلم الذي يناسبهم ومتابعة فصولهم الدراسية.</div>'),
-(9, 1, 'What are the trial sessions? How can students schedule trial sessions?', '\r\n<div>Trial sessions are the initial meetings between the teachers and students as a way of exchanging introductions. Teachers give a brief teaching demonstration so that both of them can decide whether working together is a good fit.</div>\r\n<div>Trial sessions last for 30 minutes and are free of cost. Students can book the trial lessons by:</div>\r\n<div>Find a teacher you want to book a trial with.</div>\r\n<div>On their detailed information page you will see a \'Book Free Trial\' button.</div>\r\n<div>Clicking the \'Book Free Trial\' button will open their availability calendar from where you can select the date and time for your trial sessions.</div>\r\n<div>Click \'Book Lesson\' which will redirect you to the checkout page where you&nbsp; &nbsp;have to \'Confirm Order\'. Your trial lesson is then booked.</div>\r\n<div>The system allows each student to take one trial lesson per teacher.</div>'),
-(9, 2, 'ما هي جلسات المحاكمة؟ كيف يمكن للطلاب جدولة الجلسات التجريبية؟', '\r\n<div>الجلسات التجريبية هي الاجتماعات الأولية بين المعلمين والطلاب كوسيلة لتبادل المقدمات. يقدم المعلمون عرضا تعليميا موجزا حتى يتمكن كلاهما من تحديد ما إذا كان العمل معا مناسبا أم لا.</div>\r\n<div>تستمر جلسات المحاكمة لمدة 30 دقيقة وهي مجانية. يمكن للطلاب حجز الدروس التجريبية عن طريق:</div>\r\n<div>ابحث عن مدرس تريد حجز نسخة تجريبية معه.</div>\r\n<div>في صفحة المعلومات التفصيلية الخاصة بهم ، سترى زر \"كتاب تجريبي مجاني\".</div>\r\n<div>سيؤدي النقر فوق الزر \"حجز نسخة تجريبية مجانية\" إلى فتح تقويم التوفر الخاص بهم حيث يمكنك تحديد التاريخ والوقت لجلساتك التجريبية.</div>\r\n<div>انقر فوق \"حجز الدرس\" الذي سيعيد توجيهك إلى صفحة الخروج حيث يتعين عليك&nbsp; &nbsp;\"تأكيد الطلب\". ثم يتم حجز درسك التجريبي.</div>\r\n<div>يسمح النظام لكل طالب بأخذ درس تجريبي واحد لكل معلم.</div> ');
+(9, 1, 'What are the trial sessions? How can students schedule trial sessions?', '\r\n<ul>\r\n	<li>Trial sessions are the initial meetings between the teachers and students as a way of exchanging introductions.</li>\r\n	<li>Teachers give a brief teaching demonstration so that both of them can decide whether working together is a good fit.</li>\r\n	<li>Trial sessions last for 15(set by admin) minutes and are free of cost. Students can book the trial lessons by:</li>\r\n	<li>Find a teacher you want to book a trial with.</li>\r\n	<li>On their detailed information page you will see a \'Book Free Trial\' button.</li>\r\n	<li>Clicking the \'Book Free Trial\' button will open their availability calendar from where you can select the date and time for your trial sessions.</li>\r\n	<li>Click \'Book Lesson\' which will redirect you to the checkout page where you&nbsp; &nbsp;have to \'Confirm Order\'. Your trial lesson is then booked.</li>\r\n	<li>The system allows each student to take one trial lesson per teacher.</li>\r\n</ul>'),
+(9, 2, 'ما هي جلسات المحاكمة؟ كيف يمكن للطلاب جدولة الجلسات التجريبية؟', '<ul>\r\n<li> الجلسات التجريبية هي الاجتماعات الأولية بين المعلمين والطلاب كوسيلة لتبادل المقدمات. </ li>\r\n<li> يقدم المعلمون شرحًا تعليميًا موجزًا حتى يتمكن كلاهما من تحديد ما إذا كان العمل معًا مناسبًا أم لا. </ li>\r\n<li> تستمر الجلسات التجريبية لمدة 15 دقيقة (يحددها المشرف) وتكون مجانية. يمكن للطلاب حجز الدروس التجريبية عن طريق: </li>\r\n<li> ابحث عن مدرس ترغب في حجز تجربة معه. </ li>\r\n<li> في صفحة المعلومات التفصيلية الخاصة بهم ، سترى زر \"حجز نسخة تجريبية مجانية\". </ li>\r\n<li> سيؤدي النقر فوق الزر \"حجز إصدار تجريبي مجاني\" إلى فتح تقويم الإتاحة حيث يمكنك تحديد تاريخ ووقت جلسات الإصدار التجريبي. </ li>\r\n<li> انقر فوق \"حجز الدرس\" والذي سيعيد توجيهك إلى صفحة الخروج حيث & nbsp؛ على & nbsp ؛ يجب \"تأكيد الطلب\". ثم يتم حجز درسك التجريبي. </ li>\r\n<li> يسمح النظام لكل طالب بأخذ درس تجريبي واحد لكل معلم. </ li>\r\n</ul>');
 
 -- --------------------------------------------------------
 
@@ -12818,7 +12822,7 @@ ALTER TABLE `tbl_admin_commissions`
 -- AUTO_INCREMENT for table `tbl_app_labels`
 --
 ALTER TABLE `tbl_app_labels`
-  MODIFY `applbl_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=474;
+  MODIFY `applbl_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=896;
 
 --
 -- AUTO_INCREMENT for table `tbl_app_versions`
