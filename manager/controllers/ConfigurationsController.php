@@ -548,7 +548,8 @@ class ConfigurationsController extends AdminBaseController
                 $frm->addHtml('', 'Analytics', '<h3>' . Label::getLabel("LBL_MICROSOFT_TEXT_TRANSLATOR") . '</h3>');
                 $fld = $frm->addTextBox(Label::getLabel("LBL_SUBSCRIPTION_KEY"), 'CONF_MICROSOFT_TRANSLATOR_SUBSCRIPTION_KEY');
                 $frm->addHtml('', 'Analytics', '<h3>' . Label::getLabel("LBL_Google_Analytics") . '</h3>');
-                $fld = $frm->addTextBox(Label::getLabel("LBL_GOOGLE_ANALYTICS_TABLE_ID"), 'CONF_ANALYTICS_TABLE_ID');
+                $frm->addTextBox(Label::getLabel("LBL_GOOGLE_ANALYTICS_PROPERTY_ID"), 'CONF_ANALYTICS_TABLE_ID');
+                $frm->addTextarea(Label::getLabel('LBL_GOOGLE_ANALYTICS_CLIENT_JSON'), 'CONF_GOOGLE_ANALYTICS_CLIENT_JSON');
                 $frm->addHtml('', 'Analytics', '<h3>' . Label::getLabel("LBL_Google_Recaptcha") . '</h3>');
                 $fld = $frm->addTextBox(Label::getLabel("LBL_Site_Key"), 'CONF_RECAPTCHA_SITEKEY');
                 $fld = $frm->addTextBox(Label::getLabel("LBL_Secret_Key"), 'CONF_RECAPTCHA_SECRETKEY');

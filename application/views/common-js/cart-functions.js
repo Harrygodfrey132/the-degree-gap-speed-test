@@ -37,6 +37,7 @@ var cart = {
         fcom.ajax(fcom.makeUrl("Cart", "langSlots"), cart.prop, function (response) {
             $.facebox(response);
             cart.selectLanguage(cart.prop.ordles_tlang_id);
+            callAnalyticsEvent('book_lesson', {});
         });
     },
     priceSlabs: function (teacherId, tlangId, duration, quantity, type) {
@@ -65,8 +66,9 @@ var cart = {
     trailCalendar(teacherId) {
         fcom.process();
         cart.prop.ordles_type = FTRAIL_TYPE;
-        fcom.ajax(fcom.makeUrl("Cart", "trailCalendar"), { teacherId: teacherId }, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "trailCalendar"), {teacherId: teacherId}, function (response) {
             $.facebox(response, "facebox-large");
+            callAnalyticsEvent('book_trial_lesson', {});
         });
     },
     addLesson: function () {
@@ -105,25 +107,29 @@ var cart = {
     },
     addClass: function (classId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addClass"), { grpcls_id: classId }, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addClass"), {grpcls_id: classId}, function (response) {
             $.facebox(response, "facebox-large");
+            callAnalyticsEvent('book_class', {});
         });
     },
     addPackage: function (packageId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addPackage"), { packageId: packageId }, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addPackage"), {packageId: packageId}, function (response) {
             $.facebox(response, "facebox-large");
+            callAnalyticsEvent('book_class', {});
         });
     },
     addCourse: function (courseId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), { course_id: courseId }, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), {course_id: courseId}, function (response) {
             $.facebox(response, "facebox-large");
+            callAnalyticsEvent('book_course', {});
         });
     },
     addFreeCourse: function (courseId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), { course_id: courseId }, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), {course_id: courseId}, function (response) {
+            callAnalyticsEvent('book_trial_course', {});
             cart.confirmOrder(document.frmCheckout);
         });
     },
@@ -145,6 +151,7 @@ var cart = {
         fcom.process();
         form.submit.disabled = true;
         fcom.updateWithAjax(fcom.makeUrl("Cart", "confirmOrder"), fcom.frmData(form), function (response) {
+            callAnalyticsEvent('confirm_order', {});
             setTimeout(function () {
                 form.submit.disabled = false;
             }, 1000);
@@ -154,7 +161,7 @@ var cart = {
             if (response.status != 1) {
                 form.submit.disabled = false;
             }
-        }, { failed: true });
+        }, {failed: true});
     },
     applyCoupon: function (code) {
         if (code) {
@@ -205,7 +212,7 @@ var cart = {
         $('.select-tlang-target-js').slideUp();
         $('.select-tlang-trigger-js').removeClass('is-active');
         var selectedLang = $('input[name="ordles_tlang_id"]:checked')
-            .parent().find('.select-option__title span').text();
+                .parent().find('.select-option__title span').text();
         $('.selected-tlang-target-js').text(selectedLang);
         cart.prop.ordles_tlang_id = ordles_tlang_id;
         $('.timeslot-js').removeClass('is-active').hide();
@@ -234,7 +241,7 @@ var cart = {
         $('.select-slot-target-js').slideUp();
         $('.select-slot-trigger-js').removeClass('is-active');
         var selectedSlot = $('input[name="ordles_duration[' + cart.prop.ordles_tlang_id + ']"]:checked')
-            .parent().find('.select-option__title span').text();
+                .parent().find('.select-option__title span').text();
         $('.selected-slot-target-js').text(selectedSlot).show();
         cart.prop.ordles_duration = ordles_duration;
     },
@@ -248,7 +255,7 @@ var cart = {
             cart.prop.ordles_type = LESSON_TYPE_SUBCRIP;
         } else {
             cart.prop.ordles_type = LESSON_TYPE_REGULAR;
-        }
+    }
     },
     disableEnter: function (event) {
         if (event.keyCode == 13) {

@@ -1,6 +1,9 @@
 <?php
 
-use Google\Service\Analytics;
+use Google\Analytics\Data\V1beta\BetaAnalyticsDataClient;
+use Google\Analytics\Data\V1beta\DateRange;
+use Google\Analytics\Data\V1beta\Dimension;
+use Google\Analytics\Data\V1beta\Metric;
 
 /**
  * A Common Google Analytic Utility  
@@ -8,132 +11,130 @@ use Google\Service\Analytics;
  * @package YoCoach
  * @author Fatbit Team
  */
-class GoogleAnalytics extends Google
+class GoogleAnalytics extends FatModel
 {
 
-    private $redirect = null;
+    protected $client;
+    protected $startDate;
+    protected $endDate;
+    protected $dimensions = [];
+    protected $metrics = [];
+
+    const Events = ['page_view', 'first_visit', 'book_lesson', 'book_class', 'book_course', 'book_trial_lesson', 'book_trial_course', 'confirm_order'];
 
     /**
-     * Authorize Google
+     * Returns Generated Report data available from Google Analytic
      * 
-     * @param string $code
-     * @return boolean
+     * @return mix
      */
-    public function authorize(string $code = null)
+    private function getMeasurements()
     {
+        $propertyId = FatApp::getConfig('CONF_ANALYTICS_TABLE_ID', FatUtility::VAR_STRING, '');
+        if (empty($propertyId)) {
+            return false;
+        }
+        // Make an API call.
         try {
-            if (!$this->getClient()) {
-                return false;
-            }
-            $this->client->setApplicationName(FatApp::getConfig('CONF_WEBSITE_NAME_' . MyUtility::getSiteLangId()));
-            $this->client->setScopes([Analytics::ANALYTICS_READONLY]);
-            $this->client->setAccessType("offline");
-            $this->client->setApprovalPrompt("force");
-            $this->client->setRedirectUri(MyUtility::makeFullUrl('Configurations', 'googleAuthorize', [], CONF_WEBROOT_BACKEND));
-            if (empty($code)) {
-                $this->redirect = $this->client->createAuthUrl();
-                return true;
-            }
-            $accessToken = $this->client->fetchAccessTokenWithAuthCode($code);
-            if (array_key_exists('error', $accessToken)) {
-                $this->error = Label::getLabel('LBL_SOMETHING_WENT_WRONG_PLEASE_TRY_AGAIN_LATER');
-                $this->redirect = MyUtility::makeUrl('Configurations', 'index', [], CONF_WEBROOT_BACKEND) . '?tab=' . Configurations::FORM_THIRD_PARTY_APIS;
-                return false;
-            }
-            $this->client->setAccessToken($accessToken);
-        } catch (Exception $exc) {
-            $this->error = $exc->getMessage();
-            return false;
-        }
-        $configurations = new Configurations();
-        if (!$configurations->updateConf('ANALYTICS_GOOGLE_TOKEN', json_encode($this->client->getAccessToken()))) {
-            $this->error = $configurations->getError();
-            return false;
-        }
-        $this->redirect = MyUtility::makeUrl('Configurations', 'index', [], CONF_WEBROOT_BACKEND) . '?tab=' . Configurations::FORM_THIRD_PARTY_APIS;
-        return true;
-    }
-
-    public function getRedirectUrl()
-    {
-        return $this->redirect;
-    }
-
-    /**
-     * Undocumented function
-     *
-     * 
-     * Relative dates are always relative to the current date at the time of the query and 
-     * are based on the timezone of the view (profile) specified in the query.
-     * Ref : https://developers.google.com/analytics/devguides/reporting/core/v3/reference#ids
-     * 
-     * https://analytics.google.com/analytics/web/#/{SomeGoogleId}/admin/view/settings
-     * 
-     * @return void
-     */
-    public function getSessions(string $startDate = '', string $endDate = '')
-    {
-        $startDate = (empty($startDate)) ? '7daysAgo' : $startDate;
-        $endDate = (empty($endDate)) ? 'today' : $endDate;
-        $tableId = FatApp::getConfig('CONF_ANALYTICS_TABLE_ID', FatUtility::VAR_STRING, '');
-        if (empty($tableId)) {
-            return false;
-        }
-        if (empty($accessToken = $this->getAnalyticsToken())) {
-            return false;
-        }
-        try {
-            $this->client->setApplicationName(FatApp::getConfig('CONF_WEBSITE_NAME_' . MyUtility::getSiteLangId(), FatUtility::VAR_STRING, ''));
-            $this->client->setScopes([Analytics::ANALYTICS_READONLY]);
-            $this->client->setAccessToken($accessToken);
-            $analytics = new Analytics($this->client);
-            $data = $analytics->data_ga->get('ga:' . $tableId, $startDate, $endDate, 'ga:sessions', ['dimensions' => 'ga:date']);
-            $result = $data->getRows();
-
-            $data = [];
-            foreach ($result as $key => $value) {
-                if (empty($value)) {
-                    continue;
-                }
-                $dateString = substr($value[0], 0, 4) . '-' . substr($value[0], 4, 2) . '-' . substr($value[0], 6, 2);
-                $data[] = [
-                    $dateString, $value[1]
-                ];
-            }
-            return $data;
+            return $this->client->runReport([
+                        'property' => 'properties/' . $propertyId,
+                        'dateRanges' => [
+                            new DateRange(['start_date' => $this->startDate, 'end_date' => $this->endDate,]),
+                        ],
+                        'dimensions' => $this->dimensions,
+                        'metrics' => $this->metrics
+            ]);
         } catch (\Throwable $th) {
+            $this->error = Label::getLabel('LBL_SOMETTHING_WENT_WRONG_TRY_AGAIN');
             return false;
         }
     }
 
     /**
-     * Get Organic Searches
-     * 
-     * @param string $startDate
-     * @param string $endDate
-     * @return boolean
+     * Get Events tracking data from Google Analytic
+     * @param $startDate
+     * @param $endDate
+     * @return array|boolean
      */
-    public function getOrganicSearches(string $startDate = '', string $endDate = '')
+    public function getEventMeasurements(string $startDate = '', string $endDate = '')
     {
-        $startDate = (empty($startDate)) ? '7daysAgo' : $startDate;
-        $endDate = (empty($endDate)) ? 'today' : $endDate;
-        $tableId = FatApp::getConfig('CONF_ANALYTICS_TABLE_ID', FatUtility::VAR_STRING, '');
-        if (empty($tableId)) {
+        if (!$this->getClient()) {
             return false;
         }
-        if (empty($accessToken = $this->getAnalyticsToken())) {
+        $this->startDate = (empty($startDate)) ? '7daysAgo' : $startDate;
+        $this->endDate = (empty($endDate)) ? 'today' : $endDate;
+        $this->dimensions = [new Dimension(['name' => 'eventName'])];
+        $this->metrics = [new Metric(['name' => 'eventCount'])];
+        if (!$response = $this->getMeasurements()) {
             return false;
         }
-        try {
-            $this->client->setApplicationName(FatApp::getConfig('CONF_WEBSITE_NAME_' . MyUtility::getSiteLangId(), FatUtility::VAR_STRING, ''));
-            $this->client->setScopes([Analytics::ANALYTICS_READONLY]);
-            $this->client->setAccessToken($accessToken);
-            $analytics = new Analytics($this->client);
-            $data = $analytics->data_ga->get('ga:' . $tableId, $startDate, $endDate, 'ga:organicSearches', ['dimensions' => 'ga:source']);
-            return $data->getRows() ?? [];
-        } catch (\Throwable $th) {
+        $records = $this->format($response);
+        foreach ($records as $key => $value) {
+            if (!in_array($key, static::Events)) {
+                unset($records[$key]);
+            }
+        }
+        return $records;
+    }
+
+    /**
+     * Get user acquisition tracking data from Google Analytic
+     * @param $startDate
+     * @param $endDate
+     * @return array|boolean
+     */
+    public function getTrafficMeasurements(string $startDate = '', string $endDate = '')
+    {
+        if (!$this->getClient()) {
             return false;
         }
+        $this->startDate = (empty($startDate)) ? '7daysAgo' : $startDate;
+        $this->endDate = (empty($endDate)) ? 'today' : $endDate;
+        $this->dimensions = [new Dimension(['name' => 'sessionDefaultChannelGroup'])];
+        $this->metrics = [new Metric(['name' => 'totalUsers'])];
+        if (!$response = $this->getMeasurements()) {
+            return false;
+        }
+        return $this->format($response);
+    }
+
+    private function format($response)
+    {
+        $recordKeys = [];
+        $recordVals = [];
+        foreach ($response->getRows() as $row) {
+            foreach ($row->getDimensionValues() as $dimensionValue) {
+                $recordKeys[] = $dimensionValue->getValue();
+            }
+            foreach ($row->getMetricValues() as $metricValue) {
+                $recordVals[] = $metricValue->getValue();
+            }
+        }
+        return array_combine($recordKeys, $recordVals);
+    }
+
+    private function getClient()
+    {
+        if (!$authConfig = static::getClientJson()) {
+            $this->error = Label::getLabel('LBL_GOOGLE_ANALYTICS_CONFIGURATION_ERROR_MSG');
+            return false;
+        }
+        $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
+        return $this->client;
+    }
+
+    /**
+     * Get Client JSON
+     * 
+     * @return bool|string
+     */
+    private static function getClientJson()
+    {
+        $authConfig = FatApp::getConfig('CONF_GOOGLE_ANALYTICS_CLIENT_JSON', FatUtility::VAR_STRING, '');
+        $authConfig = json_decode($authConfig, true);
+        if (!$authConfig || empty($authConfig)) {
+            return false;
+        }
+        return $authConfig;
     }
 
 }

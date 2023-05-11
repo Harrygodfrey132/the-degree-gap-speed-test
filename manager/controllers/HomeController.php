@@ -35,7 +35,6 @@ class HomeController extends AdminBaseController
             'objPrivilege' => $this->objPrivilege,
             'stats' => AdminStatistic::getDashboardStats(),
             'regendatedtime' => $regendatedtime,
-            'analyticsToken' => (new GoogleAnalytics())->getAnalyticsToken(),
         ]);
         $this->_template->render();
     }
@@ -95,27 +94,39 @@ class HomeController extends AdminBaseController
     }
 
     /**
-     * Get Google Analytic
+     * Dashboard Stats
      */
-    public function getGoogleAnalytics()
+    public function googleAnalyticsEvents()
     {
+        $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
+        $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
+        $datetime = MyDate::getStartEndDate($interval, NULL, true, 'Y-m-d');
         $analytics = new GoogleAnalytics();
-        $sessionData = $analytics->getSessions();
-        $response = ['session' => [], 'organicSearches' => [], 'sessionErrorMsg' => '', 'organicSearchesErrorMsg' => ''];
-        if ($sessionData === false) {
-            $response['sessionErrorMsg'] = Label::getLabel('LBL_GOOGLE_ANALYTICS_CONFIGURATION_ERROR_MSG');
-        } else {
-            $data = [[Label::getLabel('LBL_DATE'), Label::getLabel('LBL_SESSION')]];
-            $response['session'] = array_merge($data, $sessionData ?? []);
+        $data = $analytics->getEventMeasurements($datetime['startDate'], $datetime['endDate']);
+        if ($data === false) {
+            $this->set('error', true);
+            $this->set('errorMsg', $analytics->getError());
         }
-        $organicSearches = $analytics->getOrganicSearches();
-        if ($organicSearches === false) {
-            $response['organicSearchesErrorMsg'] = Label::getLabel('LBL_GOOGLE_ANALYTICS_CONFIGURATION_ERROR_MSG');
-        } else {
-            $data = [[Label::getLabel('LBL_SOURCE'), Label::getLabel('LBL_VISTORS')]];
-            $response['organicSearches'] = array_merge($data, $organicSearches ?? []);
+        $this->set('statsInfo', $data);
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Dashboard Stats
+     */
+    public function googleAnalyticsTrafficAcquitions()
+    {
+        $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
+        $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
+        $datetime = MyDate::getStartEndDate($interval, NULL, true, 'Y-m-d');
+        $analytics = new GoogleAnalytics();
+        $data = $analytics->getTrafficMeasurements($datetime['startDate'], $datetime['endDate']);
+        if ($data === false) {
+            $this->set('error', true);
+            $this->set('errorMsg', $analytics->getError());
         }
-        FatUtility::dieJsonSuccess($response);
+        $this->set('statsInfo', $data);
+        $this->_template->render(false, false);
     }
 
     /**
@@ -146,4 +157,5 @@ class HomeController extends AdminBaseController
         }
         FatUtility::dieJsonError(Label::getLabel('MSG_PLEASE_SELECT_ANY_LANGUAGE'));
     }
+
 }
