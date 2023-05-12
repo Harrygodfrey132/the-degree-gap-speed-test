@@ -141,7 +141,7 @@ class MyAppController extends FatController
         }
         MyUtility::setUserType($this->siteUserType);
         if (empty($this->siteUser['user_email']) && !in_array($this->_actionName,
-                        ['configureEmail', 'updateEmail', 'verifyEmail', 'logout', 'setSiteLanguage'])) {
+                        ['configureEmail', 'updateEmail', 'verifyEmail', 'logout', 'show', 'setSiteLanguage'])) {
             if (API_CALL || FatUtility::isAjaxCall()) {
                 MyUtility::dieJsonError(Label::getLabel('MSG_PLEASE_CONFIGURE_YOUR_EMAIL'));
             }
