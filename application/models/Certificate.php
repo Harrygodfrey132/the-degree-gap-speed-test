@@ -47,7 +47,7 @@ class Certificate extends MyAppModel
             'mirrorMargins' => 0,
             'autoLangToFont' => true,
             'autoScriptToLang' => true,
-            'tempDir' => CONF_INSTALLATION_PATH . 'vendor/mpdf/mpdf/cache'
+            'tempDir' => CONF_UPLOADS_PATH
         ]);
         $mpdf->SetDirectionality(Language::getAttributesById($this->langId, 'language_direction'));
         $mpdf->WriteHTML($content);
