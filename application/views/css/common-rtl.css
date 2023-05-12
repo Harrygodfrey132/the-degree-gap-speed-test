@@ -12009,10 +12009,10 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
       min-width: 500px; } }
   @media (min-width: 576px) {
     .facebox-panel {
-      max-height: 85vh; } }
+      max-height: 84vh; } }
   @media (max-width: 576px) {
     .facebox-panel {
-      max-height: calc(100vh - 2rem); } }
+      max-height: 84vh; } }
   .facebox-panel__head {
     padding: var(--padding-6);
     padding-bottom: 0;
