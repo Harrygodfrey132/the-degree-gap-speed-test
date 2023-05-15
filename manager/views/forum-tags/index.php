@@ -1,4 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+<div class='page-alert'>
+    <div class="alert alert--info">
+        <span><?php echo CommonHelper::replaceStringData(Label::getLabel('LBL_Please_check_before_adding/approving_a_tag_special_symbols_except_{allowed-special-chars}_should_not_be_the_part_of_tag'), ['{allowed-special-chars}' => ForumTag::allowedSpecialCharacters()]); ?></span>
+    </div>
+</div>
 <div class='page'>
     <div class='fixed_container'>
         <div class="row">
