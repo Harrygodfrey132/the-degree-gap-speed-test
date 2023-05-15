@@ -41,7 +41,15 @@ foreach ($records as $sn => $comment) {
         }
     }
 }
-echo $tbl->getHtml();
+
+?>
+
+<div class="facebox-panel">
+    <div class="facebox-panel__body padding-bottom-0">
+        <?php echo $tbl->getHtml(); ?>
+    </div>
+</div>
+<?php
 $postedData['page'] = $page;
 echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmUserSearchPaging']);
 $pagingArr = [
@@ -52,3 +60,4 @@ $pagingArr = [
     'callBackJsFunc' => 'goToCommentsSearchPage'
 ];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
+?>

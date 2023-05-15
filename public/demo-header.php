@@ -188,6 +188,11 @@
         .is-preview-on.is-filter-fixed .section-filters{
             top:60px;
         }
+        .is-preview-on .sidebar{top:30px;}
+    }
+
+    @media(max-width:1199px){
+         .is-preview-on .sidebar__secondary{top:30px;}
     }
     .preview-container__cell{
         display: -webkit-box;
