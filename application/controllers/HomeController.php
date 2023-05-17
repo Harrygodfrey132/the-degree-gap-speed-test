@@ -39,7 +39,7 @@ class HomeController extends MyAppController
                         $this->set('popularLanguages', TeachLanguage::getPopularLangs($this->siteLangId));
                         break;
                     case ExtraPage::BLOCK_TOP_RATED_TEACHERS:
-                        $this->set('topRatedTeachers', $this->getTopRatedTeachers());
+                        $this->set('topRatedTeachers', TeacherSearch::getTopRatedTeachers($this->siteLangId, 0));
                         break;
                     case ExtraPage::BLOCK_CLASSES:
                         $class = new GroupClassSearch($this->siteLangId, $this->siteUserId, $this->siteUserType);
@@ -78,9 +78,9 @@ class HomeController extends MyAppController
         $this->set('frm', $this->getSearchForm());
         $this->set('isCourseAvailable', $isCourseAvailable);
         if ($isCourseAvailable) {
-            $this->_template->render(true, true, 'home/courses-home.php', false, false);
+            $this->_template->render(true, true, 'home/courses-home.php');
         } else {
-            $this->_template->render(true, true, 'home/index.php', false, false);
+            $this->_template->render();
         }
     }
 
@@ -159,39 +159,6 @@ class HomeController extends MyAppController
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $btnSubmit->attachField($frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear')));
         return $frm;
-    }
-
-    /**
-     * Get Top Rated Teachers
-     * 
-     * @return array
-     */
-    private function getTopRatedTeachers(): array
-    {
-        $srch = new TeacherSearch($this->siteLangId, $this->siteUserId, User::LEARNER);
-        $srch->addMultipleFields([
-            'teacher.user_first_name', 'teacher.user_last_name',
-            'teacher.user_id', 'user_username', 'testat.testat_ratings',
-            'teacher.user_country_id', 'testat.testat_reviewes', 'testat.testat_lessons',
-            'testat.testat_students', 'testat.testat_classes'
-        ]);
-        $srch->applyPrimaryConditions();
-        $srch->addCondition('testat_ratings', '>', 0);
-        $srch->addOrder('testat_ratings', 'DESC');
-        $srch->addOrder('testat_reviewes', 'DESC');
-        $srch->setPageSize(8);
-        $srch->doNotCalculateRecords();
-        $records = FatApp::getDb()->fetchAll($srch->getResultSet(), 'user_id');
-        $countryIds = array_column($records, 'user_country_id');
-        $teacherIds = array_column($records, 'user_id');
-        $countries = TeacherSearch::getCountryNames($this->siteLangId, $countryIds);
-        $courses = TeacherSearch::getCourses($teacherIds);
-        foreach ($records as $key => $record) {
-            $records[$key]['courses'] = $courses[$record['user_id']] ?? 0;
-            $records[$key]['country_name'] = $countries[$record['user_country_id']] ?? '';
-            $records[$key]['full_name'] = $record['user_first_name'] . ' ' . $record['user_last_name'];
-        }
-        return $records;
     }
 
     public function requestDemo()

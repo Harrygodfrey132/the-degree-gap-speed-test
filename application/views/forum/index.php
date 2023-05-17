@@ -86,7 +86,7 @@ $fld->addFieldTagAttribute('id', 'pageno');
                 <?php if (1 > $siteUserId) { ?>
                     <h3 class="margin-bottom-4"><?php echo Label::getLabel('LBL_Forum_questions_listing_page_guest_user_main_heading'); ?></h3>
                     <p class="margin-bottom-10"><?php echo Label::getLabel('LBL_Forum_Questions_Listing_Page_guest_user_sub_heading'); ?></p>
-                    <?php $this->includeTemplate('guest-user/_partial/learner-social-media-signup.php'); ?>
+                    <?php $this->includeTemplate('guest-user/_partial/learner-social-media-signup.php', [], false); ?>
 
                 <?php } else { ?>
                     <h3 class="margin-bottom-4 bold-700"><?php echo Label::getLabel('LBL_Join_the_biggest_community_of_learners_for_free'); ?></h3>
@@ -125,7 +125,7 @@ $fld->addFieldTagAttribute('id', 'pageno');
                 'popularTags' => $popularTags,
                 'recommendedPosts' => $recommendedPosts,
             ];
-            echo $this->includeTemplate('forum/right-side-bar.php', $vars);
+            echo $this->includeTemplate('forum/right-side-bar.php', $vars, false);
             ?>
         </section>
     </div>

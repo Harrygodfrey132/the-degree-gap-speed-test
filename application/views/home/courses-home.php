@@ -62,7 +62,7 @@
             <div class="site-search__field">
                 <span class="site-search__media">
                     <svg class="icon icon--search">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
                     </svg>
                 </span>
                 <?php echo $keywordFld->getHtml(); ?>
@@ -96,13 +96,14 @@
     </div>
 </section>
 
-<?php
-if (!empty($contentBlocks)) { ?>
+<?php if (!empty($contentBlocks)) { ?>
     <?php $courseAndLang = false; ?>
-    <?php foreach ($contentBlocks as $sn => $row) {
+    <?php
+    foreach ($contentBlocks as $sn => $row) {
         switch ($row['epage_block_type']) {
             case ExtraPage::BLOCK_POPULAR_LANGUAGES:
-            case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES: ?>
+            case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES:
+                ?>
                 <?php if ($courseAndLang == false && (!empty($categories) || !empty($popularLanguages))) { ?>
                     <section class="section">
                         <div class="container container--narrow">
@@ -113,13 +114,14 @@ if (!empty($contentBlocks)) { ?>
                                         $active = '';
                                         foreach ($contentBlocks as $block) {
                                             switch ($block['epage_block_type']) {
-                                                case ExtraPage::BLOCK_POPULAR_LANGUAGES: ?>
+                                                case ExtraPage::BLOCK_POPULAR_LANGUAGES:
+                                                    ?>
                                                     <?php if (!empty($popularLanguages)) { ?>
                                                         <li>
                                                             <a href="#inline-content-2" class="<?php echo empty($active) ? 'is-active' : '' ?>">
                                                                 <span class="icon icon--courses margin-right-2">
                                                                     <svg class="icon icon--course" width="24" height="24">
-                                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject'; ?>"></use>
+                                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject'; ?>"></use>
                                                                     </svg>
                                                                 </span>
                                                                 <?php echo Label::getLabel('LBL_LANGUAGES'); ?>
@@ -132,14 +134,13 @@ if (!empty($contentBlocks)) { ?>
                                                         ?>
                                                     <?php } ?>
                                                     <?php break; ?>
-                                                <?php
-                                                case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES: ?>
+                                                <?php case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES: ?>
                                                     <?php if (!empty($categories)) { ?>
                                                         <li>
                                                             <a href="#inline-content-1" class="<?php echo empty($active) ? 'is-active' : '' ?>">
                                                                 <span class="icon icon--courses margin-right-2">
                                                                     <svg class="icon icon--course">
-                                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject-filter'; ?>"></use>
+                                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject-filter'; ?>"></use>
                                                                     </svg>
                                                                 </span>
                                                                 <?php echo Label::getLabel('LBL_COURSES'); ?>
@@ -158,12 +159,14 @@ if (!empty($contentBlocks)) { ?>
                                 </nav>
                                 <div class="inline-content-container margin-top-10">
                                     <?php foreach ($contentBlocks as $block) { ?>
-                                        <?php switch ($block['epage_block_type']) {
-                                            case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES: ?>
+                                        <?php
+                                        switch ($block['epage_block_type']) {
+                                            case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES:
+                                                ?>
                                                 <?php if (!empty($categories)) { ?>
                                                     <div id="inline-content-1" class="inline-content <?php echo ($active == 'course') ? 'visible' : '' ?>">
                                                         <div class="colum-grid">
-                                                            <?php echo $this->includeTemplate('home/_partial/topCourseCategories.php', ['categories' => $categories]); ?>
+                                                            <?php echo $this->includeTemplate('home/_partial/topCourseCategories.php', ['categories' => $categories], false); ?>
                                                         </div>
                                                         <div class="align-center inline-cta">
                                                             <a href="<?php echo MyUtility::generateUrl('Courses'); ?>" class="btn btn--primary btn--wide">
@@ -173,12 +176,11 @@ if (!empty($contentBlocks)) { ?>
                                                     </div>
                                                 <?php } ?>
                                                 <?php break; ?>
-                                            <?php
-                                            case ExtraPage::BLOCK_POPULAR_LANGUAGES: ?>
+                                            <?php case ExtraPage::BLOCK_POPULAR_LANGUAGES: ?>
                                                 <?php if (!empty($popularLanguages)) { ?>
                                                     <div id="inline-content-2" class="inline-content <?php echo ($active == 'lang') ? 'visible' : '' ?>">
                                                         <div class="flag-wrapper">
-                                                            <?php echo $this->includeTemplate('home/_partial/popularLanguages.php', ['popularLanguages' => $popularLanguages]); ?>
+                                                            <?php echo $this->includeTemplate('home/_partial/popularLanguages.php', ['popularLanguages' => $popularLanguages], false); ?>
                                                         </div>
                                                         <div class="align-center inline-cta">
                                                             <a href="<?php echo MyUtility::makeUrl('teachers'); ?>" class="btn btn--primary btn--wide">
@@ -199,35 +201,36 @@ if (!empty($contentBlocks)) { ?>
                 }
                 break;
             case ExtraPage::BLOCK_COURSES:
-                echo $this->includeTemplate('home/_partial/popularCourseSection.php', ['courses' => $courses, 'siteLangId' => $siteLangId, 'siteUserId' => $siteUserId]);
+                echo $this->includeTemplate('home/_partial/popularCourseSection.php', ['courses' => $courses, 'siteLangId' => $siteLangId, 'siteUserId' => $siteUserId], false);
                 break;
             case ExtraPage::BLOCK_TOP_RATED_TEACHERS:
-                echo $this->includeTemplate('home/_partial/topTeachers.php', ['topRatedTeachers' => $topRatedTeachers, 'siteLangId' => $siteLangId, 'isCourseAvailable' => $isCourseAvailable]);
+                echo $this->includeTemplate('home/_partial/topTeachers.php', ['topRatedTeachers' => $topRatedTeachers, 'siteLangId' => $siteLangId, 'isCourseAvailable' => $isCourseAvailable], false);
                 break;
-            case ExtraPage::BLOCK_BROWSE_TUTOR: ?>
+            case ExtraPage::BLOCK_BROWSE_TUTOR:
+                ?>
                 <section class="section section--cta" style="background-image:url(<?php echo CONF_WEBROOT_FRONTEND ?>images/2000x600.jpg);">
-                    <?php echo html_entity_decode($row['epage_content']); ?>
+                    <?php echo FatUtility::decodeHtmlEntities($row['epage_content']); ?>
                 </section>
                 <?php
                 break;
             case ExtraPage::BLOCK_CLASSES:
-                echo $this->includeTemplate('home/_partial/upcomingClasses.php', ['classes' => $classes, 'bookingBefore' => $bookingBefore, 'siteUserId' => $siteUserId]);
+                echo $this->includeTemplate('home/_partial/upcomingClasses.php', ['classes' => $classes, 'bookingBefore' => $bookingBefore, 'siteUserId' => $siteUserId], false);
                 break;
             case ExtraPage::BLOCK_WHY_US:
                 echo '<section class="section section--services">';
-                echo html_entity_decode($row['epage_content']);
+                echo FatUtility::decodeHtmlEntities($row['epage_content']);
                 echo '</section>';
                 break;
             case ExtraPage::BLOCK_TESTIMONIALS:
-                echo $this->includeTemplate('home/_partial/testimonialList.php', ['testmonialList' => $testmonialList]);
+                echo $this->includeTemplate('home/_partial/testimonialList.php', ['testmonialList' => $testmonialList], false);
                 break;
             case ExtraPage::BLOCK_SERVICES_WE_OFFERING:
                 echo '<section class="section ">';
-                echo html_entity_decode($row['epage_content']);
+                echo FatUtility::decodeHtmlEntities($row['epage_content']);
                 echo '</section>';
                 break;
             case ExtraPage::BLOCK_LATEST_BLOGS:
-                echo $this->includeTemplate('home/_partial/latestBlogs.php', ['blogPostsList' => $blogPostsList]);
+                echo $this->includeTemplate('home/_partial/latestBlogs.php', ['blogPostsList' => $blogPostsList], false);
                 break;
             default:
                 break;

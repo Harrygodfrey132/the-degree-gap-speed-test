@@ -625,27 +625,26 @@ class TeacherSearch extends YocoachSearch
      *
      * @return array
      */
-    public function getTopRatedTeachers($totalCount = 8): array
+    public static function getTopRatedTeachers(int $langId, int $userId = 0, int $limit = 8): array
     {
-        $totalCount = FatUtility::int($totalCount);
-        $this->addMultipleFields([
-            'teacher.user_first_name', 'teacher.user_last_name',
-            'teacher.user_id', 'user_username', 'testat.testat_ratings',
-            'teacher.user_country_id',
-            'testat.testat_reviewes'
-        ]);
-        $this->applyPrimaryConditions();
-        $this->addCondition('testat_ratings', '>', 0);
-        $this->addOrder('testat_ratings', 'DESC');
-        if (1 > $totalCount) {
-            $totalCount = 8;
-        }
-        $this->setPageSize($totalCount);
-        $this->doNotCalculateRecords();
-        $records = FatApp::getDb()->fetchAll($this->getResultSet(), 'user_id');
+        $srch = new TeacherSearch($langId, $userId, User::LEARNER);
+        $srch->addMultipleFields(['teacher.user_id',
+            'user_username', 'user_first_name', 'user_last_name',
+            'user_country_id', 'testat_ratings', 'testat_reviewes',
+            'testat_lessons', 'testat_classes', 'testat_students']);
+        $srch->applyPrimaryConditions();
+        $srch->addCondition('testat_ratings', '>', 0);
+        $srch->addOrder('testat_ratings', 'DESC');
+        $srch->addOrder('testat_reviewes', 'DESC');
+        $srch->setPageSize($limit);
+        $srch->doNotCalculateRecords();
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet(), 'user_id');
         $countryIds = array_column($records, 'user_country_id');
-        $countries = TeacherSearch::getCountryNames($this->langId, $countryIds);
+        $countries = TeacherSearch::getCountryNames($langId, $countryIds);
+        $teacherIds = array_column($records, 'user_id');
+        $courses = TeacherSearch::getCourses($teacherIds);
         foreach ($records as $key => $record) {
+            $records[$key]['courses'] = $courses[$record['user_id']] ?? 0;
             $records[$key]['country_name'] = $countries[$record['user_country_id']] ?? '';
             $records[$key]['full_name'] = $record['user_first_name'] . ' ' . $record['user_last_name'];
         }

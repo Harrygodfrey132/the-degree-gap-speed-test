@@ -691,32 +691,6 @@ class User extends MyAppModel
         return $data;
     }
 
-
-    public static function getTopRatedTeachers(int $siteLangId, int $userId, int $pageSize = 8)
-    {
-        $srch = new TeacherSearch($siteLangId, $userId, User::LEARNER);
-        $srch->addMultipleFields([
-            'teacher.user_first_name', 'teacher.user_last_name',
-            'teacher.user_id', 'user_username', 'testat.testat_ratings',
-            'teacher.user_country_id',
-            'testat.testat_reviewes'
-        ]);
-        $srch->applyPrimaryConditions();
-        $srch->addCondition('testat_ratings', '>', 0);
-        $srch->addOrder('testat_ratings', 'DESC');
-        $srch->addOrder('testat_reviewes', 'DESC');
-        $srch->setPageSize($pageSize);
-        $srch->doNotCalculateRecords();
-        $records = FatApp::getDb()->fetchAll($srch->getResultSet(), 'user_id');
-        $countryIds = array_column($records, 'user_country_id');
-        $countries = TeacherSearch::getCountryNames($siteLangId, $countryIds);
-        foreach ($records as $key => $record) {
-            $records[$key]['country_name'] = $countries[$record['user_country_id']] ?? '';
-            $records[$key]['full_name'] = $record['user_first_name'] . ' ' . $record['user_last_name'];
-        }
-        return $records;
-    }
-
     public function updateTeacherMeta(array $data, bool $updateKeywords = false)
     {
         $userId = $this->getMainTableRecordId();
