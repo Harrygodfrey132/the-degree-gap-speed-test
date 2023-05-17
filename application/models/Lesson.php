@@ -459,6 +459,9 @@ class Lesson extends MyAppModel
             return false;
         }
         if ($this->userType == User::TEACHER && !empty($row['ordles_teacher_starttime'])) {
+            if (!empty($row['ordles_student_endtime'])) {
+                return $row;
+            }
             $durtaion = FatApp::getConfig('CONF_ALLOW_TEACHER_END_LESSON');
             $toTime = strtotime('+' . $durtaion . ' minutes', strtotime($row['ordles_teacher_starttime']));
             $toTime = min($toTime, strtotime($row['ordles_lesson_endtime']));
