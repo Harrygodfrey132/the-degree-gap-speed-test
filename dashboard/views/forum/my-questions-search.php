@@ -55,9 +55,9 @@ foreach ($arrListing as $sn => $row) {
                                 'title' => Label::getLabel('LBL_Forum_My_question_edit'),
                                 'data-row_id' => $row['fque_id'],
                             ],
-                        '<svg data-type="new" class="icon icon--edit icon--small">'
-                        . '<use xlink:href="' . CONF_WEBROOT_FRONT_URL . 'images/forum/sprite.svg#edit"></use>'
-                        . '</svg>',
+                            '<svg data-type="new" class="icon icon--edit icon--small">'
+                            . '<use xlink:href="' . CONF_WEBROOT_FRONT_URL . 'images/forum/sprite.svg#edit"></use>'
+                            . '</svg>',
                             true
                     );
                 }
@@ -81,7 +81,7 @@ foreach ($arrListing as $sn => $row) {
                     $dv->appendElement(
                             'a',
                             [
-                                'href' => MyUtility::makeUrl('Forum', 'View', [$row['fque_slug']], CONF_WEBROOT_FRONT_URL),
+                                'href' => MyUtility::makeUrl('Forum', 'View', [html_entity_decode($row['fque_slug'])], CONF_WEBROOT_FRONT_URL),
                                 'class' => 'btn btn--bordered btn--shadow btn--equal margin-1 is-hover',
                                 'title' => Label::getLabel('LBL_Forum_My_question_View'),
                                 'target' => '_blank',

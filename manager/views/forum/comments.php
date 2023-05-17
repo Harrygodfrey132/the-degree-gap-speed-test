@@ -31,7 +31,7 @@ foreach ($records as $sn => $comment) {
                 $td->appendElement('plaintext', [], $srNo);
                 break;
             case 'fquecom_comment':
-                $td->appendElement('div', ['class' => 'flex-cell__content'], $comment[$key], true);
+                $td->appendElement('div', ['class' => 'flex-cell__content'], nl2br($comment[$key]), true);
                 break;
             case 'user_detail':
                 $dv = $td->appendElement('div', ['class' => 'flex-cell__content']);
