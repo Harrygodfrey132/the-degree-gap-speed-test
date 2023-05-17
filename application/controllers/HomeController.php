@@ -46,7 +46,7 @@ class HomeController extends MyAppController
                         $this->set('classes', $class->getUpcomingClasses());
                         break;
                     case ExtraPage::BLOCK_COURSES:
-                        $course = new CourseSearch($this->siteLangId, $this->siteUserId, 0);  
+                        $course = new CourseSearch($this->siteLangId, $this->siteUserId, 0);
                         $this->set('courses', $course->getPopularCourses());
                         break;
                     case ExtraPage::BLOCK_TESTIMONIALS:
@@ -57,10 +57,10 @@ class HomeController extends MyAppController
                         break;
                     case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES:
                         $this->set('categories', Category::getTopCategories($this->siteLangId));
-                    default: 
+                    default:
                         break;
                 }
-            } 
+            }
         }
         $slides = Slide::getSlides();
         $this->sets([
@@ -75,12 +75,12 @@ class HomeController extends MyAppController
             $course = new CourseSearch($this->siteLangId, $this->siteUserId, 0);
             $this->set('courses', $course->getPopularCourses());
         }
-        $this->set('frm', $this->getSearchForm()); 
-        $this->set('isCourseAvailable', $isCourseAvailable); 
+        $this->set('frm', $this->getSearchForm());
+        $this->set('isCourseAvailable', $isCourseAvailable);
         if ($isCourseAvailable) {
-            $this->_template->render(true, true, 'home/courses-home.php');
+            $this->_template->render(true, true, 'home/courses-home.php', false, false);
         } else {
-            $this->_template->render();
+            $this->_template->render(true, true, 'home/index.php', false, false);
         }
     }
 
@@ -119,7 +119,6 @@ class HomeController extends MyAppController
         FatUtility::dieJsonSuccess(Label::getLabel('MSG_SUCCESSFULLY_SUBSCRIBED'));
     }
 
-
     /**
      * Auto Complete JSON
      */
@@ -130,7 +129,7 @@ class HomeController extends MyAppController
 
         $courses = $teachers = $classes = $languages = [];
 
-        if(Course::isEnabled() && ($type == AppConstant::FILTER_ALL || $type == AppConstant::FILTER_COURSE)) {
+        if (Course::isEnabled() && ($type == AppConstant::FILTER_ALL || $type == AppConstant::FILTER_COURSE)) {
             $courses = $this->getCourses($keyword);
         }
         if ($type == AppConstant::FILTER_ALL || $type == AppConstant::FILTER_TEACHER) {
@@ -278,7 +277,7 @@ class HomeController extends MyAppController
         $srch->joinTable(Order::DB_TBL, 'LEFT JOIN', 'orders.order_id = ordles.ordles_id', 'orders');
         $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id AND tlanglang.tlanglang_lang_id = ' . $this->siteLangId, 'tlanglang');
         $srch->addMultiplefields(['tlang_id as id', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as name', 'tlang_slug as slug']);
-        $cond = $srch->addCondition('tlanglang.tlang_name', 'LIKE', '%' . $keyword . '%');  
+        $cond = $srch->addCondition('tlanglang.tlang_name', 'LIKE', '%' . $keyword . '%');
         $cond->attachCondition('tlang.tlang_identifier', 'LIKE', '%' . $keyword . '%');
         $srch->addCondition('tlang.tlang_active', '=', AppConstant::YES);
         $srch->addOrder('count(orders.order_id)', 'DESC');
