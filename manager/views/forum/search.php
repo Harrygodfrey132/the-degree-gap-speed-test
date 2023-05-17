@@ -38,7 +38,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('div', [], $row['fque_title'], true);
                 break;
             case 'fque_user':
-                $td->appendElement('div', [], $row['user_name'], false);
+                $td->appendElement('div', [], $row['user_name'], true);
                 break;
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions actions centered"]);

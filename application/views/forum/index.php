@@ -29,7 +29,7 @@ $fld->addFieldTagAttribute('id', 'pageno');
             <div class="forum-actions__small">
                 <a onclick="forum.addNewQuestion('maindv__js');" href="javascript:void(0);" class="btn btn--secondary btn--xlarge btn--block">
                     <svg class="icon icon--qmark margin-right-3">
-                        <use xlink:href="<?php echo CONF_WEBROOT_FRONT_URL; ?>images/forum/sprite.svg#q-mark"></use>
+                    <use xlink:href="<?php echo CONF_WEBROOT_FRONT_URL; ?>images/forum/sprite.svg#q-mark"></use>
                     </svg>
                     <span><?php echo Label::getLabel('LBL_Ask_a_Question'); ?></span>
                 </a>
@@ -44,7 +44,7 @@ $fld->addFieldTagAttribute('id', 'pageno');
                             <?php echo $srchFrmObj->getFieldHTML('btn_submit'); ?>
                             <span class="btn btn--equal btn--transparent color-black">
                                 <svg class="icon icon--search icon--small">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_FRONT_URL; ?>images/forum/sprite.svg#icon-search"></use>
+                                <use xlink:href="<?php echo CONF_WEBROOT_FRONT_URL; ?>images/forum/sprite.svg#icon-search"></use>
                                 </svg>
                             </span>
                         </div>
@@ -87,7 +87,7 @@ $fld->addFieldTagAttribute('id', 'pageno');
                     <h3 class="margin-bottom-4"><?php echo Label::getLabel('LBL_Forum_questions_listing_page_guest_user_main_heading'); ?></h3>
                     <p class="margin-bottom-10"><?php echo Label::getLabel('LBL_Forum_Questions_Listing_Page_guest_user_sub_heading'); ?></p>
                     <?php $this->includeTemplate('guest-user/_partial/learner-social-media-signup.php'); ?>
-                 
+
                 <?php } else { ?>
                     <h3 class="margin-bottom-4 bold-700"><?php echo Label::getLabel('LBL_Join_the_biggest_community_of_learners_for_free'); ?></h3>
                     <p class="margin-bottom-10">

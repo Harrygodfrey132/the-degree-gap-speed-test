@@ -11,7 +11,7 @@
                     <div class="article-list"> 
                         <?php foreach ($recommendedPosts as $val) { ?>
                             <div class="mini-article">
-                                <p class="mini-article__title margin-bottom-2"><a href="<?php echo MyUtility::makeUrl('Forum', 'View', [$val['fque_slug']], CONF_WEBROOT_FRONT_URL); ?>" class="snakeline-hover"><?php echo $val['fque_title']; ?></a></p>
+                                <p class="mini-article__title margin-bottom-2"><a href="<?php echo MyUtility::makeUrl('Forum', 'View', [$val['fque_slug']], CONF_WEBROOT_FRONT_URL); ?>" class="snakeline-hover"><?php echo html_entity_decode($val['fque_title']); ?></a></p>
                                 <div class="mini-article__stats">
                                     <small class="margin-right-4"><?php echo $val['fstat_likes'] . " " . Label::getLabel('LBL_Upvotes'); ?></small>
                                     <small class="margin-right-4"><?php echo $val['fstat_comments'] . " " . Label::getLabel('LBL_Answers'); ?></small>
@@ -33,7 +33,7 @@
                 <div class="article-widget__body">
                     <div class="tags">
                         <?php foreach ($popularTags as $key => $tag) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('Forum') . '?tag=' . $tag . '-' . $key; ?>" class="tags__item badge badge--curve color-secondary"><?php echo $tag; ?></a>
+                            <a href="<?php echo MyUtility::makeUrl('Forum') . '?tag=' . $tag . '-' . $key; ?>" class="tags__item badge badge--curve color-secondary"><?php echo html_entity_decode($tag); ?></a>
                         <?php } ?>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                                         </span>
                                     </div>
                                     <div class="profile-meta__details">
-                                        <span class="bold-600 color-black margin-bottom-3 d-block"><?php echo $teacher['full_name']; ?></span>
+                                        <span class="bold-600 color-black margin-bottom-3 d-block"><?php echo html_entity_decode($teacher['full_name']); ?></span>
                                         <div class="rating">
                                             <svg class="rating__media" viewBox="0 0 15.402 14.648" id="rating" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M7.701 11.984l-4.759 2.664L4.005 9.3l-4-3.7 5.408-.647L7.701 0l2.285 4.953 5.416.642-4 3.7 1.063 5.35z"/>

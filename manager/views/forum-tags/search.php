@@ -30,7 +30,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $srNo);
                 break;
             case 'ftag_language_id':
-                $td->appendElement('plaintext', [], $languages[$row['ftag_language_id']]);
+                $td->appendElement('plaintext', [], $languages[$row['ftag_language_id']], true);
                 break;
             case 'ftag_name':
                 $text = $row['ftag_name'];
