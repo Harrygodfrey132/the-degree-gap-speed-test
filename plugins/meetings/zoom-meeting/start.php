@@ -16,10 +16,8 @@
         <script src="https://source.zoom.us/<?php echo $settings['version']; ?>/lib/vendor/redux-thunk.min.js"></script>
         <script src="https://source.zoom.us/<?php echo $settings['version']; ?>/lib/vendor/lodash.min.js"></script>
         <script src="https://source.zoom.us/zoom-meeting-<?php echo $settings['version']; ?>.min.js"></script>
-        <?php
-        foreach ($pagejs as $file) {
-            echo '<script src="' . FatCache::getCachedUrl(MyUtility::makeUrl('JsCss', 'js') . '?f=' . rawurlencode($file) . '&min=0&sid=' . time(), CONF_DEF_CACHE_TIME, '.js') . ' "></script> ';
-        }
-        ?>
+        <?php foreach ($pagejs as $file) { ?>
+            <?php echo "<script>" . file_get_contents($file) . "</script>"; ?>
+        <?php } ?>
     </body>
 </html>

@@ -6,11 +6,9 @@
         <meta charset="utf-8">
         <meta name="format-detection" content="telephone=no">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no, maximum-scale=1.0,user-scalable=0" />
-        <?php
-        foreach ($pagejs as $file) {
-            echo '<script src="' . FatCache::getCachedUrl(MyUtility::makeUrl('JsCss', 'js') . '?f=' . rawurlencode($file) . '&min=0&sid=' . time(), CONF_DEF_CACHE_TIME, '.js') . ' "></script> ';
-        }
-        ?>
+        <?php foreach ($pagejs as $file) { ?>
+            <?php echo "<script>" . file_get_contents($file) . "</script>"; ?>
+        <?php } ?>
         <script>
             $(document).ready(function () {
                 var meeting = <?php echo html_entity_decode($meet['meet_details']); ?>;
