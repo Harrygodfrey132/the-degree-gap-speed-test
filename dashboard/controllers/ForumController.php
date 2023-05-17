@@ -91,7 +91,7 @@ class ForumController extends AccountController
     {
         $id = FatUtility::int($id);
         $frm = $this->getForm();
-        $data['fque_id'] = 0;
+        $data['fque_id'] = $id;
         $data['fque_status'] = 0;
         if (1 > $id) {
             $data['fque_lang_id'] = $this->siteLangId;
@@ -222,7 +222,7 @@ class ForumController extends AccountController
         $fld->requirements()->setInt();
         $fld = $frm->addTextBox(Label::getLabel('LBL_Tags'), 'fque_tags');
         $fld = $frm->addHiddenField('', 'fque_sel_tags', '', ['id' => 'fque_sel_tags']);
-        $fld = $frm->addHiddenField('', 'fque_id');
+        $fld = $frm->addHiddenField('', 'fque_id', '', ['id' => 'fque_id']);
         $fld->requirements()->setRequired();
         $fld->requirements()->setInt();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_ASK_NOW'), ['class' => 'btn btn--primary']);

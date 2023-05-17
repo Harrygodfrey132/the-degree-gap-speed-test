@@ -16,7 +16,6 @@ $selectedTags = '';
 
 $slugFld = $frm->getField('fque_slug');
 $slugFld->setFieldTagAttribute('onchange', 'formatSlug(this);');
-
 ?>
 <div class="container container--small">
     <div class="page__head">
@@ -219,12 +218,9 @@ $slugFld->setFieldTagAttribute('onchange', 'formatSlug(this);');
                             <div class="caption-wraper">
                                 <label class="field_label">
                                     <?php
-                                    $fld = $frm->getField('btn_submit');
-                                    echo $fld->getHtml();
-                                    $fld = $frm->getField('fque_sel_tags');
-                                    echo $fld->getHtml();
-                                    $fld = $frm->getField('fque_id');
-                                    echo $fld->getHtml();
+                                    echo $frm->getFieldHtml('fque_id');
+                                    echo $frm->getFieldHtml('fque_sel_tags');
+                                    echo $frm->getFieldHtml('btn_submit');
                                     ?>
                                 </label>
                             </div>
