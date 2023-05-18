@@ -5,6 +5,7 @@ $tooltips = [
     'slstat_total_sales' => Label::getLabel('ASR_GROSS_SALES_TOOLTIP'),
     'slstat_discount' => Label::getLabel('ASR_DISCOUNT_TOOLTIP'),
     'slstat_net_sales' => Label::getLabel('ASR_NET_SALES_TOOLTIP'),
+    'slstat_credit_discount' => Label::getLabel('ASR_CREDIT_DISCOUNT_TOOLTIP'),
 ];
 $columnArr = [
     'srno' => Label::getLabel('LBL_SRNO'),

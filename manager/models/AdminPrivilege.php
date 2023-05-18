@@ -78,7 +78,8 @@ class AdminPrivilege
     const SECTION_MOBILE_APPS = 71;
     const SECTION_APP_LABELS = 72;
     const SECTION_CSV_EXPORTS = 73;
-    const SECTION_DISCUSSION_FORUM = 101;
+    const SECTION_DISCUSSION_FORUM = 74;
+    const SECTION_ADMIN_EARNINGS = 75;
     const PRIVILEGE_NONE = 0;
     const PRIVILEGE_READ = 1;
     const PRIVILEGE_WRITE = 2;
@@ -1649,6 +1650,17 @@ class AdminPrivilege
     public function canViewExportHistory(bool $returnResult = false)
     {
         return $this->checkPermission(static::SECTION_CSV_EXPORTS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    /**
+     * Can View Admin Earnings Report
+     *
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewAdminEarningsReport(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_ADMIN_EARNINGS, static::PRIVILEGE_READ, $returnResult);
     }
 
 }

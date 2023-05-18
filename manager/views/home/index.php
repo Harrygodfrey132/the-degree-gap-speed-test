@@ -57,7 +57,7 @@
                         <h3 class="counter" data-currency="1"><?php echo MyUtility::formatMoney($stats['ALL_ADMIN_EARNINGS'] ?? 0); ?></h3>
                         <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo MyUtility::formatMoney($stats['TM_ADMIN_EARNINGS'] ?? 0); ?></strong></p>
                         <?php if ($objPrivilege->canViewSettlementsReport(true)) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('Settlements'); ?>" class="stats__link"></a>
+                            <a href="<?php echo MyUtility::makeUrl('AdminEarnings'); ?>" class="stats__link"></a>
                         <?php } ?>
                     </div>
                 </div>

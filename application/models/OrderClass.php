@@ -300,6 +300,9 @@ class OrderClass extends MyAppModel
                 }
                 $txn->sendEmail();
             }
+            if (!$this->logAdminTransaction($value['ordcls_id'], AppConstant::GCLASS, $earnings)) {
+                return false;
+            }
         }
         return true;
     }
@@ -434,11 +437,12 @@ class OrderClass extends MyAppModel
         }
         $srch->addCondition('orders.order_status', '=', Order::STATUS_COMPLETED);
         $srch->addCondition('grpcls.grpcls_status', '=', GroupClass::SCHEDULED);
-        $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->addCondition('grpcls.grpcls_type', '=', GroupClass::TYPE_REGULAR);
         $srch->addCondition('ordcls.ordcls_status', '=', static::SCHEDULED);
+        $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->addMultipleFields([
-            'orders.order_id', 'ordcls.ordcls_status', 'ordcls.ordcls_amount', 'ordcls.ordcls_discount', 'ordcls.ordcls_credit_discount',
+            'orders.order_id', 'ordcls.ordcls_status', 'ordcls.ordcls_amount',
+            'ordcls.ordcls_discount', 'ordcls.ordcls_credit_discount',
             'orders.order_net_amount', 'orders.order_user_id',
             'grpcls.grpcls_id', 'teacher.user_id as teacher_id',
             'learner.user_first_name as learner_first_name',

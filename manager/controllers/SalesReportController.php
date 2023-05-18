@@ -105,4 +105,5 @@ class SalesReportController extends AdminBaseController
             'regendatedtime' => str_replace('{datetime}', $date . ' (UTC)', Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'))
         ]);
     }
+
 }

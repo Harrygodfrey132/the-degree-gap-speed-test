@@ -369,7 +369,7 @@ class Order extends MyAppModel
         }
         return true;
     }
-    
+
     /**
      * Update user credit balance
      * 
@@ -379,9 +379,7 @@ class Order extends MyAppModel
     {
         $rewardPoint = new RewardPoint($this->userId, RewardPoint::TYPE_POINTS_USED);
         $comment = str_replace(['{orderid}'], [ORDER::formatOrderId($this->orderId)], Label::getLabel('LBL_APPLIED_IN_ORDER_ID:_{orderid}'));
-        if (
-            !$rewardPoint->debit(Refer::moneyToCreditConverstion($this->getCreditDiscount()), $comment)
-        ) {
+        if (!$rewardPoint->debit(Refer::moneyToCreditConverstion($this->getCreditDiscount()), $comment)) {
             $this->error = $rewardPoint->getError();
             return false;
         }
@@ -859,8 +857,6 @@ class Order extends MyAppModel
         return 0;
     }
 
-
-
     /**
      * Get Class Discount
 
@@ -1235,12 +1231,7 @@ class Order extends MyAppModel
                 $srch->joinTable(Course::DB_TBL_LANG, 'LEFT JOIN', 'course.course_id = crsdetail.course_id', 'crsdetail');
                 $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
                 $srch->joinTable(CourseLanguage::DB_TBL, 'INNER JOIN', 'clang.clang_id = course.course_clang_id', 'clang');
-                $srch->joinTable(
-                    CourseLanguage::DB_TBL_LANG,
-                    'LEFT JOIN',
-                    'clang.clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $langId,
-                    'clanglang'
-                );
+                $srch->joinTable(CourseLanguage::DB_TBL_LANG, 'LEFT JOIN', 'clang.clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $langId, 'clanglang');
                 $srch->addMultipleFields([
                     'crsdetail.course_title',
                     'teacher.user_first_name',
@@ -1266,7 +1257,7 @@ class Order extends MyAppModel
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($orders as $key => $order) {
             $orders[$key]['order_addedon'] = MyDate::convert($order['order_addedon']);
-            if ($orderType == Order::TYPE_LESSON || $orderType == Order::TYPE_SUBSCR) { 
+            if ($orderType == Order::TYPE_LESSON || $orderType == Order::TYPE_SUBSCR) {
                 $orders[$key]['ordles_lesson_starttime'] = MyDate::convert($order['ordles_lesson_starttime']);
                 $orders[$key]['ordles_lesson_endtime'] = MyDate::convert($order['ordles_lesson_endtime']);
             } elseif ($orderType == Order::TYPE_GCLASS || $orderType == Order::TYPE_PACKGE) {
@@ -1311,11 +1302,8 @@ class Order extends MyAppModel
                 $whereArray = ['smt' => 'ordles_order_id = ?', 'vals' => [$order['order_id']]];
                 break;
             case Order::TYPE_SUBSCR:
-                if (!$db->updateFromArray(
-                    Lesson::DB_TBL,
-                    ['ordles_status' => Lesson::CANCELLED],
-                    ['smt' => 'ordles_order_id = ?', 'vals' => [$order['order_id']]]
-                )) {
+                if (!$db->updateFromArray(Lesson::DB_TBL, ['ordles_status' => Lesson::CANCELLED],
+                                ['smt' => 'ordles_order_id = ?', 'vals' => [$order['order_id']]])) {
                     $db->rollbackTransaction();
                     $this->error = $db->getError();
                     return false;
@@ -1330,11 +1318,8 @@ class Order extends MyAppModel
                 $whereArray = ['smt' => 'ordcls_order_id = ?', 'vals' => [$order['order_id']]];
                 break;
             case Order::TYPE_PACKGE:
-                if (!$db->updateFromArray(
-                    OrderClass::DB_TBL,
-                    ['ordcls_status' => OrderClass::CANCELLED],
-                    ['smt' => 'ordcls_order_id = ?', 'vals' => [$order['order_id']]]
-                )) {
+                if (!$db->updateFromArray(OrderClass::DB_TBL, ['ordcls_status' => OrderClass::CANCELLED],
+                                ['smt' => 'ordcls_order_id = ?', 'vals' => [$order['order_id']]])) {
                     $db->rollbackTransaction();
                     $this->error = $db->getError();
                     return false;
@@ -1354,8 +1339,8 @@ class Order extends MyAppModel
                 $srch->addCondition('ordcrs_order_id', '=', $order['order_id']);
                 $srch->addFld('crspro_id');
                 $progressData = FatApp::getDb()->fetch($srch->getResultSet());
-
-                if (!$db->updateFromArray(CourseProgress::DB_TBL, ['crspro_status' => CourseProgress::CANCELLED], ['smt' => 'crspro_id = ?', 'vals' => [$progressData['crspro_id']]])) {
+                if (!$db->updateFromArray(CourseProgress::DB_TBL, ['crspro_status' => CourseProgress::CANCELLED],
+                                ['smt' => 'crspro_id = ?', 'vals' => [$progressData['crspro_id']]])) {
                     $db->rollbackTransaction();
                     $this->error = $db->getError();
                     return false;
@@ -1387,7 +1372,7 @@ class Order extends MyAppModel
         $mail->sendMail([$order['user_email']]);
         return true;
     }
-    
+
     public function setCreditDiscount($creditDiscount)
     {
         $this->creditDiscount = $creditDiscount;
@@ -1397,4 +1382,25 @@ class Order extends MyAppModel
     {
         return $this->creditDiscount ?? 0;
     }
+
+    /**
+     * Log Admin Transactions
+     * 
+     * @param int $id
+     * @param int $type
+     * @param float $earnings
+     * @return bool
+     */
+    private function logAdminTransaction($id, $type, $earnings)
+    {
+        $issueTypeLabel = AdminTransaction::getTypes($type);
+        $comment = str_replace(['{id}'], [$id], Label::getLabel('LBL_EARNINGS_ON_' . $issueTypeLabel . '_ID_:_{id}'));
+        $txn = new AdminTransaction($id, $type);
+        if (!$txn->store(FatUtility::float($earnings), $comment)) {
+            $this->error = $txn->getError();
+            return false;
+        }
+        return true;
+    }
+
 }

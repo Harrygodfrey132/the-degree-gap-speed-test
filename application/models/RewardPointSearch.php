@@ -6,13 +6,13 @@
  * @package YoCoach
  * @author Fatbit Team
  */
-class rewardPointSearch extends SearchBase
+class RewardPointSearch extends SearchBase
 {
 
     protected $userId;
 
     /**
-     * Initialize repnter Search
+     * Initialize Reward Point Search
      * 
      * @param int $userId
      */
@@ -126,4 +126,5 @@ class rewardPointSearch extends SearchBase
         $this->limitRecords = true;
         return $recordCount;
     }
+
 }

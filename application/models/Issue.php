@@ -520,7 +520,10 @@ class Issue extends MyAppModel
      */
     private function updatePaidStatus(array $issue): bool
     {
-        $earnings = $issue['ordles_amount'] - ($issue['ordles_discount'] + $issue['ordles_refund'] + $issue['paymentAmount']  + $issue['ordles_credit_discount']);
+        $earnings = $issue['ordles_amount'] - ($issue['ordles_discount'] + $issue['ordles_refund'] + $issue['paymentAmount'] + $issue['ordles_credit_discount']);
+        if (!$this->logAdminTransaction($issue['ordles_id'], $issue['repiss_record_type'], $earnings)) {
+            return false;
+        }
         if ($issue['repiss_record_type'] == AppConstant::LESSON) {
             $lesson = new Lesson($issue['repiss_record_id'], 0, 0);
             $lesson->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
@@ -794,6 +797,10 @@ class Issue extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
+            if (!$this->logAdminTransaction($lesson['ordles_id'], AppConstant::LESSON, $earnings)) {
+                $db->rollbackTransaction();
+                return false;
+            }
             if (!$db->commitTransaction()) {
                 $this->error = Label::getLabel('LBL_PLEASE_TRY_AGAIN');
                 $db->rollbackTransaction();
@@ -859,6 +866,10 @@ class Issue extends MyAppModel
             $record->setFldValue('ordcls_earnings', FatUtility::float($earnings));
             if (!$record->update($whr)) {
                 $this->error = $record->getError();
+                $db->rollbackTransaction();
+                return false;
+            }
+            if (!$this->logAdminTransaction($class['ordcls_id'], AppConstant::GCLASS, $earnings)) {
                 $db->rollbackTransaction();
                 return false;
             }
@@ -988,6 +999,26 @@ class Issue extends MyAppModel
             return null;
         }
         return current($issues);
+    }
+
+    /**
+     * Log Admin Transactions
+     * 
+     * @param int $id
+     * @param int $type
+     * @param float $earnings
+     * @return bool
+     */
+    private function logAdminTransaction($id, $type, $earnings)
+    {
+        $issueTypeLabel = AdminTransaction::getTypes($type);
+        $comment = str_replace(['{id}'], [$id], Label::getLabel('LBL_EARNINGS_ON_' . $issueTypeLabel . '_ID_:_{id}'));
+        $txn = new AdminTransaction($id, $type);
+        if (!$txn->store(FatUtility::float($earnings), $comment)) {
+            $this->error = $txn->getError();
+            return false;
+        }
+        return true;
     }
 
 }

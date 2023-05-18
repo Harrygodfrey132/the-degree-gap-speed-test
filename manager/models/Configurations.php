@@ -82,7 +82,8 @@ class Configurations extends FatModel
             Configurations::FORM_SEO_AND_GOOGLE_TAGS => Label::getLabel('MSG_SEO_&_TAG_MANAGER'),
             Configurations::FORM_MAINTAINANCE_AND_SSL => Label::getLabel('MSG_MAINTAINANCE_&_SSL'),
             Configurations::FORM_REMEMBER_ME_SECURITY => Label::getLabel('MSG_REMEMBER_ME'),
-            Configurations::FORM_PWA_SETTINGS => Label::getLabel('MSG_PWA_SETTINGS'), Configurations::FORM_REFERRAL_SETTINGS => Label::getLabel('MSG_REFERRAL_SETTINGS'),
+            Configurations::FORM_PWA_SETTINGS => Label::getLabel('MSG_PWA_SETTINGS'),
+            Configurations::FORM_REFERRAL_SETTINGS => Label::getLabel('MSG_REFERRAL_SETTINGS'),
         ];
         if (!Course::isEnabled()) {
             unset($configurationArr[Configurations::FORM_DASHBOARD_COURSES]);
@@ -167,4 +168,5 @@ class Configurations extends FatModel
         }
         return $stats;
     }
+
 }

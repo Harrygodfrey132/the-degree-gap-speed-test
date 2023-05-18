@@ -48,9 +48,9 @@ class PackagesController extends AdminBaseController
         $srch = new PackageSearch($langId, $adminId, User::SUPPORT);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
         $srch->addMultipleFields([
-            'learner.user_first_name as learner_first_name', 'order_id',
-            'learner.user_last_name as learner_last_name', 'order_net_amount', 'ordpkg_id',
-            'ordpkg_amount', 'ordpkg_discount', 'ordpkg_credit_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
+            'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
+            'order_id', 'order_net_amount', 'ordpkg_id', 'ordpkg_amount', 'ordpkg_discount',
+            'ordpkg_credit_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
         ]);
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
@@ -83,9 +83,9 @@ class PackagesController extends AdminBaseController
         $srch = new PackageSearch($langId, $adminId, User::SUPPORT);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
         $srch->addMultipleFields([
-            'learner.user_first_name as learner_first_name', 'order_id',
-            'learner.user_last_name as learner_last_name', 'order_net_amount', 'ordpkg_package_id',
-            'ordpkg_amount', 'ordpkg_discount',  'ordpkg_credit_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
+            'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
+            'order_id', 'order_net_amount', 'ordpkg_package_id', 'ordpkg_amount', 'ordpkg_discount',
+            'ordpkg_credit_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
         ]);
         $srch->addCondition('ordpkg.ordpkg_id', '=', $ordpkgId);
         $srch->applyPrimaryConditions();
