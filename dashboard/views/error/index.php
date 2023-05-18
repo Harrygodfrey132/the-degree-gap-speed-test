@@ -1,8 +1,8 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="container container--fixed">
     <div class="page__head"></div>
-<div class="page__body">
-    <div class="page-content">
+<div class="page__body page__body-flex">
+ 
 
       
             <div class="error">
@@ -26,7 +26,6 @@
                     </div>
                 </div>
             </div>
-      
-    </div>
 
 
+            </div>
