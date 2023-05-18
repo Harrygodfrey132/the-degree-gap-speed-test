@@ -22,7 +22,7 @@ $systemCurrency = MyUtility::getSystemCurrency();
             if (FatApp::getConfig('CONF_MANAGE_PRICES') == AppConstant::YES) {
                 echo Label::getLabel('LBL_NOTE:_PRICES_ARE_MANAGED_BY_ADMIN_AND_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
             } else {
-                echo Label::getLabel('LBL_NOTE:_ENTER_ALL_PRICES_ARE_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
+                echo Label::getLabel('LBL_NOTE:_ENTER_ALL_PRICES_IN_BASE_CURRENCY') . ' [' . $systemCurrency['currency_code'] . ']';
             }
             ?>
         </p>
