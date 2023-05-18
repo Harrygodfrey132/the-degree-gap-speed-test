@@ -343,6 +343,13 @@ class Lesson extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
+            $remainingPercent = (100 - $refundPercent);
+            if ($remainingPercent > 0) {
+                if (!$this->paidToTeacher($lesson, $remainingPercent)) {
+                    $db->rollbackTransaction();
+                    return false;
+                }
+            }
         }
         $sessionLog = new SessionLog($this->mainTableRecordId, AppConstant::LESSON);
         if (!$sessionLog->addCanceledLessonLog($this->userId, $this->userType, $lesson['ordles_status'], $post['comment'])) {
@@ -1183,8 +1190,10 @@ class Lesson extends MyAppModel
             }
             $txn->sendEmail();
         }
-        if (!$this->logAdminTransaction($lesson['ordles_id'], AppConstant::LESSON, $earnings)) {
-            return false;
+        if ($refundPercent == 100) {
+            if (!$this->logAdminTransaction($lesson['ordles_id'], AppConstant::LESSON, $earnings)) {
+                return false;
+            }
         }
         return true;
     }
@@ -1391,6 +1400,42 @@ class Lesson extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
+    /**
+     * Paid To Teacher
+     * 
+     * @param array $lesson
+     * @param float $percentage
+     * @return bool
+     */
+    private function paidToTeacher(array $lesson, float $percentage): bool
+    {
+        $price = $lesson['ordles_amount'] - $lesson['ordles_discount'] - $lesson['ordles_credit_discount'];
+        $remainingAmount = FatUtility::float(($percentage / 100) * $price);
+        $earnings = FatUtility::float(($lesson['ordles_commission'] / 100) * $remainingAmount);
+        $teacherAmount = FatUtility::float($remainingAmount - $earnings);
+        if ($teacherAmount > 0) {
+            $this->setFldValue('ordles_teacher_paid', $teacherAmount);
+            $this->setFldValue('ordles_earnings', $earnings);
+            $this->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
+            if (!$this->save()) {
+                return false;
+            }
+            $comment = str_replace('{lessonid}', $lesson['ordles_id'], Label::getLabel('LBL_PAYMENT_ON_LESSON_{lessonid}'));
+            $txn = new Transaction($lesson['ordles_teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
+            if (!$txn->credit($teacherAmount, $comment)) {
+                $this->error = $txn->getError();
+                return false;
+            }
+            $txn->sendEmail();
+        }
+        if ($refundPercent == 100) {
+            if (!$this->logAdminTransaction($lesson['ordles_id'], AppConstant::LESSON, $earnings)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**

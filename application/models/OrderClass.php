@@ -198,6 +198,13 @@ class OrderClass extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        $remainingPercent = (100 - $refundPercent);
+        if ($remainingPercent > 0) {
+            if (!$this->paidToTeacher($class, $remainingPercent)) {
+                $db->rollbackTransaction();
+                return false;
+            }
+        }
         $sessionLog = new SessionLog($this->getMainTableRecordId(), AppConstant::GCLASS);
         if (!$sessionLog->addCanceledClassLog($this->userId, User::LEARNER, $comment)) {
             $db->rollbackTransaction();
@@ -300,8 +307,10 @@ class OrderClass extends MyAppModel
                 }
                 $txn->sendEmail();
             }
-            if (!$this->logAdminTransaction($value['ordcls_id'], AppConstant::GCLASS, $earnings)) {
-                return false;
+            if ($refundPercent == 100) {
+                if (!$this->logAdminTransaction($value['ordcls_id'], AppConstant::GCLASS, $earnings)) {
+                    return false;
+                }
             }
         }
         return true;
@@ -451,7 +460,8 @@ class OrderClass extends MyAppModel
             'teacher.user_last_name as teacher_last_name',
             'teacher.user_email as teacher_email',
             'teacher.user_lang_id as teacher_lang_id',
-            'grpcls_start_datetime', 'ordcls.ordcls_id', 'grpcls_booked_seats'
+            'grpcls_start_datetime', 'ordcls.ordcls_id',
+            'grpcls_booked_seats', 'ordcls_commission'
         ]);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {
@@ -800,6 +810,60 @@ class OrderClass extends MyAppModel
         $srch->addOrder('grpcls_start_datetime');
         $srch->setPageSize($pageSize);
         return $srch->fetchAndFormat();
+    }
+
+    /**
+     * Paid To Teacher
+     * 
+     * @param array $class
+     * @param float $percentage
+     * @return bool
+     */
+    private function paidToTeacher(array $class, float $percentage): bool
+    {
+        $price = $class['ordcls_amount'] - $class['ordcls_discount'] - $class['ordcls_credit_discount'];
+        $remainingAmount = FatUtility::float(($percentage / 100) * $price);
+        $earnings = FatUtility::float(($class['ordcls_commission'] / 100) * $remainingAmount);
+        $teacherAmount = FatUtility::float($remainingAmount - $earnings);
+        if ($teacherAmount > 0) {
+            $this->setFldValue('ordcls_teacher_paid', $teacherAmount);
+            $this->setFldValue('ordcls_earnings', $earnings);
+            $this->setFldValue('ordcls_updated', date('Y-m-d H:i:s'));
+            if (!$this->save()) {
+                return false;
+            }
+            $comment = str_replace('{classid}', $class['ordcls_id'], Label::getLabel('LBL_PAYMENT_ON_CLASS_{classid}'));
+            $txn = new Transaction($class['teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
+            if (!$txn->credit($teacherAmount, $comment)) {
+                $this->error = $txn->getError();
+                return false;
+            }
+            $txn->sendEmail();
+        }
+        if (!$this->logAdminTransaction($class['ordcls_id'], AppConstant::GCLASS, $earnings)) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Log Admin Transactions
+     * 
+     * @param int $id
+     * @param int $type
+     * @param float $earnings
+     * @return bool
+     */
+    private function logAdminTransaction($id, $type, $earnings)
+    {
+        $issueTypeLabel = AdminTransaction::getTypes($type);
+        $comment = str_replace(['{id}'], [$id], Label::getLabel('LBL_EARNINGS_ON_' . $issueTypeLabel . '_ID_:_{id}'));
+        $txn = new AdminTransaction($id, $type);
+        if (!$txn->store(FatUtility::float($earnings), $comment)) {
+            $this->error = $txn->getError();
+            return false;
+        }
+        return true;
     }
 
 }
