@@ -12,7 +12,8 @@ $videoFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_VIDEO_LINK_P
 $fld = $frm->getField('btn_submit');
 $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
 $videoId = YouTube::getVideoId($videoFld->value);
-echo $frm->getFormTag(); ?>
+echo $frm->getFormTag();
+?>
 <div class="page-layout">
     <div class="page-layout__small">
         <?php echo $this->includeTemplate('courses/sidebar.php', ['frm' => $frm, 'active' => 1, 'courseId' => $courseId]) ?>
@@ -54,7 +55,7 @@ echo $frm->getFormTag(); ?>
                                         </div>
                                     <?php } else { ?>
                                         <svg class="media-placeholder__default">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
                                         </svg>
                                     <?php } ?>
                                     <!-- ] -->
@@ -68,31 +69,31 @@ echo $frm->getFormTag(); ?>
                                     <?php
                                     $lbl = Label::getLabel('LBL_COURSE_IMAGE_INFO');
                                     echo str_replace(
-                                        ['{extensions}', '{dimensions}', '{filesize}'],
-                                        [implode(', ', $extensions), implode('x', $dimensions), $filesize],
-                                        $lbl
+                                            ['{extensions}', '{dimensions}', '{filesize}'],
+                                            [implode(', ', $extensions), implode('x', $dimensions), $filesize],
+                                            $lbl
                                     );
                                     ?>
                                 </p>
                                 <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
-                                    <?php echo $crsFld->getHtml(); ?>
                                     <svg class="icon icon--back margin-right-3">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
+                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
                                     </svg>
                                     <?php echo Label::getLabel('LBL_UPLOAD_FILE'); ?>
+                                    <?php echo $crsFld->getHtml(); ?>
                                 </button>
                             </div>
                         </div>
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
                                 <div class="media-placeholder ratio ratio--16by9">
-                                    <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo !empty($videoId) ? 'block' : 'none'; ?>">
+                                    <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo!empty($videoId) ? 'block' : 'none'; ?>">
                                         <div id="YTPlayerJs"></div>
                                         <!-- [ DEFAULT ICON ========= -->
                                         <a href=" javascript:void(0)" class="close" onclick="removeMedia();"></a>
                                     </div>
                                     <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo empty($videoId) ? 'block' : 'none'; ?>">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
+                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
                                     </svg>
                                     <!-- ] -->
                                 </div>
@@ -125,7 +126,7 @@ echo $frm->getFormTag(); ?>
 <?php echo $frm->getExternalJS(); ?>
 <script>
     var player;
-    $(document).ready(function() {
+    $(document).ready(function () {
         player = new YT.Player('YTPlayerJs', {
             width: '100%',
             height: '100%',
@@ -135,7 +136,7 @@ echo $frm->getFormTag(); ?>
             },
         });
     });
-    previewVideo = function() {
+    previewVideo = function () {
         let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|\?v=)([^#\&\?]*).*/;
         let url = $.trim($('input[name="course_preview_video"]').val());
         let matches = url.match(regExp);

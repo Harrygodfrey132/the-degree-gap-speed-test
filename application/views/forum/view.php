@@ -270,7 +270,7 @@
             </div>
             <?php
             $vars = ['topRatedTeachers' => $topRatedTeachers, 'popularTags' => $popularTags, 'recommendedPosts' => $recommendedPosts];
-            echo $this->includeTemplate('forum/right-side-bar.php', $vars);
+            echo $this->includeTemplate('forum/right-side-bar.php', $vars, false);
             ?>
         </section>
     </div>

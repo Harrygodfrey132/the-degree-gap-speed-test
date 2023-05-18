@@ -24,7 +24,7 @@ class MeetingController extends DashboardController
         $jspath = 'plugins/meetings/' . $tooldir . '/js/';
         foreach (scandir(CONF_INSTALLATION_PATH . $jspath) as $file) {
             if (strlen($file) > 2) {
-                array_push($pagejs, '../../' . $jspath . $file);
+                array_push($pagejs, CONF_INSTALLATION_PATH . $jspath . $file);
             }
         }
         $this->set('meet', $meet);

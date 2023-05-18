@@ -1,5 +1,52 @@
 # YoCoach V4 (YoCoach RV-3.0)
 
+## TV-4.3.4.20230518
+
+Fixes:
+
+    #073208 - Fatal Error TYPE_EMAIL_LOGO undefined constant
+    #073207 - The yocoach plus logo is coming for the certificate logo on the demo
+    #073206 - Min and max hourly price limit value of the subject is coming as per the selected currency
+    #073203 - A deprecated error is coming in the blog posts page
+    #073194 - List of community expert teachers is not appearing accurate
+    #073193 - In case of 1 to 1 class, let the teacher end the session if the student ended the session
+    #073180 - Special characters are not rendering correctly on the homepage
+    #073178 - DateTime is not coming according to the admin timezone in the bank transfer order detail
+    #073133 - A blank screen is coming after joining a lesson/class with atom chat and zoom
+    #073132 - The database restore bar is not coming correctly on the dashboard pages
+    #073105 - Existing question slug is not accepted when editing the question
+    #073104 - The question comment popup design is not proper and comment format is not correct
+    #073102 - Special characters are not rendering correctly in the forum module
+    #073088 - On the demo URL, certificate variables are not converting with value
+    #072998 - Courses orders not coming in All orders section | Admin Dashboard
+    #072626 - Improve the design of the 404 page in the learner/teacher dashboard pages
+    #072538 - Text translation option is not available in the certificate setup
+
+
+## TV-4.3.3.20230515
+
+Fixes:
+
+    #072652 - Group classes are not visible on the frontend if availability is not added.
+    #072650 - Course delete request to tech team email format is not correct
+    #072636 - The course sold tile is coming in the teacher dashboard if the course module is disabled
+    #072630 - OG image upload option should not come for course meta tags
+    #072627 - A deprecated error is coming in many places due to PHP version upgrade
+    #072626 - Improve the design of the 404 page in the learner/teacher dashboard pages
+    #072625 - Extra space is coming above and below the services content block
+    #072624 - XML sitemap file link domain is coming incorrect
+    #072623 - Top rated teachers should come according to both rating and reviews count
+    #072621 - App labels module is not coming in the sub admin permissions when the course module enabled
+    #072620 - Admin is able to access the course orders page if the course module is disabled
+    #072607 - Course orders are not coming although the course module is enabled
+    #072606 - Warning and fatal errors are coming on the cron page
+    #072583 - Course review comment is not coming in the format it added
+    #072582 - Nothing is happening when submitting the course for approval in Portuguese language
+    #072581 - Special characters are not rendering correctly in homepage testimonials
+    #072544 - A duplicate entry error message is coming if the course title is the same as the existing published course
+    #072402 - Course tag paste, write and save content functionality is not working the same 
+    #072662 - Taken Action appears wrong on the issue detail page
+
 ## TV-4.3.2.20230501
 
 Features:

@@ -226,15 +226,14 @@ class ForumController extends MyAppController
 
     private function getSideBarContent(array $queIds = [], array $tagIds = [])
     {
-        $srch = new TeacherSearch($this->siteLangId, 0, 0);
-        $srchTotal = clone $srch;
-        $srchTotal->applyPrimaryConditions();
+        $srch = new TeacherSearch($this->siteLangId, $this->siteUserId, 0);
+        $srch->applyPrimaryConditions();
         $fQueObj = new ForumQuestionSearch();
         $this->sets([
-            'topRatedTeachers' => $srch->getTopRatedTeachers(5),
+            'totalTutors' => $srch->getRecordCount(),
+            'topRatedTeachers' => TeacherSearch::getTopRatedTeachers($this->siteLangId, 0, 5),
             'popularTags' => ForumTagSearch::getPopularTags($this->siteLangId),
             'recommendedPosts' => $fQueObj->getRecommendedPosts($this->siteLangId, $queIds, $tagIds, $this->siteUserId),
-            'totalTutors' => $srchTotal->getRecordCount(),
         ]);
     }
 

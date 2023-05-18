@@ -1,4 +1,4 @@
-
+html,body{height: 100%;}
 .h1,.h2,.h3,.h4,.h5,.h6,h1,h2,h3,h4,h5,h6 {
     margin: 0;
     font-weight: 600;
@@ -78,6 +78,17 @@ $page: "page";
       @media(min-width:theme('breakpoints.xl', 'value')) {
         padding-#{theme('direction.left','value')}: 300px;
       }
+
+      @media(min-width:theme('breakpoints.xl', 'value')) {
+        & > .container.container--fixed{display:flex; flex-direction:column; height: 100%;
+          
+            > .page__body{flex: 1;}
+            > .page__body-flex{flex-direction: column;display: flex; justify-content: center;}
+            > .page__footer{margin-top: auto;}
+         
+        }
+      }
+
     }
 
 .#{$page}{
@@ -131,13 +142,13 @@ $page: "page";
 $page-content: "page-content";
 
 .#{$page-content}{
-  @media(min-width:theme('breakpoints.lg','value')){
-    min-height: 50rem;
-  }
+  // @media(min-width:theme('breakpoints.lg','value')){
+  //   min-height: 50rem;
+  // }
  
-  @media(max-width:theme('breakpoints.md','value')){
-    &{min-height: 30rem;}
-  }
+  // @media(max-width:theme('breakpoints.md','value')){
+  //   &{min-height: 30rem;}
+  // }
 }
 
 

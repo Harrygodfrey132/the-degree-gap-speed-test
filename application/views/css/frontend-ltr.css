@@ -11919,4 +11919,4 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
 
 @media (min-width: 576px) {
   .home.home-index .hero + .section {
-    padding-top: calc(5rem + 2vw); } }
+    padding-top: calc(2rem + 1vw); } }

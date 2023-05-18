@@ -621,7 +621,7 @@ class ForumQuestion extends MyAppModel
         }
         $commonVars = [
             '{website_url}' => $siteUrl,
-            '{Company_Logo}' => '<img style="max-width: 160px;" src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_EMAIL_LOGO], CONF_WEBROOT_FRONT_URL) . '" />',
+            '{Company_Logo}' => '<img style="max-width: 160px;" src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_FRONT_LOGO], CONF_WEBROOT_FRONT_URL) . '" />',
             '{contact_us_url}' => MyUtility::makeFullUrl('contact', '', [], CONF_WEBROOT_FRONT_URL),
             '{notifcation_email}' => FatApp::getConfig('CONF_FROM_EMAIL'),
             '{social_media_icons}' => $socialLinks,

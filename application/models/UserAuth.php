@@ -678,7 +678,7 @@ class UserAuth extends FatModel
         $userObj->setFldValue('user_verified', date('Y-m-d H:i:s'));
         if (!$userObj->save()) {
             $db->rollbackTransaction();
-            $this->error = Label::getLabel("MSG_USER_COULD_NOT_BE_SET");
+            $this->error = $userObj->getError();Label::getLabel("MSG_USER_COULD_NOT_BE_SET");
             return false;
         }
         if (!$userObj->setSettings($userData)) {
