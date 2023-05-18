@@ -1,4 +1,7 @@
 /*** RTL ***/
+html, body {
+  height: 100%; }
+
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-weight: 600;
@@ -63,6 +66,34 @@ p {
   main.page {
     padding-right: 300px; } }
 
+@media (min-width: 1199px) {
+  main.page > .container.container--fixed {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    height: 100%; }
+    main.page > .container.container--fixed > .page__body {
+      -webkit-box-flex: 1;
+          -ms-flex: 1;
+              flex: 1; }
+    main.page > .container.container--fixed > .page__body-flex {
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+          -ms-flex-direction: column;
+              flex-direction: column;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-pack: center;
+          -ms-flex-pack: center;
+              justify-content: center; }
+    main.page > .container.container--fixed > .page__footer {
+      margin-top: auto; } }
+
 .page {
   width: 100%;
   -webkit-transition: all 0.4s;
@@ -105,14 +136,6 @@ p {
 @media (min-width: 1199px) {
   .is-fullview main.page {
     padding-right: 60px; } }
-
-@media (min-width: 991px) {
-  .page-content {
-    min-height: 50rem; } }
-
-@media (max-width: 767px) {
-  .page-content {
-    min-height: 30rem; } }
 
 @media (min-width: 767px) {
   .container--fixed {
