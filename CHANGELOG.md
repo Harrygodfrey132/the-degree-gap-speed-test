@@ -1,5 +1,28 @@
 # YoCoach V4 (YoCoach RV-3.0)
 
+## TV-4.3.4.20230518
+
+Fixes:
+
+    #073208 - Fatal Error TYPE_EMAIL_LOGO undefined constant
+    #073207 - The yocoach plus logo is coming for the certificate logo on the demo
+    #073206 - Min and max hourly price limit value of the subject is coming as per the selected currency
+    #073203 - A deprecated error is coming in the blog posts page
+    #073194 - List of community expert teachers is not appearing accurate
+    #073193 - In case of 1 to 1 class, let the teacher end the session if the student ended the session
+    #073180 - Special characters are not rendering correctly on the homepage
+    #073178 - DateTime is not coming according to the admin timezone in the bank transfer order detail
+    #073133 - A blank screen is coming after joining a lesson/class with atom chat and zoom
+    #073132 - The database restore bar is not coming correctly on the dashboard pages
+    #073105 - Existing question slug is not accepted when editing the question
+    #073104 - The question comment popup design is not proper and comment format is not correct
+    #073102 - Special characters are not rendering correctly in the forum module
+    #073088 - On the demo URL, certificate variables are not converting with value
+    #072998 - Courses orders not coming in All orders section | Admin Dashboard
+    #072626 - Improve the design of the 404 page in the learner/teacher dashboard pages
+    #072538 - Text translation option is not available in the certificate setup
+
+
 ## TV-4.3.3.20230515
 
 Fixes:
