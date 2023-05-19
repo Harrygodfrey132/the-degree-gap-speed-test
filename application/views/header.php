@@ -40,9 +40,9 @@
         <?php if (FatApp::getConfig('CONF_ENABLE_PWA')) { ?>
             <link rel="manifest" href="<?php echo MyUtility::makeUrl('Pwa'); ?>">
             <script>
-            if ("serviceWorker" in navigator) {
-                navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
-            }
+                if ("serviceWorker" in navigator) {
+                    navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
+                }
             </script>
         <?php } ?>
         <?php
@@ -94,7 +94,7 @@
         $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '');
         if (!isset($exculdeMainHeaderDiv)) {
             ?>
-            <script> var googleAnalyticsEnabled = <?php echo $googleAnalyticsEnabled; ?>;</script>
+            <script> var googleAnalyticsEnabled = <?php echo $googleAnalyticsEnabled ? 'true' : 'false'; ?>;</script>
             <header class="header">
                 <div class="header-primary">
                     <div class="container">
