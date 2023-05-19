@@ -253,7 +253,7 @@ $payins[0] = Label::getLabel('LBL_N/A');
                                 <?php } ?>
                                 <?php foreach ($order['orderPayments'] as $row) { ?>
                                     <tr>
-                                        <td><?php echo MyDate::formatDate($row['ordpay_datetime']); ?></td>
+                                        <td><?php echo $row['ordpay_datetime']; ?></td>
                                         <td><div class="break-me"><?php echo $row['ordpay_txn_id']; ?></div></td>
                                         <td><?php echo Label::getLabel('LBL_' . $payins[$row['ordpay_pmethod_id']]); ?></td>
                                         <td><?php echo MyUtility::formatMoney($row['ordpay_amount']); ?></td>
