@@ -249,7 +249,7 @@ class BlogPostCategory extends MyAppModel
         if (!empty($row['bpcategory_parent'] ?? '')) {
             return static::getCategoryName($langId, $row['bpcategory_parent']) . ' » ' . $row['bpcategory_name'];
         }
-        return $row['bpcategory_name'];
+        return $row['bpcategory_name'] ?? '';
     }
 
     public static function getRootCategoryId(int $catId)

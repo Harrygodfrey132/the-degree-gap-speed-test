@@ -38,7 +38,7 @@
                         $categoryId = FatUtility::int($category['bpcategory_id']);
                         ?>
                         <li class="has-categories-dropdown <?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
-                            <a href="<?php echo ($bpCategoryId != $categoryId) ? MyUtility::makeUrl('Blog', 'category', array($categoryId)) : 'javascript:void(0);'; ?>">
+                            <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$categoryId]); ?>">
                                 <?php
                                 echo $category['bpcategory_name'];
                                 echo ($category['countChildBlogPosts'] > 0) ? " (" . $category['countChildBlogPosts'] . ")" : '';
@@ -54,7 +54,7 @@
                                                     <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$childCat['bpcategory_id']]); ?>">
                                                         <?php
                                                         echo $childCat['bpcategory_name'];
-                                                        echo ($category['countChildBlogPosts'] > 0) ? " (" . $category['countChildBlogPosts'] . ")" : '';
+                                                        echo ($childCat['countChildBlogPosts'] > 0) ? " (" . $childCat['countChildBlogPosts'] . ")" : '';
                                                         ?>
                                                     </a>
                                                 </li>
@@ -119,7 +119,7 @@
     </div>
 </section>
 <script>
-    var bpCategoryId = <?php echo!empty($bpCategoryId) ? $bpCategoryId : 0; ?>;
+    var bpCategoryId = <?php echo!empty($currCategoryId) ? $currCategoryId : 0; ?>;
 </script>
 </div>
 <script>
