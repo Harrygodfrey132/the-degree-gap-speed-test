@@ -7,8 +7,8 @@ $issueLogs[] = [
     'title' => $issue['repiss_title'],
     'comments' => $issue['repiss_comment'],
     'reislo_added_on' => MyDate::showDate($issue['repiss_reported_on'], true),
-    'user_type' => $issue['reislo_added_by_type'],
-    'user_type_text' => User::getUserTypes($issue['reislo_added_by_type']),
+    'user_type' => $issue['repiss_reported_by'],
+    'user_type_text' => User::getUserTypes($issue['repiss_reported_by']),
 ];
 
 foreach ($logs as $log) {
