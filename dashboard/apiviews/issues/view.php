@@ -6,7 +6,9 @@ $issueLogs[] = [
     'user_fullname' => $issue['learner_full_name'],
     'title' => $issue['repiss_title'],
     'comments' => $issue['repiss_comment'],
-    'reislo_added_on' => MyDate::showDate($issue['repiss_reported_on'], true)
+    'reislo_added_on' => MyDate::showDate($issue['repiss_reported_on'], true),
+    'user_type' => $issue['reislo_added_by_type'],
+    'user_type_text' => User::getUserTypes($issue['reislo_added_by_type']),
 ];
 
 foreach ($logs as $log) {
@@ -15,6 +17,8 @@ foreach ($logs as $log) {
         'title' => Issue::getActionsArr($log['reislo_action']),
         'comments' => $log['reislo_comment'],
         'reislo_added_on' => MyDate::showDate($log['reislo_added_on'], true),
+        'user_type' => $log['reislo_added_by_type'],
+        'user_type_text' => User::getUserTypes($log['reislo_added_by_type']),
     ]);
 }
 
