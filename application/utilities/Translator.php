@@ -193,7 +193,7 @@ class Translator extends FatModel
             return $this->translateAppLabelText($recordId, $data);
         } elseif ($table == CertificateTemplate::DB_TBL) {
             $data = $this->getTextFromDb($recordId, $table);
-            return $this->translateCertificateText($recordId, $data);
+            return $this->translateCertificateText($recordId, $data, false);
         } else {
             $data = $this->getTextFromDb($recordId, $table);
             return $this->translate($table, $data, $recordId, false);
@@ -373,7 +373,7 @@ class Translator extends FatModel
         return true;
     }
 
-    public function translateCategoryText(int $recordId, array $post) 
+    public function translateCategoryText(int $recordId, array $post)
     {
         $this->table = Category::DB_LANG_TBL;
         $this->textList = [
@@ -392,15 +392,14 @@ class Translator extends FatModel
             if (isset($records[$langId])) {
                 $data[$langId]['catelang_id'] = $records[$langId]['catelang_id'];
             }
-        }           
+        }
         if (!$this->updateContent($data, $recordId)) {
             return false;
         }
         return true;
     }
 
-
-    public function translateCertificateText(string $recordId, array $post)
+    public function translateCertificateText(string $recordId, array $post, bool $update = true)
     {
         $this->table = CertificateTemplate::DB_TBL;
         $this->textList = json_decode($post['certpl_body'], true);
@@ -423,7 +422,7 @@ class Translator extends FatModel
                 ];
             }
         }
-        if (!$this->updateContent($array, $recordId)) {
+        if ($update && !$this->updateContent($array, $recordId)) {
             return false;
         }
         return true;
@@ -776,7 +775,7 @@ class Translator extends FatModel
             case GroupClass::DB_TBL_LANG:
                 return ['gclang_grpcls_id' => $recordId, 'gclang_lang_id' => $langId];
             case Category::DB_LANG_TBL:
-                return ['catelang_cate_id' => $recordId,'catelang_lang_id' => $langId];
+                return ['catelang_cate_id' => $recordId, 'catelang_lang_id' => $langId];
             case CourseLanguage::DB_TBL_LANG:
                 return ['clanglang_clang_id' => $recordId, 'clanglang_lang_id' => $langId];
             case CertificateTemplate::DB_TBL:

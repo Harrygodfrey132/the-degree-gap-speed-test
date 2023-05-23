@@ -290,7 +290,7 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
     };
     resetIframe = function (frame) {
         var height = $(frame).contents().height();
-        $(frame).css({ height: height + 'px' });
+        $(frame).css({height: height + 'px'});
         $(frame).parent('.iframe-content').css('height', height + 'px');
     };
     translateAndAutoFill = function (tableName, recordId, toLangId) {
@@ -302,7 +302,7 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
         fcom.updateWithAjax(fcom.makeUrl('AdminBase', 'translateAndAutoFill'), data, function (res) {
             if (res.fields && Object.keys(res.fields).length > 0) {
                 $.each(res.fields, function (langId, fieldData) {
-                    if (res.table && res.table == 'certificate') {
+                    if (res.table && res.table == 'tbl_certificate_templates') {
                         $.each(fieldData, function (name, value) {
                             $('.' + name + '-js').text(value);
                         });
