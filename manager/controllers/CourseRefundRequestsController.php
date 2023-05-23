@@ -42,15 +42,15 @@ class CourseRefundRequestsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('requestSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '');
         $frm->addTextBox(Label::getLabel('LBL_LEARNER'), 'learner', '');
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'corere_status', Course::getRefundStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'start_date', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'end_date', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
+        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
         $frm->addHiddenField('', 'learner_id', '');
         $frm->addHiddenField('', 'page', 1);
-        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));
         $fld_submit->attachField($fld_cancel);
@@ -66,7 +66,6 @@ class CourseRefundRequestsController extends AdminBaseController
         if (!$post = $form->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
-        
         $srch = new CourseRefundRequestSearch($this->siteLangId, $this->siteAdminId, User::SUPPORT);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'corere.corere_user_id = u.user_id', 'u');
         $srch->addSearchListingFields();
@@ -74,8 +73,10 @@ class CourseRefundRequestsController extends AdminBaseController
         $srch->setPageNumber($post['page']);
         $srch->setPageSize($post['pagesize']);
         $srch->addOrder('corere_id', 'DESC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => FatApp::getPostedData(), 'srch' => $srch];
+        }
         $data = $srch->fetchAndFormat();
-
         $this->sets([
             'arrListing' => $data,
             'requestStatus' => Course::getRefundStatuses(),
@@ -100,19 +101,14 @@ class CourseRefundRequestsController extends AdminBaseController
         if ($requestId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-
         $srch = new CourseRefundRequestSearch($this->siteLangId, $this->siteAdminId, User::SUPPORT);
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'corere.corere_user_id = u.user_id', 'u');
         $srch->addSearchListingFields();
-        $srch->joinUser();
         $srch->applySearchConditions(['corere_id' => $requestId]);
         if (!$data = FatApp::getDb()->fetch($srch->getResultSet())) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-
-        $this->sets([
-            'requestData' => $data
-        ]);
-
+        $this->set('requestData', $data);
         $this->_template->render(false, false);
     }
 
@@ -158,20 +154,14 @@ class CourseRefundRequestsController extends AdminBaseController
         unset($statusList[Course::REFUND_PENDING]);
         $status = $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'corere_status', $statusList, '', [], Label::getLabel('LBL_SELECT'));
         $status->requirements()->setRequired();
-
         $fld = $frm->addTextArea(Label::getLabel('LBL_COMMENT'), 'corere_comment', '');
         $fld->requirements()->setRequired();
         $requiredFld = new FormFieldRequirement('corere_comment', Label::getLabel('LBL_COMMENT'));
         $requiredFld->setRequired(true);
-
         $notRequiredFld = new FormFieldRequirement('corere_comment', Label::getLabel('LBL_COMMENT'));
         $notRequiredFld->setRequired(false);
-
-        $status->requirements()
-        ->addOnChangerequirementUpdate(Course::REFUND_APPROVED, 'eq', 'corere_comment', $notRequiredFld);
-        $status->requirements()
-        ->addOnChangerequirementUpdate(Course::REFUND_DECLINED, 'eq', 'corere_comment', $requiredFld);
-
+        $status->requirements()->addOnChangerequirementUpdate(Course::REFUND_APPROVED, 'eq', 'corere_comment', $notRequiredFld);
+        $status->requirements()->addOnChangerequirementUpdate(Course::REFUND_DECLINED, 'eq', 'corere_comment', $requiredFld);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_UPDATE'));
         return $frm;
     }
@@ -194,4 +184,5 @@ class CourseRefundRequestsController extends AdminBaseController
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
+
 }

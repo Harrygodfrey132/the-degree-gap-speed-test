@@ -349,9 +349,9 @@ class Course extends MyAppModel
             return false;
         }
         $srch = new CourseRefundRequestSearch($this->langId, 0, 0);
-        $srch->addSearchListingFields();
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'corere.corere_user_id = u.user_id', 'u');
         $srch->applySearchConditions(['corere_id' => $requestId]);
-        $srch->joinUser();
+        $srch->addSearchListingFields();
         $srch->addFld('user_lang_id');
         if (!$request = FatApp::getDb()->fetch($srch->getResultSet())) {
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');

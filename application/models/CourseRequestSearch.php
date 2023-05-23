@@ -14,9 +14,7 @@ class CourseRequestSearch extends YocoachSearch
     {
         $this->table = Course::DB_TBL_APPROVAL_REQUEST;
         $this->alias = 'coapre';
-
         parent::__construct($langId, $userId, $userType);
-
         $this->joinTable(Course::DB_TBL, 'INNER JOIN', 'coapre.coapre_course_id = course.course_id', 'course');
     }
 
@@ -113,7 +111,7 @@ class CourseRequestSearch extends YocoachSearch
             return [];
         }
         $categoryIds = [];
-        array_map(function($val) use(&$categoryIds){
+        array_map(function ($val) use (&$categoryIds) {
             $categoryIds = array_merge($categoryIds, [$val['coapre_cate_id'], $val['coapre_subcate_id']]);
         }, $rows);
         $categoryIds = array_unique($categoryIds);
@@ -122,7 +120,7 @@ class CourseRequestSearch extends YocoachSearch
             $row['coapre_cate_name'] = array_key_exists($row['coapre_cate_id'], $categories) ? $categories[$row['coapre_cate_id']] : '';
             $row['coapre_subcate_name'] = array_key_exists($row['coapre_subcate_id'], $categories) ? $categories[$row['coapre_subcate_id']] : '';
             $rows[$key] = $row;
-        }           
+        }
         return $rows;
     }
 
@@ -133,20 +131,7 @@ class CourseRequestSearch extends YocoachSearch
      */
     public function applyPrimaryConditions(): void
     {
+        
     }
 
-    /**
-     * Join user table
-     *
-     * @return void
-     */
-    public function joinUser()
-    {
-        $this->joinTable(
-            User::DB_TBL,
-            'INNER JOIN',
-            'course.course_user_id = u.user_id',
-            'u'
-        );
-    }
 }

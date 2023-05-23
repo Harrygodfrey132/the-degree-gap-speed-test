@@ -14,7 +14,6 @@ class CourseRefundRequestSearch extends YocoachSearch
     {
         $this->table = Course::DB_TBL_REFUND_REQUEST;
         $this->alias = 'corere';
-
         parent::__construct($langId, $userId, $userType);
         $this->joinTable(OrderCourse::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_id = corere.corere_ordcrs_id', 'ordcrs');
         $this->joinTable(Course::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_course_id = course.course_id', 'course');
@@ -109,7 +108,6 @@ class CourseRefundRequestSearch extends YocoachSearch
         if (count($rows) == 0) {
             return [];
         }
-        
         return $rows;
     }
 
@@ -120,20 +118,7 @@ class CourseRefundRequestSearch extends YocoachSearch
      */
     public function applyPrimaryConditions(): void
     {
+        
     }
 
-    /**
-     * Join user table
-     *
-     * @return void
-     */
-    public function joinUser()
-    {
-        $this->joinTable(
-            User::DB_TBL,
-            'INNER JOIN',
-            'corere.corere_user_id = u.user_id',
-            'u'
-        );
-    }
 }

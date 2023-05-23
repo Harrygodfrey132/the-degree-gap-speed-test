@@ -93,11 +93,12 @@
                                         if (empty($requestData['coapre_srchtags'])) {
                                             echo Label::getLabel('LBL_NA');
                                         } else {
-                                            foreach ($requestData['coapre_srchtags'] as $key => $tag) { ?>
+                                            foreach ($requestData['coapre_srchtags'] as $key => $tag) {
+                                                ?>
                                                 <span class="tag">
-                                                    <?php echo $tag ?>
+                                                <?php echo $tag ?>
                                                 </span>
-                                        <?php
+                                                <?php
                                             }
                                         }
                                         ?>
@@ -107,26 +108,26 @@
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?></dt>
                                 <dd>
-                                    <?php if (!empty($requestData['coapre_preview_video'])) { ?>
+                                        <?php if (!empty($requestData['coapre_preview_video'])) { ?>
                                         <a href="<?php echo $requestData['coapre_preview_video']; ?>" target="_blank">
-                                            <?php echo $requestData['coapre_preview_video']; ?>
+                                        <?php echo $requestData['coapre_preview_video']; ?>
                                         </a>
                                     <?php } else { ?>
                                         <?php echo Label::getLabel('LBL_NA'); ?>
-                                    <?php } ?>
+<?php } ?>
                                 </dd>
                             </dl>
 
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_CONTENT'); ?></dt>
                                 <dd>
-                                    <?php if (!empty($requestData['coapre_learnings'])) { ?>
+                                        <?php if (!empty($requestData['coapre_learnings'])) { ?>
                                         <ul>
                                             <?php foreach ($requestData['coapre_learnings'] as $content) { ?>
                                                 <li><?php echo $content['coinle_response']; ?></li>
-                                            <?php } ?>
+                                        <?php } ?>
                                         </ul>
-                                    <?php
+                                        <?php
                                     } else {
                                         echo Label::getLabel('LBL_NA');
                                     }
@@ -137,13 +138,13 @@
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_LEARNERS'); ?></dt>
                                 <dd>
-                                    <?php if (!empty($requestData['coapre_learners'])) { ?>
+                                        <?php if (!empty($requestData['coapre_learners'])) { ?>
                                         <ul>
                                             <?php foreach ($requestData['coapre_learners'] as $content) { ?>
                                                 <li><?php echo $content['coinle_response']; ?></li>
-                                            <?php } ?>
+                                        <?php } ?>
                                         </ul>
-                                    <?php
+                                        <?php
                                     } else {
                                         echo Label::getLabel('LBL_NA');
                                     }
@@ -153,13 +154,13 @@
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_REQUIREMENTS'); ?></dt>
                                 <dd>
-                                    <?php if (!empty($requestData['coapre_requirements'])) { ?>
+                                        <?php if (!empty($requestData['coapre_requirements'])) { ?>
                                         <ul>
                                             <?php foreach ($requestData['coapre_requirements'] as $content) { ?>
                                                 <li><?php echo $content['coinle_response']; ?></li>
-                                            <?php } ?>
+                                        <?php } ?>
                                         </ul>
-                                    <?php
+                                        <?php
                                     } else {
                                         echo Label::getLabel('LBL_NA');
                                     }

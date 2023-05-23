@@ -33,9 +33,8 @@ class CategoriesController extends AdminBaseController
         $frm = $this->getSearchForm();
         $frm->fill(['parent_id' => $cateId]);
         $this->sets([
-            "frmSearch" => $frm,
+            "frmSearch" => $frm, "parentId" => $cateId,
             "canEdit" => $this->objPrivilege->canEditCategories(true),
-            "parentId" => $cateId
         ]);
         $this->_template->render();
     }
@@ -49,14 +48,9 @@ class CategoriesController extends AdminBaseController
         if (!$post = $form->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
-
-        $srch = Category::getSearchObject();
-        $srch->joinTable(
-            Category::DB_LANG_TBL,
-            'LEFT OUTER JOIN',
-            'catg.cate_id = catg_l.catelang_cate_id AND catg_l.catelang_lang_id = ' . $this->siteLangId,
-            'catg_l'
-        );
+        $srch = new SearchBased(Category::DB_TBL, 'catg');
+        $srch->joinTable(Category::DB_LANG_TBL, 'LEFT OUTER JOIN', 'catg.cate_id = '
+                . ' catg_l.catelang_cate_id AND catg_l.catelang_lang_id = ' . $this->siteLangId, 'catg_l');
         $srch->addCondition('cate_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         if (isset($post['parent_id'])) {
             $srch->addCondition('cate_parent', '=', $post['parent_id']);
@@ -64,28 +58,18 @@ class CategoriesController extends AdminBaseController
         if (isset($post['cate_type']) && $post['cate_type'] > 0) {
             $srch->addCondition('catg.cate_type', '=', $post['cate_type']);
         }
-        $srch->addMultipleFields(
-            [
-                'catg.cate_id',
-                'catg.cate_type',
-                'catg.cate_parent',
-                'catg.cate_subcategories',
-                'catg.cate_records',
-                'catg.cate_featured',
-                'catg.cate_status',
-                'catg.cate_created',
-                'IFNULL(catg_l.cate_name, catg.cate_identifier) AS cate_name',
-                'catg.cate_identifier',
-                'catg_l.catelang_lang_id',
-            ]
-        );
+        $srch->addMultipleFields(['catg.cate_id', 'catg.cate_type', 'catg.cate_parent', 'catg.cate_status',
+            'catg.cate_subcategories', 'catg.cate_records', 'catg.cate_featured', 'catg.cate_created', 'catg.cate_updated',
+            'IFNULL(catg_l.cate_name, catg.cate_identifier) AS cate_name', 'catg.cate_identifier', 'catg_l.catelang_lang_id']);
         $srch->doNotCalculateRecords();
         $srch->addOrder('cate_status', 'DESC');
         $srch->addOrder('cate_order');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => FatApp::getPostedData(), 'srch' => $srch];
+        }
         $data = FatApp::getDb()->fetchAll($srch->getResultSet(), 'cate_id');
         $this->sets([
-            'arrListing' => $data,
-            'postedData' => $post,
+            'arrListing' => $data, 'postedData' => $post,
             'canEdit' => $this->objPrivilege->canEditCategories(true),
             'canViewCourses' => $this->objPrivilege->canViewCourses(true)
         ]);
@@ -217,7 +201,7 @@ class CategoriesController extends AdminBaseController
      * @param int $categoryId
      * @param int $langId
      */
-    public function mediaForm($categoryId) 
+    public function mediaForm($categoryId)
     {
         $categoryId = FatUtility::int($categoryId);
         if (!$categoryId) {
@@ -264,7 +248,7 @@ class CategoriesController extends AdminBaseController
         FatUtility::dieJsonSuccess(Label::getLabel('MSG_IMAGE_UPLOADED_SUCCESSFULLY'));
     }
 
-     /**
+    /**
      * Delete Category Image
      * 
      * @param int $categoryId
@@ -278,7 +262,7 @@ class CategoriesController extends AdminBaseController
         if ($categoryId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        if($type != Afile::TYPE_CATEGORY_IMAGE){
+        if ($type != Afile::TYPE_CATEGORY_IMAGE) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $file = new Afile($type);
@@ -287,7 +271,6 @@ class CategoriesController extends AdminBaseController
         }
         FatUtility::dieJsonSuccess(Label::getLabel('MSG_DELETED_SUCCESSFULLY'));
     }
-
 
     /**
      * Delete category
@@ -312,23 +295,18 @@ class CategoriesController extends AdminBaseController
     private function getForm(int $catgId = 0): Form
     {
         $frm = new Form('frmCategory');
-        $fld = $frm->addHiddenField('', 'cate_id');
-        $fld->requirements()->setIntPositive();
-        $fld = $frm->addTextBox(Label::getLabel('LBL_IDENTIFIER'), 'cate_identifier')->requirements()->setRequired();
+        $frm->addHiddenField('', 'cate_id')->requirements()->setIntPositive();
         $fld = $frm->addHiddenField('', 'cate_type', Category::TYPE_COURSE);
+        $fld = $frm->addTextBox(Label::getLabel('LBL_IDENTIFIER'), 'cate_identifier')->requirements()->setRequired();
         $fld->requirements()->setIntPositive();
-        $parentCategories = Category::getCategoriesByParentId(
-            $this->siteLangId, 0, Category::TYPE_COURSE, false, false
-        );
+        $parentCategories = Category::getCategoriesByParentId($this->siteLangId, 0, Category::TYPE_COURSE, false, false);
         if ($catgId > 0) {
             unset($parentCategories[$catgId]);
         }
         $fld = $frm->addSelectBox(Label::getLabel('LBL_PARENT'), 'cate_parent', $parentCategories, '', [], Label::getLabel('LBL_ROOT_CATEGORY'));
         $fld->requirements()->setInt();
         $frm->addCheckBox(Label::getLabel('LBL_FEATURED'), 'cate_featured', 1, [], false, 0);
-        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'cate_status', AppConstant::getActiveArr(), '', [], '')
-        ->requirements()
-        ->setRequired();
+        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'cate_status', AppConstant::getActiveArr(), '', [], '')->requirements()->setRequired();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_CHANGES'));
         return $frm;
     }
@@ -357,7 +335,7 @@ class CategoriesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('categorySearch');
+        $frm = new Form('srchForm');
         $frm->addHiddenField('', 'parent_id', '');
         $frm->addHiddenField(Label::getLabel('LBL_TYPE'), 'cate_type', Category::TYPE_COURSE);
         $frm->addHiddenField('', 'page', 1);
@@ -365,7 +343,6 @@ class CategoriesController extends AdminBaseController
         return $frm;
     }
 
-    
     /**
      * Get Media Form
      *
@@ -376,10 +353,10 @@ class CategoriesController extends AdminBaseController
         $frm = new Form('frmCategoryMedia', ['id' => 'imageFrm']);
         $frm->addHiddenField('', 'category_id', $categoryId);
         $fld = $frm->addButton(
-            Label::getLabel('LBL_IMAGE'),
-            'category_image',
-            Label::getLabel('LBL_Upload_Image'),
-            ['class' => 'categoryFile-Js', 'id' => 'post_image', 'data-file_type' => Afile::TYPE_CATEGORY_IMAGE, 'data-frm' => 'frmCategoryMedia']
+                Label::getLabel('LBL_IMAGE'),
+                'category_image',
+                Label::getLabel('LBL_Upload_Image'),
+                ['class' => 'categoryFile-Js', 'id' => 'post_image', 'data-file_type' => Afile::TYPE_CATEGORY_IMAGE, 'data-frm' => 'frmCategoryMedia']
         );
         return $frm;
     }
@@ -406,7 +383,7 @@ class CategoriesController extends AdminBaseController
         if (!$category->updateStatus()) {
             FatUtility::dieJsonError($category->getError());
         }
-        
+
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
 
@@ -453,4 +430,5 @@ class CategoriesController extends AdminBaseController
         }
         return $nodes;
     }
+
 }

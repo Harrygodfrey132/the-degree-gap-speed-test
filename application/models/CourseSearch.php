@@ -8,6 +8,7 @@
  */
 class CourseSearch extends YocoachSearch
 {
+
     /**
      * Initialize Courses
      *
@@ -19,15 +20,8 @@ class CourseSearch extends YocoachSearch
     {
         $this->table = Course::DB_TBL;
         $this->alias = 'course';
-        
         parent::__construct($langId, $userId, $userType);
-
-        $this->joinTable(
-            Course::DB_TBL_LANG,
-            'LEFT JOIN',
-            'crsdetail.course_id = course.course_id',
-            'crsdetail'
-        );
+        $this->joinTable(Course::DB_TBL_LANG, 'LEFT JOIN', 'crsdetail.course_id = course.course_id', 'crsdetail');
         $this->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
         $this->joinTable(Category::DB_TBL, 'LEFT JOIN', 'cate.cate_id = course.course_cate_id', 'cate');
         $this->joinTable(CourseLanguage::DB_TBL, 'LEFT JOIN', 'clang.clang_id = course.course_clang_id', 'clang');
@@ -164,7 +158,7 @@ class CourseSearch extends YocoachSearch
             }
         } elseif (!empty($post['course_clang'])) {
             $this->joinTable(CourseLanguage::DB_TBL_LANG, 'LEFT JOIN', 'clanglang.clanglang_clang_id = '
-            . ' course.course_clang_id AND clanglang.clanglang_lang_id = ' . $this->langId, 'clanglang');
+                    . ' course.course_clang_id AND clanglang.clanglang_lang_id = ' . $this->langId, 'clanglang');
             $this->addCondition('clanglang.clang_name', 'LIKE', '%' . trim($post['course_clang']) . '%');
         }
         $pricesql = [];
@@ -274,15 +268,11 @@ class CourseSearch extends YocoachSearch
             return [];
         }
         $courseIds = array_keys($rows);
+        $teachLangIds = array_column($rows, 'course_clang_id');
         $teacherIds = array_unique(array_column($rows, 'course_teacher_id'));
-        $teachLangIds = array_map(function($val) {
-            return $val['course_clang_id'];
-        }, $rows);
-        $categoryIds = [];
-        array_map(function($val) use(&$categoryIds){
-            $categoryIds = array_merge($categoryIds, [$val['course_cate_id'], $val['course_subcate_id']]);
-        }, $rows);
-        $categoryIds = array_unique($categoryIds);
+        $catIds = array_column($rows, 'course_cate_id');
+        $subcatIds = array_column($rows, 'course_subcate_id');
+        $categoryIds = array_unique(array_merge($catIds, $subcatIds));
         $favorites = $this->getFavoriteCourses($this->userId, $courseIds);
         $purchasedCourses = $this->getPurchasedCourses($this->userId, $courseIds);
         $teachLangs = $this->getTeachLangs($this->langId, $teachLangIds);
@@ -321,21 +311,12 @@ class CourseSearch extends YocoachSearch
         $frm->addHiddenField('', 'record_id', '');
         $frm->addHiddenField('', 'type', '');
         $frm->addHiddenField('', 'search_keyword', '');
-        $frm->addRadioButtons(
-            Label::getLabel('LBL_SORT_BY'),
-            'price_sorting',
-            AppConstant::getSortbyArr(),
-            AppConstant::SORT_POPULARITY
-        );
+        $frm->addRadioButtons(Label::getLabel('LBL_SORT_BY'), 'price_sorting', AppConstant::getSortbyArr(), AppConstant::SORT_POPULARITY);
         $categories = Category::getAll(Category::TYPE_COURSE, $langId);
         $frm->addCheckBoxes(Label::getLabel('LBL_CATEGORIES'), 'course_cate_id', $categories);
         $frm->addCheckBoxes(Label::getLabel('LBL_DIFFICULTY'), 'course_level', Course::getCourseLevels());
         $frm->addRadioButtons(Label::getLabel('LBL_RATING'), 'course_ratings', Course::getRatingFilters());
-        $frm->addCheckBoxes(
-            Label::getLabel('LBL_LANGUAGES'),
-            'course_clang_id',
-            (new CourseLanguage())->getAllLangs($langId, true)
-        );
+        $frm->addCheckBoxes(Label::getLabel('LBL_LANGUAGES'), 'course_clang_id', (new CourseLanguage())->getAllLangs($langId, true));
         $frm->addCheckBoxes(Label::getLabel('LBL_PRICE'), 'price', AppConstant::getPriceRangeOptions());
         $frm->addTextBox(Label::getLabel('LBL_PRICE_FROM'), 'price_from', '')->requirements()->setFloat();
         $frm->addTextBox(Label::getLabel('LBL_PRICE_TILL'), 'price_till', '')->requirements()->setFloat();
@@ -379,12 +360,8 @@ class CourseSearch extends YocoachSearch
             return [];
         }
         $srch = new SearchBase(CourseLanguage::DB_TBL);
-        $srch->joinTable(
-            CourseLanguage::DB_TBL_LANG,
-            'LEFT JOIN',
-            'clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $langId,
-            'clanglang'
-        );
+        $srch->joinTable(CourseLanguage::DB_TBL_LANG, 'LEFT JOIN',
+                'clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $langId, 'clanglang');
         $srch->addMultipleFields(['clang_id', 'IFNULL(clang_name, clang_identifier) AS clang_name']);
         $srch->addDirectCondition('clang_id IN (' . implode(',', $teachLangIds) . ')');
         $srch->doNotCalculateRecords();
@@ -404,11 +381,7 @@ class CourseSearch extends YocoachSearch
             return [];
         }
         $srch = new SearchBase(Category::DB_TBL);
-        $srch->joinTable(
-            Category::DB_LANG_TBL,
-            'LEFT JOIN',
-            'cate_id = catelang_cate_id AND catelang_lang_id = ' . $langId
-        );
+        $srch->joinTable(Category::DB_LANG_TBL, 'LEFT JOIN', 'cate_id = catelang_cate_id AND catelang_lang_id = ' . $langId);
         $srch->addMultipleFields(['cate_id', 'IFNULL(cate_name, cate_identifier) AS cate_name']);
         $srch->addCondition('cate_id', 'IN', $categoryIds);
         $srch->addCondition('cate_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
@@ -449,12 +422,12 @@ class CourseSearch extends YocoachSearch
     {
         $srch = new SearchBase(OrderCourse::DB_TBL, 'ordcrs');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcrs.ordcrs_order_id', 'orders');
-        $srch->doNotCalculateRecords();
         $srch->addMultipleFields(['ordcrs_course_id', 'ordcrs_id']);
         $srch->addDirectCondition('ordcrs_course_id IN (' . implode(',', $courseIds) . ')');
         $srch->addCondition('orders.order_user_id', '=', $userId);
         $srch->addCondition('order_payment_status', '=', Order::ISPAID);
         $srch->addCondition('ordcrs_status', '!=', OrderCourse::CANCELLED);
+        $srch->doNotCalculateRecords();
         if ($courses = FatApp::getDb()->fetchAll($srch->getResultSet(), 'ordcrs_course_id')) {
             return $courses;
         }
@@ -473,13 +446,13 @@ class CourseSearch extends YocoachSearch
         /* get featured categories */
         $srch = new SearchBase(Category::DB_TBL);
         $srch->joinTable(Category::DB_LANG_TBL, 'LEFT JOIN', 'cate_id = catelang_cate_id AND catelang_lang_id = ' . $this->langId);
-        $srch->addCondition('cate_featured', '=', AppConstant::YES);
-        $srch->addCondition('cate_status', '=', AppConstant::ACTIVE);
+        $srch->addMultipleFields(['cate_id', 'IFNULL(cate_name, cate_identifier) AS cate_name']);
         $srch->addCondition('cate_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->addCondition('cate_status', '=', AppConstant::ACTIVE);
+        $srch->addCondition('cate_featured', '=', AppConstant::YES);
+        $srch->addOrder('cate_order', 'ASC');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(50);
-        $srch->addOrder('cate_order', 'ASC');
-        $srch->addMultipleFields(['cate_id', 'IFNULL(cate_name, cate_identifier) AS cate_name']);
         $categories = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
         if (empty($categories)) {
             return [];
@@ -532,4 +505,5 @@ class CourseSearch extends YocoachSearch
         }
         return false;
     }
+
 }

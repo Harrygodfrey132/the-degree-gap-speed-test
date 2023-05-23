@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.categorySearch);
+    search(document.srchForm);
 });
 (function () {
     goToSearchPage = function (page) {
@@ -14,15 +14,15 @@ $(document).ready(function () {
         }, {process: process});
     };
     clearSearch = function () {
-        document.categorySearch.reset();
-        search(document.categorySearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
     categoryForm = function (categoryId) {
         fcom.ajax(fcom.makeUrl('Categories', 'form', [categoryId]), '', function (response) {
             $.facebox(response, 'faceboxWidth');
-            if (categoryId < 1 && document.categorySearch.parent_id.value > 0) {
-                document.frmCategory.cate_parent.value = document.categorySearch.parent_id.value;
-                updateFeatured(document.categorySearch.parent_id.value);
+            if (categoryId < 1 && document.srchForm.parent_id.value > 0) {
+                document.frmCategory.cate_parent.value = document.srchForm.parent_id.value;
+                updateFeatured(document.srchForm.parent_id.value);
             } else {
                 updateFeatured(document.frmCategory.cate_parent.value);
             }
@@ -33,7 +33,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Categories', 'setup'), fcom.frmData(frm), function (res) {
-            search(document.categorySearch, false);
+            search(document.srchForm, false);
             let element = $('.tabs_nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
@@ -53,7 +53,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Categories', 'langSetup'), fcom.frmData(frm), function (res) {
-            search(document.categorySearch, false);
+            search(document.srchForm, false);
             let element = $('.tabs_nav a.active').parent().next('li');
             if(element.hasClass('mediaTab')) {
                 mediaForm(res.cateId);
@@ -72,14 +72,14 @@ $(document).ready(function () {
     remove = function (cateId) {
         if (confirm(langLbl.confirmRemove)) {
             fcom.updateWithAjax(fcom.makeUrl('Categories', 'delete', [cateId]), '', function (response) {
-                search(document.categorySearch);
+                search(document.srchForm);
             });
         }
     };
     updateStatus = function (cateId, status) {
         if (confirm(langLbl.confirmUpdateStatus)) {
             fcom.updateWithAjax(fcom.makeUrl('Categories', 'updateStatus', [cateId, status]), '', function (res) {
-                search(document.categorySearch);
+                search(document.srchForm);
             });
         }
     };
@@ -87,15 +87,15 @@ $(document).ready(function () {
     updateOrder = function (onDrag = 1) {
         var order = $("#categoriesList").tableDnDSerialize();
         fcom.updateWithAjax(fcom.makeUrl('Categories', 'updateOrder', [onDrag]), order, function (res) {
-            search(document.categorySearch);
+            search(document.srchForm);
         });
     };
 
     mediaForm = function(categoryId) {
         fcom.ajax(fcom.makeUrl('Categories', 'mediaForm', [categoryId]), '', function (response) {
             $.facebox(response, 'faceboxWidth');
-            if (categoryId < 1 && document.categorySearch.parent_id.value > 0) {
-                document.frmCategory.cate_parent.value = document.categorySearch.parent_id.value;
+            if (categoryId < 1 && document.srchForm.parent_id.value > 0) {
+                document.frmCategory.cate_parent.value = document.srchForm.parent_id.value;
             }
         });
     }

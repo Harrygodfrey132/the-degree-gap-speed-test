@@ -60,6 +60,11 @@ abstract class Export extends MyAppModel
     const FORUM_TAGS = 'ForumTags';
     const FORUM_TAGS_REQUESTS = 'ForumTagRequests';
     const ADMIN_EARNINGS = 'AdminEarnings';
+    const COURSE_LANGUAGES = 'CourseLanguages';
+    const CATEGORIES = 'Categories';
+    const COURSES = 'Courses';
+    const COURSE_REQUESTS = 'CourseRequests';
+    const COURSE_REFUND_REQUESTS = 'CourseRefundRequests';
 
     protected $sql;
     protected $type;
@@ -119,6 +124,11 @@ abstract class Export extends MyAppModel
             static::FORUM_TAGS => Label::getLabel('EXP_FORUM_TAGS'),
             static::FORUM_TAGS_REQUESTS => Label::getLabel('EXP_FORUM_TAGS_REQUESTS'),
             static::ADMIN_EARNINGS => Label::getLabel('EXP_ADMIN_EARNINGS'),
+            static::COURSE_LANGUAGES => Label::getLabel('EXP_COURSE_LANGUAGES'),
+            static::CATEGORIES => Label::getLabel('EXP_CATEGORIES'),
+            static::COURSES => Label::getLabel('EXP_COURSES'),
+            static::COURSE_REQUESTS => Label::getLabel('EXP_COURSE_REQUESTS'),
+            static::COURSE_REFUND_REQUESTS => Label::getLabel('EXP_COURSE_REFUND_REQUESTS'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }

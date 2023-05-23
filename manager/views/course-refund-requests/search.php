@@ -25,7 +25,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $srNo);
                 break;
             case 'user_name':
-                $td->appendElement('plaintext', [], $row['user_first_name']. ' '.$row['user_last_name']);
+                $td->appendElement('plaintext', [], $row['user_first_name'] . ' ' . $row['user_last_name']);
                 break;
             case 'corere_status':
                 $td->appendElement('plaintext', [], $requestStatus[$row['corere_status']]);

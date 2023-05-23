@@ -2,11 +2,11 @@
 
 class Category extends MyAppModel
 {
+
     const DB_TBL = 'tbl_categories';
     const DB_TBL_PREFIX = 'cate_';
     const DB_LANG_TBL = 'tbl_categories_lang';
     const DB_LANG_TBL_PREFIX = 'catelang_';
-
     const TYPE_COURSE = 1;
     const TYPE_QUESTION = 2;
 
@@ -149,7 +149,6 @@ class Category extends MyAppModel
             $this->error = $this->getError();
             return false;
         }
-
         /* update sub categories count */
         $this->updateSubCatCount();
         return true;
@@ -166,9 +165,7 @@ class Category extends MyAppModel
             !FatApp::getDb()->query(
                 "UPDATE `" . static::DB_TBL . "` cate 
                 LEFT JOIN (
-                    SELECT 
-                        COUNT(cate_id) AS cate_subcategories,
-                        cate_parent
+                    SELECT  COUNT(cate_id) AS cate_subcategories, cate_parent
                     FROM `" . static::DB_TBL . "` 
                     WHERE cate_deleted IS NULL
                     GROUP BY `cate_parent`
@@ -180,7 +177,6 @@ class Category extends MyAppModel
             $this->error = FatApp::getDb()->getError();
             return false;
         }
-
         return true;
     }
 
@@ -191,8 +187,7 @@ class Category extends MyAppModel
      */
     public static function getSearchObject()
     {
-        $srch = new SearchBase(self::DB_TBL, 'catg');
-        return $srch;
+        return new SearchBased(self::DB_TBL, 'catg');
     }
 
     /**
@@ -206,14 +201,8 @@ class Category extends MyAppModel
         $srch->addCondition('catg.cate_id', '=', $this->getMainTableRecordId());
         $srch->addCondition('catg.cate_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addMultipleFields([
-            'catg.cate_id',
-            'catg.cate_type',
-            'catg.cate_identifier',
-            'catg.cate_parent',
-            'catg.cate_status',
-            'catg.cate_records',
-            'catg.cate_subcategories',
-            'catg.cate_featured'
+            'catg.cate_id', 'catg.cate_type', 'catg.cate_identifier', 'catg.cate_parent',
+            'catg.cate_status', 'catg.cate_records', 'catg.cate_subcategories', 'catg.cate_featured'
         ]);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
@@ -231,15 +220,8 @@ class Category extends MyAppModel
     public static function getCategoriesByParentId(int $langId, int $catgId = 0, int $type = Category::TYPE_COURSE, bool $havingCourses = false, bool $active = true)
     {
         $srch = static::getSearchObject();
-        $srch->joinTable(
-            self::DB_LANG_TBL,
-            'LEFT OUTER JOIN',
-            'catg.cate_id = catg_l.catelang_cate_id AND catg_l.catelang_lang_id = ' . $langId,
-            'catg_l'
-        );
-        $srch->addMultipleFields(
-            ['cate_id', 'IFNULL(cate_name, cate_identifier) AS cate_name']
-        );
+        $srch->joinTable(self::DB_LANG_TBL, 'LEFT OUTER JOIN', 'catg.cate_id = catg_l.catelang_cate_id AND catg_l.catelang_lang_id = ' . $langId, 'catg_l');
+        $srch->addMultipleFields(['cate_id', 'IFNULL(cate_name, cate_identifier) AS cate_name']);
         $srch->addOrder('cate_order');
         $srch->addCondition('cate_parent', '=', $catgId);
         $srch->addCondition('cate_type', '=', $type);
@@ -250,7 +232,6 @@ class Category extends MyAppModel
         if ($havingCourses == true) {
             $srch->addCondition('cate_records', '>', 0);
         }
-
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
@@ -325,41 +306,34 @@ class Category extends MyAppModel
             return [];
         }
         $srch = new SearchBase(static::DB_TBL, 'cate');
-        $srch->joinTable(
-            static::DB_LANG_TBL,
-            'LEFT JOIN',
-            'catelang.catelang_cate_id = cate.cate_id and catelang.catelang_lang_id =' . $langId,
-            'catelang'
-        );
+        $srch->joinTable(static::DB_LANG_TBL, 'LEFT JOIN', 'catelang.catelang_cate_id = cate.cate_id and catelang.catelang_lang_id =' . $langId, 'catelang');
         $srch->addMultipleFields(['cate.cate_id', 'IFNULL(cate_name, cate_identifier) as cate_name']);
         $srch->addCondition('cate.cate_id', 'IN', $catgIds);
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
-
     public static function getTopCategories(int $langId)
     {
-        $catObj  = new SearchBase(Category::DB_TBL, 'cate');
-        $catObj->joinTable(Category::DB_LANG_TBL, 'LEFT OUTER JOIN', 
-                'cate.cate_id = cate_l.catelang_cate_id AND cate_l.catelang_lang_id = ' . $langId, 'cate_l');
+        $catObj = new SearchBase(Category::DB_TBL, 'cate');
+        $catObj->joinTable(Category::DB_LANG_TBL, 'LEFT OUTER JOIN', 'cate.cate_id = cate_l.catelang_cate_id AND cate_l.catelang_lang_id = ' . $langId, 'cate_l');
         $catObj->joinTable(Course::DB_TBL, 'LEFT JOIN', 'course.course_cate_id = cate.cate_id', 'course');
         $catObj->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
         $catObj->joinTable(OrderCourse::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_course_id = course.course_id', 'ordcrs');
         $catObj->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcrs.ordcrs_order_id', 'orders');
-        $catObj->addMultipleFields(['cate.cate_id', 'COUNT(ordcrs.ordcrs_id) as order_count', 'IFNULL(cate_l.cate_name, cate.cate_identifier) AS cate_name', 'cate.cate_records as course_count']);
+        $catObj->addMultipleFields(['cate.cate_id', 'COUNT(ordcrs.ordcrs_id) as order_count',
+            'IFNULL(cate_l.cate_name, cate.cate_identifier) AS cate_name', 'cate.cate_records as course_count']);
+        $catObj->addCondition('course.course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $catObj->addCondition('cate.cate_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $catObj->addCondition('cate.cate_status', '=', AppConstant::ACTIVE);
-        $catObj->addCondition('cate.cate_parent', '=', 0);
-        $catObj->addCondition('course.course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $catObj->addCondition('order_payment_status', '=', Order::ISPAID);
+        $catObj->addCondition('cate.cate_parent', '=', 0);
         $catObj->addOrder('order_count', 'DESC');
         $catObj->addOrder('cate_name', 'ASC');
         $catObj->addGroupBy('cate.cate_id');
         $catObj->setPageSize(9);
         $catObj->doNotCalculateRecords();
-        $categories = FatApp::getDb()->fetchAll($catObj->getResultSet());
-
-        return $categories;
+        return FatApp::getDb()->fetchAll($catObj->getResultSet());
     }
+
 }

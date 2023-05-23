@@ -98,7 +98,7 @@ class AdminEarningsController extends AdminBaseController
      */
     private function getSearchForm()
     {
-        $frm = new Form('frmAdminEarningsSearch');
+        $frm = new Form('srchForm');
         $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'admtxn_record_type', AdminTransaction::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'admtxn_date_from', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'admtxn_date_to', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);

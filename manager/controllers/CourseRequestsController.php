@@ -30,7 +30,6 @@ class CourseRequestsController extends AdminBaseController
     {
         $this->set("canEdit", $this->objPrivilege->canEditCourseRequests(true));
         $this->set("frmSearch", $this->getSearchForm($this->siteLangId));
-
         $this->_template->render();
     }
 
@@ -41,15 +40,15 @@ class CourseRequestsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('requestSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '');
         $frm->addTextBox(Label::getLabel('LBL_TEACHER'), 'teacher', '');
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'coapre_status', Course::getRequestStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'start_date', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'end_date', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
+        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
         $frm->addHiddenField('', 'teacher_id', '');
         $frm->addHiddenField('', 'page', 1);
-        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));
         $fld_submit->attachField($fld_cancel);
@@ -65,7 +64,6 @@ class CourseRequestsController extends AdminBaseController
         if (!$post = $form->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
-
         $srch = new CourseRequestSearch($this->siteLangId, $this->siteAdminId, User::SUPPORT);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = u.user_id', 'u');
         $srch->addSearchListingFields();
@@ -74,8 +72,10 @@ class CourseRequestsController extends AdminBaseController
         $srch->applySearchConditions($post);
         $srch->setPageNumber($post['page']);
         $srch->setPageSize($post['pagesize']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => FatApp::getPostedData(), 'srch' => $srch];
+        }
         $data = $srch->fetchAndFormat();
-
         $this->sets([
             'arrListing' => $data,
             'requestStatus' => Course::getRequestStatuses(),
@@ -101,24 +101,20 @@ class CourseRequestsController extends AdminBaseController
         if ($requestId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-
         $srch = new CourseRequestSearch($this->siteLangId, $this->siteAdminId, User::SUPPORT);
-        $srch->addSearchListingFields();
-        $srch->joinUser();
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = u.user_id', 'u');
         $srch->applySearchConditions(['coapre_id' => $requestId]);
+        $srch->addSearchListingFields();
         $srch->setPageSize(1);
         $courses = $srch->fetchAndFormat();
         $data = current($courses);
-        $data['coapre_learners'] = json_decode($data['coapre_learners'], true); 
-        $data['coapre_learnings'] = json_decode($data['coapre_learnings'], true); 
-        $data['coapre_requirements'] = json_decode($data['coapre_requirements'], true); 
-        $data['coapre_srchtags'] = json_decode($data['coapre_srchtags'], true); 
+        $data['coapre_learners'] = json_decode($data['coapre_learners'], true);
+        $data['coapre_learnings'] = json_decode($data['coapre_learnings'], true);
+        $data['coapre_requirements'] = json_decode($data['coapre_requirements'], true);
+        $data['coapre_srchtags'] = json_decode($data['coapre_srchtags'], true);
         $crsLang = (new CourseLanguage($data['coapre_clang_id'], $this->siteLangId))->getById();
         $data['coapre_clang_name'] = $crsLang['clang_name'] ?? Label::getLabel('LBL_NA');
-        $this->sets([
-            'requestData' => $data
-        ]);
-
+        $this->set('requestData', $data);
         $this->_template->render(false, false);
     }
 
@@ -135,11 +131,9 @@ class CourseRequestsController extends AdminBaseController
         if ($requestId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-
         $frm = $this->getForm();
         $frm->fill(['coapre_id' => $requestId]);
         $this->set('frm', $frm);
-
         $this->_template->render(false, false);
     }
 
@@ -168,20 +162,14 @@ class CourseRequestsController extends AdminBaseController
         unset($statusList[Course::REQUEST_PENDING]);
         $status = $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'coapre_status', $statusList, '', [], Label::getLabel('LBL_SELECT'));
         $status->requirements()->setRequired();
-
         $fld = $frm->addTextArea(Label::getLabel('LBL_COMMENT'), 'coapre_remark', '');
         $fld->requirements()->setRequired();
         $requiredFld = new FormFieldRequirement('coapre_remark', Label::getLabel('LBL_COMMENT'));
         $requiredFld->setRequired(true);
-
         $notRequiredFld = new FormFieldRequirement('coapre_remark', Label::getLabel('LBL_COMMENT'));
         $notRequiredFld->setRequired(false);
-
-        $status->requirements()
-        ->addOnChangerequirementUpdate(Course::REQUEST_APPROVED, 'eq', 'coapre_remark', $notRequiredFld);
-        $status->requirements()
-        ->addOnChangerequirementUpdate(Course::REQUEST_DECLINED, 'eq', 'coapre_remark', $requiredFld);
-
+        $status->requirements()->addOnChangerequirementUpdate(Course::REQUEST_APPROVED, 'eq', 'coapre_remark', $notRequiredFld);
+        $status->requirements()->addOnChangerequirementUpdate(Course::REQUEST_DECLINED, 'eq', 'coapre_remark', $requiredFld);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_UPDATE'));
         return $frm;
     }
@@ -199,9 +187,9 @@ class CourseRequestsController extends AdminBaseController
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
         $srch = new CourseRequestSearch($this->siteLangId, 0, User::SUPPORT);
-        $srch->addSearchListingFields();
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = u.user_id', 'u');
         $srch->applySearchConditions(['coapre_id' => $post['coapre_id']]);
-        $srch->joinUser();
+        $srch->addSearchListingFields();
         $srch->addFld('user_lang_id');
         if (!$requestData = FatApp::getDb()->fetch($srch->getResultSet())) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
@@ -213,4 +201,5 @@ class CourseRequestsController extends AdminBaseController
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
+
 }

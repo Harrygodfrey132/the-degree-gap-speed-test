@@ -1,5 +1,4 @@
 <?php
-
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArray = AppConstant::getYesNoArr();
 $arrFlds = [
@@ -10,7 +9,7 @@ $arrFlds = [
     'cate_sub_categories' => Label::getLabel('LBL_SUB_CATEGORIES'),
     'cate_records' => Label::getLabel('LBL_COURSES'),
     'cate_featured' => Label::getLabel('LBL_FEATURED'),
-    'cate_created' => Label::getLabel('LBL_ADDED_ON'),
+    'cate_updated' => Label::getLabel('LBL_UPDATED'),
     'status' => Label::getLabel('LBL_STATUS'),
 ];
 $width = [
@@ -21,7 +20,7 @@ $width = [
     'cate_sub_categories' => '8%',
     'cate_records' => '5%',
     'cate_featured' => '5%',
-    'cate_created' => '10%',
+    'cate_updated' => '10%',
     'status' => '5%',
 ];
 if ($postedData['parent_id'] > 0) {
@@ -58,8 +57,8 @@ foreach ($arrListing as $sn => $row) {
             case 'listserial':
                 $td->appendElement('plaintext', [], $srNo);
                 break;
-            case 'cate_created':
-                $td->appendElement('plaintext', [], MyDate::formatDate($row['cate_created']));
+            case 'cate_updated':
+                $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]));
                 break;
             case 'cate_featured':
                 $td->appendElement('plaintext', [], $yesNoArray[$row['cate_featured']]);
@@ -93,7 +92,7 @@ foreach ($arrListing as $sn => $row) {
                 if ($row['cate_status'] == AppConstant::NO) {
                     $active = 'inactive';
                 }
-                $str = '<label class="statustab ' . $active . '" '. (($canEdit) ? 'onclick="updateStatus(\'' . $row['cate_id'] . '\', \''.$row['cate_status'].'\')"':""). '>
+                $str = '<label class="statustab ' . $active . '" ' . (($canEdit) ? 'onclick="updateStatus(\'' . $row['cate_id'] . '\', \'' . $row['cate_status'] . '\')"' : "") . '>
 				  <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels "></span>
 				  <span class="switch-handles"></span>
 				</label>';
@@ -110,7 +109,7 @@ foreach ($arrListing as $sn => $row) {
                 if ($canEdit) {
                     $langId = !empty($row['catelang_lang_id']) ? $row['catelang_lang_id'] : 0;
                     $actionLi = $innerUl->appendElement("li");
-                    $actionLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "categoryForm(" . $row['cate_id'] . ", '".$langId."')"], Label::getLabel('LBL_EDIT'), true);
+                    $actionLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "categoryForm(" . $row['cate_id'] . ", '" . $langId . "')"], Label::getLabel('LBL_EDIT'), true);
 
                     $actionLi = $innerUl->appendElement("li");
                     $actionLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DELETE'), "onclick" => "remove('" . $row['cate_id'] . "')"], Label::getLabel('LBL_DELETE'), true);
@@ -129,9 +128,9 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         $('#categoriesList').tableDnD({
-            onDrop: function(table, row) {
+            onDrop: function (table, row) {
                 updateOrder();
             },
             dragHandle: ".dragHandle",

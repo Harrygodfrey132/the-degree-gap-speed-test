@@ -18,6 +18,11 @@ $btn->setFieldTagAttribute('onClick', 'clearSearch()');
                             <h5><?php echo Label::getLabel('LBL_MANAGE_COURSE_REFUND_REQUESTS'); ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <section class="section searchform_filter">
@@ -42,7 +47,7 @@ $btn->setFieldTagAttribute('onClick', 'clearSearch()');
 <script>
     var REFUND_DECLINED = "<?php echo Course::REFUND_DECLINED ?>";
     var refundApproved = "<?php echo $frmSearch->getField('corere_status')->value ?? 0; ?>";
-    $(document).ready(function() {
+    $(document).ready(function () {
         if (refundApproved > 0) {
             $('.section.searchform_filter .sectionhead').click();
         }

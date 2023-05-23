@@ -11,8 +11,8 @@ $(function () {
         });
     };
     clearSearch = function () {
-        document.frmAdminEarningsSearch.reset();
-        search(document.frmAdminEarningsSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
     closeForm = function () {
         $(document).trigger('close.facebox');
