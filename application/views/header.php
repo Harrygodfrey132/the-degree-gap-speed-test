@@ -40,9 +40,9 @@
         <?php if (FatApp::getConfig('CONF_ENABLE_PWA')) { ?>
             <link rel="manifest" href="<?php echo MyUtility::makeUrl('Pwa'); ?>">
             <script>
-            if ("serviceWorker" in navigator) {
-                navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
-            }
+                if ("serviceWorker" in navigator) {
+                    navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
+                }
             </script>
         <?php } ?>
         <?php
@@ -66,11 +66,11 @@
             });
         </script>
         <?php
-        $googleAnalyticsEnabled = false;
+        $GA4 = 0;
         echo "<!-- Google tag Manager Head Script -->\r\n";
         if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_HEAD_SCRIPT", null, '')) {
             echo FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_HEAD_SCRIPT", null, '');
-            $googleAnalyticsEnabled = true;
+            $GA4 = 1;
         }
         ?>
     </head>
@@ -83,7 +83,7 @@
         echo "<!-- Google tag Manager Body Script -->\r\n";
         if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
             echo FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '');
-            $googleAnalyticsEnabled = true;
+            $GA4 = 1;
         }
         if (MyUtility::isDemoUrl()) {
             include(CONF_INSTALLATION_PATH . 'public/demo-header.php');
@@ -94,7 +94,7 @@
         $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '');
         if (!isset($exculdeMainHeaderDiv)) {
             ?>
-            <script> var googleAnalyticsEnabled = <?php echo $googleAnalyticsEnabled; ?>;</script>
+            <script> GA4 = <?php echo $GA4; ?>;</script>
             <header class="header">
                 <div class="header-primary">
                     <div class="container">

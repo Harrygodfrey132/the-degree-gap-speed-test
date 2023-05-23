@@ -37,9 +37,7 @@ class GoogleAnalytics extends FatModel
         try {
             return $this->client->runReport([
                         'property' => 'properties/' . $propertyId,
-                        'dateRanges' => [
-                            new DateRange(['start_date' => $this->startDate, 'end_date' => $this->endDate,]),
-                        ],
+                        'dateRanges' => [new DateRange(['start_date' => $this->startDate, 'end_date' => $this->endDate,]),],
                         'dimensions' => $this->dimensions,
                         'metrics' => $this->metrics
             ]);

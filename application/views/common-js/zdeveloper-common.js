@@ -421,11 +421,9 @@ $(document).ready(function () {
     };
 
     callAnalyticsEvent = function (event_name, event_data = {}) {
-        if (!googleAnalyticsEnabled) {
-            return true;
+        if (parseInt(GA4) === 1) {
+            gtag('event', event_name, event_data);
         }
-        gtag('event', event_name, event_data);
-        return true;
     };
 
 });
