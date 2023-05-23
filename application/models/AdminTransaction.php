@@ -11,9 +11,6 @@ class AdminTransaction extends MyAppModel
 
     const DB_TBL = 'tbl_admin_transactions';
     const DB_TBL_PREFIX = 'admtxn_';
-    /* Transaction Record Types */
-    const TYPE_LESSON = 1;
-    const TYPE_GROUP_CLASS = 2;
     /* Types */
     const TYPE_CREDIT = 1;
     const TYPE_DEBIT = 2;
@@ -37,26 +34,22 @@ class AdminTransaction extends MyAppModel
     /**
      * Save Transaction
      * 
-     * @param float $points
+     * @param float $amount
      * @param string $comment
      * @return bool
      */
-    public function store(float $points, string $comment): bool
+    public function store(float $amount, string $comment): bool
     {
         $transactionData = [
             'admtxn_record_type' => $this->recordType,
             'admtxn_record_id' => $this->recordId,
-            'admtxn_amount' => $points,
+            'admtxn_amount' => $amount,
             'admtxn_comment' => $comment,
             'admtxn_datetime' => date('Y-m-d H:i:s')
         ];
         $this->assignValues($transactionData);
-        if (!$this->addNew()) {
-            return false;
-        }
-        return true;
+        return $this->addNew();
     }
-
 
     /**
      * Get Types
@@ -67,8 +60,9 @@ class AdminTransaction extends MyAppModel
     public static function getTypes(int $key = null)
     {
         $arr = [
-            static::TYPE_LESSON => Label::getLabel('admtxn_Lesson'),
-            static::TYPE_GROUP_CLASS => Label::getLabel('admtxn_GROUP_CLASS')
+            AppConstant::LESSON => Label::getLabel('ADMTXN_LESSON'),
+            AppConstant::GCLASS => Label::getLabel('ADMTXN_GROUP_CLASS'),
+            AppConstant::COURSE => Label::getLabel('ADMTXN_COURSE'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
@@ -99,4 +93,16 @@ class AdminTransaction extends MyAppModel
         $comments = preg_replace('/<\/?a[^>]*>/', '', $comments);
         return CommonHelper::htmlEntitiesDecode($comments);
     }
+
+    public function logEarningTxn(float $earnings): bool
+    {
+        if ($earnings == 0) {
+            return true;
+        }
+        $vars = [$this->recordId, static::getTypes($this->recordType)];
+        $label = Label::getLabel('LBL_EARNINGS_ON_{recordType}_ID_:_{recordId}');
+        $comments = str_replace(['{recordId}', '{recordType}'], $vars, $label);
+        return $this->store($earnings, self::formatComments($comments));
+    }
+
 }

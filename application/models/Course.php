@@ -68,7 +68,7 @@ class Course extends MyAppModel
     {
         $status = FatApp::getConfig('CONF_ENABLE_COURSES');
         if ($isAdmin == 0) {
-            return (bool)$status;
+            return (bool) $status;
         }
 
         if ($status == AppConstant::YES) {
@@ -1081,28 +1081,17 @@ class Course extends MyAppModel
         $srch->joinTable(Course::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_course_id = course.course_id', 'course');
         $srch->joinTable(Course::DB_TBL_LANG, 'LEFT JOIN', 'crsdetail.course_id = course.course_id', 'crsdetail');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
-        $srch->joinTable(
-                Course::DB_TBL_REFUND_REQUEST, 'LEFT JOIN', 'corere.corere_ordcrs_id = ordcrs.ordcrs_id', 'corere'
-        );
-        $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
+        $srch->joinTable(Course::DB_TBL_REFUND_REQUEST, 'LEFT JOIN', 'corere.corere_ordcrs_id = ordcrs.ordcrs_id', 'corere');
         $srch->addDirectCondition('DATE_ADD(orders.order_addedon, INTERVAL ' . $days . ' DAY) < "' . date('Y-m-d H:i:s') . '"', 'AND');
+        $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addDirectCondition('ordcrs.ordcrs_teacher_paid IS NULL');
         $cnd = $srch->addCondition('corere.corere_id', 'IS', 'mysql_func_NULL', 'AND', true);
         $cnd->attachCondition('corere.corere_status', '=', static::REFUND_DECLINED);
         $srch->addOrder('ordcrs.ordcrs_id', 'ASC');
         $srch->addMultipleFields([
-            'ordcrs_commission',
-            'ordcrs_amount',
-            'ordcrs_discount',
-            'ordcrs_id',
-            'order_id',
-            'teacher.user_id as teacher_id',
-            'teacher.user_email as teacher_email',
-            'teacher.user_first_name',
-            'teacher.user_last_name',
-            'crsdetail.course_title',
-            'teacher.user_lang_id'
-        ]);
+            'ordcrs_commission', 'ordcrs_amount', 'ordcrs_discount', 'ordcrs_id', 'order_id',
+            'teacher.user_id as teacher_id', 'teacher.user_email as teacher_email', 'teacher.user_first_name',
+            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id']);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
@@ -1133,6 +1122,11 @@ class Course extends MyAppModel
             if (!$orderCourse->save()) {
                 $this->error = $orderCourse->getError();
                 $db->rollbackTransaction();
+                return false;
+            }
+            $txn = new AdminTransaction($course['ordcrs_id'], AppConstant::COURSE);
+            if (!$txn->logEarningTxn($earnings)) {
+                $this->error = $txn->getError();
                 return false;
             }
             $db->commitTransaction();

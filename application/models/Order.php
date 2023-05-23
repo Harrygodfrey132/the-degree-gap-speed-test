@@ -1383,24 +1383,4 @@ class Order extends MyAppModel
         return $this->creditDiscount ?? 0;
     }
 
-    /**
-     * Log Admin Transactions
-     * 
-     * @param int $id
-     * @param int $type
-     * @param float $earnings
-     * @return bool
-     */
-    private function logAdminTransaction($id, $type, $earnings)
-    {
-        $issueTypeLabel = AdminTransaction::getTypes($type);
-        $comment = str_replace(['{id}'], [$id], Label::getLabel('LBL_EARNINGS_ON_' . $issueTypeLabel . '_ID_:_{id}'));
-        $txn = new AdminTransaction($id, $type);
-        if (!$txn->store(FatUtility::float($earnings), $comment)) {
-            $this->error = $txn->getError();
-            return false;
-        }
-        return true;
-    }
-
 }

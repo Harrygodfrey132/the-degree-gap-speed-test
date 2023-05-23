@@ -41,17 +41,19 @@ class AdminEarningsController extends AdminBaseController
         if (!$post = $frm->getFormDataFromArray($post)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        $srch = new AdminTransactionSearch();
+        $srch = new AdminEarningSearch();
         $srch->applySearchConditions($post);
         $srch->addSearchListingFields();
         $srch->addOrder('admtxn_datetime', 'DESC');
         $srch->setPageNumber($post['pageno']);
         $srch->setPageSize(AppConstant::PAGESIZE);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => FatApp::getPostedData(), 'srch' => $srch];
+        }
         $this->sets([
-            'frm' => $frm,
+            'frm' => $frm, 'post' => $post,
             'records' => $srch->fetchAndFormat(),
             'recordCount' => $srch->recordCount(),
-            'post' => $post
         ]);
         $this->_template->render(false, false);
     }
@@ -97,8 +99,7 @@ class AdminEarningsController extends AdminBaseController
     private function getSearchForm()
     {
         $frm = new Form('frmAdminEarningsSearch');
-        $options = AdminTransaction::getTypes();
-        $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'admtxn_record_type', $options, '', [], Label::getLabel('LBL_SELECT_TYPE'));
+        $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'admtxn_record_type', AdminTransaction::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'admtxn_date_from', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'admtxn_date_to', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();

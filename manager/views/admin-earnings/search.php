@@ -9,8 +9,9 @@ $tooltips = [];
 $columnArr = [
     'srno' => Label::getLabel('LBL_SRNO'),
     'admtxn_amount' => Label::getLabel('LBL_EARNING'),
+    'admtxn_record_type' => Label::getLabel('LBL_EARNING_TYPE'),
+    'admtxn_datetime' => Label::getLabel('LBL_DATETIME'),
     'admtxn_comment' => Label::getLabel('LBL_DESCRIPTION'),
-    'admtxn_datetime' => Label::getLabel('LBL_CREATED_AT'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
@@ -35,13 +36,16 @@ foreach ($records as $row) {
             case 'admtxn_amount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
+            case 'admtxn_record_type':
+                $td->appendElement('plaintext', [], AdminTransaction::getTypes($row[$key]), true);
+                break;
             case 'admtxn_datetime':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row['admtxn_datetime']));
                 break;
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['admtxn_record_id'] . " , ".$row['admtxn_record_type'].")"], '<i class="ion-eye icon"></i>', true);
+                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['admtxn_record_id'] . " , " . $row['admtxn_record_type'] . ")"], '<i class="ion-eye icon"></i>', true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

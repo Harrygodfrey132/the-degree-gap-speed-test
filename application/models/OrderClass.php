@@ -307,10 +307,10 @@ class OrderClass extends MyAppModel
                 }
                 $txn->sendEmail();
             }
-            if ($refundPercent == 100) {
-                if (!$this->logAdminTransaction($value['ordcls_id'], AppConstant::GCLASS, $earnings)) {
-                    return false;
-                }
+            $txn = new AdminTransaction($value['ordcls_id'], AppConstant::GCLASS);
+            if (!$txn->logEarningTxn($earnings)) {
+                $this->error = $txn->getError();
+                return false;
             }
         }
         return true;
@@ -840,26 +840,8 @@ class OrderClass extends MyAppModel
             }
             $txn->sendEmail();
         }
-        if (!$this->logAdminTransaction($class['ordcls_id'], AppConstant::GCLASS, $earnings)) {
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * Log Admin Transactions
-     * 
-     * @param int $id
-     * @param int $type
-     * @param float $earnings
-     * @return bool
-     */
-    private function logAdminTransaction($id, $type, $earnings)
-    {
-        $issueTypeLabel = AdminTransaction::getTypes($type);
-        $comment = str_replace(['{id}'], [$id], Label::getLabel('LBL_EARNINGS_ON_' . $issueTypeLabel . '_ID_:_{id}'));
-        $txn = new AdminTransaction($id, $type);
-        if (!$txn->store(FatUtility::float($earnings), $comment)) {
+        $txn = new AdminTransaction($class['ordcls_id'], AppConstant::GCLASS);
+        if (!$txn->logEarningTxn($earnings)) {
             $this->error = $txn->getError();
             return false;
         }

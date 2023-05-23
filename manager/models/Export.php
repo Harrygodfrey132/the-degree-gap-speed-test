@@ -59,6 +59,7 @@ abstract class Export extends MyAppModel
     const FORUM_REPORTED_QUESTIONS = 'ForumReportedQuestions';
     const FORUM_TAGS = 'ForumTags';
     const FORUM_TAGS_REQUESTS = 'ForumTagRequests';
+    const ADMIN_EARNINGS = 'AdminEarnings';
 
     protected $sql;
     protected $type;
@@ -117,6 +118,7 @@ abstract class Export extends MyAppModel
             static::FORUM_REPORTED_QUESTIONS => Label::getLabel('EXP_FORUM_REPORTED_QUESTIONS'),
             static::FORUM_TAGS => Label::getLabel('EXP_FORUM_TAGS'),
             static::FORUM_TAGS_REQUESTS => Label::getLabel('EXP_FORUM_TAGS_REQUESTS'),
+            static::ADMIN_EARNINGS => Label::getLabel('EXP_ADMIN_EARNINGS'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }

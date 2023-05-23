@@ -11,7 +11,7 @@ class OrderCourse extends MyAppModel
 
     const DB_TBL = 'tbl_order_courses';
     const DB_TBL_PREFIX = 'ordcrs_';
-    
+
     /* course statuses */
     const PENDING = 1;
     const IN_PROGRESS = 2;
@@ -54,7 +54,7 @@ class OrderCourse extends MyAppModel
         ];
         return AppConstant::returArrValue($arr, $key);
     }
-    
+
     /**
      * Get course details for feedback
      *
@@ -201,12 +201,9 @@ class OrderCourse extends MyAppModel
                 $this->error = $this->getError();
                 return false;
             }
-            /* update course progress status */
-            if (!FatApp::getDb()->updateFromArray(
-                CourseProgress::DB_TBL,
-                ['crspro_status' => CourseProgress::CANCELLED],
-                ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$this->getMainTableRecordId()]]
-            )) {
+            /* Update course progress status */
+            $stmt = ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+            if (!FatApp::getDb()->updateFromArray(CourseProgress::DB_TBL, ['crspro_status' => CourseProgress::CANCELLED], $stmt)) {
                 $this->error = Label::getLabel('LBL_AN_ERROR_HAS_OCCURRED');
                 $db->rollbackTransaction();
                 return false;
@@ -221,15 +218,9 @@ class OrderCourse extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
-            $request = [
-                'corere_remark' => '',
-                'corere_status' => Course::REFUND_APPROVED,
-                'course_title' => $data['course_title']
-            ];
-            $user = User::getAttributesById($this->userId, ['user_lang_id', 'user_first_name', 'user_last_name', 
-            'user_email']);
-            $request = array_merge($request, $user);
-            Course::sendRefundStatusMailToLearner($request);
+            $request = ['corere_remark' => '', 'corere_status' => Course::REFUND_APPROVED, 'course_title' => $data['course_title']];
+            $user = User::getAttributesById($this->userId, ['user_lang_id', 'user_first_name', 'user_last_name', 'user_email']);
+            Course::sendRefundStatusMailToLearner(array_merge($request, $user));
         } else {
             $data['comment'] = $comment;
             $this->sendCancelRequestToAdmin($data);
@@ -362,4 +353,5 @@ class OrderCourse extends MyAppModel
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
+
 }

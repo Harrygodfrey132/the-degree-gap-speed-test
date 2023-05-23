@@ -10,6 +10,11 @@
                             <h5><?php echo Label::getLabel('LBL_ADMIN_EARNING_REPORT'); ?></h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <section class="section searchform_filter">

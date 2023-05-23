@@ -6,9 +6,8 @@
  * @package YoCoach
  * @author Fatbit Team
  */
-class AdminTransactionSearch extends SearchBase
+class AdminEarningSearch extends SearchBased
 {
-
 
     /**
      * Initialize Admin Transaction Search
@@ -117,4 +116,5 @@ class AdminTransactionSearch extends SearchBase
         $this->limitRecords = true;
         return $recordCount;
     }
+
 }
