@@ -233,8 +233,10 @@ class GdprRequest extends MyAppModel
             'user_phone_number' => null,
             'user_wallet_balance' => 0,
             'user_video_link' => null,
+            'user_apple_id' => null,
             'user_google_id' => null,
             'user_facebook_id' => null,
+            'user_apple_token' => null,
             'user_google_token' => null,
             'user_facebook_token' => null
         ];

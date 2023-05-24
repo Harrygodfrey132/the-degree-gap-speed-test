@@ -145,7 +145,7 @@ class FaqCategoriesController extends AdminBaseController
         $faqCatLangFrm = $this->getLangForm($lang_id, $faqcat_id);
         $langData = FaqCategory::getAttributesByLangId($lang_id, $faqcat_id);
         if ($langData) {
-            $k['faqcat_id'] = $faqcat_id;
+            $langData['faqcat_id'] = $faqcat_id;
             $langData['lang_id'] = $lang_id;
             $faqCatLangFrm->fill($langData);
         }
@@ -178,6 +178,7 @@ class FaqCategoriesController extends AdminBaseController
             'faqcatlang_faqcat_id' => $faqcat_id,
             'faqcat_name' => $post['faqcat_name'],
         ];
+        
         $faqcat = new FaqCategory($faqcat_id);
         if (!$faqcat->updateLangData($lang_id, $data)) {
             FatUtility::dieJsonError($faqcat->getError());
