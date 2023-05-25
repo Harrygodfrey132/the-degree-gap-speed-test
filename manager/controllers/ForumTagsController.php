@@ -141,7 +141,7 @@ class ForumTagsController extends AdminBaseController
         if (!$fTag->restoreTag()) {
             FatUtility::dieJsonError($fTag->getError());
         }
-        FatUtility::dieJsonSuccess(Label::getLabel('LBL_Record_deleted_successfully'));
+        FatUtility::dieJsonSuccess(Label::getLabel('LBL_Tag_restored_successfully'));
     }
 
     /**

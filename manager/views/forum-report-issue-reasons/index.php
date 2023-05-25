@@ -19,11 +19,11 @@
                         <?php } ?>
                     </div>
                 </div>
-                <section class="section searchform_filter">
+                <section class="section searchform_filter" style="display:none;">
                     <div class="sectionhead">
                         <h4> <?php echo Label::getLabel('LBL_SEARCH'); ?></h4>
                     </div>
-                    <div class="sectionbody space togglewrap" style="display:none;">
+                    <div class="sectionbody space togglewrap" >
                         <?php
                         $frmSearch->setFormTagAttribute('onsubmit', 'search(this); return(false);');
                         $frmSearch->setFormTagAttribute('class', 'web_form');
