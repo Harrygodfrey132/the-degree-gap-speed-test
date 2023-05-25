@@ -84,7 +84,9 @@ echo $tbl->getHtml();
         $('#ForumReportIssueReasons').tableDnD({
             onDrop: function (table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'updateOrder'), order, function (res) { });
+                fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'updateOrder'), order, function (res) {
+                    search(document.srchFrmfrireasons);
+                });
             },
             dragHandle: ".dragHandle",
         });
