@@ -117,7 +117,7 @@ class BlogCommentsController extends AdminBaseController
         if (!$record->save()) {
             FatUtility::dieJsonError($record->getError());
         }
-        FatUtility::dieJsonSuccess(Label::getLabel('MSG_BLOG_POST_SETUP_SUCCESSFUL'));
+        FatUtility::dieJsonSuccess(Label::getLabel('MSG_COMMENT_STATUS_UPDATED_SUCCESSFUL'));
     }
 
     /**

@@ -126,7 +126,7 @@ class BlogContributionsController extends AdminBaseController
         }
         FatUtility::dieJsonSuccess([
             'bcontributionsId' => $bcontributions_id,
-            'msg' => Label::getLabel('MSG_Blog_Post_Setup_Successful')
+            'msg' => Label::getLabel('MSG_CONTRIBUTIONS_STATUS_UPDATED_SUCCESSFUL')
         ]);
     }
 
