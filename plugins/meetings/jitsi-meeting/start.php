@@ -12,10 +12,20 @@
         <?php } ?>
         <script type="text/javascript">
             window.onload = () => {
-                const api = new JitsiMeetExternalAPI("8x8.vc", {
+                jitsiAPI = new JitsiMeetExternalAPI("8x8.vc", {
                     parentNode: document.querySelector('#jaas-container'),
                     roomName: "<?php echo $detail['roomName']; ?>",
-                    jwt: "<?php echo $detail['jwt']; ?>"
+                    jwt: "<?php echo $detail['jwt']; ?>",
+                    configOverwrite: {
+                        buttonsWithNotifyClick: ['hangup', 'end-meeting']
+                    }
+                });
+                jitsiAPI.addListener("toolbarButtonClicked", function (e) {
+                    if (e.key === 'hangup') {
+                        location.reload();
+                    } else if (e.key === 'end-meeting') {
+                        location.reload();
+                    }
                 });
             };
         </script>
