@@ -8,7 +8,7 @@ $arr_flds = [
     'order_item_count' => Label::getLabel('LBL_ITEMS'),
     'order_total_amount' => Label::getLabel('LBL_TOTAL'),
     'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
-    'order_credit_discount_value' => Label::getLabel('LBL_CREDIT_DISCOUNT'),
+    'order_reward_value' => Label::getLabel('LBL_CREDIT_DISCOUNT'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_status' => Label::getLabel('LBL_STATUS'),
@@ -47,7 +47,7 @@ foreach ($orders as $row) {
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
                 break;
             case 'order_discount_value':
-            case 'order_credit_discount_value':
+            case 'order_reward_value':
             case 'order_total_amount':
             case 'order_net_amount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);

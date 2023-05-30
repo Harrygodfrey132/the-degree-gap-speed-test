@@ -181,14 +181,14 @@ var cart = {
             $.facebox(response);
         });
     },
-    applyCredits: function (cb) {
+    applyRewards: function (cb) {
         var status = cb.checked ? 1 : 0;
-        document.checkoutForm.apply_credits.value = status;
+        document.checkoutForm.apply_reward.value = status;
         if (!$(document.checkoutForm).validate()) {
             return;
         }
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "applyOrRemoveCredits"), fcom.frmData(document.checkoutForm), function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "applyRewards"), fcom.frmData(document.checkoutForm), function (response) {
             $.facebox(response);
         });
     },

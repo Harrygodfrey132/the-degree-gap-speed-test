@@ -14,18 +14,16 @@ $subOrder = current($subOrders);
                     </div>
                     <div class="detail-info__listing">
                         <div class="detail-info__row"><?php echo Label::getLabel('LBL_ORDER_ID'); ?>: <?php echo Order::formatOrderId($order['order_id']); ?></div>
-                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_DATE'); ?>: <?php echo MyDate::showDate($order['order_addedon'], true); ?></div>
-                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_TOTAL'); ?>: <?php echo MyUtility::formatMoney($order['order_total_amount']); ?></div>
-                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_DISCOUNT'); ?>: <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?></div>
-                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_CREDIT_DISCOUNT'); ?>: <?php echo MyUtility::formatMoney($order['order_credit_discount_value']); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: <?php echo MyDate::showDate($order['order_addedon'], true); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_TOTAL_AMOUNT'); ?>: <?php echo MyUtility::formatMoney($order['order_total_amount']); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_COUPON_DISCOUNT'); ?>: <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?>: <?php echo MyUtility::formatMoney($order['order_reward_value']); ?></div>
                         <div class="detail-info__row"><?php echo Label::getLabel('LBL_NET_AMOUNT'); ?>: <?php echo MyUtility::formatMoney($order['order_net_amount']); ?></div>
                         <div class="detail-info__row"><?php echo Label::getLabel('LBL_PAY_METHOD'); ?>: <?php echo $pmethods[$order['order_pmethod_id']] ?? Label::getLabel('LBL_NA'); ?></div>
                     </div>
                 </div>
             </div>
-            <?php
-            $orderTypes = array_merge($techOrders, [Order::TYPE_COURSE]);
-            if (in_array($order['order_type'], $orderTypes)) { ?>
+            <?php if (in_array($order['order_type'], array_merge($techOrders, [Order::TYPE_COURSE]))) { ?>
                 <div class="detail-list__item">
                     <div class="detail-info">
                         <div class="detail-info__title detail-title">
@@ -50,7 +48,7 @@ $subOrder = current($subOrders);
                         switch ($order['order_type']) {
                             case Order::TYPE_LESSON:
                             case Order::TYPE_SUBSCR:
-                        ?>
+                                ?>
                                 <div class="detail-info__row">
                                     <?php echo is_null($subOrder['tlang_name']) ? Label::getLabel('LBL_FREE_TRIAL') : $subOrder['tlang_name']; ?>,
                                     <?php echo $subOrder['ordles_duration']; ?>
@@ -65,11 +63,11 @@ $subOrder = current($subOrders);
                                     <?php echo MyUtility::formatMoney($subOrder['ordles_amount']); ?>/
                                     <?php echo Label::getLabel('LBL_Lesson'); ?>
                                 </div>
-                            <?php
+                                <?php
                                 break;
                             case Order::TYPE_GCLASS:
                             case Order::TYPE_PACKGE:
-                            ?>
+                                ?>
                                 <div class="detail-info__row"><?php echo ($order['order_type'] == Order::TYPE_GCLASS) ? $subOrder['grpcls_title'] : $subOrder['package_title']; ?></div>
                                 <div class="detail-info__row">
                                     <?php echo $subOrder['tlang_name']; ?>,
@@ -81,10 +79,10 @@ $subOrder = current($subOrders);
                                     <?php echo MyUtility::formatMoney($subOrder['ordcls_amount']); ?>/
                                     <?php echo Label::getLabel('LBL_CLASS'); ?>
                                 </div>
-                            <?php
+                                <?php
                                 break;
                             case Order::TYPE_COURSE:
-                            ?>
+                                ?>
                                 <div class="detail-info__row"><?php echo $subOrder['course_title']; ?></div>
                                 <div class="detail-info__row">
                                     <?php echo $subOrder['clang_name']; ?>,
@@ -98,19 +96,19 @@ $subOrder = current($subOrders);
                                     <?php echo Label::getLabel('LBL_STATUS'); ?>:
                                     <?php echo OrderCourse::getStatuses($subOrder['ordcrs_status']); ?>
                                 </div>
-                            <?php
+                                <?php
                                 break;
                             case Order::TYPE_WALLET:
-                            ?>
+                                ?>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_AMOUNT_ADDED'); ?>: <?php echo MyUtility::formatMoney($order['order_net_amount']); ?></div>
-                            <?php
+                                <?php
                                 break;
                             case Order::TYPE_GFTCRD:
-                            ?>
+                                ?>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_RECIPIENT_NAME'); ?>: <?php echo $subOrder['ordgift_receiver_name']; ?></div>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_RECIPIENT_EMAIL'); ?>: <?php echo $subOrder['ordgift_receiver_email']; ?></div>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_GIFTCARD_STATUS'); ?>: <?php echo Giftcard::getStatuses($subOrder['ordgift_status']); ?></div>
-                        <?php
+                                <?php
                                 break;
                         }
                         ?>
@@ -122,8 +120,7 @@ $subOrder = current($subOrders);
             </div>
         </div>
     </div>
-    <?php
-    if (in_array($order['order_type'], $techOrders) && count($subOrders)) { ?>
+    <?php if (in_array($order['order_type'], $techOrders) && count($subOrders)) { ?>
         <div class="target-data__group">
             <div class="table-panel">
                 <div class="table-panel__head panel__head-trigger panel__head-trigger-js">
@@ -185,8 +182,10 @@ $subOrder = current($subOrders);
                                             </div>
                                         </td>
                                     </tr>
-                                <?php }
-                                if (in_array($order['order_type'], [Order::TYPE_GCLASS, Order::TYPE_PACKGE])) { ?>
+                                    <?php
+                                }
+                                if (in_array($order['order_type'], [Order::TYPE_GCLASS, Order::TYPE_PACKGE])) {
+                                    ?>
                                     <tr>
                                         <td>
                                             <div class="flex-cell">
@@ -295,10 +294,10 @@ $subOrder = current($subOrders);
 </td>
 
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         /* FUNCTION FOR LEFT COLLAPSEABLE LINKS */
         if ($(window).width() < 767) {
-            $('.panel__head-trigger-js').click(function() {
+            $('.panel__head-trigger-js').click(function () {
                 if ($(this).hasClass('is-active')) {
                     $(this).removeClass('is-active');
                     $(this).siblings('.panel__body-target-js').slideUp();

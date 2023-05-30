@@ -35,7 +35,7 @@ class Order extends MyAppModel
 
     private $userId;
     private $orderId;
-    private $creditDiscount;
+    private $reward = 0;
     private $coupon = [];
     private $lessons = [];
     private $subscrp = [];
@@ -312,7 +312,7 @@ class Order extends MyAppModel
             'order_item_count' => $this->getItemCount(),
             'order_payment_status' => AppConstant::UNPAID,
             'order_discount_value' => $this->getDiscount(),
-            'order_credit_discount' => $this->getCreditDiscount(),
+            'order_reward_value' => $this->getRewardDiscount(),
             'order_pmethod_id' => FatUtility::int($pmethodId),
             'order_currency_code' => $currency['currency_code'],
             'order_currency_value' => $currency['currency_value'],
@@ -359,28 +359,15 @@ class Order extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
-        if (!$this->updateCreditBalance()) {
+        $record = new RewardPoint($this->userId);
+        $discount = $this->getRewardDiscount();
+        if (!$record->usedRewards($this->orderId, $discount)) {
             $db->rollbackTransaction();
+            $this->error = $record->getError();
             return false;
         }
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * Update user credit balance
-     * 
-     * @return bool
-     */
-    private function updateCreditBalance()
-    {
-        $rewardPoint = new RewardPoint($this->userId, RewardPoint::TYPE_POINTS_USED);
-        $comment = str_replace(['{orderid}'], [ORDER::formatOrderId($this->orderId)], Label::getLabel('LBL_APPLIED_IN_ORDER_ID:_{orderid}'));
-        if (!$rewardPoint->debit(Refer::moneyToCreditConverstion($this->getCreditDiscount()), $comment)) {
-            $this->error = $rewardPoint->getError();
             return false;
         }
         return true;
@@ -402,7 +389,7 @@ class Order extends MyAppModel
             'order_addedon' => date('Y-m-d H:i:s'),
             'order_item_count' => 1,
             'order_discount_value' => 0,
-            'order_credit_discount' => 0,
+            'order_reward_value' => 0,
             'order_net_amount' => $amount,
             'order_total_amount' => $amount,
             'order_pmethod_id' => $pmethodId,
@@ -513,7 +500,7 @@ class Order extends MyAppModel
             'order_addedon' => date('Y-m-d H:i:s'),
             'order_item_count' => 1,
             'order_discount_value' => 0,
-            'order_credit_discount' => 0,
+            'order_reward_value' => 0,
             'order_net_amount' => $amount,
             'order_total_amount' => $amount,
             'order_payment_status' => AppConstant::UNPAID,
@@ -600,7 +587,7 @@ class Order extends MyAppModel
         $data = [
             'ordles_order_id' => $this->orderId,
             'ordles_discount' => $this->getLessonDiscount(),
-            'ordles_credit_discount' => $this->getLessonCreditDiscount(),
+            'ordles_reward_discount' => $this->getLessonRewardDiscount(),
             'ordles_updated' => date('Y-m-d H:i:s'),
         ];
         foreach ($this->lessons as $record) {
@@ -642,7 +629,7 @@ class Order extends MyAppModel
         $data = [
             'ordles_order_id' => $this->orderId,
             'ordles_discount' => $this->getSubscriptionDiscount(),
-            'ordles_credit_discount' => $this->getSubscriptionCreditDiscount(),
+            'ordles_reward_discount' => $this->getSubRewardDiscount(),
             'ordles_updated' => date('Y-m-d H:i:s'),
         ];
         foreach ($this->subscrp['lessons'] as $record) {
@@ -669,7 +656,7 @@ class Order extends MyAppModel
         $data = [
             'ordcls_order_id' => $this->orderId,
             'ordcls_discount' => $this->getClassDiscount(),
-            'ordcls_credit_discount' => $this->getClassCreditDiscount(),
+            'ordcls_reward_discount' => $this->getClassRewardDiscount(),
             'ordcls_updated' => date('Y-m-d H:i:s')
         ];
         foreach ($this->classes as $record) {
@@ -694,8 +681,8 @@ class Order extends MyAppModel
             return true;
         }
         $discount = FatUtility::float($this->getPackageDiscount() / count($this->packags));
-        $creditDiscount = FatUtility::float($this->getPackageCreditDiscount() / count($this->packags));
-        $data = ['ordpkg_order_id' => $this->orderId, 'ordpkg_discount' => $discount, 'ordpkg_credit_discount' => $creditDiscount];
+        $reward = FatUtility::float($this->getPackageRewardDiscount() / count($this->packags));
+        $data = ['ordpkg_order_id' => $this->orderId, 'ordpkg_discount' => $discount, 'ordpkg_reward_discount' => $reward];
         foreach ($this->packags as $record) {
             $package = new TableRecord(static::DB_TBL_PACKAG);
             $package->assignValues(array_merge($record, $data));
@@ -712,7 +699,7 @@ class Order extends MyAppModel
                     'ordcls_commission' => $record['ordpkg_commission'],
                     'ordcls_amount' => $record['ordpkg_amount'] / $classCount,
                     'ordcls_discount' => $data['ordpkg_discount'] / $classCount,
-                    'ordcls_credit_discount' => $data['ordpkg_credit_discount'] / $classCount,
+                    'ordcls_reward_discount' => $data['ordpkg_reward_discount'] / $classCount,
                     'ordcls_status' => OrderClass::SCHEDULED,
                 ];
                 $class = new TableRecord(static::DB_TBL_GCLASS);
@@ -816,13 +803,13 @@ class Order extends MyAppModel
     }
 
     /**
-     * Get Lesson Credit Discount
+     * Get Lesson Reward Discount
      * 
      * @return float
      */
-    public function getLessonCreditDiscount(): float
+    public function getLessonRewardDiscount(): float
     {
-        $discount = $this->getCreditDiscount();
+        $discount = $this->getRewardDiscount();
         if (count($this->lessons) > 0 && $discount > 0) {
             return FatUtility::float($discount / count($this->lessons));
         }
@@ -844,13 +831,13 @@ class Order extends MyAppModel
     }
 
     /**
-     * Get Subscription Credit Discount
+     * Get Subscription Reward Discount
      * 
      * @return float
      */
-    public function getSubscriptionCreditDiscount(): float
+    public function getSubRewardDiscount(): float
     {
-        $discount = $this->getCreditDiscount();
+        $discount = $this->getRewardDiscount();
         if (count($this->subscrp) > 0 && $discount > 0) {
             return FatUtility::float($discount / count($this->subscrp['lessons']));
         }
@@ -872,13 +859,13 @@ class Order extends MyAppModel
     }
 
     /**
-     * Get Class Credit Discount
+     * Get Class Reward Discount
      * 
      * @return float
      */
-    public function getClassCreditDiscount(): float
+    public function getClassRewardDiscount(): float
     {
-        $discount = $this->getCreditDiscount();
+        $discount = $this->getRewardDiscount();
         if (count($this->classes) > 0 && $discount > 0) {
             return FatUtility::float($discount / count($this->classes));
         }
@@ -900,13 +887,13 @@ class Order extends MyAppModel
     }
 
     /**
-     * Get Package Credit Discount
+     * Get Package Reward Discount
      * 
      * @return float
      */
-    public function getPackageCreditDiscount(): float
+    public function getPackageRewardDiscount(): float
     {
-        $discount = $this->getCreditDiscount();
+        $discount = $this->getRewardDiscount();
         if (count($this->packags) > 0 && $discount > 0) {
             return FatUtility::float($discount / count($this->packags));
         }
@@ -928,13 +915,13 @@ class Order extends MyAppModel
     }
 
     /**
-     * Get Course Credit Discount
+     * Get Course Reward Discount
      * 
      * @return float
      */
-    public function getCourseCreditDiscount(): float
+    public function getCourseRewardDiscount(): float
     {
-        $discount = $this->getCreditDiscount();
+        $discount = $this->getRewardDiscount();
         if (count($this->courses) > 0 && $discount > 0) {
             return FatUtility::float($discount / count($this->courses));
         }
@@ -963,7 +950,7 @@ class Order extends MyAppModel
      */
     private function getNetAmount(): float
     {
-        return FatUtility::float($this->getTotal() - ($this->getDiscount() + $this->getCreditDiscount()));
+        return FatUtility::float($this->getTotal() - ($this->getDiscount() + $this->getRewardDiscount()));
     }
 
     /**
@@ -1056,7 +1043,7 @@ class Order extends MyAppModel
     {
         $src = new SearchBase(Order::DB_TBL);
         $src->addMultipleFields([
-            'order_id', 'order_discount_value', 'order_credit_discount', 'order_payment_status', 'order_type', 'order_net_amount',
+            'order_id', 'order_discount_value', 'order_reward_value', 'order_payment_status', 'order_type', 'order_net_amount',
             'order_user_id', 'order_total_amount', 'order_related_order_id', 'order_item_count',
         ]);
         $src->addCondition('order_id', '=', $this->orderId);
@@ -1373,14 +1360,24 @@ class Order extends MyAppModel
         return true;
     }
 
-    public function setCreditDiscount($creditDiscount)
+    /**
+     * Set Reward Discount
+     * 
+     * @param float $reward
+     */
+    public function setRewardDiscount(float $reward)
     {
-        $this->creditDiscount = $creditDiscount;
+        $this->reward = MyUtility::float($reward);
     }
 
-    public function getCreditDiscount()
+    /**
+     * Get Reward Discount
+     * 
+     * @return float
+     */
+    public function getRewardDiscount(): float
     {
-        return $this->creditDiscount ?? 0;
+        return MyUtility::float($this->reward ?? 0);
     }
 
 }

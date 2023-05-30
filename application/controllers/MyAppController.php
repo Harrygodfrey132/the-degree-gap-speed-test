@@ -48,7 +48,6 @@ class MyAppController extends FatController
             'cookieConsent' => $this->cookieConsent,
             'messageData' => Message::getData(),
         ]);
-        $siteLanguages = $this->getSiteLanguages();
         if (!API_CALL) {
             $this->sets([
                 'siteLanguages' => $siteLanguages,

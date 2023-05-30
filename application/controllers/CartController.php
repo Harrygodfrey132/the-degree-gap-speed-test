@@ -282,20 +282,19 @@ class CartController extends LoggedUserController
     }
 
     /**
-     * Apply Credits discount
+     * Apply Reward Points
      */
-    public function applyOrRemoveCredits()
+    public function applyRewards()
     {
         $orderType = FatApp::getPostedData('order_type', FatUtility::VAR_INT, 0);
-        $creditDiscountStatus = FatApp::getPostedData('apply_credits', FatUtility::VAR_INT, 0);
+        $status = FatApp::getPostedData('apply_reward', FatUtility::VAR_INT, 0);
         if (empty($orderType)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $cart = new Cart($this->siteUserId, $this->siteLangId);
-        if (!$cart->updateCreditDiscount($creditDiscountStatus)) {
+        if (!$cart->applyReward($status)) {
             MyUtility::dieJsonError($cart->getError());
         }
-
         $this->paymentSummary($orderType);
     }
 
@@ -318,8 +317,11 @@ class CartController extends LoggedUserController
             MyUtility::dieJsonError($cart->getError());
         }
         $couponCode = $cart->getCoupon()['coupon_code'] ?? '';
-        $applyCredits = $cart->getCreditsAppliedStatus();
-        $checkoutFormData = ['order_type' => $orderType, 'coupon_code' => $couponCode, 'apply_credits' => $applyCredits];
+        $checkoutFormData = [
+            'order_type' => $orderType,
+            'coupon_code' => $couponCode,
+            'apply_reward' => $cart->getReward()
+        ];
         $pmethodId = FatApp::getPostedData('order_pmethod_id', FatUtility::VAR_STRING, '');
         if (!empty($pmethodId)) {
             $checkoutFormData['order_pmethod_id'] = $pmethodId;
@@ -328,22 +330,22 @@ class CartController extends LoggedUserController
         $checkoutForm->fill($checkoutFormData);
         $coupon = new Coupon(0, $this->siteLangId);
         $this->sets([
+            'orderType' => $orderType,
             'addAndPay' => $addAndPay,
             'cartItems' => $cartItems,
             'checkoutForm' => $checkoutForm,
             'cartTotal' => $cart->getTotal(),
             'cartDiscount' => $cart->getDiscount(),
             'appliedCoupon' => $cart->getCoupon(),
-            'appliedCredits' => $applyCredits,
-            'cartCreditDiscount' => $cart->getCreditDiscount(),
+            'appliedReward' => $cart->getReward(),
+            'rewardDiscount' => $cart->getRewardDiscount(),
             'availableCoupons' => $coupon->getCouponList(),
             'currencyData' => MyUtility::getSystemCurrency(),
             'walletBalance' => User::getWalletBalance($this->siteUserId),
-            'creditBalance' => User::getCreditsBalance($this->siteUserId),
+            'rewardBalance' => User::getRewardBalance($this->siteUserId),
             'walletPayId' => PaymentMethod::getByCode(WalletPay::KEY)['pmethod_id'],
             'stepCompleted' => [1, 2, 3],
             'stepProcessing' => [4],
-            'orderType' => $orderType,
         ]);
         $this->_template->render(false, false, 'cart/payment-summary.php');
     }
@@ -362,11 +364,11 @@ class CartController extends LoggedUserController
             MyUtility::dieJsonError(Label::getLabel('LBL_CART_IS_EMPTY'));
         }
         $cartNetAmount = $cart->getTotal() - $cart->getDiscount();
-        $cartCreditDiscount = $cart->getCreditDiscount();
-        if ($cartNetAmount <= $cartCreditDiscount) {
-            $cartCreditDiscount = $cartNetAmount;
+        $cartRewardDiscount = $cart->getRewardDiscount();
+        if ($cartNetAmount <= $cartRewardDiscount) {
+            $cartRewardDiscount = $cartNetAmount;
         }
-        $cartNetAmount = $cartNetAmount - $cartCreditDiscount;
+        $cartNetAmount = $cartNetAmount - $cartRewardDiscount;
         $frm = $cart->getCheckoutForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
@@ -375,7 +377,7 @@ class CartController extends LoggedUserController
         if (!$order->addItems($post['order_type'], $cart->getItems())) {
             MyUtility::dieJsonError($order->getError());
         }
-        $order->setCreditDiscount($cartCreditDiscount);
+        $order->setRewardDiscount($cartRewardDiscount);
         if (!$order->applyCoupon($cart->getCoupon())) {
             MyUtility::dieJsonError($order->getError());
         }

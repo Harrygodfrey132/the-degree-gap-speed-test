@@ -11,14 +11,15 @@ $couponField->addFieldTagAttribute('placeholder', Label::getLabel('LBL_ENTER_COU
 $submitField = $checkoutForm->getField('submit');
 $submitField->addFieldTagAttribute('onclick', 'cart.confirmOrder(this.form);');
 $submitField->addFieldTagAttribute('class', 'btn btn--primary btn--large btn--block color-white');
-$creditsField = $checkoutForm->getField('apply_credits');
-$creditsField->addFieldTagAttribute('id', 'apply_credits');
-$creditsField->addFieldTagAttribute('onclick', 'cart.applyCredits(this);');
+$rewardField = $checkoutForm->getField('apply_reward');
+$rewardField->addFieldTagAttribute('id', 'apply_reward');
+$rewardField->addFieldTagAttribute('class', 'selection-tabs__input');
+$rewardField->addFieldTagAttribute('onclick', 'cart.applyRewards(this);');
 $cartNetAmount = $cartTotal - $cartDiscount;
-if ($cartNetAmount <= $cartCreditDiscount) {
-    $cartCreditDiscount = $cartNetAmount;
+if ($cartNetAmount <= $rewardDiscount) {
+    $rewardDiscount = $cartNetAmount;
 }
-$cartNetAmount = $cartNetAmount - $cartCreditDiscount;
+$cartNetAmount = $cartNetAmount - $rewardDiscount;
 $steps = Cart::getSteps();
 $referalSettings = json_decode(FatApp::getConfig('CONF_REFERRAL_SETTINGS'), true);
 $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
@@ -56,6 +57,27 @@ $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
                         <p><?php echo Label::getLabel('LBL_SELECT_A_PAYMENT_METHOD'); ?></p>
                     </div>
                     <div class="payment-wrapper">
+                        <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit) { ?>
+                            <label class="selection-tabs__label payment-method-js">
+                                <?php echo $rewardField->getHTML(); ?>
+                                <div class="selection-tabs__title">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                                        <g>
+                                            <path d="M12,22A10,10,0,1,1,22,12,10,10,0,0,1,12,22Zm-1-6,7.07-7.071L16.659,7.515,11,13.172,8.174,10.343,6.76,11.757Z" transform="translate(-2 -2)" />
+                                        </g>
+                                    </svg>
+                                    <div class="payment-type">
+                                        <p>
+                                            <?php
+                                            $rewardBalanceValue = MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance));
+                                            $rewardBalanceLabel = Label::getLabel('LBL_REWARD_BALANCE_{rewards}_({balance})');
+                                            echo str_replace(['{rewards}', '{balance}'], [$rewardBalance, $rewardBalanceValue], $rewardBalanceLabel);
+                                            ?>
+                                        </p>
+                                    </div>
+                                </div>
+                            </label>
+                        <?php } ?>
                         <?php if ($walletBalance > 0 && $walletBalance < $cartNetAmount) { ?>
                             <label class="selection-tabs__label payment-method-js">
                                 <input type="checkbox" name="add_and_pay" class="selection-tabs__input" value="1" <?php echo ($addAndPay == 1) ? 'checked="checked"' : ''; ?> onclick="cart.selectWallet(this.checked)" />
@@ -83,14 +105,6 @@ $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
                                     <div class="payment-type">
                                         <p><?php echo ($id != $walletPayId) ? $name : str_replace(['{balance}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_WALLET_BALANCE_({balance})')); ?></p>
                                     </div>
-                                </div>
-                            </label>
-                        <?php } ?>
-                        <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') == AppConstant::YES && $creditBalance >= $minimumCreditUseLimit) { ?>
-                            <label class="selection-tabs__label payment-method-js">
-                                <?php echo $creditsField->getHTML(); ?>
-                                <div class="payment-type">
-                                    <p><?php echo str_replace(['{remaining}', '{balance}'], [MyUtility::formatMoney(Refer::creditsToMoneyConverstion($creditBalance)), $creditBalance], Label::getLabel('LBL_USE_CREDITS_{remaining}_({balance})')); ?></p>
                                 </div>
                             </label>
                         <?php } ?>
@@ -182,10 +196,10 @@ $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
                                 <div><b><?php echo MyUtility::formatMoney(-$appliedCoupon['coupon_discount']); ?></b></div>
                             </div>
                         <?php } ?>
-                        <?php if ($appliedCredits) { ?>
+                        <?php if (!empty($appliedReward)) { ?>
                             <div class="payment__row">
-                                <div><b><?php echo Label::getLabel('LBL_CREDIT_DISCOUNT'); ?></b></div>
-                                <div><b><?php echo MyUtility::formatMoney(-$cartCreditDiscount); ?></b></div>
+                                <div><b><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?></b></div>
+                                <div><b><?php echo MyUtility::formatMoney(-$rewardDiscount); ?></b></div>
                             </div>
                         <?php } ?>
                         <?php if ($addAndPay == AppConstant::YES && $walletBalance > 0 && $walletBalance < $cartNetAmount) { ?>
@@ -245,21 +259,21 @@ $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
     </div>
 </div>
 <script>
-    $('.slide-toggle-coupon-js').click(function(e) {
+    $('.slide-toggle-coupon-js').click(function (e) {
         e.preventDefault();
         $(this).parent('.toggle-dropdown').toggleClass("is-active");
     });
-    $(".slide-toggle-coupon-js").click(function() {
+    $(".slide-toggle-coupon-js").click(function () {
         $(".slide-target-coupon-js").slideToggle();
     });
-    $('.btn--close').click(function() {
+    $('.btn--close').click(function () {
         $('.slide-target-coupon-js').slideUp("slow");
     });
-    $('.apply-coupon-js').click(function() {
+    $('.apply-coupon-js').click(function () {
         let couponCode = $('#coupon_code').val();
         cart.applyPromoCode(couponCode);
     });
-    $('input[type=radio][name=order_pmethod_id]').on('change', function() {
+    $('input[type=radio][name=order_pmethod_id]').on('change', function () {
         if ($(this).val() == <?php echo $walletPayId; ?>) {
             $('.renew-payment').show();
         } else {

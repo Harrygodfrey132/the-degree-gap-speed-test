@@ -299,8 +299,8 @@ class UserAuth extends FatModel
     public function signup(array $data): bool
     {
         if (
-            empty($data['user_email']) || empty($data['user_password']) ||
-            empty($data['user_first_name']) || !isset($data['user_last_name'])
+                empty($data['user_email']) || empty($data['user_password']) ||
+                empty($data['user_first_name']) || !isset($data['user_last_name'])
         ) {
             $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');
             return false;
@@ -315,6 +315,9 @@ class UserAuth extends FatModel
             'user_lang_id' => MyUtility::getSiteLangId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ];
+        if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+        }
         $db = FatApp::getDb();
         if (!$db->startTransaction()) {
             $this->error = Label::getLabel('ERR_SOMETHING_WENT_WRONG');
@@ -333,25 +336,33 @@ class UserAuth extends FatModel
             $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');
             return false;
         }
+        $userId = $user->getMainTableRecordId();
         if (!$user->setSettings($userData)) {
             $db->rollbackTransaction();
-            $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');
+            $this->error = Label::getLabel('MSG_SETTINGS_COULD_NOT_BE_SET');
             return false;
         }
         if (!$user->setPassword($data['user_password'])) {
             $db->rollbackTransaction();
-            $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');
+            $this->error = Label::getLabel('MSG_PASSWORD_COULD_NOT_BE_SET');
             return false;
         }
         if (!$user->assignGiftCard($data['user_email'])) {
             $db->rollbackTransaction();
-            $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');
+            $this->error = Label::getLabel('MSG_GIFTCARD_COULD_NOT_BE_SET');
+            return false;
+        }
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $db->rollbackTransaction();
+            $this->error = Label::getLabel('MSG_REWARDS_COULD_NOT_BE_SET');
             return false;
         }
         if (!$db->commitTransaction()) {
             $this->error = Label::getLabel('ERR_SOMETHING_WENT_WRONG');
             return false;
         }
+        UserAuth::resetReferal();
         return true;
     }
 
@@ -390,7 +401,7 @@ class UserAuth extends FatModel
         }
         if (empty($user['user_verified'])) {
             $link = '<a href="javascript:void(0)" onclick="resendSignupVerifyEmail(' . "'" .
-                $user['user_email'] . "'" . ')">' . Label::getLabel('LBL_CLICK_HERE') . '</a>';
+                    $user['user_email'] . "'" . ')">' . Label::getLabel('LBL_CLICK_HERE') . '</a>';
             $this->error = str_replace("{clickhere}", $link, Label::getLabel('MSG_VERIFICATION_PENDING_{clickhere}_TO_VERIFY'));
             return false;
         }
@@ -566,6 +577,9 @@ class UserAuth extends FatModel
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone()
         ];
+        if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+        }
         $userObj = new User();
         $userObj->assignValues($userData);
         $userObj->setFldValue('user_active', AppConstant::YES);
@@ -578,15 +592,18 @@ class UserAuth extends FatModel
         }
         if (!$userObj->setSettings($userData)) {
             $db->rollbackTransaction();
-            $this->error = Label::getLabel("MSG_USER_SETTING_COULD_NOT_BE_SET");
+            $this->error = Label::getLabel("MSG_SETTING_COULD_NOT_BE_SET");
             return false;
         }
-        $referral = new Refer($userObj->getMainTableRecordId());
-        if (!$referral->setUpReferalCredits(Refer::TYPE_REGISTRATION, UserAuth::getReferal())) {
-            $this->error = $referral->getError();
+        $userId = $userObj->getMainTableRecordId();
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $db->rollbackTransaction();
+            $this->error = Label::getLabel('MSG_REWARDS_COULD_NOT_BE_SET');
             return false;
         }
         $db->commitTransaction();
+        UserAuth::resetReferal();
         if (!empty(FatApp::getConfig('CONF_WELCOME_EMAIL_REGISTRATION'))) {
             $this->sendSignupWelcomeEmail($userData);
         }
@@ -650,11 +667,6 @@ class UserAuth extends FatModel
                 $this->error = Label::getLabel('LBL_ERROR_TO_UPDATE_USER_DATA');
                 return false;
             }
-            $referral = new Refer($userObj->getMainTableRecordId());
-            if (!$referral->setUpReferalCredits(Refer::TYPE_REGISTRATION, UserAuth::getReferal())) {
-                $this->error = $referral->getError();
-                return false;
-            }
             $db->commitTransaction();
             return $user;
         }
@@ -671,6 +683,9 @@ class UserAuth extends FatModel
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ];
+        if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+        }
         $userObj = new User();
         $userObj->assignValues($userData);
         $userObj->setFldValue('user_active', AppConstant::YES);
@@ -687,7 +702,15 @@ class UserAuth extends FatModel
             $this->error = Label::getLabel("MSG_USER_COULD_NOT_BE_SET");
             return false;
         }
+        $userId = $userObj->getMainTableRecordId();
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $db->rollbackTransaction();
+            $this->error = Label::getLabel('MSG_REWARDS_COULD_NOT_BE_SET');
+            return false;
+        }
         $db->commitTransaction();
+        UserAuth::resetReferal();
         if (!empty(FatApp::getConfig('CONF_WELCOME_EMAIL_REGISTRATION'))) {
             $this->sendSignupWelcomeEmail($userData);
         }
@@ -754,11 +777,6 @@ class UserAuth extends FatModel
                 $this->error = Label::getLabel('LBL_ERROR_TO_UPDATE_USER_DATA');
                 return false;
             }
-            $referral = new Refer($userObj->getMainTableRecordId());
-            if (!$referral->setUpReferalCredits(Refer::TYPE_REGISTRATION, UserAuth::getReferal())) {
-                $this->error = $referral->getError();
-                return false;
-            }
             $db->commitTransaction();
             return $user;
         }
@@ -774,6 +792,9 @@ class UserAuth extends FatModel
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ];
+        if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+        }
         $userObj = new User();
         $userObj->assignValues($userData);
         $userObj->setFldValue('user_active', AppConstant::YES);
@@ -789,7 +810,15 @@ class UserAuth extends FatModel
             $this->error = Label::getLabel("MSG_USER_COULD_NOT_BE_SET");
             return false;
         }
+        $userId = $userObj->getMainTableRecordId();
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $db->rollbackTransaction();
+            $this->error = Label::getLabel('MSG_REWARDS_COULD_NOT_BE_SET');
+            return false;
+        }
         $db->commitTransaction();
+        UserAuth::resetReferal();
         if (!empty(FatApp::getConfig('CONF_WELCOME_EMAIL_REGISTRATION'))) {
             $this->sendSignupWelcomeEmail($userData);
         }

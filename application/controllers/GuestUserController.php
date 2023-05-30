@@ -140,10 +140,6 @@ class GuestUserController extends MyAppController
         }
         $autoLogin = false;
         $user = User::getByEmail($post['user_email']);
-        $referral = new Refer($user['user_id']);
-        if (!$referral->setUpReferalCredits(Refer::TYPE_REGISTRATION, UserAuth::getReferal())) {
-            MyUtility::dieJsonError($referral->getError());
-        }
         $response = $auth->sendSignupEmails($user);
         if (!empty($response)) {
             MyUtility::dieJsonSuccess([

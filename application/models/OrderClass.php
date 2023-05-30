@@ -286,7 +286,7 @@ class OrderClass extends MyAppModel
     public function refundToLearner(array $classes, float $refundPercent)
     {
         foreach ($classes as $value) {
-            $price = $value['ordcls_amount'] - $value['ordcls_discount'] - $value['ordcls_credit_discount'];
+            $price = $value['ordcls_amount'] - $value['ordcls_discount'] - $value['ordcls_reward_discount'];
             $refund = FatUtility::float(($refundPercent / 100) * $price);
             $earnings = FatUtility::float($price - $refund);
             $record = new TableRecord(static::DB_TBL);
@@ -451,7 +451,7 @@ class OrderClass extends MyAppModel
         $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->addMultipleFields([
             'orders.order_id', 'ordcls.ordcls_status', 'ordcls.ordcls_amount',
-            'ordcls.ordcls_discount', 'ordcls.ordcls_credit_discount',
+            'ordcls.ordcls_discount', 'ordcls.ordcls_reward_discount',
             'orders.order_net_amount', 'orders.order_user_id',
             'grpcls.grpcls_id', 'teacher.user_id as teacher_id',
             'learner.user_first_name as learner_first_name',
@@ -821,7 +821,7 @@ class OrderClass extends MyAppModel
      */
     private function paidToTeacher(array $class, float $percentage): bool
     {
-        $price = $class['ordcls_amount'] - $class['ordcls_discount'] - $class['ordcls_credit_discount'];
+        $price = $class['ordcls_amount'] - $class['ordcls_discount'] - $class['ordcls_reward_discount'];
         $remainingAmount = FatUtility::float(($percentage / 100) * $price);
         $earnings = FatUtility::float(($class['ordcls_commission'] / 100) * $remainingAmount);
         $teacherAmount = FatUtility::float($remainingAmount - $earnings);

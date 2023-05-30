@@ -17,8 +17,8 @@ class ReferController extends DashboardController
     public function __construct(string $action)
     {
         parent::__construct($action);
-        if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') == AppConstant::NO) {
-            die('Module Disabled Please Contact Admin.');
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            FatUtility::exitWithErrorCode(404);
         }
     }
 
@@ -27,12 +27,9 @@ class ReferController extends DashboardController
      */
     public function index()
     {
-        $referral = new Refer($this->siteUserId);
-        if (!$referCode = Refer::getCodeById($this->siteUserId)) {
-            $referCode = $referral->generateAndSaveCode($this->siteUserId);
-        }
+        $referCode = RewardPoint::getReferCode($this->siteUserId);
         $frm = $this->getSearchForm();
-        $creditBalance = User::getCreditsBalance($this->siteUserId);
+        $creditBalance = User::getRewardBalance($this->siteUserId);
         $user = User::getAttributesById($this->siteUserId, ['user_first_name', 'user_last_name']);
         $mailFrm = $this->getMailForm();
         $this->set('referCode', $referCode);
@@ -55,7 +52,7 @@ class ReferController extends DashboardController
                 MyUtility::dieJsonError(Label::getLabel('LBL_Invalid_Email_Format'));
             }
         }
-        $referCode = Refer::getCodeById($this->siteUserId);
+        $referCode = RewardPoint::getReferCode($this->siteUserId);
         $user = User::getAttributesById($this->siteUserId, ['user_first_name', 'user_last_name']);
         $vars = [
             '{user_first_name}' => $user['user_first_name'],
@@ -101,7 +98,6 @@ class ReferController extends DashboardController
         $this->_template->render(false, false);
     }
 
-
     /**
      * Get Search Form
      * 
@@ -110,8 +106,7 @@ class ReferController extends DashboardController
     private function getSearchForm()
     {
         $frm = new Form('frmRewardPointSearch');
-        $options = RewardPoint::getTypes();
-        $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'repnt_type', $options, '', [], Label::getLabel('LBL_SELECT_TYPE'));
+        $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'repnt_type', RewardPoint::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
@@ -130,4 +125,5 @@ class ReferController extends DashboardController
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Send'));
         return $frm;
     }
+
 }

@@ -186,7 +186,7 @@ class SubscriptionSearch extends YocoachSearch
             'orders.order_user_id' => 'order_user_id',
             'orders.order_pmethod_id' => 'order_pmethod_id',
             'orders.order_discount_value' => 'order_discount_value',
-            'orders.order_credit_discount' => 'order_credit_discount',
+            'orders.order_reward_value' => 'order_reward_value',
             'orders.order_net_amount' => 'order_net_amount',
             'orders.order_currency_code' => 'order_currency_code',
             'orders.order_status' => 'order_status',

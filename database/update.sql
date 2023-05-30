@@ -132,3 +132,13 @@ ALTER TABLE `tbl_admin_transactions` MODIFY `admtxn_id` int NOT NULL AUTO_INCREM
 INSERT INTO tbl_admin_transactions (admtxn_record_id, admtxn_record_type, admtxn_amount, admtxn_datetime, admtxn_comment) SELECT ordles_id, 1, ordles_earnings, ordles_updated, CONCAT('Earnings On Lesson Id : '," ", ordles_id) AS comment FROM tbl_order_lessons WHERE ordles_earnings IS NOT NULL;
 INSERT INTO tbl_admin_transactions (admtxn_record_id, admtxn_record_type, admtxn_amount, admtxn_datetime, admtxn_comment) SELECT ordcls_id, 2, 	ordcls_earnings, ordcls_updated, CONCAT('Earnings On Group Class Id : '," ", ordcls_id) AS comment FROM tbl_order_classes WHERE ordcls_earnings IS NOT NULL;
 INSERT INTO tbl_admin_transactions (admtxn_record_id, admtxn_record_type, admtxn_amount, admtxn_datetime, admtxn_comment) SELECT ordcrs_id, 3, ordcrs_earnings, ordcrs_updated, CONCAT('Earnings On Course Id : '," ", ordcrs_id) AS comment FROM tbl_order_courses WHERE ordcrs_earnings IS NOT NULL;
+
+ALTER TABLE `tbl_user_settings` CHANGE `user_credit_balance` `user_reward_points` INT NOT NULL;
+ALTER TABLE `tbl_orders` CHANGE `order_credit_discount` `order_reward_value` DECIMAL(10,2) NOT NULL DEFAULT '0.00';
+ALTER TABLE `tbl_user_cart` CHANGE `cart_credit_discount` `cart_reward` TINYINT NOT NULL DEFAULT '0' COMMENT '0 = Not Applied, 1 = Applied';
+ALTER TABLE `tbl_order_lessons` CHANGE `ordles_credit_discount` `ordles_reward_discount` DECIMAL(10,2) NULL DEFAULT '0.00';
+ALTER TABLE `tbl_order_classes` CHANGE `ordcls_credit_discount` `ordcls_reward_discount` DECIMAL(10,2) NULL DEFAULT '0.00';
+ALTER TABLE `tbl_order_packages` CHANGE `ordpkg_credit_discount` `ordpkg_reward_discount` DECIMAL(10,2) NOT NULL DEFAULT '0.00';
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_REFERRER_REGISTER_REWARDS', '100', ''), ('CONF_REFERENT_REGISTER_REWARDS', '100', '');
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_REFERRER_PURCHASE_REWARDS', '50', ''), ('CONF_REFERENT_PURCHASE_REWARDS', '50', '');
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_REWARD_POINT_MULTIPLIER', '10', '');

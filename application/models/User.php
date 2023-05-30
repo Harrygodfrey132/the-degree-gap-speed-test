@@ -238,7 +238,9 @@ class User extends MyAppModel
      */
     public function assignGiftCard(string $email): bool
     {
-        if (!FatApp::getDb()->updateFromArray(Giftcard::DB_TBL, ['ordgift_receiver_id' => $this->getMainTableRecordId()], ['smt' => 'ordgift_receiver_email = ?', 'vals' => [$email]])) {
+        if (!FatApp::getDb()->updateFromArray(Giftcard::DB_TBL,
+                        ['ordgift_receiver_id' => $this->getMainTableRecordId()],
+                        ['smt' => 'ordgift_receiver_email = ?', 'vals' => [$email]])) {
             $this->error = FatApp::getDb()->getError();
             return false;
         }
@@ -739,9 +741,9 @@ class User extends MyAppModel
         return FatUtility::int($order['total']);
     }
 
-    public static function getCreditsBalance(int $userId)
+    public static function getRewardBalance(int $userId)
     {
-        return UserSetting::getSettings($userId, ['user_credit_balance'])['user_credit_balance'];
+        return UserSetting::getSettings($userId, ['user_reward_points'])['user_reward_points'];
     }
 
     public static function getPhoto(int $userId): string

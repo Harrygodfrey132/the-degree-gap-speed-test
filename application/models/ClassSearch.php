@@ -521,7 +521,7 @@ class ClassSearch extends YocoachSearch
             'ordcls.ordcls_commission' => 'ordcls_commission',
             'ordcls.ordcls_amount' => 'ordcls_amount',
             'ordcls.ordcls_discount' => 'ordcls_discount',
-            'ordcls.ordcls_credit_discount' => 'ordcls_credit_discount',
+            'ordcls.ordcls_reward_discount' => 'ordcls_reward_discount',
             'ordcls.ordcls_refund' => 'ordcls_refund',
             'ordcls.ordcls_status' => 'ordcls_status',
             'ordcls.ordcls_updated' => 'ordcls_updated',

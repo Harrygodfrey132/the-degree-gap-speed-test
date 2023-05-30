@@ -115,7 +115,10 @@ class OrderPayment extends FatModel
             $db->rollbackTransaction();
             return false;
         }
-        if (!$this->sendUserPurchaseCredits()) {
+        $userId = $this->order['order_user_id'];
+        $record = new RewardPoint($userId);
+        if (!$record->purchaseRewards()) {
+            $this->error = $record->getError();
             $db->rollbackTransaction();
             return false;
         }
@@ -123,24 +126,6 @@ class OrderPayment extends FatModel
         return true;
     }
 
-    /**
-     * Send First Purchase Credits for referred users
-     * 
-     * @return bool
-     */
-    private function sendUserPurchaseCredits()
-    {
-        $userId = $this->order['order_user_id'];
-        if (User::getOrderCount($userId) == AppConstant::YES) {
-            $referral = new Refer($userId);
-            if (!$referral->giveCreditsToUsers(Refer::TYPE_PURCHASE)) {
-                $this->error = $referral->getError();
-                return false;
-            }
-        }
-        return true;
-    }
-    
     /**
      * Related Order Payments
      * 
@@ -502,7 +487,7 @@ class OrderPayment extends FatModel
             $this->error = $class->getError();
             return false;
         }
-        $thread =  new Thread(Thread::getIdByGroupId($subOrder['grpcls_id']));
+        $thread = new Thread(Thread::getIdByGroupId($subOrder['grpcls_id']));
         if (!$thread->addThreadUsers([$this->order['order_user_id']])) {
             $this->error = $thread->getError();
             return false;
@@ -576,7 +561,7 @@ class OrderPayment extends FatModel
                 $this->error = $class->getError();
                 return false;
             }
-            $thread =  new Thread(Thread::getIdByGroupId($subOrder['grpcls_id']));
+            $thread = new Thread(Thread::getIdByGroupId($subOrder['grpcls_id']));
             if (!$thread->addThreadUsers([$this->order['order_user_id']])) {
                 $this->error = $thread->getError();
                 return false;

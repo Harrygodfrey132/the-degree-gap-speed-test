@@ -150,7 +150,7 @@ class OrderSearch extends YocoachSearch
             'orders.order_item_count' => 'order_item_count',
             'orders.order_pmethod_id' => 'order_pmethod_id',
             'orders.order_discount_value' => 'order_discount_value',
-            'orders.order_credit_discount' => 'order_credit_discount_value',
+            'orders.order_reward_value' => 'order_reward_value',
             'orders.order_currency_code' => 'order_currency_code',
             'orders.order_currency_value' => 'order_currency_value',
             'orders.order_payment_status' => 'order_payment_status',

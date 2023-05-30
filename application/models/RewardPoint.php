@@ -11,77 +11,183 @@ class RewardPoint extends MyAppModel
 
     const DB_TBL = 'tbl_reward_points';
     const DB_TBL_PREFIX = 'repnt_';
-    /* Reward Types */
-    const TYPE_USER_SIGNUP = 1;
-    const TYPE_FIRST_PURCHASE = 2;
-    const TYPE_POINTS_USED = 3;
     /* Types */
-    const TYPE_CREDIT = 1;
-    const TYPE_DEBIT = 2;
+    const TYPE_REGISTER = 1;
+    const TYPE_PURCHASE = 2;
+    const TYPE_POINTS_USED = 3;
 
     private $userId;
-    private $rewardType;
 
     /**
      * Initialize Transaction
      * 
      * @param int $userId
-     * @param int $rewardType
      */
-    public function __construct(int $userId, int $rewardType = 0)
+    public function __construct(int $userId)
     {
         $this->userId = $userId;
-        $this->rewardType = $rewardType;
         parent::__construct(static::DB_TBL, 'repnt_id', 0);
     }
 
     /**
-     * Wallet Credit
+     * Register reward
      * 
-     * @param float $points
-     * @param string $comment
      * @return bool
      */
-    public function credit(float $points, string $comment): bool
+    public function registerRewards(): bool
     {
-        return $this->store(abs($points), $comment);
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            return true;
+        }
+        if ($this->validateUser($this->userId)) {
+            return true;
+        }
+        if ($this->alreadyAvailed(static::TYPE_REGISTER, $this->userId)) {
+            return true;
+        }
+        $rewards = FatApp::getConfig('CONF_REFERENT_REGISTER_REWARDS');
+        $comment = Label::getLabel('LBL_REGISTER_REWARD_POINTS');
+        if (!$this->credit($this->userId, static::TYPE_REGISTER, $rewards, $comment)) {
+            return false;
+        }
+        $user = User::getDetail($this->userId);
+        $refById = FatUtility::int($user['user_referred_by']);
+        $rewards = FatApp::getConfig('CONF_REFERRER_REGISTER_REWARDS');
+        $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
+        return $this->credit($refById, static::TYPE_REGISTER, $rewards, $comment);
     }
 
     /**
-     * Wallet Debit 
+     * Purchase Rewards
      * 
-     * @param float $points
-     * @param string $comment
      * @return bool
      */
-    public function debit(float $points, string $comment): bool
+    public function purchaseRewards(): bool
     {
-        return $this->store(FatUtility::float(-1 * abs($points)), $comment);
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            return true;
+        }
+        if ($this->validateUser($this->userId)) {
+            return true;
+        }
+        if ($this->alreadyAvailed(static::TYPE_PURCHASE, $this->userId)) {
+            return true;
+        }
+        $rewards = FatApp::getConfig('CONF_REFERENT_PURCHASE_REWARDS');
+        $comment = Label::getLabel('LBL_FIRST_PURCHASE_REWARD_POINTS');
+        if (!$this->credit($this->userId, static::TYPE_PURCHASE, $rewards, $comment)) {
+            return false;
+        }
+        $settings = UserSetting::getSettings($this->userId);
+        $refBy = User::getDetail($settings['user_referred_by']);
+        $rewards = FatApp::getConfig('CONF_REFERRER_PURCHASE_REWARDS');
+        $username = $refBy['user_first_name'] . ' ' . $refBy['user_last_name'];
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
+        return $this->credit($refBy['user_id'], static::TYPE_PURCHASE, $rewards, $comment);
     }
 
     /**
-     * Save Transaction
+     * Used Rewards
      * 
-     * @param float $points
+     * @param float $amount
+     * @return bool
+     */
+    public function usedRewards(int $orderId, float $amount): bool
+    {
+        $rewards = static::convertToPoints($amount);
+        $comment = Label::getLabel('LBL_USED_IN_ORDER_ID:_{orderid}');
+        $comment = str_replace('{orderid}', Order::formatOrderId($orderId), $comment);
+        return $this->debit($this->userId, static::TYPE_POINTS_USED, $rewards, $comment);
+    }
+
+    /**
+     * Validate User
+     * 
+     * @param int $userId
+     * @return bool
+     */
+    private function validateUser(int $userId): bool
+    {
+        $srch = new SearchBase(User::DB_TBL, 'user');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'uset.user_id=user.user_id', 'uset');
+        $srch->addCondition('user.user_id', '=', $userId);
+        $srch->addCondition('user_referred_by', '>', 0);
+        $srch->addCondition('user_active', '=', AppConstant::YES);
+        $srch->addDirectCondition('user_verified IS NOT NULL');
+        $srch->addDirectCondition('user_deleted IS NULL');
+        $srch->doNotCalculateRecords();
+        $srch->addFld('COUNT(*) as total');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return (FatUtility::int($row['total']) == 0);
+    }
+
+    /**
+     * Already Availed
+     * @param int $type
+     * @param int $userId
+     * @return bool
+     */
+    private function alreadyAvailed(int $type, int $userId): bool
+    {
+        $srch = new SearchBase(static::DB_TBL);
+        $srch->addCondition('repnt_type', '=', $type);
+        $srch->addCondition('repnt_user_id', '=', $userId);
+        $srch->addFld('COUNT(*) as total');
+        $srch->doNotCalculateRecords();
+        $order = FatApp::getDb()->fetch($srch->getResultSet());
+        return (FatUtility::int($order['total']) > 0);
+    }
+
+    /**
+     * Credit Reward Points
+     * @param int $userId
+     * @param int $type
+     * @param int $rewards
      * @param string $comment
      * @return bool
      */
-    private function store(float $points, string $comment): bool
+    private function credit(int $userId, int $type, int $rewards, string $comment): bool
     {
-        $transactionData = [
-            'repnt_type' => $this->rewardType,
-            'repnt_user_id' => $this->userId,
-            'repnt_points' => $points,
+        return $this->store($userId, $type, abs($rewards), $comment);
+    }
+
+    /**
+     * Debit Reward Points
+     * @param int $userId
+     * @param int $type
+     * @param int $rewards
+     * @param string $comment
+     * @return bool
+     */
+    private function debit(int $userId, int $type, int $rewards, string $comment): bool
+    {
+        return $this->store($userId, $type, -1 * abs($rewards), $comment);
+    }
+
+    /**
+     * Save Reward Points
+     * @param int $userId
+     * @param int $type
+     * @param int $rewards
+     * @param string $comment
+     * @return bool
+     */
+    private function store(int $userId, int $type, int $rewards, string $comment): bool
+    {
+        $comment = $this->formatComments($comment);
+        $this->assignValues([
+            'repnt_type' => $type,
+            'repnt_points' => $rewards,
+            'repnt_user_id' => $userId,
             'repnt_comment' => $comment,
             'repnt_datetime' => date('Y-m-d H:i:s')
-        ];
-        $this->assignValues($transactionData);
+        ]);
         if (!$this->addNew()) {
             return false;
         }
-        $sql = 'UPDATE ' . UserSetting::DB_TBL .
-                ' SET user_credit_balance = user_credit_balance + ' .
-                $points . ' WHERE user_id = ' . $this->userId;
+        $sql = 'UPDATE ' . UserSetting::DB_TBL . ' SET user_reward_points = '
+                . ' user_reward_points + ' . $rewards . ' WHERE user_id = ' . $userId;
         if (!FatApp::getDb()->query($sql)) {
             $this->error = FatApp::getDb()->getError();
             return false;
@@ -90,56 +196,31 @@ class RewardPoint extends MyAppModel
     }
 
     /**
-     * Get user by  rewardId
+     * Format Comments
      * 
-     * @param int $rewardId
-     * @return null|array
+     * @param string $comments
+     * @return string
      */
-    public static function getUserByRewardId(int $rewardId)
+    private function formatComments(string $comments): string
     {
-        $srch = new SearchBase(static::DB_TBL, 'repnt');
-        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'user.user_id = repnt.repnt_user_id', 'user');
-        $srch->joinTable(UserSetting::DB_TBL, 'LEFT JOIN', 'usrset.user_id = user.user_id', 'usrset');
-        $srch->addMultipleFields(['repnt_points', 'repnt_comment', 'user_first_name', 'user_last_name', 'user_lang_id', 'user_email']);
-        $srch->addCondition('repnt.repnt_id', '=', $rewardId);
-        $srch->doNotCalculateRecords();
-        return FatApp::getDb()->fetch($srch->getResultSet());
+        $comments = preg_replace('/<\/?a[^>]*>/', '', $comments);
+        return CommonHelper::htmlEntitiesDecode($comments);
     }
 
     /**
-     * Send Email
+     * Get Referrer Id
      * 
-     * @return bool
+     * @param string $code
+     * @return int $userId
      */
-    public function sendEmail(): bool
+    public static function getReferrerId(string $code): int
     {
-        $rewardId = $this->getMainTableRecordId();
-        $reward = static::getUserByRewardId($rewardId);
-        if (empty($reward)) {
-            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
-            return false;
-        }
-        $langId = FatUtility::int($reward['user_lang_id']);
-        if (0 >= $langId) {
-            $langId = MyUtility::getSiteLangId();
-        }
-        $rewardTypeLabel = Label::getLabel('LBL_CREDITED');
-        if ($reward["repnt_points"] < 0) {
-            $rewardTypeLabel = Label::getLabel('LBL_DEBITED');
-        }
-        $vars = [
-            '{user_fullname}' => $reward["user_first_name"] . ' ' . $reward["user_last_name"],
-            '{repnt_type}' => $rewardTypeLabel,
-            '{repnt_amount}' => $reward['repnt_points'],
-            '{repnt_comments}' => $reward["repnt_comment"],
-        ];
-        $mail = new FatMailer($langId, 'account_credited_debited');
-        $mail->setVariables($vars);
-        if (!$mail->sendMail([$reward["user_email"]])) {
-            $this->error = $mail->getError();
-            return false;
-        }
-        return true;
+        $srch = new SearchBase(UserSetting::DB_TBL);
+        $srch->addCondition('user_referral_code', '=', $code);
+        $srch->doNotCalculateRecords();
+        $srch->addFld('user_id');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return FatUtility::int($row['user_id'] ?? 0);
     }
 
     /**
@@ -151,38 +232,52 @@ class RewardPoint extends MyAppModel
     public static function getTypes(int $key = null)
     {
         $arr = [
-            static::TYPE_USER_SIGNUP => Label::getLabel('REPNT_USER_SIGNUP'),
-            static::TYPE_FIRST_PURCHASE => Label::getLabel('REPNT_FIRST_PURCHASE'),
+            static::TYPE_REGISTER => Label::getLabel('REPNT_REGISTER'),
+            static::TYPE_PURCHASE => Label::getLabel('REPNT_PURCHASE'),
             static::TYPE_POINTS_USED => Label::getLabel('REPNT_POINTS_USED'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
 
     /**
-     * Get Credit Debit Types
+     * Convert To Points
      * 
-     * @param int $key
-     * @return string|array
+     * @param float $amount
+     * @return int $points
      */
-    public static function getCreditDebitTypes(int $key = null)
+    public static function convertToPoints(float $amount): int
     {
-        $arr = [
-            static::TYPE_CREDIT => Label::getLabel('LBL_Credit'),
-            static::TYPE_DEBIT => Label::getLabel('LBL_Debit')
-        ];
-        return AppConstant::returArrValue($arr, $key);
+        return round($amount * FatApp::getConfig('CONF_REWARD_POINT_MULTIPLIER'), 2);
     }
 
     /**
-     * Format Comments
+     * Convert To Value
      * 
-     * @param string $comments
-     * @return string
+     * @param int $points
+     * @return float $amount
      */
-    public static function formatComments(string $comments): string
+    public static function convertToValue(int $points): float
     {
-        $comments = preg_replace('/<\/?a[^>]*>/', '', $comments);
-        return CommonHelper::htmlEntitiesDecode($comments);
+        return round($points / FatApp::getConfig('CONF_REWARD_POINT_MULTIPLIER'), 2);
+    }
+
+    /**
+     * Get Refer Code
+     * 
+     * @param int $userId
+     * @return string $code
+     */
+    public static function getReferCode(int $userId): string
+    {
+        $setting = UserSetting::getSettings($userId, ['user_referral_code']);
+        if (!empty($setting['user_referral_code'])) {
+            return $setting['user_referral_code'];
+        }
+        $code = uniqid();
+        $record = new TableRecord(User::DB_TBL_SETTING);
+        $record->setFldValue('user_referral_code', $code);
+        $record->update(['smt' => 'user_id = ?', 'vals' => [$userId]]);
+        return $code;
     }
 
 }

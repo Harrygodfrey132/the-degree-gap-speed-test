@@ -398,14 +398,19 @@ class UsersController extends AdminBaseController
         if (empty(User::getAttributesById($userId, 'user_id'))) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
+        $db = FatApp::getDb();
+        $db->startTransaction();
         $user = new User($userId);
         if (!$user->updateStatus($status)) {
+            $db->rollbackTransaction();
             FatUtility::dieJsonError($user->getError());
         }
-        $referral = new Refer($userId);
-        if (!$referral->giveCreditsToUsers(Refer::TYPE_REGISTRATION)) {
-            FatUtility::dieJsonError($referral->getError());
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $db->rollbackTransaction();
+            FatUtility::dieJsonError($record->getError());
         }
+        $db->commitTransaction();
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
 

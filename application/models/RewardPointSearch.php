@@ -1,12 +1,12 @@
 <?php
 
 /**
- * This class is used to handle reward point Search
+ * This class is used to handle Reward Point Search
  * 
  * @package YoCoach
  * @author Fatbit Team
  */
-class RewardPointSearch extends SearchBase
+class RewardPointSearch extends SearchBased
 {
 
     protected $userId;
@@ -19,7 +19,7 @@ class RewardPointSearch extends SearchBase
     public function __construct(int $userId)
     {
         $this->userId = $userId;
-        parent::__construct('tbl_reward_points', 'repnt');
+        parent::__construct(RewardPoint::DB_TBL, 'repnt');
         $this->doNotCalculateRecords();
     }
 
@@ -41,8 +41,7 @@ class RewardPointSearch extends SearchBase
      */
     public function applySearchConditions(array $post): void
     {
-
-        if (isset($post['repnt_type']) && $post['repnt_type'] !== '') {
+        if (($post['repnt_type'] ?? '') !== '') {
             $this->addCondition('repnt.repnt_type', '=', $post['repnt_type']);
         }
     }
