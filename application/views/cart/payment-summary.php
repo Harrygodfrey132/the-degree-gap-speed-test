@@ -15,11 +15,6 @@ $rewardField = $checkoutForm->getField('apply_reward');
 $rewardField->addFieldTagAttribute('id', 'apply_reward');
 $rewardField->addFieldTagAttribute('class', 'selection-tabs__input');
 $rewardField->addFieldTagAttribute('onclick', 'cart.applyRewards(this);');
-$cartNetAmount = $cartTotal - $cartDiscount;
-if ($cartNetAmount <= $rewardDiscount) {
-    $rewardDiscount = $cartNetAmount;
-}
-$cartNetAmount = $cartNetAmount - $rewardDiscount;
 $steps = Cart::getSteps();
 $referalSettings = json_decode(FatApp::getConfig('CONF_REFERRAL_SETTINGS'), true);
 $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
@@ -57,27 +52,6 @@ $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
                         <p><?php echo Label::getLabel('LBL_SELECT_A_PAYMENT_METHOD'); ?></p>
                     </div>
                     <div class="payment-wrapper">
-                        <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit) { ?>
-                            <label class="selection-tabs__label payment-method-js">
-                                <?php echo $rewardField->getHTML(); ?>
-                                <div class="selection-tabs__title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-                                        <g>
-                                            <path d="M12,22A10,10,0,1,1,22,12,10,10,0,0,1,12,22Zm-1-6,7.07-7.071L16.659,7.515,11,13.172,8.174,10.343,6.76,11.757Z" transform="translate(-2 -2)" />
-                                        </g>
-                                    </svg>
-                                    <div class="payment-type">
-                                        <p>
-                                            <?php
-                                            $rewardBalanceValue = MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance));
-                                            $rewardBalanceLabel = Label::getLabel('LBL_REWARD_BALANCE_{rewards}_({balance})');
-                                            echo str_replace(['{rewards}', '{balance}'], [$rewardBalance, $rewardBalanceValue], $rewardBalanceLabel);
-                                            ?>
-                                        </p>
-                                    </div>
-                                </div>
-                            </label>
-                        <?php } ?>
                         <?php if ($walletBalance > 0 && $walletBalance < $cartNetAmount) { ?>
                             <label class="selection-tabs__label payment-method-js">
                                 <input type="checkbox" name="add_and_pay" class="selection-tabs__input" value="1" <?php echo ($addAndPay == 1) ? 'checked="checked"' : ''; ?> onclick="cart.selectWallet(this.checked)" />
@@ -215,6 +189,25 @@ $minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
                             <div class="payment__row">
                                 <div><b class="color-primary"><?php echo Label::getLabel('LBL_TOTAL'); ?></b></div>
                                 <div><b class="color-primary"><?php echo MyUtility::formatMoney($cartNetAmount); ?></b></div>
+                            </div>
+                        <?php } ?>
+                        <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit) { ?>
+                            <div class="payment__row">
+                                <div>
+                                    <label>
+                                        <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?>/>
+                                        <?php
+                                        $rewardBalanceValue = MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance));
+                                        $rewardBalanceLabel = Label::getLabel('LBL_REWARD_BALANCE_{rewards}_({balance})');
+                                        echo str_replace(['{rewards}', '{balance}'], [$rewardBalance, $rewardBalanceValue], $rewardBalanceLabel);
+                                        ?>
+                                    </label>
+                                </div>
+                                <div>
+                                    <b class="color-primary">
+
+                                    </b>
+                                </div>
                             </div>
                         <?php } ?>
                     </div>

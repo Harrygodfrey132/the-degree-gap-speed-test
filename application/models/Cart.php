@@ -403,7 +403,7 @@ class Cart extends FatModel
      * 
      * @return int
      */
-    public function getReward(): int
+    public function appliedReward(): int
     {
         $rewardSettings = json_decode(FatApp::getConfig('CONF_REFERRAL_SETTINGS'), true);
         if (User::getRewardBalance($this->userId) < $rewardSettings['minimum_use_limit']) {
@@ -423,8 +423,33 @@ class Cart extends FatModel
         if (empty($this->reward)) {
             return 0.00;
         }
-        $rewards = User::getRewardBalance($this->userId);
-        return RewardPoint::convertToValue($rewards);
+        $rewardPoints = User::getRewardBalance($this->userId);
+        $rewardValue = RewardPoint::convertToValue($rewardPoints);
+        $cartNetAmount = $this->getTotal() - $this->getDiscount();
+        return ($cartNetAmount <= $rewardValue) ? $cartNetAmount : $rewardValue;
+    }
+
+    /**
+     * Get Reward Points
+     *
+     * @return int
+     */
+    public function getRewardPoints(): int
+    {
+        if (empty($this->reward)) {
+            return 0;
+        }
+        return User::getRewardBalance($this->userId);
+    }
+
+    /**
+     * Get Reward Points & Value
+     *
+     * @return array
+     */
+    public function getRewards(): array
+    {
+        return [$this->getRewardPoints(), $this->getRewardDiscount()];
     }
 
     /**
@@ -517,6 +542,16 @@ class Cart extends FatModel
         $amount += array_sum(array_column($this->items[static::PACKGE], 'total_amount'));
         $amount += array_sum(array_column($this->items[static::COURSE], 'total_amount'));
         return FatUtility::float($amount);
+    }
+
+    /**
+     * Get Order Net Amount
+     * 
+     * @return float
+     */
+    public function getNetAmount(): float
+    {
+        return FatUtility::float($this->getTotal() - $this->getDiscount() - $this->getRewardDiscount());
     }
 
     /**
@@ -680,8 +715,7 @@ class Cart extends FatModel
         $srch->addMultipleFields(['pmethod_id', 'pmethod_code']);
         $srch->addCondition('pmethod_active', '=', AppConstant::YES);
         $srch->addCondition('pmethod_type', '=', PaymentMethod::TYPE_PAYIN);
-        $cartNetAmount = $this->getTotal() - $this->getDiscount() - $this->getRewardDiscount();
-        if (User::getWalletBalance($this->userId) < $cartNetAmount) {
+        if (User::getWalletBalance($this->userId) < $this->getNetAmount()) {
             $srch->addCondition('pmethod_code', '!=', WalletPay::KEY);
         }
         if (!$this->allowBankTransferPayment()) {

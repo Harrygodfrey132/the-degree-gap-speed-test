@@ -320,7 +320,7 @@ class CartController extends LoggedUserController
         $checkoutFormData = [
             'order_type' => $orderType,
             'coupon_code' => $couponCode,
-            'apply_reward' => $cart->getReward()
+            'apply_reward' => $cart->appliedReward()
         ];
         $pmethodId = FatApp::getPostedData('order_pmethod_id', FatUtility::VAR_STRING, '');
         if (!empty($pmethodId)) {
@@ -336,8 +336,9 @@ class CartController extends LoggedUserController
             'checkoutForm' => $checkoutForm,
             'cartTotal' => $cart->getTotal(),
             'cartDiscount' => $cart->getDiscount(),
+            'cartNetAmount' => $cart->getNetAmount(),
             'appliedCoupon' => $cart->getCoupon(),
-            'appliedReward' => $cart->getReward(),
+            'appliedReward' => $cart->appliedReward(),
             'rewardDiscount' => $cart->getRewardDiscount(),
             'availableCoupons' => $coupon->getCouponList(),
             'currencyData' => MyUtility::getSystemCurrency(),
@@ -363,12 +364,6 @@ class CartController extends LoggedUserController
         if ($cart->getCount() < 1) {
             MyUtility::dieJsonError(Label::getLabel('LBL_CART_IS_EMPTY'));
         }
-        $cartNetAmount = $cart->getTotal() - $cart->getDiscount();
-        $cartRewardDiscount = $cart->getRewardDiscount();
-        if ($cartNetAmount <= $cartRewardDiscount) {
-            $cartRewardDiscount = $cartNetAmount;
-        }
-        $cartNetAmount = $cartNetAmount - $cartRewardDiscount;
         $frm = $cart->getCheckoutForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
@@ -377,7 +372,7 @@ class CartController extends LoggedUserController
         if (!$order->addItems($post['order_type'], $cart->getItems())) {
             MyUtility::dieJsonError($order->getError());
         }
-        $order->setRewardDiscount($cartRewardDiscount);
+        $order->setRewards(...$cart->getRewards());
         if (!$order->applyCoupon($cart->getCoupon())) {
             MyUtility::dieJsonError($order->getError());
         }

@@ -90,15 +90,14 @@ class RewardPoint extends MyAppModel
     /**
      * Used Rewards
      * 
-     * @param float $amount
+     * @param int $points
      * @return bool
      */
-    public function usedRewards(int $orderId, float $amount): bool
+    public function usedRewards(int $orderId, int $points): bool
     {
-        $rewards = static::convertToPoints($amount);
         $comment = Label::getLabel('LBL_USED_IN_ORDER_ID:_{orderid}');
         $comment = str_replace('{orderid}', Order::formatOrderId($orderId), $comment);
-        return $this->debit($this->userId, static::TYPE_POINTS_USED, $rewards, $comment);
+        return $this->debit($this->userId, static::TYPE_POINTS_USED, $points, $comment);
     }
 
     /**
@@ -237,17 +236,6 @@ class RewardPoint extends MyAppModel
             static::TYPE_POINTS_USED => Label::getLabel('REPNT_POINTS_USED'),
         ];
         return AppConstant::returArrValue($arr, $key);
-    }
-
-    /**
-     * Convert To Points
-     * 
-     * @param float $amount
-     * @return int $points
-     */
-    public static function convertToPoints(float $amount): int
-    {
-        return round($amount * FatApp::getConfig('CONF_REWARD_POINT_MULTIPLIER'), 2);
     }
 
     /**

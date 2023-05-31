@@ -35,7 +35,8 @@ class Order extends MyAppModel
 
     private $userId;
     private $orderId;
-    private $reward = 0;
+    private $rewardPoint = 0;
+    private $rewardValue = 0;
     private $coupon = [];
     private $lessons = [];
     private $subscrp = [];
@@ -312,7 +313,7 @@ class Order extends MyAppModel
             'order_item_count' => $this->getItemCount(),
             'order_payment_status' => AppConstant::UNPAID,
             'order_discount_value' => $this->getDiscount(),
-            'order_reward_value' => $this->getRewardDiscount(),
+            'order_reward_value' => $this->rewardValue,
             'order_pmethod_id' => FatUtility::int($pmethodId),
             'order_currency_code' => $currency['currency_code'],
             'order_currency_value' => $currency['currency_value'],
@@ -360,8 +361,7 @@ class Order extends MyAppModel
             return false;
         }
         $record = new RewardPoint($this->userId);
-        $discount = $this->getRewardDiscount();
-        if (!$record->usedRewards($this->orderId, $discount)) {
+        if (!$record->usedRewards($this->orderId, $this->rewardPoint)) {
             $db->rollbackTransaction();
             $this->error = $record->getError();
             return false;
@@ -809,9 +809,8 @@ class Order extends MyAppModel
      */
     public function getLessonRewardDiscount(): float
     {
-        $discount = $this->getRewardDiscount();
-        if (count($this->lessons) > 0 && $discount > 0) {
-            return FatUtility::float($discount / count($this->lessons));
+        if (count($this->lessons) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->lessons));
         }
         return 0;
     }
@@ -837,9 +836,8 @@ class Order extends MyAppModel
      */
     public function getSubRewardDiscount(): float
     {
-        $discount = $this->getRewardDiscount();
-        if (count($this->subscrp) > 0 && $discount > 0) {
-            return FatUtility::float($discount / count($this->subscrp['lessons']));
+        if (count($this->subscrp) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->subscrp['lessons']));
         }
         return 0;
     }
@@ -865,9 +863,8 @@ class Order extends MyAppModel
      */
     public function getClassRewardDiscount(): float
     {
-        $discount = $this->getRewardDiscount();
-        if (count($this->classes) > 0 && $discount > 0) {
-            return FatUtility::float($discount / count($this->classes));
+        if (count($this->classes) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->classes));
         }
         return 0;
     }
@@ -893,9 +890,8 @@ class Order extends MyAppModel
      */
     public function getPackageRewardDiscount(): float
     {
-        $discount = $this->getRewardDiscount();
-        if (count($this->packags) > 0 && $discount > 0) {
-            return FatUtility::float($discount / count($this->packags));
+        if (count($this->packags) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->packags));
         }
         return 0;
     }
@@ -921,9 +917,8 @@ class Order extends MyAppModel
      */
     public function getCourseRewardDiscount(): float
     {
-        $discount = $this->getRewardDiscount();
-        if (count($this->courses) > 0 && $discount > 0) {
-            return FatUtility::float($discount / count($this->courses));
+        if (count($this->courses) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->courses));
         }
         return 0;
     }
@@ -950,7 +945,7 @@ class Order extends MyAppModel
      */
     private function getNetAmount(): float
     {
-        return FatUtility::float($this->getTotal() - ($this->getDiscount() + $this->getRewardDiscount()));
+        return FatUtility::float($this->getTotal() - $this->getDiscount() - $this->rewardValue);
     }
 
     /**
@@ -1365,19 +1360,11 @@ class Order extends MyAppModel
      * 
      * @param float $reward
      */
-    public function setRewardDiscount(float $reward)
+    public function setRewards(int $point, float $value)
     {
-        $this->reward = MyUtility::float($reward);
+        $this->rewardPoint = $point;
+        $this->rewardValue = $value;
     }
 
-    /**
-     * Get Reward Discount
-     * 
-     * @return float
-     */
-    public function getRewardDiscount(): float
-    {
-        return MyUtility::float($this->reward ?? 0);
-    }
 
 }
