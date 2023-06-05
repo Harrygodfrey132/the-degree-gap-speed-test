@@ -94,7 +94,7 @@ if (count($arrListing)) {
                                 <ul>
                                     <?php if (0 < $data['fstat_comments'] || 1 == $data['fque_comments_allowed']) { ?>
                                         <li>
-                                            <a href="<?php echo MyUtility::makeUrl('Forum', 'view', [$data['fque_id']]); ?>#comments" class="article-actions__trigger" title="<?php echo Label::getLabel('LBL_ANSWERS'); ?>">
+                                            <a href="<?php echo MyUtility::makeUrl('Forum', 'view', [$data['fque_slug']]); ?>#comments" class="article-actions__trigger" title="<?php echo Label::getLabel('LBL_ANSWERS'); ?>">
                                                 <svg class="icon icon--chat">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/forum/sprite.svg#icon-chat"></use>
                                                 </svg>
