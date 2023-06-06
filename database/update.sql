@@ -139,6 +139,19 @@ ALTER TABLE `tbl_user_cart` CHANGE `cart_credit_discount` `cart_reward` TINYINT 
 ALTER TABLE `tbl_order_lessons` CHANGE `ordles_credit_discount` `ordles_reward_discount` DECIMAL(10,2) NULL DEFAULT '0.00';
 ALTER TABLE `tbl_order_classes` CHANGE `ordcls_credit_discount` `ordcls_reward_discount` DECIMAL(10,2) NULL DEFAULT '0.00';
 ALTER TABLE `tbl_order_packages` CHANGE `ordpkg_credit_discount` `ordpkg_reward_discount` DECIMAL(10,2) NOT NULL DEFAULT '0.00';
-INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_REFERRER_REGISTER_REWARDS', '100', ''), ('CONF_REFERENT_REGISTER_REWARDS', '100', '');
-INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_REFERRER_PURCHASE_REWARDS', '50', ''), ('CONF_REFERENT_PURCHASE_REWARDS', '50', '');
-INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_REWARD_POINT_MULTIPLIER', '10', '');
+
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_ENABLE_REFERRAL_REWARDS';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REFERENT_PURCHASE_REWARDS';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REFERENT_REGISTER_REWARDS';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REFERRER_PURCHASE_REWARDS';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REFERRER_REGISTER_REWARDS';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REWARD_POINT_MINIMUM_USE';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REWARD_POINT_MULTIPLIER';
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
+('CONF_ENABLE_REFERRAL_REWARDS', '1', 0),
+('CONF_REFERENT_PURCHASE_REWARDS', '50', 0),
+('CONF_REFERENT_REGISTER_REWARDS', '100', 0),
+('CONF_REFERRER_PURCHASE_REWARDS', '50', 0),
+('CONF_REFERRER_REGISTER_REWARDS', '100', 0),
+('CONF_REWARD_POINT_MINIMUM_USE', '10', 0),
+('CONF_REWARD_POINT_MULTIPLIER', '10', 0);

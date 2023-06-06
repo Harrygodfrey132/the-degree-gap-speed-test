@@ -100,10 +100,11 @@ class Configurations extends FatModel
     public static function getConfigurations(array $configs = []): array
     {
         $srch = new SearchBase(static::DB_TBL, 'conf');
-        $configs && $srch->addCondition('conf_name', 'IN', $configs);
+        if (count($configs) > 0) {
+            $srch->addCondition('conf_name', 'IN', $configs);
+        }
         $srch->addMultipleFields(['UPPER(conf_name) conf_name', 'conf_val']);
-        $rs = $srch->getResultSet();
-        return FatApp::getDb()->fetchAllAssoc($rs);
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
     /**

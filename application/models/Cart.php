@@ -405,8 +405,8 @@ class Cart extends FatModel
      */
     public function appliedReward(): int
     {
-        $rewardSettings = json_decode(FatApp::getConfig('CONF_REFERRAL_SETTINGS'), true);
-        if (User::getRewardBalance($this->userId) < $rewardSettings['minimum_use_limit']) {
+        $points = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
+        if (User::getRewardBalance($this->userId) < $points) {
             $this->reward = AppConstant::NO;
             $this->refresh();
         }

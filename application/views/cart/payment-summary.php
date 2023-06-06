@@ -15,10 +15,9 @@ $rewardField = $checkoutForm->getField('apply_reward');
 $rewardField->addFieldTagAttribute('id', 'apply_reward');
 $rewardField->addFieldTagAttribute('class', 'selection-tabs__input');
 $rewardField->addFieldTagAttribute('onclick', 'cart.applyRewards(this);');
-$steps = Cart::getSteps();
-$referalSettings = json_decode(FatApp::getConfig('CONF_REFERRAL_SETTINGS'), true);
-$minimumCreditUseLimit = $referalSettings['minimum_use_limit'];
+$minimumCreditUseLimit = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
 $disabled = $cartNetAmount == 0 ? 'disabled' : '';
+$steps = Cart::getSteps();
 ?>
 <div class="box box--checkout">
     <div class="box__head">
