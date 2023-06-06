@@ -61,17 +61,15 @@ class ConfigurationsController extends AdminBaseController
             $this->sets(['iconData' => (new Afile(Afile::TYPE_PWA_APP_ICON))->getFile()]);
         }
         if ($frmType == Configurations::FORM_REFERRAL_SETTINGS) {
-            if (!empty($record['CONF_REFERRAL_SETTINGS'])) {
-                $record = [
-                    'CONF_ENABLE_REFERRAL_REWARDS' => $record['CONF_ENABLE_REFERRAL_REWARDS'],
-                    'CONF_REWARD_POINT_MULTIPLIER' => $record['CONF_REWARD_POINT_MULTIPLIER'],
-                    'CONF_REWARD_POINT_MINIMUM_USE' => $record['CONF_REWARD_POINT_MINIMUM_USE'],
-                    'CONF_REFERRER_REGISTER_REWARDS' => $record['CONF_REFERRER_REGISTER_REWARDS'],
-                    'CONF_REFERENT_REGISTER_REWARDS' => $record['CONF_REFERENT_REGISTER_REWARDS'],
-                    'CONF_REFERRER_PURCHASE_REWARDS' => $record['CONF_REFERRER_PURCHASE_REWARDS'],
-                    'CONF_REFERENT_PURCHASE_REWARDS' => $record['CONF_REFERENT_PURCHASE_REWARDS'],
-                ];
-            }
+            $record = [
+                'CONF_ENABLE_REFERRAL_REWARDS' => $record['CONF_ENABLE_REFERRAL_REWARDS'],
+                'CONF_REWARD_POINT_MULTIPLIER' => $record['CONF_REWARD_POINT_MULTIPLIER'],
+                'CONF_REWARD_POINT_MINIMUM_USE' => $record['CONF_REWARD_POINT_MINIMUM_USE'],
+                'CONF_REFERRER_REGISTER_REWARDS' => $record['CONF_REFERRER_REGISTER_REWARDS'],
+                'CONF_REFERENT_REGISTER_REWARDS' => $record['CONF_REFERENT_REGISTER_REWARDS'],
+                'CONF_REFERRER_PURCHASE_REWARDS' => $record['CONF_REFERRER_PURCHASE_REWARDS'],
+                'CONF_REFERENT_PURCHASE_REWARDS' => $record['CONF_REFERENT_PURCHASE_REWARDS'],
+            ];
         }
         $frm = $this->getForm($frmType);
         $frm->fill($record);

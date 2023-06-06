@@ -155,3 +155,4 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 ('CONF_REFERRER_REGISTER_REWARDS', '100', 0),
 ('CONF_REWARD_POINT_MINIMUM_USE', '10', 0),
 ('CONF_REWARD_POINT_MULTIPLIER', '10', 0);
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REFERRAL_SETTINGS'; 
