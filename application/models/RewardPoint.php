@@ -250,6 +250,17 @@ class RewardPoint extends MyAppModel
     }
 
     /**
+     * Convert To Points
+     * 
+     * @param float $amount
+     * @return int $points
+     */
+    public static function convertToPoints(float $amount): int
+    {
+        return floor($amount * FatApp::getConfig('CONF_REWARD_POINT_MULTIPLIER'));
+    }
+
+    /**
      * Get Refer Code
      * 
      * @param int $userId

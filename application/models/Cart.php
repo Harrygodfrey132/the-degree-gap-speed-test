@@ -439,7 +439,8 @@ class Cart extends FatModel
         if (empty($this->reward)) {
             return 0;
         }
-        return User::getRewardBalance($this->userId);
+        $discount = $this->getRewardDiscount();
+        return RewardPoint::convertToPoints($discount);
     }
 
     /**
@@ -744,9 +745,12 @@ class Cart extends FatModel
         $orderType = $frm->addSelectBox(Label::getLabel('LBL_ORDER_TYPE'), 'order_type', Order::getTypeArr(), '', [], Label::getLabel('LBL_SELECT'));
         $orderType->requirements()->setRequired(true);
         $orderType->requirements()->setIntPositive();
-        $pmethod = $frm->addSelectBox(Label::getLabel('LBL_PAYMENT_METHOD'), 'order_pmethod_id', $payins, array_key_first($payins), [], Label::getLabel('LBL_SELECT'));
-        $pmethod->requirements()->setRequired(true);
-        $pmethod->requirements()->setIntPositive();
+        $selected = $this->getNetAmount() > 0 ? array_key_first($payins) : '';
+        $pmethod = $frm->addSelectBox(Label::getLabel('LBL_PAYMENT_METHOD'), 'order_pmethod_id', $payins, $selected, [], Label::getLabel('LBL_SELECT'));
+        if ($this->getNetAmount() > 0) {
+            $pmethod->requirements()->setRequired(true);
+            $pmethod->requirements()->setIntPositive();
+        }
         $frm->addTextBox(Label::getLabel('LBL_COUPON_CODE'), 'coupon_code');
         $fld = $frm->addTextBox(Label::getLabel('LBL_ADD_&_PAY'), 'add_and_pay', '');
         $fld->requirements()->setIntPositive();

@@ -323,7 +323,7 @@ class CartController extends LoggedUserController
             'apply_reward' => $cart->appliedReward()
         ];
         $pmethodId = FatApp::getPostedData('order_pmethod_id', FatUtility::VAR_STRING, '');
-        if (!empty($pmethodId)) {
+        if (!empty($pmethodId) && $cart->getNetAmount() > 0) {
             $checkoutFormData['order_pmethod_id'] = $pmethodId;
         }
         $checkoutForm = $cart->getCheckoutForm();
@@ -378,7 +378,7 @@ class CartController extends LoggedUserController
         }
         $pmethodId = FatApp::getPostedData('order_pmethod_id', FatUtility::VAR_INT, 0);
         $pmethod = PaymentMethod::getAttributesById($pmethodId);
-        if ($cart->getTotal() > 0 && (empty($pmethod) || empty($pmethod['pmethod_active']))) {
+        if ($cart->getNetAmount() > 0 && (empty($pmethod) || empty($pmethod['pmethod_active']))) {
             MyUtility::dieJsonError(Label::getLabel('LBL_PAYMENT_METHOD_NOT_AVAILABLE'));
         }
         if (!$order->placeOrder($post['order_type'], $pmethodId, $post['add_and_pay'])) {
@@ -403,7 +403,7 @@ class CartController extends LoggedUserController
             'order_id' => $orderId,
             'redirectUrl' => $redirectUrl,
             'view_order_id' => $viewOrderId,
-            'msg' => Label::getLabel('MSG_REDIRECTING_TO_PAYMENT_GATEWAY'),
+            'msg' => Label::getLabel('MSG_PLEASE_WAIT_FOR_A_WHILE'),
         ]);
     }
 
