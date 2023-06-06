@@ -106,6 +106,7 @@ class ReferController extends DashboardController
     private function getSearchForm()
     {
         $frm = new Form('frmRewardPointSearch');
+        $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'repnt_comment', '', ['placeholder' => Label::getLabel('LBL_KEYWORD')], Label::getLabel('LBL_Keyword'));
         $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'repnt_type', RewardPoint::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();

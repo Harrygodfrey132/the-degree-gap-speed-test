@@ -41,7 +41,10 @@ class RewardPointSearch extends SearchBased
      */
     public function applySearchConditions(array $post): void
     {
-        if (($post['repnt_type'] ?? '') !== '') {
+        if (!empty($post['repnt_comment'])) {
+            $this->addCondition('repnt.repnt_comment', 'LIKE', '%' . $post['repnt_comment'] . '%');
+        }
+        if (!empty($post['repnt_type'])) {
             $this->addCondition('repnt.repnt_type', '=', $post['repnt_type']);
         }
     }
