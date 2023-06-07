@@ -98,20 +98,23 @@ $steps = Cart::getSteps();
                     <div class="payment-summary">
                         <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit) { ?>
                             <div class="payment__row">
-                                <label>
+                                <label class="checkbox">
                                     <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?>/>
+                                    <i class="input-helper"></i>
                                     <?php
                                     $rewardBalanceValue = MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance));
                                     $rewardBalanceLabel = Label::getLabel('LBL_REWARD_BALANCE_{rewards}_({balance})');
                                     ?>
+                                    
                                     <b><?php echo str_replace(['{rewards}', '{balance}'], [$rewardBalance, $rewardBalanceValue], $rewardBalanceLabel); ?></b>
                                 </label>
                             </div>
                         <?php } ?>
                         <?php if ($walletBalance > 0 && $walletBalance < $cartNetAmount) { ?>
                             <div class="payment__row">
-                                <label class="payment-method-js">
+                                <label class="checkbox payment-method-js">
                                     <input type="checkbox" name="add_and_pay" value="1" <?php echo ($addAndPay == 1) ? 'checked="checked"' : ''; ?> onclick="cart.selectWallet(this.checked)" />
+                                    <i class="input-helper"></i>
                                     <b><?php echo str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')); ?></b>
                                 </label>
                             </div>
