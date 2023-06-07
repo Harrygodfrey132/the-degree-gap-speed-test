@@ -59,7 +59,7 @@ foreach ($orders as $row) {
                 $td->appendElement('plaintext', [], Order::getStatusArr($row[$key]), true);
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], FatDate::format($row[$key], true), true);

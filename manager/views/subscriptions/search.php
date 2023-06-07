@@ -9,7 +9,7 @@ $arr_flds = [
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
-    'order_reward_value' => Label::getLabel('LBL_REWARD_DISCOUNT'),
+    'order_reward_value' => Label::getLabel('LBL_REWARDS'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
@@ -21,7 +21,7 @@ foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
 }
 $statuses = Subscription::getStatuses();
-$paymentMethod[null] = Label::getLabel('LBL_N/A');
+$paymentMethod[null] = Label::getLabel('LBL_NA');
 foreach ($subscriptions as $row) {
     $tr = $tbl->appendElement('tr');
     foreach ($arr_flds as $key => $val) {
@@ -60,7 +60,7 @@ foreach ($subscriptions as $row) {
                 $td->appendElement('plaintext', [], $status, true);
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);

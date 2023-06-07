@@ -19,6 +19,7 @@ class ExportClasses extends Export
             'grpcls_tlang_id' => Label::getLabel('LBL_LANGUAGE'),
             'ordcls_amount' => Label::getLabel('LBL_TOTAL'),
             'ordcls_discount' => Label::getLabel('LBL_DISCOUNT'),
+            'ordcls_reward_discount' => Label::getLabel('LBL_REWARDS'),
             'ordcls_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
@@ -28,9 +29,10 @@ class ExportClasses extends Export
         return [
             'CONCAT(learner.user_first_name, " ", learner.user_last_name) AS learner_name',
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
-            'ordcls_amount', 'ordcls_discount', 'ordcls_amount - ordcls_discount AS ordcls_net_amount',
-            'order_id', 'ordcls_id', 'grpcls_tlang_id', 'order_payment_status', 'ordcls_status',
-            'order_pmethod_id', 'order_addedon'
+            '(ordcls_amount - ordcls_discount - ordcls_reward_discount) AS ordcls_net_amount',
+            'ordcls_amount', 'ordcls_discount', 'order_id', 'ordcls_id', 'grpcls_tlang_id',
+            'order_payment_status', 'ordcls_status', 'order_pmethod_id', 'order_addedon',
+            'ordcls_reward_discount'
         ];
     }
 
@@ -49,6 +51,7 @@ class ExportClasses extends Export
                 'grpcls_tlang_id' => $tlangs[$row['grpcls_tlang_id']] ?? 'NA',
                 'ordcls_amount' => MyUtility::formatMoney($row['ordcls_amount']),
                 'ordcls_discount' => MyUtility::formatMoney($row['ordcls_discount']),
+                'ordcls_reward_discount' => MyUtility::formatMoney($row['ordcls_reward_discount']),
                 'ordcls_net_amount' => MyUtility::formatMoney($row['ordcls_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',

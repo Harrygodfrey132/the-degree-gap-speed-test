@@ -282,7 +282,7 @@ class TeacherRequestsController extends AdminBaseController
      */
     private function sendStatusUpdateEmail(int $langId, array $data): bool
     {
-        $comments = Label::getLabel('LBL_N/A', $langId);
+        $comments = Label::getLabel('LBL_NA', $langId);
         if (!empty($data['tereq_comments'])) {
             $comments = $data['tereq_comments'];
         }

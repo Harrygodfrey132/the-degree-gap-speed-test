@@ -204,7 +204,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                                     <label class="field_label">
                                         <?php echo Label::getLabel('LBL_REFUND'); ?>
                                     </label>
-                                    : <strong><?php echo ($order['ordcls_refund'] > 0) ? MyUtility::formatMoney($order['ordcls_refund']) : Label::getLabel('LBL_N/A'); ?></strong>
+                                    : <strong><?php echo ($order['ordcls_refund'] > 0) ? MyUtility::formatMoney($order['ordcls_refund']) : Label::getLabel('LBL_NA'); ?></strong>
                                 </div>
                             </div>
                         </div>
@@ -233,7 +233,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                                         if (!empty($order['ordcls_ended_by'])) {
                                             echo ($order['ordcls_ended_by'] == User::TEACHER) ? $order['teacher_first_name'] . ' ' . $order['teacher_last_name'] : $order['learner_first_name'] . ' ' . $order['learner_last_name'];
                                         } else {
-                                            echo Label::getLabel('LBL_N/A');
+                                            echo Label::getLabel('LBL_NA');
                                         };
                                         ?>
                                     </strong>

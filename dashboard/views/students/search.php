@@ -19,7 +19,7 @@ if (count($students) == 0) {
         <?php
         $offerPriceLabel = Label::getLabel('LBL_{percentages}%_OFF_ON_{duration}_MINUTES_SESSION');
         $packageOfferLabel = Label::getLabel('LBL_{percentages}%_OFF');
-        $naLabel = Label::getLabel('LBL_N/A');
+        $naLabel = Label::getLabel('LBL_NA');
         foreach ($students as $student) {
         ?>
             <tr>

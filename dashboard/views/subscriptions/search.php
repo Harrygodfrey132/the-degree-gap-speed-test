@@ -17,7 +17,7 @@ if (count($subscriptions) == 0) {
             <th><?php echo $actionLabel = Label::getLabel('LBL_ACTIONS'); ?></th>
         </tr>
         <?php
-        $naLabel = Label::getLabel('LBL_N/A');
+        $naLabel = Label::getLabel('LBL_NA');
         $statuses = Subscription::getStatuses();
         foreach ($subscriptions as $subscription) {
             ?>

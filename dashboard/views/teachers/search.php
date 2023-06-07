@@ -19,7 +19,7 @@ if (count($teachers) == 0) {
         <?php
         $offerPriceLabel = Label::getLabel('LBL_{percentages}%_OFF_ON_{duration}_MINUTES_SESSION');
         $packageOfferLabel = Label::getLabel('LBL_{percentages}%');
-        $naLabel = Label::getLabel('LBL_N/A');
+        $naLabel = Label::getLabel('LBL_NA');
         foreach ($teachers as $teacher) {
             $profileLink = MyUtility::makeUrl('Teachers', 'view', [$teacher['teacher_username']], CONF_WEBROOT_FRONTEND);
         ?>

@@ -19,6 +19,7 @@ class ExportLessons extends Export
             'ordles_tlang_id' => Label::getLabel('LBL_LANGUAGE'),
             'ordles_amount' => Label::getLabel('LBL_TOTAL'),
             'ordles_discount' => Label::getLabel('LBL_DISCOUNT'),
+            'ordles_reward_discount' => Label::getLabel('LBL_REWARDS'),
             'ordles_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
@@ -28,8 +29,9 @@ class ExportLessons extends Export
         return [
             'CONCAT(learner.user_first_name, " ", learner.user_last_name) AS learner_name',
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
-            'ordles_amount', 'ordles_discount', 'ordles_amount - ordles_discount AS ordles_net_amount',
-            'order_id', 'ordles_id', 'ordles_tlang_id', 'order_payment_status', 'ordles_status',
+            '(ordles_amount - ordles_discount - ordles_reward_discount) AS ordles_net_amount',
+            'ordles_amount', 'ordles_discount', 'ordles_reward_discount', 'order_id',
+            'ordles_id', 'ordles_tlang_id', 'order_payment_status', 'ordles_status',
             'order_pmethod_id', 'order_addedon'
         ];
     }
@@ -49,6 +51,7 @@ class ExportLessons extends Export
                 'ordles_tlang_id' => $tlangs[$row['ordles_tlang_id']] ?? 'NA',
                 'ordles_amount' => MyUtility::formatMoney($row['ordles_amount']),
                 'ordles_discount' => MyUtility::formatMoney($row['ordles_discount']),
+                'ordles_reward_discount' => MyUtility::formatMoney($row['ordles_reward_discount']),
                 'ordles_net_amount' => MyUtility::formatMoney($row['ordles_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',

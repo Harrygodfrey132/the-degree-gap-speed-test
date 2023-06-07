@@ -35,7 +35,7 @@ foreach ($gdprRequests as $sn => $row) {
             case 'gdpreq_updated_on':
                 $text = MyDate::formatDate($row[$key]);
                 if ($row['gdpreq_status'] == GdprRequest::STATUS_PENDING) {
-                    $text = Label::getLabel('LBL_N/A');
+                    $text = Label::getLabel('LBL_NA');
                 }
                 $td->appendElement('plaintext', [], $text, true);
                 break;

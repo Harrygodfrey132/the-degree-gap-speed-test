@@ -9,6 +9,7 @@ $arr_flds = [
     'course_title' => Label::getLabel('LBL_TITLE'),
     'ordcrs_amount' => Label::getLabel('LBL_TOTAL'),
     'ordcrs_discount' => Label::getLabel('LBL_DISCOUNT'),
+    'order_reward_value' => Label::getLabel('LBL_REWARDS'),
     'ordcrs_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
@@ -36,7 +37,7 @@ foreach ($arrListing as $row) {
 
                 $innerLiEdit = $innerUl->appendElement('li');
                 $innerLiEdit->appendElement('a', ['href' => MyUtility::makeUrl('Orders', 'view', [$row['order_id']]), 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW')], Label::getLabel('LBL_VIEW'), true);
-                
+
                 break;
             case 'order_id':
                 $td->appendElement('plaintext', [], Order::formatOrderId(FatUtility::int($row[$key])), true);
@@ -52,6 +53,7 @@ foreach ($arrListing as $row) {
                 break;
             case 'ordcrs_amount':
             case 'ordcrs_discount':
+            case 'order_reward_value':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'ordcrs_net_amount':
@@ -62,7 +64,7 @@ foreach ($arrListing as $row) {
                 $td->appendElement('plaintext', [], Order::getPaymentArr($row[$key]), true);
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], isset($paymentMethod[$row[$key]]) ? $paymentMethod[$row[$key]] : Label::getLabel('LBL_N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);

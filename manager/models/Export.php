@@ -63,6 +63,7 @@ abstract class Export extends MyAppModel
     const COURSE_LANGUAGES = 'CourseLanguages';
     const CATEGORIES = 'Categories';
     const COURSES = 'Courses';
+    const COURSE_ORDERS = 'CourseOrders';
     const COURSE_REQUESTS = 'CourseRequests';
     const COURSE_REFUND_REQUESTS = 'CourseRefundRequests';
 
@@ -127,6 +128,7 @@ abstract class Export extends MyAppModel
             static::COURSE_LANGUAGES => Label::getLabel('EXP_COURSE_LANGUAGES'),
             static::CATEGORIES => Label::getLabel('EXP_CATEGORIES'),
             static::COURSES => Label::getLabel('EXP_COURSES'),
+            static::COURSE_ORDERS => Label::getLabel('EXP_COURSE_ORDERS'),
             static::COURSE_REQUESTS => Label::getLabel('EXP_COURSE_REQUESTS'),
             static::COURSE_REFUND_REQUESTS => Label::getLabel('EXP_COURSE_REFUND_REQUESTS'),
         ];

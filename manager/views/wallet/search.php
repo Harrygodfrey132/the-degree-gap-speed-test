@@ -43,7 +43,7 @@ foreach ($orders as $row) {
                 $td->appendElement('span', [], Order::getPaymentArr($row[$key]));
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

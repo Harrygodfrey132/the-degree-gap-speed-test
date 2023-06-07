@@ -181,7 +181,7 @@ class ClassSearch extends YocoachSearch
             $row['canCancelTill'] = strtotime(' - ' . $durtaion . ' hours', $row['grpcls_starttime_unix']);
             $row['repiss_id'] = $classIssues[$recordId] ?? 0;
             $status = ($this->userType == User::TEACHER) ? $row['grpcls_status'] : $row['ordcls_status'];
-            $row['statusText'] = $statuses[$status] ?? Label::getLabel('LBL_N/A');
+            $row['statusText'] = $statuses[$status] ?? Label::getLabel('LBL_NA');
             $row['class_time_info'] = '';
             if ($row['grpcls_currenttime_unix'] > $row['grpcls_endtime_unix']) {
                 $row['class_time_info'] = $passedLabel;

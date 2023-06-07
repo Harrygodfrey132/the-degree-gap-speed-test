@@ -19,6 +19,7 @@ class ExportPackages extends Export
             'grpcls_tlang_id' => Label::getLabel('LBL_LANGUAGE'),
             'ordpkg_amount' => Label::getLabel('LBL_TOTAL'),
             'ordpkg_discount' => Label::getLabel('LBL_DISCOUNT'),
+            'ordpkg_reward_discount' => Label::getLabel('LBL_REWARDS'),
             'ordpkg_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
@@ -28,9 +29,9 @@ class ExportPackages extends Export
         return [
             'CONCAT(learner.user_first_name, " ", learner.user_last_name) AS learner_name',
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
-            'ordpkg_amount', 'ordpkg_discount', 'ordpkg_amount - ordpkg_discount AS ordpkg_net_amount',
-            'order_id', 'ordpkg_id', 'grpcls_tlang_id', 'order_payment_status', 'ordpkg_status',
-            'order_pmethod_id', 'order_addedon'
+            '(ordpkg_amount - ordpkg_discount - ordpkg_reward_discount) AS ordpkg_net_amount',
+            'ordpkg_amount', 'ordpkg_discount', 'order_id', 'ordpkg_id', 'grpcls_tlang_id',
+            'order_payment_status', 'ordpkg_status', 'order_pmethod_id', 'order_addedon', 'ordpkg_reward_discount'
         ];
     }
 
@@ -49,6 +50,7 @@ class ExportPackages extends Export
                 'grpcls_tlang_id' => $tlangs[$row['grpcls_tlang_id']] ?? 'NA',
                 'ordpkg_amount' => MyUtility::formatMoney($row['ordpkg_amount']),
                 'ordpkg_discount' => MyUtility::formatMoney($row['ordpkg_discount']),
+                'ordpkg_reward_discount' => MyUtility::formatMoney($row['ordpkg_reward_discount']),
                 'ordpkg_net_amount' => MyUtility::formatMoney($row['ordpkg_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',

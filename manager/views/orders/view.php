@@ -23,7 +23,7 @@ switch ($order['order_type']) {
         $oderTypeLabel = 'LBL_GIFT_CARD_DETAILS';
         break;
 }
-$payins[0] = Label::getLabel('LBL_N/A');
+$payins[0] = Label::getLabel('LBL_NA');
 ?>
 <script>
     var order_id = '<?php echo $order["order_id"] ?>';

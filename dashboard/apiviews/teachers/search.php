@@ -1,7 +1,7 @@
 <?php
 
 $offerPriceLabel = Label::getLabel('LBL_{percentages}%_OFF_ON_{duration}_MINUTES_SESSION');
-$naLabel = Label::getLabel('LBL_N/A');
+$naLabel = Label::getLabel('LBL_NA');
 $packageOfferLabel = Label::getLabel('LBL_{percentages}%');
 foreach ($teachers as &$teacher) {
     $teacher['teacher_country_name'] = $countries[$teacher['teacher_country_id']]['name'] ?? '';

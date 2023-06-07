@@ -20,6 +20,7 @@ class ExportSubscriptions extends Export
             'teacher_name' => Label::getLabel('LBL_TEACHER'),
             'order_total_amount' => Label::getLabel('LBL_AMOUNT'),
             'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
+            'order_reward_value' => Label::getLabel('LBL_REWARDS'),
             'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'ordsub_status' => Label::getLabel('LBL_STATUS'),
@@ -30,7 +31,7 @@ class ExportSubscriptions extends Export
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
             'ordsub_id', 'ordsub_startdate', 'ordsub_enddate', 'order_discount_value',
             'order_id', 'order_total_amount', 'order_net_amount', 'ordsub_status',
-            'order_payment_status', 'order_addedon'
+            'order_reward_value', 'order_payment_status', 'order_addedon'
         ];
     }
 
@@ -48,6 +49,7 @@ class ExportSubscriptions extends Export
                 'teacher_name' => $row['teacher_name'],
                 'order_total_amount' => MyUtility::formatMoney($row['order_total_amount']),
                 'order_discount_value' => MyUtility::formatMoney($row['order_discount_value']),
+                'order_reward_value' => MyUtility::formatMoney($row['order_reward_value']),
                 'order_net_amount' => MyUtility::formatMoney($row['order_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'ordsub_status' => Subscription::getStatuses($row['ordsub_status']),

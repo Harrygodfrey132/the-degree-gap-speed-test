@@ -924,7 +924,7 @@ class Lesson extends MyAppModel
             '{lesson_start_time}' => MyDate::showTime($lesson['ordles_lesson_starttime']),
             '{lesson_end_time}' => MyDate::showTime($lesson['ordles_lesson_endtime']),
             '{action}' => Label::getLabel('LBL_SCHEDULED'),
-            '{learner_comment}' => Label::getLabel('LBL_N/A'),
+            '{learner_comment}' => Label::getLabel('LBL_NA'),
         ];
         $mail = new FatMailer($lesson['teacher_lang_id'], 'learner_schedule_email');
         $mail->setVariables($vars);

@@ -43,16 +43,16 @@ class CourseOrdersController extends AdminBaseController
         if (!$post = $form->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
-
         $srch = new OrderCourseSearch($this->siteLangId, 0, User::SUPPORT);
         $srch->addSearchListingFields();
         $srch->applySearchConditions($post);
         $srch->setPageSize($post['pagesize']);
-        $srch->setPageNumber($post['page']);
+        $srch->setPageNumber($post['page'] ?? 1);
         $srch->addOrder('ordcrs_id', 'DESC');
-        
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $data = FatApp::getDb()->fetchAll($srch->getResultSet());
-
         $this->sets([
             'arrListing' => $data,
             'page' => $post['page'],
@@ -73,8 +73,7 @@ class CourseOrdersController extends AdminBaseController
     private function getSearchForm(): Form
     {
         $orderStatuses = OrderCourse::getStatuses();
-        
-        $frm = new Form('frmSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_COURSE_TITLE,_TEACHER,_LEARNER,_ORDER_ID')]);
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'ordcrs_status', $orderStatuses, '', [], Label::getLabel('LBL_SELECT'));
@@ -82,9 +81,9 @@ class CourseOrdersController extends AdminBaseController
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'order_addedon_till', '', ['readonly' => 'readonly']);
         $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
         $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
-
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $btnSubmit->attachField($frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear')));
         return $frm;
     }
+
 }

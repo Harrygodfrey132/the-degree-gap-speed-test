@@ -18,16 +18,17 @@ class ExportOrders extends Export
             'order_item_count' => Label::getLabel('LBL_ITEMS'),
             'order_total_amount' => Label::getLabel('LBL_TOTAL'),
             'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
+            'order_reward_value' => Label::getLabel('LBL_REWARDS'),
             'order_net_amount' => Label::getLabel('LBL_NET_AMOUNT'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
             'order_addedon' => Label::getLabel('LBL_DATETIME'),
         ];
         return [
-            'orders.order_id', 'CONCAT(learner.user_first_name," ", learner.user_last_name) AS user_full_name',
-            'orders.order_type', 'orders.order_item_count', 'orders.order_total_amount', 'orders.order_discount_value',
-            '(orders.order_total_amount - orders.order_discount_value) as order_net_amount',
-            'orders.order_payment_status', 'orders.order_pmethod_id', 'orders.order_addedon',
+            'CONCAT(learner.user_first_name," ", learner.user_last_name) AS user_full_name',
+            'orders.order_id', 'orders.order_type', 'orders.order_item_count', 'orders.order_addedon',
+            'orders.order_total_amount', 'orders.order_discount_value', 'orders.order_reward_value',
+            'orders.order_net_amount', 'orders.order_payment_status', 'orders.order_pmethod_id'
         ];
     }
 
@@ -44,6 +45,7 @@ class ExportOrders extends Export
                 'order_item_count' => $row['order_item_count'],
                 'order_total_amount' => MyUtility::formatMoney($row['order_total_amount']),
                 'order_discount_value' => MyUtility::formatMoney($row['order_discount_value']),
+                'order_reward_value' => MyUtility::formatMoney($row['order_reward_value']),
                 'order_net_amount' => MyUtility::formatMoney($row['order_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_pmethod_id' => $pmethods[$row['order_pmethod_id']] ?? 'NA',
