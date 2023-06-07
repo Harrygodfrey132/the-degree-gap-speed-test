@@ -198,7 +198,7 @@ class ClassSearch extends YocoachSearch
             $row['canPlaback'] = $this->canPlayback($row);
             $row['canEdit'] = $this->canEdit($row);
             $row['showTimer'] = $this->showStartTimer($row);
-            $row['canMessage'] =  $this->canMessage($row);
+            $row['canMessage'] = $this->canMessage($row);
             if ($single) {
                 $row['canEnd'] = $this->canEnd($row);
                 $row['grpcls_endtime_remaining_unix'] = $row['grpcls_endtime_unix'] - $currentTimeUnix;
@@ -267,14 +267,14 @@ class ClassSearch extends YocoachSearch
     private function canMessage(array $class): bool
     {
         if (
-            !(new Thread(0))->groupThreadExist($class['grpcls_id']) ||
-            ($this->userType == User::LEARNER && ($class['ordcls_status'] == OrderClass::CANCELLED))
+                !(new Thread(0))->groupThreadExist($class['grpcls_id']) ||
+                ($this->userType == User::LEARNER && ($class['ordcls_status'] == OrderClass::CANCELLED))
         ) {
             return false;
         }
         return true;
     }
-    
+
     /**
      * Can Report Class
      * 
@@ -451,9 +451,10 @@ class ClassSearch extends YocoachSearch
      * Get Search Form
      * 
      * @param int $usertype
+     * @param bool $calendarView
      * @return Form
      */
-    public static function getSearchForm(int $usertype, $forCalendarView = false): Form
+    public static function getSearchForm(int $usertype, bool $calendarView = false): Form
     {
         $frm = new Form('frmClassSearch');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
@@ -470,7 +471,7 @@ class ClassSearch extends YocoachSearch
             $status = ['-1' => Label::getLabel('LBL_ALL_CLASSSES')] + OrderClass::getStatuses();
             $frm->addRadioButtons(Label::getLabel('LBL_STATUS'), 'ordcls_status', $status, GroupClass::SCHEDULED);
         }
-        if ($forCalendarView) {
+        if ($calendarView) {
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');
         }

@@ -1115,8 +1115,8 @@ class Order extends MyAppModel
         $src->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'orders.order_id = couhis.couhis_order_id', 'couhis');
         $src->joinTable(User::DB_TBL, 'INNER JOIN', 'user.user_id = orders.order_user_id', 'user');
         $src->addMultipleFields([
-            'order_status', 'order_id', 'order_status',
-            'order_user_id', 'order_type', 'couhis_id', 'couhis_coupon_id',
+            'order_status', 'order_id', 'order_status', 'order_user_id',
+            'order_user_id', 'order_type', 'couhis_id', 'couhis_coupon_id', 'order_reward_value',
             'user.user_first_name', 'user.user_last_name', 'user_email', 'user_lang_id'
         ]);
         $src->addCondition('order_id', '=', $this->orderId);
@@ -1337,6 +1337,13 @@ class Order extends MyAppModel
             $this->error = $db->getError();
             return false;
         }
+        $record = new RewardPoint($order['order_user_id']);
+        $rewardPoints = RewardPoint::convertToPoints($order['order_reward_value']);
+        if (!$record->refundRewards($order['order_id'], $rewardPoints)) {
+            $db->rollbackTransaction();
+            $this->error = $record->getError();
+            return false;
+        }
         if ($notify == false) {
             $db->commitTransaction();
             return true;
@@ -1365,6 +1372,5 @@ class Order extends MyAppModel
         $this->rewardPoint = $point;
         $this->rewardValue = $value;
     }
-
 
 }

@@ -29,9 +29,9 @@ class CourseRatingReview extends MyAppModel
      */
     public function __construct(int $teacherId = 0, int $userId = 0, int $id = 0)
     {
-        parent::__construct(static::DB_TBL, 'ratrev_id', $id);
         $this->userId = $userId;
         $this->teacherId = $teacherId;
+        parent::__construct(static::DB_TBL, 'ratrev_id', $id);
     }
 
     /**
@@ -205,4 +205,5 @@ class CourseRatingReview extends MyAppModel
         }
         return $rating;
     }
+
 }

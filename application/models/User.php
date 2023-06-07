@@ -489,7 +489,7 @@ class User extends MyAppModel
     }
 
     /**
-     * Get Favourites
+     * Get Favorites
      * 
      * @param array $filter
      * @param int $langId
@@ -504,8 +504,7 @@ class User extends MyAppModel
         $srch->joinTable(TeachLanguage::DB_TBL, 'LEFT JOIN', 'tlang_id = utsl.utlang_tlang_id');
         $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang_tlang_id = utsl.utlang_tlang_id AND tlanglang_lang_id = ' . $langId, 'sl_lang');
         $srch->addMultipleFields([
-            'utsl.utlang_user_id',
-            'GROUP_CONCAT(DISTINCT IFNULL(tlang_name, tlang_identifier)) as teacherTeachLanguageName',
+            'utsl.utlang_user_id', 'GROUP_CONCAT(DISTINCT IFNULL(tlang_name, tlang_identifier)) as teacherTeachLanguageName',
             'uft_teacher_id', 'file_id', 'user_username', 'user_first_name', 'user_last_name', 'user_country_id'
         ]);
 
@@ -686,7 +685,16 @@ class User extends MyAppModel
         $data = [];
         foreach ($teachers as $teacherId => $teacher) {
             $data[$teacherId] = true;
-            if (empty($teacher['user_username']) || $teacher['user_country_id'] <= AppConstant::NO || $teacher['user_active'] == AppConstant::INACTIVE || $teacher['testat_teachlang'] == AppConstant::INACTIVE || $teacher['testat_speaklang'] == AppConstant::INACTIVE || $teacher['testat_preference'] == AppConstant::INACTIVE || $teacher['testat_availability'] == AppConstant::INACTIVE || $teacher['testat_qualification'] == AppConstant::INACTIVE) {
+            if (
+                    empty($teacher['user_username']) ||
+                    $teacher['user_country_id'] <= AppConstant::NO ||
+                    $teacher['user_active'] == AppConstant::INACTIVE ||
+                    $teacher['testat_teachlang'] == AppConstant::INACTIVE ||
+                    $teacher['testat_speaklang'] == AppConstant::INACTIVE ||
+                    $teacher['testat_preference'] == AppConstant::INACTIVE ||
+                    $teacher['testat_availability'] == AppConstant::INACTIVE ||
+                    $teacher['testat_qualification'] == AppConstant::INACTIVE
+            ) {
                 $data[$teacherId] = false;
             }
         }

@@ -95,9 +95,22 @@ class RewardPoint extends MyAppModel
      */
     public function usedRewards(int $orderId, int $points): bool
     {
-        $comment = Label::getLabel('LBL_USED_IN_ORDER_ID:_{orderid}');
+        $comment = Label::getLabel('LBL_USED_FOR_ORDER_ID:_{orderid}');
         $comment = str_replace('{orderid}', Order::formatOrderId($orderId), $comment);
         return $this->debit($this->userId, static::TYPE_POINTS_USED, $points, $comment);
+    }
+    
+    /**
+     * Refund Rewards
+     * 
+     * @param int $points
+     * @return bool
+     */
+    public function refundRewards(int $orderId, int $points): bool
+    {
+        $comment = Label::getLabel('LBL_REFUND_FOR_ORDER_ID:_{orderid}');
+        $comment = str_replace('{orderid}', Order::formatOrderId($orderId), $comment);
+        return $this->credit($this->userId, static::TYPE_POINTS_USED, $points, $comment);
     }
 
     /**

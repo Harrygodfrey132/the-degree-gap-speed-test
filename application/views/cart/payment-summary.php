@@ -115,7 +115,7 @@ $steps = Cart::getSteps();
                                 <label class="checkbox payment-method-js">
                                     <input type="checkbox" name="add_and_pay" value="1" <?php echo ($addAndPay == 1) ? 'checked="checked"' : ''; ?> onclick="cart.selectWallet(this.checked)" />
                                     <i class="input-helper"></i>
-                                    <b><?php echo str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')); ?></b>
+                                    <b><?php echo str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_USE_WALLET_BALANCE_({remaining})')); ?></b>
                                 </label>
                             </div>
                         <?php } ?>

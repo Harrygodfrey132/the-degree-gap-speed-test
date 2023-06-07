@@ -8,9 +8,9 @@ if (count($records) == 0) {
 $arrFields = [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'repnt_label' => Label::getLabel('LBL_Type'),
-    'repnt_points' => Label::getLabel('LBL_CREDITS'),
+    'repnt_points' => Label::getLabel('LBL_REWARDS'),
     'repnt_comment' => Label::getLabel('LBL_DESCRIPTION'),
-    'repnt_datetime' => Label::getLabel('LBL_CREATED_AT'),
+    'repnt_datetime' => Label::getLabel('LBL_DATETIME'),
 ];
 $tbl = new HtmlElement('table', ['class' => 'table table--styled table--responsive table--aligned-middle']);
 $th = $tbl->appendElement('tr', ['class' => 'title-row']);

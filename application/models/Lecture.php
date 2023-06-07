@@ -8,15 +8,15 @@
  */
 class Lecture extends MyAppModel
 {
+
     const DB_TBL = 'tbl_lectures';
     const DB_TBL_PREFIX = 'lecture_';
     const DB_TBL_LECTURE_RESOURCE = 'tbl_lectures_resources';
     const DB_TBL_LECTURE_RESOURCE_PREFIX = 'lecsrc_';
-
     const TYPE_RESOURCE_EXTERNAL_URL = 1;
     const TYPE_RESOURCE_UPLOAD_FILE = 2;
     const TYPE_RESOURCE_LIBRARY = 3;
-    
+
     private $userId;
 
     /**
@@ -205,11 +205,7 @@ class Lecture extends MyAppModel
     {
         /* reset section order */
         $srch = new SearchBase(static::DB_TBL);
-        $srch->joinTable(
-            Section::DB_TBL,
-            'INNER JOIN',
-            'section_id = lecture_section_id'
-        );
+        $srch->joinTable(Section::DB_TBL, 'INNER JOIN', 'section_id = lecture_section_id');
         $srch->addFld('lecture_id');
         $srch->addCondition('lecture_course_id', '=', $courseId);
         $srch->addCondition('lecture_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
@@ -241,15 +237,10 @@ class Lecture extends MyAppModel
     public function getMedia(int $type)
     {
         $srch = new SearchBase(static::DB_TBL_LECTURE_RESOURCE);
+        $srch->addMultipleFields(['lecsrc_id', 'lecsrc_link', 'lecsrc_lecture_id']);
         $srch->addCondition('lecsrc_lecture_id', '=', $this->getMainTableRecordId());
         $srch->addCondition('lecsrc_type', '=', $type);
-        $srch->addMultipleFields([
-            'lecsrc_id',
-            'lecsrc_link',
-            'lecsrc_lecture_id'
-        ]);
         $srch->doNotCalculateRecords();
-
         if ($type == Lecture::TYPE_RESOURCE_EXTERNAL_URL) {
             $srch->setPageSize(1);
             return FatApp::getDb()->fetch($srch->getResultSet());
@@ -268,21 +259,9 @@ class Lecture extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL_LECTURE_RESOURCE, 'lecsrc');
         $srch->addCondition('lecsrc.lecsrc_lecture_id', '=', $this->mainTableRecordId);
-        $srch->joinTable(
-            Resource::DB_TBL,
-            'INNER JOIN',
-            'resrc.resrc_id = lecsrc.lecsrc_resrc_id',
-            'resrc'
-        );
-        $srch->addMultipleFields([
-            'resrc_name',
-            'resrc_size',
-            'resrc_type',
-            'lecsrc_id',
-            'lecsrc_lecture_id',
-            'lecsrc_created',
-            'resrc_id'
-        ]);
+        $srch->joinTable(Resource::DB_TBL, 'INNER JOIN', 'resrc.resrc_id = lecsrc.lecsrc_resrc_id', 'resrc');
+        $srch->addMultipleFields(['resrc_name', 'resrc_size', 'resrc_type', 'lecsrc_id',
+            'lecsrc_lecture_id', 'lecsrc_created', 'resrc_id']);
         $srch->addCondition('resrc.resrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addCondition('lecsrc.lecsrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addOrder('lecsrc_id', 'DESC');
@@ -298,14 +277,14 @@ class Lecture extends MyAppModel
      */
     public function setLectureCount(int $sectionId)
     {
-        /* get count*/
+        /* get count */
         $srch = new SearchBase(static::DB_TBL);
-        $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);
         $srch->addCondition('lecture_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->addCondition('lecture_section_id', '=', $sectionId);
         $srch->addFld('COUNT(lecture_id) AS section_lectures');
         $srch->addFld('lecture_course_id');
-        $srch->addCondition('lecture_section_id', '=', $sectionId);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         /* update lectures count */
         $section = new Section($sectionId);
@@ -455,11 +434,7 @@ class Lecture extends MyAppModel
         $srch->doNotLimitRecords();
         $srch->addCondition('lecsrc.lecsrc_type', '=', Lecture::TYPE_RESOURCE_EXTERNAL_URL);
         $srch->addMultipleFields(['lecsrc_id', 'lecsrc_lecture_id']);
-        $videos = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
-        if (!empty($videos)) {
-            return $videos;
-        }
-        return [];
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
     /**
@@ -492,16 +467,17 @@ class Lecture extends MyAppModel
     public function getByCourseId(int $courseId)
     {
         $srch = new SearchBase(static::DB_TBL, 'lecture');
-        $srch->doNotCalculateRecords();
-        $srch->setPageSize(1);
         $srch->addCondition('lecture_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
-        $srch->addCondition('lecture_course_id', '=', $courseId);
         $srch->addCondition('lecture_id', '=', $this->getMainTableRecordId());
+        $srch->addCondition('lecture_course_id', '=', $courseId);
         $srch->addMultipleFields([
             'lecture.lecture_id',
             'lecture.lecture_course_id',
             'lecture.lecture_section_id',
-        ]); 
+        ]);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
+
 }

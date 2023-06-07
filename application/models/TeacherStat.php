@@ -208,7 +208,8 @@ class TeacherStat extends FatModel
     public function updateLessonCount(int $qty): bool
     {
         $db = FatApp::getDb();
-        if (!$db->updateFromArray(static::DB_TBL, ['testat_lessons' => 'mysql_func_testat_lessons + ' . $qty], ['smt' => 'testat_user_id = ?', 'vals' => [$this->userId]], true)) {
+        if (!$db->updateFromArray(static::DB_TBL, ['testat_lessons' => 'mysql_func_testat_lessons + ' . $qty],
+                        ['smt' => 'testat_user_id = ?', 'vals' => [$this->userId]], true)) {
             $this->error = $db->getError();
             return false;
         }
@@ -224,7 +225,8 @@ class TeacherStat extends FatModel
     public function updateClassesCount(int $qty): bool
     {
         $db = FatApp::getDb();
-        if (!$db->updateFromArray(static::DB_TBL, ['testat_classes' => 'mysql_func_testat_classes + ' . $qty], ['smt' => 'testat_user_id = ?', 'vals' => [$this->userId]], true)) {
+        if (!$db->updateFromArray(static::DB_TBL, ['testat_classes' => 'mysql_func_testat_classes + ' . $qty],
+                        ['smt' => 'testat_user_id = ?', 'vals' => [$this->userId]], true)) {
             $this->error = $db->getError();
             return false;
         }
@@ -240,7 +242,8 @@ class TeacherStat extends FatModel
     public function updateStudentCount(int $qty): bool
     {
         $db = FatApp::getDb();
-        if (!$db->updateFromArray(static::DB_TBL, ['testat_students' => 'mysql_func_testat_students + ' . $qty], ['smt' => 'testat_user_id = ?', 'vals' => [$this->userId]], true)) {
+        if (!$db->updateFromArray(static::DB_TBL, ['testat_students' => 'mysql_func_testat_students + ' . $qty],
+                        ['smt' => 'testat_user_id = ?', 'vals' => [$this->userId]], true)) {
             $this->error = $db->getError();
             return false;
         }
@@ -252,7 +255,7 @@ class TeacherStat extends FatModel
      */
     public function setTeachLangPricesBulk(): void
     {
-        FatApp::getDb()->query('UPDATE ' . TeacherStat::DB_TBL . ' as t1 LEFT JOIN (SELECT MIN(innerTable.min_val*innerTable.utlang_price/60) as min_price , MAX(innerTable.max_val*innerTable.utlang_price/60) as max_price ,innerTable.`utlang_user_id` FROM (SELECT `utl`.utlang_user_id,`utl`.utlang_price,JSON_UNQUOTE(JSON_EXTRACT(`user_slots`,CONCAT("$[",JSON_LENGTH(`user_slots`)-1,"]"))) as max_val,JSON_UNQUOTE(JSON_EXTRACT(`user_slots`,"$[0]")) as min_val FROM '. UserTeachLanguage::DB_TBL .' as `utl` INNER JOIN ' . UserSetting::DB_TBL . ' as `us` ON `us`.`user_id` = `utl`.`utlang_user_id` GROUP BY `utl`.`utlang_user_id`, `utl`.`utlang_user_id`,`utlang_tlang_id`) AS innerTable GROUP BY innerTable.utlang_user_id) as t2 ON t1.testat_user_id = t2.utlang_user_id set t1.`testat_minprice` = IFNULL(t2.min_price ,0), t1.`testat_maxprice` = IFNULL(t2.max_price ,0), t1.`testat_teachlang` = if(t2.utlang_user_id IS NULL,0,1)');
+        FatApp::getDb()->query('UPDATE ' . TeacherStat::DB_TBL . ' as t1 LEFT JOIN (SELECT MIN(innerTable.min_val*innerTable.utlang_price/60) as min_price , MAX(innerTable.max_val*innerTable.utlang_price/60) as max_price ,innerTable.`utlang_user_id` FROM (SELECT `utl`.utlang_user_id,`utl`.utlang_price,JSON_UNQUOTE(JSON_EXTRACT(`user_slots`,CONCAT("$[",JSON_LENGTH(`user_slots`)-1,"]"))) as max_val,JSON_UNQUOTE(JSON_EXTRACT(`user_slots`,"$[0]")) as min_val FROM ' . UserTeachLanguage::DB_TBL . ' as `utl` INNER JOIN ' . UserSetting::DB_TBL . ' as `us` ON `us`.`user_id` = `utl`.`utlang_user_id` GROUP BY `utl`.`utlang_user_id`, `utl`.`utlang_user_id`,`utlang_tlang_id`) AS innerTable GROUP BY innerTable.utlang_user_id) as t2 ON t1.testat_user_id = t2.utlang_user_id set t1.`testat_minprice` = IFNULL(t2.min_price ,0), t1.`testat_maxprice` = IFNULL(t2.max_price ,0), t1.`testat_teachlang` = if(t2.utlang_user_id IS NULL,0,1)');
     }
 
     /**
@@ -296,4 +299,5 @@ class TeacherStat extends FatModel
         }
         return true;
     }
+
 }

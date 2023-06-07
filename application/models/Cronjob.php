@@ -155,8 +155,8 @@ class Cronjob
         $duration = FatApp::getConfig('CONF_CANCEL_ORDER_DURATION');
         $srch = new SearchBase(Order::DB_TBL, 'orders');
         $srch->addMultipleFields([
-            'order_id', 'couhis_id', 'order_type', 'couhis_coupon_id',
-            'order_pmethod_id', 'order_addedon', 'order_user_id',
+            'order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'order_user_id',
+            'order_pmethod_id', 'order_addedon', 'order_user_id', 'order_reward_value',
             'user_first_name', 'user_last_name', 'user_lang_id', 'user_email'
         ]);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'orders.order_user_id = users.user_id', 'users');
@@ -194,8 +194,8 @@ class Cronjob
         $duration = (new BankTransferPay([]))->getBookBeforeHours();
         $srch = new SearchBase(Order::DB_TBL, 'orders');
         $srch->addMultipleFields([
-            'order_id', 'couhis_id', 'order_type', 'couhis_coupon_id',
-            'order_pmethod_id', 'order_addedon', 'order_user_id',
+            'order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'order_user_id',
+            'order_pmethod_id', 'order_addedon', 'order_user_id', 'order_reward_value',
             'user_first_name', 'user_last_name', 'user_lang_id', 'user_email'
         ]);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'orders.order_user_id = users.user_id', 'users');

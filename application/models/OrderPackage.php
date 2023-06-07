@@ -88,7 +88,7 @@ class OrderPackage extends MyAppModel
         $srch = new SearchBase(static::DB_TBL, 'ordpkg');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordpkg.ordpkg_order_id', 'orders');
         $srch->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'couhis.couhis_order_id = orders.order_id', 'couhis');
-        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id']);
+        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'order_user_id', 'order_reward_value']);
         $srch->addCondition('orders.order_status', '=', Order::STATUS_INPROCESS);
         $srch->addCondition('orders.order_payment_status', '=', Order::UNPAID);
         $srch->addCondition('ordpkg.ordpkg_package_id', '=', $packageId);
@@ -246,7 +246,7 @@ class OrderPackage extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $bookedPackages = array_column($records, 'grpcls_id', 'grpcls_id');       
+        $bookedPackages = array_column($records, 'grpcls_id', 'grpcls_id');
         return $bookedPackages;
     }
 

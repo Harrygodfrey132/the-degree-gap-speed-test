@@ -8,18 +8,18 @@
  */
 class LectureSearch extends YocoachSearch
 {
+
     /**
      * Initialize Lecture Search
      *
-     * @param int $id
+     * @param int $langId
      * @param int $userId
      * @param int $userType
      */
-    public function __construct(int $langId =0, int $userId = 0, int $userType = 0)
+    public function __construct(int $langId = 0, int $userId = 0, int $userType = 0)
     {
         $this->table = Lecture::DB_TBL;
         $this->alias = 'lecture';
-        
         parent::__construct($langId, $userId, $userType);
     }
 
@@ -114,4 +114,5 @@ class LectureSearch extends YocoachSearch
         }
         return FatApp::getDb()->fetch($this->getResultSet());
     }
+
 }

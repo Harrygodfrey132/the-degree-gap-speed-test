@@ -331,7 +331,7 @@ class OrderClass extends MyAppModel
     public static function getRefundPercentage(int $userType, $lessonStartTime): float
     {
         /**
-         * set refund percentage 100 if user type is teacher else depend on configuration 
+         * Set refund percentage 100 if user type is teacher else depend on configuration 
          */
         $refundPercent = 100;
         if ($userType == User::LEARNER) {
@@ -763,7 +763,7 @@ class OrderClass extends MyAppModel
         $srch = new SearchBase(OrderClass::DB_TBL, 'ordcls');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'orders.order_id = couhis.couhis_order_id', 'couhis');
-        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id']);
+        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'order_user_id', 'order_reward_value']);
         $srch->addCondition('orders.order_user_id', '=', $userId);
         $srch->addCondition('ordcls.ordcls_grpcls_id', '=', $classId);
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::SCHEDULED);

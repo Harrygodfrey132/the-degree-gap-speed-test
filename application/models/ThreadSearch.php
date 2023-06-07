@@ -8,8 +8,10 @@
  */
 class ThreadSearch extends SearchBase
 {
+
     protected $userId;
     protected $threadType;
+
     /**
      * setup thread
      * fetch group threads
@@ -19,6 +21,9 @@ class ThreadSearch extends SearchBase
 
     /**
      * Initialize Thread Search
+     * 
+     * @param int $userId
+     * @param int $threadType
      */
     public function __construct(int $userId, int $threadType)
     {
@@ -49,7 +54,7 @@ class ThreadSearch extends SearchBase
      * 
      * @return void
      */
-    public function applySearchConditions($post): void
+    public function applySearchConditions(array $post): void
     {
         /* Read/unread filter */
         if ($post['status'] !== '') {
@@ -81,7 +86,7 @@ class ThreadSearch extends SearchBase
     }
 
     /**
-     * Fetch And Format
+     * Fetch and format
      * 
      * @return array
      */
@@ -93,7 +98,7 @@ class ThreadSearch extends SearchBase
         }
         $threadIds = array_column($records, 'thread_id');
         $messages = $this->getLastMessages($threadIds);
-        $unreadCount =  $this->getUnreadCountThreadUser($threadIds);
+        $unreadCount = $this->getUnreadCountThreadUser($threadIds);
         if ($this->threadType == Thread::PRIVATE) {
             $user = $this->getUsers($threadIds);
         }
@@ -104,7 +109,7 @@ class ThreadSearch extends SearchBase
                 $record['thread_record_id'] = $user[$threadId]['user_id'];
             } elseif ($this->threadType == Thread::GROUP) {
                 $record['thread_title'] = $record['grpcls_title'];
-                $record['thread_record_id'] = $record['grpcls_parent']??$record['grpcls_id'];
+                $record['thread_record_id'] = $record['grpcls_parent'] ?? $record['grpcls_id'];
             }
             $record['thread_type'] = $this->threadType;
             $records[$key] = array_merge($record, $messages[$threadId] ?? [], $unreadCount[$threadId] ?? []);
@@ -117,7 +122,7 @@ class ThreadSearch extends SearchBase
      * 
      * @return array
      */
-    public  function getListingFields(): array
+    public function getListingFields(): array
     {
         $data = [
             'thread.thread_id' => 'thread_id',
@@ -132,26 +137,30 @@ class ThreadSearch extends SearchBase
         return $data;
     }
 
-
     /**
      * Returns User Associated With Threads
-     *
+     * 
+     * @param array $threadIds
+     * @return array
      */
-    private function getUsers(array $threadIds)
+    private function getUsers(array $threadIds): array
     {
         $srch = new SearchBase(Thread::DB_TBL_USERS, 'thusr');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'users.user_id = thusr.thusr_user_id', 'users');
         $srch->addMultipleFields(['CONCAT(users.user_first_name, " ", users.user_last_name) as user_name', 'thusr.thusr_thread_id as thread_id', 'users.user_id']);
         $srch->addCondition('thusr.thusr_thread_id', 'IN', $threadIds);
-        $srch->addCondition('thusr.thusr_user_id', '!=',  $this->userId);
+        $srch->addCondition('thusr.thusr_user_id', '!=', $this->userId);
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet(), 'thread_id');
     }
 
     /**
      * Returns last message for a thread
+     * 
+     * @param array $threadIds
+     * @return array
      */
-    private function getLastMessages(array $threadIds)
+    private function getLastMessages(array $threadIds): array
     {
         $srch = new SearchBase(Thread::DB_TBL_THREAD_MSGS, 'msg');
         $srch->joinTable(Thread::DB_TBL_THREAD_MSGS, 'LEFT OUTER JOIN', 'msg_temp.msg_id > msg.msg_id AND msg_temp.msg_thread_id = msg.msg_thread_id', 'msg_temp');
@@ -166,11 +175,14 @@ class ThreadSearch extends SearchBase
 
     /**
      * Returns  unread count for a thread
+     * 
+     * @param array $threadIds
+     * @return array
      */
-    private function getUnreadCountThreadUser(array $threadIds)
+    private function getUnreadCountThreadUser(array $threadIds): array
     {
         $srch = new SearchBase(Thread::DB_TBL_THREAD_MSGS, 'msg');
-        $srch->joinTable(Thread::DB_TBL_USERS, 'INNER JOIN', 'msg.msg_thread_id = thusr.thusr_thread_id AND thusr.thusr_user_id = '.$this->userId.' AND ( thusr.thusr_last_read < msg.msg_created  OR thusr.thusr_last_read IS NULL ) AND thusr.thusr_read = '.Thread::UNREAD, 'thusr');
+        $srch->joinTable(Thread::DB_TBL_USERS, 'INNER JOIN', 'msg.msg_thread_id = thusr.thusr_thread_id AND thusr.thusr_user_id = ' . $this->userId . ' AND ( thusr.thusr_last_read < msg.msg_created  OR thusr.thusr_last_read IS NULL ) AND thusr.thusr_read = ' . Thread::UNREAD, 'thusr');
         $srch->addMultipleFields(['count(msg_id) AS unread_count', 'msg.msg_thread_id as thread_id']);
         $srch->addDirectCondition('msg.msg_deleted IS NULL');
         $srch->addCondition('msg.msg_thread_id', 'IN', $threadIds);
@@ -211,4 +223,5 @@ class ThreadSearch extends SearchBase
         $this->limitRecords = true;
         return $recordCount;
     }
+
 }
