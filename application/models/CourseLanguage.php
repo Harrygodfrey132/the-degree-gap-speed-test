@@ -19,11 +19,12 @@ class CourseLanguage extends MyAppModel
      * Initialize Lang
      * 
      * @param int $id
+     * @param type $langId
      */
     public function __construct(int $id = 0, $langId = 0)
     {
-        parent::__construct(static::DB_TBL, 'clang_id', $id);
         $this->langId = $langId;
+        parent::__construct(static::DB_TBL, 'clang_id', $id);
     }
 
     /**
@@ -36,12 +37,7 @@ class CourseLanguage extends MyAppModel
     public static function getAllLangs(int $langId, bool $active = false): array
     {
         $srch = new SearchBase(static::DB_TBL, 'clang');
-        $srch->joinTable(
-            static::DB_TBL_LANG,
-            'LEFT JOIN',
-            'clanglang.clanglang_clang_id = clang.clang_id AND clanglang.clanglang_lang_id = ' . $langId,
-            'clanglang'
-        );
+        $srch->joinTable(static::DB_TBL_LANG, 'LEFT JOIN', 'clanglang.clanglang_clang_id = clang.clang_id AND clanglang.clanglang_lang_id = ' . $langId, 'clanglang');
         if ($active) {
             $srch->addCondition('clang.clang_active', '=', AppConstant::ACTIVE);
         }
@@ -55,12 +51,7 @@ class CourseLanguage extends MyAppModel
     public function getById()
     {
         $srch = new SearchBase(static::DB_TBL, 'clang');
-        $srch->joinTable(
-            static::DB_TBL_LANG,
-            'LEFT JOIN',
-            'clanglang.clanglang_clang_id = clang.clang_id AND clanglang.clanglang_lang_id = ' . $this->langId,
-            'clanglang'
-        );
+        $srch->joinTable(static::DB_TBL_LANG, 'LEFT JOIN', 'clanglang.clanglang_clang_id = clang.clang_id AND clanglang.clanglang_lang_id = ' . $this->langId, 'clanglang');
         $srch->addCondition('clang.clang_active', '=', AppConstant::ACTIVE);
         $srch->addCondition('clang.clang_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addCondition('clang.clang_id', '=', $this->getMainTableRecordId());
@@ -69,4 +60,5 @@ class CourseLanguage extends MyAppModel
         $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
+
 }

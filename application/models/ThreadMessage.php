@@ -14,6 +14,12 @@ class ThreadMessage extends MyAppModel
 
     private $threadId;
 
+    /**
+     * Thread Message
+     * 
+     * @param int $threadId
+     * @param int $msgId
+     */
     public function __construct(int $threadId, int $msgId = 0)
     {
         $this->threadId = $threadId;
@@ -104,7 +110,7 @@ class ThreadMessage extends MyAppModel
      * @param int $msgId
      * @return bool
      */
-    public  function removeAttachment(int $msgId, int $userId): bool
+    public function removeAttachment(int $msgId, int $userId): bool
     {
         $srch = new SearchBase(static::DB_TBL, 'msg');
         $srch->addMultipleFields(['msg_created', 'msg_text']);
@@ -139,9 +145,9 @@ class ThreadMessage extends MyAppModel
     }
 
     /**
-     * User unread count
-     * @param $userId
-     * Return Unread Message Count for a user
+     * Return Unread Message Count of user
+     * 
+     * @param int $userId
      * @return int
      */
     public static function getUnreadCount(int $userId): int
@@ -164,7 +170,7 @@ class ThreadMessage extends MyAppModel
      * @param $userId
      * @return bool
      */
-    public function canDownload(int $userId)
+    public function canDownload(int $userId): bool
     {
         /* validate msg id */
         $srch = new SearchBase(static::DB_TBL, 'msg');
@@ -183,4 +189,5 @@ class ThreadMessage extends MyAppModel
         }
         return true;
     }
+
 }

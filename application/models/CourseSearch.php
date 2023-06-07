@@ -10,9 +10,9 @@ class CourseSearch extends YocoachSearch
 {
 
     /**
-     * Initialize Courses
-     *
-     * @param int $id
+     * Initialize Course Search
+     * 
+     * @param int $langId
      * @param int $userId
      * @param int $userType
      */
@@ -288,10 +288,10 @@ class CourseSearch extends YocoachSearch
             $row['is_favorite'] = isset($favorites[$key]) ? AppConstant::YES : AppConstant::NO;
             $row['is_purchased'] = isset($purchasedCourses[$key]);
             $row['ordcrs_id'] = isset($purchasedCourses[$key]) ? $purchasedCourses[$key]['ordcrs_id'] : 0;
-            $row['course_clang_name'] = array_key_exists($row['course_clang_id'], $teachLangs) ? $teachLangs[$row['course_clang_id']] : $row['clang_identifier'];
-            $row['cate_name'] = array_key_exists($row['course_cate_id'], $categories) ? $categories[$row['course_cate_id']] : '';
-            $row['subcate_name'] = array_key_exists($row['course_subcate_id'], $categories) ? $categories[$row['course_subcate_id']] : '';
-            $row['is_profile_complete'] = array_key_exists($row['course_teacher_id'], $profileStatus) ? $profileStatus[$row['course_teacher_id']] : '';
+            $row['course_clang_name'] = $teachLangs[$row['course_clang_id']] ?? $row['clang_identifier'];
+            $row['cate_name'] = $categories[$row['course_cate_id']] ?? '';
+            $row['subcate_name'] = $categories[$row['course_subcate_id']] ?? '';
+            $row['is_profile_complete'] = $profileStatus[$row['course_teacher_id']] ?? '';
             $row['course_tags'] = json_decode($row['course_srchtags']);
             $rows[$key] = $row;
         }
@@ -351,7 +351,7 @@ class CourseSearch extends YocoachSearch
      * Get Teachers Teaching Lang
      * 
      * @param int $langId
-     * @param array $teacherIds
+     * @param array $teachLangIds
      * @return array
      */
     public static function getTeachLangs(int $langId, array $teachLangIds): array
@@ -400,15 +400,12 @@ class CourseSearch extends YocoachSearch
     private function getFavoriteCourses(int $userId, array $courseIds)
     {
         $srch = new SearchBase(User::DB_TBL_COURSE_FAVORITE, 'ufc');
-        $srch->addCondition('ufc_user_id', '=', $userId);
         $srch->addDirectCondition('ufc_course_id IN (' . implode(',', $courseIds) . ')');
+        $srch->addCondition('ufc_user_id', '=', $userId);
+        $srch->addFld('ufc_course_id');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addFld('ufc_course_id');
-        if ($favorites = FatApp::getDb()->fetchAll($srch->getResultSet(), 'ufc_course_id')) {
-            return $favorites;
-        }
-        return [];
+        return FatApp::getDb()->fetchAll($srch->getResultSet(), 'ufc_course_id');
     }
 
     /**
@@ -428,10 +425,7 @@ class CourseSearch extends YocoachSearch
         $srch->addCondition('order_payment_status', '=', Order::ISPAID);
         $srch->addCondition('ordcrs_status', '!=', OrderCourse::CANCELLED);
         $srch->doNotCalculateRecords();
-        if ($courses = FatApp::getDb()->fetchAll($srch->getResultSet(), 'ordcrs_course_id')) {
-            return $courses;
-        }
-        return [];
+        return FatApp::getDb()->fetchAll($srch->getResultSet(), 'ordcrs_course_id');
     }
 
     /**

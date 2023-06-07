@@ -13,6 +13,7 @@ class Thread extends MyAppModel
     const DB_TBL_PREFIX = 'thread_';
     const DB_TBL_USERS = 'tbl_thread_users';
     const DB_TBL_THREAD_MSGS = 'tbl_thread_msgs';
+
     /* Thread Types */
     const PRIVATE = 1;
     const GROUP = 2;
@@ -22,14 +23,13 @@ class Thread extends MyAppModel
         self::PRIVATE => Afile::TYPE_USER_PROFILE_IMAGE,
         self::GROUP => Afile::TYPE_GROUP_CLASS_BANNER
     ];
+
     private $type;
 
     public function __construct(int $id)
     {
         parent::__construct(static::DB_TBL, 'thread_id', $id);
     }
-
-
 
     /**
      * Setup Private Thread
@@ -172,7 +172,6 @@ class Thread extends MyAppModel
         return false;
     }
 
-
     /**
      * Get thread id from group
      * @param int $groupId
@@ -182,13 +181,11 @@ class Thread extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL, 'thread');
         $srch->addCondition('thread_group_id', '=', $groupId);
-        $srch->setPageSize(1);
-        $srch->getResultSet();
         $srch->addFld('thread_id');
+        $srch->setPageSize(1);
         $record = FatApp::getDb()->fetch($srch->getResultSet());
-        return FatUtility::int($record['thread_id']);
+        return FatUtility::int($record['thread_id'] ?? 0);
     }
-
 
     /**
      * Create New Thread
@@ -224,7 +221,7 @@ class Thread extends MyAppModel
         $threadId = $this->getMainTableRecordId();
         foreach ($userIds as $userId) {
             $record = new TableRecord(static::DB_TBL_USERS);
-            $data =  [
+            $data = [
                 'thusr_user_id' => $userId, 'thusr_thread_id' => $threadId,
                 'thusr_color' => $colors[$userId], 'thusr_deleted' => NULL
             ];
@@ -256,7 +253,7 @@ class Thread extends MyAppModel
             '#A52A2A', '#FFA500', '#000000', '#808080', '#FFFF00', '#C0C0C0', '#FFC0CB'
         ];
         shuffle($colors);
-        return  array_combine(array_intersect_key($userIds, $colors), array_intersect_key($colors, $userIds));
+        return array_combine(array_intersect_key($userIds, $colors), array_intersect_key($colors, $userIds));
     }
 
     /**
@@ -276,6 +273,13 @@ class Thread extends MyAppModel
         return array_column($rows, 'thusr_user_id');
     }
 
+    /**
+     * Get Receiver
+     * 
+     * @param int $threadId
+     * @param int $senderId
+     * @return array
+     */
     public static function getReceiver(int $threadId, int $senderId): array
     {
         $srch = new SearchBase(static::DB_TBL_USERS, 'thusr');
@@ -288,14 +292,13 @@ class Thread extends MyAppModel
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
-
     /**
-     * mark thread and messages read for a user
-     *
-     * @param $threadId 
+     * Mark thread and messages read for a user
+     * 
+     * @param int $userId
      * @return bool
      */
-    public function markRead(int $userId)
+    public function markRead(int $userId): bool
     {
         $threadId = $this->getMainTableRecordId();
         $db = FatApp::getDb();
@@ -312,10 +315,11 @@ class Thread extends MyAppModel
     }
 
     /**
-     * update thread
+     * Update thread
+     * 
      * @return bool
      */
-    public function updateThread()
+    public function updateThread(): bool
     {
         $record = new TableRecord(static::DB_TBL);
         $record->assignValues(['thread_updated' => date('Y-m-d H:i:s')]);
@@ -327,10 +331,11 @@ class Thread extends MyAppModel
     }
 
     /**
-     * sets thread read status for users
+     * Sets thread status read for users
+     * 
      * @return bool
      */
-    public function setUsersReadStatus($userId)
+    public function setUsersReadStatus($userId): bool
     {
         $record = new TableRecord(static::DB_TBL_USERS);
         $record->assignValues(['thusr_read' => static::UNREAD, 'thusr_reminder' => NULL]);
@@ -346,12 +351,13 @@ class Thread extends MyAppModel
         return true;
     }
 
-
     /**
-     * deletes a user from thread
+     * Deletes a user from thread
+     * 
+     * @param int $userId
      * @return bool
      */
-    public function deleteThreadUser(int $userId)
+    public function deleteThreadUser(int $userId): bool
     {
         $record = new TableRecord(static::DB_TBL_USERS);
         $record->assignValues(['thusr_deleted' => date('Y-m-d H:i:s')]);
@@ -362,7 +368,15 @@ class Thread extends MyAppModel
         return true;
     }
 
-    public static function getUserThreads($userId, $type, $post)
+    /**
+     * Get User Threads
+     * 
+     * @param int $userId
+     * @param int $type
+     * @param array $post
+     * @return array
+     */
+    public static function getUserThreads(int $userId, int $type, array $post): array
     {
         $srch = new ThreadSearch($userId, $type);
         $srch->applyPrimaryConditions();
@@ -372,14 +386,13 @@ class Thread extends MyAppModel
         return $srch->fetchAndFormat();
     }
 
-
     /**
-     * Function to send email notifications to users for their unread msgs
+     * Email notifications to users for their unread Messages
      * Unread duration can be configured in admin panel
      *
      * @return bool
      */
-    public  function sendUnreadMsgsNotifications()
+    public function sendUnreadMsgsNotifications()
     {
         if (FatApp::getConfig('CONF_ENABLE_UNREAD_MSG_NOTIFICATION') == AppConstant::NO) {
             return 'Module is disabled';
@@ -393,11 +406,11 @@ class Thread extends MyAppModel
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $srch->addFld('thusr.thusr_user_id');
-        $unreadThreads =  FatApp::getDb()->fetchAll($srch->getResultSet());
+        $unreadThreads = FatApp::getDb()->fetchAll($srch->getResultSet());
 
         foreach ($unreadThreads as $unreadThread) {
-            $userPrivateThreads =  static::getUserThreads($unreadThread['thusr_user_id'], static::PRIVATE, ['status' => 0, 'keyword' => '']);
-            $userGroupThreads =  static::getUserThreads($unreadThread['thusr_user_id'], static::GROUP, ['status' => 0, 'keyword' => '']);
+            $userPrivateThreads = static::getUserThreads($unreadThread['thusr_user_id'], static::PRIVATE, ['status' => 0, 'keyword' => '']);
+            $userGroupThreads = static::getUserThreads($unreadThread['thusr_user_id'], static::GROUP, ['status' => 0, 'keyword' => '']);
             $totalUnreadThreads = array_merge($userPrivateThreads, $userGroupThreads);
             $tpl = new FatTemplate('ChatsController', 'getMailTemplate');
             $tpl->set('totalUnreadThreads', $totalUnreadThreads);
@@ -424,4 +437,5 @@ class Thread extends MyAppModel
             }
         }
     }
+
 }

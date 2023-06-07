@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Chat controller is used to handle private and groupchat
+ * Chat controller is used to handle Private and Group Chat
  * 
  * @package YoCoach
  * @author Fatbit Team
@@ -34,7 +34,7 @@ class ChatsController extends DashboardController
         //threads
         $privateThreads = Thread::getUserThreads($this->siteUserId, Thread::PRIVATE, $post);
         $groupThreads = Thread::getUserThreads($this->siteUserId, Thread::GROUP, $post);
-        $threads =  array_merge($privateThreads, $groupThreads);
+        $threads = array_merge($privateThreads, $groupThreads);
         usort($threads, function ($a, $b) {
             return new DateTime($b['thread_updated']) <=> new DateTime($a['thread_updated']);
         });
@@ -73,10 +73,10 @@ class ChatsController extends DashboardController
         $this->_template->render(false, false);
     }
 
-
     /**
-     * @param $threadId
-     * Get THread Heading
+     * Get Thread heading
+     * 
+     * @param int $threadId
      * @return array
      */
     private function getThreadHeading(int $threadId): array
@@ -84,14 +84,14 @@ class ChatsController extends DashboardController
         $thread = Thread::getAttributesById($threadId, ['thread_type', 'thread_group_id']);
         if ($thread['thread_type'] == Thread::GROUP) {
             $group = GroupClass::getAttributesById($thread['thread_group_id'], ['grpcls_id', 'grpcls_title', 'grpcls_parent']);
-            $image  = '';
-            $title =  $group['grpcls_title'];
+            $image = '';
+            $title = $group['grpcls_title'];
         } else {
             $receiver = Thread::getReceiver($threadId, $this->siteUserId);
             $image = MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $receiver['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL);
             $title = $receiver['user_name'];
         }
-        return ['title' => $title, 'image' => $image , 'type' => $thread['thread_type']];
+        return ['title' => $title, 'image' => $image, 'type' => $thread['thread_type']];
     }
 
     /**
@@ -120,6 +120,7 @@ class ChatsController extends DashboardController
 
     /**
      * Setup Thread
+     * 
      * 1. Validate Thread Form
      * 2. Setup New Thread
      * 3. Setup Thread Message 
@@ -193,8 +194,9 @@ class ChatsController extends DashboardController
     }
 
     /**
-     * @param $msgId
      * Download Attachment
+     * 
+     * @param $msgId
      */
     public function downloadAttachment(int $msgId)
     {
@@ -238,7 +240,6 @@ class ChatsController extends DashboardController
         $fldSubmit->attachField($fldCancel);
         return $frm;
     }
-
 
     /**
      * Get Thread Form
@@ -298,4 +299,5 @@ class ChatsController extends DashboardController
     {
         return;
     }
+
 }

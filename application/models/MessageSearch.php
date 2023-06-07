@@ -74,7 +74,7 @@ class MessageSearch extends SearchBase
         foreach ($records as $key => $record) {
             $record['user_name'] = $userNames[$record['user_id']];
             $record['user_color'] = $userColors[$record['user_id']];
-            $records[$key] =  array_merge($record, $attachments[$record['msg_id']] ?? []);
+            $records[$key] = array_merge($record, $attachments[$record['msg_id']] ?? []);
         }
         return $records;
     }
@@ -164,4 +164,5 @@ class MessageSearch extends SearchBase
         $this->limitRecords = true;
         return $recordCount;
     }
+
 }

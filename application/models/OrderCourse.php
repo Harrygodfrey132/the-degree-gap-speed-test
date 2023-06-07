@@ -300,10 +300,8 @@ class OrderCourse extends MyAppModel
         $srch->addCondition('ordcrs.ordcrs_status', '!=', static::CANCELLED);
         $srch->addCondition('orders.order_user_id', '=', $this->userId);
         $srch->addMultipleFields([
-            'ordcrs.ordcrs_id',
-            'ordcrs.ordcrs_course_id',
-            'ordcrs.ordcrs_certificate_number',
-            'orders.order_user_id'
+            'ordcrs.ordcrs_id', 'ordcrs.ordcrs_course_id',
+            'ordcrs.ordcrs_certificate_number', 'orders.order_user_id'
         ]);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
@@ -318,9 +316,7 @@ class OrderCourse extends MyAppModel
         $srch = new OrderCourseSearch($this->langId, $this->userId, $this->userType);
         $srch->applyPrimaryConditions();
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
-        $srch->addMultipleFields([
-            'count(ordcrs_id) as totalCourses',
-        ]);
+        $srch->addMultipleFields(['count(ordcrs_id) as totalCourses',]);
         if ($this->userType == User::TEACHER) {
             $srch->addCondition('course.course_user_id', '=', $this->userId);
         }
@@ -344,7 +340,7 @@ class OrderCourse extends MyAppModel
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_order_id = orders.order_id', 'orders');
         $srch->joinTable(Course::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_course_id = course.course_id', 'course');
         $srch->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'orders.order_id = couhis.couhis_order_id', 'couhis');
-        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'crspro_id']);
+        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'crspro_id', 'order_user_id', 'order_reward_value']);
         $srch->addCondition('orders.order_user_id', '=', $userId);
         $srch->addCondition('ordcrs.ordcrs_course_id', '=', $courseId);
         $srch->addCondition('orders.order_payment_status', '=', Order::UNPAID);

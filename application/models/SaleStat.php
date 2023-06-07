@@ -19,6 +19,7 @@ class SaleStat extends FatModel
     {
         parent::__construct();
     }
+
     /**
      * regenerate the sale report
      *
@@ -59,7 +60,6 @@ class SaleStat extends FatModel
         }
         $db->commitTransaction();
         return true;
-                 
     }
 
     /**
@@ -72,7 +72,8 @@ class SaleStat extends FatModel
         $srch = new SearchBase(Order::DB_TBL, 'orders');
         $srch->joinTable(Order::DB_TBL_LESSON, 'INNER JOIN', 'ordles.ordles_order_id = orders.order_id', 'ordles');
         $srch->addCondition('mysql_func_DATE(ordles.ordles_updated)', ">=", $date, 'AND', true);
-        $srch->addDirectCondition('((ordles.ordles_status = ' . Lesson::COMPLETED . ' AND ordles_teacher_paid IS NOT NULL) OR ( ordles.ordles_status = ' . Lesson::CANCELLED . ') )');
+        $srch->addDirectCondition('((ordles.ordles_status = ' . Lesson::COMPLETED .
+                ' AND ordles_teacher_paid IS NOT NULL) OR ( ordles.ordles_status = ' . Lesson::CANCELLED . ') )');
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addMultipleFields([
             'DATE(ordles.ordles_updated) AS slstat_date',
@@ -133,7 +134,8 @@ class SaleStat extends FatModel
         $srch->joinTable(OrderClass::DB_TBL, 'INNER JOIN', 'ordcls.ordcls_order_id = orders.order_id', 'ordcls');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
         $srch->addCondition('mysql_func_DATE(ordcls.ordcls_updated)', ">=", $date, 'AND', true);
-        $srch->addDirectCondition('((ordcls.ordcls_status = ' . OrderClass::COMPLETED . ' AND ordcls_teacher_paid IS NOT NULL) OR (ordcls.ordcls_status = ' . OrderClass::CANCELLED . '))');
+        $srch->addDirectCondition('((ordcls.ordcls_status = ' . OrderClass::COMPLETED .
+                ' AND ordcls_teacher_paid IS NOT NULL) OR (ordcls.ordcls_status = ' . OrderClass::CANCELLED . '))');
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addMultipleFields([
             'DATE(ordcls.ordcls_updated) AS slstat_date',
@@ -240,4 +242,5 @@ class SaleStat extends FatModel
         }
         return $data;
     }
+
 }
