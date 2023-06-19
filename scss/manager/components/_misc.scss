@@ -3639,13 +3639,27 @@ SWITCH 1 - ROUND
 .box--stats p {
   margin: 0;
 }
-
-.stats__icon {
-  position: absolute;
-  right: 20px;
-  top: 40px;
-  max-width: 32px;
-  opacity: 0.6;
+.stats {
+  display: flex;
+  box-shadow: rgba(0, 0, 0, 0.05) 0 0 1px 2px;
+  background-color: #fff;
+  margin-bottom: 20px;
+  padding: 1.5625rem;
+  border-radius: 4px;
+  min-height: calc(100% - 20px);
+  &__icon {
+    max-width: 32px;
+    flex: 0 0 32px;
+    min-height: 42px;
+    opacity: 0.6;
+    margin-#{$end-direction}: 1.5rem;
+  }
+  &__content {
+    flex: 1;
+    .counter {
+      font-size: 1.25rem;
+    }
+  }
 }
 
 .stats__link {
@@ -3821,4 +3835,20 @@ SWITCH 1 - ROUND
 
 .border-box--space.border-box {
   padding: 20px;
+}
+.list--vertical {
+  li {
+    padding: 10px 20px;
+    transition: 0.6s all ease;
+    span {
+      color: $brand-color;
+    }
+    &:nth-child(odd) {
+      background-color: #f7f8fa;
+    }
+  }
+}
+.scrollbar {
+  overflow: auto;
+  max-height: 400px;
 }

@@ -1,9 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_QUESTION_Detail'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="add border-box border-box--space">
             <form class="web_form form_horizontal">
                 <div class="row"></div>
@@ -34,14 +34,14 @@
                             <dd>
                                 <?php
                                 $tagsList = '';
-if (1 > count($queTags)) {
-    $tagsList = Label::getLabel('LBL_NA');
-} else {
-    foreach ($queTags as $key => $tag) {
-        $tagsList .= '<a href="javascript:void(0);" class="tags__item badge badge--curve">' . $tag . '</a>, ';
-    }
-}
-?>
+                                if (1 > count($queTags)) {
+                                    $tagsList = Label::getLabel('LBL_NA');
+                                } else {
+                                    foreach ($queTags as $key => $tag) {
+                                        $tagsList .= '<a href="javascript:void(0);" class="tags__item badge badge--curve">' . $tag . '</a>, ';
+                                    }
+                                }
+                                ?>
                                 <div class="tags">
                                     <?php echo rtrim($tagsList, ', '); ?>
                                 </div>
@@ -52,4 +52,4 @@ if (1 > count($queTags)) {
             </form>
         </div>
     </div>
-</section>
+</div>

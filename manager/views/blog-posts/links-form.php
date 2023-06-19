@@ -7,12 +7,12 @@ $frmLinks->developerTags['fld_default_col'] = 12;
 $fld_div = $frmLinks->getField('categories');
 $fld_div->fieldWrapper = ['<div class="box--scroller">', '</div>'];
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Link_Blog_Post_To_Categories'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">		
+    <div class="card-body">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
                     <ul class="tabs_nav">
@@ -21,9 +21,9 @@ $fld_div->fieldWrapper = ['<div class="box--scroller">', '</div>'];
                         <?php
                         if ($post_id > 0) {
                             foreach ($languages as $langId => $langName) {
-                                ?>
+                        ?>
                                 <li><a href="javascript:void(0);" onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                                <?php
+                        <?php
                             }
                         }
                         ?>
@@ -34,8 +34,8 @@ $fld_div->fieldWrapper = ['<div class="box--scroller">', '</div>'];
                             <?php echo $frmLinks->getFormHtml(); ?>
                         </div>
                     </div>
-                </div>	
+                </div>
             </div>
         </div>
     </div>
-</section>
+</div>

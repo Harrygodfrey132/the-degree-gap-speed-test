@@ -5,11 +5,11 @@ $frm->setFormTagAttribute('onsubmit', 'setup(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_REPORT_REASON_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -18,7 +18,7 @@ $frm->developerTags['fld_default_col'] = 12;
                         <?php
                         $inactive = (0 == $id) ? 'fat-inactive' : '';
                         foreach ($languages as $langId => $langName) {
-                            ?>
+                        ?>
                             <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" onclick="langForm(<?php echo $id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
                         <?php } ?>
                     </ul>
@@ -31,4 +31,4 @@ $frm->developerTags['fld_default_col'] = 12;
             </div>
         </div>
     </div>
-</section>
+</div>

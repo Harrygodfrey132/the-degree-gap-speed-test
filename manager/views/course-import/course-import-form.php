@@ -13,16 +13,16 @@ $reviewFrm->developerTags['fld_default_col'] = 12;
 $reviewFrm->setFormTagAttribute('onsubmit', 'submitImportUploadedReviews(this); return(false);');
 ?>
 <div class="col-lg-8 col-md-8 col-sm-8">
-    <div class="section">
-        <div class="sectionbody space">
+    <div class="card">
+        <div class="card-body">
             <div class="repeated-row">
                 <h5><?php echo Label::getLabel('LBL_COURSE_IMPORT'); ?></h5>
                 <?php echo $frm->getFormHtml(); ?>
             </div>
         </div>
     </div>
-    <div class="section">
-        <div class="sectionbody space">
+    <div class="card">
+        <div class="card-body">
             <div class="repeated-row">
                 <h5><?php echo Label::getLabel('LBL_REVIEWS_IMPORT'); ?></h5>
                 <?php echo $reviewFrm->getFormHtml(); ?>

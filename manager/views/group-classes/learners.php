@@ -30,11 +30,11 @@ foreach ($learners as $sn => $row) {
     }
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_STUDENTS'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
@@ -50,4 +50,4 @@ foreach ($learners as $sn => $row) {
             </div>
         </div>
     </div>
-</section>
+</div>

@@ -6,13 +6,12 @@ $frm->setFormTagAttribute('id', 'actionForm');
 $frm->setFormTagAttribute('class', 'web_form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
 ?>
-<span class="gap"></span>
-<span class="gap"></span>
-<section class="section">
-    <div class="sectionhead">
+
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h4>
     </div>
-    <div class="sectionbody">
-<?php echo $frm->getFormHtml(); ?>
+    <div class="card-table">
+        <?php echo $frm->getFormHtml(); ?>
     </div>
-</section>
+</div>

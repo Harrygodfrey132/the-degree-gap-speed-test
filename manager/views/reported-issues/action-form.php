@@ -1,13 +1,13 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (count($logs)) { ?>
-    <section class="section">
-        <div class="sectionhead">
+    <div class="card">
+        <div class="card-head">
             <h4><?php echo Label::getLabel('LBL_Issue_Log'); ?></h4>
             <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
                 <span class="-color-primary color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
             <?php } ?>
         </div>
-        <div class="sectionbody">
+        <div class="card-table">
             <table class="table table--details">
                 <thead>
                     <tr>
@@ -41,7 +41,7 @@
                 </tbody>
             </table>
         </div>
-    </section>
+    </div>
 <?php } ?>
 <?php
 if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
@@ -50,15 +50,14 @@ if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
     $frm->setFormTagAttribute('id', 'actionForm');
     $frm->setFormTagAttribute('class', 'web_form');
     $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
-    ?>
-    <span class="gap"></span>
-    <span class="gap"></span>
-    <section class="section">
-        <div class="sectionhead">
+?>
+
+    <div class="card">
+        <div class="card-head">
             <h4><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h4>
         </div>
-        <div class="sectionbody">
+        <div class="card-table">
             <?php echo $frm->getFormHtml(); ?>
         </div>
-    </section>
+    </div>
 <?php } ?>

@@ -2,11 +2,11 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_VIEW_LESSON_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
@@ -216,12 +216,12 @@ $yesNoArr = AppConstant::getYesNoArr();
                                         <?php echo Label::getLabel('LBL_LESSON_ENDED_BY'); ?>
                                     </label>
                                     : <strong><?php
-                                        if (!empty($order['ordles_ended_by'])) {
-                                            echo ($order['ordles_ended_by'] == User::TEACHER) ? $order['teacher_first_name'] . ' ' . $order['teacher_last_name'] : $order['learner_first_name'] . ' ' . $order['learner_last_name'];
-                                        } else {
-                                            echo Label::getLabel('LBL_NA');
-                                        };
-                                        ?>
+                                                if (!empty($order['ordles_ended_by'])) {
+                                                    echo ($order['ordles_ended_by'] == User::TEACHER) ? $order['teacher_first_name'] . ' ' . $order['teacher_last_name'] : $order['learner_first_name'] . ' ' . $order['learner_last_name'];
+                                                } else {
+                                                    echo Label::getLabel('LBL_NA');
+                                                };
+                                                ?>
                                     </strong>
                                 </div>
                             </div>
@@ -231,4 +231,4 @@ $yesNoArr = AppConstant::getYesNoArr();
             </div>
         </div>
     </div>
-</section>
+</div>

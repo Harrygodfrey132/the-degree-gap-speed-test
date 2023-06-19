@@ -12,15 +12,15 @@ if (!in_array($metaType, [MetaTag::META_GROUP_GRP_CLASS, MetaTag::META_GROUP_TEA
     $htmlAfterField = '<div style="margin-top:15px;" class="preferredDimensions-js">' . sprintf(Label::getLabel('LBL_Preferred_Dimensions_%s'), '1200 x 627') . '</div>';
     $htmlAfterField .= '<div id="image-listing"></div>';
     $fld1->htmlAfterField = $htmlAfterField;
-}else{
+} else {
     $langFrm->removeField($fld1);
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Meta_Tag_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -45,4 +45,4 @@ if (!in_array($metaType, [MetaTag::META_GROUP_GRP_CLASS, MetaTag::META_GROUP_TEA
             </div>
         </div>
     </div>
-</section>
+</div>

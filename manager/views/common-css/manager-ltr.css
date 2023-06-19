@@ -9576,11 +9576,13 @@ textarea.form-control-lg {
     color: rgba(0, 0, 0, 0.67);
     font-size: 12px; }
 
-.nav.nav--header-account {
+.nav.nav--header-account,
+.nav.nav--header-language {
   font-size: 0.875rem;
   display: block;
   padding: 0.5rem 1rem; }
-  .nav.nav--header-account a {
+  .nav.nav--header-account a,
+  .nav.nav--header-language a {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -9594,7 +9596,8 @@ textarea.form-control-lg {
     color: rgba(0, 0, 0, 0.85);
     border-radius: 0.25rem;
     font-weight: 500; }
-    .nav.nav--header-account a:hover {
+    .nav.nav--header-account a:hover,
+    .nav.nav--header-language a:hover {
       text-decoration: none;
       background-color: rgba(245, 248, 250, 0.8);
       color: #0073cf; }
@@ -27630,12 +27633,31 @@ SWITCH 1 - ROUND
 .box--stats p {
   margin: 0; }
 
-.stats__icon {
-  position: absolute;
-  right: 20px;
-  top: 40px;
-  max-width: 32px;
-  opacity: 0.6; }
+.stats {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-shadow: rgba(0, 0, 0, 0.05) 0 0 1px 2px;
+          box-shadow: rgba(0, 0, 0, 0.05) 0 0 1px 2px;
+  background-color: #fff;
+  margin-bottom: 20px;
+  padding: 1.5625rem;
+  border-radius: 4px;
+  min-height: calc(100% - 20px); }
+  .stats__icon {
+    max-width: 32px;
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 32px;
+            flex: 0 0 32px;
+    min-height: 42px;
+    opacity: 0.6;
+    margin-right: 1.5rem; }
+  .stats__content {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1; }
+    .stats__content .counter {
+      font-size: 1.25rem; }
 
 .stats__link {
   position: absolute;
@@ -27767,6 +27789,19 @@ SWITCH 1 - ROUND
 
 .border-box--space.border-box {
   padding: 20px; }
+
+.list--vertical li {
+  padding: 10px 20px;
+  -webkit-transition: 0.6s all ease;
+  transition: 0.6s all ease; }
+  .list--vertical li span {
+    color: #0073cf; }
+  .list--vertical li:nth-child(odd) {
+    background-color: #f7f8fa; }
+
+.scrollbar {
+  overflow: auto;
+  max-height: 400px; }
 
 .feedback-btn {
   position: fixed;

@@ -19,7 +19,7 @@ $fld->htmlAfterField .= '<br><span>' . str_replace('{ext}', implode(',', $fileEx
 ?>
 <div class="col-lg-4 col-md-4 col-sm-4">
     <div class="section section--profile-box -align-center">
-        <div class="sectionbody space">
+        <div class="card-body">
             <span class="-gap"></span><span class="-gap"></span>
             <div class="avtar avtar--large"><img src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_ADMIN_PROFILE_IMAGE, AdminAuth::getLoggedAdminId(), 'LARGE']) . '?' . time(); ?>" alt=""></div>
             <span class="-gap"></span><span class="-gap"></span>
@@ -53,8 +53,8 @@ $fld->htmlAfterField .= '<br><span>' . str_replace('{ext}', implode(',', $fileEx
     </div>
 </div>
 <div class="col-lg-8 col-md-8 col-sm-8">
-    <div class="section">
-        <div class="sectionbody space">
+    <div class="card">
+        <div class="card-body">
             <div class="repeated-row">
                 <h5><?php echo Label::getLabel('LBL_MY_PROFILE'); ?></h5>
                 <?php echo $frm->getFormHtml(); ?>

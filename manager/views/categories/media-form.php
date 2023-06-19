@@ -5,24 +5,24 @@ $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('class', 'web_form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupMedia(this); return(false);');
 $categoryImageFld = $frm->getField('category_image');
-if($canEdit) {
+if ($canEdit) {
     $categoryImageFld->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '100*100');
-}else{
+} else {
     $categoryImageFld->setFieldTagAttribute('class', 'hide');
 }
 if (!empty($categoryImage)) {
     $categoryImageFld->htmlAfterField .= '<div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CATEGORY_IMAGE, $categoryId, Afile::SIZE_MEDIUM]) . '?' . time() . '"> ';
     if ($canEdit) {
-        $categoryImageFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_CATEGORY_IMAGE . ', '.$categoryId.' , this);" ><i class="ion-close-round"></i></a>';
+        $categoryImageFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_CATEGORY_IMAGE . ', ' . $categoryId . ' , this);" ><i class="ion-close-round"></i></a>';
     }
     $categoryImageFld->htmlAfterField .= '</div><br>';
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_CATEGORY_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -49,4 +49,4 @@ if (!empty($categoryImage)) {
             </div>
         </div>
     </div>
-</section>
+</div>

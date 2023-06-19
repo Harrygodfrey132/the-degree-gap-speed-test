@@ -18,11 +18,11 @@ if ($cpage_layout == ContentPage::CONTENT_PAGE_LAYOUT1_TYPE) {
     $fld->htmlAfterField = $htmlAfterField;
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Content_Pages_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -51,4 +51,4 @@ if ($cpage_layout == ContentPage::CONTENT_PAGE_LAYOUT1_TYPE) {
             </div>
         </div>
     </div>
-</section>
+</div>

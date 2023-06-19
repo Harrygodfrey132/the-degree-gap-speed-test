@@ -17,13 +17,13 @@ $fld->htmlAfterField .= '<div style="margin-top:15px;">' . str_replace('{ext}', 
 
 
 $fld = $frm->getField('certpl_lang_id');
-$fld->setFieldTagAttribute('onchange', 'mediaForm("'.$certTplCpde.'", this.value); return false;');
+$fld->setFieldTagAttribute('onchange', 'mediaForm("' . $certTplCpde . '", this.value); return false;');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_CERTIFICATE_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -44,4 +44,4 @@ $fld->setFieldTagAttribute('onchange', 'mediaForm("'.$certTplCpde.'", this.value
             </div>
         </div>
     </div>
-</section>
+</div>

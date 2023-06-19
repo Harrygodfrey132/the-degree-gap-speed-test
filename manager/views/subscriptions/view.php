@@ -2,11 +2,11 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_VIEW_LESSON_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
@@ -120,7 +120,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="row">
                         <div class="col-md-6">
                             <div class="field-set">
@@ -138,7 +138,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                                     <label class="field_label">
                                         <?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?>
                                     </label>
-                                    : <strong><?php echo $order['ordles_commission'].'%'; ?></strong>
+                                    : <strong><?php echo $order['ordles_commission'] . '%'; ?></strong>
                                 </div>
                             </div>
                         </div>
@@ -195,7 +195,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                                     <label class="field_label">
                                         <?php echo Label::getLabel('LBL_DURATION'); ?>
                                     </label>
-                                    : <strong><?php echo $order['ordles_duration'].' '.Label::getLabel('LBL_MINS'); ?></strong>
+                                    : <strong><?php echo $order['ordles_duration'] . ' ' . Label::getLabel('LBL_MINS'); ?></strong>
                                 </div>
                             </div>
                         </div>
@@ -205,7 +205,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                                     <label class="field_label">
                                         <?php echo Label::getLabel('LBL_ORDER_ID'); ?>
                                     </label>
-                                    : <strong><a  target="_blank"  href="<?php echo MyUtility::makeUrl('Orders','view', [$order['ordles_order_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW').' '.Order::formatOrderId($order['ordles_order_id']); ?> </a></strong>
+                                    : <strong><a target="_blank" href="<?php echo MyUtility::makeUrl('Orders', 'view', [$order['ordles_order_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW') . ' ' . Order::formatOrderId($order['ordles_order_id']); ?> </a></strong>
                                 </div>
                             </div>
                         </div>
@@ -214,4 +214,4 @@ $yesNoArr = AppConstant::getYesNoArr();
             </div>
         </div>
     </div>
-</section>
+</div>

@@ -12,19 +12,19 @@ $edFld->htmlBeforeField = '<br/><a class="themebtn btn-primary" onClick="resetTo
     <?php echo (isset($epageData)) ? html_entity_decode($epageData['epage_default_content']) : ''; ?>
 </div>
 <!-- ] -->
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Content_Block_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">	
+    <div class="card-body">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
                     <ul class="tabs_nav">
-                        <li><a  href="javascript:void(0)" onclick="addBlockForm(<?php echo $epage_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+                        <li><a href="javascript:void(0)" onclick="addBlockForm(<?php echo $epage_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                         <?php foreach ($languages as $langId => $langName) { ?>
-                            <li >
-                                <a class="<?php echo ( $epage_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);"  onclick="langForm(<?php echo $epage_id ?>, <?php echo $langId; ?>);" >
+                            <li>
+                                <a class="<?php echo ($epage_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $epage_id ?>, <?php echo $langId; ?>);">
                                     <?php echo $langName; ?>
                                 </a>
                             </li>
@@ -36,11 +36,11 @@ $edFld->htmlBeforeField = '<br/><a class="themebtn btn-primary" onClick="resetTo
                             echo $blockLangFrm->getFormTag();
                             echo $blockLangFrm->getFormHtml(false);
                             echo '</form>';
-                            ?>	
+                            ?>
                         </div>
                     </div>
-                </div>	
+                </div>
             </div>
         </div>
     </div>
-</section>
+</div>

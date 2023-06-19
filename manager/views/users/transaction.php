@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_USER_TRANSACTIONS'); ?></h4>
     </div>
     <div class="tabs_nav_container responsive flat">
@@ -61,7 +61,7 @@
             </div>
         </div>
     </div>
-</section>
+</div>
 <script>
     var userId = '<?php echo $userId; ?>';
 </script>

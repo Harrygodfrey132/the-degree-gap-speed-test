@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="sectionbody">
-    <div class="tablewrap" >
+<div class="card-table">
+    <div class="tablewrap">
         <?php
         $arr_flds = [
             'listserial' => Label::getLabel('LBL_SRNO'),
@@ -72,5 +72,5 @@
         }
         echo $tbl->getHtml();
         ?>
-    </div> 
-</div>	
+    </div>
+</div>

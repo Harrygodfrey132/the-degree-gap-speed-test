@@ -1,11 +1,11 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_VIEW_USER_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody">
+    <div class="card-table">
         <table class="table table--details">
             <tbody>
                 <tr>
@@ -27,4 +27,4 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
             </tbody>
         </table>
     </div>
-</section>
+</div>

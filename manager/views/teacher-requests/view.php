@@ -1,15 +1,15 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_TEACHER_REQUEST_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="add border-box border-box--space">
             <div class="repeatedrow">
                 <form class="web_form form_horizontal">
                     <div class="row">
                         <div class="col-md-12">
-                            <h3><i class="ion-person icon"></i> <?php echo Label::getLabel('LBL_REQUEST_INFORMATION'); ?></h3>
+                            <h3><?php echo Label::getLabel('LBL_REQUEST_INFORMATION'); ?></h3>
                         </div>
                     </div>
                     <div class="rowbody">
@@ -40,7 +40,7 @@
                 <form class="web_form form_horizontal">
                     <div class="row">
                         <div class="col-md-12">
-                            <h3><i class="ion-person icon"></i> <?php echo Label::getLabel('LBL_PROFILE_INFORMATION'); ?></h3>
+                            <h3><?php echo Label::getLabel('LBL_PROFILE_INFORMATION'); ?></h3>
                         </div>
                     </div>
                     <div class="rowbody">
@@ -103,4 +103,4 @@
             </div>
         </div>
     </div>
-</section>
+</div>

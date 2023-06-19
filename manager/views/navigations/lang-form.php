@@ -5,12 +5,12 @@ $langFrm->setFormTagAttribute('onsubmit', 'setupLang(this); return(false);');
 $langFrm->developerTags['colClassPrefix'] = 'col-md-';
 $langFrm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_navigation_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">	
+    <div class="card-body">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="col-sm-12">
                     <div class="tabs_nav_container responsive flat">
@@ -19,22 +19,21 @@ $langFrm->developerTags['fld_default_col'] = 12;
                             <?php
                             if ($nav_id > 0) {
                                 foreach ($languages as $langId => $langName) {
-                                    ?>
-                                    <li><a class="<?php echo ($nav_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" 
-                                           onclick="langForm(<?php echo $nav_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                                        <?php
-                                    }
+                            ?>
+                                    <li><a class="<?php echo ($nav_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $nav_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                            <?php
                                 }
-                                ?>
+                            }
+                            ?>
                         </ul>
                         <div class="tabs_panel_wrap">
                             <div class="tabs_panel">
                                 <?php echo $langFrm->getFormHtml(); ?>
                             </div>
                         </div>
-                    </div>	
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>

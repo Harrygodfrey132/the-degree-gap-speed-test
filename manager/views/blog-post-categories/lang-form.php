@@ -6,12 +6,12 @@ $langFrm->setFormTagAttribute('onsubmit', 'setupCategoryLang(this); return(false
 $langFrm->developerTags['colClassPrefix'] = 'col-md-';
 $langFrm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Blog_Post_Category_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">		
+    <div class="card-body">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
                     <ul class="tabs_nav">
@@ -19,9 +19,9 @@ $langFrm->developerTags['fld_default_col'] = 12;
                         <?php
                         if ($bpcategory_id > 0) {
                             foreach ($languages as $langId => $langName) {
-                                ?>
+                        ?>
                                 <li><a class="lang-form-js <?php echo ($bpcategory_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="categoryLangForm(<?php echo $bpcategory_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                                <?php
+                        <?php
                             }
                         }
                         ?>
@@ -31,8 +31,8 @@ $langFrm->developerTags['fld_default_col'] = 12;
                             <?php echo $langFrm->getFormHtml(); ?>
                         </div>
                     </div>
-                </div>	
+                </div>
             </div>
         </div>
     </div>
-</section>	
+</div>

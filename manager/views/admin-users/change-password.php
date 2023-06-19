@@ -5,17 +5,17 @@ $frm->setFormTagAttribute('onsubmit', 'setupChangePassword(this); return(false);
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_Admin_User_Change_Password'); ?> <?php echo!empty($adminProfile['admin_name']) ? "( $adminProfile[admin_name] )" : '' ?></h4>
+<div class="card">
+    <div class="card-head">
+        <h4><?php echo Label::getLabel('LBL_Admin_User_Change_Password'); ?> <?php echo !empty($adminProfile['admin_name']) ? "( $adminProfile[admin_name] )" : '' ?></h4>
     </div>
-    <div class="sectionbody space">      
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>
-            </div>						
+            </div>
         </div>
-    </div>						
-</section>
+    </div>
+</div>

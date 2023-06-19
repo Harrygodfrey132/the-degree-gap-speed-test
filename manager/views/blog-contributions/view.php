@@ -1,9 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Contribution_Detail'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="border-box border-box--space">
             <table class="table table-responsive table--hovered">
                 <tr>
@@ -35,7 +35,7 @@
             </table>
             <div class="repeatedrow">
                 <div class="form_horizontal">
-                    <h3><i class="ion-person icon"></i><?php echo Label::getLabel('LBL_Update_Status'); ?></h3>
+                    <h3><?php echo Label::getLabel('LBL_Update_Status'); ?></h3>
                 </div>
                 <div class="rowbody">
                     <div class="listview">
@@ -51,4 +51,4 @@
             </div>
         </div>
     </div>
-</section>
+</div>

@@ -2,11 +2,11 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $reprtStatusArr = ForumQuestion::getReportStatusArray();
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_REPORT_INFORMATION'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="repeatedrow">
             <form class="web_form form_horizontal">
                 <div class="rowbody">
@@ -61,4 +61,4 @@ $reprtStatusArr = ForumQuestion::getReportStatusArray();
             </form>
         </div>
     </div>
-</section>
+</div>

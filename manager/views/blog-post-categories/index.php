@@ -7,43 +7,36 @@ $btn_clear->addFieldTagAttribute('onclick', 'clearSearch()');
 $submitBtn = $searchFrm->getField('btn_submit');
 $submitBtn->developerTags['col'] = 6;
 ?>
-<div class='page'>
-    <div class='fixed_container'>
-        <div class="row">
-            <div class="space">
-                <div class="page__title">
-                    <div class="row">
-                        <div class="col--first col-lg-auto">
-                            <span class="page__icon"><i class="ion-android-star"></i></span>
-                            <h5><?php echo Label::getLabel('LBL_Blog_Post_Categories'); ?> <?php echo $bpCatData['bpcategory_identifier'] ?? ''; ?></h5>
-                            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
-                        </div>
-                        <div class="col-lg-auto">
-                            <div class="buttons-group">
-                                <?php if ($canEdit) { ?>
-                                    <a href="javascript:void(0);" onclick="addCategoryForm(0);" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
-                                <?php } ?>
-                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
-                            </div>
-                        </div>
-                    </div>
+<main class="main">
+    <div class="container">
+        <div class="page__title">
+            <h5><?php echo Label::getLabel('LBL_Blog_Post_Categories'); ?> <?php echo $bpCatData['bpcategory_identifier'] ?? ''; ?></h5>
+        </div>
+        <div class="breadcrumb-wrap">
+            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+            <div class="action-toolbar">
+                <?php if ($canEdit) { ?>
+                    <a href="javascript:void(0);" onclick="addCategoryForm(0);" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
+                <?php } ?>
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+            </div>
+        </div>
+
+
+        <section class="section searchform_filter" style="display:none;">
+            <div class="card-head">
+                <h4><?php echo Label::getLabel('LBL_Search'); ?></h4>
+            </div>
+            <div class="sectionbody togglewrap">
+                <?php echo $searchFrm->getFormHtml(); ?>
+            </div>
+        </section>
+        <div class="card">
+            <div class="card-table">
+                <div class="tablewrap">
+                    <div id="listing"><?php echo Label::getLabel('LBL_processing'); ?></div>
                 </div>
-                <section class="section searchform_filter" style="display:none;">
-                    <div class="sectionhead">
-                        <h4><?php echo Label::getLabel('LBL_Search'); ?></h4>
-                    </div>
-                    <div class="sectionbody space togglewrap">
-                        <?php echo $searchFrm->getFormHtml(); ?>
-                    </div>
-                </section>
-                <section class="section">
-                    <div class="sectionbody">
-                        <div class="tablewrap">
-                            <div id="listing"><?php echo Label::getLabel('LBL_processing'); ?></div>
-                        </div>
-                    </div>
-                </section>
             </div>
         </div>
     </div>
-</div>
+</main>

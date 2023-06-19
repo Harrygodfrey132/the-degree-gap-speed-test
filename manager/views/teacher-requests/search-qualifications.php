@@ -1,9 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_TEACHER_REQUEST_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="tablewrap">
             <div id="listing">
                 <?php
@@ -65,4 +65,4 @@
             </div>
         </div>
     </div>
-</section>
+</div>

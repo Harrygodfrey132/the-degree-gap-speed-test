@@ -9,17 +9,17 @@ $fld->setFieldTagAttribute('onChange', 'showHideCommentBox(this.value);');
 $fld = $frm->getField('coapre_remark');
 $fld->setWrapperAttribute('id', 'remarkField');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_UPDATE_STATUS'); ?></h4>
     </div>
-    <div class="sectionbody space">      
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>
-            </div>						
+            </div>
         </div>
-    </div>						
-</section>
+    </div>
+</div>

@@ -15,7 +15,7 @@ $rememberMeFld->addFieldTagAttribute('class', 'switch-labels');
                 <?php echo $frm->getFormTag(); ?>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="field-set">									
+                        <div class="field-set">
                             <div class="field_cover field_cover--user"><?php echo $frm->getFieldHTML('username'); ?></div>
                         </div>
                     </div>
@@ -30,7 +30,7 @@ $rememberMeFld->addFieldTagAttribute('class', 'switch-labels');
                 <div class="row">
                     <div class="col-md-6">
                         <div class="field-set">
-                            <label class="statustab -txt-uppercase">
+                            <label class="statustab text-uppercase">
                                 <?php
                                 $remeberfld = $frm->getFieldHTML('rememberme');
                                 $remeberfld = str_replace("<label>", "", $remeberfld);
@@ -44,7 +44,7 @@ $rememberMeFld->addFieldTagAttribute('class', 'switch-labels');
                     </div>
                     <div class="col-md-6">
                         <div class="field-set">
-                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'forgotPasswordForm'); ?>" class="-link-underline -txt-uppercase -float-right"><?php echo Label::getLabel('LBL_Forgot_Password?'); ?></a>
+                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'forgotPasswordForm'); ?>" class="-link-underline text-uppercase -float-right"><?php echo Label::getLabel('LBL_Forgot_Password?'); ?></a>
                         </div>
                     </div>
                 </div>

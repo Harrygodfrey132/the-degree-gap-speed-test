@@ -5,11 +5,11 @@ $langFrm->setFormTagAttribute('onsubmit', 'setupNavigationLinksLang(this); retur
 $langFrm->developerTags['colClassPrefix'] = 'col-md-';
 $langFrm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_navigation_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -34,4 +34,4 @@ $langFrm->developerTags['fld_default_col'] = 12;
             </div>
         </div>
     </div>
-</section>
+</div>

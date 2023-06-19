@@ -57,7 +57,7 @@ foreach ($arr_listing as $sn => $row) {
                 }
                 $statusAct = ($canEdit === true) ? 'toggleStatus(event,this,' . AppConstant::YES . ')' : 'toggleStatus(event,this,' . AppConstant::NO . ')';
                 $statusClass = ($canEdit === false) ? 'disabled' : '';
-                $str = '<label class="statustab -txt-uppercase">
+                $str = '<label class="statustab text-uppercase">
                      <input ' . $active . ' type="checkbox" id="switch' . $row['faqcat_id'] . '" value="' . $row['faqcat_id'] . '" onclick="' . $statusAct . '" class="switch-labels"/>
                     <i class="switch-handles ' . $statusClass . '"></i></label>';
                 $td->appendElement('plaintext', [], $str, true);
@@ -99,11 +99,11 @@ echo $tbl->getHtml();
 </form>
 <?php echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']); ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#faqcat').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('FaqCategories', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('FaqCategories', 'updateOrder'), order, function(res) {
                     searchFaqCategories(document.frmSearch);
                 });
             },

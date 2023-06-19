@@ -14,31 +14,31 @@ if (!empty($testimonialImg)) {
 }
 $fld2->htmlAfterField = $htmlAfterField;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Testimonial_Media_setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">	
+    <div class="card-body">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
                     <ul class="tabs_nav">
                         <li><a href="javascript:void(0)" onclick="editTestimonialForm(<?php echo $testimonialId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                         <?php
-                        $inactive = ( $testimonialId == 0 ) ? 'fat-inactive' : '';
+                        $inactive = ($testimonialId == 0) ? 'fat-inactive' : '';
                         foreach ($languages as $langId => $langName) {
-                            ?>
+                        ?>
                             <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($testimonialId > 0) { ?> onclick="editTestimonialLangForm(<?php echo $testimonialId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
                         <?php } ?>
                         <li><a class="active" href="javascript:void(0)" onclick="testimonialMediaForm(<?php echo $testimonialId ?>);"><?php echo Label::getLabel('LBL_Media'); ?></a></li>
                     </ul>
                     <div class="tabs_panel_wrap">
                         <div class="tabs_panel">
-                            <?php echo $testimonialMediaFrm->getFormHtml(); ?>			
+                            <?php echo $testimonialMediaFrm->getFormHtml(); ?>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>

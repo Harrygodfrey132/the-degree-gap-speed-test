@@ -69,12 +69,12 @@ foreach ($logs as $sn => $row) {
     }
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo $logTypeLabel . ' - <span class="label--info">' . $user['user_first_name'] . ' ' . $user['user_last_name'] . '</span>'; ?></h4>
         <a onClick="exportReport(<?php echo $post['user_id']; ?>, <?php echo $post['reportType']; ?>)" class='btn btn-primary export-btn btn-sm'><?php echo Label::getLabel('LBL_EXPORT_CSV') ?></a>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
@@ -93,4 +93,4 @@ foreach ($logs as $sn => $row) {
             </div>
         </div>
     </div>
-</section>
+</div>

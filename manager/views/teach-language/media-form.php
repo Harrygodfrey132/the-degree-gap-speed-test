@@ -24,11 +24,11 @@ if (!empty($image)) {
 $htmlAfterField .= '</div>';
 $fld1->htmlAfterField = $htmlAfterField;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_LANGUAGE_IMAGE'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -48,4 +48,4 @@ $fld1->htmlAfterField = $htmlAfterField;
             </div>
         </div>
     </div>
-</section>
+</div>

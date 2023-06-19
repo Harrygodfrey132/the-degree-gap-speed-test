@@ -26,8 +26,8 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
-                <?php } ?>							
+                    </div>
+                <?php } ?>
                 <div class="row">
                     <div class="col-md-12">
                         <div class="field-set">
@@ -38,7 +38,7 @@
                 <div class="row -align-center">
                     <div class="col-md-12">
                         <div class="field-set">
-                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'loginForm'); ?>" class="-link-underline -txt-uppercase"><?php echo Label::getLabel('LBL_Back_to_Login'); ?></a>
+                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'loginForm'); ?>" class="-link-underline text-uppercase"><?php echo Label::getLabel('LBL_Back_to_Login'); ?></a>
                         </div>
                     </div>
                 </div>

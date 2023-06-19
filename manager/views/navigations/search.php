@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="sectionbody">
-    <div class="tablewrap" >
+<div class="card-table">
+    <div class="tablewrap">
         <?php
         $arr_flds = [
             'listserial' => Label::getLabel('LBL_SRNO'),
@@ -37,9 +37,9 @@
                         if ($row['nav_active']) {
                             $active = 'checked';
                         }
-                        $statusAct = ( $canEdit === true ) ? 'toggleStatus(event,this,' . AppConstant::YES . ')' : 'toggleStatus(event,this,' . AppConstant::NO . ')';
-                        $statusClass = ( $canEdit === false ) ? 'disabled' : '';
-                        $str = '<label class="statustab -txt-uppercase">
+                        $statusAct = ($canEdit === true) ? 'toggleStatus(event,this,' . AppConstant::YES . ')' : 'toggleStatus(event,this,' . AppConstant::NO . ')';
+                        $statusClass = ($canEdit === false) ? 'disabled' : '';
+                        $str = '<label class="statustab text-uppercase">
                      <input ' . $active . ' type="checkbox" id="switch' . $row['nav_id'] . '" value="' . $row['nav_id'] . '" onclick="' . $statusAct . '" class="switch-labels"/>
                     <i class="switch-handles ' . $statusClass . '"></i> </label>';
                         $td->appendElement('plaintext', [], $str, true);
@@ -68,5 +68,5 @@
         }
         echo $tbl->getHtml();
         ?>
-    </div> 
-</div>	
+    </div>
+</div>

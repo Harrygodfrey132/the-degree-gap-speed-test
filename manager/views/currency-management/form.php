@@ -12,18 +12,18 @@ if ($defaultCurrency) {
     $frm->getField('currency_active')->setFieldTagAttribute('disabled', true);
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Currency_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">      
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <ul class="tabs_nav">
                 <li><a class="active" href="javascript:void(0)" onclick="currencyForm(<?php echo $currency_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                 <?php
                 $inactive = ($currency_id == 0) ? 'fat-inactive' : '';
                 foreach ($languages as $langId => $langName) {
-                    ?>
+                ?>
                     <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($currency_id > 0) { ?> onclick="editCurrencyLangForm(<?php echo $currency_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
                 <?php } ?>
             </ul>
@@ -31,7 +31,7 @@ if ($defaultCurrency) {
                 <div class="tabs_panel">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>
-            </div>						
+            </div>
         </div>
-    </div>						
-</section>
+    </div>
+</div>

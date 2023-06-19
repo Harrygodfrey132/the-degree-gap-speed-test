@@ -6,14 +6,14 @@ $frm->setFormTagAttribute('onsubmit', 'setup(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_SEO_URL_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">		
+    <div class="card-body">
+        <div class="row">
             <div class="col-sm-12">
-                <div class="sectionbody space">
+                <div class="card-body">
                     <div class="border-box border-box--space">
                         <?php echo $frm->getFormHtml(); ?>
                     </div>
@@ -21,4 +21,4 @@ $frm->developerTags['fld_default_col'] = 12;
             </div>
         </div>
     </div>
-</section>
+</div>

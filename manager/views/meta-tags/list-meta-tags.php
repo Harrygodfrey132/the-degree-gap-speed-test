@@ -5,10 +5,10 @@
             <?php if (!empty($frmSearch)) { ?>
                 <?php if ($showFilters) { ?>
                     <section class="section searchform_filter">
-                        <div class="sectionhead">
+                        <div class="card-head">
                             <h4> <?php echo Label::getLabel('LBL_SEARCH...'); ?></h4>
                         </div>
-                        <div class="sectionbody space togglewrap" style="display:none;">
+                        <div class="sectionbody togglewrap" style="display:none;">
                             <?php
                             $frmSearch->addFormTagAttribute('class', 'web_form');
                             $frmSearch->addFormTagAttribute('onsubmit', 'searchMetaTag(this);return false;');
@@ -24,7 +24,7 @@
                             ?>
                         </div>
                     </section>
-                    <?php
+                <?php
                 } else {
                     echo $frmSearch->getFormHtml();
                 }
@@ -32,19 +32,19 @@
             <?php } ?>
         </div>
         <div class="col-sm-12">
-            <section class="section">
+            <div class="card">
                 <?php if ($canEdit && $canAdd) { ?>
-                    <div class="sectionhead">
+                    <div class="card-head">
                         <h4><?php echo Label::getLabel('LBL_OTHER_META_TAGS_LISTING'); ?></h4>
                         <a href="javascript:void(0);" onclick="addMetaTagForm(0, '<?php echo $metaType; ?>', 0)" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
                     </div>
                 <?php } ?>
-                <div class="sectionbody">
+                <div class="card-table">
                     <div class="tablewrap">
                         <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?></div>
                     </div>
                 </div>
-            </section>
+            </div>
         </div>
     </div>
 </div>

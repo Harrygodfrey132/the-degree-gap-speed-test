@@ -2,11 +2,11 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_PACKAGE_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
@@ -98,8 +98,8 @@ $yesNoArr = AppConstant::getYesNoArr();
                             </div>
                         </div>
                     </div>
-                    
-                   <div class="row">
+
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="field-set">
                                 <div class="caption-wraper">
@@ -128,7 +128,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                                     <label class="field_label">
                                         <?php echo Label::getLabel('LBL_VIEW_CLASSES'); ?>
                                     </label>
-                                    : <strong><a target="_blank" href="<?php echo MyUtility::makeUrl('Classes').'?order_id='.$order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASSES'); ?> </a></strong>
+                                    : <strong><a target="_blank" href="<?php echo MyUtility::makeUrl('Classes') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASSES'); ?> </a></strong>
                                 </div>
                             </div>
                         </div>
@@ -137,4 +137,4 @@ $yesNoArr = AppConstant::getYesNoArr();
             </div>
         </div>
     </div>
-</section>
+</div>

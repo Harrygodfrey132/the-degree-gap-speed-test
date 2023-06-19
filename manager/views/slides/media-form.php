@@ -20,11 +20,11 @@ foreach ($displayTypes as $type => $display) {
     $field->htmlAfterField .= '<div style="margin-top:15px;">' . str_replace('{ext}', $imageExts, $extensionLabel) . '</div>';
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_SLIDE_IMAGE_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -41,4 +41,4 @@ foreach ($displayTypes as $type => $display) {
             </div>
         </div>
     </div>
-</section>
+</div>

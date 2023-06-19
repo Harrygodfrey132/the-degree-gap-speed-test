@@ -13,20 +13,20 @@ if ($etplCode == 'emails_header_footer_layout') {
 }
 
 $fld = $langFrm->getField('etpl_lang_id');
-$fld->setFieldTagAttribute('onchange', 'langForm("'.$etplCode.'",this.value)');
+$fld->setFieldTagAttribute('onchange', 'langForm("' . $etplCode . '",this.value)');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Email_Template_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">      
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
                     <?php echo $langFrm->getFormHtml(); ?>
                     <a style="display:none;" id="previewTpl" target="_blank" href="<?php echo MyUtility::makeUrl('EmailTemplates', 'preview', [$etplCode, $langId]); ?>"></a>
                 </div>
-            </div>						
+            </div>
         </div>
-    </div>						
-</section>
+    </div>
+</div>

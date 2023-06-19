@@ -8,21 +8,21 @@ $overallRating = round($data["ratrev_overall"]);
 ?>
 <div class="repeatedrow">
     <h3>
-        <?php 
-            if ($data['ratrev_type'] == AppConstant::COURSE) {
-                echo Label::getLabel('LBL_COURSE_RATING_INFORMATION');
-            } else {
-                echo Label::getLabel('LBL_TEACHER_RATING_INFORMATION');
-            }
+        <?php
+        if ($data['ratrev_type'] == AppConstant::COURSE) {
+            echo Label::getLabel('LBL_COURSE_RATING_INFORMATION');
+        } else {
+            echo Label::getLabel('LBL_TEACHER_RATING_INFORMATION');
+        }
         ?>
     </h3>
     <div class="rowbody">
         <div class="listview">
             <?php if ($data['ratrev_type'] == AppConstant::COURSE && !empty($data['course_name'])) { ?>
-            <dl class="list">
-                <dt><?php echo Label::getLabel('LBL_COURSE_NAME'); ?></dt>
-                <dd><?php echo $data['course_name']; ?></dd>
-            </dl>
+                <dl class="list">
+                    <dt><?php echo Label::getLabel('LBL_COURSE_NAME'); ?></dt>
+                    <dd><?php echo $data['course_name']; ?></dd>
+                </dl>
             <?php } ?>
             <dl class="list">
                 <dt><?php echo Label::getLabel('LBL_REVIEWED_BY'); ?></dt>
@@ -57,12 +57,12 @@ $overallRating = round($data["ratrev_overall"]);
         </div>
     </div>
     <br>
-        <?php if (empty($data['teacher_deleted'])) { ?>
-            <h3><?php echo Label::getLabel('LBL_CHANGE_STATUS'); ?></h3>
-            <div class="rowbody space">
-                <div class="listview">
-                    <?php echo $frm->getFormHtml(); ?>
-                </div>
+    <?php if (empty($data['teacher_deleted'])) { ?>
+        <h3><?php echo Label::getLabel('LBL_CHANGE_STATUS'); ?></h3>
+        <div class="rowbody">
+            <div class="listview">
+                <?php echo $frm->getFormHtml(); ?>
             </div>
-        <?php } ?>
+        </div>
+    <?php } ?>
 </div>

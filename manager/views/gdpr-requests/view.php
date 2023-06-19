@@ -1,9 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_REQUEST_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody">
+    <div class="card-table">
         <table class="table table--details">
             <tbody>
                 <tr>
@@ -22,7 +22,7 @@
             <div class="repeatedrow">
                 <br>
                 <h3><?php echo Label::getLabel('LBL_Change_Status'); ?></h3>
-                <div class="rowbody space">
+                <div class="rowbody">
                     <div class="listview">
                         <?php
                         $frm->setFormTagAttribute('class', 'web_form form_horizontal');
@@ -36,4 +36,4 @@
             </div>
         <?php } ?>
     </div>
-</section>
+</div>

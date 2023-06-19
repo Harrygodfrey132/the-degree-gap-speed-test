@@ -5,13 +5,13 @@ $frm->setFormTagAttribute('onsubmit', 'updatePassword(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_CHANGE_PASSWORD'); ?></h4>
-    </div>    
-    <div class="sectionbody space">
+    </div>
+    <div class="card-body">
         <div class="border-box border-box--space">
             <?php echo $frm->getFormHtml(); ?>
         </div>
-    </div>						
-</section>	
+    </div>
+</div>

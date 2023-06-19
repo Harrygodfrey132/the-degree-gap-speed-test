@@ -7,11 +7,11 @@ $frm->developerTags['fld_default_col'] = 12;
 $idFld = $frm->getField('tlang_id');
 $idFld->addFieldTagAttribute('id', 'tlang_id');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_TEACHING_LANGUAGE_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -22,10 +22,10 @@ $idFld->addFieldTagAttribute('id', 'tlang_id');
                         $mediaForm = ($tLangId > 0) ? 'onclick="mediaForm(' . $tLangId . ');"' : '';
                         foreach ($languages as $langId => $langName) {
                             $langForm = (intval($tLangId) > 0) ? 'onclick="langForm(' . $tLangId . ',' . $langId . ');"' : '';
-                            ?>
+                        ?>
                             <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php echo $langForm; ?>><?php echo $langName; ?></a></li>
                         <?php } ?>
-                        <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php echo $mediaForm; ?> ><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+                        <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php echo $mediaForm; ?>><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
                     </ul>
                     <div class="tabs_panel_wrap">
                         <div class="tabs_panel">
@@ -36,9 +36,9 @@ $idFld->addFieldTagAttribute('id', 'tlang_id');
             </div>
         </div>
     </div>
-</section>
+</div>
 <script>
-    $('input[name="tlang_slug"]').on('change', function (e) {
+    $('input[name="tlang_slug"]').on('change', function(e) {
         var slug = $(this).val();
         slug = slug.trim(slug.toLowerCase());
         slug = slug.replace(/[\s,<>\/\"&#%+?$@=]/g, "-");

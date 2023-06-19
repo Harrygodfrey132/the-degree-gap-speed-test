@@ -7,11 +7,11 @@ $frm->developerTags['fld_default_col'] = 12;
 $submitField = $frm->getField('btn_submit');
 $submitField->htmlBeforeField = "<p>" . html_entity_decode(nl2br($metoolInfo)) . "<p><br>";
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_MEETING_TOOL_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -24,4 +24,4 @@ $submitField->htmlBeforeField = "<p>" . html_entity_decode(nl2br($metoolInfo)) .
             </div>
         </div>
     </div>
-</section>
+</div>

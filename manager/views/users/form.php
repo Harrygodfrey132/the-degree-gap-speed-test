@@ -15,11 +15,11 @@ if (MyUtility::getLayoutDirection() == 'rtl') {
     $phoneField->addFieldTagAttribute('style', 'direction: ltr;text-align:right;');
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_USER_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
@@ -28,4 +28,4 @@ if (MyUtility::getLayoutDirection() == 'rtl') {
             </div>
         </div>
     </div>
-</section>
+</div>

@@ -7,11 +7,11 @@ $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
 
-<section class="section">
-    <div class="sectionhead" id="pmFeesectionhead-js">
+<div class="card">
+    <div class="card-head" id="pmFeesectionhead-js">
         <h4><?php echo Label::getLabel('LBL_Method_Fee_Setups'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -24,4 +24,4 @@ $frm->developerTags['fld_default_col'] = 12;
             </div>
         </div>
     </div>
-</section>
+</div>

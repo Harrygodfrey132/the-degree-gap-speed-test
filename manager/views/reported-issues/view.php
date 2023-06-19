@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_ISSUE_LOGS'); ?>
             <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
                 <span class="-color-primary color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
@@ -14,7 +14,7 @@
             </h4>
         </div>
     </div>
-    <div class="sectionbody">
+    <div class="card-table">
         <table class="table table--details">
             <thead>
                 <tr>
@@ -48,12 +48,12 @@
             </tbody>
         </table>
     </div>
-</section>
-<section class="section">
-    <div class="sectionhead">
+</div>
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_RECORD_DETAILS'); ?></h4>
     </div>
-    <div class="sectionbody">
+    <div class="card-table">
         <table class="table table--details">
             <tbody>
                 <tr>
@@ -97,4 +97,4 @@
             </tbody>
         </table>
     </div>
-</section>
+</div>

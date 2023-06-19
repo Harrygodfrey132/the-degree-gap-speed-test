@@ -7,19 +7,13 @@ $frm->developerTags['fld_default_col'] = 12;
 $fld = $frm->getField('applbl_key_label');
 $fld->setFieldTagAttribute('disabled', 'disabled');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Setup_App_Labels'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">	
-            <div class="col-sm-12">
-                <div class=" sectionbody space">
-                    <div class="border-box border-box--space">
-                        <?php echo $frm->getFormHtml(); ?>
-                    </div>
-                </div>
-            </div>
+    <div class="card-body">
+        <div class="border-box border-box--space">
+            <?php echo $frm->getFormHtml(); ?>
         </div>
     </div>
-</section>
+</div>

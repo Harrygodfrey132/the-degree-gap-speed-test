@@ -9,21 +9,20 @@ $fld->setFieldTagAttribute('onChange', 'showHideCommentBox(this.value)');
 $fldBl = $frm->getField('tereq_comments');
 $fldBl->setFieldTagAttribute('id', 'comments');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_UPDATE_STATUS'); ?></h4>
     </div>
-    <div class="sectionbody space">      
+    <div class="card-body">
         <div class="tabs_nav_container responsive flat">
             <div class="tabs_panel_wrap">
                 <div class="tabs_panel">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>
-            </div>						
+            </div>
         </div>
-    </div>						
-</section>
+    </div>
+</div>
 <script>
-
-$('#comments').parents('.row').addClass('hide');
+    $('#comments').parents('.row').addClass('hide');
 </script>

@@ -2,11 +2,11 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_COURSE_DETAIL'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="add border-box border-box--space">
             <div class="repeatedrow">
                 <form class="web_form form_horizontal">
@@ -122,4 +122,4 @@ $yesNoArr = AppConstant::getYesNoArr();
             </div>
         </div>
     </div>
-</section>
+</div>

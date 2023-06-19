@@ -5,11 +5,11 @@ $langFrm->setFormTagAttribute('onsubmit', 'langSetup(this); return(false);');
 $langFrm->developerTags['colClassPrefix'] = 'col-md-';
 $langFrm->developerTags['fld_default_col'] = 12;
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_Coupon_Setup'); ?></h4>
     </div>
-    <div class="sectionbody space">
+    <div class="card-body">
         <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
@@ -19,7 +19,7 @@ $langFrm->developerTags['fld_default_col'] = 12;
                         $inactive = ($couponId == 0) ? 'fat-inactive' : '';
                         if ($couponId > 0) {
                             foreach ($languages as $langId => $langName) {
-                                ?>
+                        ?>
                                 <li><a class="<?php echo ($coupon_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $couponId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
                             <?php } ?>
                         <?php } ?>
@@ -33,4 +33,4 @@ $langFrm->developerTags['fld_default_col'] = 12;
             </div>
         </div>
     </div>
-</section>
+</div>

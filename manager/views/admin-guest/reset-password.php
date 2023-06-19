@@ -22,7 +22,7 @@
                             <div class="field_cover field_cover--lock">
                                 <div class="captcha-wrap">
                                     <?php echo $frmResetPassword->getFieldHTML('confirm_pwd'); ?>
-                                    <?php echo $frmResetPassword->getFieldHTML('apr_id'); ?> 
+                                    <?php echo $frmResetPassword->getFieldHTML('apr_id'); ?>
                                     <?php echo $frmResetPassword->getFieldHTML('token'); ?>
                                 </div>
                             </div>
@@ -39,7 +39,7 @@
                 <div class="row -align-center">
                     <div class="col-md-12">
                         <div class="field-set">
-                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'loginForm'); ?>" class="-link-underline -txt-uppercase"><?php echo Label::getLabel('LBL_Back_to_Login'); ?></a>
+                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'loginForm'); ?>" class="-link-underline text-uppercase"><?php echo Label::getLabel('LBL_Back_to_Login'); ?></a>
                         </div>
                     </div>
                 </div>

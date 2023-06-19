@@ -11,12 +11,12 @@ $fld = $frm->getField('coupon_max_discount');
 $fld->addFieldTagAttribute('id', 'coupon_max_discount');
 $fld->setWrapperAttribute('id', 'coupon_max_discount_div');
 ?>
-<section class="section">
-    <div class="sectionhead">
+<div class="card">
+    <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_COUPON_SETUP'); ?></h4>
     </div>
-    <div class="sectionbody space">
-        <div class="row">	
+    <div class="card-body">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="tabs_nav_container responsive flat">
                     <ul class="tabs_nav">
@@ -24,7 +24,7 @@ $fld->setWrapperAttribute('id', 'coupon_max_discount_div');
                         <?php
                         $inactive = ($couponId == 0) ? 'fat-inactive' : '';
                         foreach ($languages as $langId => $langName) {
-                            ?>
+                        ?>
                             <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($couponId > 0) { ?> onclick="langForm(<?php echo $couponId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
                         <?php } ?>
                     </ul>
@@ -37,9 +37,9 @@ $fld->setWrapperAttribute('id', 'coupon_max_discount_div');
             </div>
         </div>
     </div>
-</section>
+</div>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         bindDatetimePicker(".dateTimeFld");
     });
 </script>
