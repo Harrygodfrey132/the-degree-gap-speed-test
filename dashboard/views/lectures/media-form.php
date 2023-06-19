@@ -5,8 +5,8 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->setFormTagAttribute('id', 'frmLectureMedia' . $time);
 $frm->setFormTagAttribute('onsubmit', 'setupLectureMedia("frmLectureMedia' . $time . '"); return false;');
 $videoFld = $frm->getField('lecsrc_link');
-$videoFld->addFieldTagAttribute('onblur', 'validateVideolink(this);');
-$videoFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_VIDEO_LINK_PLACEHOLDER'));
+// $videoFld->addFieldTagAttribute('onblur', 'validateVideolink(this);');
+// $videoFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_VIDEO_LINK_PLACEHOLDER'));
 $fld = $frm->getField('btn_cancel');
 $fld->setFieldTagAttribute('onclick', 'cancelLecture("' . $lectureId . '");');
 ?>

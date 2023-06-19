@@ -2,18 +2,17 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 $frm->setFormTagAttribute('class', 'form');
-$frm->setFormTagAttribute('onsubmit', 'setupPreviewVideo(this); return(false);');
+$frm->setFormTagAttribute('onsubmit', 'intendedLearnersForm(this); return(false);');
 $frm->setFormTagAttribute('id', 'frmCourses');
 $crsFld = $frm->getField('course_image');
 $crsFld->setFieldTagAttribute('onchange', 'setupMedia()');
-// $videoFld = $frm->getField('course_preview_video');
-// $videoFld->addFieldTagAttribute('onblur', 'validateVideolink(this);');
-// $videoFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_VIDEO_LINK_PLACEHOLDER'));
+$videoFld = $frm->getField('course_preview_video');
+$videoFld->addFieldTagAttribute('onchange', 'uploadVideo(this);');
 $fld = $frm->getField('btn_submit');
 $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
-// $videoId = YouTube::getVideoId($videoFld->value);
-
+$fld = $frm->getField('btn_submit');
 ?>
+<?php echo $frm->getFormTag(); ?>
 <div class="page-layout">
     <div class="page-layout__small">
         <?php echo $this->includeTemplate('courses/sidebar.php', ['frm' => $frm, 'active' => 1, 'courseId' => $courseId]) ?>
@@ -44,7 +43,6 @@ $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
                 </nav>
                 <div class="tabs-data">
                     <div class="box-panel__container">
-                        <?php echo $frm->getFormTag(); ?>
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
                                 <div class="media-placeholder ratio ratio--16by9">
@@ -85,16 +83,12 @@ $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
                                 </button>
                             </div>
                         </div>
-                        <?php echo $frm->getFieldHtml('course_id'); ?>
-                        </form>
-                        <?php echo $frm->getExternalJS(); ?>
-
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
                                 <div class="media-placeholder ratio ratio--16by9">
                                     <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo !empty($videoUrl) ? 'block' : 'none'; ?>">
                                         <!-- <div id="YTPlayerJs"></div> -->
-                                        <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:375px;height:211px" allow="encrypted-media" allowfullscreen></iframe>
+                                        <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
                                         <!-- [ DEFAULT ICON ========= -->
                                         <a href="javascript:void(0)" class="close" onclick="removeMedia();"></a>
                                     </div>
@@ -115,16 +109,13 @@ $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
                                     echo Label::getLabel('LBL_LEARN_HOW_TO_MAKE_YOURS_AWESOME!');
                                     ?>
                                 </p>
-                                <form name="frmVideo" id="frmVideo" action="<?php echo MyUtility::makeUrl('Courses', 'setupVideo'); ?>" method="post" enctype="multipart/form-data">
-                                    <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
-                                        <svg class="icon icon--back margin-right-3">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#video-camera"></use>
-                                        </svg>
-                                        <?php echo Label::getLabel('LBL_UPLOAD_VIDEO'); ?>
-                                        <input type="file" onchange="uploadVideo(this);" name="file" />
-                                        <?php echo $frm->getFieldHtml('course_id'); ?>
-                                    </button>
-                                </form>
+                                <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
+                                    <svg class="icon icon--back margin-right-3">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#video-camera"></use>
+                                    </svg>
+                                    <?php echo Label::getLabel('LBL_UPLOAD_VIDEO'); ?>
+                                    <?php echo $frm->getFieldHtml('course_preview_video'); ?>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -133,3 +124,6 @@ $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
         </div>
     </div>
 </div>
+<?php echo $frm->getFieldHtml('course_id'); ?>
+</form>
+<?php echo $frm->getExternalJS(); ?>

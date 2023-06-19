@@ -10,6 +10,7 @@ class Video
     {
         $this->instance = new VideoCipher();
         if (!$this->instance->init()) {
+            MyUtility::dieJsonError($this->instance->getError());
             return false;
         }
     }
@@ -43,6 +44,10 @@ class Video
     {
         if (!$credentials = $this->instance->getCredentials()) {
             $this->error = $this->instance->getError();
+            return false;
+        }
+        if (empty($credentials['videoId'])) {
+            $this->error = Label::getLabel('LBL_UNBALE_TO_UPLOAD_THE_FILE');
             return false;
         }
         $this->videoId = $credentials['videoId'];

@@ -356,20 +356,28 @@ class Lecture extends MyAppModel
      */
     public function setupMedia(array $post)
     {
+    // pr($post);
         $db = FatApp::getDb();
         if (!$db->startTransaction()) {
             $this->error = $db->getError();
             return false;
         }
-        if (!$duration = YouTube::getYoutubeVideoDuration($post['lecsrc_link'])) {
+        /* if (!$duration = YouTube::getYoutubeVideoDuration($post['lecsrc_link'])) {
             $this->error = Label::getLabel('LBL_UNABLE_TO_GET_VIDEO_DETAILS');
             return false;
+        } */
+        $video = new Video();
+        if (!$video->upload($post['lecsrc_link'])) {
+            $this->error = $video->getError();
+            return false;
         }
+
+        $duration = 0;
         $data = [
             'lecsrc_id' => $post['lecsrc_id'],
             'lecsrc_type' => static::TYPE_RESOURCE_EXTERNAL_URL,
             'lecsrc_duration' => $duration,
-            'lecsrc_link' => $post['lecsrc_link'],
+            'lecsrc_link' => $video->getVideoId(),
             'lecsrc_lecture_id' => $this->getMainTableRecordId(),
             'lecsrc_course_id' => $post['lecsrc_course_id'],
         ];

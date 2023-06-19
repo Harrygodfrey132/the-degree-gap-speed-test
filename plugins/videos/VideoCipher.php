@@ -142,6 +142,9 @@ class VideoCipher extends FatModel
         if ($err) {
             $this->error = "cURL Error #:" . $err;
             return false;
+        } elseif (!empty($response['message'])) {
+            $this->error = "Error :" . $response['message'];
+            return false;
         }
         return (array)$result = json_decode($response, true);
     }

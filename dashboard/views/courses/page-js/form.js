@@ -139,7 +139,7 @@ $(function () {
         }, { fOutMode: 'json' });
     };
     uploadVideo = function () {
-        var data = new FormData($('#frmVideo')[0]);
+        var data = new FormData($('#frmCourses')[0]);
         fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setupVideo'), data, function (res) {
             if (res.status == 1) {
                 mediaForm();
@@ -324,30 +324,35 @@ $(function () {
             $('#sectionLectures' + lectureId).html(res);
         });
     };
-    validateVideolink = function (field) {
-        let frm = field.form;
-        let url = field.value.trim();
-        if (url == '') {
-            return false;
-        }
-        let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|\?v=)([^#\&\?]*).*/;
-        let matches = url.match(regExp);
-        if (matches && matches[2].length == 11) {
-            let validUrl = "https://www.youtube.com/embed/";
-            validUrl += matches[2];
-            $(field).val(validUrl);
-        } else {
-            $(field).val('');
-        }
-        $(frm).validate();
-    };
+    // validateVideolink = function (field) {
+    //     let frm = field.form;
+    //     let url = field.value.trim();
+    //     if (url == '') {
+    //         return false;
+    //     }
+    //     let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|\?v=)([^#\&\?]*).*/;
+    //     let matches = url.match(regExp);
+    //     if (matches && matches[2].length == 11) {
+    //         let validUrl = "https://www.youtube.com/embed/";
+    //         validUrl += matches[2];
+    //         $(field).val(validUrl);
+    //     } else {
+    //         $(field).val('');
+    //     }
+    //     $(frm).validate();
+    // };
     setupLectureMedia = function (frm) {
         if (!$("#" + frm).validate()) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Lectures', 'setupMedia'), fcom.frmData($("#" + frm)), function (res) {
+        var data = new FormData($("#" + frm)[0]);
+        fcom.ajaxMultipart(fcom.makeUrl('Lectures', 'setupMedia'), data, function (res) {
             lectureResourceForm(res.lectureId);
-        });
+        }, { fOutMode: 'json' });
+
+        /* fcom.updateWithAjax(fcom.makeUrl('Lectures', 'setupMedia'), fcom.frmData($("#" + frm)), function (res) {
+            lectureResourceForm(res.lectureId);
+        }); */
     };
     lectureResourceForm = function (lectureId, process = true) {
         fcom.ajax(fcom.makeUrl('LectureResources', 'index', [lectureId]), '', function (res) {

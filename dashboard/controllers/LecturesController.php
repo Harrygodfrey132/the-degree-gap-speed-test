@@ -212,8 +212,9 @@ class LecturesController extends DashboardController
     public function setupMedia()
     {
         $frm = $this->getMediaForm();
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        // pr($_FILES);
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData() + $_FILES)) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         if (Course::getAttributesById($post['lecsrc_course_id'], 'course_user_id') != $this->siteUserId) {
             FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
@@ -233,7 +234,7 @@ class LecturesController extends DashboardController
             }
         }
         $lecture = new Lecture($post['lecsrc_lecture_id']);
-        if (!$lecture->setupMedia($post)) {
+        if (!$lecture->setupMedia($post + $_FILES)) {
             FatUtility::dieJsonError($lecture->getError());
         }
         FatUtility::dieJsonSuccess([
@@ -265,10 +266,10 @@ class LecturesController extends DashboardController
     private function getMediaForm(): Form
     {
         $frm = new Form('frmLectureMedia');
-        $fld = $frm->addTextBox(Label::getLabel('LBl_YOUTUBE_URL'), 'lecsrc_link');
+        $fld = $frm->addFileUpload(Label::getLabel('LBl_LECTURE_VIDEO'), 'lecsrc_link');
         $fld->requirements()->setRequired();
-        $fld->requirements()->setRegularExpressionToValidate(AppConstant::INTRODUCTION_VIDEO_LINK_REGEX);
-        $fld->requirements()->setCustomErrorMessage(Label::getLabel('MSG_PLEASE_ENTER_VALID_VIDEO_LINK'));
+        // $fld->requirements()->setRegularExpressionToValidate(AppConstant::INTRODUCTION_VIDEO_LINK_REGEX);
+        // $fld->requirements()->setCustomErrorMessage(Label::getLabel('MSG_PLEASE_ENTER_VALID_VIDEO_LINK'));
         $fld = $frm->addHiddenField('', 'lecsrc_lecture_id');
         $fld->requirements()->setRequired();
         $fld->requirements()->setInt();

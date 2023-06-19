@@ -238,7 +238,7 @@ class CoursesController extends DashboardController
      *
      * @return json
      */
-    public function setupPreviewVideo()
+    /* public function setupPreviewVideo()
     {
         $frm = $this->getMediaForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
@@ -250,7 +250,7 @@ class CoursesController extends DashboardController
             FatUtility::dieJsonError($course->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_SETUP_SUCCESSFUL'));
-    }
+    } */
 
     /**
      * Setup course media
@@ -288,7 +288,7 @@ class CoursesController extends DashboardController
             FatUtility::dieJsonError($course->getError());
         }
         $video = new Video();
-        if (!$video->upload($_FILES['file'])) {
+        if (!$video->upload($_FILES['course_preview_video'])) {
             FatUtility::dieJsonSuccess($video->getError());
         }
 
@@ -825,10 +825,7 @@ class CoursesController extends DashboardController
     {
         $frm = new Form('frmCourses');
         $frm->addFileUpload(Label::getLabel('LBl_COURSE_IMAGE'), 'course_image');
-        /* $fld = $frm->addTextBox(Label::getLabel('LBl_YOUTUBE_URL'), 'course_preview_video');
-        $fld->requirements()->setRequired();
-        $fld->requirements()->setRegularExpressionToValidate(AppConstant::INTRODUCTION_VIDEO_LINK_REGEX);
-        $fld->requirements()->setCustomErrorMessage(Label::getLabel('MSG_PLEASE_ENTER_VALID_VIDEO_LINK')); */
+        $frm->addFileUpload(Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'), 'course_preview_video');
         $frm->addHiddenField('', 'course_id')->requirements()->setInt();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_&_NEXT'));
         return $frm;
