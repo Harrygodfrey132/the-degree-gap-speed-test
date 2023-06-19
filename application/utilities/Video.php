@@ -1,0 +1,80 @@
+<?php
+
+class Video
+{
+    private $instance;
+    private $error;
+    private $videoId;
+
+    public function __construct()
+    {
+        $this->instance = new VideoCipher();
+        if (!$this->instance->init()) {
+            return false;
+        }
+    }
+
+    public function getVideoId()
+    {
+        return $this->videoId;
+    }
+
+    public function getError()
+    {
+        return $this->error;
+    }
+
+    public function getUrl(string $id)
+    {
+        if (empty($id)) {
+            return false;
+        }
+        if (!$result = $this->instance->getOtp($id)) {
+            return false;
+        }
+        /* returned this key in case of error */
+        if (isset($result['message'])) {
+            return false;
+        }
+        return VideoCipher::VIDEO_URL . '?otp=' . $result['otp'] . '&playbackInfo=' . $result['playbackInfo'];
+    }
+
+    public function upload($file)
+    {
+        if (!$credentials = $this->instance->getCredentials()) {
+            $this->error = $this->instance->getError();
+            return false;
+        }
+        $this->videoId = $credentials['videoId'];
+        $credentials = (array)$credentials['clientPayload'];
+        $this->instance->params = [
+            'key' => $credentials['key'],
+            'success_action_status' => 201,
+            'success_action_redirect' => MyUtility::makeFullUrl('Courses', 'videoUploadSuccess'),
+            'x-amz-signature' => $credentials['x-amz-signature'],
+            'x-amz-credential' => $credentials['x-amz-credential'],
+            'x-amz-algorithm' => $credentials['x-amz-algorithm'],
+            'x-amz-date' => $credentials['x-amz-date'],
+            'policy' => $credentials['policy'],
+            'uploadLink' => $credentials['uploadLink']
+        ];
+
+        if (!$this->instance->upload($file)) {
+            $this->error = $this->instance->getError();
+            return false;
+        }
+        return true;
+    }
+
+    public function remove(string $id)
+    {
+        if (empty($id)) {
+            return true;
+        }
+        if (!$this->instance->remove($id)) {
+            $this->error = $this->instance->getError();
+            return false;
+        }
+        return true;
+    }
+}

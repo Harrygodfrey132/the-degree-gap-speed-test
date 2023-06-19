@@ -20,6 +20,8 @@ function fatAutoLoader($className)
         require_once CONF_INSTALLATION_PATH . 'plugins/conversion/' . $className . '.php';
     } else if (file_exists(CONF_INSTALLATION_PATH . 'plugins/translator/' . $className . '.php')) {
         require_once CONF_INSTALLATION_PATH . 'plugins/translator/' . $className . '.php';
+    } else if (file_exists(CONF_INSTALLATION_PATH . 'plugins/videos/' . $className . '.php')) {
+        require_once CONF_INSTALLATION_PATH . 'plugins/videos/' . $className . '.php';
     } else if (file_exists(CONF_APPLICATION_PATH . 'utilities/' . $className . '.php')) {
         require_once CONF_APPLICATION_PATH . 'utilities/' . $className . '.php';
     } else if (file_exists(CONF_APPLICATION_PATH . 'controllers/' . $className . '.php')) {

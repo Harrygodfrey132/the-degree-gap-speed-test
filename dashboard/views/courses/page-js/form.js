@@ -10,12 +10,12 @@ $(function () {
             fcom.setEditorLayout(siteLangId);
         });
     };
-    
+
     mediaForm = function (process = true) {
         fcom.ajax(fcom.makeUrl('Courses', 'mediaForm', [courseId]), '', function (res) {
             $('#pageContentJs').html(res);
             getCourseEligibility();
-        }, {process: process});
+        }, { process: process });
     };
     intendedLearnersForm = function () {
         fcom.ajax(fcom.makeUrl('Courses', 'intendedLearnersForm', [courseId]), '', function (res) {
@@ -40,7 +40,7 @@ $(function () {
             getCourseEligibility();
         });
     };
-    updateIntendedOrder = function() {
+    updateIntendedOrder = function () {
         var order = [];
         $('.sortable_ids').each(function () {
             order.push($(this).val());
@@ -138,7 +138,16 @@ $(function () {
             }
         }, { fOutMode: 'json' });
     };
-    setupPreviewVideo = function () {
+    uploadVideo = function () {
+        var data = new FormData($('#frmVideo')[0]);
+        fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setupVideo'), data, function (res) {
+            if (res.status == 1) {
+                mediaForm();
+                getCourseEligibility();
+            }
+        }, { fOutMode: 'json' });
+    };
+    /* setupPreviewVideo = function () {
         var frm = $('#frmCourses')[0];
         if (!$(frm).validate()) {
             return;
@@ -147,10 +156,10 @@ $(function () {
             intendedLearnersForm();
             getCourseEligibility();
         }, { fOutMode: 'json' });
-    };
-    removeMedia = function(type = '') {
+    }; */
+    removeMedia = function (type = '') {
         if (confirm(langLbl.confirmRemove)) {
-            fcom.updateWithAjax(fcom.makeUrl('Courses', 'removeMedia', [courseId]), {type}, function (res) {
+            fcom.updateWithAjax(fcom.makeUrl('Courses', 'removeMedia', [courseId]), { type }, function (res) {
                 mediaForm();
                 getCourseEligibility();
             });
@@ -160,7 +169,7 @@ $(function () {
     getCourseEligibility = function () {
         fcom.updateWithAjax(fcom.makeUrl('Courses', 'getEligibilityStatus', [courseId]), '', function (res) {
             setCompletedStatus(res.criteria);
-        }, {'process' : false});
+        }, { 'process': false });
     };
     setCompletedStatus = function (criteria) {
         $('.general-info-js, .intended-learner-js, .course-price-js, .curriculum-js, .course-setting-js').removeClass('is-completed').addClass('is-progress');
@@ -401,7 +410,7 @@ $(function () {
         }
     }
 });
-$(document).ready(function(){
+$(document).ready(function () {
     $('body').on('input', 'input[type="text"], textarea', function () {
         var ele = $(this).parent();
         if ($(ele).hasClass('field-count')) {
