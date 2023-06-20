@@ -188,6 +188,7 @@ class LecturesController extends DashboardController
 
         $obj = new Lecture($lectureId);
         $data = $obj->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
+        // pr($data);
         $data['lecsrc_lecture_id'] = $lectureId;
         $data['lecsrc_course_id'] = $lecture['lecture_course_id'];
 
@@ -212,7 +213,6 @@ class LecturesController extends DashboardController
     public function setupMedia()
     {
         $frm = $this->getMediaForm();
-        // pr($_FILES);
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData() + $_FILES)) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
@@ -232,6 +232,7 @@ class LecturesController extends DashboardController
             if (!$resource || $resource['lecsrc_lecture_id'] != $post['lecsrc_lecture_id']) {
                 FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_DATA_SENT'));
             }
+
         }
         $lecture = new Lecture($post['lecsrc_lecture_id']);
         if (!$lecture->setupMedia($post + $_FILES)) {
@@ -241,6 +242,31 @@ class LecturesController extends DashboardController
             'lectureId' => $post['lecsrc_lecture_id'],
             'msg' => Label::getLabel('LBL_SETUP_SUCCESSFUL')
         ]);
+    }
+
+    public function removeMedia()
+    {
+        $lecResourceId = FatApp::getPostedData('id', FatUtility::VAR_INT, 0);
+        $lectureId = FatApp::getPostedData('lecture_id', FatUtility::VAR_INT, 0);
+        $courseId = FatApp::getPostedData('courseId', FatUtility::VAR_INT, 0);
+        if ($lecResourceId < 1 || $lectureId < 1 || $courseId < 1) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+
+        /* validate lecture id */
+        if (Course::getAttributesById($courseId, 'course_user_id') != $this->siteUserId) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+        }
+        if (Lecture::getAttributesById($lectureId, 'lecture_course_id') != $courseId) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_DATA_SENT'));
+        }
+
+        $lecture = new Lecture();
+        if (!$lecture->removeMedia($lecResourceId)) {
+            FatUtility::dieJsonError($lecture->getError());
+        }
+
+        FatUtility::dieJsonSuccess(Label::getLabel('LBL_VIDEO_REMOVED_SUCCESSFULLY'));
     }
 
     /**
@@ -268,8 +294,6 @@ class LecturesController extends DashboardController
         $frm = new Form('frmLectureMedia');
         $fld = $frm->addFileUpload(Label::getLabel('LBl_LECTURE_VIDEO'), 'lecsrc_link');
         $fld->requirements()->setRequired();
-        // $fld->requirements()->setRegularExpressionToValidate(AppConstant::INTRODUCTION_VIDEO_LINK_REGEX);
-        // $fld->requirements()->setCustomErrorMessage(Label::getLabel('MSG_PLEASE_ENTER_VALID_VIDEO_LINK'));
         $fld = $frm->addHiddenField('', 'lecsrc_lecture_id');
         $fld->requirements()->setRequired();
         $fld->requirements()->setInt();

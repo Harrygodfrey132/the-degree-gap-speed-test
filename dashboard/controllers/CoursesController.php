@@ -292,6 +292,13 @@ class CoursesController extends DashboardController
             FatUtility::dieJsonSuccess($video->getError());
         }
 
+        /* remove previous video if exists */
+        $videoId = Course::getAttributesById($courseId, 'course_preview_video');
+        if (!empty($videoId)) {
+            if (!$video->remove($videoId)) {
+                FatUtility::dieJsonError($video->getError());
+            }
+        }
         $course->setFldValue('course_preview_video', $video->getVideoId());
         if (!$course->save()) {
             FatUtility::dieJsonError($course->getError());
@@ -319,12 +326,10 @@ class CoursesController extends DashboardController
             FatUtility::dieJsonSuccess(Label::getLabel('MSG_IMAGE_REMOVED_SUCCESSFULLY'));
         } else {
             $videoId = Course::getAttributesById($courseId, 'course_preview_video');
-
             $video = new Video();
             if (!$video->remove($videoId)) {
                 FatUtility::dieJsonError($video->getError());
             }
-
             $course->setFldValue('course_preview_video', '');
             if (!$course->save()) {
                 FatUtility::dieJsonError($course->getError());

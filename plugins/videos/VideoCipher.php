@@ -62,6 +62,17 @@ class VideoCipher extends FatModel
         return $response;
     }
 
+    public function get(string $id)
+    {
+        $this->method = 'GET';
+        $this->endpoint = self::HOST . 'videos/' . $id;
+
+        if (!$response = $this->exeCurlRequest()) {
+            return false;
+        }
+        return $response;
+    }
+
     public function remove(string $id)
     {
         $this->method = 'DELETE';
@@ -119,7 +130,6 @@ class VideoCipher extends FatModel
             "Content-Type: application/json"
         );
         $params = $this->params;
-
         $curl = curl_init();
         curl_setopt_array($curl, array(
             CURLOPT_URL => $this->endpoint,
@@ -137,15 +147,18 @@ class VideoCipher extends FatModel
         ));
 
         $response = curl_exec($curl);
+        // pr($response, 0);
         $err = curl_error($curl);
         curl_close($curl);
         if ($err) {
+        // die('1');
             $this->error = "cURL Error #:" . $err;
             return false;
         } elseif (!empty($response['message'])) {
+            // die('2');
             $this->error = "Error :" . $response['message'];
             return false;
         }
-        return (array)$result = json_decode($response, true);
+        return (array)json_decode($response, true);
     }
 }

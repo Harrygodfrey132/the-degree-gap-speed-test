@@ -147,16 +147,6 @@ $(function () {
             }
         }, { fOutMode: 'json' });
     };
-    /* setupPreviewVideo = function () {
-        var frm = $('#frmCourses')[0];
-        if (!$(frm).validate()) {
-            return;
-        }
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setupPreviewVideo'), fcom.frmData(frm), function (res) {
-            intendedLearnersForm();
-            getCourseEligibility();
-        }, { fOutMode: 'json' });
-    }; */
     removeMedia = function (type = '') {
         if (confirm(langLbl.confirmRemove)) {
             fcom.updateWithAjax(fcom.makeUrl('Courses', 'removeMedia', [courseId]), { type }, function (res) {
@@ -324,23 +314,7 @@ $(function () {
             $('#sectionLectures' + lectureId).html(res);
         });
     };
-    // validateVideolink = function (field) {
-    //     let frm = field.form;
-    //     let url = field.value.trim();
-    //     if (url == '') {
-    //         return false;
-    //     }
-    //     let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|\?v=)([^#\&\?]*).*/;
-    //     let matches = url.match(regExp);
-    //     if (matches && matches[2].length == 11) {
-    //         let validUrl = "https://www.youtube.com/embed/";
-    //         validUrl += matches[2];
-    //         $(field).val(validUrl);
-    //     } else {
-    //         $(field).val('');
-    //     }
-    //     $(frm).validate();
-    // };
+
     setupLectureMedia = function (frm) {
         if (!$("#" + frm).validate()) {
             return;
@@ -349,10 +323,15 @@ $(function () {
         fcom.ajaxMultipart(fcom.makeUrl('Lectures', 'setupMedia'), data, function (res) {
             lectureResourceForm(res.lectureId);
         }, { fOutMode: 'json' });
-
-        /* fcom.updateWithAjax(fcom.makeUrl('Lectures', 'setupMedia'), fcom.frmData($("#" + frm)), function (res) {
-            lectureResourceForm(res.lectureId);
-        }); */
+    };
+    removeLectureVideo = function (id) {
+        if (confirm(langLbl.confirmRemove)) {
+            var lecture_id = $('input[name="lecsrc_lecture_id"]').val();
+            fcom.updateWithAjax(fcom.makeUrl('Lectures', 'removeMedia'), { id, lecture_id, courseId }, function (res) {
+                lectureMediaForm(lecture_id);
+                getCourseEligibility();
+            });
+        }
     };
     lectureResourceForm = function (lectureId, process = true) {
         fcom.ajax(fcom.makeUrl('LectureResources', 'index', [lectureId]), '', function (res) {

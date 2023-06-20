@@ -104,7 +104,7 @@
                                     </div>
                                 </dd>
                             </dl>
-                            <dl class="list">
+                            <?php /*dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?></dt>
                                 <dd>
                                     <?php if (!empty($requestData['coapre_preview_video'])) { ?>
@@ -115,7 +115,7 @@
                                         <?php echo Label::getLabel('LBL_NA'); ?>
                                     <?php } ?>
                                 </dd>
-                            </dl>
+                            </dl */ ?>
 
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_CONTENT'); ?></dt>

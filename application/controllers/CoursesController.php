@@ -182,7 +182,11 @@ class CoursesController extends MyAppController
         $srch->addCondition('course.course_id', '=', $courseId);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
-        $this->set('course', FatApp::getDb()->fetch($srch->getResultSet()));
+        $course = FatApp::getDb()->fetch($srch->getResultSet());
+        $this->sets([
+            'course' => $course,
+            'videoUrl' => (new Video())->getUrl($course['course_preview_video'])
+        ]);
         $this->_template->render(false, false);
     }
 

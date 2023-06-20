@@ -82,4 +82,16 @@ class Video
         }
         return true;
     }
+
+    public function getDetails(string $id)
+    {
+        if (empty($id)) {
+            return true;
+        }
+        if (!$response = $this->instance->get($id)) {
+            $this->error = $this->instance->getError();
+            return false;
+        }
+        return $response;
+    }
 }

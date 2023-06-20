@@ -87,7 +87,6 @@ $fld = $frm->getField('btn_submit');
                             <div class="media-uploader__asset">
                                 <div class="media-placeholder ratio ratio--16by9">
                                     <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo !empty($videoUrl) ? 'block' : 'none'; ?>">
-                                        <!-- <div id="YTPlayerJs"></div> -->
                                         <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
                                         <!-- [ DEFAULT ICON ========= -->
                                         <a href="javascript:void(0)" class="close" onclick="removeMedia();"></a>
