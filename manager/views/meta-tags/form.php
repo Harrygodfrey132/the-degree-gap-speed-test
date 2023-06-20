@@ -17,20 +17,24 @@ if ($metaType == MetaTag::META_GROUP_OTHER) {
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_Meta_Tag_Setup'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Meta_Tag_Setup'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
-        <div class="tabs-container responsive flat">
-            <ul class="tabs-nav">
-                <li><a class="active" href="javascript:void(0)" onclick="editMetaTagForm(<?php echo "$metaId,'$metaType',$recordId" ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                <?php
-                $inactive = ($metaId == 0) ? 'fat-inactive' : '';
-                foreach ($languages as $langId => $langName) {
-                ?>
-                    <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($metaId > 0) { ?> onclick="editMetaTagLangForm(<?php echo "$metaId,$langId,'$metaType'" ?>);" <?php } ?>><?php echo $langName; ?></a></li>
-                <?php } ?>
-            </ul>
-            <div class="tabs-wrap">
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <li><a class="active" href="javascript:void(0)" onclick="editMetaTagForm(<?php echo "$metaId,'$metaType',$recordId" ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+                    <?php
+                    $inactive = ($metaId == 0) ? 'fat-inactive' : '';
+                    foreach ($languages as $langId => $langName) {
+                    ?>
+                        <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($metaId > 0) { ?> onclick="editMetaTagLangForm(<?php echo "$metaId,$langId,'$metaType'" ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+                    <?php } ?>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
                 <div class="tabs_panel">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>

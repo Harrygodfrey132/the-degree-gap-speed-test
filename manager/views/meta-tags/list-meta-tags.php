@@ -31,7 +31,11 @@
     <div class="card">
         <?php if ($canEdit && $canAdd) { ?>
             <div class="card-head">
-                <h4><?php echo Label::getLabel('LBL_OTHER_META_TAGS_LISTING'); ?></h4>
+                <div class="card-head-label">
+                    <h3 class="card-head-title">
+                        <?php echo Label::getLabel('LBL_OTHER_META_TAGS_LISTING'); ?>
+                    </h3>
+                </div>
                 <a href="javascript:void(0);" onclick="addMetaTagForm(0, '<?php echo $metaType; ?>', 0)" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
             </div>
         <?php } ?>

@@ -71,7 +71,9 @@ foreach ($logs as $sn => $row) {
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo $logTypeLabel . ' - <span class="label--info">' . $user['user_first_name'] . ' ' . $user['user_last_name'] . '</span>'; ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo $logTypeLabel . ' - <span class="label--info">' . $user['user_first_name'] . ' ' . $user['user_last_name'] . '</span>'; ?></h3>
+        </div>
         <a onClick="exportReport(<?php echo $post['user_id']; ?>, <?php echo $post['reportType']; ?>)" class='btn btn-primary export-btn btn-sm'><?php echo Label::getLabel('LBL_EXPORT_CSV') ?></a>
     </div>
     <div class="card-body">

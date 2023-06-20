@@ -32,7 +32,9 @@ foreach ($learners as $sn => $row) {
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_STUDENTS'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_STUDENTS'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <div class="table-responsive">

@@ -9,7 +9,9 @@ $frm->developerTags['fld_default_col'] = 12;
 
 <div class="card">
     <div class="card-head" id="pmFeesectionhead-js">
-        <h4><?php echo Label::getLabel('LBL_Method_Fee_Setups'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Method_Fee_Setups'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <div id="pmFeeForm-js">

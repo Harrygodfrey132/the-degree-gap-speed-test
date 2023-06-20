@@ -11,22 +11,30 @@ $key = key($blockTypes);
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
-        <div class="tabs-container vertical">
-            <ul class="tabs-nav outerul blocksTabJs">
-                <?php $count = 1; ?>
-                <?php if (!empty($blockTypes)) { ?>
-                    <?php foreach ($blockTypes as $type => $label) { ?>
+        <div class="card">
+            <div class="card-body">
+                <div class="tabs-container">
+                    <nav class="tab tab-inline border-bottom">
+                        <ul class="tabs-nav blocksTabJs">
+                            <?php $count = 1; ?>
+                            <?php if (!empty($blockTypes)) { ?>
+                                <?php foreach ($blockTypes as $type => $label) { ?>
 
-                        <li>
-                            <a class="<?php echo ($key == $type) ? 'active' : ''; ?>" data-type="<?php echo $type; ?>" href="javascript:void(0);" onclick="searchBlocks(<?php echo $type; ?>)">
-                                <?php echo $label; ?>
-                            </a>
-                        </li>
-                    <?php } ?>
-                <?php } ?>
-            </ul>
-            <div id="frmBlock" class="tabs-wrap">
-                <div class="tabs_panel"></div>
+                                    <li>
+                                        <a class="<?php echo ($key == $type) ? 'active' : ''; ?>" data-type="<?php echo $type; ?>" href="javascript:void(0);" onclick="searchBlocks(<?php echo $type; ?>)">
+                                            <?php echo $label; ?>
+                                        </a>
+                                    </li>
+                                <?php } ?>
+                            <?php } ?>
+                        </ul>
+                    </nav>
+                    <div id="frmBlock" class="tabs-wrap mt-4">
+                        <div class="table-responsive">
+                            <div class="tabs_panel"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

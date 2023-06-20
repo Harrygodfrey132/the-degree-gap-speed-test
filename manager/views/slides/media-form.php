@@ -22,15 +22,19 @@ foreach ($displayTypes as $type => $display) {
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_SLIDE_IMAGE_SETUP'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_SLIDE_IMAGE_SETUP'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
-        <div class="tabs-container responsive flat">
-            <ul class="tabs-nav">
-                <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                <li><a class="active" href="javascript:void(0);" onclick="slideMediaForm(<?php echo $slideId; ?>, 0);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
-            </ul>
-            <div class="tabs-wrap">
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                    <li><a class="active" href="javascript:void(0);" onclick="slideMediaForm(<?php echo $slideId; ?>, 0);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
                 <div class="tabs_panel">
                     <?php echo $form->getFormHtml(); ?>
                 </div>

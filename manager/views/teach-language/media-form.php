@@ -26,18 +26,22 @@ $fld1->htmlAfterField = $htmlAfterField;
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_LANGUAGE_IMAGE'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_LANGUAGE_IMAGE'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
-        <div class="tabs-container responsive flat">
-            <ul class="tabs-nav">
-                <li><a href="javascript:void(0);" onclick="form(<?php echo $tLangId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                <?php foreach ($languages as $langId => $langName) { ?>
-                    <li><a href="javascript:void(0);" onclick="langForm(<?php echo $tLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                <?php } ?>
-                <li><a class="active" href="javascript:void(0)" onclick="mediaForm(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
-            </ul>
-            <div class="tabs-wrap">
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <li><a href="javascript:void(0);" onclick="form(<?php echo $tLangId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                    <?php foreach ($languages as $langId => $langName) { ?>
+                        <li><a href="javascript:void(0);" onclick="langForm(<?php echo $tLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <?php } ?>
+                    <li><a class="active" href="javascript:void(0)" onclick="mediaForm(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
                 <div class="tabs_panel">
                     <?php echo $mediaFrm->getFormHtml(); ?>
                 </div>

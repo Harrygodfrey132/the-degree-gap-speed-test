@@ -38,6 +38,9 @@ $payins[0] = Label::getLabel('LBL_NA');
         </div>
         <div class="card">
             <div class="card-head">
+                <div class="card-head-label">
+                    <h3 class="card-head-title"><?php echo Label::getLabel('LBL_CUSTOMER_ORDER_DETAIL'); ?></h3>
+                </div>
                 <?php
                 $ul = new HtmlElement("ul", ["class" => "actions actions--centered"]);
                 $li = $ul->appendElement("li", ['class' => 'droplink']);
@@ -48,7 +51,6 @@ $payins[0] = Label::getLabel('LBL_NA');
                 $innerLi->appendElement('a', ['href' => MyUtility::makeUrl('Orders'), 'class' => 'button small green redirect--js', 'title' => Label::getLabel('LBL_BACK_TO_ORDER')], Label::getLabel('LBL_BACK_TO_ORDER'), true);
                 echo $ul->getHtml();
                 ?>
-                <h4><?php echo Label::getLabel('LBL_CUSTOMER_ORDER_DETAIL'); ?></h4>
             </div>
             <div class="card-table">
                 <table class="table table--details">
@@ -74,7 +76,9 @@ $payins[0] = Label::getLabel('LBL_NA');
             <div class="col-lg-4 col-md-4 col-sm-4">
                 <div class="card">
                     <div class="card-head">
-                        <h4><?php echo Label::getLabel('LBL_USER_DETAILS'); ?></h4>
+                        <div class="card-head-label">
+                            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_USER_DETAILS'); ?></h3>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="addresas-group">
@@ -91,7 +95,9 @@ $payins[0] = Label::getLabel('LBL_NA');
             <div class="col-lg-4 col-md-4 col-sm-4">
                 <div class="card">
                     <div class="card-head">
-                        <h4><?php echo Label::getLabel('LBL_ORDER_DETAILS'); ?></h4>
+                        <div class="card-head-label">
+                            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ORDER_DETAILS'); ?></h3>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="addresas-group ">
@@ -108,7 +114,9 @@ $payins[0] = Label::getLabel('LBL_NA');
             <div class="col-lg-4 col-md-4 col-sm-4">
                 <div class="card">
                     <div class="card-head">
-                        <h4><?php echo Label::getLabel($oderTypeLabel); ?></h4>
+                        <div class="card-head-label">
+                            <h3 class="card-head-title"><?php echo Label::getLabel($oderTypeLabel); ?></h3>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="addresas-group ">
@@ -207,7 +215,9 @@ $payins[0] = Label::getLabel('LBL_NA');
         </div>
         <div class="card">
             <div class="card-head">
-                <h4><?php echo Label::getLabel('LBL_ORDER_PAYMENT_HISTORY'); ?></h4>
+                <div class="card-head-label">
+                    <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ORDER_PAYMENT_HISTORY'); ?></h3>
+                </div>
             </div>
             <div class="card-table">
                 <table class="table table--listing table--payement">
@@ -267,7 +277,9 @@ $payins[0] = Label::getLabel('LBL_NA');
         <?php if ($canEdit && $order['order_payment_status'] == Order::UNPAID && $order['order_status'] == Order::STATUS_INPROCESS) { ?>
             <div class="card">
                 <div class="card-head">
-                    <h4><?php echo Label::getLabel('LBL_ORDER_PAYMENTS'); ?></h4>
+                    <div class="card-head-label">
+                        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ORDER_PAYMENTS'); ?></h3>
+                    </div>
                 </div>
                 <div class="card-body">
                     <?php

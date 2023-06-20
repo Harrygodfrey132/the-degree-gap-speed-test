@@ -9,23 +9,27 @@ $idFld->addFieldTagAttribute('id', 'tlang_id');
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_TEACHING_LANGUAGE_SETUP'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_TEACHING_LANGUAGE_SETUP'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
-        <div class="tabs-container responsive flat">
-            <ul class="tabs-nav">
-                <li><a class="active" href="javascript:void(0);" onclick="form(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                <?php
-                $inactive = ($tLangId == 0) ? 'fat-inactive' : '';
-                $mediaForm = ($tLangId > 0) ? 'onclick="mediaForm(' . $tLangId . ');"' : '';
-                foreach ($languages as $langId => $langName) {
-                    $langForm = (intval($tLangId) > 0) ? 'onclick="langForm(' . $tLangId . ',' . $langId . ');"' : '';
-                ?>
-                    <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php echo $langForm; ?>><?php echo $langName; ?></a></li>
-                <?php } ?>
-                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php echo $mediaForm; ?>><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
-            </ul>
-            <div class="tabs-wrap">
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <li><a class="active" href="javascript:void(0);" onclick="form(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                    <?php
+                    $inactive = ($tLangId == 0) ? 'fat-inactive' : '';
+                    $mediaForm = ($tLangId > 0) ? 'onclick="mediaForm(' . $tLangId . ');"' : '';
+                    foreach ($languages as $langId => $langName) {
+                        $langForm = (intval($tLangId) > 0) ? 'onclick="langForm(' . $tLangId . ',' . $langId . ');"' : '';
+                    ?>
+                        <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php echo $langForm; ?>><?php echo $langName; ?></a></li>
+                    <?php } ?>
+                    <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php echo $mediaForm; ?>><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
                 <div class="tabs_panel">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>

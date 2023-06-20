@@ -10,18 +10,22 @@ $langFld->setWrapperAttribute('class', 'hide');
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_TEACHING_LANGUAGE_SETUP'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_TEACHING_LANGUAGE_SETUP'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
-        <div class="tabs-container responsive flat">
-            <ul class="tabs-nav">
-                <li><a href="javascript:void(0);" onclick="form(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                <?php foreach ($languages as $langId => $langName) { ?>
-                    <li><a class="<?php echo ($lang_id == $langId) ? 'active' : '' ?>" data-id="<?php echo $langId; ?>" href="javascript:void(0);" onclick="langForm(<?php echo $tLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                <?php } ?>
-                <li><a href="javascript:void(0);" class="media-js" onclick="mediaForm(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
-            </ul>
-            <div class="tabs-wrap">
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <li><a href="javascript:void(0);" onclick="form(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                    <?php foreach ($languages as $langId => $langName) { ?>
+                        <li><a class="<?php echo ($lang_id == $langId) ? 'active' : '' ?>" data-id="<?php echo $langId; ?>" href="javascript:void(0);" onclick="langForm(<?php echo $tLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <?php } ?>
+                    <li><a href="javascript:void(0);" class="media-js" onclick="mediaForm(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
                 <div class="tabs_panel">
                     <?php echo $langFrm->getFormHtml(); ?>
                 </div>

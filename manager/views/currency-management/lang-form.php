@@ -10,20 +10,22 @@ $langFrm->developerTags['fld_default_col'] = 12;
         <h4><?php echo Label::getLabel('LBL_Currency_Setup'); ?></h4>
     </div>
     <div class="card-body">
-        <div class="tabs-container responsive flat">
-            <ul class="tabs-nav">
-                <li><a href="javascript:void(0);" onclick="currencyForm(<?php echo $currencyId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                <?php
-                if ($currencyId > 0) {
-                    foreach ($languages as $langId => $langName) {
-                ?>
-                        <li><a class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="editCurrencyLangForm(<?php echo $currencyId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                <?php
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <li><a href="javascript:void(0);" onclick="currencyForm(<?php echo $currencyId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+                    <?php
+                    if ($currencyId > 0) {
+                        foreach ($languages as $langId => $langName) {
+                    ?>
+                            <li><a class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="editCurrencyLangForm(<?php echo $currencyId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <?php
+                        }
                     }
-                }
-                ?>
-            </ul>
-            <div class="tabs-wrap">
+                    ?>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
                 <div class="tabs_panel">
                     <?php echo $langFrm->getFormHtml(); ?>
                 </div>

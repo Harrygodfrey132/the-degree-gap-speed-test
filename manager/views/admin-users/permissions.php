@@ -14,7 +14,9 @@ $allAccessfrm->developerTags['fld_default_col'] = 12;
         </div>
         <div class="card">
             <div class="card-head">
-                <h4><?php echo Label::getLabel('LBL_Admin_User_Listing'); ?> : <?php echo $data['admin_username']; ?></h4>
+                <div class="card-head-label">
+                    <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Admin_User_Listing'); ?> : <?php echo $data['admin_username']; ?></h3>
+                </div>
             </div>
             <?php if ($canEdit) { ?>
                 <div class="card-body">

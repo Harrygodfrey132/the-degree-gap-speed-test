@@ -13,14 +13,16 @@ $langFld->setWrapperAttribute('class', 'hide');
         <h4><?php echo Label::getLabel('LBL_REPORT_OPTIONS_SETUP'); ?></h4>
     </div>
     <div class="card-body">
-        <div class="tabs-container responsive flat">
-            <ul class="tabs-nav">
-                <li><a href="javascript:void(0);" onclick="form(<?php echo $id; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                <?php foreach ($languages as $langId => $langName) { ?>
-                    <li><a class="<?php echo ($lang_id == $langId) ? 'active' : '' ?>" data-id="<?php echo $langId; ?>" href="javascript:void(0);" onclick="langForm(<?php echo $id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                <?php } ?>
-            </ul>
-            <div class="tabs-wrap">
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <li><a href="javascript:void(0);" onclick="form(<?php echo $id; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                    <?php foreach ($languages as $langId => $langName) { ?>
+                        <li><a class="<?php echo ($lang_id == $langId) ? 'active' : '' ?>" data-id="<?php echo $langId; ?>" href="javascript:void(0);" onclick="langForm(<?php echo $id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <?php } ?>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
                 <div class="tabs_panel">
                     <?php echo $langFrm->getFormHtml(); ?>
                 </div>

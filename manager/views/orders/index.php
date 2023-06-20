@@ -11,7 +11,7 @@ $srchFrm->getField('btn_reset')->addFieldtagAttribute('onclick', 'clearSearch();
 <main class="main">
     <div class="container">
         <div class="page__title">
-            <h5> <?php echo Label::getLabel('LBL_MANAGE_ORDERS'); ?> </h5>
+            <h5><?php echo Label::getLabel('LBL_MANAGE_ORDERS'); ?> </h5>
         </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
@@ -21,7 +21,7 @@ $srchFrm->getField('btn_reset')->addFieldtagAttribute('onclick', 'clearSearch();
         </div>
         <div class="card">
             <div class="card-head js--filter-trigger">
-                <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
+                <h4><?php echo Label::getLabel('LBL_Search...'); ?></h4>
             </div>
             <div class="card-body js--filter-target" style="display:none;">
                 <?php echo $srchFrm->getFormHtml(); ?>

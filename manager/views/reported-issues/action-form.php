@@ -2,9 +2,11 @@
 <?php if (count($logs)) { ?>
     <div class="card">
         <div class="card-head">
-            <h4><?php echo Label::getLabel('LBL_Issue_Log'); ?></h4>
+            <div class="card-head-label">
+                <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Issue_Log'); ?></h3>
+            </div>
             <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
-                <span class="-color-primary color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
+                <span class="color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
             <?php } ?>
         </div>
         <div class="card-table">
@@ -54,7 +56,9 @@ if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
 
     <div class="card">
         <div class="card-head">
-            <h4><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h4>
+            <div class="card-head-label">
+                <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h3>
+            </div>
         </div>
         <div class="card-table">
             <?php echo $frm->getFormHtml(); ?>

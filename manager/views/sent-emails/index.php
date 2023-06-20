@@ -9,7 +9,9 @@
         </div>
         <div class="card">
             <div class="card-head">
-                <h4><?php echo Label::getLabel('LBL_Sent_Emails_List'); ?> </h4>
+                <div class="card-head-label">
+                    <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Sent_Emails_List'); ?></h3>
+                </div>
             </div>
             <div class="card-table">
                 <div id="emails-list" class="table-responsive">

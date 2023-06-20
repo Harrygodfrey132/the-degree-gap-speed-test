@@ -1,16 +1,20 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_USER_TRANSACTIONS'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_USER_TRANSACTIONS'); ?></h3>
+        </div>
     </div>
-    <div class="tabs-container responsive flat">
-        <ul class="tabs-nav">
-            <li><a class="active" href="javascript:void(0);"><?php echo Label::getLabel('LBL_TRANSACTIONS'); ?></a></li>
-            <?php if ($canEdit) { ?>
-                <li><a href="javascript:void(0);" onclick="transactionForm(<?php echo $userId ?>);"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a></li>
-            <?php } ?>
-        </ul>
-        <div class="tabs-wrap">
+    <div class="tabs-container">
+        <nav class="tab tab-inline border-bottom">
+            <ul class="tabs-nav">
+                <li><a class="active" href="javascript:void(0);"><?php echo Label::getLabel('LBL_TRANSACTIONS'); ?></a></li>
+                <?php if ($canEdit) { ?>
+                    <li><a href="javascript:void(0);" onclick="transactionForm(<?php echo $userId ?>);"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a></li>
+                <?php } ?>
+            </ul>
+        </nav>
+        <div class="tabs-wrap mt-5">
             <div class="tabs_panel">
                 <?php
                 $arrFlds = [

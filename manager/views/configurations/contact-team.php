@@ -7,7 +7,9 @@ $frm->setFormTagAttribute('onsubmit', 'setupContactReq(this); return(false);');
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_CONTACT_TEAM'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_CONTACT_TEAM'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <?php echo $frm->getFormHtml(); ?>

@@ -1,7 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_Comment_Details'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Comment_Details'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <div class="table-responsive">
