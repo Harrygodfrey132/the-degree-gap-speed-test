@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frmSearch->setFormTagAttribute('onsubmit', 'search(this,1); return(false);');
-$frmSearch->setFormTagAttribute('class', 'web_form');
+$frmSearch->setFormTagAttribute('class', 'form');
 $frmSearch->developerTags['colClassPrefix'] = 'col-md-';
 $frmSearch->developerTags['fld_default_col'] = 3;
 $dateFromFld = $frmSearch->getField('date_from');
@@ -21,23 +21,21 @@ $btn_clear->addFieldTagAttribute('onclick', 'clearSearch()');
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
-                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
-        <div class="card searchform_filter">
-            <div class="card-head">
+        <div class="card">
+            <div class="card-head js--filter-trigger">
                 <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
             </div>
-            <div class="sectionbody togglewrap" style="display:none;">
+            <div class="card-body js--filter-target" style="display:none;">
                 <?php echo $frmSearch->getFormHtml(); ?>
             </div>
         </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="ordersListing">
-                        <?php echo Label::getLabel('LBL_Processing...'); ?>
-                    </div>
+                <div id="ordersListing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

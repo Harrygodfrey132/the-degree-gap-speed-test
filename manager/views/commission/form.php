@@ -2,7 +2,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
-$frm->setFormTagAttribute('class', 'web_form form_horizontal');
+$frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setup(this); return(false);');
 if ($commissionId > 0) {
     $frm->getField('user_name')->addFieldTagAttribute('disabled', true);
@@ -13,13 +13,7 @@ if ($commissionId > 0) {
         <h4><?php echo Label::getLabel('LBL_COMMISSION_SETUP'); ?></h4>
     </div>
     <div class="card-body">
-        <div class="tabs_nav_container responsive flat">
-            <div class="tabs_panel_wrap">
-                <div class="tabs_panel">
-                    <?php echo $frm->getFormHtml(); ?>
-                </div>
-            </div>
-        </div>
+        <?php echo $frm->getFormHtml(); ?>
     </div>
 </div>
 <script>

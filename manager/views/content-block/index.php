@@ -11,8 +11,8 @@ $key = key($blockTypes);
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
-        <div class="tabs_nav_container vertical">
-            <ul class="tabs_nav outerul blocksTabJs">
+        <div class="tabs-container vertical">
+            <ul class="tabs-nav outerul blocksTabJs">
                 <?php $count = 1; ?>
                 <?php if (!empty($blockTypes)) { ?>
                     <?php foreach ($blockTypes as $type => $label) { ?>
@@ -25,7 +25,7 @@ $key = key($blockTypes);
                     <?php } ?>
                 <?php } ?>
             </ul>
-            <div id="frmBlock" class="tabs_panel_wrap">
+            <div id="frmBlock" class="tabs-wrap">
                 <div class="tabs_panel"></div>
             </div>
         </div>

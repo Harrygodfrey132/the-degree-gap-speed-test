@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="card-table">
-    <div class="tablewrap">
+    <div class="table-responsive">
         <?php
         $arr_flds = [
             'listserial' => Label::getLabel('LBL_SRNO'),
@@ -8,7 +8,7 @@
             'nav_active' => Label::getLabel('LBL_Status'),
             'action' => Label::getLabel('LBL_Action'),
         ];
-        $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+        $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
         $th = $tbl->appendElement('thead')->appendElement('tr');
         foreach ($arr_flds as $val) {
             $e = $th->appendElement('th', [], $val);

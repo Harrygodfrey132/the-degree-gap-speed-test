@@ -272,7 +272,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                 <div class="card-body">
                     <?php
                     $form->setFormTagAttribute('onsubmit', 'updatePayment(this); return(false);');
-                    $form->setFormTagAttribute('class', 'web_form');
+                    $form->setFormTagAttribute('class', 'form');
                     $form->developerTags['colClassPrefix'] = 'col-md-';
                     $form->developerTags['fld_default_col'] = 4;
                     $paymentFld = $form->getField('ordpay_response');

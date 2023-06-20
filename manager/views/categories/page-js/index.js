@@ -34,7 +34,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Categories', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchForm, false);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.cateId, langId, false);
@@ -54,7 +54,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Categories', 'langSetup'), fcom.frmData(frm), function (res) {
             search(document.srchForm, false);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if(element.hasClass('mediaTab')) {
                 mediaForm(res.cateId);
                 return;

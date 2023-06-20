@@ -5,17 +5,18 @@
     z-index: 999;
     text-align: left;
 }
-#facebox .popup {background: #fff; width:100%;display:inline-block;
-                 position: relative;
-                 box-shadow:0 0 30px 10px rgba(0, 0, 0, 0.1); padding: 2rem; border-radius: 6px;
+#facebox .popup {
+    background: #fff; 
+    width:100%;
+    display:inline-block;
+    position: relative;
+    box-shadow:0 0 30px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
 }
 #facebox .content {
     display: block;
-    /*	width: 370px;*/
     min-width:900px;
-
     background: #fff;
-
 }
 #facebox .content.fbminwidth{max-width: 1020px;}
 #facebox .content > p:first-child {

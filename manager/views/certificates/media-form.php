@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('class', 'web_form form_horizontal');
+$frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 
@@ -24,22 +24,18 @@ $fld->setFieldTagAttribute('onchange', 'mediaForm("' . $certTplCpde . '", this.v
         <h4><?php echo Label::getLabel('LBL_CERTIFICATE_SETUP'); ?></h4>
     </div>
     <div class="card-body">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="tabs_nav_container responsive flat">
-                    <ul class="tabs_nav">
-                        <li>
-                            <a class="" href="javascript:void(0)" onclick="edit('<?php echo $certTplCpde ?>', '<?php echo $langId ?>');"><?php echo Label::getLabel('LBL_General'); ?></a>
-                        </li>
-                        <li>
-                            <a class="active" href="javascript:void(0)" onclick="mediaForm('<?php echo $certTplCpde ?>', '<?php echo $langId ?>');"><?php echo Label::getLabel('LBL_Media'); ?></a>
-                        </li>
-                    </ul>
-                    <div class="tabs_panel_wrap">
-                        <div class="tabs_panel">
-                            <?php echo $frm->getFormHtml(); ?>
-                        </div>
-                    </div>
+        <div class="tabs-container responsive flat">
+            <ul class="tabs-nav">
+                <li>
+                    <a class="" href="javascript:void(0)" onclick="edit('<?php echo $certTplCpde ?>', '<?php echo $langId ?>');"><?php echo Label::getLabel('LBL_General'); ?></a>
+                </li>
+                <li>
+                    <a class="active" href="javascript:void(0)" onclick="mediaForm('<?php echo $certTplCpde ?>', '<?php echo $langId ?>');"><?php echo Label::getLabel('LBL_Media'); ?></a>
+                </li>
+            </ul>
+            <div class="tabs-wrap">
+                <div class="tabs_panel">
+                    <?php echo $frm->getFormHtml(); ?>
                 </div>
             </div>
         </div>

@@ -18,22 +18,14 @@ $allAccessfrm->developerTags['fld_default_col'] = 12;
             </div>
             <?php if ($canEdit) { ?>
                 <div class="card-body">
-                    <div class="tabs_nav_container responsive flat">
-                        <div class="tabs_panel_wrap">
-                            <div class="tabs_panel">
-                                <?php echo $allAccessfrm->getFormHtml(); ?>
-                            </div>
-                        </div>
-                    </div>
+                    <?php echo $allAccessfrm->getFormHtml(); ?>
                 </div>
             <?php } ?>
         </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="listing">
-                        <?php echo Label::getLabel('LBL_Processing...'); ?>
-                    </div>
+                <div id="listing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

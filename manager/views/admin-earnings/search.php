@@ -14,7 +14,7 @@ $columnArr = [
     'admtxn_comment' => Label::getLabel('LBL_DESCRIPTION'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $tr = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($columnArr as $key => $value) {
     $th = $tr->appendElement('th', ['title' => $tooltips[$key] ?? ''], $value);

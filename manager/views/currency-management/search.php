@@ -12,7 +12,7 @@ if (!$canEdit) {
 } else {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive', 'id' => 'currencyList']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'currencyList']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -95,11 +95,11 @@ if (count($arr_listing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#currencyList').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('CurrencyManagement', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('CurrencyManagement', 'updateOrder'), order, function(res) {
                     searchCurrency(document.frmCurrencySearch);
                 });
             },

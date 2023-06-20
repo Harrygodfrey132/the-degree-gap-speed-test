@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('class', 'web_form layout--');
+$frm->setFormTagAttribute('class', 'form layout--');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = '12';
 if (!$canEdit) {
@@ -27,7 +27,7 @@ if (!$canEdit) {
         </div>
         <div class="card">
             <div class="card-table">
-                <div class="tabs_panel_wrap">
+                <div class="tabs-wrap">
                     <?php echo $frm->getFormHtml(); ?>
                 </div>
             </div>

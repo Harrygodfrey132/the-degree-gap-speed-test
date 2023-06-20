@@ -8,15 +8,15 @@
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
-        <section class="section searchform_filter">
-            <div class="card-head">
+        <div class="card">
+            <div class="card-head js--filter-trigger">
                 <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
             </div>
-            <div class="sectionbody togglewrap" style="display:none;">
+            <div class="card-body js--filter-target" style="display:none;">
                 <?php
                 $search->setFormTagAttribute('onsubmit', 'search(this); return(false);');
                 $search->setFormTagAttribute('id', 'frmSearch');
-                $search->setFormTagAttribute('class', 'web_form');
+                $search->setFormTagAttribute('class', 'form');
                 $search->developerTags['colClassPrefix'] = 'col-md-';
                 $search->developerTags['fld_default_col'] = 6;
                 $search->getField('keyword')->addFieldtagAttribute('class', 'search-input');
@@ -24,13 +24,11 @@
                 echo $search->getFormHtml();
                 ?>
             </div>
-        </section>
+        </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="listing">
-                        <?php echo Label::getLabel('LBL_Processing...'); ?>
-                    </div>
+                <div id="listing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

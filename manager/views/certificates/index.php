@@ -11,8 +11,8 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
         </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="listing"><?php echo Label::getLabel('LBL_Processing...'); ?></div>
+                <div id="listing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

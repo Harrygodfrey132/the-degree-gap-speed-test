@@ -43,10 +43,10 @@
             </ul>
             <div>&nbsp;</div>
             <div class="confirm-action">
-                <a class="btn-primary" onclick="disableCourses();">
+                <a class="btn btn-primary" onclick="disableCourses();">
                     <?php echo Label::getLabel('LBL_PROCEED_WITH_DEACTIVATION'); ?>
                 </a>
-                <a class="btn-primary btn-primary-bordered" onclick="contactTeam();">
+                <a class="btn btn-primary btn-primary-bordered" onclick="contactTeam();">
                     <?php echo Label::getLabel('LBL_CONNECT_WITH_TECH_TEAM'); ?>
                 </a>
             </div>
@@ -59,7 +59,7 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <a class="btn-primary" onclick="disableCourses();">
+                    <a class="btn btn-primary" onclick="disableCourses();">
                         <?php echo Label::getLabel('LBL_PROCEED_WITH_DEACTIVATION'); ?>
                     </a>
                 </div>

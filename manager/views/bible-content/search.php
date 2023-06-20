@@ -12,7 +12,7 @@ if (!$canEdit) {
     unset($arr_flds['dragdrop']);
     unset($arr_flds['action']);
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive', 'id' => 'bibleList']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table', 'id' => 'bibleList']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -72,11 +72,11 @@ if (count($arr_listing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#bibleList').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('BibleContent', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('BibleContent', 'updateOrder'), order, function(res) {
                     searchPages(document.frmPagesSearch);
                 });
             },

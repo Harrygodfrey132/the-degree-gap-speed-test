@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$mediaFrm->setFormTagAttribute('class', 'web_form form_horizontal');
+$mediaFrm->setFormTagAttribute('class', 'form form_horizontal');
 $mediaFrm->developerTags['colClassPrefix'] = 'col-md-';
 $mediaFrm->developerTags['fld_default_col'] = 12;
 $imageFile = $mediaFrm->getField('tlang_image_file');
@@ -29,21 +29,17 @@ $fld1->htmlAfterField = $htmlAfterField;
         <h4><?php echo Label::getLabel('LBL_LANGUAGE_IMAGE'); ?></h4>
     </div>
     <div class="card-body">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="tabs_nav_container responsive flat">
-                    <ul class="tabs_nav">
-                        <li><a href="javascript:void(0);" onclick="form(<?php echo $tLangId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                        <?php foreach ($languages as $langId => $langName) { ?>
-                            <li><a href="javascript:void(0);" onclick="langForm(<?php echo $tLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                        <?php } ?>
-                        <li><a class="active" href="javascript:void(0)" onclick="mediaForm(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
-                    </ul>
-                    <div class="tabs_panel_wrap">
-                        <div class="tabs_panel">
-                            <?php echo $mediaFrm->getFormHtml(); ?>
-                        </div>
-                    </div>
+        <div class="tabs-container responsive flat">
+            <ul class="tabs-nav">
+                <li><a href="javascript:void(0);" onclick="form(<?php echo $tLangId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                <?php foreach ($languages as $langId => $langName) { ?>
+                    <li><a href="javascript:void(0);" onclick="langForm(<?php echo $tLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                <?php } ?>
+                <li><a class="active" href="javascript:void(0)" onclick="mediaForm(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+            </ul>
+            <div class="tabs-wrap">
+                <div class="tabs_panel">
+                    <?php echo $mediaFrm->getFormHtml(); ?>
                 </div>
             </div>
         </div>

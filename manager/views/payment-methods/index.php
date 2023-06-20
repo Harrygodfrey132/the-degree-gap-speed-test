@@ -9,10 +9,8 @@
         </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="pMethodListing">
-                        <?php echo Label::getLabel('LBL_Processing...'); ?>
-                    </div>
+                <div id="pMethodListing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

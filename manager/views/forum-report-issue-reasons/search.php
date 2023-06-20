@@ -10,7 +10,7 @@ $arrFlds['frireason_active'] = Label::getLabel('LBL_STATUS');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered table-dragable', 'id' => 'ForumReportIssueReasons']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'ForumReportIssueReasons']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -63,9 +63,10 @@ foreach ($arrListing as $sn => $row) {
                     $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
                     $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
+                    $innerLiEdit->appendElement('a', [
+                        'href' => 'javascript:void(0)', 'class' => 'button small green',
                         'title' => Label::getLabel('LBL_EDIT'), "onclick" => "form(" . $row['frireason_id'] . ")"
-                            ], Label::getLabel('LBL_EDIT'), true);
+                    ], Label::getLabel('LBL_EDIT'), true);
                 }
                 break;
             default:
@@ -80,11 +81,11 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#ForumReportIssueReasons').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'updateOrder'), order, function(res) {
                     search(document.srchFrmfrireasons);
                 });
             },

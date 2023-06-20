@@ -12,7 +12,7 @@ if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
 
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered table-dragable', 'id' => 'IssueReportOptions']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'IssueReportOptions']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -66,13 +66,15 @@ foreach ($arrListing as $sn => $row) {
                     $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
                     $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
+                    $innerLiEdit->appendElement('a', [
+                        'href' => 'javascript:void(0)', 'class' => 'button small green',
                         'title' => Label::getLabel('LBL_EDIT'), "onclick" => "form(" . $row['tissueopt_id'] . ")"
-                            ], Label::getLabel('LBL_EDIT'), true);
+                    ], Label::getLabel('LBL_EDIT'), true);
                     $innerLiDelete = $innerUl->appendElement("li");
-                    $innerLiDelete->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
+                    $innerLiDelete->appendElement('a', [
+                        'href' => 'javascript:void(0)', 'class' => 'button small green',
                         'title' => Label::getLabel('LBL_DELETE'), "onclick" => "deleteRecord(" . $row['tissueopt_id'] . ")"
-                            ], Label::getLabel('LBL_DELETE'), true);
+                    ], Label::getLabel('LBL_DELETE'), true);
                 }
                 break;
             default:
@@ -87,11 +89,11 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#IssueReportOptions').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('IssueReportOptions', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('IssueReportOptions', 'updateOrder'), order, function(res) {
                     search(document.frmIssueReoprtOptions);
                 });
             },

@@ -10,7 +10,7 @@ if (!$canEdit) {
     $submitBtn = $frm->getField('btn_submit');
     $frm->removeField($submitBtn);
 }
-$frm->setFormTagAttribute('class', 'web_form form_horizontal');
+$frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->developerTags = ['colClassPrefix' => 'col-md-', 'fld_default_col' => 12];
 $frm->getField('pwa_settings[background_color]')->overrideFldType('color');
 $frm->getField('pwa_settings[theme_color]')->overrideFldType('color');

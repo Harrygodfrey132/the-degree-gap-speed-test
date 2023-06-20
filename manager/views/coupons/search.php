@@ -9,7 +9,7 @@ $arr_flds = [
     'coupon_active' => Label::getLabel('LBL_Status'),
     'action' => Label::getLabel('LBL_Action')
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -77,9 +77,10 @@ echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmCouponSear
 $pagingArr = ['pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
 ?>
-<script >
+<script>
     var DISCOUNT_IN_PERCENTAGE = '<?php echo AppConstant::PERCENTAGE; ?>';
     var DISCOUNT_IN_FLAT_VALUE = '<?php echo AppConstant::FLAT_VALUE; ?>';
+
     function callCouponDiscountIn(val) {
         if (val == DISCOUNT_IN_PERCENTAGE) {
             $("#coupon_max_discount_value_div").show();

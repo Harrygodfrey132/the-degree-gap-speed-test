@@ -12,8 +12,8 @@
                 <h4><?php echo Label::getLabel('LBL_Sent_Emails_List'); ?> </h4>
             </div>
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="emails-list"> <?php echo Label::getLabel('LBL_Processing...'); ?></div>
+                <div id="emails-list" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

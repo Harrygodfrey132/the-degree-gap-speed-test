@@ -7,11 +7,11 @@
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
-                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
-        <div class="tabs_nav_container vertical">
-            <ul class="tabs_nav">
+        <div class="tabs-container vertical">
+            <ul class="tabs-nav">
                 <?php
                 $itr = 0;
                 foreach ($tabsArr as $metaType => $metaDetail) {
@@ -22,8 +22,8 @@
                 }
                 ?>
             </ul>
-            <div class="tabs_panel_wrap">
-                <div class="tabs_nav_container" id="frmBlock"></div>
+            <div class="tabs-wrap">
+                <div class="tabs-container" id="frmBlock"></div>
             </div>
         </div>
     </div>

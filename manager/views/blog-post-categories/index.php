@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $searchFrm->setFormTagAttribute('onsubmit', 'searchBlogPostCategories(this); return(false);');
-$searchFrm->setFormTagAttribute('class', 'web_form');
+$searchFrm->setFormTagAttribute('class', 'form');
 $btn_clear = $searchFrm->getField('btn_clear');
 $btn_clear->addFieldTagAttribute('onclick', 'clearSearch()');
 $submitBtn = $searchFrm->getField('btn_submit');
@@ -16,25 +16,25 @@ $submitBtn->developerTags['col'] = 6;
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
                 <?php if ($canEdit) { ?>
-                    <a href="javascript:void(0);" onclick="addCategoryForm(0);" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
+                    <a href="javascript:void(0);" onclick="addCategoryForm(0);" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
                 <?php } ?>
-                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
 
 
-        <section class="section searchform_filter" style="display:none;">
-            <div class="card-head">
+        <div class="card">
+            <div class="card-head js--filter-trigger">
                 <h4><?php echo Label::getLabel('LBL_Search'); ?></h4>
             </div>
-            <div class="sectionbody togglewrap">
+            <div class="card-body js--filter-target" style="display:none;">
                 <?php echo $searchFrm->getFormHtml(); ?>
             </div>
-        </section>
+        </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="listing"><?php echo Label::getLabel('LBL_processing'); ?></div>
+                <div id="listing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_processing'); ?>
                 </div>
             </div>
         </div>

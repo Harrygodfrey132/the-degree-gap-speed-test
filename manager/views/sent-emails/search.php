@@ -9,7 +9,7 @@ $arr_flds = [
     'earch_senton' => Label::getLabel('LBL_Sent_On'),
     'action' => 'Action'
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -34,9 +34,16 @@ foreach ($arr_listing as $sn => $row) {
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => MyUtility::makeUrl('SentEmails', 'view',
-                            [$row['earch_id']]), 'class' => 'button small green', 'title' => Label::getLabel('LBL_View_Details')],
-                        '<i class="ion-eye icon"></i>', true);
+                $li->appendElement(
+                    'a',
+                    ['href' => MyUtility::makeUrl(
+                        'SentEmails',
+                        'view',
+                        [$row['earch_id']]
+                    ), 'class' => 'button small green', 'title' => Label::getLabel('LBL_View_Details')],
+                    '<i class="ion-eye icon"></i>',
+                    true
+                );
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

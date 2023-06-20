@@ -75,22 +75,16 @@ foreach ($logs as $sn => $row) {
         <a onClick="exportReport(<?php echo $post['user_id']; ?>, <?php echo $post['reportType']; ?>)" class='btn btn-primary export-btn btn-sm'><?php echo Label::getLabel('LBL_EXPORT_CSV') ?></a>
     </div>
     <div class="card-body">
-        <div class="tabs_nav_container responsive flat">
-            <div class="tabs_panel_wrap">
-                <div class="tabs_panel">
-                    <div class="row table-responsive">
-                        <?php
-                        if (empty($logs)) {
-                            $tbl->appendElement('tr')->appendElement('td', array('colspan' => count($flds)), Label::getLabel('LBL_NO_RECORDS_FOUND'));
-                        }
-                        echo $tbl->getHtml();
-                        echo FatUtility::createHiddenFormFromData($post, array('name' => 'viewLogPaging'));
-                        $pagingArr = array('callBackJsFunc' => 'goToViewNextPage', 'pageCount' => $pageCount, 'page' => $post['pageno'], 'recordCount' => $recordCount);
-                        $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
-                        ?>
-                    </div>
-                </div>
-            </div>
+        <div class="table-responsive">
+            <?php
+            if (empty($logs)) {
+                $tbl->appendElement('tr')->appendElement('td', array('colspan' => count($flds)), Label::getLabel('LBL_NO_RECORDS_FOUND'));
+            }
+            echo $tbl->getHtml();
+            echo FatUtility::createHiddenFormFromData($post, array('name' => 'viewLogPaging'));
+            $pagingArr = array('callBackJsFunc' => 'goToViewNextPage', 'pageCount' => $pageCount, 'page' => $post['pageno'], 'recordCount' => $recordCount);
+            $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
+            ?>
         </div>
     </div>
 </div>

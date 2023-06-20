@@ -48,7 +48,7 @@ if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
     $frm->developerTags['colClassPrefix'] = 'col-md-';
     $frm->developerTags['fld_default_col'] = 12;
     $frm->setFormTagAttribute('id', 'actionForm');
-    $frm->setFormTagAttribute('class', 'web_form');
+    $frm->setFormTagAttribute('class', 'form');
     $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
 ?>
 

@@ -4,13 +4,13 @@
         <?php
         $frm->setValidatorJsObjectName('formValidator_' . $form_type);
         $frm->setFormTagAttribute('onsubmit', 'submitForm(this,formValidator_' . $form_type . '); return(false);');
-        $frm->setFormTagAttribute('class', 'web_form');
+        $frm->setFormTagAttribute('class', 'form');
         $frm->developerTags['fld_default_col'] = 6;
         $frm->setFormTagAttribute('action', MyUtility::makeUrl("configurations", "action"));
         echo $frm->getFormTag();
         echo $table->getHtml();
         echo $frm->getExternalJS();
-        ?>	
+        ?>
         </form>
-    </div>    
-</div>		
+    </div>
+</div>

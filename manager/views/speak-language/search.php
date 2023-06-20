@@ -11,7 +11,7 @@ $arrFlds['slang_active'] = Label::getLabel('LBL_STATUS');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered', 'id' => 'spokenLangages']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'spokenLangages']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -82,11 +82,11 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#spokenLangages').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('SpeakLanguage', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('SpeakLanguage', 'updateOrder'), order, function(res) {
                     search(document.frmSpokenLanguageSearch);
                 });
             },

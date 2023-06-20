@@ -1,23 +1,23 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('class', 'web_form form_horizontal');
+$frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setup(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $overallRating = round($data["ratrev_overall"]);
 ?>
-<div class="repeatedrow">
-    <h3>
-        <?php
-        if ($data['ratrev_type'] == AppConstant::COURSE) {
-            echo Label::getLabel('LBL_COURSE_RATING_INFORMATION');
-        } else {
-            echo Label::getLabel('LBL_TEACHER_RATING_INFORMATION');
-        }
-        ?>
-    </h3>
-    <div class="rowbody">
-        <div class="listview">
+<div class="card">
+    <div class="card-body">
+        <h3 class="form-heading">
+            <?php
+            if ($data['ratrev_type'] == AppConstant::COURSE) {
+                echo Label::getLabel('LBL_COURSE_RATING_INFORMATION');
+            } else {
+                echo Label::getLabel('LBL_TEACHER_RATING_INFORMATION');
+            }
+            ?>
+        </h3>
+        <div class="listview mb-5">
             <?php if ($data['ratrev_type'] == AppConstant::COURSE && !empty($data['course_name'])) { ?>
                 <dl class="list">
                     <dt><?php echo Label::getLabel('LBL_COURSE_NAME'); ?></dt>
@@ -55,14 +55,11 @@ $overallRating = round($data["ratrev_overall"]);
                 <dd><?php echo nl2br($data['ratrev_detail']); ?></dd>
             </dl>
         </div>
-    </div>
-    <br>
-    <?php if (empty($data['teacher_deleted'])) { ?>
-        <h3><?php echo Label::getLabel('LBL_CHANGE_STATUS'); ?></h3>
-        <div class="rowbody">
-            <div class="listview">
+        <?php if (empty($data['teacher_deleted'])) { ?>
+            <h3 class="form-heading"><?php echo Label::getLabel('LBL_CHANGE_STATUS'); ?></h3>
+            <div class="pt-3">
                 <?php echo $frm->getFormHtml(); ?>
             </div>
-        </div>
-    <?php } ?>
+        <?php } ?>
+    </div>
 </div>

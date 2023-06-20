@@ -1,13 +1,13 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$imgFrm->addFormTagAttribute('class', 'web_form');
+$imgFrm->addFormTagAttribute('class', 'form');
 $imgFrm->setFormTagAttribute('action', MyUtility::makeUrl('Profile', 'uploadProfileImage'));
 $userNameFld = $frm->getField('admin_username');
 $userNameFld->addFieldTagAttribute('id', 'admin_username');
 $emailFld = $frm->getField('admin_email');
 $emailFld->addFieldTagAttribute('id', 'admin_email');
 $frm->setFormTagAttribute('id', 'profileInfoFrm');
-$frm->setFormTagAttribute('class', 'web_form');
+$frm->setFormTagAttribute('class', 'form');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('onsubmit', 'updateProfileInfo(this); return(false);');

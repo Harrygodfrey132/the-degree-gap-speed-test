@@ -7,8 +7,8 @@
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
-        <div class="tabs_nav_container vertical">
-            <ul class="tabs_nav outerul">
+        <div class="tabs-container vertical">
+            <ul class="tabs-nav outerul">
                 <?php
                 $count = 1;
                 foreach ($tabs as $formType => $tabName) {
@@ -24,7 +24,7 @@
                 }
                 ?>
             </ul>
-            <div id="frmBlock" class="tabs_panel_wrap">
+            <div id="frmBlock" class="tabs-wrap">
                 <div class="tabs_panel"></div>
             </div>
         </div>

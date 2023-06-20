@@ -12,7 +12,7 @@ $fields = [
 if ($canEdit) {
     $fields['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($fields as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -32,8 +32,8 @@ foreach ($reviews as $sn => $row) {
                 break;
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
-                    $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'title' =>  Label::getLabel('LBL_EDIT'), 'onclick' => 'form(' . $row['ratrev_id'] . ');'], '<i class="ion-edit icon"></i>', true);
+                $li = $ul->appendElement("li");
+                $li->appendElement('a', ['href' => 'javascript:void(0)', 'title' =>  Label::getLabel('LBL_EDIT'), 'onclick' => 'form(' . $row['ratrev_id'] . ');'], '<i class="ion-edit icon"></i>', true);
                 break;
             case 'ratrev_created':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);

@@ -10,7 +10,7 @@ $arr_flds = [
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -61,13 +61,25 @@ foreach ($arr_listing as $sn => $row) {
                     $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
                     $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_Edit'), "onclick" => "editTestimonialFormNew(" . $row['testimonial_id'] . ")"], Label::getLabel('LBL_Edit'),
-                            true);
+                    $innerLiEdit->appendElement(
+                        'a',
+                        [
+                            'href' => 'javascript:void(0)', 'class' => 'button small green',
+                            'title' => Label::getLabel('LBL_Edit'), "onclick" => "editTestimonialFormNew(" . $row['testimonial_id'] . ")"
+                        ],
+                        Label::getLabel('LBL_Edit'),
+                        true
+                    );
                     $innerLiDelete = $innerUl->appendElement("li");
-                    $innerLiDelete->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord(" . $row['testimonial_id'] . ")"], Label::getLabel('LBL_Delete'),
-                            true);
+                    $innerLiDelete->appendElement(
+                        'a',
+                        [
+                            'href' => 'javascript:void(0)', 'class' => 'button small green',
+                            'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord(" . $row['testimonial_id'] . ")"
+                        ],
+                        Label::getLabel('LBL_Delete'),
+                        true
+                    );
                 }
                 break;
             default:

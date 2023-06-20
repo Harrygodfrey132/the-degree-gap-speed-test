@@ -1,13 +1,13 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->setFormTagAttribute('id', 'courseFrm');
-$frm->setFormTagAttribute('class', 'web_form');
+$frm->setFormTagAttribute('class', 'form');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('onsubmit', 'submitImportUploadedCourse(this); return(false);');
 
 $reviewFrm->setFormTagAttribute('id', 'reviewFrm');
-$reviewFrm->setFormTagAttribute('class', 'web_form');
+$reviewFrm->setFormTagAttribute('class', 'form');
 $reviewFrm->developerTags['colClassPrefix'] = 'col-md-';
 $reviewFrm->developerTags['fld_default_col'] = 12;
 $reviewFrm->setFormTagAttribute('onsubmit', 'submitImportUploadedReviews(this); return(false);');

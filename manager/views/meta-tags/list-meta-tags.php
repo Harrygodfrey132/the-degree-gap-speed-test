@@ -1,49 +1,43 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="tabs_panel meta-tag-tbl">
-    <div class="row">
-        <div class="col-sm-12">
-            <?php if (!empty($frmSearch)) { ?>
-                <?php if ($showFilters) { ?>
-                    <section class="section searchform_filter">
-                        <div class="card-head">
-                            <h4> <?php echo Label::getLabel('LBL_SEARCH...'); ?></h4>
-                        </div>
-                        <div class="sectionbody togglewrap" style="display:none;">
-                            <?php
-                            $frmSearch->addFormTagAttribute('class', 'web_form');
-                            $frmSearch->addFormTagAttribute('onsubmit', 'searchMetaTag(this);return false;');
-                            $frmSearch->setFormTagAttribute('id', 'frmSearch');
-                            ($frmSearch->getField('keyword')) ? $frmSearch->getField('keyword')->addFieldtagAttribute('class', 'search-input') : NUll;
-                            ($frmSearch->getField('hasTagsAssociated')) ? $frmSearch->getField('hasTagsAssociated')->addFieldtagAttribute('class', 'search-input') : NUll;
-                            $submitBtn = $frmSearch->getField('btn_submit');
-                            $clearbtn = $frmSearch->getField('btn_clear');
-                            $submitBtn->attachField($clearbtn);
-                            $clearbtn->addFieldtagAttribute('onclick', 'clearSearch();');
-                            $submitBtn->developerTags['col'] = 6;
-                            echo $frmSearch->getFormHtml();
-                            ?>
-                        </div>
-                    </section>
-                <?php
-                } else {
-                    echo $frmSearch->getFormHtml();
-                }
-                ?>
-            <?php } ?>
-        </div>
-        <div class="col-sm-12">
+<div class="meta-tag-tbl">
+    <?php if (!empty($frmSearch)) { ?>
+        <?php if ($showFilters) { ?>
             <div class="card">
-                <?php if ($canEdit && $canAdd) { ?>
-                    <div class="card-head">
-                        <h4><?php echo Label::getLabel('LBL_OTHER_META_TAGS_LISTING'); ?></h4>
-                        <a href="javascript:void(0);" onclick="addMetaTagForm(0, '<?php echo $metaType; ?>', 0)" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
-                    </div>
-                <?php } ?>
-                <div class="card-table">
-                    <div class="tablewrap">
-                        <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?></div>
-                    </div>
+                <div class="card-head js--filter-trigger">
+                    <h4> <?php echo Label::getLabel('LBL_SEARCH...'); ?></h4>
                 </div>
+                <div class="card-body js--filter-target" style="display:none;">
+                    <?php
+                    $frmSearch->addFormTagAttribute('class', 'form');
+                    $frmSearch->addFormTagAttribute('onsubmit', 'searchMetaTag(this);return false;');
+                    $frmSearch->setFormTagAttribute('id', 'frmSearch');
+                    ($frmSearch->getField('keyword')) ? $frmSearch->getField('keyword')->addFieldtagAttribute('class', 'search-input') : NUll;
+                    ($frmSearch->getField('hasTagsAssociated')) ? $frmSearch->getField('hasTagsAssociated')->addFieldtagAttribute('class', 'search-input') : NUll;
+                    $submitBtn = $frmSearch->getField('btn_submit');
+                    $clearbtn = $frmSearch->getField('btn_clear');
+                    $submitBtn->attachField($clearbtn);
+                    $clearbtn->addFieldtagAttribute('onclick', 'clearSearch();');
+                    $submitBtn->developerTags['col'] = 6;
+                    echo $frmSearch->getFormHtml();
+                    ?>
+                </div>
+            </div>
+        <?php
+        } else {
+            echo $frmSearch->getFormHtml();
+        }
+        ?>
+    <?php } ?>
+    <div class="card">
+        <?php if ($canEdit && $canAdd) { ?>
+            <div class="card-head">
+                <h4><?php echo Label::getLabel('LBL_OTHER_META_TAGS_LISTING'); ?></h4>
+                <a href="javascript:void(0);" onclick="addMetaTagForm(0, '<?php echo $metaType; ?>', 0)" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
+            </div>
+        <?php } ?>
+        <div class="card-table">
+            <div id="listing" class="table-responsive">
+                <?php echo Label::getLabel('LBL_Processing...'); ?>
             </div>
         </div>
     </div>

@@ -8,26 +8,26 @@
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <?php if ($canEdit) { ?>
                 <div class="action-toolbar">
-                    <a href="javascript:void(0);" onclick="form(0);" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
+                    <a href="javascript:void(0);" onclick="form(0);" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
                 </div>
             <?php } ?>
         </div>
-        <section class="section searchform_filter">
-            <div class="card-head">
+        <div class="card">
+            <div class="card-head js--filter-trigger">
                 <h4> <?php echo Label::getLabel('LBL_Search'); ?></h4>
             </div>
-            <div class="sectionbody togglewrap" style="display:none;">
+            <div class="card-body js--filter-target" style="display:none;">
                 <?php
                 $frmSearch->setFormTagAttribute('onsubmit', 'search(this); return(false);');
-                $frmSearch->setFormTagAttribute('class', 'web_form');
+                $frmSearch->setFormTagAttribute('class', 'form');
                 echo $frmSearch->getFormHtml();
                 ?>
             </div>
-        </section>
+        </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?></div>
+                <div id="listing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

@@ -245,7 +245,7 @@
                     <?php } ?>
                     <li><a rel="tabs_4" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_TOTAL_SIGN_UPS'); ?></a></li>
                 </ul>
-                <div class="tabs_panel_wrap statistics-tab-js">
+                <div class="tabs-wrap statistics-tab-js">
                     <div id="tabs_1" class="tabs_panel" style="width:100%;height:100%">
                         <div id="lessonEarning--js" class="ct-chart ct-perfect-fourth graph--sales"></div>
                     </div>
@@ -443,7 +443,7 @@
     </div>
 </main>
 <script>
-    var w = $('.tabs_panel_wrap').width();
+    var w = $('.tabs-wrap').width();
     google.load('visualization', '1', {
         'packages': ['corechart', 'bar']
     });

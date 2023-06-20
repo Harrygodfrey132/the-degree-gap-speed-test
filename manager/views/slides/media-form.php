@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$form->setFormTagAttribute('class', 'web_form form_horizontal');
+$form->setFormTagAttribute('class', 'form form_horizontal');
 $form->setFormTagAttribute('onsubmit', 'setupMedia(this); return false;');
 $form->developerTags['colClassPrefix'] = 'col-md-';
 $form->developerTags['fld_default_col'] = 12;
@@ -25,18 +25,14 @@ foreach ($displayTypes as $type => $display) {
         <h4><?php echo Label::getLabel('LBL_SLIDE_IMAGE_SETUP'); ?></h4>
     </div>
     <div class="card-body">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="tabs_nav_container responsive flat">
-                    <ul class="tabs_nav">
-                        <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                        <li><a class="active" href="javascript:void(0);" onclick="slideMediaForm(<?php echo $slideId; ?>, 0);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
-                    </ul>
-                    <div class="tabs_panel_wrap">
-                        <div class="tabs_panel">
-                            <?php echo $form->getFormHtml(); ?>
-                        </div>
-                    </div>
+        <div class="tabs-container responsive flat">
+            <ul class="tabs-nav">
+                <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                <li><a class="active" href="javascript:void(0);" onclick="slideMediaForm(<?php echo $slideId; ?>, 0);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+            </ul>
+            <div class="tabs-wrap">
+                <div class="tabs_panel">
+                    <?php echo $form->getFormHtml(); ?>
                 </div>
             </div>
         </div>

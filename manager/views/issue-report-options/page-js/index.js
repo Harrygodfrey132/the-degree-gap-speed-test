@@ -31,7 +31,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('IssueReportOptions', 'setup'), fcom.frmData(frm), function (res) {
             search(document.frmIssueReoprtOptions);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.optId, langId);
@@ -52,7 +52,7 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('IssueReportOptions', 'langSetup'), data, function (res) {
             search(document.frmIssueReoprtOptions);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.optId, langId);

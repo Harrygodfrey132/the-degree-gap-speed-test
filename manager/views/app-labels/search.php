@@ -9,7 +9,7 @@ $arr_flds = [
 if ($canEdit) {
     $arr_flds += ['action' => Label::getLabel('LBL_Action'),];
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -33,16 +33,23 @@ foreach ($arr_listing as $sn => $row) {
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
                 $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                    'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
+                $li->appendElement('a', [
+                    'href' => 'javascript:void(0)', 'class' => 'button small green',
+                    'title' => Label::getLabel('LBL_Edit')
+                ], '<i class="ion-android-more-horizontal icon"></i>', true);
                 $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
                 $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                 $innerLiEdit = $innerUl->appendElement('li');
-                $innerLiEdit->appendElement('a', [
-                    'href' => 'javascript:void(0)',
-                    'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'),
-                    "onclick" => "labelsForm('" . $row['applbl_id'] . "')"],
-                        Label::getLabel('LBL_Edit'), true);
+                $innerLiEdit->appendElement(
+                    'a',
+                    [
+                        'href' => 'javascript:void(0)',
+                        'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'),
+                        "onclick" => "labelsForm('" . $row['applbl_id'] . "')"
+                    ],
+                    Label::getLabel('LBL_Edit'),
+                    true
+                );
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

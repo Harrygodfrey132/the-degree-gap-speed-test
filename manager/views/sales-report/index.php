@@ -15,28 +15,28 @@
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
                 <span class="-color-secondary span-right" id="regendatedtime"><?php echo $regendatedtime; ?></span>
-                <a href="javascript:void(0);" onclick="regenerate();" class="btn-primary"><?php echo Label::getLabel('LBL_REGENERATE'); ?></a>
-                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                <a href="javascript:void(0);" onclick="regenerate();" class="btn  btn-primary"><?php echo Label::getLabel('LBL_REGENERATE'); ?></a>
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
-        <section class="section searchform_filter">
-            <div class="card-head">
+        <div class="card">
+            <div class="card-head js--filter-trigger">
                 <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
             </div>
-            <div class="sectionbody togglewrap" style="display:none;">
+            <div class="card-body js--filter-target" style="display:none;">
                 <?php
                 $frm->setFormTagAttribute('onsubmit', 'search(this); return(false);');
-                $frm->setFormTagAttribute('class', 'web_form');
+                $frm->setFormTagAttribute('class', 'form');
                 $fld = $frm->getField('btn_clear');
                 $fld->setFieldTagAttribute('onclick', 'clearSearch()');
                 echo $frm->getFormHtml();
                 ?>
             </div>
-        </section>
+        </div>
         <div class="card">
             <div class="card-table">
-                <div class="tablewrap">
-                    <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?></div>
+                <div id="listing" class="table-responsive">
+                    <?php echo Label::getLabel('LBL_Processing...'); ?>
                 </div>
             </div>
         </div>

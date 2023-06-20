@@ -8,7 +8,7 @@
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
         <div class="card">
-            <div id="listing">
+            <div id="listing" class="table-responsive">
                 <?php echo Label::getLabel('LBL_Processing...'); ?>
             </div>
         </div>

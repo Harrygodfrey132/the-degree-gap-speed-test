@@ -13,7 +13,7 @@
             </div>
             <div class="card-body">
                 <?php
-                $pwdFrm->addFormTagAttribute('class', 'web_form form_horizontal');
+                $pwdFrm->addFormTagAttribute('class', 'form form_horizontal');
                 $pwdFrm->setFormTagAttribute('autocomplete', 'off');
                 echo $pwdFrm->getFormtag();
                 ?>

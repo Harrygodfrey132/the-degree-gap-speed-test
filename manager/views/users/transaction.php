@@ -3,14 +3,14 @@
     <div class="card-head">
         <h4><?php echo Label::getLabel('LBL_USER_TRANSACTIONS'); ?></h4>
     </div>
-    <div class="tabs_nav_container responsive flat">
-        <ul class="tabs_nav">
+    <div class="tabs-container responsive flat">
+        <ul class="tabs-nav">
             <li><a class="active" href="javascript:void(0);"><?php echo Label::getLabel('LBL_TRANSACTIONS'); ?></a></li>
             <?php if ($canEdit) { ?>
                 <li><a href="javascript:void(0);" onclick="transactionForm(<?php echo $userId ?>);"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a></li>
             <?php } ?>
         </ul>
-        <div class="tabs_panel_wrap">
+        <div class="tabs-wrap">
             <div class="tabs_panel">
                 <?php
                 $arrFlds = [
@@ -19,7 +19,7 @@
                     'usrtxn_amount' => Label::getLabel('LBL_CREDIT'),
                     'usrtxn_comment' => Label::getLabel('LBL_DESCRIPTION')
                 ];
-                $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive fixed-layout']);
+                $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table fixed-layout']);
                 $th = $tbl->appendElement('thead')->appendElement('tr');
                 foreach ($arrFlds as $key => $val) {
                     $e = $th->appendElement('th', [], $val, true);

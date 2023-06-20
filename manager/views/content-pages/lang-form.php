@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$blockLangFrm->setFormTagAttribute('class', 'web_form layout--' . $formLayout);
+$blockLangFrm->setFormTagAttribute('class', 'form layout--' . $formLayout);
 $blockLangFrm->developerTags['colClassPrefix'] = 'col-md-';
 $blockLangFrm->developerTags['fld_default_col'] = 12;
 if ($cpage_layout == ContentPage::CONTENT_PAGE_LAYOUT1_TYPE) {
@@ -23,30 +23,26 @@ if ($cpage_layout == ContentPage::CONTENT_PAGE_LAYOUT1_TYPE) {
         <h4><?php echo Label::getLabel('LBL_Content_Pages_Setup'); ?></h4>
     </div>
     <div class="card-body">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="tabs_nav_container responsive flat">
-                    <ul class="tabs_nav">
-                        <li><a href="javascript:void(0);" onclick="addForm(<?php echo $cpage_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                        <?php
-                        if ($cpage_id > 0) {
-                            foreach ($languages as $langId => $langName) {
-                        ?>
-                                <li><a class="<?php echo ($cpage_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $cpage_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                        <?php
-                            }
-                        }
-                        ?>
-                    </ul>
-                    <div class="tabs_panel_wrap">
-                        <div class="tabs_panel">
-                            <?php
-                            echo $blockLangFrm->getFormTag();
-                            echo $blockLangFrm->getFormHtml(false);
-                            echo '</form>';
-                            ?>
-                        </div>
-                    </div>
+        <div class="tabs-container responsive flat">
+            <ul class="tabs-nav">
+                <li><a href="javascript:void(0);" onclick="addForm(<?php echo $cpage_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+                <?php
+                if ($cpage_id > 0) {
+                    foreach ($languages as $langId => $langName) {
+                ?>
+                        <li><a class="<?php echo ($cpage_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $cpage_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                <?php
+                    }
+                }
+                ?>
+            </ul>
+            <div class="tabs-wrap">
+                <div class="tabs_panel">
+                    <?php
+                    echo $blockLangFrm->getFormTag();
+                    echo $blockLangFrm->getFormHtml(false);
+                    echo '</form>';
+                    ?>
                 </div>
             </div>
         </div>
