@@ -65,8 +65,8 @@ class VideoCipher extends FatModel
     public function get(string $id)
     {
         $this->method = 'GET';
+        $this->params = [];
         $this->endpoint = self::HOST . 'videos/' . $id;
-
         if (!$response = $this->exeCurlRequest()) {
             return false;
         }
@@ -129,7 +129,7 @@ class VideoCipher extends FatModel
             "Authorization: Apisecret " . $this->apiKey,
             "Content-Type: application/json"
         );
-        $params = $this->params;
+        $params = !empty($this->params) ? json_encode($this->params) : [];
         $curl = curl_init();
         curl_setopt_array($curl, array(
             CURLOPT_URL => $this->endpoint,
@@ -142,20 +142,16 @@ class VideoCipher extends FatModel
             CURLOPT_SSL_VERIFYPEER => 0,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_CUSTOMREQUEST => $this->method,
-            CURLOPT_POSTFIELDS => json_encode($params),
+            CURLOPT_POSTFIELDS => $params,
             CURLOPT_HTTPHEADER => $headers,
         ));
-
         $response = curl_exec($curl);
-        // pr($response, 0);
         $err = curl_error($curl);
         curl_close($curl);
         if ($err) {
-        // die('1');
             $this->error = "cURL Error #:" . $err;
             return false;
         } elseif (!empty($response['message'])) {
-            // die('2');
             $this->error = "Error :" . $response['message'];
             return false;
         }

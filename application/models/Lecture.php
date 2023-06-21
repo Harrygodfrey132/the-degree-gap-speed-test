@@ -366,15 +366,14 @@ class Lecture extends MyAppModel
             $this->error = $video->getError();
             return false;
         }
-
         if ($post['lecsrc_id'] > 0) {
             if (!$this->removeMedia($post['lecsrc_id'])) {
                 return false;
             }
         }
-        // echo $video->getVideoId();
-        $videoData = $video->getDetails($video->getVideoId());
-        pr($videoData);
+        /* $videoData = $video->getDetails($video->getVideoId());
+        pr($videoData); */
+
 
         $duration = 0;
         $data = [
