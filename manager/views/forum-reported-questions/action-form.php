@@ -9,7 +9,11 @@ $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
 
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title">
+                <?php echo Label::getLabel('LBL_ACTION_FORM'); ?>
+            </h3>
+        </div>
     </div>
     <div class="card-table">
         <?php echo $frm->getFormHtml(); ?>

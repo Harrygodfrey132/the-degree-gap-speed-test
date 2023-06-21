@@ -32,7 +32,7 @@ if (!empty($categoryImage)) {
                 <ul class="tabs-nav">
                     <li><a href="javascript:void(0);" onclick="categoryForm(<?php echo $categoryId ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
                     <?php
-                    $inactive = ($categoryId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($categoryId == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                     ?>
                         <li class=" lang-li-js <?php echo $inactive; ?>">

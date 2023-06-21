@@ -26,7 +26,7 @@ $frm->developerTags['fld_default_col'] = 12;
         <div class="tabs-container">
             <nav class="tab tab-inline border-bottom">
                 <ul class="tabs-nav">
-                    <?php $inactive = ($post_id == 0) ? 'fat-inactive' : ''; ?>
+                    <?php $inactive = ($post_id == 0) ? 'is-inactive' : ''; ?>
                     <li><a class="active" href="javascript:void(0);" onclick="blogPostForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="linksForm(<?php echo $post_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Link_Category'); ?></a></li>
                     <?php foreach ($languages as $langId => $langName) { ?>

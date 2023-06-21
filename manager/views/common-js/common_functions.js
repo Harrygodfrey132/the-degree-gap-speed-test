@@ -394,15 +394,15 @@ $(document).ready(function () {
     }
     window.onload = showContent;
     /* for search form toggle */
-    // $(document).delegate('.togglelink a, .section.searchform_filter .sectionhead', 'click', function () {
-    //     $(this).toggleClass("active");
-    //     $('.togglewrap').slideToggle();
-    // });
- 
-     $('.js--filter-trigger').click(function () {
+    $(document).delegate('.js--filter-trigger', 'click', function () {
         $(this).toggleClass("active");
         $('.js--filter-target').slideToggle();
-     });
+    });
+ 
+    //  $('.js--filter-trigger').click(function () {
+    //     $(this).toggleClass("active");
+    //     $('.js--filter-target').slideToggle();
+    //  });
     
     
     $(document).ready(function () {

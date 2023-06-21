@@ -27544,9 +27544,10 @@ SWITCH 1 - ROUND
   .field_cover small, .field_cover .small {
     font-size: 12px;
     font-style: italic;
-    color: #888888;
+    color: #222;
     display: block;
-    font-weight: 300; }
+    padding-top: 5px;
+    font-weight: normal; }
 
 #frmBlock .tabs_panel_wrap {
   padding-left: 0;
@@ -27643,7 +27644,8 @@ SWITCH 1 - ROUND
   margin-bottom: 20px;
   padding: 1.5625rem;
   border-radius: 4px;
-  min-height: calc(100% - 20px); }
+  min-height: calc(100% - 20px);
+  position: relative; }
   .stats__icon {
     max-width: 32px;
     -webkit-box-flex: 0;
@@ -40279,7 +40281,7 @@ label.remember-me label {
       flex-wrap: wrap;
   gap: 1rem; }
   .list-inline label {
-    border: solid 1px #ddd;
+    border: none;
     border-radius: 5px;
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
@@ -40287,7 +40289,16 @@ label.remember-me label {
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-    padding: 0.5rem 1rem; }
+    padding: 0.5rem 1rem;
+    padding-left: 0; }
 
 input.text-display-order {
   max-width: 100px; }
+
+span.checkbox {
+  display: inline-block;
+  vertical-align: middle; }
+
+input[type="color"] {
+  padding: 5px !important;
+  cursor: pointer; }

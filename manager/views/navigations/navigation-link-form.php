@@ -23,7 +23,7 @@ $nlink_urlFld->setWrapperAttribute('id', 'nlink_url_div');
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)" onclick="navigationLinkForm(<?php echo $nav_id . ',' . $nlink_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <?php
-                    $inactive = ($nlink_id == 0) ? 'fat-inactive' : '';
+                    $inactive = ($nlink_id == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                     ?>
                         <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($nlink_id > 0) { ?> onclick="navigationLinkLangForm(<?php echo $nav_id; ?>,<?php echo $nlink_id ?>,<?php echo $langId; ?>);" <?php } ?>>

@@ -4,7 +4,11 @@ $yesNoArr = AppConstant::getYesNoArr();
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_COURSE_DETAIL'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title">
+                <?php echo Label::getLabel('LBL_COURSE_DETAIL'); ?>
+            </h3>
+        </div>
     </div>
     <div class="card-body">
         <h3 class="form-heading"><?php echo Label::getLabel('LBL_BASIC_DETAILS'); ?></h3>

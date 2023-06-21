@@ -7,7 +7,9 @@ $langFrm->developerTags['fld_default_col'] = 12;
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_Coupon_Setup'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Coupon_Setup'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <div class="tabs-container">
@@ -15,7 +17,7 @@ $langFrm->developerTags['fld_default_col'] = 12;
                 <ul class="tabs-nav">
                     <li><a href="javascript:void(0);" onclick="form(<?php echo $couponId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <?php
-                    $inactive = ($couponId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($couponId == 0) ? 'is-inactive' : '';
                     if ($couponId > 0) {
                         foreach ($languages as $langId => $langName) {
                     ?>

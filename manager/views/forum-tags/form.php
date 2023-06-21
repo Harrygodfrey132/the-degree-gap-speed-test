@@ -7,7 +7,9 @@ $frm->developerTags['fld_default_col'] = 12;
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_Forum_Tag_Setup'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Forum_Tag_Setup'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <?php echo $frm->getFormHtml(); ?>

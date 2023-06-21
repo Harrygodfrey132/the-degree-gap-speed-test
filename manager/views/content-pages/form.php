@@ -7,7 +7,9 @@ $blockFrm->developerTags['fld_default_col'] = 12;
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_Content_Pages_Setup'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Content_Pages_Setup'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <div class="tabs-container">
@@ -15,7 +17,7 @@ $blockFrm->developerTags['fld_default_col'] = 12;
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)" onclick="addForm(<?php echo $cpage_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <?php
-                    $inactive = ($cpage_id == 0) ? 'fat-inactive' : '';
+                    $inactive = ($cpage_id == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                     ?>
                         <li class="<?php echo $inactive; ?>">

@@ -19,7 +19,7 @@ $idFld->addFieldTagAttribute('id', 'tlang_id');
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0);" onclick="form(<?php echo $tLangId ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
                     <?php
-                    $inactive = ($tLangId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($tLangId == 0) ? 'is-inactive' : '';
                     $mediaForm = ($tLangId > 0) ? 'onclick="mediaForm(' . $tLangId . ');"' : '';
                     foreach ($languages as $langId => $langName) {
                         $langForm = (intval($tLangId) > 0) ? 'onclick="langForm(' . $tLangId . ',' . $langId . ');"' : '';

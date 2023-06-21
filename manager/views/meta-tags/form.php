@@ -27,7 +27,7 @@ if ($metaType == MetaTag::META_GROUP_OTHER) {
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)" onclick="editMetaTagForm(<?php echo "$metaId,'$metaType',$recordId" ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <?php
-                    $inactive = ($metaId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($metaId == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                     ?>
                         <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($metaId > 0) { ?> onclick="editMetaTagLangForm(<?php echo "$metaId,$langId,'$metaType'" ?>);" <?php } ?>><?php echo $langName; ?></a></li>

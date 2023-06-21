@@ -9,7 +9,11 @@ $submitField->htmlBeforeField = "<p>" . html_entity_decode($config['info']) . "<
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_FIXER_CURRENCY_CONVERSION_CONFIGURATION'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title">
+                <?php echo Label::getLabel('LBL_FIXER_CURRENCY_CONVERSION_CONFIGURATION'); ?>
+            </h3>
+        </div>
     </div>
     <div class="card-body">
         <?php echo $form->getFormHtml(); ?>

@@ -10,7 +10,6 @@
             <ul class="site-stats">
                 <?php if (isset($stats['teachers']) && isset($stats['courses'])) { ?>
                     <li>
-
                         <div class="box box--white box--stats site-stats-item">
                             <div class="box__body">
                                 <img src="<?php echo CONF_WEBROOT_URL ?>images/stat-courses.svg" alt="" class="stats__icon">

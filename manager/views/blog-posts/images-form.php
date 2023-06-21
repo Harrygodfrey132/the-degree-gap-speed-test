@@ -21,7 +21,7 @@ $img_fld->htmlAfterField = $htmlAfterField;
         <div class="tabs-container">
             <nav class="tab tab-inline border-bottom">
                 <ul class="tabs-nav">
-                    <?php $inactive = ($post_id == 0) ? 'fat-inactive' : ''; ?>
+                    <?php $inactive = ($post_id == 0) ? 'is-inactive' : ''; ?>
                     <li><a href="javascript:void(0);" onclick="blogPostForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <li><a href="javascript:void(0);" onclick="linksForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Link_Category'); ?></a></li>
                     <?php foreach ($languages as $langId => $langName) { ?>

@@ -7,7 +7,11 @@ $langFrm->developerTags['fld_default_col'] = 12;
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_Country_Setup'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title">
+                <?php echo Label::getLabel('LBL_Country_Setup'); ?>
+            </h3>
+        </div>
     </div>
     <div class="card-body">
         <div class="tabs-container">

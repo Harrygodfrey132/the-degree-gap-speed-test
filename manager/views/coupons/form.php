@@ -13,7 +13,9 @@ $fld->setWrapperAttribute('id', 'coupon_max_discount_div');
 ?>
 <div class="card">
     <div class="card-head">
-        <h4><?php echo Label::getLabel('LBL_COUPON_SETUP'); ?></h4>
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_COUPON_SETUP'); ?></h3>
+        </div>
     </div>
     <div class="card-body">
         <div class="tabs-container">
@@ -21,7 +23,7 @@ $fld->setWrapperAttribute('id', 'coupon_max_discount_div');
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)" onclick="form(<?php echo $couponId; ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <?php
-                    $inactive = ($couponId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($couponId == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                     ?>
                         <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($couponId > 0) { ?> onclick="langForm(<?php echo $couponId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>

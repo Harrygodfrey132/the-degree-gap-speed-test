@@ -138,17 +138,21 @@ switch ($frmType) {
         break;
 }
 ?>
-<?php if (in_array($frmType, Configurations::getLangTypeForms())) { ?>
-    <ul class="tabs-nav innerul">
-        <?php if ($frmType != Configurations::FORM_MEDIA_AND_LOGOS) { ?>
-            <li><a href="javascript:void(0)" class="<?php echo ($lang_id == 0) ? 'active' : ''; ?>" onClick="getForm(<?php echo $frmType; ?>, '<?php echo $tbid; ?>')">Basic</a></li>
-        <?php } ?>
-        <?php foreach ($languages as $langId => $langName) { ?>
-            <li><a href="javascript:void(0);" class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : ''; ?>" onClick="getLangForm(<?php echo $frmType; ?>,<?php echo $langId; ?>, '<?php echo $tbid; ?>')"><?php echo $langName; ?></a></li>
-        <?php } ?>
-    </ul>
-<?php } ?>
-<div class="tabs-wrap">
-    <?php echo $frm->getFormHtml(); ?>
 
+<div class="card-body">
+    <?php if (in_array($frmType, Configurations::getLangTypeForms())) { ?>
+        <nav class="tab tab-inline border-bottom px-4 mb-5">
+            <ul class="tabs-nav innerul">
+                <?php if ($frmType != Configurations::FORM_MEDIA_AND_LOGOS) { ?>
+                    <li><a href="javascript:void(0)" class="<?php echo ($lang_id == 0) ? 'active' : ''; ?>" onClick="getForm(<?php echo $frmType; ?>, '<?php echo $tbid; ?>')">Basic</a></li>
+                <?php } ?>
+                <?php foreach ($languages as $langId => $langName) { ?>
+                    <li><a href="javascript:void(0);" class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : ''; ?>" onClick="getLangForm(<?php echo $frmType; ?>,<?php echo $langId; ?>, '<?php echo $tbid; ?>')"><?php echo $langName; ?></a></li>
+                <?php } ?>
+            </ul>
+        </nav>
+    <?php } ?>
+    <div class="tabs-wrap">
+        <?php echo $frm->getFormHtml(); ?>
+    </div>
 </div>

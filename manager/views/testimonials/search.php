@@ -23,7 +23,7 @@ foreach ($arr_listing as $sn => $row) {
     $tr = $tbl->appendElement('tr');
     $tr->setAttribute("id", $row['testimonial_id']);
     if ($row['testimonial_active'] != AppConstant::ACTIVE) {
-        /* $tr->setAttribute ("class","fat-inactive"); */
+        /* $tr->setAttribute ("class","is"); */
     }
     foreach ($arr_flds as $key => $val) {
         $td = $tr->appendElement('td');

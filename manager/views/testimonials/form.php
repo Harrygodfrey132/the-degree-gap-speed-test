@@ -17,7 +17,7 @@ $frm->developerTags['fld_default_col'] = 12;
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)" onclick="editTestimonialForm(<?php echo $testimonial_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <?php
-                    $inactive = ($testimonial_id == 0) ? 'fat-inactive' : '';
+                    $inactive = ($testimonial_id == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                     ?>
                         <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($testimonial_id > 0) { ?> onclick="editTestimonialLangForm(<?php echo $testimonial_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>

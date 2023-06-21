@@ -19,7 +19,7 @@ $frm->developerTags['fld_default_col'] = 12;
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
                     <?php
-                    $inactive = ($optId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($optId == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                         $langForm = (intval($optId) > 0) ? 'onclick="langForm(' . $optId . ',' . $langId . ');"' : '';
                     ?>

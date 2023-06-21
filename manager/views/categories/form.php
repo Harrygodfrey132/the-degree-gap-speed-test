@@ -23,7 +23,7 @@ $fldFeatured->setWrapperAttribute('class', 'fldFeaturedJs');
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
                     <?php
-                    $inactive = ($categoryId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($categoryId == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                     ?>
                         <li class=" lang-li-js <?php echo $inactive; ?>">

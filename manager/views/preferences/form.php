@@ -22,7 +22,7 @@ $preferenceType = $frm->getField('prefer_type')->value;
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)" onclick="preferenceForm(<?php echo $preferenceId ?>,<?php echo $preferenceType ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
                     <?php
-                    $inactive = ($preferId == 0) ? 'fat-inactive' : '';
+                    $inactive = ($preferId == 0) ? 'is-inactive' : '';
                     foreach ($languages as $langId => $langName) {
                         $langForm = (intval($preferenceId) > 0) ? 'onclick="langForm(' . $preferenceId . ',' . $langId . ');"' : '';
                     ?>

@@ -3516,10 +3516,10 @@ SWITCH 1 - ROUND
   small {
     font-size: 12px;
     font-style: italic;
-    color: #888888;
+    color: #222;
     display: block;
-
-    font-weight: 300;
+    padding-top: 5px;
+    font-weight: normal;
   }
 }
 
@@ -3647,6 +3647,7 @@ SWITCH 1 - ROUND
   padding: 1.5625rem;
   border-radius: 4px;
   min-height: calc(100% - 20px);
+  position: relative;
   &__icon {
     max-width: 32px;
     flex: 0 0 32px;

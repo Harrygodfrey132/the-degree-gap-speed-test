@@ -16,7 +16,7 @@ $slideFrm->developerTags['fld_default_col'] = 12;
             <nav class="tab tab-inline border-bottom">
                 <ul class="tabs-nav">
                     <li><a class="active" href="javascript:void(0)" onclick="slideForm(<?php echo $slide_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                    <li class="<?php echo ($slide_id == 0) ? 'fat-inactive' : ''; ?>"><a href="javascript:void(0)" <?php if ($slide_id > 0) { ?> onclick="slideMediaForm(<?php echo $slide_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Media'); ?></a></li>
+                    <li class="<?php echo ($slide_id == 0) ? 'is-inactive' : ''; ?>"><a href="javascript:void(0)" <?php if ($slide_id > 0) { ?> onclick="slideMediaForm(<?php echo $slide_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Media'); ?></a></li>
                 </ul>
             </nav>
             <div class="tabs-wrap mt-5">

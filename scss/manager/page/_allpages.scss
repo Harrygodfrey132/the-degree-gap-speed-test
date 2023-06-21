@@ -325,13 +325,23 @@ label.remember-me {
   flex-wrap: wrap;
   gap: 1rem;
   label {
-    border: $border;
+    border: none;
     border-radius: 5px;
     display: inline-flex;
     align-items: center;
     padding: 0.5rem 1rem;
+    padding-#{$start-direction}: 0;
   }
 }
 input.text-display-order {
   max-width: 100px;
+}
+
+span.checkbox {
+  display: inline-block;
+  vertical-align: middle;
+}
+input[type="color"] {
+  padding: 5px !important;
+  cursor: pointer;
 }
