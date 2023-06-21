@@ -1,38 +1,27 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php
 if ($lecture) {
-    if (!empty($video['lecsrc_link'])) { ?>
+    if (!empty($videoUrl)) { ?>
         <div class="course-video ratio ratio--2by1 ">
-            <div id="YTPlayerJs"></div>
-            <?php
-            $videoId = YouTube::getVideoId($video['lecsrc_link']);
-            ?>
+            <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
             <script>
-                var player;
+                const iframe = document.querySelector("iframe");
+                const player = VdoPlayer.getInstance(iframe);
 
-                function onYouTubePlayerAPIReady() {
-                    player = new YT.Player('YTPlayerJs', {
-                        width: '100%',
-                        height: '100%',
-                        videoId: "<?php echo $videoId ?>",
-                        events: {
-                            onReady: onPlayerReady,
-                            onStateChange: onPlayerStateChange
-                        }
-                    });
-                }
-
-                function onPlayerReady(event) {
-                    event.target.playVideo();
-                }
-
-                function onPlayerStateChange(event) {
-                    if (event.data === 0) {
-                        getLecture(1);
-                    }
-                }
-                $(document).ready(function() {
-                    onYouTubePlayerAPIReady();
+                player.video.addEventListener("play", function() {
+                    alert('Playing');
+                    console.log("Video is playing");
+                });
+                // player.video.addEventListener("ended", function() {
+                //     alert('complete');
+                //     console.log("Video is complete");
+                // });
+                $(player.video).bind("ended", function() {
+                    alert('Video ended!');
+                });
+                player.api.getTotalPlayed().then(function(data) {
+                    alert('Video playback');
+                    console.log("Video playback: ", data);
                 });
             </script>
         </div>
@@ -54,7 +43,7 @@ if ($lecture) {
                 </a>
             <?php } ?>
         </div>
-        <?php
+    <?php
     }
     ?>
     <script>

@@ -230,7 +230,8 @@ class TutorialsController extends DashboardController
         ]);
         /* get lecture video */
         $resource = new Lecture($lectureId);
-        $this->set('video', $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL));
+        $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
+        $this->set('videoUrl', (new Video())->getUrl($video['lecsrc_link']));
         $this->_template->render(false, false, 'tutorials/get-video.php');
     }
 
