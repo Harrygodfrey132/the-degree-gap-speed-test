@@ -26797,6 +26797,9 @@ mark, .mark,
 .dropdown-toggle.no-after::after {
   display: none; }
 
+.dropdown-toggle.no-before::before {
+  display: none; }
+
 .modal-content {
   border-radius: 4px;
   overflow: hidden; }
@@ -27645,15 +27648,15 @@ SWITCH 1 - ROUND
   padding: 1.5625rem;
   border-radius: 4px;
   min-height: calc(100% - 20px);
-  position: relative; }
+  position: relative;
+  gap: 1.75rem; }
   .stats__icon {
     max-width: 32px;
     -webkit-box-flex: 0;
         -ms-flex: 0 0 32px;
             flex: 0 0 32px;
     min-height: 42px;
-    opacity: 0.6;
-    margin-right: 1.5rem; }
+    opacity: 0.6; }
   .stats__content {
     -webkit-box-flex: 1;
         -ms-flex: 1;
@@ -40302,3 +40305,57 @@ span.checkbox {
 input[type="color"] {
   padding: 5px !important;
   cursor: pointer; }
+
+.profile-details .avatar {
+  margin-bottom: 1.5rem; }
+  .profile-details .avatar__holder {
+    overflow: hidden; }
+  .profile-details .avatar__upload input {
+    opacity: 0;
+    padding: 0;
+    position: absolute; }
+
+.select2-container--default .select2-selection--single {
+  height: auto !important;
+  border: none !important; }
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  line-height: normal !important;
+  border-radius: 4px; }
+
+.logoWrap {
+  margin: 10px 0 5px 0;
+  position: relative; }
+
+.logothumb {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 0 0 50%;
+  display: block;
+  text-align: center;
+  background: #f3f6f8;
+  border-radius: 5px;
+  margin: 0 0 10px 0; }
+  .logothumb .deleteLink {
+    width: 20px;
+    text-align: center;
+    line-height: 20px;
+    height: 20px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-size: 0.8em;
+    border-radius: 50%; }
+  .logothumb img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%);
+    max-width: 100%;
+    max-height: 100%; }

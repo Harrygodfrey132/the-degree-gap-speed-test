@@ -66,7 +66,7 @@
                             </div>
                             <div class="header-action__item">
                                 <div class="dropdown header-account">
-                                    <a class="dropdown-toggle header-action__trigger no-after" data-bs-toggle="dropdown" href="javascript:void(0)">
+                                    <a class="dropdown-toggle header-action__trigger no-before no-after" data-bs-toggle="dropdown" href="javascript:void(0)">
                                         <span class="header-account__img">
                                             <img id="leftmenuimgtag" alt="" src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_ADMIN_PROFILE_IMAGE, $adminLoggedId, Afile::SIZE_SMALL]); ?>" alt="">
                                         </span>

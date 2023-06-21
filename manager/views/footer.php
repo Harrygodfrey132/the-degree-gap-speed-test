@@ -1,13 +1,8 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-</div>
+
 <!--footer start here-->
 <footer id="footer">
-    <p>
-        <?php
-        echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId, FatUtility::VAR_STRING, '');
-        echo " " . FatApp::getConfig("CONF_YOCOACH_VERSION", FatUtility::VAR_STRING, 'V1.0')
-        ?>
-    </p>
+
 </footer>
 <!--footer start here-->
 </div>

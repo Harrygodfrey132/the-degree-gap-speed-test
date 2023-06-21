@@ -21,8 +21,6 @@ $submitBtn->developerTags['col'] = 6;
                 <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
-
-
         <div class="card">
             <div class="card-head js--filter-trigger">
                 <h4><?php echo Label::getLabel('LBL_Search'); ?></h4>

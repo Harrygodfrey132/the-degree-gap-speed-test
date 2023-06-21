@@ -20,7 +20,7 @@
                 <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
-        <section>
+        <div>
             <div style="display:none;">
                 <?php
                 $frmSearch->setFormTagAttribute('onsubmit', 'search(this); return(false);');
@@ -32,7 +32,7 @@
                 echo $frmSearch->getFormHtml();
                 ?>
             </div>
-        </section>
+        </div>
         <div class="card">
             <div class="card-table">
                 <div id="listing" class="table-responsive">

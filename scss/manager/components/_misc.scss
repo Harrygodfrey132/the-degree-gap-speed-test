@@ -2675,6 +2675,11 @@ $header-height: 65px;
       display: none;
     }
   }
+  &.no-before {
+    &::before {
+      display: none;
+    }
+  }
 }
 
 .modal {
@@ -3648,12 +3653,12 @@ SWITCH 1 - ROUND
   border-radius: 4px;
   min-height: calc(100% - 20px);
   position: relative;
+  gap: 1.75rem;
   &__icon {
     max-width: 32px;
     flex: 0 0 32px;
     min-height: 42px;
     opacity: 0.6;
-    margin-#{$end-direction}: 1.5rem;
   }
   &__content {
     flex: 1;

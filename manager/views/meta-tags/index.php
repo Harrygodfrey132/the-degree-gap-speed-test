@@ -33,8 +33,6 @@
                     <div class="tabs-container" id="frmBlock"></div>
                 </div>
             </div>
-
-
         </div>
     </div>
 </main>

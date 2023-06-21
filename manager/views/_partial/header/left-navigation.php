@@ -12,7 +12,15 @@
             <!--Dashboard-->
             <?php if ($objPrivilege->canViewAdminDashboard(true)) { ?>
                 <li class="menu-item">
-                    <a href="<?php echo MyUtility::makeUrl(); ?>"><?php echo Label::getLabel('LBL_DASHBOARD'); ?></a>
+                    <a class="menu-section navLinkJs" href="<?php echo MyUtility::makeUrl(); ?>">
+                        <span class="menu-icon">
+                            <svg class="svg " width="24" height="24">
+                                <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-dashboard">
+                                </use>
+                            </svg>
+                        </span>
+                        <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_DASHBOARD'); ?></span>
+                    </a>
                 </li>
             <?php } ?>
             <?php

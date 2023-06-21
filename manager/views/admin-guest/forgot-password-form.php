@@ -1,50 +1,49 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+<?php
+defined('SYSTEM_INIT') or die('Invalid Usage.');
+$frmForgot->setFormTagAttribute('class', 'form form-login');
+?>
 <script src='https://www.google.com/recaptcha/api.js'></script>
-<div class="page__cell">
-    <div class="container container--narrow">
-        <div class="box box--white">
-            <figure class="logo"><?php echo MyUtility::getLogo(); ?></figure>
-            <div class="-align-center">
-                <h3><?php echo Label::getLabel('LBL_Forgot_Your_Password?'); ?> </h3>
-                <p><?php echo Label::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account'); ?></p>
+<div id="particles-js"></div>
+<div class="login-page login-1">
+    <div class="container">
+        <div class="login-block">
+            <div class="card">
+                <div class="card-head">
+                    <figure class="logo"><?php echo MyUtility::getLogo(); ?></figure>
+                    <h3><?php echo Label::getLabel('LBL_Forgot_Your_Password?'); ?> </h3>
+                    <p><?php echo Label::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account'); ?></p>
+                </div>
+                <div class="card-body">
+                    <?php echo $frmForgot->getFormTag(); ?>
+                    <div class="form-group">
+                        <?php echo $frmForgot->getFieldHTML('admin_email'); ?>
+                    </div>
+                    <?php if (FatApp::getConfig('CONF_RECAPTCHA_SITEKEY', FatUtility::VAR_STRING, '') != '') { ?>
+                        <div class="form-group">
+                            <div class="captcha-wrap"><?php echo $frmForgot->getFieldHTML('security_code'); ?></div>
+                        </div>
+                    <?php } ?>
+
+                    <div class="form-group">
+                        <?php echo $frmForgot->getFieldHTML('btn_forgot'); ?>
+                    </div>
+                    <?php echo $frmForgot->getExternalJS(); ?>
+                    </form>
+                </div>
+                <div class="card-foot">
+                    <ul class="other-links">
+                        <li>
+                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'loginForm'); ?>" class="link"><?php echo Label::getLabel('LBL_Back_to_Login'); ?></a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <div class="box__centered box__centered--form">
-                <?php echo $frmForgot->getFormTag(); ?>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="field-set">
-                            <div class="field_cover field_cover--mail"><?php echo $frmForgot->getFieldHTML('admin_email'); ?></div>
-                        </div>
-                    </div>
-                </div>
-                <?php if (FatApp::getConfig('CONF_RECAPTCHA_SITEKEY', FatUtility::VAR_STRING, '') != '') { ?>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="field-set">
-                                <div class="field_cover">
-                                    <div class="captcha-wrap"><?php echo $frmForgot->getFieldHTML('security_code'); ?></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                <?php } ?>
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="field-set">
-                            <?php echo $frmForgot->getFieldHTML('btn_forgot'); ?>
-                        </div>
-                    </div>
-                </div>
-                <div class="row -align-center">
-                    <div class="col-md-12">
-                        <div class="field-set">
-                            <a href="<?php echo MyUtility::makeUrl('adminGuest', 'loginForm'); ?>" class="-link-underline text-uppercase"><?php echo Label::getLabel('LBL_Back_to_Login'); ?></a>
-                        </div>
-                    </div>
-                </div>
-                <?php echo $frmForgot->getExternalJS(); ?>
-                </form>
-            </div>
+            <p class="version">
+                <?php
+                echo FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId, FatUtility::VAR_STRING, '');
+                echo " " . FatApp::getConfig("CONF_YOCOACH_VERSION", FatUtility::VAR_STRING, 'V1.0')
+                ?>
+            </p>
         </div>
     </div>
 </div>
