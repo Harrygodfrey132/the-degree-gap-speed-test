@@ -13,7 +13,7 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('SpeakLanguage', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -33,7 +33,7 @@ $(document).ready(function () {
     }
     langForm = function (sLangId, langId) {
         fcom.ajax(fcom.makeUrl('SpeakLanguage', 'langForm', [sLangId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     langSetup = function (frm) {
@@ -97,7 +97,7 @@ $(document).ready(function () {
     };
     mediaForm = function (sLangId) {
         fcom.ajax(fcom.makeUrl('SpeakLanguage', 'mediaForm', [sLangId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     removeFile = function (sLangId, fileType) {

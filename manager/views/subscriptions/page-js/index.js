@@ -19,7 +19,7 @@ $(document).ready(function () {
     };
     viewLesson = function (ordlesId) {
         fcom.ajax(fcom.makeUrl('Subscriptions', 'view'), {ordlesId: ordlesId}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     clearSearch = function () {

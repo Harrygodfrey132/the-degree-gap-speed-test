@@ -64,12 +64,8 @@ function isJson(str) {
         getLoader: function () {
             return '<div class="circularLoader"><svg class="circular" height="30" width="30"><circle class="path" cx="25" cy="25.2" r="19.9" fill="none" stroke-width="6" stroke-miterlimit="10"></circle> </svg> </div>';
         },
-        updateFaceboxContent: function (t, cls) {
-            if (typeof cls == 'undefined' || cls == 'undefined') {
-                cls = '';
-            }
-            $.facebox(t, cls);
-            fcom.resetFaceboxHeight();
+        updateFaceboxContent: function (t, cls) { 
+            $.yocoachmodal(t);
         }
     });
     $(document).bind('reveal.facebox', function () {

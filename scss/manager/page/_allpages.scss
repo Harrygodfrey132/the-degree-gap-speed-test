@@ -256,13 +256,6 @@
   font-size: 1.125rem;
   margin-bottom: 1.25rem;
 }
-#facebox .content {
-  padding: 0 !important;
-  .card {
-    margin-bottom: 0;
-    box-shadow: none;
-  }
-}
 
 label.remember-me {
   label {
@@ -407,5 +400,34 @@ input[type="color"] {
     transform: translate(-50%, -50%);
     max-width: 100%;
     max-height: 100%;
+  }
+}
+
+.modal-dialog {
+  .card {
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+  .form_horizontal {
+    .field-set {
+      display: block;
+      input[type="text"],
+      input[type="file"],
+      select,
+      textarea {
+        width: 100%;
+      }
+      .caption-wraper {
+        width: 100%;
+        display: block;
+        line-height: normal;
+        padding-right: 0;
+        text-align: inherit;
+      }
+      .field-wraper {
+        width: 100%;
+        display: block;
+      }
+    }
   }
 }

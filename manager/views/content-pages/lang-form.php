@@ -9,11 +9,11 @@ if ($cpage_layout == ContentPage::CONTENT_PAGE_LAYOUT1_TYPE) {
     $preferredDimensionsStr = '<small class="text--small"> ' . Label::getLabel('LBL_This_will_be_displayed_on_your_cms_Page') . '</small>';
     $htmlAfterField = $preferredDimensionsStr;
     if (!empty($bgImage)) {
-        $htmlAfterField .= '<div class="image-div-js"><ul class="image-listing grids--onethird">';
-        $htmlAfterField .= '<li><div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CPAGE_BACKGROUND_IMAGE, $cpage_id, Afile::SIZE_SMALL, $cpage_lang_id]) . '" class="bg-image-js"> <a href="javascript:void(0);" onClick="removeBgImage(' . $bgImage['file_record_id'] . ',' . $bgImage['file_lang_id'] . ',' . $cpage_layout . ')" class="remove--img"><i class="ion-close-round"></i></a></div>';
-        $htmlAfterField .= '</li></ul></div>';
+        $htmlAfterField .= '<div class="image-div-js"><div class="image-listing row">';
+        $htmlAfterField .= '<div class="col-md-4"><div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CPAGE_BACKGROUND_IMAGE, $cpage_id, Afile::SIZE_SMALL, $cpage_lang_id]) . '" class="bg-image-js"> <a href="javascript:void(0);" onClick="removeBgImage(' . $bgImage['file_record_id'] . ',' . $bgImage['file_lang_id'] . ',' . $cpage_layout . ')" class="remove--img"><i class="ion-close-round"></i></a></div>';
+        $htmlAfterField .= '</div></div></div>';
     } else {
-        $htmlAfterField .= '<div class="hide image-div-js"><ul class="image-listing grids--onethird"><li><div class="uploaded--image"></div></li></ul></div>';
+        $htmlAfterField .= '<div class="hide image-div-js"><div class="image-listing row"><div class="col-md-4"><div class="uploaded--image"></div></div></div></div>';
     }
     $fld->htmlAfterField = $htmlAfterField;
 }

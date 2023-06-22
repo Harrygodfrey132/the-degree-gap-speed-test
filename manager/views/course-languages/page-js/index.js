@@ -26,7 +26,7 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('CourseLanguages', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -46,7 +46,7 @@ $(document).ready(function () {
     }
     langForm = function (cLangId, langId, process = true) {
         fcom.ajax(fcom.makeUrl('CourseLanguages', 'langForm', [cLangId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         }, {process: process});
     };
     langSetup = function (frm) {

@@ -16,7 +16,7 @@ $(document).ready(function () {
         });
     };
     addForm = function (id) {
-        fcom.ajax(fcom.makeUrl('AdminUsers', 'form', [id]), '', function (t) {
+        fcom.ajax(fcom.makeUrl('AdminUsers', 'form', [id]), '', function (t) {  
             fcom.updateFaceboxContent(t);
         });
     };

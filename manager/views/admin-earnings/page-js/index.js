@@ -19,7 +19,7 @@ $(function () {
     }
     view = function (ordId, recordType) {
         fcom.ajax(fcom.makeUrl('AdminEarnings', 'view'), {ordId: ordId, recordType: recordType}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     search();

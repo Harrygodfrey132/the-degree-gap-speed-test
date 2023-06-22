@@ -9,7 +9,7 @@ $fld->setFieldTagAttribute('onchange', 'setupMedia();');
 
 $fld = $frm->getField('certpl_image');
 $fld->htmlAfterField = '<div id="image-listing">';
-$fld->htmlAfterField .= '<ul class="grids--onethird"><li><div class="logothumb"> <img src="' . MyUtility::makeUrl('image', 'show', [Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE, $certId, Afile::SIZE_SMALL, $langId], CONF_WEBROOT_BACKEND) . '?' . time() . '"> </div></li></ul>';
+$fld->htmlAfterField .= '<div class="row"><div class="col-md-4"><div class="logothumb"> <img src="' . MyUtility::makeUrl('image', 'show', [Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE, $certId, Afile::SIZE_SMALL, $langId], CONF_WEBROOT_BACKEND) . '?' . time() . '"> </div></div></div>';
 
 $fld->htmlAfterField .= '</div>';
 $fld->htmlAfterField .= '<div style="margin-top:15px;" >' . str_replace('{dimensions}', implode('x', $dimensions), Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}')) . '</div>';

@@ -22,7 +22,7 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -42,7 +42,7 @@ $(document).ready(function () {
     }
     langForm = function (id, langId) {
         fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'langForm', [id, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     langSetup = function (frm) {

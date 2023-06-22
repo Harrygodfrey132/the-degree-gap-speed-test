@@ -8,9 +8,9 @@ $fld2->addFieldTagAttribute('class', 'btn btn--primary btn--sm');
 $preferredDimensionsStr = '<small class="text--small">' . sprintf(Label::getLabel('LBL_Preferred_Dimensions_%s'), '275 × 275') . '</small>';
 $htmlAfterField = $preferredDimensionsStr;
 if (!empty($testimonialImg)) {
-    $htmlAfterField .= '<ul class="image-listing grids--onethird">';
-    $htmlAfterField .= '<li><div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_TESTIMONIAL_IMAGE, $testimonialImg['file_record_id'], Afile::SIZE_SMALL]) . '?' . time() . '"> <a href="javascript:void(0);" onClick="removeTestimonialImage(' . $testimonialImg['file_record_id'] . ',' . $testimonialImg['file_lang_id'] . ')" class="remove--img"><i class="ion-close-round"></i></a></div>';
-    $htmlAfterField .= '</li></ul>';
+    $htmlAfterField .= '<div class="image-listing row g-4">';
+    $htmlAfterField .= '<div class="col-md-4"><div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_TESTIMONIAL_IMAGE, $testimonialImg['file_record_id'], Afile::SIZE_SMALL]) . '?' . time() . '"> <a href="javascript:void(0);" onClick="removeTestimonialImage(' . $testimonialImg['file_record_id'] . ',' . $testimonialImg['file_lang_id'] . ')" class="remove--img"><i class="ion-close-round"></i></a></div>';
+    $htmlAfterField .= '</div></div>';
 }
 $fld2->htmlAfterField = $htmlAfterField;
 ?>

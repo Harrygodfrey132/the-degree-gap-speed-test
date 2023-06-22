@@ -12,7 +12,7 @@
 </main>
 
 <!-- Custom Loader -->
-<div id="app-alert" class="alert-position alert-position--top-right fadeInDown animated"></div>
+<div id="app-alert" class="alert-position alert-position--bottom-center fadeInDown animated"></div>
 
 <div class="footer-action">
     <div class="footer-action__item">

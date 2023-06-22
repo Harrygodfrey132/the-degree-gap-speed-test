@@ -13,7 +13,7 @@ $(document).ready(function () {
     }
     view = function (id) {
         fcom.ajax(fcom.makeUrl('BlogContributions', 'view', [id]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     updateStatus = function (frm) {

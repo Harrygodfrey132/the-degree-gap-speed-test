@@ -51,7 +51,7 @@ $(document).ready(function () {
     };
     getLogData = function (data) {
         fcom.ajax(fcom.makeUrl('LessonStats', 'viewLogs'), data, function (response) {
-            $.facebox(response, 'xlargebox');
+            $.yocoachmodal(response);
         });
     };
     exportReport = function () {

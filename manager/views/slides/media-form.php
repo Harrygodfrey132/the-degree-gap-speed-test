@@ -13,7 +13,7 @@ foreach ($displayTypes as $type => $display) {
     $field = $form->getField('slide_image_' . $type);
     $field->htmlAfterField = '<div id="image-listing">';
     if (!empty($images[$type])) {
-        $field->htmlAfterField .= '<ul class="grids--onethird"><li><div class="logothumb"> <img src="' . MyUtility::makeUrl('image', 'show', [$type, $slideId, Afile::SIZE_SMALL, $langId]) . '?' . time() . '"> </div></li></ul>';
+        $field->htmlAfterField .= '<div class="row g-4"><div class="col-md-4"><div class="logothumb"> <img src="' . MyUtility::makeUrl('image', 'show', [$type, $slideId, Afile::SIZE_SMALL, $langId]) . '?' . time() . '"> </div></div></div>';
     }
     $field->htmlAfterField .= '</div>';
     $field->htmlAfterField .= '<div style="margin-top:15px;" >' . str_replace('{dimensions}', $dimensions[$type], $dimensionsLabel) . '</div>';

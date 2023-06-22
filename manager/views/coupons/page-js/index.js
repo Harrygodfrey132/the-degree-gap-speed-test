@@ -73,7 +73,7 @@ $(document).delegate('.language-js', 'change', function () {
 
     couponHistory = function (couponId) {
         fcom.ajax(fcom.makeUrl('Coupons', 'uses', [couponId]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     toggleMaxDiscount = function (val) {

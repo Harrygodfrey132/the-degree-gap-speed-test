@@ -16,7 +16,7 @@ $(document).ready(function () {
     };
     preferenceForm = function (id, type) {
         fcom.ajax(fcom.makeUrl('Preferences', 'form', [id, type]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -36,7 +36,7 @@ $(document).ready(function () {
     }
     langForm = function (preferenceId, langId) {
         fcom.ajax(fcom.makeUrl('Preferences', 'langForm', [preferenceId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     langSetup = function (frm) {

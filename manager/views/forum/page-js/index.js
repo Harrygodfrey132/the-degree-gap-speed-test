@@ -30,7 +30,7 @@ $(document).ready(function () {
 
     view = function (quesId) {
         fcom.ajax(fcom.makeUrl('Forum', 'view', [quesId]), '', function (t) {
-            $.facebox(t, 'faceboxSmall');
+            $.yocoachmodal(t);
         });
     };
 
@@ -58,7 +58,7 @@ $(document).ready(function () {
         queId = qId;
         var page = page || 1;
         fcom.ajax(fcom.makeUrl('Forum', 'searchComments'), {que_id: queId, page: page}, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response);
         });
     };
 

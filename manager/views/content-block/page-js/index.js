@@ -41,7 +41,7 @@ $(document).ready(function () {
         fcom.ajax(fcom.makeUrl('ContentBlock', 'langForm', [epageId, langId]), '', function (t) {
             fcom.updateFaceboxContent(t);
             fcom.setEditorLayout(langId);
-            var frm = $('#facebox form')[0];
+            var frm = $('.modal form')[0];
             var validator = $(frm).validation({errordisplay: 3});
             $(frm).submit(function (e) {
                 e.preventDefault();

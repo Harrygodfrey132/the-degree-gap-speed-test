@@ -24,7 +24,7 @@ $(document).ready(function () {
     };
     countryForm = function (id) {
         fcom.ajax(fcom.makeUrl('Countries', 'form', [id]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
             fcom.updateFaceboxContent(t);
         });
     };

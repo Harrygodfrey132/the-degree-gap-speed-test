@@ -15,11 +15,11 @@ $preferredDimensionsStr .= '<span class="uploadimage--info" >' . str_replace('{e
 $htmlAfterField = $preferredDimensionsStr;
 $htmlAfterField .= '<div id="flag-image-listing">';
 if (!empty($image)) {
-    $htmlAfterField .= '<ul class="grids--onethird"><li><div class="logoWrap"><div class="logothumb"> <img src="' . MyUtility::makeUrl('image', 'show', [Afile::TYPE_TEACHING_LANGUAGES, $image['file_record_id'], Afile::SIZE_SMALL]) . '?' . time() . '" title="' . $image['file_name'] . '" alt="' . $image['file_name'] . '">';
+    $htmlAfterField .= '<div class="row g-4"><div class="col-md-4"><div class="logoWrap"><div class="logothumb"> <img src="' . MyUtility::makeUrl('image', 'show', [Afile::TYPE_TEACHING_LANGUAGES, $image['file_record_id'], Afile::SIZE_SMALL]) . '?' . time() . '" title="' . $image['file_name'] . '" alt="' . $image['file_name'] . '">';
     if ($canEdit) {
         $htmlAfterField .= '<a class="deleteLink white" href="javascript:void(0);" onclick="removeFile(' . $tLangId . ', ' . Afile::TYPE_TEACHING_LANGUAGES . ');" class="delete"><i class="ion-close-round"></i></a>';
     }
-    $htmlAfterField .= '</div></div></li></ul>';
+    $htmlAfterField .= '</div></div></div></div>';
 }
 $htmlAfterField .= '</div>';
 $fld1->htmlAfterField = $htmlAfterField;

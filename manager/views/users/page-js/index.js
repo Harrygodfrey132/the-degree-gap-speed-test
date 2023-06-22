@@ -48,12 +48,12 @@ $(document).ready(function () {
     };
     view = function (userId) {
         fcom.ajax(fcom.makeUrl('Users', 'view', [userId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     userForm = function (id) {
         fcom.ajax(fcom.makeUrl('Users', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setupUser = function (frm) {
@@ -67,7 +67,7 @@ $(document).ready(function () {
     };
     changePassword = function (userId) {
         fcom.ajax(fcom.makeUrl('Users', 'changePasswordForm'), {userId: userId}, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     updatePassword = function (frm) {
@@ -86,12 +86,12 @@ $(document).ready(function () {
     transactions = function (userId) {
         var frm = document.transactionPaging;
         fcom.ajax(fcom.makeUrl('Users', 'transaction', [userId]), fcom.frmData(frm), function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     transactionForm = function (userId) {
         fcom.ajax(fcom.makeUrl('Users', 'transactionForm', [userId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setupTransaction = function (frm) {

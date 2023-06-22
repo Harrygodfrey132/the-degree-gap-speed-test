@@ -8,6 +8,10 @@
         <header class="main-header mainHeaderJs">
             <div class="container-fluid">
                 <div class="main-header-inner">
+                    <div class="page-title">
+                        <h1>Dashboard Page Title</h1>
+                        <span class="page-title-sub">Overview of the Sales stats, Analytics, Recent orders, Customers' activities, Top-selling products, and many more.</span>
+                    </div>
                     <div class="main-header-toolbar">
                         <div class="header-action">
                             <div class="header-action__item">
@@ -95,8 +99,5 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="searchwrap" style="display: none;">
-                <div class="searchform"><input type="text" /></div><a href="javascript:void(0)" class="searchclose searchtoggle"></a>
             </div>
         </header>

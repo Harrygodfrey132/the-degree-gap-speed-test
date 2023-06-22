@@ -1,8 +1,8 @@
 (function () {
     viewDetail = function (lessonId) {
-        $.facebox(function () {
+        $.yocoachmodal(function () {
             fcom.ajax(fcom.makeUrl('PurchasedLessons', 'viewDetail', [lessonId]), '', function (t) {
-                $.facebox(t, 'faceboxWidth');
+                $.yocoachmodal(t);
             });
         });
     };

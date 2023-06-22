@@ -20,7 +20,7 @@ $(document).ready(function () {
     };
     labelsForm = function (labelId) {
         fcom.ajax(fcom.makeUrl('AppLabels', 'form', [labelId]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     setupLabels = function (frm) {

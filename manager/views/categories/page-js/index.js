@@ -19,7 +19,7 @@ $(document).ready(function () {
     };
     categoryForm = function (categoryId) {
         fcom.ajax(fcom.makeUrl('Categories', 'form', [categoryId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
             if (categoryId < 1 && document.srchForm.parent_id.value > 0) {
                 document.frmCategory.cate_parent.value = document.srchForm.parent_id.value;
                 updateFeatured(document.srchForm.parent_id.value);
@@ -45,7 +45,7 @@ $(document).ready(function () {
     };
     langForm = function (cateId, langId, process = true) {
         fcom.ajax(fcom.makeUrl('Categories', 'langForm', [cateId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         }, {process: process});
     };
     langSetup = function (frm) {
@@ -93,7 +93,7 @@ $(document).ready(function () {
 
     mediaForm = function(categoryId) {
         fcom.ajax(fcom.makeUrl('Categories', 'mediaForm', [categoryId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
             if (categoryId < 1 && document.srchForm.parent_id.value > 0) {
                 document.frmCategory.cate_parent.value = document.srchForm.parent_id.value;
             }

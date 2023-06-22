@@ -9792,6 +9792,7 @@ textarea.form-control-lg {
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
+  border-right: solid 1px #ddd;
   -webkit-transition: -webkit-transform 0.3s ease-out;
   transition: -webkit-transform 0.3s ease-out;
   transition: transform 0.3s ease-out;
@@ -26632,9 +26633,7 @@ mark, .mark,
       position: sticky;
       top: 0;
       z-index: 1020;
-      z-index: 100;
-      -webkit-backdrop-filter: blur(7px);
-              backdrop-filter: blur(7px); } }
+      z-index: 100; } }
   .main-header .page-title {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -26645,8 +26644,10 @@ mark, .mark,
             flex-direction: column; }
     .main-header .page-title h1, .main-header .page-title .h1 {
       font-size: 1.2rem;
-      color: #000;
-      margin-bottom: 0; }
+      color: #000; }
+    .main-header .page-title-sub {
+      font-size: 0.85rem;
+      display: block; }
     .main-header .page-title a {
       color: currentColor; }
   .main-header-inner {
@@ -26659,10 +26660,8 @@ mark, .mark,
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-    padding: 1rem; }
-    @media (max-width: 767.98px) {
-      .main-header-inner {
-        padding: 0; } }
+    padding: 1rem;
+    gap: 2rem; }
   .main-header-toolbar {
     margin-left: auto; }
     @media (max-width: 767.98px) {
@@ -27478,8 +27477,8 @@ SWITCH 1 - ROUND
   vertical-align: middle;
   margin: 0 8px 0 0;
   padding: 2px;
-  width: 60px;
-  height: 24px;
+  width: 40px;
+  height: 20px;
   background-color: #edf0f5;
   border-radius: 60px; }
 
@@ -27494,27 +27493,33 @@ SWITCH 1 - ROUND
 
 .switch-labels + .switch-handles:before {
   right: 1px;
-  background-color: #edf0f5;
+  background-color: #e8ebf1;
   border-radius: 60px;
   -webkit-transition: background 0.4s;
   transition: background 0.4s; }
 
 .switch-labels + .switch-handles:after {
-  width: 24px;
+  width: 16px;
+  height: 16px;
+  top: 2px;
+  bottom: 2px;
   background-color: #fff;
   border-radius: 50%;
   -webkit-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   -webkit-transition: margin 0.4s;
-  transition: margin 0.4s; }
-
-.statustab.active .switch-labels + .switch-handles:before,
-.statustab .switch-labels:checked + .switch-handles:before {
-  background-color: #8ce196; }
+  transition: margin 0.4s;
+  margin-left: 3px; }
 
 .statustab.active .switch-labels + .switch-handles:after,
 .statustab .switch-labels:checked + .switch-handles:after {
-  margin-left: 36px; }
+  margin-left: 20px;
+  background-color: #0073cf;
+  color: #fff;
+  content: "\2713";
+  font-size: 0.8rem;
+  text-align: center;
+  vertical-align: middle; }
 
 .switch-handles.disabled {
   opacity: 0.6;
@@ -27819,6 +27824,10 @@ SWITCH 1 - ROUND
 .scrollbar {
   overflow: auto;
   max-height: 400px; }
+
+.img-container {
+  max-width: 100%;
+  width: 100%; }
 
 .feedback-btn {
   position: fixed;
@@ -28149,11 +28158,11 @@ SWITCH 1 - ROUND
 #mbsmessage.animated {
   opacity: 1;
   visibility: visible;
-  z-index: 1000; }
+  z-index: 1061; }
 
 @media (min-width: 576px) {
   .alert-position {
-    max-width: 500px; } }
+    max-width: 400px; } }
 
 @media (max-width: 576px) {
   .alert-position {
@@ -40231,13 +40240,6 @@ a.ui-button:active,
   font-size: 1.125rem;
   margin-bottom: 1.25rem; }
 
-#facebox .content {
-  padding: 0 !important; }
-  #facebox .content .card {
-    margin-bottom: 0;
-    -webkit-box-shadow: none;
-            box-shadow: none; }
-
 label.remember-me label {
   display: contents; }
 
@@ -40376,3 +40378,25 @@ input[type="color"] {
             transform: translate(-50%, -50%);
     max-width: 100%;
     max-height: 100%; }
+
+.modal-dialog .card {
+  margin-bottom: 0;
+  -webkit-box-shadow: none;
+          box-shadow: none; }
+
+.modal-dialog .form_horizontal .field-set {
+  display: block; }
+  .modal-dialog .form_horizontal .field-set input[type="text"],
+  .modal-dialog .form_horizontal .field-set input[type="file"],
+  .modal-dialog .form_horizontal .field-set select,
+  .modal-dialog .form_horizontal .field-set textarea {
+    width: 100%; }
+  .modal-dialog .form_horizontal .field-set .caption-wraper {
+    width: 100%;
+    display: block;
+    line-height: normal;
+    padding-right: 0;
+    text-align: inherit; }
+  .modal-dialog .form_horizontal .field-set .field-wraper {
+    width: 100%;
+    display: block; }
