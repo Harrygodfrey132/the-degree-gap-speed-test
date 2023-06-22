@@ -46,7 +46,7 @@ foreach ($gdprRequests as $sn => $row) {
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 if ($canEdit) {
                     $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "view(" . $row['gdpreq_id'] . ")"], '<i class="ion-eye icon"></i>', true);
+                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "view(" . $row['gdpreq_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 }
                 break;
             default:

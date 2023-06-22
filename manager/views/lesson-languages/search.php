@@ -34,7 +34,7 @@ foreach ($records as $sn => $row) {
                     'class' => 'button small green',
                     'title' => Label::getLabel('LBL_View'),
                     "onclick" => "viewAll(" . $row['ordles_tlang_id'] . ")"
-                ], '<i class="ion-eye icon"></i>', true);
+                ], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

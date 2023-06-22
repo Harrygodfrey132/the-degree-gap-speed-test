@@ -53,23 +53,25 @@ $payins[0] = Label::getLabel('LBL_NA');
                 ?>
             </div>
             <div class="card-table">
-                <table class="table table--details">
-                    <tr>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</strong> <?php echo Order::formatOrderId($order["order_id"]); ?></td>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: </strong> <?php echo FatDate::format($order['order_addedon'], true); ?></td>
-                        <td><strong><?php echo Label::getLabel('LBL_PAYMENT_STATUS'); ?>:</strong> <?php echo Order::getPaymentArr($order['order_payment_status']); ?></td>
-                    </tr>
-                    <tr>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_TOTAL_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_total_amount"]); ?> </td>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_net_amount"]); ?> </td>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_DISCOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?> </td>
-                    </tr>
-                    <tr>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PAID'); ?>: </strong><?php echo MyUtility::formatMoney($totalPaidAmount); ?></td>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PENDING'); ?>: </strong><?php echo MyUtility::formatMoney($pendingAmount); ?></td>
-                        <td><strong><?php echo Label::getLabel('LBL_ORDER_STATUS'); ?>: </strong><?php echo Order::getStatusArr($order["order_status"]); ?></td>
-                    </tr>
-                </table>
+                <div class="table-responsive">
+                    <table class="table table--details">
+                        <tr>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</strong> <?php echo Order::formatOrderId($order["order_id"]); ?></td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: </strong> <?php echo FatDate::format($order['order_addedon'], true); ?></td>
+                            <td><strong><?php echo Label::getLabel('LBL_PAYMENT_STATUS'); ?>:</strong> <?php echo Order::getPaymentArr($order['order_payment_status']); ?></td>
+                        </tr>
+                        <tr>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_TOTAL_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_total_amount"]); ?> </td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_net_amount"]); ?> </td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_DISCOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?> </td>
+                        </tr>
+                        <tr>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PAID'); ?>: </strong><?php echo MyUtility::formatMoney($totalPaidAmount); ?></td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PENDING'); ?>: </strong><?php echo MyUtility::formatMoney($pendingAmount); ?></td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_STATUS'); ?>: </strong><?php echo Order::getStatusArr($order["order_status"]); ?></td>
+                        </tr>
+                    </table>
+                </div>
             </div>
         </div>
         <div class="row">
@@ -322,58 +324,60 @@ $payins[0] = Label::getLabel('LBL_NA');
                 </div>
             </div>
             <div class="card-table">
-                <table class="table table--listing table--payement">
-                    <tbody>
-                        <tr>
-                            <th width="15%"><?php echo Label::getLabel('LBL_DATE_ADDED'); ?></th>
-                            <th width="15%"><?php echo Label::getLabel('LBL_TXN_ID'); ?></th>
-                            <th width="15%"><?php echo Label::getLabel('LBL_PAYMENT_METHOD'); ?></th>
-                            <th width="15%"><?php echo Label::getLabel('LBL_AMOUNT'); ?></th>
-                            <th width="40%"><?php echo Label::getLabel('LBL_GATEWAY_RESPONSE'); ?></th>
-                        </tr>
-                        <?php if (!empty($bankTransfers)) { ?>
-                            <?php foreach ($bankTransfers as $row) { ?>
+                <div class="table-responsive">
+                    <table class="table table--listing table--payement">
+                        <tbody>
+                            <tr>
+                                <th width="15%"><?php echo Label::getLabel('LBL_DATE_ADDED'); ?></th>
+                                <th width="15%"><?php echo Label::getLabel('LBL_TXN_ID'); ?></th>
+                                <th width="15%"><?php echo Label::getLabel('LBL_PAYMENT_METHOD'); ?></th>
+                                <th width="15%"><?php echo Label::getLabel('LBL_AMOUNT'); ?></th>
+                                <th width="40%"><?php echo Label::getLabel('LBL_GATEWAY_RESPONSE'); ?></th>
+                            </tr>
+                            <?php if (!empty($bankTransfers)) { ?>
+                                <?php foreach ($bankTransfers as $row) { ?>
+                                    <tr>
+                                        <td><?php echo MyDate::formatDate($row['bnktras_datetime']); ?></td>
+                                        <td><?php echo $row['bnktras_txn_id']; ?></td>
+                                        <td>
+                                            <?php echo Label::getLabel('LBL_' . $payins[$bankTransferPay['pmethod_id']]); ?>
+                                            <?php if ($row['bnktras_status'] == BankTransferPay::PENDING) { ?>
+                                                <div>
+                                                    <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::APPROVED; ?>')"><?php echo Label::getLabel('LBL_APPROVE'); ?></a> |
+                                                    <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::DECLINED; ?>')"><?php echo Label::getLabel('LBL_DECLINE'); ?></a>
+                                                </div>
+                                            <?php } else { ?>
+                                                (<?php echo BankTransferPay::getStatuses($row['bnktras_status']); ?>)<br />
+                                            <?php } ?>
+                                            <?php if (FatUtility::int($row['file_id']) > 0) { ?>
+                                                <a href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_ORDER_PAY_RECEIPT, $row['file_record_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW_PAYMENT_RECEIPT'); ?></a>
+                                            <?php } ?>
+                                        </td>
+                                        <td><?php echo MyUtility::formatMoney($row['bnktras_amount']); ?></td>
+                                        <td>
+                                            <div class="break-me collapse-text"><?php echo nl2br($row['bnktras_response']); ?></div>
+                                            <a class="collapse-btn" href="javascript:void(0)"><?php echo Label::getLabel('LBL_SHOW_MORE'); ?></a>
+                                        </td>
+                                    </tr>
+                                <?php } ?>
+                            <?php } ?>
+                            <?php foreach ($order['orderPayments'] as $row) { ?>
                                 <tr>
-                                    <td><?php echo MyDate::formatDate($row['bnktras_datetime']); ?></td>
-                                    <td><?php echo $row['bnktras_txn_id']; ?></td>
+                                    <td><?php echo $row['ordpay_datetime']; ?></td>
                                     <td>
-                                        <?php echo Label::getLabel('LBL_' . $payins[$bankTransferPay['pmethod_id']]); ?>
-                                        <?php if ($row['bnktras_status'] == BankTransferPay::PENDING) { ?>
-                                            <div>
-                                                <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::APPROVED; ?>')"><?php echo Label::getLabel('LBL_APPROVE'); ?></a> |
-                                                <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::DECLINED; ?>')"><?php echo Label::getLabel('LBL_DECLINE'); ?></a>
-                                            </div>
-                                        <?php } else { ?>
-                                            (<?php echo BankTransferPay::getStatuses($row['bnktras_status']); ?>)<br />
-                                        <?php } ?>
-                                        <?php if (FatUtility::int($row['file_id']) > 0) { ?>
-                                            <a href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_ORDER_PAY_RECEIPT, $row['file_record_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW_PAYMENT_RECEIPT'); ?></a>
-                                        <?php } ?>
+                                        <div class="break-me"><?php echo $row['ordpay_txn_id']; ?></div>
                                     </td>
-                                    <td><?php echo MyUtility::formatMoney($row['bnktras_amount']); ?></td>
+                                    <td><?php echo Label::getLabel('LBL_' . $payins[$row['ordpay_pmethod_id']]); ?></td>
+                                    <td><?php echo MyUtility::formatMoney($row['ordpay_amount']); ?></td>
                                     <td>
-                                        <div class="break-me collapse-text"><?php echo nl2br($row['bnktras_response']); ?></div>
+                                        <div class="break-me"><?php echo $row['ordpay_response']; ?></div>
                                         <a class="collapse-btn" href="javascript:void(0)"><?php echo Label::getLabel('LBL_SHOW_MORE'); ?></a>
                                     </td>
                                 </tr>
                             <?php } ?>
-                        <?php } ?>
-                        <?php foreach ($order['orderPayments'] as $row) { ?>
-                            <tr>
-                                <td><?php echo $row['ordpay_datetime']; ?></td>
-                                <td>
-                                    <div class="break-me"><?php echo $row['ordpay_txn_id']; ?></div>
-                                </td>
-                                <td><?php echo Label::getLabel('LBL_' . $payins[$row['ordpay_pmethod_id']]); ?></td>
-                                <td><?php echo MyUtility::formatMoney($row['ordpay_amount']); ?></td>
-                                <td>
-                                    <div class="break-me"><?php echo $row['ordpay_response']; ?></div>
-                                    <a class="collapse-btn" href="javascript:void(0)"><?php echo Label::getLabel('LBL_SHOW_MORE'); ?></a>
-                                </td>
-                            </tr>
-                        <?php } ?>
-                    </tbody>
-                </table>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
         <?php if ($canEdit && $order['order_payment_status'] == Order::UNPAID && $order['order_status'] == Order::STATUS_INPROCESS) { ?>

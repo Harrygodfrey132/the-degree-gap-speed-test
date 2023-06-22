@@ -36,7 +36,7 @@ foreach ($learners as $sn => $row) {
             <h3 class="card-head-title"><?php echo Label::getLabel('LBL_STUDENTS'); ?></h3>
         </div>
     </div>
-    <div class="card-body">
+    <div class="card-table">
         <div class="table-responsive">
             <?php
             if (count($learners) == 0) {

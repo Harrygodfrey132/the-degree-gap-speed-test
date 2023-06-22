@@ -34,7 +34,7 @@ foreach ($arr_listing as $sn => $row) {
                             'href' => 'javascript:void(0)', 'class' => 'button small green',
                             'title' => Label::getLabel('LBL_Edit'), "onclick" => "editLanguageForm(" . $row['language_id'] . ")"
                         ],
-                        '<i class="ion-edit icon"></i>',
+                        '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#edit"></use></svg>',
                         true
                     );
                 }

@@ -33,7 +33,7 @@ foreach ($reviews as $sn => $row) {
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'title' =>  Label::getLabel('LBL_EDIT'), 'onclick' => 'form(' . $row['ratrev_id'] . ');'], '<i class="ion-edit icon"></i>', true);
+                $li->appendElement('a', ['href' => 'javascript:void(0)', 'title' =>  Label::getLabel('LBL_EDIT'), 'onclick' => 'form(' . $row['ratrev_id'] . ');'], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#edit"></use></svg>', true);
                 break;
             case 'ratrev_created':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);

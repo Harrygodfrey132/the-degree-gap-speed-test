@@ -40,10 +40,10 @@ foreach ($arrListing as $sn => $row) {
                 $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_HISTORY'), "onclick" => "viewHistory(" . $row['user_id'] . ")"], '<i class="ion-grid icon"></i>', true);
                 if ($canEdit) {
                     $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "commissionForm(" . $row['comm_id'] . ")"], '<i class="ion-edit icon"></i>', true);
+                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "commissionForm(" . $row['comm_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#edit"></use></svg>', true);
                     if (!empty($row['comm_user_id'])) {
                         $li = $ul->appendElement("li");
-                        $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DELETE'), "onclick" => "delete('" . $row['comm_id'] . "')"], '<i class="ion-android-delete icon"></i>', true);
+                        $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DELETE'), "onclick" => "delete('" . $row['comm_id'] . "')"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#delete"></use></svg>', true);
                     }
                 }
                 break;

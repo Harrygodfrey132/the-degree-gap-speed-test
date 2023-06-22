@@ -55,9 +55,9 @@ foreach ($arr_listing as $sn => $row) {
                 if ($canEdit) {
                     $ul = $td->appendElement("ul", ["class" => "actions"]);
                     $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => 'Edit', "onclick" => "addForm(" . $row['biblecontent_id'] . ")"], '<i class="ion-edit icon"></i>', true);
+                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => 'Edit', "onclick" => "addForm(" . $row['biblecontent_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#edit"></use></svg>', true);
                     $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => 'Delete', "onclick" => "deleteRecord(" . $row['biblecontent_id'] . ")"], '<i class="ion-android-delete icon"></i>', true);
+                    $li->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => 'Delete', "onclick" => "deleteRecord(" . $row['biblecontent_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#delete"></use></svg>', true);
                 }
                 break;
             default:

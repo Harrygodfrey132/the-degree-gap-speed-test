@@ -41,7 +41,10 @@ foreach ($arr_listing as $sn => $row) {
                         'view',
                         [$row['earch_id']]
                     ), 'class' => 'button small green', 'title' => Label::getLabel('LBL_View_Details')],
-                    '<i class="ion-eye icon"></i>',
+                    '<svg class="svg" width="18" height="18">
+                                            <use xlink:href="/admin/images/retina/sprite-actions.svg#view">
+                                            </use>
+                                        </svg>',
                     true
                 );
                 break;

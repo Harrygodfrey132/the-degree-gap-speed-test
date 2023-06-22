@@ -264,7 +264,7 @@
             </div>
         </div>
         <div class="row">
-            <?php $class = ($isCourseEnabled) ? 'col-xl-4 col-md-6' : 'col-xl-4 col-md-6' ?>
+            <?php $class = ($isCourseEnabled) ? 'col-xl-4 col-lg-6' : 'col-xl-4 col-lg-6' ?>
             <div class="<?php echo $class; ?>">
                 <div class="card">
                     <div class="card-head">
@@ -334,7 +334,7 @@
                 </div>
             </div>
             <?php if ($isCourseEnabled) { ?>
-                <div class="col-xl-4 col-md-6">
+                <div class="col-xl-4 col-lg-6">
                     <div class="card card-height">
                         <div class="card-head">
                             <div class="card-head-label">
@@ -371,7 +371,7 @@
             <?php } ?>
         </div>
         <div class="row">
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">
@@ -405,7 +405,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-lg-6">
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">

@@ -2597,11 +2597,17 @@ $header-height: 65px;
 .breadcrumb-wrap {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   margin-bottom: 1rem;
   min-height: 42px;
+  gap: 2rem;
+
   .action-toolbar {
     margin-#{$start-direction}: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 }
 
@@ -3831,10 +3837,17 @@ SWITCH 1 - ROUND
       text-overflow: ellipsis;
       white-space: nowrap;
       width: 160px;
+      @media (max-width: 1199px) {
+        width: auto;
+        float: none;
+      }
     }
 
     dd {
       margin-left: 180px;
+      @media (max-width: 1199px) {
+        margin-left: 0;
+      }
     }
   }
 }

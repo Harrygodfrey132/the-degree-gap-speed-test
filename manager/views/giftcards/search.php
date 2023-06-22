@@ -53,7 +53,7 @@ foreach ($orders as $row) {
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "viewGiftCard(" . $row['ordgift_id'] . ")"], '<i class="ion-eye icon"></i>', true);
+                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "viewGiftCard(" . $row['ordgift_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

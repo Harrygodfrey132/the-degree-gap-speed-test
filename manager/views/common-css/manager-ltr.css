@@ -10611,8 +10611,6 @@ textarea.form-control-lg {
     .footer-action .footer-action__item .footer-action__trigger .svg {
       position: relative;
       z-index: 0;
-      width: 16px;
-      height: 16px;
       color: currentColor; }
     .footer-action .footer-action__item .footer-action__trigger:hover::before {
       opacity: 1;
@@ -20275,8 +20273,6 @@ a.link {
     opacity: 1;
     width: 100%;
     height: 100%; }
-  .table .actions > li > a:hover .svg {
-    fill: #fff; }
 
 .table .actions .droplink:hover > a:before {
   opacity: 1;
@@ -26726,13 +26722,22 @@ mark, .mark,
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
   margin-bottom: 1rem;
-  min-height: 42px; }
+  min-height: 42px;
+  gap: 2rem; }
   .breadcrumb-wrap .action-toolbar {
-    margin-left: auto; }
+    margin-left: auto;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    gap: 1rem; }
 
 .advanced-search {
   padding: 20px 25px;
@@ -27789,8 +27794,15 @@ SWITCH 1 - ROUND
     text-overflow: ellipsis;
     white-space: nowrap;
     width: 160px; }
+    @media (max-width: 1199px) {
+      .listview .list dt {
+        width: auto;
+        float: none; } }
   .listview .list dd {
     margin-left: 180px; }
+    @media (max-width: 1199px) {
+      .listview .list dd {
+        margin-left: 0; } }
 
 .border-box--space.border-box {
   padding: 20px; }
@@ -27955,6 +27967,9 @@ SWITCH 1 - ROUND
   font-size: 14px;
   border-radius: 4px;
   min-width: 400px; }
+  @media (max-width: 767px) {
+    .alert {
+      min-width: 200px; } }
 
 .alert__icon {
   width: 40px;
@@ -40219,7 +40234,9 @@ a.ui-button:active,
 #facebox .content {
   padding: 0 !important; }
   #facebox .content .card {
-    margin-bottom: 0; }
+    margin-bottom: 0;
+    -webkit-box-shadow: none;
+            box-shadow: none; }
 
 label.remember-me label {
   display: contents; }
