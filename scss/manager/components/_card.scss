@@ -231,6 +231,9 @@ $card: "card";
       padding: 0;
     }
   }
+  &-table {
+    min-height: 5rem;
+  }
   .#{$card}__space-x {
     padding-#{$start-direction}: $card-space !important;
     padding-#{$end-direction}: $card-space !important;

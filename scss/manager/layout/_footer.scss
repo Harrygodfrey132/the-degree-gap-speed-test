@@ -28,7 +28,7 @@
   background: darken($brand-color, 10);
   color: lighten($brand-color, 55%);
   //z-index: 99;
-  z-index: $zindex-fixed;
+  z-index: 995;
   align-items: center;
   justify-content: space-between;
   padding: 1rem;

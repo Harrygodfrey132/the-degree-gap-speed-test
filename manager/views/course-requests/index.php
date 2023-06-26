@@ -30,7 +30,9 @@ $fld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_SEARCH_BY_TITLE_O
         <div class="card">
             <div class="card-table">
                 <div id="listing" class="table-responsive">
-                    <?php echo Label::getLabel('LBL_PROCESSING'); ?>
+                    <div class="table-processing loaderJs">
+                        <div class="spinner spinner--sm spinner--brand"></div>
+                    </div>
                 </div>
             </div>
         </div>

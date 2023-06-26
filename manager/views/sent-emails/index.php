@@ -15,7 +15,9 @@
             </div>
             <div class="card-table">
                 <div id="emails-list" class="table-responsive">
-                    <?php echo Label::getLabel('LBL_Processing...'); ?>
+                    <div class="table-processing loaderJs">
+                        <div class="spinner spinner--sm spinner--brand"></div>
+                    </div>
                 </div>
             </div>
         </div>

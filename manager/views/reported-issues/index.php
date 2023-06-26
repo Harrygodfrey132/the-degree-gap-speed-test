@@ -29,7 +29,9 @@ $submitBtn->developerTags['col'] = 6;
         <div class="card">
             <div class="card-table">
                 <div id="issueListing" class="table-responsive">
-                    <?php echo Label::getLabel('LBL_Processing...'); ?>
+                    <div class="table-processing loaderJs">
+                        <div class="spinner spinner--sm spinner--brand"></div>
+                    </div>
                 </div>
             </div>
         </div>

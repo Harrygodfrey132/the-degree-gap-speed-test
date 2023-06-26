@@ -29,7 +29,9 @@ $fld->addFieldTagAttribute('onclick', 'clearUserSearch()');
         <div class="card">
             <div class="card-table">
                 <div id="userListing" class="table-responsive">
-                    <?php echo Label::getLabel('LBL_PROCESSING'); ?>
+                    <div class="table-processing loaderJs">
+                        <div class="spinner spinner--sm spinner--brand"></div>
+                    </div>
                 </div>
             </div>
         </div>

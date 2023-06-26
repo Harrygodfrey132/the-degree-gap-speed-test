@@ -105,8 +105,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#group-classes" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-requests">
-                                </use>
+                                <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-group-class"> </use>
                             </svg>
                         </span>
                         <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_GROUP_CLASSES'); ?></span>
@@ -153,8 +152,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-courses" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-requests">
-                                </use>
+                                <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-courses"> </use>
                             </svg>
                         </span>
                         <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_MANAGE_COURSES'); ?></span>
@@ -331,7 +329,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue-reported" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-requests">
+                                <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-bug">
                                 </use>
                             </svg>
                         </span>
@@ -368,7 +366,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teacher-preferences" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-requests">
+                                <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-teacher">
                                 </use>
                             </svg>
                         </span>
@@ -908,7 +906,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#discussion-forum" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-requests">
+                                <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-forum">
                                 </use>
                             </svg>
                         </span>
@@ -962,7 +960,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mobile-applications" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                                <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-requests">
+                                <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-mobile-app">
                                 </use>
                             </svg>
                         </span>
