@@ -18835,11 +18835,22 @@ a.link {
     color: #000;
     display: block; }
 
-.tab.tab-vertical ul li:not(:last-child) {
-  border-bottom: solid 1px #ddd; }
+@media (max-width: 1199.98px) {
+  .tab.tab-vertical ul {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    overflow: auto; } }
+
+@media (min-width: 1200px) {
+  .tab.tab-vertical ul li:not(:last-child) {
+    border-bottom: solid 1px #ddd; } }
 
 .tab.tab-vertical ul li a {
   padding: 10px 1rem; }
+  @media (max-width: 1199.98px) {
+    .tab.tab-vertical ul li a {
+      white-space: nowrap; } }
   .tab.tab-vertical ul li a.is-active, .tab.tab-vertical ul li a.active {
     background-color: rgba(var(--brand-color-alpha), 0.06);
     color: #0073cf;
@@ -27184,6 +27195,10 @@ mark, .mark,
 
 .grid-layout.theme-layout {
   grid-template-columns: minmax(auto, 400px) 2fr; }
+
+@media (max-width: 1199.98px) {
+  .grid-layout-left .card {
+    padding: 0 1rem; } }
 
 .edit-price {
   display: -webkit-inline-box;

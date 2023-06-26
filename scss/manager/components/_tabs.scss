@@ -60,14 +60,22 @@
 
   &.tab-vertical {
     ul {
+      @include media-breakpoint-down(xl) {
+        display: flex;
+        overflow: auto;
+      }
       li {
         &:not(:last-child) {
-          border-bottom: $border;
+          @include media-breakpoint-up(xl) {
+            border-bottom: $border;
+          }
         }
 
         a {
           padding: 10px 1rem;
-
+          @include media-breakpoint-down(xl) {
+            white-space: nowrap;
+          }
           &.is-active,
           &.active {
             background-color: $brand-color-100;
