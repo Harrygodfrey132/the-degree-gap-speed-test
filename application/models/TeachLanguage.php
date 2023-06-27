@@ -138,7 +138,7 @@ class TeachLanguage extends MyAppModel
     {
         $srch = new SearchBase(TeachLanguage::DB_TBL, 'tlang');
         $srch->joinTable(Order::DB_TBL_LESSON, 'INNER JOIN', 'ordles.ordles_tlang_id = tlang.tlang_id', 'ordles');
-        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_id', 'orders');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
         $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id '
                 . ' AND tlanglang.tlanglang_lang_id = ' . $langId, 'tlanglang');
         $srch->addMultiplefields(['tlang_id', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'tlang_slug']);
