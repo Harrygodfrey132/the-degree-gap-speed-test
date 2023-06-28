@@ -104,6 +104,10 @@ class CookieConsentController extends MyAppController
         $originalUrl = SeoUrl::getOriginalUrl($url);
         if (!empty($originalUrl['seourl_original'])) {
             $url = $originalUrl['seourl_original'];
+            $customUrl = SeoUrl::getCustomUrl($langId, $url);
+            if (!empty($customUrl)) {
+                $url = $customUrl['seourl_custom'];
+            }
         }
         FatCache::clearAll();
         $uriPath = explode("/", $url);
