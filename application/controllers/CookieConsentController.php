@@ -97,9 +97,11 @@ class CookieConsentController extends MyAppController
         MyUtility::setCookie('CONF_SITE_LANGUAGE', $langId);
         $uriPath = array_values(array_filter(explode("/", $url)));
         $urlLangId = array_search(strtolower($uriPath[0] ?? ''), Language::getCodes());
-        $langCode = '';
         if ($urlLangId !== false) {
             array_shift($uriPath);
+        }
+        $langCode = '';
+        if (CONF_LANGCODE_URL && CONF_DEFAULT_LANG != $langId) {
             $langCode = Language::getCodes($langId);
         }
         $url = implode("/", $uriPath);
@@ -111,7 +113,7 @@ class CookieConsentController extends MyAppController
                 $url = $customUrl['seourl_custom'];
             }
         }
-        if (!empty($langCode) && CONF_DEFAULT_LANG != $langId) {
+        if (CONF_LANGCODE_URL && CONF_DEFAULT_LANG != $langId && !empty($langCode)) {
             $url = $langCode . '/' . $url;
         }
         FatCache::clearAll();
