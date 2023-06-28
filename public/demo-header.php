@@ -194,6 +194,9 @@
     @media(max-width:1199px){
          .is-preview-on .sidebar__secondary{top:30px;}
     }
+    @media(max-width:767px){
+         .is-preview-on .sidebar__secondary{top:auto;}
+    }
     .preview-container__cell{
         display: -webkit-box;
         display: -ms-flexbox;
