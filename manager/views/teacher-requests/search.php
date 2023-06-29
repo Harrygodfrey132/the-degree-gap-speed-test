@@ -21,6 +21,7 @@ foreach ($arrListing as $sn => $row) {
     $srNo++;
     $tr = $tbl->appendElement('tr');
     foreach ($arrFlds as $key => $val) {
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'listserial':
@@ -36,19 +37,58 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], TeacherRequest::getStatuses($row['tereq_status']), true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW'), "onclick" => "view(" . $row['tereq_id'] . ");"], Label::getLabel('LBL_VIEW'), true);
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_QUALIFICATIONS'), "onclick" => "searchQualifications(" . $row['tereq_user_id'] . ");"], Label::getLabel('LBL_QUALIFICATIONS'), true);
-                if ($canEdit && empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_CHANGE_STATUS'), "onclick" => "changeStatusForm(" . $row['tereq_id'] . ");"], Label::getLabel('LBL_CHANGE_STATUS'), true);
+                $data = [
+                    'siteLangId' => $siteLangId,
+                    'recordId' => $row['tereq_user_id']
+                ];
+                if ($canEdit) {
+                    $data['otherButtons'] = [
+                        [
+                            'attr' => [
+                                'href' => 'javascript:void(0)',
+                                'onclick' => 'view(' . $row['tereq_id'] . ')',
+                                'title' => Label::getLabel('LBL_VIEW', $siteLangId),
+                            ],
+                            'label' => '<svg class="svg" width="18" height="18">
+                                                <use
+                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#view">
+                                                </use>
+                                         </svg>'
+                        ],
+                        [
+                            'attr' => [
+                                'href' => 'javascript:void(0)',
+                                'onclick' => 'searchQualifications(' .  $row['tereq_user_id'] . ')',
+                                'title' => Label::getLabel('LBL_QUALIFICATIONS', $siteLangId),
+                            ],
+                            'label' => '<svg class="svg" width="18" height="18">
+                                                <use
+                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#qualifications">
+                                                </use>
+                                         </svg>'
+                        ]
+                    ];
+                    if ($canEdit && empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
+                        $data['dropdownButtons']['otherButtons'] = [
+                            [
+                                'attr' => [
+                                    'href' => 'javascript:void(0)',
+                                    'onclick' => 'changeStatusForm(' . $row['tereq_id'] . ')',
+                                    'title' => Label::getLabel('LBL_CHANGE_STATUS', $siteLangId),
+                                ],
+                                'label' => '<i class="icn">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use
+                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#change-status">
+                                                    </use>
+                                                </svg>
+                                            </i>' . Label::getLabel('LBL_CHANGE_STATUS', $siteLangId),
+                            ]
+                        ];
+                    }
                 }
+                $actionItems = $this->includeTemplate('_partial/listing-action-buttons.php', $data, false, true);
+                $td->appendElement('plaintext', $tdAttr, $actionItems, true);
                 /* ] */
                 break;
             case 'tereq_date':
