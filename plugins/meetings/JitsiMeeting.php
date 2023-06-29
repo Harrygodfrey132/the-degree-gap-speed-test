@@ -114,7 +114,7 @@ class JitsiMeeting extends AbstractMeeting
             'roomName' => $this->settings['api_key'],
             'id' => $meet['id'],
             'title' => MyUtility::createSlug($meet['title']),
-            'joinUrl' => MyUtility::makeUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
+            'joinUrl' => MyUtility::makeFullUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
             'appUrl' => null
         ];
     }

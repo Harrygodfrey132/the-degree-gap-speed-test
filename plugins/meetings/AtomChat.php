@@ -110,7 +110,7 @@ class AtomChat extends AbstractMeeting
             "chat_name" => $user['user_first_name'] . ' ' . $user['user_last_name'],
             "chat_role" => ($userType == User::TEACHER) ? static::ROLE_TEACHER : static::ROLE_LEARNER,
             "chat_friends" => $chatFriend,
-            'joinUrl' => MyUtility::makeUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
+            'joinUrl' => MyUtility::makeFullUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
             'chat_url' => "https://" . $this->settings['api_id'] . ".cometondemand.net/cometchat_embedded.php",
             'chat_js' => "https://fast.cometondemand.net/" . $this->settings['api_id'] . "x_xchatx_xcorex_xembedcode.js",
             "chat_signature" => $this->generateSignature($user['user_id'], $user['user_first_name'] . ' ' . $user['user_last_name'])
