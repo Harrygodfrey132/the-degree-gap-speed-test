@@ -4,7 +4,7 @@
     var testTool = window.testTool;
     var tmpArgs = testTool.parseQuery();
     var meetingConfig = {
-        sdkKey: 'meeting sdk sdkkey',
+        sdkKey: tmpArgs.sdkKey,
         meetingNumber: tmpArgs.mn,
         userName: (function () {
             if (tmpArgs.name) {

@@ -48,9 +48,11 @@ class ZoomMeeting extends AbstractMeeting
         }
         /* Validate Meeting Tool Settings */
         if (
-                empty($this->settings['account_id']) ||
-                empty($this->settings['client_id']) ||
-                empty($this->settings['client_secret'])
+                empty($this->settings['oauth_account_id']) ||
+                empty($this->settings['oauth_client_id']) ||
+                empty($this->settings['oauth_client_secret']) ||
+                empty($this->settings['sdk_client_id']) ||
+                empty($this->settings['sdk_client_secret'])
         ) {
             $this->error = Label::getLabel("MSG_ZOOM_MEETING_NOT_CONFIGURED");
             return false;
@@ -191,7 +193,7 @@ class ZoomMeeting extends AbstractMeeting
             "signature" => $this->meeting['user_signature'],
             "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType]),
             "china" => 0,
-            'sdkKey' => 'meeting sdk appkey'
+            'sdkKey' => $this->settings['sdk_client_id']
         ];
         $configs = [];
         foreach ($meetingConfig as $key => $value) {
@@ -343,15 +345,15 @@ class ZoomMeeting extends AbstractMeeting
         $iat = time();
         $exp = $iat + 1800;
         $token = array(
-            "sdkKey" => 'meeting sdk appkey',
+            "sdkKey" => $this->settings['sdk_client_id'],
             "mn" => $meetingId,
             "role" => $role,
             "iat" => $iat,
             "exp" => $exp,
-            "appKey" => 'meeting sdk appkey',
+            "appKey" => $this->settings['sdk_client_id'],
             "tokenExp" => $exp
         );
-        return JWT::encode($token, 'meeting sdk secret', "HS256");
+        return JWT::encode($token, $this->settings['sdk_client_secret'], "HS256");
     }
 
     /**
@@ -555,9 +557,9 @@ class ZoomMeeting extends AbstractMeeting
     public function getAccessToken()
     {
         try {
-            $data = ['grant_type' => 'account_credentials', 'account_id' => $this->settings['account_id']];
-            $headers = ['Authorization: Basic ' . base64_encode($this->settings['client_id'] . ':' . $this->settings['client_secret'])];
-
+            $data = ['grant_type' => 'account_credentials', 'account_id' => $this->settings['oauth_account_id']];
+            $clientIdSecret = $this->settings['oauth_client_id'] . ':' . $this->settings['oauth_client_secret'];
+            $headers = ['Authorization: Basic ' . base64_encode($clientIdSecret)];
             $ch = curl_init();
             curl_setopt($ch, CURLOPT_URL, static::OAUTH_URL);
             curl_setopt($ch, CURLOPT_POST, 1);
