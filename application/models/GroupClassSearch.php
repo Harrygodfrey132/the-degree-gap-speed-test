@@ -298,7 +298,7 @@ class GroupClassSearch extends YocoachSearch
     {
         $frm = new Form('frmSearch');
         $frm->addTextBox('', 'keyword', '', ['placeholder' => Label::getLabel('LBL_BY_KEYWORD')]);
-        $frm->addCheckBoxes(Label::getLabel('LBL_LANGUAGES'), 'language', TeachLanguage::getAllLangs($langId, true));
+        $frm->addCheckBoxes(Label::getLabel('LBL_TEACH_LANGUAGES'), 'language', TeachLanguage::getAllLangs($langId, true));
         $frm->addCheckBoxes(Label::getLabel('LBL_CLASS_TYPE'), 'classtype', GroupClass::getClassTypes());
         $frm->addCheckBoxes(Label::getLabel('LBL_DURATION'), 'duration', AppConstant::fromatClassSlots(AppConstant::getGroupClassSlots()));
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();

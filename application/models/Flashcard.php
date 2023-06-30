@@ -55,7 +55,7 @@ class Flashcard extends MyAppModel
         $frm->addHiddenField('', 'flashcard_id', 0)->requirements()->setInt();
         $frm->addHiddenField('', 'flashcard_type', 0)->requirements()->setInt();
         $frm->addHiddenField('', 'flashcard_type_id', 0)->requirements()->setInt();
-        $frm->addSelectBox(Label::getLabel('LBL_Language'), 'flashcard_tlang_id', TeachLanguage::getAllLangs($langId), '', [], Label::getLabel('LBL_SELECT'))->requirements()->setRequired();
+        $frm->addSelectBox(Label::getLabel('LBL_Teach_Language'), 'flashcard_tlang_id', TeachLanguage::getAllLangs($langId), '', [], Label::getLabel('LBL_SELECT'))->requirements()->setRequired();
         $frm->addTextBox(Label::getLabel('LBL_Title'), 'flashcard_title')->requirements()->setRequired();
         $frm->addTextArea(Label::getLabel('LBL_Detail'), 'flashcard_detail')->requirements()->setRequired();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save'));
@@ -73,7 +73,7 @@ class Flashcard extends MyAppModel
     {
         $frm = new Form('searchFlashcardFrm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Keyword')]);
-        $frm->addSelectBox(Label::getLabel('LBL_LANGUAGE'), 'flashcard_tlang_id', TeachLanguage::getAllLangs($langId), '', [], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_TEACH_LANGUAGE'), 'flashcard_tlang_id', TeachLanguage::getAllLangs($langId), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', 10)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_PAGENO'), 'pageno', 1)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_VIEW'), 'view', static::VIEW_FULL)->requirements()->setInt();
