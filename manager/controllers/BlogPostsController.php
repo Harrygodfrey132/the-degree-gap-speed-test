@@ -469,12 +469,8 @@ class BlogPostsController extends AdminBaseController
         $frm = new Form('frmBlogPostImage', ['id' => 'imageFrm']);
         $frm->addHiddenField('', 'post_id', $postId);
         $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', AppConstant::bannerTypeArr(), '', [], '');
-        $fld = $frm->addButton(
-                Label::getLabel('LBL_Photo(s)'),
-                'post_image',
-                Label::getLabel('LBL_Upload_Image'),
-                ['class' => 'blogFile-Js', 'id' => 'post_image', 'data-file_type' => Afile::TYPE_BLOG_POST_IMAGE, 'data-frm' => 'frmBlogPostImage']
-        );
+        $fld = $frm->addButton(Label::getLabel('LBL_Photo(s)'), 'post_image', Label::getLabel('LBL_Upload_Image'), 
+                ['class' => 'blogFile-Js', 'id' => 'post_image', 'data-file_type' => Afile::TYPE_BLOG_POST_IMAGE, 'data-frm' => 'frmBlogPostImage']);
         return $frm;
     }
 

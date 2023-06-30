@@ -595,7 +595,7 @@ class TeacherSearch extends YocoachSearch
         $preferences = Preference::getOptions($langId);
         $frm = new Form('frmSearch');
         $frm->addTextBox(Label::getLabel('LBL_SEARCH_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_BY_TEACHER_NAME')]);
-        $frm->addCheckBoxes(Label::getLabel('LBL_LANGUAGES'), 'teachs', TeachLanguage::getAllLangs($langId, true));
+        $frm->addCheckBoxes(Label::getLabel('LBL_TEACH_LANGUAGES'), 'teachs', TeachLanguage::getAllLangs($langId, true));
         $frm->addCheckBoxes(Label::getLabel('LBL_PRICE'), 'price', AppConstant::getPriceRangeOptions());
         $frm->addTextBox(Label::getLabel('LBL_PRICE_FROM'), 'price_from', '', ['placeholder' => Label::getLabel('LBL_FROM')]);
         $frm->addTextBox(Label::getLabel('LBL_PRICE_TILL'), 'price_till', '', ['placeholder' => Label::getLabel('LBL_TILL')]);

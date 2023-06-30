@@ -124,7 +124,7 @@
                                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject'; ?>"></use>
                                                                     </svg>
                                                                 </span>
-                                                                <?php echo Label::getLabel('LBL_LANGUAGES'); ?>
+                                                                <?php echo Label::getLabel('LBL_POPULAR_LANGUAGES'); ?>
                                                             </a>
                                                         </li>
                                                         <?php
@@ -143,7 +143,7 @@
                                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject-filter'; ?>"></use>
                                                                     </svg>
                                                                 </span>
-                                                                <?php echo Label::getLabel('LBL_COURSES'); ?>
+                                                                <?php echo Label::getLabel('LBL_TOP_COURSES_CATEGORIES'); ?>
                                                             </a>
                                                         </li>
                                                         <?php
