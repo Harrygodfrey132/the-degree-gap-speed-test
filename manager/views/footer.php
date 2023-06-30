@@ -1,4 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+<?php require_once(CONF_THEME_PATH . 'page-lang-data/helping-text.php'); ?>
 <footer id="footer">
     <div class="container">
         <div class="copyright text-center py-4">

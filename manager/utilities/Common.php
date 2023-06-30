@@ -23,4 +23,13 @@ class Common
         $template->set('adminName', $name ?? '');
     }
 
+    public static function isSetCookie($cookieName)
+    {
+        if (isset($_COOKIE[$cookieName])) {
+            return true;
+        }
+        return false;
+    }
+
+
 }

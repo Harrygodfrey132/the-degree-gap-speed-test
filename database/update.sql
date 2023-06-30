@@ -156,3 +156,28 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 ('CONF_REWARD_POINT_MINIMUM_USE', '10', 0),
 ('CONF_REWARD_POINT_MULTIPLIER', '10', 0);
 DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REFERRAL_SETTINGS'; 
+
+
+
+CREATE TABLE `tbl_pages_language_data` (
+  `plang_id` int NOT NULL,
+  `plang_key` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_lang_id` int NOT NULL,
+  `plang_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_summary` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_warring_msg` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_recommendations` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_replacements` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_helping_text` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `tbl_pages_language_data`
+  ADD PRIMARY KEY (`plang_id`),
+  ADD UNIQUE KEY `plang_key` (`plang_key`,`plang_lang_id`);
+
+
+ALTER TABLE `tbl_pages_language_data`
+  MODIFY `plang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+
+  INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES
+  (1, 'page-lang-data', 1, 'Page lang data', 'Page lang data', 'Page lang data', 'Page lang data', '', 'Page lang data');

@@ -33,5 +33,6 @@ if (AdminAuth::isAdminLogged()) {
         'adminLoggedId' => AdminAuth::getLoggedAdminId(),
         'actionName' => $actionName,
         'regendatedtime' => $regendatedtime ?? '',
+        'pageText' => $pageText ?? '',
     ]);
 }

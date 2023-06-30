@@ -664,6 +664,12 @@
                                     </a>
                                 </li>
                             <?php } ?>
+                            <?php if ($objPrivilege->canViewPageLangData(true)) { ?>
+                                <li class="nav_item navItemJs">
+                                    <a class="nav_link navLinkJs dropdown-toggle-custom" href="<?php echo MyUtility::makeUrl('PageLangData') ?>">
+                                        <span class="menu-title"><?php echo Label::getLabel('LBL_Page_Language_Data'); ?></span></a>
+                                </li>
+                            <?php } ?>
                         </ul>
                     </div>
                 </li>
