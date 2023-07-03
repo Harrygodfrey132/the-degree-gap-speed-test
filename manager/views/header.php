@@ -24,9 +24,10 @@ echo $this->getJsCssIncludeHtml(false);
 $commonHeadHtmlData = ['bodyClass' => $bodyClass, 'includeEditor' => $includeEditor, 'siteLanguage' => $siteLanguage];
 $this->includeTemplate('_partial/header/common-header-html.php', $commonHeadHtmlData, false);
 if (AdminAuth::isAdminLogged()) {
-    $name = Admin::getAttributesById(AdminAuth::getLoggedAdminId(), 'admin_name');
+    $admin = Admin::getAttributesById(AdminAuth::getLoggedAdminId(), ['admin_name','admin_email']);
     $this->includeTemplate('_partial/header/logged-user-header.php', [
-        'adminName' => $name,
+        'adminName' => $admin['admin_name'],
+        'adminEmail' => $admin['admin_email'],
         'siteLangId' => $siteLangId,
         'siteLanguages' => $siteLanguages,
         'controllerName' => $controllerName,

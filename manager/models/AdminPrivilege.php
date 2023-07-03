@@ -196,6 +196,8 @@ class AdminPrivilege
             static::SECTION_MOBILE_APPS => Label::getLabel('MSG_MOBILE_APPS', $langId),
             static::SECTION_APP_LABELS => Label::getLabel('LBL_APP_LABELS', $langId),
             static::SECTION_CSV_EXPORTS => Label::getLabel('MSG_CSV_EXPORTS', $langId),
+            static::SECTION_ADMIN_EARNINGS => Label::getLabel('MSG_ADMIN_EARNINGS', $langId),
+            static::SECTION_PAGE_LANG_DATA => Label::getLabel('MSG_PAGE_LANG_DATA', $langId),
         ];
         if (Course::isEnabled()) {
             $arr[static::SECTION_CATEGORIES] = Label::getLabel('MSG_CATEGORIES', $langId);

@@ -3,7 +3,7 @@
 /**
  * Admin Users Controller is used for Admin User's handling
  *  
- * @package YoGigs
+ * @package YoCoach
  * @author Fatbit Team
  */
 class PageLangDataController extends AdminBaseController
