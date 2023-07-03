@@ -161,16 +161,16 @@ class TeachersController extends MyAppController
             'qualificationType' => UserQualification::getExperienceTypeArr(),
             'moreCourses' => $moreCourses,
             'checkoutForm' => $checkoutForm,
+            'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
+            'classes' => $class->getUpcomingClasses(['teacher_id' => $teacher['user_id']]),
             'userLangData' => UserTeachLanguage::getUserTeachLangs($this->siteLangId, $teacher['user_id']),
             'freeTrialEnabled' => $freeTrialEnabled,
             'setMonthAndWeekNames' => true,
         ]);
-        if (!API_CALL) {
-            $this->sets([
-                'classes' => $class->getUpcomingClasses(['teacher_id' => $teacher['user_id']]),
-                'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
-            ]);
-        } else {
+        if (API_CALL) {
+            $myDate = new MyDate();
+            $myDate->setMonthAndWeekNames();
+            $this->set('myDate', $myDate);
             $this->set('reviews', (new RatingReview($teacher['user_id']))->getReviews());
         }
         $this->_template->addJs([
