@@ -139,7 +139,7 @@ class AccountController extends DashboardController
         }
         $file = new Afile(Afile::TYPE_OPENGRAPH_IMAGE);
         $file->removeFile($this->siteUserId);
-        FatUtility::dieJsonSuccess(Label::getLabel('MSG_FILE_DELETED_SUCCESSFULLY'));
+        FatUtility::dieJsonSuccess(Label::getLabel('MSG_PROFILE_IMAGE_REMOVED!'));
     }
 
     /**
