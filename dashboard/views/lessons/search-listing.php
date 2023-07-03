@@ -63,7 +63,7 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                             <div class="card-landscape__docs">
                                 <?php if ($lesson['plan_id'] > 0) { ?>
                                     <div class="d-flex align-items-center">
-                                        <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="attachment-file">
+                                        <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan_id']; ?>');" class="attachment-file">
                                             <svg class="icon icon--issue icon--attachement icon--xsmall color-black"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use></svg>
                                             <?php echo $lesson['plan_title'] ?>
                                         </a>
