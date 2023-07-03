@@ -24,6 +24,7 @@ class Configurations extends FatModel
     const FORM_REMEMBER_ME_SECURITY = 11;
     const FORM_PWA_SETTINGS = 12;
     const FORM_DASHBOARD_COURSES = 13;
+    const FORM_REFERRAL_SETTINGS = 14;
     const MODERATE = 0;
     const HIGH = 1;
 
@@ -82,6 +83,7 @@ class Configurations extends FatModel
             Configurations::FORM_MAINTAINANCE_AND_SSL => Label::getLabel('MSG_MAINTAINANCE_&_SSL'),
             Configurations::FORM_REMEMBER_ME_SECURITY => Label::getLabel('MSG_REMEMBER_ME'),
             Configurations::FORM_PWA_SETTINGS => Label::getLabel('MSG_PWA_SETTINGS'),
+            Configurations::FORM_REFERRAL_SETTINGS => Label::getLabel('MSG_REFERRAL_SETTINGS'),
         ];
         if (!Course::isEnabled()) {
             unset($configurationArr[Configurations::FORM_DASHBOARD_COURSES]);
@@ -98,10 +100,11 @@ class Configurations extends FatModel
     public static function getConfigurations(array $configs = []): array
     {
         $srch = new SearchBase(static::DB_TBL, 'conf');
-        $configs && $srch->addCondition('conf_name', 'IN', $configs);
+        if (count($configs) > 0) {
+            $srch->addCondition('conf_name', 'IN', $configs);
+        }
         $srch->addMultipleFields(['UPPER(conf_name) conf_name', 'conf_val']);
-        $rs = $srch->getResultSet();
-        return FatApp::getDb()->fetchAllAssoc($rs);
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
     /**
@@ -166,4 +169,5 @@ class Configurations extends FatModel
         }
         return $stats;
     }
+
 }

@@ -36,7 +36,7 @@ class BlogPostCategory extends MyAppModel
     public static function getSearchObject(bool $includeChildCount = false, int $langId = 0, bool $bpcategory_active = true): SearchBase
     {
         $langId = FatUtility::int($langId);
-        $srch = new SearchBase(static::DB_TBL, 'bpc');
+        $srch = new SearchBased(static::DB_TBL, 'bpc');
         $srch->addOrder('bpc.bpcategory_active', 'DESC');
         if ($includeChildCount) {
             $childSrchbase = new SearchBase(static::DB_TBL);

@@ -54,6 +54,20 @@ class MetaTag extends MyAppModel
         }
         return $metaArr;
     }
+    
+    public static function getTypes(int $key = null)
+    {
+        $arr = [
+            static::META_GROUP_DEFAULT => Label::getLabel('METALBL_Default'),
+            static::META_GROUP_OTHER => Label::getLabel('METALBL_Others'),
+            static::META_GROUP_TEACHER => Label::getLabel('METALBL_Teachers'),
+            static::META_GROUP_GRP_CLASS => Label::getLabel('METALBL_Group_Classes'),
+            static::META_GROUP_CMS_PAGE => Label::getLabel('METALBL_CMS_Page'),
+            static::META_GROUP_BLOG_CATEGORY => Label::getLabel('METALBL_Blog_Categories'),
+            static::META_GROUP_BLOG_POST => Label::getLabel('METALBL_Blog_Posts'),
+        ];
+        return AppConstant::returArrValue($arr, $key);
+    }
 
     /**
      * Get Original URL From Components

@@ -1,0 +1,21 @@
+<?php
+foreach ($records as $key => $record) {
+    if(isset($record['file_id'])){
+        $record['downloadAttachment'] =  MyUtility::makeUrl('Chats', 'downloadAttachment', [$record['msg_id']]);
+        $fromMe = ($record['user_id'] == $siteUserId);
+        $minutes = (time() - strtotime($record['msg_created'])) / 60;
+        $record['canDeleteAttachment'] = ($fromMe && $minutes <= $deleteDuration);
+    }
+    $records[$key] = $record;
+}
+$messages = [];
+MyUtility::dieJsonSuccess([
+    'msg' => Label::getLabel('LBL_MESSAGE_LISTING'),
+    'records' => array_values($records),
+    'heading' => $heading,
+    'recordCount' => $recordCount,
+    'pageCount' => ceil($recordCount / $page),
+]);
+$messages['msg'] = Label::getLabel('LBL_MESSAGE_LISTING');
+MyUtility::dieJsonSuccess($messages);
+

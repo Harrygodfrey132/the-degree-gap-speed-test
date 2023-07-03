@@ -1,6 +1,5 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-
 $srchFrm->setFormTagAttribute('onsubmit', 'search(this); return(false);');
 $srchFrm->setFormTagAttribute('id', 'frmSearch');
 $srchFrm->setFormTagAttribute('class', 'web_form');
@@ -24,6 +23,11 @@ $catefld->addFieldtagAttribute('onchange', 'getSubcategories(this.value);');
                             <h5> <?php echo Label::getLabel('LBL_MANAGE_COURSES'); ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <section class="section searchform_filter">
@@ -46,8 +50,8 @@ $catefld->addFieldtagAttribute('onchange', 'getSubcategories(this.value);');
     </div>
 </div>
 <script>
-    $(document).ready(function() {
-        var catId = "<?php echo !empty($catefld->value) ? $catefld->value : 0; ?>";
+    $(document).ready(function () {
+        var catId = "<?php echo!empty($catefld->value) ? $catefld->value : 0; ?>";
         if (catId > 0) {
             $('.section.searchform_filter .sectionhead').click();
         }

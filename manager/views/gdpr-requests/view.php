@@ -9,7 +9,7 @@
                 <tr>
                     <td><strong><?php echo Label::getLabel('LBL_Username'); ?>:</strong> <?php echo $data['user_first_name'] . ' ' . $data['user_last_name']; ?></td>
                     <td><strong><?php echo Label::getLabel('LBL_Request_Added'); ?>:</strong> <?php echo MyDate::formatDate($data['gdpreq_added_on']); ?></td>
-                    <td><strong><?php echo Label::getLabel('LBL_REQUEST_MODIFIED'); ?>:</strong> <?php echo ($data['gdpreq_status'] == GdprRequest::STATUS_PENDING) ? Label::getLabel('LBL_N/A') : MyDate::formatDate($data['gdpreq_updated_on']); ?></td>
+                    <td><strong><?php echo Label::getLabel('LBL_REQUEST_MODIFIED'); ?>:</strong> <?php echo ($data['gdpreq_status'] == GdprRequest::STATUS_PENDING) ? Label::getLabel('LBL_NA') : MyDate::formatDate($data['gdpreq_updated_on']); ?></td>
                 </tr>
                 <tr>
                     <td colspan="3"><strong><?php echo Label::getLabel('LBL_Erasure_Request_Reason'); ?>:</strong>

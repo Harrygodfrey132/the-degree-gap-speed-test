@@ -45,6 +45,9 @@ class ForumTagsController extends AdminBaseController
         $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $languages = Language::getAllNames();
         $this->sets([
@@ -165,7 +168,7 @@ class ForumTagsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmForumTagSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_keyword'), 'keyword', '');
         $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', Language::getAllNames());
         $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));

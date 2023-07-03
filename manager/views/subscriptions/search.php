@@ -9,6 +9,7 @@ $arr_flds = [
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
+    'order_reward_value' => Label::getLabel('LBL_REWARDS'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
@@ -20,7 +21,7 @@ foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
 }
 $statuses = Subscription::getStatuses();
-$paymentMethod[null] = Label::getLabel('LBL_N/A');
+$paymentMethod[null] = Label::getLabel('LBL_NA');
 foreach ($subscriptions as $row) {
     $tr = $tbl->appendElement('tr');
     foreach ($arr_flds as $key => $val) {
@@ -45,6 +46,7 @@ foreach ($subscriptions as $row) {
             case 'order_net_amount':
             case 'ordles_discount':
             case 'order_discount_value':
+            case 'order_reward_value':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'order_payment_status':
@@ -58,7 +60,7 @@ foreach ($subscriptions as $row) {
                 $td->appendElement('plaintext', [], $status, true);
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);
@@ -73,6 +75,6 @@ if (count($subscriptions) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmSubsSearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => ceil($recordCount / $post['pagesize']), 'pageSize' => $post['pagesize'], 'page' => $post['pageno'], 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

@@ -8,6 +8,7 @@
  */
 class ForumQuestion extends MyAppModel
 {
+
     private $userId;
     private $langId;
 
@@ -47,14 +48,15 @@ class ForumQuestion extends MyAppModel
      *
      * return type array
      */
-    public static function getQuestionStatusArray(): array
+    public static function getQuestionStatusArray(int $key = null)
     {
-        return [
+        $arr = [
             static::FORUM_QUE_DRAFT => Label::getLabel('LBL_Drafted'),
             static::FORUM_QUE_PUBLISHED => Label::getLabel('LBL_Published'),
             static::FORUM_QUE_RESOLVED => Label::getLabel('LBL_Resolved'),
             static::FORUM_QUE_SPAMMED => Label::getLabel('LBL_Spammed'),
         ];
+        return AppConstant::returArrValue($arr, $key);
     }
 
     /**
@@ -75,21 +77,23 @@ class ForumQuestion extends MyAppModel
      *
      * return type array
      */
-    public static function getReportStatusArray(): array
+    public static function getReportStatusArray(int $key = null)
     {
-        return [
+        $arr = [
             static::QUEST_REPORTED_PENDING => Label::getLabel('LBL_Pending'),
             static::QUEST_REPORTED_ACCEPTED => Label::getLabel('LBL_Accepted'),
             static::QUEST_REPORTED_CANCELLED => Label::getLabel('LBL_Cancelled')
         ];
+        return AppConstant::returArrValue($arr, $key);
     }
 
     /**
-     * save Question
-     *
-     * return type boolean
+     * Save Question
+     * 
+     * @param array $data
+     * @return bool
      */
-    public function saveQuestion($data)
+    public function saveQuestion(array $data): bool
     {
         if (0 < $this->mainTableRecordId) {
             $data['fque_updated_on'] = date('Y-m-d H:i:s');
@@ -147,6 +151,13 @@ class ForumQuestion extends MyAppModel
         return $row;
     }
 
+    /**
+     * Get Tags
+     * 
+     * @param int $langId
+     * @param bool $assoc
+     * @return array
+     */
     public function getTags(int $langId = 0, bool $assoc = false): array
     {
         $srch = new SearchBase(ForumTag::DB_TBL_TAGS_TO_QUESTION);
@@ -157,10 +168,7 @@ class ForumQuestion extends MyAppModel
         }
         $srch->addCondition('ftag_deleted', '=', 'mysql_func_' . AppConstant::NO, 'AND', true);
         $srch->addCondition('ftag_active', '=', 'mysql_func_' . AppConstant::YES, 'AND', true);
-        $srch->addMultipleFields([
-            'ftag_id',
-            'ftag_name',
-        ]);
+        $srch->addMultipleFields(['ftag_id', 'ftag_name']);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         if (true == $assoc) {
@@ -199,7 +207,7 @@ class ForumQuestion extends MyAppModel
      * Per new session (php session) add view count
      * viewerSessionId string session_id
      * viewerIp string user IP Address
-     * return boolean true | false
+     * return bool true | false
      */
     public function addViewEntry($viewerSessionId, $viewerIp)
     {
@@ -320,17 +328,10 @@ class ForumQuestion extends MyAppModel
         $srch = new ForumQuestionSearch();
         $srch->applyPrimaryConditions();
         $srch->joinWithUsers();
-        $activeStatuses = [ForumQuestion::FORUM_QUE_PUBLISHED];
-        $srch->addStatusCondition($activeStatuses);
+        $srch->addStatusCondition([ForumQuestion::FORUM_QUE_PUBLISHED]);
         $srch->applySearchConditions(['id' => $this->mainTableRecordId]);
         $srch->joinWithStats();
-        $srch->addMultipleFields([
-            'fque_id',
-            'fque_status',
-            'fque_deleted',
-            'fque_comments_allowed',
-            'user_id',
-        ]);
+        $srch->addMultipleFields(['fque_id', 'fque_status', 'fque_deleted', 'fque_comments_allowed', 'user_id']);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $data = FatApp::getDb()->fetch($srch->getResultSet());
@@ -684,4 +685,5 @@ class ForumQuestion extends MyAppModel
         $string = preg_replace("/[\s-]+/", " ", $string);
         return trim($string, ' ');
     }
+
 }

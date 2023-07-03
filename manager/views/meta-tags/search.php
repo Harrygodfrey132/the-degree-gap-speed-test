@@ -54,7 +54,7 @@ if (count($arr_listing) == 0) {
 echo $tbl->getHtml();
 if (isset($pageCount)) {
     $postedData['page'] = $page;
-    echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmMetaTagSearchPaging']);
+    echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchForm']);
     $pagingArr = ['pageCount' => $pageCount, 'page' => $page, 'recordCount' => $recordCount];
     $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
 }

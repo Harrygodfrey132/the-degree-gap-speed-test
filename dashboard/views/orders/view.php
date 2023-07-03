@@ -3,7 +3,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $techOrders = [Order::TYPE_LESSON, Order::TYPE_SUBSCR, Order::TYPE_GCLASS, Order::TYPE_PACKGE];
 $subOrder = current($subOrders);
 ?>
-<td class="-no-padding" colspan="11">
+<td class="-no-padding" colspan="12">
     <div class="close margin-left-auto -hide-desktop" onclick="view('<?php echo $order['order_id']; ?>')"></div>
     <div class="target-data__group">
         <div class="detail-list">
@@ -14,17 +14,16 @@ $subOrder = current($subOrders);
                     </div>
                     <div class="detail-info__listing">
                         <div class="detail-info__row"><?php echo Label::getLabel('LBL_ORDER_ID'); ?>: <?php echo Order::formatOrderId($order['order_id']); ?></div>
-                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_DATE'); ?>: <?php echo MyDate::showDate($order['order_addedon'], true); ?></div>
-                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_TOTAL'); ?>: <?php echo MyUtility::formatMoney($order['order_total_amount']); ?></div>
-                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_DISCOUNT'); ?>: <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: <?php echo MyDate::showDate($order['order_addedon'], true); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_TOTAL_AMOUNT'); ?>: <?php echo MyUtility::formatMoney($order['order_total_amount']); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_COUPON_DISCOUNT'); ?>: <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?></div>
+                        <div class="detail-info__row"><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?>: <?php echo MyUtility::formatMoney($order['order_reward_value']); ?></div>
                         <div class="detail-info__row"><?php echo Label::getLabel('LBL_NET_AMOUNT'); ?>: <?php echo MyUtility::formatMoney($order['order_net_amount']); ?></div>
                         <div class="detail-info__row"><?php echo Label::getLabel('LBL_PAY_METHOD'); ?>: <?php echo $pmethods[$order['order_pmethod_id']] ?? Label::getLabel('LBL_NA'); ?></div>
                     </div>
                 </div>
             </div>
-            <?php
-            $orderTypes = array_merge($techOrders, [Order::TYPE_COURSE]);
-            if (in_array($order['order_type'], $orderTypes)) { ?>
+            <?php if (in_array($order['order_type'], array_merge($techOrders, [Order::TYPE_COURSE]))) { ?>
                 <div class="detail-list__item">
                     <div class="detail-info">
                         <div class="detail-info__title detail-title">
@@ -121,8 +120,7 @@ $subOrder = current($subOrders);
             </div>
         </div>
     </div>
-    <?php
-    if (in_array($order['order_type'], $techOrders) && count($subOrders)) { ?>
+    <?php if (in_array($order['order_type'], $techOrders) && count($subOrders)) { ?>
         <div class="target-data__group">
             <div class="table-panel">
                 <div class="table-panel__head panel__head-trigger panel__head-trigger-js">
@@ -184,7 +182,10 @@ $subOrder = current($subOrders);
                                             </div>
                                         </td>
                                     </tr>
-                                <?php } if (in_array($order['order_type'], [Order::TYPE_GCLASS, Order::TYPE_PACKGE])) { ?>
+                                    <?php
+                                }
+                                if (in_array($order['order_type'], [Order::TYPE_GCLASS, Order::TYPE_PACKGE])) {
+                                    ?>
                                     <tr>
                                         <td>
                                             <div class="flex-cell">

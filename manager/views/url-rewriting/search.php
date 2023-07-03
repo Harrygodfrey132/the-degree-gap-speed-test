@@ -52,6 +52,6 @@ if (count($records) == 0) {
 }
 echo $tbl->getHtml();
 
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmUrlSearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => $pageCount, 'recordCount' => $recordCount, 'page' => $post['pageno']];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

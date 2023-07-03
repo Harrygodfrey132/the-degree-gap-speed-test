@@ -31,9 +31,13 @@ class TestimonialsController extends AdminBaseController
      */
     public function search()
     {
+        $post = FatApp::getPostedData();
         $srch = Testimonial::getSearchObject($this->siteLangId, false);
         $srch->addMultipleFields(['t.*', 't_l.testimonial_text']);
         $srch->addOrder('testimonial_active', 'desc');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $canEdit = $this->objPrivilege->canEditTestimonial(true);
         $this->set("canEdit", $canEdit);

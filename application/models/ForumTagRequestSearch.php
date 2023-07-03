@@ -6,7 +6,7 @@
  * @package YoCoach
  * @author Fatbit Team
  */
-class ForumTagRequestSearch extends SearchBase
+class ForumTagRequestSearch extends SearchBased
 {
     /**
      * Initialize ForumTagRequestSearch Class

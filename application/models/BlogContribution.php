@@ -29,7 +29,7 @@ class BlogContribution extends MyAppModel
      */
     public static function getSearchObject(): SearchBase
     {
-        return new SearchBase(static::DB_TBL);
+        return new SearchBased(static::DB_TBL);
     }
 
 }

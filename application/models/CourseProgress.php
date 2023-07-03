@@ -8,9 +8,9 @@
  */
 class CourseProgress extends MyAppModel
 {
+
     const DB_TBL = 'tbl_course_progresses';
     const DB_TBL_PREFIX = 'crspro_';
-
     const PENDING = 1;
     const IN_PROGRESS = 2;
     const COMPLETED = 3;
@@ -149,11 +149,8 @@ class CourseProgress extends MyAppModel
      */
     public function updateProgress(int $courseId)
     {
-        $progress = $this->getAttributesById($this->getMainTableRecordId(), [
-            'crspro_covered',
-            'crspro_completed',
-            'crspro_ordcrs_id',
-        ]);
+        $progress = $this->getAttributesById($this->getMainTableRecordId(),
+                ['crspro_covered', 'crspro_completed', 'crspro_ordcrs_id']);
         $course = (new Course($courseId, 0, 0, MyUtility::getSiteLangId()))->get();
         $lecturesCovered = ($progress['crspro_covered']) ? count(json_decode($progress['crspro_covered'])) : 0;
         $percent = round(($lecturesCovered * 100) / $course['course_lectures'], 2);
@@ -180,6 +177,7 @@ class CourseProgress extends MyAppModel
         $db->commitTransaction();
         return true;
     }
+
     /**
      * Get next & previous lecture id
      *
@@ -239,11 +237,7 @@ class CourseProgress extends MyAppModel
         $srch = new SearchBase(CourseProgress::DB_TBL);
         $srch->addCondition('crspro_id', '=', $this->getMainTableRecordId());
         $srch->joinTable(OrderCourse::DB_TBL, 'INNER JOIN', 'ordcrs_id = crspro_ordcrs_id');
-        $srch->addMultipleFields([
-            'crspro_lecture_id',
-            'ordcrs_course_id AS crspro_course_id',
-            'crspro_progress'
-        ]);
+        $srch->addMultipleFields(['crspro_lecture_id', 'ordcrs_course_id AS crspro_course_id', 'crspro_progress']);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         if (!$data = FatApp::getDb()->fetch($srch->getResultSet())) {
@@ -257,9 +251,15 @@ class CourseProgress extends MyAppModel
         ];
     }
 
-    public function isLectureValid(int $lectureId)
+    /**
+     * Validate Lecture
+     * 
+     * @param int $lectureId
+     * @return bool
+     */
+    public function isLectureValid(int $lectureId): bool
     {
-        if($lectureId < 1) {
+        if ($lectureId < 1) {
             return true;
         }
         $srch = new SearchBase(CourseProgress::DB_TBL, 'crspro');
@@ -275,4 +275,5 @@ class CourseProgress extends MyAppModel
         }
         return true;
     }
+
 }

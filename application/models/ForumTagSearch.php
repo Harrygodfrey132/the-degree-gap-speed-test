@@ -6,7 +6,7 @@
  * @package YoCoach
  * @author Fatbit Team
  */
-class ForumTagSearch extends SearchBase
+class ForumTagSearch extends SearchBased
 {
 
     /**

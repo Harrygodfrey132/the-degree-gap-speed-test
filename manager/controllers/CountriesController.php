@@ -38,7 +38,7 @@ class CountriesController extends AdminBaseController
         $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
         $searchForm = $this->getSearchForm();
         $post = $searchForm->getFormDataFromArray(FatApp::getPostedData());
-        $srch = new SearchBase(Country::DB_TBL, 'c');
+        $srch = new SearchBased(Country::DB_TBL, 'c');
         $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', 'c_l.countrylang_country_id = c.country_id and c_l.countrylang_lang_id = ' . $this->siteLangId, 'c_l');
         $srch->addFld('c.* , IFNULL(c_l.country_name, c.country_identifier) as country_name');
         if (!empty($post['keyword'])) {
@@ -49,6 +49,9 @@ class CountriesController extends AdminBaseController
         $srch->addOrder('country_name');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("canEdit", $this->objPrivilege->canEditCountries(true));
         $this->set('activeInactiveArr', AppConstant::getActiveArr());
@@ -210,7 +213,7 @@ class CountriesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear_Search'));

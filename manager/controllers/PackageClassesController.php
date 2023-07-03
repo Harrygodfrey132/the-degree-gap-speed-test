@@ -43,15 +43,18 @@ class PackageClassesController extends AdminBaseController
         if (!$post = $frmSrch->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frmSrch->getValidationErrors()));
         }
-        $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
+        $srch = new SearchBased(GroupClass::DB_TBL, 'grpcls');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = grpcls.grpcls_teacher_id', 'teacher');
-        $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'grpcls.grpcls_id = gclang.gclang_grpcls_id  '
-                . ' AND gclang.gclang_lang_id = ' . $this->siteLangId, 'gclang');
+        $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'grpcls.grpcls_id = gclang.gclang_grpcls_id AND gclang.gclang_lang_id = ' . $this->siteLangId, 'gclang');
+        $srch->joinTable(GroupClass::DB_TBL, 'LEFT JOIN', 'grppkg.grpcls_id = grpcls.grpcls_parent', 'grppkg');
+        $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'pkglng.gclang_grpcls_id = grppkg.grpcls_id AND pkglng.gclang_lang_id = ' . $this->siteLangId, 'pkglng');
         $srch->addMultipleFields(['teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
-            'grpcls_id', 'grpcls_slug', 'grpcls_teacher_id', 'grpcls_tlang_id', 'grpcls_start_datetime',
-            'grpcls_end_datetime', 'grpcls_parent', 'grpcls_teacher_starttime', 'grpcls_teacher_endtime',
-            'grpcls_total_seats', 'grpcls_entry_fee', 'grpcls_added_on', 'grpcls_status',
+            'grpcls.grpcls_id', 'grpcls.grpcls_slug', 'grpcls.grpcls_teacher_id', 'grpcls.grpcls_tlang_id',
+            'grpcls.grpcls_start_datetime', 'grpcls.grpcls_end_datetime', 'grpcls.grpcls_parent',
+            'grpcls.grpcls_teacher_starttime', 'grpcls.grpcls_teacher_endtime', 'grpcls.grpcls_total_seats',
+            'grpcls.grpcls_entry_fee', 'grpcls.grpcls_added_on', 'grpcls.grpcls_status',
             'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title',
+            'IFNULL(pkglng.grpcls_title, grppkg.grpcls_title) as grppkg_title',
         ]);
         $keyword = trim(FatApp::getPostedData('keyword', null, ''));
         if (!empty($keyword)) {
@@ -80,16 +83,14 @@ class PackageClassesController extends AdminBaseController
             $srch->addCondition('grpcls.grpcls_parent', '=', $post['grpcls_parent']);
         }
         $page = $post['page'];
-        $srch->addCondition('grpcls_parent', '>', 0);
+        $srch->addCondition('grpcls.grpcls_parent', '>', 0);
         $srch->addOrder('grpcls.grpcls_start_datetime', 'DESC');
         $srch->setPageSize($pagesize);
         $srch->setPageNumber($page);
-        $classes = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $packageIds = array_column($classes, 'grpcls_parent');
-        $packages = PackageSearch::getPackageNames($this->siteLangId, $packageIds);
-        foreach ($classes as &$class) {
-            $class['grpcls_package'] = $packages[$class['grpcls_parent']];
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
         }
+        $classes = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('classes', $classes);
         $this->set('postedData', $post);
         $this->set('page', $page);
@@ -107,7 +108,7 @@ class PackageClassesController extends AdminBaseController
      */
     protected function getSearchForm(): Form
     {
-        $frm = new Form('frmSrch');
+        $frm = new Form('srchForm');
         $frm->addHiddenField('', 'teacher_id');
         $frm->addHiddenField('', 'grpcls_parent');
         $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();

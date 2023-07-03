@@ -34,8 +34,16 @@ class FaqController extends AdminBaseController
      */
     public function search()
     {
+        $frm = $this->getSearchForm();
+        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
         $srch = Faq::getSearchObject($this->siteLangId, false);
-        $srch->addMultipleFields(['faq_identifier', 'faq_id', 'faq_category', 'faq_active', 'faq_title']);
+        $srch->joinTable(FaqCategory::DB_TBL, 'LEFT JOIN', 'faqcat.faqcat_id = t.faq_category', 'faqcat');
+        $srch->joinTable(FaqCategory::DB_LANG_TBL, 'LEFT JOIN', 'faqcatlang.faqcatlang_faqcat_id = '
+        . ' faqcat.faqcat_id AND faqcatlang.faqcatlang_lang_id = ' . $this->siteLangId, 'faqcatlang');
+        $srch->addMultipleFields([
+            'faq_id', 'faq_active', 'IFNULL(faq_title, faq_identifier) as faq_title',
+            'IFNULL(faqcatlang.faqcat_name, faqcat.faqcat_identifier) as faqcat_name'
+        ]);
         $srch->addOrder('faq_active', 'desc');
         $keyword = FatApp::getPostedData('keyword', FatUtility::VAR_STRING, '');
         if (!empty($keyword)) {
@@ -46,6 +54,9 @@ class FaqController extends AdminBaseController
         $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('page', $page);
         $this->set('pageSize', $pagesize);
@@ -269,10 +280,10 @@ class FaqController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmFaqearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
-        $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR_SEARCH'), ['onclick' => 'clearSearch();']);
+        $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'), ['onclick' => 'clearSearch();']);
         $fld_submit->attachField($fld_cancel);
         return $frm;
     }

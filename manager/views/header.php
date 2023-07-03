@@ -12,6 +12,7 @@ $commonHeadData = [
     'jsVariables' => $jsVariables,
     'extendEditorJs' => $extendEditorJs,
     'includeEditor' => $includeEditor,
+    'controllerName' => $controllerName,
     'layoutDirection' => MyUtility::getLayoutDirection()
 ];
 if (!empty($favIconFile)) {

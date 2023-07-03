@@ -25,12 +25,13 @@ $frmSearch->setFormTagAttribute('style', 'display:none');
                         <?php if ($canEdit || $parentId > 0) { ?>
                             <div class="col-lg-auto">
                                 <div class="buttons-group">
-                                    <?php if ($canEdit) { ?>
-                                        <a href="javascript:void(0);" onclick="categoryForm(0, '<?php echo $siteLangId; ?>');" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
-                                    <?php } ?>
                                     <?php if ($parentId > 0) { ?>
                                         <a href="<?php echo MyUtility::makeUrl('Categories'); ?>" class="btn-primary"><?php echo Label::getLabel('LBL_BACK'); ?></a>
                                     <?php } ?>
+                                    <?php if ($canEdit) { ?>
+                                        <a href="javascript:void(0);" onclick="categoryForm(0, '<?php echo $siteLangId; ?>');" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
+                                    <?php } ?>
+                                    <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
                                 </div>
                             </div>
                         <?php } ?>

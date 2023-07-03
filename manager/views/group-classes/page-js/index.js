@@ -1,6 +1,5 @@
 /* global fcom, langLbl */
 $(function () {
-    var currentPage = 1;
     var dv = '#listItems';
     searchGroupClasses = function (frm) {
         fcom.ajax(fcom.makeUrl('GroupClasses', 'search'), fcom.frmData(frm), function (t) {
@@ -25,13 +24,13 @@ $(function () {
             return;
         }
         fcom.ajax(fcom.makeUrl('GroupClasses', 'removeClass', [id]), '', function (t) {
-            searchGroupClasses(document.frmSrch);
+            searchGroupClasses(document.srchForm);
         });
     };
     cancelClass = function (id) {
         if (confirm(langLbl.confirmCancel)) {
             fcom.ajax(fcom.makeUrl('GroupClasses', 'cancelClass', [id]), '', function (t) {
-                searchGroupClasses(document.frmSrch);
+                searchGroupClasses(document.srchForm);
             });
         }
     };
@@ -40,17 +39,17 @@ $(function () {
             return false;
         }
         fcom.updateWithAjax(fcom.makeUrl('GroupClasses', 'setup'), fcom.frmData(frm), function (t) {
-            searchGroupClasses(document.frmSrch);
+            searchGroupClasses(document.srchForm);
             $(document).trigger('close.facebox');
         });
     };
     clearSearch = function () {
-        document.frmSrch.reset();
-        document.frmSrch.teacher_id.value = '';
-        searchGroupClasses(document.frmSrch);
+        document.srchForm.reset();
+        document.srchForm.teacher_id.value = '';
+        searchGroupClasses(document.srchForm);
     };
     goToSearchPage = function (page) {
-        var frm = document.frmSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchGroupClasses(frm);
     };
@@ -77,5 +76,5 @@ $(function () {
     $('input[name=\'teacher\']').keyup(function () {
         $('input[name=\'teacher_id\']').val('');
     });
-    searchGroupClasses(document.frmSrch);
+    searchGroupClasses(document.srchForm);
 });

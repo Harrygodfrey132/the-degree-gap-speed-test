@@ -58,6 +58,9 @@ class BlogCommentsController extends AdminBaseController
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
         $srch->addOrder('bpcomment_added_on', 'desc');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('page', $page);
         $this->set('pageSize', $pagesize);
@@ -163,7 +166,7 @@ class BlogCommentsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSearch', ['id' => 'frmSearch']);
+        $frm = new Form('srchForm', ['id' => 'srchForm']);
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['class' => 'search-input']);
         $frm->addSelectBox(Label::getLabel('LBL_Comment_Status'), 'bpcomment_approved', BlogPost::getCommentStatuses(), '', ['class' => 'small'], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'page', 1);

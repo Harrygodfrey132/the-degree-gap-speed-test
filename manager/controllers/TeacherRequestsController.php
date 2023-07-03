@@ -38,7 +38,7 @@ class TeacherRequestsController extends AdminBaseController
         $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
         $srchForm = $this->getSearchForm();
         $post = $srchForm->getFormDataFromArray(FatApp::getPostedData());
-        $srch = new SearchBase(TeacherRequest::DB_TBL, 'tereq');
+        $srch = new SearchBased(TeacherRequest::DB_TBL, 'tereq');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'user.user_id = tereq.tereq_user_id', 'user');
         $srch->addMultipleFields(['tereq_comments', 'user_username', 'user_email', 'user_deleted',
             'user_first_name', 'user_last_name', 'tereq_id', 'tereq_user_id', 'tereq_status',
@@ -60,7 +60,7 @@ class TeacherRequestsController extends AdminBaseController
             }
             $srch->addCondition('tereq.tereq_date', '>=', MyDate::formatToSystemTimezone($post['date_from']), 'AND', true);
         }
-        if ($post['status'] > -1) {
+        if ($post['status'] != '') {
             $srch->addCondition('tereq.tereq_status', '=', $post['status']);
         }
         if (!empty($post['date_to'])) {
@@ -68,6 +68,9 @@ class TeacherRequestsController extends AdminBaseController
                 $srch->addCondition('tereq.tereq_status', '=', $post['status']);
             }
             $srch->addCondition('tereq.tereq_date', '<=', MyDate::formatToSystemTimezone($post['date_to'] . " 23:59:59"), 'AND', true);
+        }
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
         }
         $this->sets([
             'arrListing' => FatApp::getDb()->fetchAll($srch->getResultSet()),
@@ -279,7 +282,7 @@ class TeacherRequestsController extends AdminBaseController
      */
     private function sendStatusUpdateEmail(int $langId, array $data): bool
     {
-        $comments = Label::getLabel('LBL_N/A', $langId);
+        $comments = Label::getLabel('LBL_NA', $langId);
         if (!empty($data['tereq_comments'])) {
             $comments = $data['tereq_comments'];
         }
@@ -335,11 +338,11 @@ class TeacherRequestsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSrch');
+        $frm = new Form('srchForm');
         $fld = $frm->addHiddenField('', 'page', 1);
         $fld->requirements()->setRequired();
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '');
-        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', ['-1' => Label::getLabel('LBL_ALL')] + TeacherRequest::getStatuses(), '', [], '');
+        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', TeacherRequest::getStatuses(), '', [], Label::getLabel('LBL_ALL'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly', 'class' => 'field--calender']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_to', '', ['readonly' => 'readonly', 'class' => 'field--calender']);
         $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));

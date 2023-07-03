@@ -72,7 +72,7 @@ class BlogPost extends MyAppModel
      */
     public static function getSearchObject(int $langId = 0, bool $joinCategory = true, bool $post_published = false, bool $categoryActive = false): SearchBase
     {
-        $srch = new SearchBase(static::DB_TBL, 'bp');
+        $srch = new SearchBased(static::DB_TBL, 'bp');
         $srch->addOrder('bp.post_published', 'DESC');
         if ($joinCategory) {
             $srch->joinTable(static::DB_POST_TO_CAT_TBL, 'LEFT OUTER JOIN', 'bptc.ptc_post_id = bp.post_id', 'bptc');

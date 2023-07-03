@@ -45,6 +45,9 @@ class TeachLanguageController extends AdminBaseController
         }
         $srch->addOrder('tlang_order', 'asc');
         $srch->addOrder('tlang_active', 'desc');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('arrListing', $records);
         $this->set('canEdit', $this->objPrivilege->canEditTeachLanguage(true));
@@ -389,7 +392,7 @@ class TeachLanguageController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmTeachLanguageSearch');
+        $frm = new Form('srchForm');
         $f1 = $frm->addTextBox(Label::getLabel('LBL_LANGUAGE_IDENTIFIER'), 'keyword', '');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));

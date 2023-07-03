@@ -54,12 +54,12 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#preferences').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('Preferences', 'updateOrder'), order, function (res) {
-                    search(document.frmPreferenceSearch);
+                fcom.ajax(fcom.makeUrl('Preferences', 'updateOrder'), order, function(res) {
+                    search(document.srchForm);
                 });
             },
             dragHandle: ".dragHandle",

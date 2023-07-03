@@ -43,7 +43,7 @@ foreach ($orders as $row) {
                 $td->appendElement('span', [], Order::getPaymentArr($row[$key]));
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);
@@ -55,6 +55,6 @@ if (count($orders) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_No_Records_Found'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmWalletSearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => ceil($recordCount / $post['pagesize']), 'pageSize' => $post['pagesize'], 'page' => $post['pageno'], 'pageSize' => $post['pagesize'], 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

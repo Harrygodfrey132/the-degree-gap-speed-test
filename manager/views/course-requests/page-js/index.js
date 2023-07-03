@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.requestSearch);
+    search(document.srchForm);
 
     $('input[name=\'teacher\']').autocomplete({
         'source': function (request, response) {
@@ -37,9 +37,9 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.requestSearch.reset();
+        document.srchForm.reset();
         $('input[name="teacher_id"]').val('');
-        search(document.requestSearch);
+        search(document.srchForm);
     };
     view = function (reqId) {
         fcom.ajax(fcom.makeUrl('CourseRequests', 'view', [reqId]), '', function (response) {
@@ -52,7 +52,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('CourseRequests', 'updateStatus'), fcom.frmData(frm), function (res) {
             $(document).trigger('close.facebox');
-            search(document.requestSearch);
+            search(document.srchForm);
         });
     };
     showHideCommentBox = function (val) {

@@ -10,18 +10,18 @@ $(document).delegate('.language-js', 'change', function () {
 (function () {
     var dv = '#listing';
     goToSearchPage = function (page) {
-        var frm = document.frmMetaTagSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchMetaTag(frm);
     }
     reloadList = function () {
-        searchMetaTag(document.frmMetaTagSearchPaging);
+        searchMetaTag(document.srchFormPaging);
     };
     listMetaTags = function (metaType) {
         metaType = metaType || '';
         fcom.ajax(fcom.makeUrl('MetaTags', 'listMetaTags'), {metaType: metaType}, function (res) {
             $('#frmBlock').html(res);
-            searchMetaTag(document.frmSearch);
+            searchMetaTag(document.srchForm);
         });
     };
     editMetaTagFormNew = function (id, metaType, recordId) {
@@ -98,8 +98,8 @@ $(document).delegate('.language-js', 'change', function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        searchMetaTag(document.frmSearch);
+        document.srchForm.reset();
+        searchMetaTag(document.srchForm);
     };
     images = function (metaId, langId) {
         fcom.ajax(fcom.makeUrl('MetaTags', 'images', [metaId, langId]), SITE_ROOT_URL, function (t) {

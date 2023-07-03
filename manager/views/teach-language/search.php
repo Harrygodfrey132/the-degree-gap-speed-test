@@ -8,10 +8,10 @@ if ($canEdit) {
 $arrFlds['listserial'] = Label::getLabel('LBL_SRNO');
 $arrFlds['tlang_identifier'] = Label::getLabel('LBL_LANGUAGE_IDENTIFIER');
 $arrFlds['tlang_name'] = Label::getLabel('LBL_LANGUAGE_NAME');
-if(!$adminManagePrice){
+if (!$adminManagePrice) {
     $arrFlds['tlang_min_price'] = Label::getLabel('LBL_MIN_PRICE/HOUR');
     $arrFlds['tlang_max_price'] = Label::getLabel('LBL_MAX_PRICE/HOUR');
-}else{
+} else {
     $arrFlds['tlang_hourly_price'] = Label::getLabel('LBL_PRICE/HOUR');
 }
 $arrFlds['tlang_active'] = Label::getLabel('LBL_STATUS');
@@ -77,23 +77,23 @@ foreach ($arrListing as $sn => $row) {
                     $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     $innerLiEdit = $innerUl->appendElement('li');
                     $innerLiEdit->appendElement(
-                            'a',
-                            [
-                                'href' => 'javascript:void(0)', 'class' => 'button small green',
-                                'title' => Label::getLabel('LBL_EDIT'), "onclick" => "form(" . $row['tlang_id'] . ")"
-                            ],
-                            Label::getLabel('LBL_EDIT'),
-                            true
+                        'a',
+                        [
+                            'href' => 'javascript:void(0)', 'class' => 'button small green',
+                            'title' => Label::getLabel('LBL_EDIT'), "onclick" => "form(" . $row['tlang_id'] . ")"
+                        ],
+                        Label::getLabel('LBL_EDIT'),
+                        true
                     );
                     $innerLiDelete = $innerUl->appendElement("li");
                     $innerLiDelete->appendElement(
-                            'a',
-                            [
-                                'href' => 'javascript:void(0)', 'class' => 'button small green',
-                                'title' => Label::getLabel('LBL_DELETE'), "onclick" => "deleteRecord(" . $row['tlang_id'] . ")"
-                            ],
-                            Label::getLabel('LBL_DELETE'),
-                            true
+                        'a',
+                        [
+                            'href' => 'javascript:void(0)', 'class' => 'button small green',
+                            'title' => Label::getLabel('LBL_DELETE'), "onclick" => "deleteRecord(" . $row['tlang_id'] . ")"
+                        ],
+                        Label::getLabel('LBL_DELETE'),
+                        true
                     );
                 }
                 break;
@@ -109,12 +109,12 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#teachingLangages').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('TeachLanguage', 'updateOrder'), order, function (res) {
-                    search(document.frmTeachLanguageSearch);
+                fcom.ajax(fcom.makeUrl('TeachLanguage', 'updateOrder'), order, function(res) {
+                    search(document.srchForm);
                 });
             },
             dragHandle: ".dragHandle",

@@ -1037,6 +1037,12 @@ class MyUtility extends FatUtility
         return round($price / 60 * $duration, 2);
     }
 
+    /**
+     * Get Mobile Apps
+     * 
+     * @param int $type
+     * @return type
+     */
     public static function getApps(int $type = null)
     {
         $srch = new SearchBase('tbl_app_versions');

@@ -25,7 +25,7 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no);
                 break;
             case 'cpage_title':
-                $td->appendElement('plaintext', [], empty($row[$key]) ? Label::getLabel('LBL_N/A') : $row[$key], true);
+                $td->appendElement('plaintext', [], $row[$key] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'action':
                 if ($canEdit) {

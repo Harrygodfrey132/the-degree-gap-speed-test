@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    searchBlogPosts(document.frmSearch);
+    searchBlogPosts(document.srchForm);
 });
 $(document).delegate('.language-js', 'change', function () {
     var lang_id = $(this).val();
@@ -9,12 +9,12 @@ $(document).delegate('.language-js', 'change', function () {
 });
 (function () {
     goToSearchPage = function (page) {
-        var frm = document.frmSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchBlogPosts(frm);
     };
     reloadList = function () {
-        searchBlogPosts(document.frmSearchPaging);
+        searchBlogPosts(document.srchFormPaging);
     };
     addBlogPostForm = function (id) {
         blogPostForm(id);
@@ -101,8 +101,8 @@ $(document).delegate('.language-js', 'change', function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        searchBlogPosts(document.frmSearch);
+        document.srchForm.reset();
+        searchBlogPosts(document.srchForm);
     };
     postImages = function (post_id) {
         fcom.resetEditorInstance();

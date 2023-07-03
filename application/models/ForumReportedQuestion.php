@@ -21,8 +21,6 @@ class ForumReportedQuestion extends MyAppModel
      */
     public function __construct(int $userId, int $queId, int $repId = 0)
     {
-        $repId = FatUtility::int($repId);
-
         parent::__construct(static::DB_TBL, 'fquerep_id', $repId);
         $this->userId = FatUtility::int($userId);
         $this->queId = FatUtility::int($queId);
@@ -30,9 +28,7 @@ class ForumReportedQuestion extends MyAppModel
 
     public static function getSearchObject(int $langId): Object
     {
-        $langId = FatUtility::int($langId);
-
-        $srch = new SearchBase(static::DB_TBL, 'frmRepQue');
+        $srch = new SearchBased(static::DB_TBL, 'frmRepQue');
         
         $srch->joinTable(ForumQuestion::DB_TBL, 'INNER JOIN', 'fque_id = fquerep_fque_id');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'user_id = fquerep_user_id');
@@ -55,12 +51,7 @@ class ForumReportedQuestion extends MyAppModel
         $srch->addCondition('fquerep_user_id', '=', $this->userId);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
-        
-        $row = FatApp::getDb()->fetch($srch->getResultSet());
-        if (!is_array($row)) {
-            return [];
-        }
-        return $row;
+        return FatApp::getDb()->fetch($srch->getResultSet()) ?? [];
     }
 
     public function sendStatusUpdateNotifications(array $data): bool
@@ -105,7 +96,7 @@ class ForumReportedQuestion extends MyAppModel
         }
 
         $notify = new Notification($data['author_id'], Notification::TYPE_FORUM_QUE_SPAM_STATUS_UPDATE_TO_AUTHOR);
-        $staus = $notify->sendNotification([
+        $notify->sendNotification([
             '{que-title}' => $data['fque_title'],
             '{status-txt}' => $data['status_txt'],
             '{adm-comments}' => $data['admin_comments'],
@@ -140,7 +131,7 @@ class ForumReportedQuestion extends MyAppModel
         }
 
         $notify = new Notification($data['by_user_id'], Notification::TYPE_FORUM_QUE_SPAM_STATUS_UPDATE_TO_REP_USER);
-        $staus = $notify->sendNotification([
+        $notify->sendNotification([
             '{que-title}' => $data['fque_title'],
             '{status-txt}' => $data['status_txt'],
             '{adm-comments}' => $data['admin_comments'],

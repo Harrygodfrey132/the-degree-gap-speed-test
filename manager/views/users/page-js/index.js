@@ -1,6 +1,6 @@
 /* global fcom, SITE_ROOT_FRONT_URL */
 $(document).ready(function () {
-    searchUsers(document.frmUserSearch);
+    searchUsers(document.srchForm);
     $("input[name='keyword']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('Users', 'AutoCompleteJson'),
@@ -35,7 +35,7 @@ $(document).ready(function () {
         });
     };
     goToSearchPage = function (page) {
-        var frm = document.frmUserSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchUsers(frm);
     };
@@ -61,7 +61,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Users', 'setup'), fcom.frmData(frm), function (t) {
-            searchUsers(document.frmUserSearchPaging);
+            searchUsers(document.srchFormPaging);
             $(document).trigger('close.facebox');
         });
     };
@@ -122,9 +122,9 @@ $(document).ready(function () {
         });
     };
     clearUserSearch = function () {
-        document.frmUserSearch.reset();
-        document.frmUserSearch.user_id.value = '';
-        searchUsers(document.frmUserSearch);
+        document.srchForm.reset();
+        document.srchForm.user_id.value = '';
+        searchUsers(document.srchForm);
     };
     resendVerificationLink = function (username) {
         if (username == "undefined" || typeof username === "undefined") {

@@ -48,9 +48,9 @@ class PackagesController extends AdminBaseController
         $srch = new PackageSearch($langId, $adminId, User::SUPPORT);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
         $srch->addMultipleFields([
-            'learner.user_first_name as learner_first_name', 'order_id',
-            'learner.user_last_name as learner_last_name', 'order_net_amount', 'ordpkg_id',
-            'ordpkg_amount', 'ordpkg_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
+            'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
+            'order_id', 'order_net_amount', 'ordpkg_id', 'ordpkg_amount', 'ordpkg_discount',
+            'ordpkg_reward_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
         ]);
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
@@ -58,6 +58,9 @@ class PackagesController extends AdminBaseController
         $srch->addOrder('ordpkg_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $orders = $srch->fetchAndFormat();
         $this->set('post', $post);
         $this->set('orders', $orders);
@@ -80,9 +83,9 @@ class PackagesController extends AdminBaseController
         $srch = new PackageSearch($langId, $adminId, User::SUPPORT);
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
         $srch->addMultipleFields([
-            'learner.user_first_name as learner_first_name', 'order_id',
-            'learner.user_last_name as learner_last_name', 'order_net_amount', 'ordpkg_package_id',
-            'ordpkg_amount', 'ordpkg_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
+            'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
+            'order_id', 'order_net_amount', 'ordpkg_package_id', 'ordpkg_amount', 'ordpkg_discount',
+            'ordpkg_reward_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
         ]);
         $srch->addCondition('ordpkg.ordpkg_id', '=', $ordpkgId);
         $srch->applyPrimaryConditions();
@@ -104,7 +107,7 @@ class PackagesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('search');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_KEYWORD')]);
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'ordcls_tlang', '', ['id' => 'ordcls_tlang', 'autocomplete' => 'off']);
         $frm->addHiddenField('', 'ordcls_tlang_id', '', ['id' => 'ordcls_tlang_id', 'autocomplete' => 'off']);

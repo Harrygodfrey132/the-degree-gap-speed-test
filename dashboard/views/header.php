@@ -114,7 +114,7 @@ $stickyDemoHeader = MyUtility::isDemoUrl() ? 'sticky-demo-header' : '';
                             </a>
                         </li>
                         <li class="menu__item menu__item-messaging  <?php echo ($controllerName == 'Messages') ? 'is-active' : ''; ?>">
-                            <a href="<?php echo MyUtility::makeUrl('Messages'); ?>" class="menu__item-trigger message-badge" title="<?php echo Label::getLabel('LBL_MESSAGING'); ?>">
+                            <a href="<?php echo MyUtility::makeUrl('Chats'); ?>" class="menu__item-trigger message-badge" title="<?php echo Label::getLabel('LBL_MESSAGING'); ?>">
                                 <!-- add  data-count="{count}" if any unread message -->
                                 <svg class="icon icon--messaging">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>

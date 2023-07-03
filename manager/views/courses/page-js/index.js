@@ -1,17 +1,19 @@
 /* global fcom */
 $(document).ready(function () {
-    search(document.frmSearch);
-
+    search(document.srchForm);
     $("input[name='course_clang']").autocomplete({
         'source': function (request, response) {
             $.ajax({
                 url: fcom.makeUrl('Courses', 'autoCompleteJson'),
-                data: { keyword: request, fIsAjax: 1 },
+                data: {keyword: request, fIsAjax: 1},
                 dataType: 'json',
                 type: 'post',
                 success: function (result) {
                     response($.map(result.data, function (item) {
-                        return { label: escapeHtml(item['clang_name']), value: item['clang_id'], name: item['clang_name'] };
+                        return {
+                            label: escapeHtml(item['clang_name']),
+                            value: item['clang_id'], name: item['clang_name']
+                        };
                     }));
                 },
             });
@@ -39,10 +41,10 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
+        document.srchForm.reset();
         $("input[name='course_clang_id'], select[name='course_cateid'], select[name='course_subcateid']").val('');
         getSubcategories(0);
-        search(document.frmSearch);
+        search(document.srchForm);
     };
 
     view = function (courseId) {
@@ -54,7 +56,7 @@ $(document).ready(function () {
         fcom.updateWithAjax(fcom.makeUrl('Users', 'login', [userId]), '', function (res) {
             if (action == 'edit') {
                 window.open(fcom.makeUrl('Courses', 'form', [courseId], SITE_ROOT_DASHBOARD_URL), "_blank");
-            } else if(action == 'preview') {
+            } else if (action == 'preview') {
                 window.open(fcom.makeUrl('CoursePreview', 'index', [courseId], SITE_ROOT_DASHBOARD_URL), "_blank");
             }
         });
@@ -62,7 +64,7 @@ $(document).ready(function () {
     getSubcategories = function (id, selectedId = 0) {
         fcom.ajax(fcom.makeUrl('Courses', 'getSubcategories', [id, selectedId]), '', function (res) {
             $("#subCategories").html(res);
-        }, { async : false });
+        }, {async: false});
     };
     updateStatus = function (id, status) {
         if (confirm(langLbl.confirmUpdateStatus)) {
@@ -70,7 +72,7 @@ $(document).ready(function () {
                 if ($('form[name="frmPaging"] input[name="page"]').length > 0) {
                     search(document.frmPaging);
                 } else {
-                    search(document.frmSearch);
+                    search(document.srchForm);
                 }
             });
         }

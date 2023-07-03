@@ -14,6 +14,7 @@
             $extendEditorJs = 'false';
         }
         $str = '<script type="text/javascript">
+        CONTROLLER = "' . $controllerName . '";
 		var SITE_URL = "' . MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONTEND) . '" ;
 		var SITE_ROOT_URL = "' . CONF_WEBROOT_URL . '" ;
 		var SITE_ROOT_DASHBOARD_URL = "' . CONF_WEBROOT_DASHBOARD . '" ;

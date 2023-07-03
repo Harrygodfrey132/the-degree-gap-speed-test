@@ -48,6 +48,9 @@ class FaqCategoriesController extends AdminBaseController
         $srch->doNotCalculateRecords();
         $srch->addOrder('faqcat_active', 'DESC');
         $srch->addOrder('faqcat_order', 'asc');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("canEdit", $this->objPrivilege->canEditFaqCategory(true));
         $this->set("arr_listing", $records);
@@ -294,7 +297,7 @@ class FaqCategoriesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear_Search'), ['onclick' => 'clearSearch();']);

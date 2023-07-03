@@ -68,7 +68,7 @@ class Course extends MyAppModel
     {
         $status = FatApp::getConfig('CONF_ENABLE_COURSES');
         if ($isAdmin == 0) {
-            return (bool)$status;
+            return (bool) $status;
         }
 
         if ($status == AppConstant::YES) {
@@ -111,11 +111,8 @@ class Course extends MyAppModel
     public function canEditCourse()
     {
         if ($this->getMainTableRecordId() > 0) {
-            $course = static::getAttributesById($this->getMainTableRecordId(), [
-                        'course_status',
-                        'course_active',
-                        'course_user_id'
-            ]);
+            $course = static::getAttributesById($this->getMainTableRecordId(),
+                            ['course_status', 'course_active', 'course_user_id']);
             if (!$course) {
                 $this->error = Label::getLabel('LBL_COURSE_NOT_FOUND');
                 return false;
@@ -349,9 +346,9 @@ class Course extends MyAppModel
             return false;
         }
         $srch = new CourseRefundRequestSearch($this->langId, 0, 0);
-        $srch->addSearchListingFields();
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'corere.corere_user_id = u.user_id', 'u');
         $srch->applySearchConditions(['corere_id' => $requestId]);
-        $srch->joinUser();
+        $srch->addSearchListingFields();
         $srch->addFld('user_lang_id');
         if (!$request = FatApp::getDb()->fetch($srch->getResultSet())) {
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
@@ -383,8 +380,7 @@ class Course extends MyAppModel
                 return false;
             }
             /* update course progress status */
-            if (!FatApp::getDb()->updateFromArray(
-                            CourseProgress::DB_TBL,
+            if (!FatApp::getDb()->updateFromArray(CourseProgress::DB_TBL,
                             ['crspro_status' => CourseProgress::CANCELLED],
                             ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$request['ordcrs_id']]]
                     )) {
@@ -584,8 +580,6 @@ class Course extends MyAppModel
         $tagsList = explode('||', $data['course_tags']);
         $langData = [
             'course_id' => $this->getMainTableRecordId(),
-            /* 'course_welcome' => $data['course_welcome'],
-              'course_congrats' => $data['course_congrats'], */
             'course_srchtags' => json_encode($tagsList),
         ];
         if (!$this->setupLangData($langData)) {
@@ -658,12 +652,10 @@ class Course extends MyAppModel
         /* delete course images */
         $files = new Afile(Afile::TYPE_COURSE_IMAGE);
         $filesList = $files->getFilesByType($courseId);
-        if ($filesList) {
-            foreach ($filesList as $file) {
-                if (!$files->removeById($file['file_id'], true)) {
-                    $this->error = $files->getError();
-                    return false;
-                }
+        foreach ($filesList as $file) {
+            if (!$files->removeById($file['file_id'], true)) {
+                $this->error = $files->getError();
+                return false;
             }
         }
         return true;
@@ -720,8 +712,6 @@ class Course extends MyAppModel
         $srch->addCondition('course_id', '=', $courseId);
         $srch->addMultipleFields([
             'IF(course_id IS NULL, 0, 1) as course_lang',
-            /* 'IF(course_welcome IS NULL, 0, 1) as course_welcome',
-              'IF(course_congrats IS NULL, 0, 1) as course_congrats', */
             '1 as course_welcome',
             '1 as course_congrats',
             'IF(course_srchtags IS NULL, 0, 1) as course_tags',
@@ -1041,12 +1031,7 @@ class Course extends MyAppModel
         /* update category course count */
         $courseData = static::getAttributesById($this->getMainTableRecordId(), ['course_cate_id', 'course_subcate_id']);
         $srch = new SearchBase(Course::DB_TBL);
-        $srch->joinTable(
-                Category::DB_TBL,
-                'INNER JOIN',
-                'c.cate_id = course_cate_id OR c.cate_id = course_subcate_id',
-                'c'
-        );
+        $srch->joinTable(Category::DB_TBL, 'INNER JOIN', 'c.cate_id = course_cate_id OR c.cate_id = course_subcate_id', 'c');
         $srch->addCondition('course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addCondition('course_status', '=', static::PUBLISHED);
         $srch->addCondition('course_active', '=', AppConstant::YES);
@@ -1055,14 +1040,12 @@ class Course extends MyAppModel
         $srch->addMultipleFields(['c.cate_id, COUNT(*)']);
         $srch->addGroupBy('cate_id');
         $rows = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
-        if (count($rows) > 0) {
-            foreach ($rows as $id => $count) {
-                $category = new Category($id);
-                $category->assignValues(['cate_records' => $count]);
-                if (!$category->save()) {
-                    $this->error = $category->getError();
-                    return false;
-                }
+        foreach ($rows as $id => $count) {
+            $category = new Category($id);
+            $category->assignValues(['cate_records' => $count]);
+            if (!$category->save()) {
+                $this->error = $category->getError();
+                return false;
             }
         }
         return true;
@@ -1081,28 +1064,17 @@ class Course extends MyAppModel
         $srch->joinTable(Course::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_course_id = course.course_id', 'course');
         $srch->joinTable(Course::DB_TBL_LANG, 'LEFT JOIN', 'crsdetail.course_id = course.course_id', 'crsdetail');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
-        $srch->joinTable(
-                Course::DB_TBL_REFUND_REQUEST, 'LEFT JOIN', 'corere.corere_ordcrs_id = ordcrs.ordcrs_id', 'corere'
-        );
-        $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
+        $srch->joinTable(Course::DB_TBL_REFUND_REQUEST, 'LEFT JOIN', 'corere.corere_ordcrs_id = ordcrs.ordcrs_id', 'corere');
         $srch->addDirectCondition('DATE_ADD(orders.order_addedon, INTERVAL ' . $days . ' DAY) < "' . date('Y-m-d H:i:s') . '"', 'AND');
+        $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addDirectCondition('ordcrs.ordcrs_teacher_paid IS NULL');
         $cnd = $srch->addCondition('corere.corere_id', 'IS', 'mysql_func_NULL', 'AND', true);
         $cnd->attachCondition('corere.corere_status', '=', static::REFUND_DECLINED);
         $srch->addOrder('ordcrs.ordcrs_id', 'ASC');
         $srch->addMultipleFields([
-            'ordcrs_commission',
-            'ordcrs_amount',
-            'ordcrs_discount',
-            'ordcrs_id',
-            'order_id',
-            'teacher.user_id as teacher_id',
-            'teacher.user_email as teacher_email',
-            'teacher.user_first_name',
-            'teacher.user_last_name',
-            'crsdetail.course_title',
-            'teacher.user_lang_id'
-        ]);
+            'ordcrs_commission', 'ordcrs_amount', 'ordcrs_discount', 'ordcrs_id', 'order_id',
+            'teacher.user_id as teacher_id', 'teacher.user_email as teacher_email', 'teacher.user_first_name',
+            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id']);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
@@ -1135,6 +1107,11 @@ class Course extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
+            $txn = new AdminTransaction($course['ordcrs_id'], AppConstant::COURSE);
+            if (!$txn->logEarningTxn($earnings)) {
+                $this->error = $txn->getError();
+                return false;
+            }
             $db->commitTransaction();
         }
         return true;
@@ -1149,7 +1126,6 @@ class Course extends MyAppModel
     public function sendPaymentMailToTeacher(array $data)
     {
         $mail = new FatMailer($data['user_lang_id'], 'completed_course_settlement_email_to_teacher');
-
         $vars = [
             '{username}' => ucwords($data['user_first_name'] . ' ' . $data['user_last_name']),
             '{course_title}' => ucwords($data['course_title']),
@@ -1181,10 +1157,9 @@ class Course extends MyAppModel
      */
     private function setupMetaTags()
     {
-        /* setup meta tags */
+        /* Setup meta tags */
         $data = $this->get();
-
-        /* get meta tag */
+        /* Get meta tag */
         $metaData = MetaTag::getMetaTag(MetaTag::META_GROUP_COURSE, $data['course_slug']);
         $meta = new MetaTag(($metaData['meta_id']) ?? 0);
         if (!$meta->addMetaTag(MetaTag::META_GROUP_COURSE, $data['course_slug'], $data['course_slug'])) {

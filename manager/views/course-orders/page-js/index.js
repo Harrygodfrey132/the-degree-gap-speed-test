@@ -1,6 +1,6 @@
 /* global fcom */
 $(document).ready(function () {
-    search(document.frmSearch);
+    search(document.srchForm);
 });
 (function () {
     var dv = '#listing';
@@ -16,7 +16,7 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        search(document.frmSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
 })();

@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmSaleReport);
+    search(document.srchForm);
 });
 (function () {
     search = function (form) {
@@ -9,19 +9,19 @@ $(document).ready(function () {
         });
     };
     goToSearchPage = function (page) {
-        var form = document.frmSaleReportPaging;
+        var form = document.srchFormPaging;
         $(form.pageno).val(page);
         search(form);
     };
     clearSearch = function () {
-        document.frmSaleReport.reset();
+        document.srchForm.reset();
         $("input[name='slstat_teacher_id']").val('');
-        search(document.frmSaleReport);
+        search(document.srchForm);
     };
     regenerate = function () {
         fcom.updateWithAjax(fcom.makeUrl('SalesReport', 'regenerate'), '', function (res) {
             $("#regendatedtime").text(res.regendatedtime);
-            search(document.frmSaleReport);
+            search(document.srchForm);
         });
     };
 })();

@@ -10,8 +10,8 @@ class Translator extends FatModel
 {
 
     /**
+     * Table's fields with values as associative array
      * 
-     * tabel's fileds with values as associative array
      * @var array
      */
     private $textList = [];
@@ -164,7 +164,7 @@ class Translator extends FatModel
     }
 
     /**
-     * Translate and Autofill text
+     * Translate and Auto fill text
      *
      * @param string $table
      * @param string|int $recordId

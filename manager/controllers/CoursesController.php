@@ -43,16 +43,10 @@ class CoursesController extends AdminBaseController
     {
         $frm = $this->getSearchForm();
         $post = $frm->getFormDataFromArray(FatApp::getPostedData(), ['course_subcateid']);
-        
         $srch = new CourseSearch($this->siteLangId, 0, User::SUPPORT);
+        $srch->joinTable(Course::DB_TBL_APPROVAL_REQUEST, 'INNER JOIN', 'course.course_id = coapre.coapre_course_id', 'coapre');
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
-        $srch->joinTable(
-            Course::DB_TBL_APPROVAL_REQUEST,
-            'INNER JOIN',
-            'course.course_id = coapre.coapre_course_id',
-            'coapre'
-        );
         $srch->addSearchListingFields();
         $srch->addFld('coapre_updated');
         $srch->addCondition('coapre.coapre_status', '=', Course::REQUEST_APPROVED);
@@ -60,6 +54,9 @@ class CoursesController extends AdminBaseController
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['page']);
         $srch->addOrder('course.course_id', 'DESC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => FatApp::getPostedData(), 'srch' => $srch];
+        }
         $orders = $srch->fetchAndFormat();
         $this->sets([
             'arrListing' => $orders,
@@ -86,12 +83,7 @@ class CoursesController extends AdminBaseController
         $srch->applyPrimaryConditions();
         $srch->joinTable(Category::DB_TBL, 'LEFT JOIN', 'subcate.cate_id = course.course_subcate_id', 'subcate');
         $srch->joinTable(Course::DB_TBL_APPROVAL_REQUEST, 'LEFT JOIN', 'coapre.coapre_course_id = course.course_id', 'coapre');
-        $srch->joinTable(
-            Category::DB_LANG_TBL,
-            'LEFT JOIN',
-            'subcate.cate_id = subcatelang.catelang_cate_id AND subcatelang.catelang_lang_id = ' . $this->siteLangId,
-            'subcatelang'
-        );
+        $srch->joinTable(Category::DB_LANG_TBL, 'LEFT JOIN', 'subcate.cate_id = subcatelang.catelang_cate_id AND subcatelang.catelang_lang_id = ' . $this->siteLangId, 'subcatelang');
         $srch->addSearchListingFields();
         $srch->addMultipleFields(['subcatelang.cate_name AS subcate_name', 'coapre_updated']);
         $courses = $srch->fetchAndFormat();
@@ -199,19 +191,9 @@ class CoursesController extends AdminBaseController
      */
     private function getSearchForm(int $cateId = 0): Form
     {
-        $frm = new Form('frmSearch');
-        $frm->addTextBox(
-            Label::getLabel('LBL_KEYWORD'),
-            'keyword',
-            '',
-            ['placeholder' => Label::getLabel('LBL_SEARCH_BY_COURSE_TITLE_OR_TEACHER')]
-        );
-        $frm->addTextBox(
-            Label::getLabel('LBL_LANGUAGE'),
-            'course_clang',
-            '',
-            ['id' => 'course_clang_id', 'autocomplete' => 'off']
-        );
+        $frm = new Form('srchForm');
+        $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_COURSE_TITLE_OR_TEACHER')]);
+        $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'course_clang', '', ['id' => 'course_clang_id', 'autocomplete' => 'off']);
         $categoryList = Category::getCategoriesByParentId($this->siteLangId, 0, Category::TYPE_COURSE, true);
         $frm->addSelectBox(Label::getLabel('LBL_CATEGORY'), 'course_cateid', $categoryList, '', [], Label::getLabel('LBL_SELECT'));
         $subcategories = [];
@@ -219,14 +201,15 @@ class CoursesController extends AdminBaseController
             $subcategories = Category::getCategoriesByParentId($this->siteLangId, $cateId);
         }
         $frm->addSelectBox(Label::getLabel('LBL_SUBCATEGORY'), 'course_subcateid', $subcategories, '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addHiddenField('', 'course_clang_id', '', ['id' => 'course_clang_id', 'autocomplete' => 'off']);
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'course_addedon_from', '', ['readonly' => 'readonly']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'course_addedon_till', '', ['readonly' => 'readonly']);
-        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
-        $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
+        $frm->addHiddenField('', 'course_clang_id', '', ['id' => 'course_clang_id', 'autocomplete' => 'off']);
+        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
+        $frm->addHiddenField('', 'page', 1);
         $frm->addHiddenField('', 'order_id');
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $btnSubmit->attachField($frm->addButton('', 'btn_reset', Label::getLabel('LBL_Clear')));
         return $frm;
     }
+
 }

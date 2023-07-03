@@ -21,6 +21,7 @@ class Cart extends FatModel
     private $userId;
     private $langId;
     private $coupon;
+    private $reward;
     private $items;
 
     /**
@@ -36,6 +37,7 @@ class Cart extends FatModel
         $this->langId = $langId;
         $row = $this->getData();
         $this->coupon = $row['cart_coupon'] ?? [];
+        $this->reward = $row['cart_reward'] ?? 0;
         $this->items = [
             static::LESSON => $row['cart_items'][static::LESSON] ?? [],
             static::SUBSCR => $row['cart_items'][static::SUBSCR] ?? [],
@@ -247,7 +249,7 @@ class Cart extends FatModel
             $this->error = Label::getLabel('LBL_YOU_ARE_NOT_ALLOWED_TO_ENROLL_TO_YOUR_OWN_COURSE');
             return false;
         }
-        $unpaidOrders= OrderCourse::getUnpaidCourses($this->userId, $courseId);
+        $unpaidOrders = OrderCourse::getUnpaidCourses($this->userId, $courseId);
         if (!empty($unpaidOrders)) {
             foreach ($unpaidOrders as $unpaidOrder) {
                 $order = new Order($unpaidOrder['order_id'], $this->userId);
@@ -386,6 +388,72 @@ class Cart extends FatModel
     }
 
     /**
+     * Apply Reward
+     * 
+     * @return bool
+     */
+    public function applyReward(int $status): bool
+    {
+        $this->reward = $status;
+        return $this->refresh();
+    }
+
+    /**
+     * Get Reward
+     * 
+     * @return int
+     */
+    public function appliedReward(): int
+    {
+        $points = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
+        if (User::getRewardBalance($this->userId) < $points) {
+            $this->reward = AppConstant::NO;
+            $this->refresh();
+        }
+        return $this->reward;
+    }
+
+    /**
+     * Get Reward Discount
+     *
+     * @return float
+     */
+    public function getRewardDiscount(): float
+    {
+        if (empty($this->reward)) {
+            return 0.00;
+        }
+        $rewardPoints = User::getRewardBalance($this->userId);
+        $rewardValue = RewardPoint::convertToValue($rewardPoints);
+        $cartNetAmount = $this->getTotal() - $this->getDiscount();
+        return ($cartNetAmount <= $rewardValue) ? $cartNetAmount : $rewardValue;
+    }
+
+    /**
+     * Get Reward Points
+     *
+     * @return int
+     */
+    public function getRewardPoints(): int
+    {
+        if (empty($this->reward)) {
+            return 0;
+        }
+        $discount = $this->getRewardDiscount();
+        return RewardPoint::convertToPoints($discount);
+    }
+
+    /**
+     * Get Reward Points & Value
+     *
+     * @return array
+     */
+    public function getRewards(): array
+    {
+        return [$this->getRewardPoints(), $this->getRewardDiscount()];
+    }
+
+    /**
      * Clear Cart
      * 
      * @return bool
@@ -414,6 +482,7 @@ class Cart extends FatModel
             'cart_user_id' => $this->userId,
             'cart_items' => json_encode($this->items),
             'cart_coupon' => json_encode($this->coupon),
+            'cart_reward' => $this->reward,
             'cart_updated' => date('Y-m-d H:i:s')
         ];
         $record = new TableRecord(static::DB_TBL);
@@ -474,6 +543,16 @@ class Cart extends FatModel
         $amount += array_sum(array_column($this->items[static::PACKGE], 'total_amount'));
         $amount += array_sum(array_column($this->items[static::COURSE], 'total_amount'));
         return FatUtility::float($amount);
+    }
+
+    /**
+     * Get Order Net Amount
+     * 
+     * @return float
+     */
+    public function getNetAmount(): float
+    {
+        return FatUtility::float($this->getTotal() - $this->getDiscount() - $this->getRewardDiscount());
     }
 
     /**
@@ -637,8 +716,7 @@ class Cart extends FatModel
         $srch->addMultipleFields(['pmethod_id', 'pmethod_code']);
         $srch->addCondition('pmethod_active', '=', AppConstant::YES);
         $srch->addCondition('pmethod_type', '=', PaymentMethod::TYPE_PAYIN);
-        $cartNetAmount = $this->getTotal() - $this->getDiscount();
-        if (User::getWalletBalance($this->userId) < $cartNetAmount) {
+        if (User::getWalletBalance($this->userId) < $this->getNetAmount()) {
             $srch->addCondition('pmethod_code', '!=', WalletPay::KEY);
         }
         if (!$this->allowBankTransferPayment()) {
@@ -667,12 +745,16 @@ class Cart extends FatModel
         $orderType = $frm->addSelectBox(Label::getLabel('LBL_ORDER_TYPE'), 'order_type', Order::getTypeArr(), '', [], Label::getLabel('LBL_SELECT'));
         $orderType->requirements()->setRequired(true);
         $orderType->requirements()->setIntPositive();
-        $pmethod = $frm->addSelectBox(Label::getLabel('LBL_PAYMENT_METHOD'), 'order_pmethod_id', $payins, array_key_first($payins), [], Label::getLabel('LBL_SELECT'));
-        $pmethod->requirements()->setRequired(true);
-        $pmethod->requirements()->setIntPositive();
+        $selected = $this->getNetAmount() > 0 ? array_key_first($payins) : '';
+        $pmethod = $frm->addSelectBox(Label::getLabel('LBL_PAYMENT_METHOD'), 'order_pmethod_id', $payins, $selected, [], Label::getLabel('LBL_SELECT'));
+        if ($this->getNetAmount() > 0) {
+            $pmethod->requirements()->setRequired(true);
+            $pmethod->requirements()->setIntPositive();
+        }
         $frm->addTextBox(Label::getLabel('LBL_COUPON_CODE'), 'coupon_code');
         $fld = $frm->addTextBox(Label::getLabel('LBL_ADD_&_PAY'), 'add_and_pay', '');
         $fld->requirements()->setIntPositive();
+        $frm->addCheckBox('', 'apply_reward', AppConstant::YES, [], false, 0);
         $frm->addButton(Label::getLabel('LBL_CONFIRM_PAYMENT'), 'submit', Label::getLabel('LBL_CONFIRM_PAYMENT'));
         return $frm;
     }

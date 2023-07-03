@@ -38,7 +38,7 @@ class GdprRequestsController extends AdminBaseController
         if (!$post = $frmSrch->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frmSrch->getValidationErrors()));
         }
-        $srch = new SearchBase(GdprRequest::DB_TBL, 'gdpr');
+        $srch = new SearchBased(GdprRequest::DB_TBL, 'gdpr');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'gdpr.gdpreq_user_id = user.user_id', 'user');
         $srch->addCondition('gdpreq_status', '!=', GdprRequest::STATUS_DELETED_REQUEST);
         if (!empty($post['keyword'])) {
@@ -54,6 +54,9 @@ class GdprRequestsController extends AdminBaseController
             $srch->addCondition('gdpreq_added_on', '<=', MyDate::formatToSystemTimezone($post['added_on'] . ' 23:59:59'), 'AND', true);
         }
         $srch->addOrder('gdpreq_added_on', 'DESC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $srch->setPageNumber($post['page']);
         $srch->setPageSize($post['pageSize']);
         $gdprRequests = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -63,7 +66,6 @@ class GdprRequestsController extends AdminBaseController
         $this->set('pageSize', $post['pageSize']);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
-        $this->set('gdprStatus', GdprRequest::getStatusArr());
         $this->set('canEdit', $this->objPrivilege->canEditGdprRequests(true));
         $this->_template->render(false, false);
     }
@@ -102,7 +104,7 @@ class GdprRequestsController extends AdminBaseController
      */
     protected function getSearchForm(): Form
     {
-        $frm = new Form('frmSrch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Search_By_Keyword'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Search_By_Keyword')]);
         $frm->addHiddenField('', 'pageSize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
         $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();

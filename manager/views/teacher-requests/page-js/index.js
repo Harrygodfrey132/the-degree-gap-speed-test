@@ -1,7 +1,7 @@
 /* global fcom */
 
 $(document).ready(function () {
-    search(document.frmSrch);
+    search(document.srchForm);
 });
 (function () {
     search = function (form) {
@@ -10,8 +10,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSrch.reset();
-        search(document.frmSrch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
     view = function (utrequestId) {
         fcom.ajax(fcom.makeUrl('TeacherRequests', 'view', [utrequestId]), '', function (response) {
@@ -35,7 +35,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('TeacherRequests', 'updateStatus'), fcom.frmData(frm), function (res) {
-            search(document.frmSrch);
+            search(document.srchForm);
             $(document).trigger('close.facebox');
         });
     };
@@ -45,7 +45,7 @@ $(document).ready(function () {
         });
     };
     goToSearchPage = function (page) {
-        var frm = document.frmSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         search(frm);
     };

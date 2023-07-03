@@ -35,6 +35,8 @@ class Order extends MyAppModel
 
     private $userId;
     private $orderId;
+    private $rewardPoint = 0;
+    private $rewardValue = 0;
     private $coupon = [];
     private $lessons = [];
     private $subscrp = [];
@@ -311,6 +313,7 @@ class Order extends MyAppModel
             'order_item_count' => $this->getItemCount(),
             'order_payment_status' => AppConstant::UNPAID,
             'order_discount_value' => $this->getDiscount(),
+            'order_reward_value' => $this->rewardValue,
             'order_pmethod_id' => FatUtility::int($pmethodId),
             'order_currency_code' => $currency['currency_code'],
             'order_currency_value' => $currency['currency_value'],
@@ -357,6 +360,12 @@ class Order extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        $record = new RewardPoint($this->userId);
+        if (!$record->usedRewards($this->orderId, $this->rewardPoint)) {
+            $db->rollbackTransaction();
+            $this->error = $record->getError();
+            return false;
+        }
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
             return false;
@@ -380,6 +389,7 @@ class Order extends MyAppModel
             'order_addedon' => date('Y-m-d H:i:s'),
             'order_item_count' => 1,
             'order_discount_value' => 0,
+            'order_reward_value' => 0,
             'order_net_amount' => $amount,
             'order_total_amount' => $amount,
             'order_pmethod_id' => $pmethodId,
@@ -490,6 +500,7 @@ class Order extends MyAppModel
             'order_addedon' => date('Y-m-d H:i:s'),
             'order_item_count' => 1,
             'order_discount_value' => 0,
+            'order_reward_value' => 0,
             'order_net_amount' => $amount,
             'order_total_amount' => $amount,
             'order_payment_status' => AppConstant::UNPAID,
@@ -576,6 +587,7 @@ class Order extends MyAppModel
         $data = [
             'ordles_order_id' => $this->orderId,
             'ordles_discount' => $this->getLessonDiscount(),
+            'ordles_reward_discount' => $this->getLessonRewardDiscount(),
             'ordles_updated' => date('Y-m-d H:i:s'),
         ];
         foreach ($this->lessons as $record) {
@@ -617,6 +629,7 @@ class Order extends MyAppModel
         $data = [
             'ordles_order_id' => $this->orderId,
             'ordles_discount' => $this->getSubscriptionDiscount(),
+            'ordles_reward_discount' => $this->getSubRewardDiscount(),
             'ordles_updated' => date('Y-m-d H:i:s'),
         ];
         foreach ($this->subscrp['lessons'] as $record) {
@@ -643,6 +656,7 @@ class Order extends MyAppModel
         $data = [
             'ordcls_order_id' => $this->orderId,
             'ordcls_discount' => $this->getClassDiscount(),
+            'ordcls_reward_discount' => $this->getClassRewardDiscount(),
             'ordcls_updated' => date('Y-m-d H:i:s')
         ];
         foreach ($this->classes as $record) {
@@ -667,7 +681,8 @@ class Order extends MyAppModel
             return true;
         }
         $discount = FatUtility::float($this->getPackageDiscount() / count($this->packags));
-        $data = ['ordpkg_order_id' => $this->orderId, 'ordpkg_discount' => $discount];
+        $reward = FatUtility::float($this->getPackageRewardDiscount() / count($this->packags));
+        $data = ['ordpkg_order_id' => $this->orderId, 'ordpkg_discount' => $discount, 'ordpkg_reward_discount' => $reward];
         foreach ($this->packags as $record) {
             $package = new TableRecord(static::DB_TBL_PACKAG);
             $package->assignValues(array_merge($record, $data));
@@ -684,6 +699,7 @@ class Order extends MyAppModel
                     'ordcls_commission' => $record['ordpkg_commission'],
                     'ordcls_amount' => $record['ordpkg_amount'] / $classCount,
                     'ordcls_discount' => $data['ordpkg_discount'] / $classCount,
+                    'ordcls_reward_discount' => $data['ordpkg_reward_discount'] / $classCount,
                     'ordcls_status' => OrderClass::SCHEDULED,
                 ];
                 $class = new TableRecord(static::DB_TBL_GCLASS);
@@ -691,6 +707,10 @@ class Order extends MyAppModel
                 if (!$class->addNew(['HIGH_PRIORITY'])) {
                     $this->error = $class->getError();
                     return false;
+                }
+                $thread = new Thread(0);
+                if ($thread->groupThreadExist($classData['ordcls_grpcls_id'])) {
+                    $thread->addThreadUsers([$this->userId]);
                 }
             }
         }
@@ -783,6 +803,19 @@ class Order extends MyAppModel
     }
 
     /**
+     * Get Lesson Reward Discount
+     * 
+     * @return float
+     */
+    public function getLessonRewardDiscount(): float
+    {
+        if (count($this->lessons) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->lessons));
+        }
+        return 0;
+    }
+
+    /**
      * Get Subscription Discount
      * 
      * @return float
@@ -792,6 +825,19 @@ class Order extends MyAppModel
         $discount = $this->getDiscount();
         if (count($this->subscrp) > 0 && $discount > 0) {
             return FatUtility::float($discount / count($this->subscrp['lessons']));
+        }
+        return 0;
+    }
+
+    /**
+     * Get Subscription Reward Discount
+     * 
+     * @return float
+     */
+    public function getSubRewardDiscount(): float
+    {
+        if (count($this->subscrp) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->subscrp['lessons']));
         }
         return 0;
     }
@@ -811,6 +857,19 @@ class Order extends MyAppModel
     }
 
     /**
+     * Get Class Reward Discount
+     * 
+     * @return float
+     */
+    public function getClassRewardDiscount(): float
+    {
+        if (count($this->classes) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->classes));
+        }
+        return 0;
+    }
+
+    /**
      * Get Package Discount
 
      * @return float
@@ -825,6 +884,19 @@ class Order extends MyAppModel
     }
 
     /**
+     * Get Package Reward Discount
+     * 
+     * @return float
+     */
+    public function getPackageRewardDiscount(): float
+    {
+        if (count($this->packags) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->packags));
+        }
+        return 0;
+    }
+
+    /**
      * Get Course Discount
      * 
      * @return float
@@ -834,6 +906,19 @@ class Order extends MyAppModel
         $discount = $this->getDiscount();
         if (count($this->courses) > 0 && $discount > 0) {
             return FatUtility::float($discount / count($this->courses));
+        }
+        return 0;
+    }
+
+    /**
+     * Get Course Reward Discount
+     * 
+     * @return float
+     */
+    public function getCourseRewardDiscount(): float
+    {
+        if (count($this->courses) > 0 && $this->rewardValue > 0) {
+            return FatUtility::float($this->rewardValue / count($this->courses));
         }
         return 0;
     }
@@ -860,7 +945,7 @@ class Order extends MyAppModel
      */
     private function getNetAmount(): float
     {
-        return FatUtility::float($this->getTotal() - $this->getDiscount());
+        return FatUtility::float($this->getTotal() - $this->getDiscount() - $this->rewardValue);
     }
 
     /**
@@ -953,7 +1038,7 @@ class Order extends MyAppModel
     {
         $src = new SearchBase(Order::DB_TBL);
         $src->addMultipleFields([
-            'order_id', 'order_discount_value', 'order_payment_status', 'order_type', 'order_net_amount',
+            'order_id', 'order_discount_value', 'order_reward_value', 'order_payment_status', 'order_type', 'order_net_amount',
             'order_user_id', 'order_total_amount', 'order_related_order_id', 'order_item_count',
         ]);
         $src->addCondition('order_id', '=', $this->orderId);
@@ -1030,8 +1115,8 @@ class Order extends MyAppModel
         $src->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'orders.order_id = couhis.couhis_order_id', 'couhis');
         $src->joinTable(User::DB_TBL, 'INNER JOIN', 'user.user_id = orders.order_user_id', 'user');
         $src->addMultipleFields([
-            'order_status', 'order_id', 'order_status',
-            'order_user_id', 'order_type', 'couhis_id', 'couhis_coupon_id',
+            'order_status', 'order_id', 'order_status', 'order_user_id',
+            'order_user_id', 'order_type', 'couhis_id', 'couhis_coupon_id', 'order_reward_value',
             'user.user_first_name', 'user.user_last_name', 'user_email', 'user_lang_id'
         ]);
         $src->addCondition('order_id', '=', $this->orderId);
@@ -1128,12 +1213,7 @@ class Order extends MyAppModel
                 $srch->joinTable(Course::DB_TBL_LANG, 'LEFT JOIN', 'course.course_id = crsdetail.course_id', 'crsdetail');
                 $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
                 $srch->joinTable(CourseLanguage::DB_TBL, 'INNER JOIN', 'clang.clang_id = course.course_clang_id', 'clang');
-                $srch->joinTable(
-                    CourseLanguage::DB_TBL_LANG,
-                    'LEFT JOIN',
-                    'clang.clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $langId,
-                    'clanglang'
-                );
+                $srch->joinTable(CourseLanguage::DB_TBL_LANG, 'LEFT JOIN', 'clang.clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $langId, 'clanglang');
                 $srch->addMultipleFields([
                     'crsdetail.course_title',
                     'teacher.user_first_name',
@@ -1159,7 +1239,7 @@ class Order extends MyAppModel
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($orders as $key => $order) {
             $orders[$key]['order_addedon'] = MyDate::convert($order['order_addedon']);
-            if ($orderType == Order::TYPE_LESSON || $orderType == Order::TYPE_SUBSCR) { 
+            if ($orderType == Order::TYPE_LESSON || $orderType == Order::TYPE_SUBSCR) {
                 $orders[$key]['ordles_lesson_starttime'] = MyDate::convert($order['ordles_lesson_starttime']);
                 $orders[$key]['ordles_lesson_endtime'] = MyDate::convert($order['ordles_lesson_endtime']);
             } elseif ($orderType == Order::TYPE_GCLASS || $orderType == Order::TYPE_PACKGE) {
@@ -1241,8 +1321,8 @@ class Order extends MyAppModel
                 $srch->addCondition('ordcrs_order_id', '=', $order['order_id']);
                 $srch->addFld('crspro_id');
                 $progressData = FatApp::getDb()->fetch($srch->getResultSet());
-
-                if (!$db->updateFromArray(CourseProgress::DB_TBL, ['crspro_status' => CourseProgress::CANCELLED], ['smt' => 'crspro_id = ?', 'vals' => [$progressData['crspro_id']]])) {
+                if (!$db->updateFromArray(CourseProgress::DB_TBL, ['crspro_status' => CourseProgress::CANCELLED],
+                                ['smt' => 'crspro_id = ?', 'vals' => [$progressData['crspro_id']]])) {
                     $db->rollbackTransaction();
                     $this->error = $db->getError();
                     return false;
@@ -1255,6 +1335,13 @@ class Order extends MyAppModel
         if (!empty($table) && !$db->updateFromArray($table, $updateArray, $whereArray)) {
             $db->rollbackTransaction();
             $this->error = $db->getError();
+            return false;
+        }
+        $record = new RewardPoint($order['order_user_id']);
+        $rewardPoints = RewardPoint::convertToPoints($order['order_reward_value']);
+        if (!$record->refundRewards($order['order_id'], $rewardPoints)) {
+            $db->rollbackTransaction();
+            $this->error = $record->getError();
             return false;
         }
         if ($notify == false) {
@@ -1273,6 +1360,17 @@ class Order extends MyAppModel
         $mail->setVariables($vars);
         $mail->sendMail([$order['user_email']]);
         return true;
+    }
+
+    /**
+     * Set Reward Discount
+     * 
+     * @param float $reward
+     */
+    public function setRewards(int $point, float $value)
+    {
+        $this->rewardPoint = $point;
+        $this->rewardValue = $value;
     }
 
 }

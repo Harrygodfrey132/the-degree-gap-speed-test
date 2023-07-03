@@ -71,7 +71,7 @@
                 <tr>
                     <td><strong><?php echo Label::getLabel('LBL_PRICE'); ?>:</strong> <?php echo MyUtility::formatMoney($issue['ordles_amount']); ?></td>
                     <td><strong><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>:</strong> <?php echo MyUtility::formatMoney($order['order_net_amount']); ?></td>
-                    <td><strong><?php echo Label::getLabel('LBL_ORDER_DISCOUNT_TOTAL'); ?>:</strong> <?php echo  MyUtility::formatMoney($order['order_discount_value']); ?></td>
+                    <td><strong><?php echo Label::getLabel('LBL_ORDER_DISCOUNT_TOTAL'); ?>:</strong> <?php echo MyUtility::formatMoney($order['order_discount_value']); ?></td>
                     <td></td>
                 </tr>
                 <tr>
@@ -85,11 +85,13 @@
                     <td><strong><?php echo Label::getLabel('LBL_Learner_Join_Time'); ?>:</strong> <?php echo MyDate::formatDate($issue['ordles_student_starttime']); ?></td>
                     <td><strong><?php echo Label::getLabel('LBL_Learner_end_Time'); ?>:</strong> <?php echo MyDate::formatDate($issue['ordles_student_endtime']); ?></td>
                     <td><strong><?php echo Label::getLabel('LBL_ENDED_BY'); ?>:</strong>
-                        <?php if (!empty($issue['ordles_ended_by'])) {
-                            echo ($issue['ordles_ended_by'] == User::TEACHER)  ? $issue['teacher_full_name']: $issue['learner_full_name'];
+                        <?php
+                        if (!empty($issue['ordles_ended_by'])) {
+                            echo ($issue['ordles_ended_by'] == User::TEACHER) ? $issue['teacher_full_name'] : $issue['learner_full_name'];
                         } else {
-                            echo Label::getLabel('LBL_N/A');
-                        }; ?>
+                            echo Label::getLabel('LBL_NA');
+                        }
+                        ?>
                     </td>
                 </tr>
             </tbody>

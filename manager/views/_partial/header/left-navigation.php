@@ -47,67 +47,43 @@
 
             <?php
             if (
-                $isCourseEnabled && (
-                    $objPrivilege->canViewCourses(true) ||
+                    $isCourseEnabled && ($objPrivilege->canViewCourses(true) ||
                     $objPrivilege->canViewCategories(true) ||
                     $objPrivilege->canViewCourseRequests(true) ||
                     $objPrivilege->canViewCertificates(true) ||
                     $objPrivilege->canViewCourseRefundRequests(true) ||
                     $objPrivilege->canViewCourseLanguage(true) ||
                     $objPrivilege->canViewCourseReviews(true)
-                )
-            ) { ?>
+                    )
+            ) {
+                ?>
                 <li class="haschild">
                     <a href="javascript:void(0);"><?php echo Label::getLabel('LBL_MANAGE_COURSES'); ?></a>
                     <ul>
                         <?php if ($objPrivilege->canViewCourseLanguage(true)) { ?>
-                            <li>
-                                <a href="<?php echo MyUtility::makeUrl('CourseLanguages'); ?>"><?php echo Label::getLabel('LBL_COURSE_LANGUAGES'); ?></a>
-                            </li>
-                        <?php } ?>
-                        <?php if ($objPrivilege->canViewCategories(true)) { ?>
-                            <li>
-                                <a href="<?php echo MyUtility::makeUrl('Categories'); ?>"><?php echo Label::getLabel('LBL_CATEGORIES'); ?></a>
-                            </li>
-                        <?php } ?>
-                        <?php if ($objPrivilege->canViewCourses(true)) { ?>
-                            <li>
-                                <a href="<?php echo MyUtility::makeUrl('Courses'); ?>"><?php echo Label::getLabel('LBL_COURSES'); ?></a>
-                            </li>
-                        <?php } ?>
-                        <?php if ($objPrivilege->canViewCourseRequests(true)) { ?>
-                            <li>
-                                <a href="<?php echo MyUtility::makeUrl('CourseRequests'); ?>"><?php echo Label::getLabel('LBL_APPROVAL_REQUESTS'); ?></a>
-                            </li>
-                        <?php } ?>
-                        <?php if ($objPrivilege->canViewCertificates(true)) { ?>
-                            <li>
-                                <a href="<?php echo MyUtility::makeUrl('Certificates'); ?>"><?php echo Label::getLabel('LBL_CERTIFICATES'); ?></a>
-                            </li>
-                        <?php } ?>
-                        <?php if ($objPrivilege->canViewCourseReviews(true)) { ?>
-                            <li>
-                                <a href="<?php echo MyUtility::makeUrl('RatingReviews', 'index', [AppConstant::COURSE]); ?>"><?php echo Label::getLabel('LBL_COURSE_REVIEWS'); ?></a>
-                            </li>
-                        <?php } ?>
-                        <?php if ($objPrivilege->canViewCourseRefundRequests(true)) { ?>
-                            <li>
-                                <a href="<?php echo MyUtility::makeUrl('CourseRefundRequests'); ?>"><?php echo Label::getLabel('LBL_REFUND_REQUESTS'); ?></a>
-                            </li>
+                            <li><a href="<?php echo MyUtility::makeUrl('CourseLanguages'); ?>"><?php echo Label::getLabel('LBL_COURSE_LANGUAGES'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewCategories(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('Categories'); ?>"><?php echo Label::getLabel('LBL_CATEGORIES'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewCourses(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('Courses'); ?>"><?php echo Label::getLabel('LBL_COURSES'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewCourseRequests(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('CourseRequests'); ?>"><?php echo Label::getLabel('LBL_APPROVAL_REQUESTS'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewCertificates(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('Certificates'); ?>"><?php echo Label::getLabel('LBL_CERTIFICATES'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewCourseReviews(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('RatingReviews', 'index', [AppConstant::COURSE]); ?>"><?php echo Label::getLabel('LBL_COURSE_REVIEWS'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewCourseRefundRequests(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('CourseRefundRequests'); ?>"><?php echo Label::getLabel('LBL_REFUND_REQUESTS'); ?></a></li>
                         <?php } ?>
                     </ul>
                 </li>
-            <?php } ?>
-            <?php
+                <?php
+            }
             if (
-                $objPrivilege->canViewOrders(true) ||
-                $objPrivilege->canViewLessonsOrders(true) ||
-                $objPrivilege->canViewPackagesOrders(true) ||
-                $objPrivilege->canViewClassesOrders(true) ||
-                $objPrivilege->canViewWalletOrders(true) ||
-                $objPrivilege->canViewGiftcardOrders(true) ||
-                $objPrivilege->canViewSubscriptionOrders(true) ||
-                $objPrivilege->canViewCoursesOrders(true)
+                    $objPrivilege->canViewOrders(true) || $objPrivilege->canViewLessonsOrders(true) ||
+                    $objPrivilege->canViewPackagesOrders(true) || $objPrivilege->canViewClassesOrders(true) ||
+                    $objPrivilege->canViewWalletOrders(true) || $objPrivilege->canViewGiftcardOrders(true) ||
+                    $objPrivilege->canViewSubscriptionOrders(true) || $objPrivilege->canViewCoursesOrders(true)
             ) {
                 ?>
                 <li class="haschild"><a href="javascript:void(0);"><?php echo Label::getLabel('LBL_MANAGE_ORDERS'); ?></a>
@@ -120,8 +96,7 @@
                             <li><a href="<?php echo MyUtility::makeUrl('Subscriptions'); ?>"><?php echo Label::getLabel('LBL_SUBSCRIPTIONS_ORDERS'); ?></a></li>
                         <?php } if ($objPrivilege->canViewClassesOrders(true)) { ?>
                             <li><a href="<?php echo MyUtility::makeUrl('Classes'); ?>"><?php echo Label::getLabel('LBL_CLASSES_ORDERS'); ?></a></li>
-                        <?php }
-                        if ($isCourseEnabled && $objPrivilege->canViewCoursesOrders(true)) { ?>
+                        <?php } if ($isCourseEnabled && $objPrivilege->canViewCoursesOrders(true)) { ?>
                             <li><a href="<?php echo MyUtility::makeUrl('CourseOrders'); ?>"><?php echo Label::getLabel('LBL_COURSE_ORDERS'); ?></a></li>
                         <?php } if ($objPrivilege->canViewPackagesOrders(true)) { ?>
                             <li><a href="<?php echo MyUtility::makeUrl('Packages'); ?>"><?php echo Label::getLabel('LBL_PACKAGES_ORDERS'); ?></a></li>
@@ -167,10 +142,11 @@
             <!--CMS[-->
             <?php
             if (
-                    $objPrivilege->canViewSlides(true) || $objPrivilege->canViewContentPages(true) || $objPrivilege->canViewContentBlocks(true) ||
-                    $objPrivilege->canViewNavigationManagement(true) || $objPrivilege->canViewCountries(true) || $objPrivilege->canViewBibleContent(true) ||
-                    $objPrivilege->canViewTestimonial(true) || $objPrivilege->canViewLanguageLabel(true) || $objPrivilege->canViewFaqCategory(true) ||
-                    $objPrivilege->canViewFaq(true) || $objPrivilege->canViewEmailTemplates(true)
+                    $objPrivilege->canViewSlides(true) || $objPrivilege->canViewContentPages(true) ||
+                    $objPrivilege->canViewContentBlocks(true) || $objPrivilege->canViewNavigationManagement(true) ||
+                    $objPrivilege->canViewCountries(true) || $objPrivilege->canViewBibleContent(true) ||
+                    $objPrivilege->canViewTestimonial(true) || $objPrivilege->canViewLanguageLabel(true) ||
+                    $objPrivilege->canViewFaqCategory(true) || $objPrivilege->canViewFaq(true) || $objPrivilege->canViewEmailTemplates(true)
             ) {
                 ?>
                 <li class="haschild"><a href="javascript:void(0);"><?php echo Label::getLabel('LBL_MANAGE_CMS'); ?></a>
@@ -299,6 +275,10 @@
                             <li><a href="<?php echo MyUtility::makeUrl('SalesReport'); ?>"><?php echo Label::getLabel('LBL_SALES_REPORT'); ?></a></li>
                         <?php } if ($objPrivilege->canViewSettlementsReport(true)) { ?>
                             <li><a href="<?php echo MyUtility::makeUrl('Settlements'); ?>"><?php echo Label::getLabel('LBL_SETTLEMENTS'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewAdminEarningsReport(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('admin-earnings'); ?>"><?php echo Label::getLabel('LBL_ADMIN_EARNINGS'); ?></a></li>
+                        <?php } if ($objPrivilege->canViewExportHistory(true)) { ?>
+                            <li><a href="<?php echo MyUtility::makeUrl('Exports'); ?>"><?php echo Label::getLabel('LBL_Export_History'); ?></a></li>
                         <?php } ?>
                     </ul>
                 </li>
@@ -309,7 +289,7 @@
                 <li class="haschild">
                     <a href="javascript:void(0);"><?php echo Label::getLabel('LBL_Discussion_Forum'); ?></a>
                     <ul>
-                        <li><a href="<?php echo MyUtility::makeUrl('Forum'); ?>"><?php echo Label::getLabel('LBL_Questions'); ?></a></li>
+                        <li><a href="<?php echo MyUtility::makeUrl('Forum'); ?>"><?php echo Label::getLabel('LBL_All_Questions'); ?></a></li>
                         <li><a href="<?php echo MyUtility::makeUrl('ForumReportedQuestions'); ?>"><?php echo Label::getLabel('LBL_Reported_Questions'); ?></a></li>
                         <li><a href="<?php echo MyUtility::makeUrl('ForumTags'); ?>"><?php echo Label::getLabel('LBL_Forum_Tags'); ?></a></li>
                         <li><a href="<?php echo MyUtility::makeUrl('ForumTagRequests'); ?>"><?php echo Label::getLabel('LBL_Requested_Tags'); ?></a></li>

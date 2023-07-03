@@ -5,12 +5,14 @@ $tooltips = [
     'slstat_total_sales' => Label::getLabel('ASR_GROSS_SALES_TOOLTIP'),
     'slstat_discount' => Label::getLabel('ASR_DISCOUNT_TOOLTIP'),
     'slstat_net_sales' => Label::getLabel('ASR_NET_SALES_TOOLTIP'),
+    'slstat_credit_discount' => Label::getLabel('ASR_CREDIT_DISCOUNT_TOOLTIP'),
 ];
 $columnArr = [
     'srno' => Label::getLabel('LBL_SRNO'),
     'slstat_date' => Label::getLabel('LBL_DATE'),
     'slstat_total_sales' => Label::getLabel('LBL_GROSS_SALES'),
     'slstat_discount' => Label::getLabel('LBL_DISCOUNT'),
+    'slstat_credit_discount' => Label::getLabel('LBL_REWARDS'),
     'slstat_net_sales' => Label::getLabel('LBL_NET_SALES'),
 ];
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
@@ -35,6 +37,7 @@ foreach ($records as $row) {
             case 'slstat_total_sales':
             case 'slstat_net_sales':
             case 'slstat_discount':
+            case 'slstat_credit_discount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             default:
@@ -48,6 +51,6 @@ if (empty($records)) {
 }
 echo $tbl->getHtml();
 $postedData['page'] = $page;
-echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmSaleReportPaging']);
+echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => $pageCount, 'recordCount' => $recordCount, 'page' => $page];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

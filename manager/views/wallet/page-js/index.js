@@ -1,10 +1,10 @@
 /* global fcom, currentPage */
 $(document).ready(function () {
-    search(document.frmWalletSearch);
+    search(document.srchForm);
 });
 (function () {
     goToSearchPage = function (pageno) {
-        var frm = document.frmWalletSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
@@ -15,10 +15,10 @@ $(document).ready(function () {
         });
     };
     reloadOrderList = function () {
-        search(document.frmWalletSearchPaging);
+        search(document.srchFormPaging);
     };
     clearSearch = function () {
-        document.frmWalletSearch.reset();
-        search(document.frmWalletSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
 })();

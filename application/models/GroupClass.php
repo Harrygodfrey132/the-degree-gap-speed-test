@@ -132,6 +132,14 @@ class GroupClass extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        if ($recordId == 0) {
+            $thread = new Thread(0);
+            if (!$thread->setupGroup($this->userId, $this->getMainTableRecordId())) {
+                $db->rollbackTransaction();
+                $this->error = $thread->getError();
+                return false;
+            }
+        }
         if (!empty($data['grpcls_banner']['name'])) {
             $file = new Afile(Afile::TYPE_GROUP_CLASS_BANNER);
             $classId = $this->getMainTableRecordId();
@@ -319,7 +327,7 @@ class GroupClass extends MyAppModel
     {
         $time = date('Y-m-d H:i:s');
         $query = " UPDATE " . OrderClass::DB_TBL . " SET ordcls_ended_by = '" . User::TEACHER . "', "
-        . " ordcls_updated = '" . $time . "', ordcls_status = '" . OrderClass::COMPLETED . "' WHERE
+                . " ordcls_updated = '" . $time . "', ordcls_status = '" . OrderClass::COMPLETED . "' WHERE
                     ordcls_status = " . OrderClass::SCHEDULED . " AND ordcls_grpcls_id = " . $this->mainTableRecordId . ";";
         if (!FatApp::getDb()->query($query)) {
             $this->error = FatApp::getDb()->getError();

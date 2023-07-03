@@ -24,33 +24,33 @@ $submitField->addFieldTagAttribute('class', 'btn btn--primary btn--large btn--bl
                             <?php echo $amount->getCaption(); ?>
                             <?php if ($amount->requirement->isRequired()) { ?>
                                 <span class="spn_must_field">*</span>
-                            <?php  } ?>
+                            <?php } ?>
                         </label>
                         <?php echo $amount->getHTML(); ?>
                     </div>
-                   
+
                     <div class="field-set">
                         <label class="field_label margin-bottom-2">
                             <?php echo $receiverName->getCaption(); ?>
                             <?php if ($receiverName->requirement->isRequired()) { ?>
                                 <span class="spn_must_field">*</span>
-                            <?php  } ?>
+                            <?php } ?>
                         </label>
                         <?php echo $receiverName->getHTML(); ?>
                     </div>
-                    
+
                     <div class="field-set">
                         <label class="field_label margin-bottom-2">
                             <?php echo $receiverEmail->getCaption(); ?>
                             <?php if ($receiverEmail->requirement->isRequired()) { ?>
                                 <span class="spn_must_field">*</span>
-                            <?php  } ?>
+                            <?php } ?>
                         </label>
                         <?php echo $receiverEmail->getHTML(); ?>
                     </div>
-                    
+
                 </div>
-                <div class="col-md-5 col-xl-5">
+                <div class="col-md-6 col-xl-6">
                     <div class="selection-title">
                         <label class="field_label margin-bottom-2"><?php echo Label::getLabel('LBL_PAYMENT_METHOD'); ?> <span class="spn_must_field">*</span></label>
                     </div>

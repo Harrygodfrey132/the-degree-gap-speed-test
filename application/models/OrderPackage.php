@@ -88,7 +88,7 @@ class OrderPackage extends MyAppModel
         $srch = new SearchBase(static::DB_TBL, 'ordpkg');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordpkg.ordpkg_order_id', 'orders');
         $srch->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'couhis.couhis_order_id = orders.order_id', 'couhis');
-        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id']);
+        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'order_user_id', 'order_reward_value']);
         $srch->addCondition('orders.order_status', '=', Order::STATUS_INPROCESS);
         $srch->addCondition('orders.order_payment_status', '=', Order::UNPAID);
         $srch->addCondition('ordpkg.ordpkg_package_id', '=', $packageId);
@@ -112,7 +112,7 @@ class OrderPackage extends MyAppModel
         $srch->addMultipleFields([
             'grpcls.grpcls_id', 'order_id', 'order_user_id', 'ordpkg_package_id',
             'grpcls_start_datetime', 'grpcls_booked_seats', 'ordcls_amount', 'order_net_amount',
-            'ordcls_discount', 'grpcls.grpcls_title as package_name',
+            'ordcls_discount', 'ordcls_reward_discount', 'grpcls.grpcls_title as package_name',
             'teacher.user_id as teacher_id',
             'teacher.user_first_name as teacher_first_name',
             'teacher.user_last_name as teacher_last_name',
@@ -172,7 +172,7 @@ class OrderPackage extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
-        $singleClsRefundAmt = $package['ordcls_amount'] - $package['ordcls_discount'];
+        $singleClsRefundAmt = $package['ordcls_amount'] - $package['ordcls_discount'] - $package['ordcls_reward_discount'];
         $totalRefundAmt = $singleClsRefundAmt * count($orderClses);
         $totalRefundAmt = min($totalRefundAmt, $package['order_net_amount']);
         $record = new TableRecord(OrderClass::DB_TBL);
@@ -207,6 +207,14 @@ class OrderPackage extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
+            $thread = new Thread(0);
+            if ($thread->groupThreadExist($value['grpcls_id'])) {
+                if (!$thread->deleteThreadUser($this->userId)) {
+                    $this->error = $thread->getError();
+                    $db->rollbackTransaction();
+                    return false;
+                }
+            }
         }
         $db->commitTransaction();
         $googleCalendar = new GoogleCalendarEvent($this->userId, $packageId, AppConstant::GCLASS);
@@ -238,7 +246,7 @@ class OrderPackage extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $bookedPackages = array_column($records, 'grpcls_id', 'grpcls_id');       
+        $bookedPackages = array_column($records, 'grpcls_id', 'grpcls_id');
         return $bookedPackages;
     }
 
@@ -290,7 +298,7 @@ class OrderPackage extends MyAppModel
         $srch = new SearchBase(static::DB_TBL, 'ordpkg');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordpkg.ordpkg_order_id', 'orders');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
-        $srch->addMultipleFields(['user_first_name', 'user_last_name', 'user_email', 'user_gender']);
+        $srch->addMultipleFields(['user_first_name', 'user_last_name', 'user_email', 'user_gender', 'learner.user_id']);
         $srch->addCondition('ordpkg.ordpkg_package_id', '=', $packageId);
         $srch->addCondition('ordpkg.ordpkg_status', '!=', static::CANCELLED);
         $srch->addCondition('orders.order_status', '=', Order::STATUS_COMPLETED);

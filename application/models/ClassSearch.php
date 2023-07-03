@@ -181,7 +181,7 @@ class ClassSearch extends YocoachSearch
             $row['canCancelTill'] = strtotime(' - ' . $durtaion . ' hours', $row['grpcls_starttime_unix']);
             $row['repiss_id'] = $classIssues[$recordId] ?? 0;
             $status = ($this->userType == User::TEACHER) ? $row['grpcls_status'] : $row['ordcls_status'];
-            $row['statusText'] = $statuses[$status] ?? Label::getLabel('LBL_N/A');
+            $row['statusText'] = $statuses[$status] ?? Label::getLabel('LBL_NA');
             $row['class_time_info'] = '';
             if ($row['grpcls_currenttime_unix'] > $row['grpcls_endtime_unix']) {
                 $row['class_time_info'] = $passedLabel;
@@ -198,6 +198,7 @@ class ClassSearch extends YocoachSearch
             $row['canPlaback'] = $this->canPlayback($row);
             $row['canEdit'] = $this->canEdit($row);
             $row['showTimer'] = $this->showStartTimer($row);
+            $row['canMessage'] = $this->canMessage($row);
             if ($single) {
                 $row['canEnd'] = $this->canEnd($row);
                 $row['grpcls_endtime_remaining_unix'] = $row['grpcls_endtime_unix'] - $currentTimeUnix;
@@ -255,6 +256,23 @@ class ClassSearch extends YocoachSearch
         return ($this->userType == User::LEARNER &&
                 OrderClass::COMPLETED == $class['ordcls_status'] &&
                 $class['ordcls_reviewed'] == AppConstant::NO && FatApp::getConfig('CONF_ALLOW_REVIEWS'));
+    }
+
+    /**
+     * Can Message
+     * 
+     * @param array $class
+     * @return bool
+     */
+    private function canMessage(array $class): bool
+    {
+        if (
+                !(new Thread(0))->groupThreadExist($class['grpcls_id']) ||
+                ($this->userType == User::LEARNER && ($class['ordcls_status'] == OrderClass::CANCELLED))
+        ) {
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -433,9 +451,10 @@ class ClassSearch extends YocoachSearch
      * Get Search Form
      * 
      * @param int $usertype
+     * @param bool $calendarView
      * @return Form
      */
-    public static function getSearchForm(int $usertype, $forCalendarView = false): Form
+    public static function getSearchForm(int $usertype, bool $calendarView = false): Form
     {
         $frm = new Form('frmClassSearch');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
@@ -452,7 +471,7 @@ class ClassSearch extends YocoachSearch
             $status = ['-1' => Label::getLabel('LBL_ALL_CLASSSES')] + OrderClass::getStatuses();
             $frm->addRadioButtons(Label::getLabel('LBL_STATUS'), 'ordcls_status', $status, GroupClass::SCHEDULED);
         }
-        if ($forCalendarView) {
+        if ($calendarView) {
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');
         }
@@ -503,6 +522,7 @@ class ClassSearch extends YocoachSearch
             'ordcls.ordcls_commission' => 'ordcls_commission',
             'ordcls.ordcls_amount' => 'ordcls_amount',
             'ordcls.ordcls_discount' => 'ordcls_discount',
+            'ordcls.ordcls_reward_discount' => 'ordcls_reward_discount',
             'ordcls.ordcls_refund' => 'ordcls_refund',
             'ordcls.ordcls_status' => 'ordcls_status',
             'ordcls.ordcls_updated' => 'ordcls_updated',

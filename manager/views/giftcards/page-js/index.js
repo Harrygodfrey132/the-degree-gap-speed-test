@@ -1,11 +1,11 @@
 /* global fcom */
 
 $(document).ready(function () {
-    searchGiftcards(document.frmGiftcardSearch);
+    searchGiftcards(document.srchForm);
 });
 (function () {
     goToSearchPage = function (pageno) {
-        var frm = document.frmGiftcardSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         searchGiftcards(frm);
     }
@@ -21,10 +21,10 @@ $(document).ready(function () {
         });
     };
     reloadOrderList = function () {
-        searchGiftcards(document.frmGiftcardSearchPaging);
+        searchGiftcards(document.srchFormPaging);
     };
     clearSearch = function () {
-        document.frmGiftcardSearch.reset();
-        searchGiftcards(document.frmGiftcardSearch);
+        document.srchForm.reset();
+        searchGiftcards(document.srchForm);
     };
 })();

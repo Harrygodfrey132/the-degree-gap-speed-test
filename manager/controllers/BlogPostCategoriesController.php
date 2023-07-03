@@ -61,6 +61,9 @@ class BlogPostCategoriesController extends AdminBaseController
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addMultipleFields(["bpcategory_name"]);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $pageCount = $srch->pages();
         $this->set("arr_listing", $records);
@@ -371,7 +374,7 @@ class BlogPostCategoriesController extends AdminBaseController
      */
     private function getSearchForm()
     {
-        $frm = new Form('frmSearch', ['id' => 'frmSearch']);
+        $frm = new Form('srchForm', ['id' => 'srchForm']);
         $frm->addHiddenField('', 'bpcategory_parent', 0, ['id' => 'bpcategory_parent']);
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['class' => 'search-input']);
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));

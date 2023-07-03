@@ -1,12 +1,12 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.srchFrmftagreq);
+    search(document.srchForm);
 });
 (function () {
     var dv = '#listing';
     goToSearchPage = function (page)
     {
-        var frm = document.frmftagreqPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(page);
         search(frm);
     }
@@ -18,8 +18,8 @@ $(document).ready(function () {
     };
     clearSearch = function ()
     {
-        document.srchFrmftagreq.reset();
-        search(document.srchFrmftagreq);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
 
     getStatusChangeForm = function (id)
@@ -46,9 +46,8 @@ $(document).ready(function () {
         }
 
         fcom.updateWithAjax(fcom.makeUrl('ForumTagRequests', 'changeStatus'), fcom.frmData(form), function (response) {
-            console.log(response);
             if ('1' == response.status) {
-                search(document.frmftagreqPaging);
+                search(document.srchFormPaging);
             }
             $.facebox.close();
         });

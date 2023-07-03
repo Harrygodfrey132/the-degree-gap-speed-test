@@ -73,7 +73,7 @@ foreach ($arrListing as $sn => $row) {
                         $innerLiDelete = $innerUl->appendElement("li");
                         $innerLiDelete->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DELETE'), "onclick" => "deleteRecord(" . $row['ftag_id'] . ")"], Label::getLabel('LBL_DELETE'), true);
                     } elseif (1 == $row['ftag_deleted']) {
-                        $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Restore_Forum_Tag'), "onclick" => "restoreTag(" . $row['ftag_id'] . ")"], Label::getLabel('LBL_Restore_Forum_Tag'), true);
+                        $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Restore_Forum_Tag'), "onclick" => "restoreTag(" . $row['ftag_id'] . ")"], Label::getLabel('LBL_Restore_Tag'), true);
                     }
                 }
                 break;
@@ -87,6 +87,6 @@ if (count($arrListing) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arrFlds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmLessonSearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => ceil($recordCount / $post['pagesize']), 'pageSize' => $post['pagesize'], 'page' => $post['pageno'], 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

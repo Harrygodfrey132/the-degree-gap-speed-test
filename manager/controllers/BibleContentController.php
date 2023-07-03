@@ -59,8 +59,9 @@ class BibleContentController extends AdminBaseController
         $searchForm = $this->getSearchForm();
         $data = FatApp::getPostedData();
         $post = $searchForm->getFormDataFromArray($data);
-        $srch = new SearchBase(BibleContent::DB_TBL);
-        $srch->joinTable(BibleContent::DB_TBL_LANG, 'LEFT JOIN', 'biblecontent_id = biblecontentlang_biblecontent_id AND biblecontentlang_lang_id=' . $this->siteLangId);
+        $srch = new SearchBased(BibleContent::DB_TBL);
+        $srch->joinTable(BibleContent::DB_TBL_LANG, 'LEFT JOIN', 'biblecontent_id = '
+        . ' biblecontentlang_biblecontent_id AND biblecontentlang_lang_id=' . $this->siteLangId);
         if (!empty($post['keyword'])) {
             $srch->addCondition('biblecontent_title', 'like', '%' . $post['keyword'] . '%');
         }
@@ -72,6 +73,9 @@ class BibleContentController extends AdminBaseController
         $srch->doNotLimitRecords();
         $srch->addOrder('biblecontent_active', 'DESC');
         $srch->addOrder('biblecontent_order', 'ASC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('postedData', $post);
         $this->set("arr_listing", $records);
@@ -259,7 +263,7 @@ class BibleContentController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmPagesSearch');
+        $frm = new Form('srchForm');
         $f1 = $frm->addTextBox('Content Heading', 'keyword', '');
         $frm->addSelectBox('Status', 'biblecontent_active', AppConstant::getActiveArr(), '', []);
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', 'Search');

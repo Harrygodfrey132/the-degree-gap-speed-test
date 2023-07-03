@@ -1,16 +1,16 @@
 /* global fcom */
 $(document).ready(function () {
-    search(document.frmSubsSearch);
+    search(document.srchForm);
 });
 (function () {
     var dv = '#listing';
     goToSearchPage = function (pageno) {
-        var frm = document.frmSubsSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
     reloadList = function () {
-        search(document.frmSubsSearchPaging);
+        search(document.srchFormPaging);
     };
     search = function (form) {
         fcom.ajax(fcom.makeUrl('Subscriptions', 'search'), fcom.frmData(form), function (res) {
@@ -23,8 +23,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSubsSearch.reset();
+        document.srchForm.reset();
         $("input[name='ordles_tlang_id']").val('');
-        search(document.frmSubsSearch);
+        search(document.srchForm);
     };
 })();

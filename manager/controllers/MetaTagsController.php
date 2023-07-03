@@ -72,6 +72,9 @@ class MetaTagsController extends AdminBaseController
         $metaSrch->addMultipleFields($this->getDbColumns($metaType));
         $metaSrch->setPageNumber($page);
         $metaSrch->setPageSize($pagesize);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $metaSrch];
+        }
         $records = FatApp::getDb()->fetchAll($metaSrch->getResultSet());
         $this->set("meta_record_id", $this->getMetaRecordcolumn($metaType));
         $this->set("columnsArr", $this->getColumns($metaType));
@@ -360,7 +363,7 @@ class MetaTagsController extends AdminBaseController
      */
     private function getSearchForm(int $metaType): Form
     {
-        $frm = new Form('frmSearch');
+        $frm = new Form('srchForm');
         $frm->addHiddenField(Label::getLabel('LBL_Type'), 'metaType', $metaType);
         switch ($metaType) {
             case MetaTag::META_GROUP_DEFAULT:

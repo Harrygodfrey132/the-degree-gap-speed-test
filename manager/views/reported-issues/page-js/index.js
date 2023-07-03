@@ -1,7 +1,7 @@
 /* global fcom */
 
 $(document).ready(function () {
-    search(document.frmSearch);
+    search(document.srchForm);
     $(document).on('click', function () {
         $('.autoSuggest').empty();
     });
@@ -52,7 +52,7 @@ $(document).ready(function () {
 });
 (function () {
     goToSearchPage = function (page) {
-        var frm = document.frmUserSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         search(frm);
     };
@@ -62,14 +62,14 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        if (document.frmSearch.teacher_id) {
-            document.frmSearch.teacher_id.value = '';
+        document.srchForm.reset();
+        if (document.srchForm.teacher_id) {
+            document.srchForm.teacher_id.value = '';
         }
-        if (document.frmSearch.learner_id) {
-            document.frmSearch.learner_id.value = '';
+        if (document.srchForm.learner_id) {
+            document.srchForm.learner_id.value = '';
         }
-        search(document.frmSearch);
+        search(document.srchForm);
     };
     view = function (issueId) {
         fcom.ajax(fcom.makeUrl('ReportedIssues', 'view', [issueId]), '', function (t) {
@@ -87,7 +87,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('ReportedIssues', 'setupAction'), fcom.frmData(frm), function (res) {
             $.facebox.close();
-            search(document.frmUserSearchPaging);
+            search(document.srchFormPaging);
         });
     };
 })();

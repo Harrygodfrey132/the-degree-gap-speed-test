@@ -56,7 +56,7 @@ if (count($arrListing)) {
                     </div>
                 </div>
                 <div class="article__right">
-                    <div class="article-content margin-bottom-0">
+                    <div class="article-content">
                         <h4 class="article-title margin-bottom-2 bold-700"><a href="<?php echo MyUtility::makeUrl('Forum', 'View', [$data['fque_slug']], CONF_WEBROOT_FRONT_URL); ?>" class="snakeline-hover"><?php echo $data['fque_title']; ?></a></h4>
                         <div class="article-shortdesc margin-top-4 margin-bottom-5">
                             <div class="article-more">

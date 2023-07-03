@@ -130,7 +130,7 @@
                                     if (!empty($issue['ordles_ended_by'])) {
                                         echo ($issue['ordles_ended_by'] == User::TEACHER)  ? $issue['teacher_full_name'] : $issue['learner_full_name'];
                                     } else {
-                                        echo Label::getLabel('LBL_N/A');
+                                        echo Label::getLabel('LBL_NA');
                                     }; ?>
                                 </div>
                             </div>
@@ -159,7 +159,7 @@
                                     if (!empty($issue['ordles_ended_by'])) {
                                         echo ($issue['ordles_ended_by'] == User::TEACHER)  ? $issue['teacher_full_name'] : $issue['learner_full_name'];
                                     } else {
-                                        echo Label::getLabel('LBL_N/A');
+                                        echo Label::getLabel('LBL_NA');
                                     }; ?>
                                 </div>
                             </div>

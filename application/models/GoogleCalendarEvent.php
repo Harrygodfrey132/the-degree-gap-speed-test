@@ -39,7 +39,8 @@ class GoogleCalendarEvent extends MyAppModel
      */
     public function addLessonEvent(array $lesson): bool
     {
-        $title = str_replace(['{teachlang}', '{duration}'], [$lesson['tlang_name'], $lesson['ordles_duration']], Label::getLabel('LBL_{teachlang},_{duration}_MINUTES_OF_LESSON', $lesson['lang_id']));
+        $title = str_replace(['{teachlang}', '{duration}'], [$lesson['tlang_name'], $lesson['ordles_duration']],
+                Label::getLabel('LBL_{teachlang},_{duration}_MINUTES_OF_LESSON', $lesson['lang_id']));
         $data = [
             'google_token' => $lesson['google_token'],
             'summary' => $title,
@@ -294,10 +295,15 @@ class GoogleCalendarEvent extends MyAppModel
             'sendUpdates' => 'all',
             'reminders' => [
                 'useDefault' => false,
-                'overrides' => [['method' => 'email', 'minutes' => 1440], ['method' => 'email', 'minutes' => 30], ['method' => 'email', 'minutes' => 10]],
+                'overrides' => [
+                    ['method' => 'email', 'minutes' => 1440],
+                    ['method' => 'email', 'minutes' => 30],
+                    ['method' => 'email', 'minutes' => 10]
+                ],
             ],
             'source' => ['title' => $data['title'], 'url' => $data['url']],
         ];
         return $eventData;
     }
+
 }

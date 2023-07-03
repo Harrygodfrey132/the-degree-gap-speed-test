@@ -1,3 +1,5 @@
+/* global fcom */
+
 $(document).ready(function () {
     search();
 });

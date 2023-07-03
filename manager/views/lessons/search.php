@@ -9,6 +9,7 @@ $arr_flds = [
     'ordles_tlang_name' => Label::getLabel('LBL_LANGUAGE'),
     'ordles_amount' => Label::getLabel('LBL_TOTAL'),
     'ordles_discount' => Label::getLabel('LBL_DISCOUNT'),
+    'ordles_reward_discount' => Label::getLabel('LBL_REWARDS'),
     'ordles_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
@@ -45,6 +46,7 @@ foreach ($orders as $row) {
                 break;
             case 'ordles_amount':
             case 'ordles_discount':
+            case 'ordles_reward_discount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'ordles_net_amount':
@@ -55,7 +57,7 @@ foreach ($orders as $row) {
                 $td->appendElement('plaintext', [], Order::getPaymentArr($row[$key]), true);
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);
@@ -73,6 +75,6 @@ if (count($orders) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_No_Records_Found'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmLessonSearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => ceil($recordCount / $post['pagesize']), 'pageSize' => $post['pagesize'], 'page' => $post['pageno'], 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

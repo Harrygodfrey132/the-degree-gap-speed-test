@@ -75,7 +75,7 @@ class EmailTemplates extends FatModel
         if ($langId < 1) {
             $langId = MyUtility::getSiteLangId();
         }
-        $srch = new SearchBase(static::DB_TBL);
+        $srch = new SearchBased(static::DB_TBL);
         $srch->addMultipleFields(['etpl_code', 'etpl_lang_id', 'etpl_name', 'etpl_subject', 'etpl_body', 'etpl_vars', 'etpl_status']);
         $srch->addCondition('etpl_lang_id', '=', $langId);
         $srch->addOrder('etpl_name', 'ASC');

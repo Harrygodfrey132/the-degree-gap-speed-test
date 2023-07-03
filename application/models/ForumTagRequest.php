@@ -129,13 +129,14 @@ class ForumTagRequest extends MyAppModel
         return true;
     }
 
-    public static function getStatusArray(): array
+    public static function getStatusArray(int $key = null)
     {
-        return [
+        $arr = [
             static::STATUS_PENDING => Label::getLabel('LBL_Pending'),
             static::STATUS_APPROVED => Label::getLabel('LBL_Approved'),
             static::STATUS_REJECTED => Label::getLabel('LBL_Rejected'),
         ];
+        return AppConstant::returArrValue($arr, $key);
     }
 
     public static function getAllowedStatusArray(): array

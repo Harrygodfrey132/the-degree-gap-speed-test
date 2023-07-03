@@ -60,6 +60,17 @@ class ConfigurationsController extends AdminBaseController
             }
             $this->sets(['iconData' => (new Afile(Afile::TYPE_PWA_APP_ICON))->getFile()]);
         }
+        if ($frmType == Configurations::FORM_REFERRAL_SETTINGS) {
+            $record = [
+                'CONF_ENABLE_REFERRAL_REWARDS' => $record['CONF_ENABLE_REFERRAL_REWARDS'],
+                'CONF_REWARD_POINT_MULTIPLIER' => $record['CONF_REWARD_POINT_MULTIPLIER'],
+                'CONF_REWARD_POINT_MINIMUM_USE' => $record['CONF_REWARD_POINT_MINIMUM_USE'],
+                'CONF_REFERRER_REGISTER_REWARDS' => $record['CONF_REFERRER_REGISTER_REWARDS'],
+                'CONF_REFERENT_REGISTER_REWARDS' => $record['CONF_REFERENT_REGISTER_REWARDS'],
+                'CONF_REFERRER_PURCHASE_REWARDS' => $record['CONF_REFERRER_PURCHASE_REWARDS'],
+                'CONF_REFERENT_PURCHASE_REWARDS' => $record['CONF_REFERENT_PURCHASE_REWARDS'],
+            ];
+        }
         $frm = $this->getForm($frmType);
         $frm->fill($record);
         if ($frmType == Configurations::FORM_THIRD_PARTY_APIS) {
@@ -173,12 +184,6 @@ class ConfigurationsController extends AdminBaseController
         }
 
         $record = new Configurations();
-        /* if ($frmType == Configurations::FORM_COMMON_SETTINGS) {
-          if ($post['CONF_ENABLE_COURSES'] == AppConstant::NO && !$record->checkCourses()) {
-          FatUtility::dieJsonError($record->getError());
-          }
-          } */
-
         if ($frmType == Configurations::FORM_PWA_SETTINGS) {
             if (!empty($_FILES['icon']['name'])) {
                 $file = new Afile(Afile::TYPE_PWA_APP_ICON);
@@ -192,6 +197,17 @@ class ConfigurationsController extends AdminBaseController
             if ($post['CONF_EMAIL_VERIFICATION_REGISTRATION'] || $post['CONF_ADMIN_APPROVAL_REGISTRATION']) {
                 $post['CONF_AUTO_LOGIN_REGISTRATION'] = 0;
             }
+        }
+        if ($frmType == Configurations::FORM_REFERRAL_SETTINGS) {
+            $post = [
+                'CONF_ENABLE_REFERRAL_REWARDS' => $post['CONF_ENABLE_REFERRAL_REWARDS'],
+                'CONF_REWARD_POINT_MULTIPLIER' => $post['CONF_REWARD_POINT_MULTIPLIER'],
+                'CONF_REWARD_POINT_MINIMUM_USE' => $post['CONF_REWARD_POINT_MINIMUM_USE'],
+                'CONF_REFERRER_REGISTER_REWARDS' => $post['CONF_REFERRER_REGISTER_REWARDS'],
+                'CONF_REFERENT_REGISTER_REWARDS' => $post['CONF_REFERENT_REGISTER_REWARDS'],
+                'CONF_REFERRER_PURCHASE_REWARDS' => $post['CONF_REFERRER_PURCHASE_REWARDS'],
+                'CONF_REFERENT_PURCHASE_REWARDS' => $post['CONF_REFERENT_PURCHASE_REWARDS'],
+            ];
         }
         $msg = '';
         if (
@@ -537,7 +553,8 @@ class ConfigurationsController extends AdminBaseController
                 $frm->addHtml('', 'Analytics', '<h3>' . Label::getLabel("LBL_MICROSOFT_TEXT_TRANSLATOR") . '</h3>');
                 $fld = $frm->addTextBox(Label::getLabel("LBL_SUBSCRIPTION_KEY"), 'CONF_MICROSOFT_TRANSLATOR_SUBSCRIPTION_KEY');
                 $frm->addHtml('', 'Analytics', '<h3>' . Label::getLabel("LBL_Google_Analytics") . '</h3>');
-                $fld = $frm->addTextBox(Label::getLabel("LBL_GOOGLE_ANALYTICS_TABLE_ID"), 'CONF_ANALYTICS_TABLE_ID');
+                $frm->addTextBox(Label::getLabel("LBL_GOOGLE_ANALYTICS_PROPERTY_ID"), 'CONF_ANALYTICS_TABLE_ID');
+                $frm->addTextarea(Label::getLabel('LBL_GOOGLE_ANALYTICS_CLIENT_JSON'), 'CONF_GOOGLE_ANALYTICS_CLIENT_JSON');
                 $frm->addHtml('', 'Analytics', '<h3>' . Label::getLabel("LBL_Google_Recaptcha") . '</h3>');
                 $fld = $frm->addTextBox(Label::getLabel("LBL_Site_Key"), 'CONF_RECAPTCHA_SITEKEY');
                 $fld = $frm->addTextBox(Label::getLabel("LBL_Secret_Key"), 'CONF_RECAPTCHA_SECRETKEY');
@@ -688,6 +705,26 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addSelectBox(Label::getLabel('LBL_Display'), 'pwa_settings[display]', static::getPwaDisplaySize(), '', [], '');
                 $fld->requirements()->setRequired();
                 $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_PWA_Display') . '</small>';
+                break;
+            case Configurations::FORM_REFERRAL_SETTINGS:
+                $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REFERRAL_SETTINGS') . '</h3>');
+                $frm->addCheckBox(Label::getLabel('CONF_ENABLE_REFERRAL_REWARDS'), 'CONF_ENABLE_REFERRAL_REWARDS', 1, [], false, 0);
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REWARD_POINT_MULTIPLIER"), 'CONF_REWARD_POINT_MULTIPLIER');
+                $fld->requirements()->setRange(1, 1000);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_Rate_Of_Converstion_1_Currency_Unit_=_X_No_Of_Reward_Points') . '</small>';
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REWARD_POINT_MINIMUM_USE"), 'CONF_REWARD_POINT_MINIMUM_USE');
+                $fld->requirements()->setRange(1, 10000);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_MINIMUM_REWARD_POINT_USE_LIMIT') . '</small>';
+                $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_REGISTRATION:') . '</h3>');
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_REGISTER_REWARDS"), 'CONF_REFERRER_REGISTER_REWARDS');
+                $fld->requirements()->setRange(1, 1000);
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERENT_REGISTER_REWARDS"), 'CONF_REFERENT_REGISTER_REWARDS');
+                $fld->requirements()->setRange(1, 1000);
+                $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_FIRST_PURCHASE:') . '</h3>');
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_PURCHASE_REWARDS"), 'CONF_REFERRER_PURCHASE_REWARDS');
+                $fld->requirements()->setRange(1, 1000);
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERENT_PURCHASE_REWARDS"), 'CONF_REFERENT_PURCHASE_REWARDS');
+                $fld->requirements()->setRange(1, 1000);
                 break;
         }
         $frm->addHiddenField('', 'form_type', $type);

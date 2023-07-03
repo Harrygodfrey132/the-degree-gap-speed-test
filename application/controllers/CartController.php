@@ -282,6 +282,23 @@ class CartController extends LoggedUserController
     }
 
     /**
+     * Apply Reward Points
+     */
+    public function applyRewards()
+    {
+        $orderType = FatApp::getPostedData('order_type', FatUtility::VAR_INT, 0);
+        $status = FatApp::getPostedData('apply_reward', FatUtility::VAR_INT, 0);
+        if (empty($orderType)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $cart = new Cart($this->siteUserId, $this->siteLangId);
+        if (!$cart->applyReward($status)) {
+            MyUtility::dieJsonError($cart->getError());
+        }
+        $this->paymentSummary($orderType);
+    }
+
+    /**
      * Render Payment Summary
      * 
      * @param $orderType
@@ -300,28 +317,36 @@ class CartController extends LoggedUserController
             MyUtility::dieJsonError($cart->getError());
         }
         $couponCode = $cart->getCoupon()['coupon_code'] ?? '';
-        $checkoutFormData = ['order_type' => $orderType, 'coupon_code' => $couponCode];
+        $checkoutFormData = [
+            'order_type' => $orderType,
+            'coupon_code' => $couponCode,
+            'apply_reward' => $cart->appliedReward()
+        ];
         $pmethodId = FatApp::getPostedData('order_pmethod_id', FatUtility::VAR_STRING, '');
-        if (!empty($pmethodId)) {
+        if (!empty($pmethodId) && $cart->getNetAmount() > 0) {
             $checkoutFormData['order_pmethod_id'] = $pmethodId;
         }
         $checkoutForm = $cart->getCheckoutForm();
         $checkoutForm->fill($checkoutFormData);
         $coupon = new Coupon(0, $this->siteLangId);
         $this->sets([
+            'orderType' => $orderType,
             'addAndPay' => $addAndPay,
             'cartItems' => $cartItems,
             'checkoutForm' => $checkoutForm,
             'cartTotal' => $cart->getTotal(),
             'cartDiscount' => $cart->getDiscount(),
+            'cartNetAmount' => $cart->getNetAmount(),
             'appliedCoupon' => $cart->getCoupon(),
+            'appliedReward' => $cart->appliedReward(),
+            'rewardDiscount' => $cart->getRewardDiscount(),
             'availableCoupons' => $coupon->getCouponList(),
             'currencyData' => MyUtility::getSystemCurrency(),
             'walletBalance' => User::getWalletBalance($this->siteUserId),
+            'rewardBalance' => User::getRewardBalance($this->siteUserId),
             'walletPayId' => PaymentMethod::getByCode(WalletPay::KEY)['pmethod_id'],
             'stepCompleted' => [1, 2, 3],
             'stepProcessing' => [4],
-            'orderType' => $orderType,
         ]);
         $this->_template->render(false, false, 'cart/payment-summary.php');
     }
@@ -347,12 +372,13 @@ class CartController extends LoggedUserController
         if (!$order->addItems($post['order_type'], $cart->getItems())) {
             MyUtility::dieJsonError($order->getError());
         }
+        $order->setRewards(...$cart->getRewards());
         if (!$order->applyCoupon($cart->getCoupon())) {
             MyUtility::dieJsonError($order->getError());
         }
         $pmethodId = FatApp::getPostedData('order_pmethod_id', FatUtility::VAR_INT, 0);
         $pmethod = PaymentMethod::getAttributesById($pmethodId);
-        if ($cart->getTotal() > 0 && (empty($pmethod) || empty($pmethod['pmethod_active']))) {
+        if ($cart->getNetAmount() > 0 && (empty($pmethod) || empty($pmethod['pmethod_active']))) {
             MyUtility::dieJsonError(Label::getLabel('LBL_PAYMENT_METHOD_NOT_AVAILABLE'));
         }
         if (!$order->placeOrder($post['order_type'], $pmethodId, $post['add_and_pay'])) {
@@ -377,7 +403,7 @@ class CartController extends LoggedUserController
             'order_id' => $orderId,
             'redirectUrl' => $redirectUrl,
             'view_order_id' => $viewOrderId,
-            'msg' => Label::getLabel('MSG_REDIRECTING_TO_PAYMENT_GATEWAY'),
+            'msg' => Label::getLabel('MSG_PLEASE_WAIT_FOR_A_WHILE'),
         ]);
     }
 

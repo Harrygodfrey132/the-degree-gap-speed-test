@@ -163,6 +163,10 @@ class MeetingToolsController extends AdminBaseController
         foreach ($settings as $row) {
             foreach ($row as $name => $field) {
                 switch ($field['type']) {
+                    case 'textarea':
+                        $fld = $frm->addTextArea(Label::getLabel($field['label']), "metool_settings[$name]", $field['value'], ['placeholder' => $field['placeholder']]);
+                        $fld->requirements()->setRequired();
+                        break;
                     case 'text':
                         $fld = $frm->addRequiredField(Label::getLabel($field['label']), "metool_settings[$name]", $field['value'], ['placeholder' => $field['placeholder']]);
                         break;

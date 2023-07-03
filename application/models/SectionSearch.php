@@ -8,6 +8,7 @@
  */
 class SectionSearch extends YocoachSearch
 {
+
     /**
      * Initialize Section Search
      *
@@ -19,7 +20,6 @@ class SectionSearch extends YocoachSearch
     {
         $this->table = Section::DB_TBL;
         $this->alias = 'section';
-
         parent::__construct($langId, $userId, $userType);
     }
 
@@ -109,10 +109,10 @@ class SectionSearch extends YocoachSearch
         if (!empty($lectureIds)) {
             $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE, 'lecsrc');
             $srch->joinTable(
-                Resource::DB_TBL,
-                'INNER JOIN',
-                'resrc.resrc_id = lecsrc.lecsrc_resrc_id',
-                'resrc'
+                    Resource::DB_TBL,
+                    'INNER JOIN',
+                    'resrc.resrc_id = lecsrc.lecsrc_resrc_id',
+                    'resrc'
             );
             $srch->addMultipleFields(['resrc_name', 'resrc_size', 'lecsrc_id', 'lecsrc_lecture_id']);
             $srch->addCondition('resrc.resrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
@@ -139,4 +139,5 @@ class SectionSearch extends YocoachSearch
         }
         return $rows;
     }
+
 }

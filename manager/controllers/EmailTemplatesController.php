@@ -53,6 +53,9 @@ class EmailTemplatesController extends AdminBaseController
             $cond->attachCondition('etpl_name', 'like', '%' . $post['keyword'] . '%', 'OR');
             $cond->attachCondition('etpl_subject', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("canEdit", $this->objPrivilege->canEditEmailTemplates(true));
         $this->set('page', $page);
@@ -160,7 +163,7 @@ class EmailTemplatesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmEtplsSearch');
+        $frm = new Form('srchForm');
         $f1 = $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear'));

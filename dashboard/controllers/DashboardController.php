@@ -38,7 +38,7 @@ class DashboardController extends MyAppController
     public function getBadgeCounts()
     {
         $notiCount = (new Notification($this->siteUserId))->getUnreadCount($this->siteUserType);
-        $messCount = (new Thread(0, $this->siteUserId))->getUnreadCount();
+        $messCount = ThreadMessage::getUnreadCount($this->siteUserId);
         FatUtility::dieJsonSuccess(['notifications' => $notiCount, 'messages' => $messCount]);
     }
 

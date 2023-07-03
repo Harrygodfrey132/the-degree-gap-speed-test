@@ -10,23 +10,24 @@
                             <h5><?php echo Label::getLabel('LBL_Manage_Testimonials'); ?> </h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
-                        <?php if ($canEdit) { ?>
-                            <div class="col-lg-auto">
-                                <div class="buttons-group">
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <?php if ($canEdit) { ?>
                                     <a href="javascript:void(0);" onclick="addTestimonialForm(0, 0);" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
-                                </div>
+                                <?php } ?>
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
                             </div>
-                        <?php } ?>
+                        </div>
                     </div>
                 </div>
             </div>
             <section class="section">
                 <div class="sectionbody">
-                    <div class="tablewrap" >
+                    <div class="tablewrap">
                         <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?></div>
-                    </div> 
+                    </div>
                 </div>
-            </section>		
+            </section>
         </div>
     </div>
 </div>

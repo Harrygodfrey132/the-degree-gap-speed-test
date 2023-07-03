@@ -23,7 +23,7 @@ switch ($order['order_type']) {
         $oderTypeLabel = 'LBL_GIFT_CARD_DETAILS';
         break;
 }
-$payins[0] = Label::getLabel('LBL_N/A');
+$payins[0] = Label::getLabel('LBL_NA');
 ?>
 <script>
     var order_id = '<?php echo $order["order_id"] ?>';
@@ -58,7 +58,7 @@ $payins[0] = Label::getLabel('LBL_N/A');
                     <div class="sectionbody">
                         <table class="table table--details">
                             <tr>
-                                <td><strong><?php echo Label::getLabel('LBL_ORDER/INVOICE_ID'); ?>:</strong> <?php echo Order::formatOrderId($order["order_id"]); ?></td>
+                                <td><strong><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</strong> <?php echo Order::formatOrderId($order["order_id"]); ?></td>
                                 <td><strong><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: </strong> <?php echo FatDate::format($order['order_addedon'], true); ?></td>
                                 <td><strong><?php echo Label::getLabel('LBL_PAYMENT_STATUS'); ?>:</strong> <?php echo Order::getPaymentArr($order['order_payment_status']); ?></td>
                             </tr>

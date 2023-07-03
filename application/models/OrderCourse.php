@@ -11,7 +11,7 @@ class OrderCourse extends MyAppModel
 
     const DB_TBL = 'tbl_order_courses';
     const DB_TBL_PREFIX = 'ordcrs_';
-    
+
     /* course statuses */
     const PENDING = 1;
     const IN_PROGRESS = 2;
@@ -54,7 +54,7 @@ class OrderCourse extends MyAppModel
         ];
         return AppConstant::returArrValue($arr, $key);
     }
-    
+
     /**
      * Get course details for feedback
      *
@@ -201,12 +201,9 @@ class OrderCourse extends MyAppModel
                 $this->error = $this->getError();
                 return false;
             }
-            /* update course progress status */
-            if (!FatApp::getDb()->updateFromArray(
-                CourseProgress::DB_TBL,
-                ['crspro_status' => CourseProgress::CANCELLED],
-                ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$this->getMainTableRecordId()]]
-            )) {
+            /* Update course progress status */
+            $stmt = ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+            if (!FatApp::getDb()->updateFromArray(CourseProgress::DB_TBL, ['crspro_status' => CourseProgress::CANCELLED], $stmt)) {
                 $this->error = Label::getLabel('LBL_AN_ERROR_HAS_OCCURRED');
                 $db->rollbackTransaction();
                 return false;
@@ -221,15 +218,9 @@ class OrderCourse extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
-            $request = [
-                'corere_remark' => '',
-                'corere_status' => Course::REFUND_APPROVED,
-                'course_title' => $data['course_title']
-            ];
-            $user = User::getAttributesById($this->userId, ['user_lang_id', 'user_first_name', 'user_last_name', 
-            'user_email']);
-            $request = array_merge($request, $user);
-            Course::sendRefundStatusMailToLearner($request);
+            $request = ['corere_remark' => '', 'corere_status' => Course::REFUND_APPROVED, 'course_title' => $data['course_title']];
+            $user = User::getAttributesById($this->userId, ['user_lang_id', 'user_first_name', 'user_last_name', 'user_email']);
+            Course::sendRefundStatusMailToLearner(array_merge($request, $user));
         } else {
             $data['comment'] = $comment;
             $this->sendCancelRequestToAdmin($data);
@@ -309,10 +300,8 @@ class OrderCourse extends MyAppModel
         $srch->addCondition('ordcrs.ordcrs_status', '!=', static::CANCELLED);
         $srch->addCondition('orders.order_user_id', '=', $this->userId);
         $srch->addMultipleFields([
-            'ordcrs.ordcrs_id',
-            'ordcrs.ordcrs_course_id',
-            'ordcrs.ordcrs_certificate_number',
-            'orders.order_user_id'
+            'ordcrs.ordcrs_id', 'ordcrs.ordcrs_course_id',
+            'ordcrs.ordcrs_certificate_number', 'orders.order_user_id'
         ]);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
@@ -327,9 +316,7 @@ class OrderCourse extends MyAppModel
         $srch = new OrderCourseSearch($this->langId, $this->userId, $this->userType);
         $srch->applyPrimaryConditions();
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
-        $srch->addMultipleFields([
-            'count(ordcrs_id) as totalCourses',
-        ]);
+        $srch->addMultipleFields(['count(ordcrs_id) as totalCourses',]);
         if ($this->userType == User::TEACHER) {
             $srch->addCondition('course.course_user_id', '=', $this->userId);
         }
@@ -353,7 +340,7 @@ class OrderCourse extends MyAppModel
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_order_id = orders.order_id', 'orders');
         $srch->joinTable(Course::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_course_id = course.course_id', 'course');
         $srch->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'orders.order_id = couhis.couhis_order_id', 'couhis');
-        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'crspro_id']);
+        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'crspro_id', 'order_user_id', 'order_reward_value']);
         $srch->addCondition('orders.order_user_id', '=', $userId);
         $srch->addCondition('ordcrs.ordcrs_course_id', '=', $courseId);
         $srch->addCondition('orders.order_payment_status', '=', Order::UNPAID);
@@ -362,4 +349,5 @@ class OrderCourse extends MyAppModel
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
+
 }

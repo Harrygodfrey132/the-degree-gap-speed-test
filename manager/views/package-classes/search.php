@@ -4,7 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'grpcls_title' => Label::getLabel('LBL_CLASS_TITLE'),
-    'grpcls_package' => Label::getLabel('LBL_PACKAGE'),
+    'grppkg_title' => Label::getLabel('LBL_PACKAGE'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'grpcls_start_datetime' => Label::getLabel('LBL_START_TIME'),
     'grpcls_end_datetime' => Label::getLabel('LBL_END_TIME'),
@@ -48,6 +48,6 @@ if (count($classes) == 0) {
 }
 echo $tbl->getHtml();
 $postedData['page'] = $page;
-echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmSearchPaging']);
+echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => $pageCount, 'page' => $page, 'pageSize' => $pageSize, 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

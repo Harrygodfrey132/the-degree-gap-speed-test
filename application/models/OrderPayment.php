@@ -115,6 +115,13 @@ class OrderPayment extends FatModel
             $db->rollbackTransaction();
             return false;
         }
+        $userId = $this->order['order_user_id'];
+        $record = new RewardPoint($userId);
+        if (!$record->purchaseRewards()) {
+            $this->error = $record->getError();
+            $db->rollbackTransaction();
+            return false;
+        }
         $db->commitTransaction();
         return true;
     }
@@ -480,6 +487,11 @@ class OrderPayment extends FatModel
             $this->error = $class->getError();
             return false;
         }
+        $thread = new Thread(Thread::getIdByGroupId($subOrder['grpcls_id']));
+        if (!$thread->addThreadUsers([$this->order['order_user_id']])) {
+            $this->error = $thread->getError();
+            return false;
+        }
         $vars = [
             '{learner_name}' => $learner['user_first_name'] . ' ' . $learner['user_last_name'],
             '{teacher_name}' => $subOrder['teacher_first_name'] . ' ' . $subOrder['teacher_last_name'],
@@ -547,6 +559,11 @@ class OrderPayment extends FatModel
             $class = new GroupClass($subOrder['grpcls_id']);
             if (!$class->updateBookedSeatsCount()) {
                 $this->error = $class->getError();
+                return false;
+            }
+            $thread = new Thread(Thread::getIdByGroupId($subOrder['grpcls_id']));
+            if (!$thread->addThreadUsers([$this->order['order_user_id']])) {
+                $this->error = $thread->getError();
                 return false;
             }
         }

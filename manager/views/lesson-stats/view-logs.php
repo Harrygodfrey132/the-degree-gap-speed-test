@@ -44,7 +44,7 @@ foreach ($logs as $sn => $row) {
                 break;
             case 'prevTimings':
                 $td->setAttribute('width', '20%');
-                $timings = Label::getLabel('LBL_N/A');
+                $timings = Label::getLabel('LBL_NA');
                 if (!empty($row['sesslog_prev_starttime']) && !empty($row['sesslog_prev_endtime'])) {
                     $timings = Label::getLabel('LBL_ST') . ': ' . MyDate::formatDate($row['sesslog_prev_starttime']) . '<br> ' . Label::getLabel('LBL_ET') . ': ' . MyDate::formatDate($row['sesslog_prev_endtime']);
                 }

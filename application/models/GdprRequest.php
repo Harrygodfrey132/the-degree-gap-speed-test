@@ -48,14 +48,15 @@ class GdprRequest extends MyAppModel
      * 
      * @return array
      */
-    public static function getStatusArr(): array
+    public static function getStatusArr(int $key = null)
     {
-        return [
+        $arr = [
             static::STATUS_PENDING => Label::getLabel('LBL_PENDING'),
             static::STATUS_COMPLETED => Label::getLabel('LBL_COMPLETED'),
             static::STATUS_DELETED_DATA => Label::getLabel('LBL_DELETE_DATA'),
             static::STATUS_DELETED_REQUEST => Label::getLabel('LBL_DELETE_REQUEST'),
         ];
+        return AppConstant::returArrValue($arr, $key);
     }
 
     /**

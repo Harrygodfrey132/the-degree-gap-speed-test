@@ -1,15 +1,15 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    searchBlogContributions(document.frmSearch);
+    searchBlogContributions(document.srchForm);
 });
 (function () {
     goToSearchPage = function (page) {
-        var frm = document.frmSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         searchBlogContributions(frm);
     }
     reloadList = function () {
-        searchBlogContributions(document.frmSearchPaging);
+        searchBlogContributions(document.srchFormPaging);
     }
     view = function (id) {
         fcom.ajax(fcom.makeUrl('BlogContributions', 'view', [id]), '', function (t) {
@@ -39,7 +39,7 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.frmSearch.reset();
-        searchBlogContributions(document.frmSearch);
+        document.srchForm.reset();
+        searchBlogContributions(document.srchForm);
     };
 })();

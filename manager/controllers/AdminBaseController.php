@@ -60,4 +60,28 @@ class AdminBaseController extends AdminController
         ]);
     }
 
+    public function export()
+    {
+        $exportClass = 'Export' . str_replace("Controller", "", $this->_controllerName);
+        $export = new $exportClass($this->siteLangId);
+        $export->setSearchObject($this->search());
+        if (!$export->setup()) {
+            FatUtility::dieJsonError($export->getError());
+        }
+        if (!$export->start()) {
+            FatUtility::dieJsonError($export->getError());
+        }
+        $rows = $export->create();
+        if ($rows === false) {
+            FatUtility::dieJsonError($export->getError());
+        }
+        if (!$export->complete($rows)) {
+            FatUtility::dieJsonError($export->getError());
+        }
+        FatUtility::dieJsonSuccess([
+            'exportId' => $export->getMainTableRecordId(),
+            'msg' => Label::getLabel('LBL_Export_Completed_Successfully')
+        ]);
+    }
+
 }

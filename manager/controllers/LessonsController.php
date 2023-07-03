@@ -52,6 +52,9 @@ class LessonsController extends AdminBaseController
         $srch->addOrder('ordles_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $orders = $srch->fetchAndFormat();
         $this->set('post', $post);
         $this->set('orders', $orders);
@@ -93,7 +96,7 @@ class LessonsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmLessonSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_KEYWORD')]);
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'ordles_tlang', '', ['id' => 'ordles_tlang', 'autocomplete' => 'off']);
         $frm->addHiddenField('', 'ordles_tlang_id', '', ['id' => 'ordles_tlang_id', 'autocomplete' => 'off']);

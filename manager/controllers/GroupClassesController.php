@@ -43,7 +43,7 @@ class GroupClassesController extends AdminBaseController
         if (!$post = $frmSrch->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frmSrch->getValidationErrors()));
         }
-        $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
+        $srch = new SearchBased(GroupClass::DB_TBL, 'grpcls');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = grpcls.grpcls_teacher_id', 'teacher');
         $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'grpcls.grpcls_id = gclang.gclang_grpcls_id AND '
                 . '  gclang.gclang_lang_id = ' . $this->siteLangId, 'gclang');
@@ -85,6 +85,9 @@ class GroupClassesController extends AdminBaseController
         $srch->addOrder('grpcls.grpcls_start_datetime', 'DESC');
         $srch->setPageSize($pagesize);
         $srch->setPageNumber($page);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $classes = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('classes', $classes);
         $this->set('postedData', $post);
@@ -120,7 +123,7 @@ class GroupClassesController extends AdminBaseController
      */
     protected function getSearchForm(): Form
     {
-        $frm = new Form('frmSrch');
+        $frm = new Form('srchForm');
         $frm->addHiddenField('', 'teacher_id');
         $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
         $frm->addTextBox(Label::getLabel('LBL_SEARCH_BY_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Search_By_Keyword')]);

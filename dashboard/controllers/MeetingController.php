@@ -30,6 +30,7 @@ class MeetingController extends DashboardController
         $this->set('meet', $meet);
         $this->set('pagejs', $pagejs);
         $this->set('settings', $settings);
+        $this->set('detail', json_decode($meet['meet_details'], true));
         $this->_template->addjs($pagejs);
         $this->_template->render(false, false, '../../' . $viewpath);
     }

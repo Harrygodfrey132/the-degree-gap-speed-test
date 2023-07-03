@@ -6,7 +6,7 @@
  * @package YoCoach
  * @author Fatbit Team
  */
-class ForumQuestionSearch extends SearchBase
+class ForumQuestionSearch extends SearchBased
 {
 
     private $searchByPopular = false;

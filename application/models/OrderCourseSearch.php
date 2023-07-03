@@ -133,6 +133,7 @@ class OrderCourseSearch extends YocoachSearch
             'orders.order_pmethod_id' => 'order_pmethod_id',
             'orders.order_addedon' => 'order_created',
             'orders.order_payment_status' => 'order_payment_status',
+            'orders.order_reward_value' => 'order_reward_value',
             'crspro.crspro_completed' => 'crspro_completed',
             'crspro.crspro_progress' => 'crspro_progress',
             'crspro.crspro_ordcrs_id' => 'crspro_ordcrs_id',

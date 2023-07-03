@@ -6,12 +6,17 @@ $orderType->addFieldTagAttribute('class', 'd-none');
 $pmethodField = $checkoutForm->getField('order_pmethod_id');
 $couponField = $checkoutForm->getField('coupon_code');
 $couponField->addFieldTagAttribute('id', 'coupon_code');
-$couponField->addFieldTagAttribute('onkeypress', 'cart.disableEnter(event)');
+$couponField->addFieldTagAttribute('onkeypress', 'cart.disableEnter(event);');
 $couponField->addFieldTagAttribute('placeholder', Label::getLabel('LBL_ENTER_COUPON_CODE'));
 $submitField = $checkoutForm->getField('submit');
 $submitField->addFieldTagAttribute('onclick', 'cart.confirmOrder(this.form);');
 $submitField->addFieldTagAttribute('class', 'btn btn--primary btn--large btn--block color-white');
-$cartNetAmount = $cartTotal - $cartDiscount;
+$rewardField = $checkoutForm->getField('apply_reward');
+$rewardField->addFieldTagAttribute('id', 'apply_reward');
+$rewardField->addFieldTagAttribute('class', 'selection-tabs__input');
+$rewardField->addFieldTagAttribute('onclick', 'cart.applyRewards(this);');
+$minimumCreditUseLimit = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
+$disabled = $cartNetAmount == 0 ? 'disabled' : '';
 $steps = Cart::getSteps();
 ?>
 <div class="box box--checkout">
@@ -47,21 +52,18 @@ $steps = Cart::getSteps();
                         <p><?php echo Label::getLabel('LBL_SELECT_A_PAYMENT_METHOD'); ?></p>
                     </div>
                     <div class="payment-wrapper">
-                        <?php if ($walletBalance > 0 && $walletBalance < $cartNetAmount) { ?>
-                            <label class="selection-tabs__label payment-method-js">
-                                <input type="checkbox" name="add_and_pay" class="selection-tabs__input" value="1" <?php echo ($addAndPay == 1) ? 'checked="checked"' : ''; ?> onclick="cart.selectWallet(this.checked)" />
-                                <div class="selection-tabs__title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><g><path d="M12,22A10,10,0,1,1,22,12,10,10,0,0,1,12,22Zm-1-6,7.07-7.071L16.659,7.515,11,13.172,8.174,10.343,6.76,11.757Z" transform="translate(-2 -2)" /></g></svg>
-                                    <div class="payment-type"><p><?php echo str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')); ?></p></div>
-                                </div>
-                            </label>
-                        <?php } ?>
                         <?php foreach ($pmethodField->options as $id => $name) { ?>
-                            <label class="selection-tabs__label payment-method-js">
-                                <input type="radio" class="selection-tabs__input" value="<?php echo $id; ?>" <?php echo ($pmethodField->value == $id) ? 'checked' : ''; ?> name="order_pmethod_id" />
+                            <label class="selection-tabs__label payment-method-js <?php echo $disabled; ?>">
+                                <input name="order_pmethod_id" type="radio" class="selection-tabs__input" value="<?php echo $id; ?>" <?php echo ($pmethodField->value == $id) ? 'checked' : ''; ?>  <?php echo $disabled; ?> />
                                 <div class="selection-tabs__title">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><g><path d="M12,22A10,10,0,1,1,22,12,10,10,0,0,1,12,22Zm-1-6,7.07-7.071L16.659,7.515,11,13.172,8.174,10.343,6.76,11.757Z" transform="translate(-2 -2)" /></g></svg>
-                                    <div class="payment-type"><p><?php echo ($id != $walletPayId) ? $name : str_replace(['{balance}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_WALLET_BALANCE_({balance})')); ?></p></div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                                        <g>
+                                            <path d="M12,22A10,10,0,1,1,22,12,10,10,0,0,1,12,22Zm-1-6,7.07-7.071L16.659,7.515,11,13.172,8.174,10.343,6.76,11.757Z" transform="translate(-2 -2)" />
+                                        </g>
+                                    </svg>
+                                    <div class="payment-type">
+                                        <p><?php echo ($id != $walletPayId) ? $name : str_replace(['{balance}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_WALLET_BALANCE_({balance})')); ?></p>
+                                    </div>
                                 </div>
                             </label>
                         <?php } ?>
@@ -75,7 +77,9 @@ $steps = Cart::getSteps();
                         <?php } ?>
                     </div>
                     <div class="apply-coupon">
-                        <svg class="icon icon--price-tag"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#price-tag'; ?>"></use></svg>
+                        <svg class="icon icon--price-tag">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#price-tag'; ?>"></use>
+                        </svg>
                         <?php echo $couponField->getHTML(); ?>
                         <a href="javascript:void(0);" onclick="cart.applyCoupon();" class="btn btn--secondary btn--small color-white"><?php echo Label::getLabel('LBL_APPLY'); ?></a>
                     </div>
@@ -92,6 +96,29 @@ $steps = Cart::getSteps();
                         <p><?php echo Label::getLabel('LBL_SUMMARY'); ?></p>
                     </div>
                     <div class="payment-summary">
+                        <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit) { ?>
+                            <div class="payment__row">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?>/>
+                                    <i class="input-helper"></i>
+                                    <?php
+                                    $rewardBalanceValue = MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance));
+                                    $rewardBalanceLabel = Label::getLabel('LBL_REWARD_BALANCE_{rewards}_({balance})');
+                                    ?>
+                                    
+                                    <b><?php echo str_replace(['{rewards}', '{balance}'], [$rewardBalance, $rewardBalanceValue], $rewardBalanceLabel); ?></b>
+                                </label>
+                            </div>
+                        <?php } ?>
+                        <?php if ($walletBalance > 0 && $walletBalance < $cartNetAmount) { ?>
+                            <div class="payment__row">
+                                <label class="checkbox payment-method-js">
+                                    <input type="checkbox" name="add_and_pay" value="1" <?php echo ($addAndPay == 1) ? 'checked="checked"' : ''; ?> onclick="cart.selectWallet(this.checked)" />
+                                    <i class="input-helper"></i>
+                                    <b><?php echo str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_USE_WALLET_BALANCE_({remaining})')); ?></b>
+                                </label>
+                            </div>
+                        <?php } ?>
                         <?php foreach ($cartItems[Cart::LESSON] as $key => $value) { ?>
                             <div class="payment__row">
                                 <div>
@@ -149,6 +176,12 @@ $steps = Cart::getSteps();
                             <div class="payment__row">
                                 <div><b><?php echo Label::getLabel('LBL_COUPON_DISCOUNT'); ?></b></div>
                                 <div><b><?php echo MyUtility::formatMoney(-$appliedCoupon['coupon_discount']); ?></b></div>
+                            </div>
+                        <?php } ?>
+                        <?php if (!empty($appliedReward)) { ?>
+                            <div class="payment__row">
+                                <div><b><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?></b></div>
+                                <div><b><?php echo MyUtility::formatMoney(-$rewardDiscount); ?></b></div>
                             </div>
                         <?php } ?>
                         <?php if ($addAndPay == AppConstant::YES && $walletBalance > 0 && $walletBalance < $cartNetAmount) { ?>

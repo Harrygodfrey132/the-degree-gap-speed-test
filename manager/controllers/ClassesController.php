@@ -53,6 +53,9 @@ class ClassesController extends AdminBaseController
         $srch->addOrder('ordcls_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $orders = $srch->fetchAndFormat();
         $this->set('post', $post);
         $this->set('orders', $orders);

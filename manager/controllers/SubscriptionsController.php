@@ -50,6 +50,9 @@ class SubscriptionsController extends AdminBaseController
         $srch->addOrder('ordsub_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->set('post', $post);
         $this->set('subscriptions', $srch->fetchAndFormat());
         $this->set('paymentMethod', OrderPayment::getMethods());
@@ -90,7 +93,7 @@ class SubscriptionsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSubsSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_KEYWORD')]);
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'ordsub_status', Subscription::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));

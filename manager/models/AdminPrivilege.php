@@ -77,7 +77,9 @@ class AdminPrivilege
     const SECTION_COURSE_LANGUAGES = 70;
     const SECTION_MOBILE_APPS = 71;
     const SECTION_APP_LABELS = 72;
-    const SECTION_DISCUSSION_FORUM = 101;
+    const SECTION_CSV_EXPORTS = 73;
+    const SECTION_DISCUSSION_FORUM = 74;
+    const SECTION_ADMIN_EARNINGS = 75;
     const PRIVILEGE_NONE = 0;
     const PRIVILEGE_READ = 1;
     const PRIVILEGE_WRITE = 2;
@@ -192,6 +194,7 @@ class AdminPrivilege
             static::SECTION_DISCUSSION_FORUM => Label::getLabel('LBL_Discussion_Forum', $langId),
             static::SECTION_MOBILE_APPS => Label::getLabel('MSG_MOBILE_APPS', $langId),
             static::SECTION_APP_LABELS => Label::getLabel('LBL_APP_LABELS', $langId),
+            static::SECTION_CSV_EXPORTS => Label::getLabel('MSG_CSV_EXPORTS', $langId),
         ];
         if (Course::isEnabled()) {
             $arr[static::SECTION_CATEGORIES] = Label::getLabel('MSG_CATEGORIES', $langId);
@@ -1636,6 +1639,28 @@ class AdminPrivilege
     public function canEditAppLabels(bool $returnResult = false)
     {
         return $this->checkPermission(static::SECTION_APP_LABELS, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
+    /**
+     * Can View Exports
+     *
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewExportHistory(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_CSV_EXPORTS, static::PRIVILEGE_READ, $returnResult);
+    }
+
+    /**
+     * Can View Admin Earnings Report
+     *
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewAdminEarningsReport(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_ADMIN_EARNINGS, static::PRIVILEGE_READ, $returnResult);
     }
 
 }

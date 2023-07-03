@@ -32,7 +32,7 @@ class Testimonial extends MyAppModel
      */
     public static function getSearchObject(int $langId = 0, bool $active = true): SearchBase
     {
-        $srch = new SearchBase(static::DB_TBL, 't');
+        $srch = new SearchBased(static::DB_TBL, 't');
         if ($langId > 0) {
             $srch->joinTable(static::DB_TBL_LANG, 'LEFT OUTER JOIN', 't_l.testimoniallang_testimonial_id '
                     . ' = t.testimonial_id AND testimoniallang_lang_id = ' . $langId, 't_l');

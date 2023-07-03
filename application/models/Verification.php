@@ -134,10 +134,15 @@ class Verification extends FatModel
             $this->error = Label::getLabel('LBL_USER_ACCOUNT_ALREADY_VERIFIED');
             return false;
         }
-
-        $user = new User($token['usrver_user_id']);
+        $userId = $token['usrver_user_id'];
+        $user = new User($userId);
         if (!$user->verifyAccount()) {
             $this->error = $user->getError();
+            return false;
+        }
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $this->error = $record->getError();
             return false;
         }
         return true;

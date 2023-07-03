@@ -343,6 +343,13 @@ class Lesson extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
+            $remainingPercent = (100 - $refundPercent);
+            if ($remainingPercent > 0) {
+                if (!$this->paidToTeacher($lesson, $remainingPercent)) {
+                    $db->rollbackTransaction();
+                    return false;
+                }
+            }
         }
         $sessionLog = new SessionLog($this->mainTableRecordId, AppConstant::LESSON);
         if (!$sessionLog->addCanceledLessonLog($this->userId, $this->userType, $lesson['ordles_status'], $post['comment'])) {
@@ -609,7 +616,7 @@ class Lesson extends MyAppModel
         $srch->addCondition('order_status', '=', Order::STATUS_COMPLETED);
         $srch->addCondition('ordles_status', 'IN', [static::UNSCHEDULED, static::SCHEDULED]);
         $srch->addMultipleFields([
-            'ordles.ordles_lesson_starttime', 'ordles.ordles_amount', 'order_discount_value', 'order_net_amount', 'ordles_discount',
+            'ordles.ordles_lesson_starttime', 'ordles.ordles_amount', 'order_discount_value', 'order_net_amount', 'ordles_discount', 'ordles_reward_discount',
             'ordles.ordles_order_id', 'ordles.ordles_id', 'ordles.ordles_tlang_id', 'order_item_count',
             'ordles.ordles_lesson_endtime', 'ordles.ordles_teacher_id', 'ordles.ordles_teacher_id as teacher_id', 'order_total_amount',
             'teacher.user_first_name as teacher_first_name', 'teacher.user_last_name as teacher_last_name',
@@ -917,7 +924,7 @@ class Lesson extends MyAppModel
             '{lesson_start_time}' => MyDate::showTime($lesson['ordles_lesson_starttime']),
             '{lesson_end_time}' => MyDate::showTime($lesson['ordles_lesson_endtime']),
             '{action}' => Label::getLabel('LBL_SCHEDULED'),
-            '{learner_comment}' => Label::getLabel('LBL_N/A'),
+            '{learner_comment}' => Label::getLabel('LBL_NA'),
         ];
         $mail = new FatMailer($lesson['teacher_lang_id'], 'learner_schedule_email');
         $mail->setVariables($vars);
@@ -1164,7 +1171,7 @@ class Lesson extends MyAppModel
      */
     private function refundToLearner(array $lesson, float $refundPercent): bool
     {
-        $price = $lesson['ordles_amount'] - $lesson['ordles_discount'];
+        $price = $lesson['ordles_amount'] - $lesson['ordles_discount'] - $lesson['ordles_reward_discount'];
         $refund = FatUtility::float(($refundPercent / 100) * $price);
         $earnings = FatUtility::float($price - $refund);
         $this->setFldValue('ordles_refund', $refund);
@@ -1182,6 +1189,11 @@ class Lesson extends MyAppModel
                 return false;
             }
             $txn->sendEmail();
+        }
+        $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
+        if (!$txn->logEarningTxn($earnings)) {
+            $this->error = $txn->getError();
+            return false;
         }
         return true;
     }
@@ -1388,6 +1400,42 @@ class Lesson extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
+    /**
+     * Paid To Teacher
+     * 
+     * @param array $lesson
+     * @param float $percentage
+     * @return bool
+     */
+    private function paidToTeacher(array $lesson, float $percentage): bool
+    {
+        $price = $lesson['ordles_amount'] - $lesson['ordles_discount'] - $lesson['ordles_reward_discount'];
+        $remainingAmount = FatUtility::float(($percentage / 100) * $price);
+        $earnings = FatUtility::float(($lesson['ordles_commission'] / 100) * $remainingAmount);
+        $teacherAmount = FatUtility::float($remainingAmount - $earnings);
+        if ($teacherAmount > 0) {
+            $this->setFldValue('ordles_teacher_paid', $teacherAmount);
+            $this->setFldValue('ordles_earnings', $earnings);
+            $this->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
+            if (!$this->save()) {
+                return false;
+            }
+            $comment = str_replace('{lessonid}', $lesson['ordles_id'], Label::getLabel('LBL_PAYMENT_ON_LESSON_{lessonid}'));
+            $txn = new Transaction($lesson['ordles_teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
+            if (!$txn->credit($teacherAmount, $comment)) {
+                $this->error = $txn->getError();
+                return false;
+            }
+            $txn->sendEmail();
+        }
+        $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
+        if (!$txn->logEarningTxn($earnings)) {
+            $this->error = $txn->getError();
+            return false;
+        }
+        return true;
     }
 
 }

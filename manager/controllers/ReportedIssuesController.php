@@ -60,6 +60,9 @@ class ReportedIssuesController extends AdminBaseController
         $srch->addOrder('repiss_reported_on', 'DESC');
         $srch->setPageSize($post['pageSize']);
         $srch->setPageNumber($post['page']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $rows = $srch->fetchAndFormat();
         $this->set('post', $post);
         $this->set('records', $rows);
@@ -176,7 +179,7 @@ class ReportedIssuesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Teacher'), 'teacher');
         $frm->addTextBox(Label::getLabel('LBL_Learner'), 'learner');
         $frm->addSelectBox(Label::getLabel('LBL_Status'), 'repiss_status', Issue::getStatusArr(), '', [], Label::getLabel('LBL_SELECT'));

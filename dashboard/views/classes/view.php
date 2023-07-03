@@ -1,11 +1,11 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <script>
-<?php if (!empty($flashcardEnabled)) { ?>
+    <?php if (isset($flashcardEnabled) && $flashcardEnabled) { ?>
         const FLASHCARD_VIEW = '<?php echo Flashcard::VIEW_SHORT; ?>';
         const FLASHCARD_TYPE = '<?php echo Flashcard::TYPE_GCLASS; ?>';
         const FLASHCARD_TYPE_ID = '<?php echo $class['ordcls_id']; ?>';
         const FLASHCARD_TLANG_ID = '<?php echo $class['grpcls_tlang_id']; ?>';
-<?php } ?>
+    <?php } ?>
     const PUBLISHED = <?php echo GroupClass::SCHEDULED; ?>;
     const SCHEDULED = <?php echo OrderClass::SCHEDULED; ?>;
     const CANCELLED = <?php echo OrderClass::CANCELLED; ?>;
@@ -67,7 +67,7 @@
                                         if ($learner['user_id'] == $class['order_user_id']) {
                                             continue;
                                         }
-                                        ?>
+                                    ?>
                                         <li>
                                             <div class="profile-meta">
                                                 <div class="profile-meta__media">
@@ -110,14 +110,22 @@
                             <?php
                         } else {
                             if ($siteUserType == User::TEACHER && ($class['grpcls_starttime_unix'] - $class['grpcls_currenttime_unix']) > 0) {
-                                ?>
+                            ?>
                                 <div class="session-resource">
                                     <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="btn btn--transparent btn--addition color-black padding-2"><?php echo Label::getLabel('LBL_ATTACH_LESSON_PLAN'); ?></a>
                                 </div>
-                                <?php
+                        <?php
                             }
                         }
                         ?>
+                        <?php if ($class['canMessage']) { ?>
+                            <a href="javascript:void(0);" onClick="threadForm(<?php echo $class['grpcls_id']; ?>, <?php echo Thread::GROUP ?>);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                <svg class="icon icon--messaging">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
+                                </svg>
+                                <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Message'); ?></div>
+                            </a>
+                        <?php  } ?>
                     </div>
                 </div>
                 <div class="col-xl-4 col-lg-4 col-sm-12">
@@ -128,7 +136,8 @@
                         <button class="btn bg-red end_lesson_now <?php echo (!$class['canEnd']) ? 'd-none' : ''; ?> " id="endClass" onclick="endMeeting(<?php echo $classId; ?>);"><?php echo Label::getLabel('LBL_END_LESSON'); ?></button>
                         <?php if ($class['canCancelClass']) { ?>
                             <button onclick="cancelForm('<?php echo $classId; ?>');" class="btn btn--bordered color-third cancel-lesson--js"><?php echo Label::getLabel('LBL_CANCEL'); ?></button>
-                        <?php } if (!empty($class['canPlaback'])) { ?>
+                        <?php }
+                        if (!empty($class['canPlaback'])) { ?>
                             <button onclick="playbackClass('<?php echo $classId; ?>');" class="btn btn--third"><?php echo Label::getLabel('LBL_PLAYBACK'); ?></button>
                         <?php } ?>
                         <?php
@@ -138,11 +147,11 @@
                                 $issueReportBtn = '<a href="' . MyUtility::makeUrl('issues', 'index', [$class['grpcls_id']]) . '" target="_blank" class="btn btn--bordered color-third ">' . Label::getLabel('LBL_VIEW_ISSUE_DETAIL') . '</a>';
                             }
                             echo $issueReportBtn;
-                            ?>
-                            <?php
+                        ?>
+                        <?php
                         }
                         if ($class['canReportClass']) {
-                            ?>
+                        ?>
                             <button onclick="issueForm('<?php echo $classId; ?>', '<?php echo AppConstant::GCLASS; ?>');" class="btn btn--third"><?php echo Label::getLabel('LBL_REPORT_ISSUE'); ?></button>
                         <?php } ?>
                         <?php if ($class['canRateClass']) { ?>
@@ -163,7 +172,7 @@
                         <p><?php echo Label::getLabel('LBL_USER_NO_MORE_EXISTS'); ?></p>
                         <a class="btn btn--secondary" href="<?php echo $link; ?>"><?php echo Label::getLabel('LBL_CONTACT_US'); ?></a>
                     <?php } elseif ((($siteUserType == User::TEACHER && $class['grpcls_status'] != GroupClass::SCHEDULED) || ($siteUserType == User::LEARNER && $class['ordcls_status'] != OrderClass::SCHEDULED)) || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix']) {
-                        ?>
+                    ?>
                         <div class="status_media">
                             <svg class="icon">
                                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#clock'; ?>"></use>
@@ -193,28 +202,28 @@
     </div>
 </div>
 <script>
-    $(document).ready(function () {
-<?php if ($class['showTimer']) { ?>
+    $(document).ready(function() {
+        <?php if ($class['showTimer']) { ?>
             $("#classStartTimer").yocoachTimer({
                 recordId: ordclsId,
                 recordType: 'CLASS',
-                callback: function () {
+                callback: function() {
                     window.location.reload();
                 }
             });
-<?php } ?>
-<?php if ($class['showEndTimer']) { ?>
+        <?php } ?>
+        <?php if ($class['showEndTimer']) { ?>
             $("#classEndTimer").yocoachTimer({
                 recordId: ordclsId,
                 recordType: 'CLASS',
-                callback: function () {
+                callback: function() {
                     $(".join-btns").addClass('d-none');
                 }
             });
             checkStatus(ordclsId);
-<?php } ?>
-<?php if ($play == AppConstant::YES) { ?>
+        <?php } ?>
+        <?php if ($play == AppConstant::YES) { ?>
             playbackClass('<?php echo $classId; ?>');
-<?php } ?>
+        <?php } ?>
     });
 </script>

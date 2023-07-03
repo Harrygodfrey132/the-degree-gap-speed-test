@@ -18,31 +18,32 @@ $submitBtn->developerTags['col'] = 6;
                             <h5><?php echo Label::getLabel('LBL_Blog_Post_Categories'); ?> <?php echo $bpCatData['bpcategory_identifier'] ?? ''; ?></h5>
                             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
                         </div>
-                        <?php if ($canEdit) { ?>
-                            <div class="col-lg-auto">
-                                <div class="buttons-group">
+                        <div class="col-lg-auto">
+                            <div class="buttons-group">
+                                <?php if ($canEdit) { ?>
                                     <a href="javascript:void(0);" onclick="addCategoryForm(0);" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
-                                </div>
+                                <?php } ?>
+                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
                             </div>
-                        <?php } ?>
+                        </div>
                     </div>
                 </div>
                 <section class="section searchform_filter" style="display:none;">
                     <div class="sectionhead">
                         <h4><?php echo Label::getLabel('LBL_Search'); ?></h4>
                     </div>
-                    <div class="sectionbody space togglewrap" >
-                        <?php echo $searchFrm->getFormHtml(); ?>    
+                    <div class="sectionbody space togglewrap">
+                        <?php echo $searchFrm->getFormHtml(); ?>
                     </div>
                 </section>
                 <section class="section">
                     <div class="sectionbody">
-                        <div class="tablewrap" >
+                        <div class="tablewrap">
                             <div id="listing"><?php echo Label::getLabel('LBL_processing'); ?></div>
-                        </div> 
+                        </div>
                     </div>
                 </section>
-            </div>		
+            </div>
         </div>
     </div>
 </div>

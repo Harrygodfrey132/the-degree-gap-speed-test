@@ -8,10 +8,12 @@
  */
 class Section extends MyAppModel
 {
+
     const DB_TBL = 'tbl_sections';
     const DB_TBL_PREFIX = 'section_';
-    
+
     private $userId;
+
     /**
      * Initialize Section
      *
@@ -136,25 +138,15 @@ class Section extends MyAppModel
             return true;
         }
         $db = FatApp::getDb();
-        if (
-            !$db->updateFromArray(
-                Lecture::DB_TBL,
-                ['lecture_deleted' => date('Y-m-d H:i:s')],
-                ['smt' => 'lecture_section_id = ?', 'vals' => [$sectionId]]
-            )
-        ) {
+        if (!$db->updateFromArray(Lecture::DB_TBL, ['lecture_deleted' => date('Y-m-d H:i:s')],
+                        ['smt' => 'lecture_section_id = ?', 'vals' => [$sectionId]])) {
             $this->error = $db->getError();
             return false;
         }
         /* delete binded resources */
         $smt = trim(str_repeat('?,', count($lectureIds)), ',');
-        if (
-            !$db->updateFromArray(
-                Lecture::DB_TBL_LECTURE_RESOURCE,
-                ['lecsrc_deleted' => date('Y-m-d H:i:s')],
-                ['smt' => 'lecsrc_lecture_id IN (' . $smt . ')', 'vals' => $lectureIds]
-            )
-        ) {
+        if (!$db->updateFromArray(Lecture::DB_TBL_LECTURE_RESOURCE, ['lecsrc_deleted' => date('Y-m-d H:i:s')],
+                        ['smt' => 'lecsrc_lecture_id IN (' . $smt . ')', 'vals' => $lectureIds])) {
             $this->error = $db->getError();
             return false;
         }
@@ -204,7 +196,7 @@ class Section extends MyAppModel
      */
     private function setCourseSectionCount(int $courseId)
     {
-        /* get count*/
+        /* get count */
         $srch = new SearchBase(static::DB_TBL);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
@@ -244,4 +236,5 @@ class Section extends MyAppModel
         }
         return true;
     }
+
 }

@@ -198,6 +198,13 @@ class OrderClass extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        $remainingPercent = (100 - $refundPercent);
+        if ($remainingPercent > 0) {
+            if (!$this->paidToTeacher($class, $remainingPercent)) {
+                $db->rollbackTransaction();
+                return false;
+            }
+        }
         $sessionLog = new SessionLog($this->getMainTableRecordId(), AppConstant::GCLASS);
         if (!$sessionLog->addCanceledClassLog($this->userId, User::LEARNER, $comment)) {
             $db->rollbackTransaction();
@@ -208,6 +215,14 @@ class OrderClass extends MyAppModel
         if (!$groupClass->updateBookedSeatsCount(-1)) {
             $db->rollbackTransaction();
             return false;
+        }
+        $thread = new Thread(0);
+        if ($thread->groupThreadExist($class['grpcls_id'])) {
+            if (!$thread->deleteThreadUser($this->userId)) {
+                $this->error = $thread->getError();
+                $db->rollbackTransaction();
+                return false;
+            }
         }
         $db->commitTransaction();
         $class['comment'] = $comment;
@@ -271,7 +286,7 @@ class OrderClass extends MyAppModel
     public function refundToLearner(array $classes, float $refundPercent)
     {
         foreach ($classes as $value) {
-            $price = $value['ordcls_amount'] - $value['ordcls_discount'];
+            $price = $value['ordcls_amount'] - $value['ordcls_discount'] - $value['ordcls_reward_discount'];
             $refund = FatUtility::float(($refundPercent / 100) * $price);
             $earnings = FatUtility::float($price - $refund);
             $record = new TableRecord(static::DB_TBL);
@@ -292,6 +307,11 @@ class OrderClass extends MyAppModel
                 }
                 $txn->sendEmail();
             }
+            $txn = new AdminTransaction($value['ordcls_id'], AppConstant::GCLASS);
+            if (!$txn->logEarningTxn($earnings)) {
+                $this->error = $txn->getError();
+                return false;
+            }
         }
         return true;
     }
@@ -311,7 +331,7 @@ class OrderClass extends MyAppModel
     public static function getRefundPercentage(int $userType, $lessonStartTime): float
     {
         /**
-         * set refund percentage 100 if user type is teacher else depend on configuration 
+         * Set refund percentage 100 if user type is teacher else depend on configuration 
          */
         $refundPercent = 100;
         if ($userType == User::LEARNER) {
@@ -426,11 +446,12 @@ class OrderClass extends MyAppModel
         }
         $srch->addCondition('orders.order_status', '=', Order::STATUS_COMPLETED);
         $srch->addCondition('grpcls.grpcls_status', '=', GroupClass::SCHEDULED);
-        $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->addCondition('grpcls.grpcls_type', '=', GroupClass::TYPE_REGULAR);
         $srch->addCondition('ordcls.ordcls_status', '=', static::SCHEDULED);
+        $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->addMultipleFields([
-            'orders.order_id', 'ordcls.ordcls_status', 'ordcls.ordcls_amount', 'ordcls.ordcls_discount',
+            'orders.order_id', 'ordcls.ordcls_status', 'ordcls.ordcls_amount',
+            'ordcls.ordcls_discount', 'ordcls.ordcls_reward_discount',
             'orders.order_net_amount', 'orders.order_user_id',
             'grpcls.grpcls_id', 'teacher.user_id as teacher_id',
             'learner.user_first_name as learner_first_name',
@@ -439,7 +460,8 @@ class OrderClass extends MyAppModel
             'teacher.user_last_name as teacher_last_name',
             'teacher.user_email as teacher_email',
             'teacher.user_lang_id as teacher_lang_id',
-            'grpcls_start_datetime', 'ordcls.ordcls_id', 'grpcls_booked_seats'
+            'grpcls_start_datetime', 'ordcls.ordcls_id',
+            'grpcls_booked_seats', 'ordcls_commission'
         ]);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {
@@ -696,7 +718,7 @@ class OrderClass extends MyAppModel
         $srch = new SearchBase(static::DB_TBL, 'ordcls');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
-        $srch->addMultipleFields(['user_first_name', 'user_last_name', 'user_email', 'user_gender', 'user_id']);
+        $srch->addMultipleFields(['user_first_name', 'user_last_name', 'user_email', 'user_gender', 'learner.user_id']);
         $srch->addCondition('orders.order_status', '=', Order::STATUS_COMPLETED);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addCondition('ordcls.ordcls_status', '!=', static::CANCELLED);
@@ -741,7 +763,7 @@ class OrderClass extends MyAppModel
         $srch = new SearchBase(OrderClass::DB_TBL, 'ordcls');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(Coupon::DB_TBL_HISTORY, 'LEFT JOIN', 'orders.order_id = couhis.couhis_order_id', 'couhis');
-        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id']);
+        $srch->addMultipleFields(['order_id', 'couhis_id', 'order_type', 'couhis_coupon_id', 'order_user_id', 'order_reward_value']);
         $srch->addCondition('orders.order_user_id', '=', $userId);
         $srch->addCondition('ordcls.ordcls_grpcls_id', '=', $classId);
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::SCHEDULED);
@@ -788,6 +810,42 @@ class OrderClass extends MyAppModel
         $srch->addOrder('grpcls_start_datetime');
         $srch->setPageSize($pageSize);
         return $srch->fetchAndFormat();
+    }
+
+    /**
+     * Paid To Teacher
+     * 
+     * @param array $class
+     * @param float $percentage
+     * @return bool
+     */
+    private function paidToTeacher(array $class, float $percentage): bool
+    {
+        $price = $class['ordcls_amount'] - $class['ordcls_discount'] - $class['ordcls_reward_discount'];
+        $remainingAmount = FatUtility::float(($percentage / 100) * $price);
+        $earnings = FatUtility::float(($class['ordcls_commission'] / 100) * $remainingAmount);
+        $teacherAmount = FatUtility::float($remainingAmount - $earnings);
+        if ($teacherAmount > 0) {
+            $this->setFldValue('ordcls_teacher_paid', $teacherAmount);
+            $this->setFldValue('ordcls_earnings', $earnings);
+            $this->setFldValue('ordcls_updated', date('Y-m-d H:i:s'));
+            if (!$this->save()) {
+                return false;
+            }
+            $comment = str_replace('{classid}', $class['ordcls_id'], Label::getLabel('LBL_PAYMENT_ON_CLASS_{classid}'));
+            $txn = new Transaction($class['teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
+            if (!$txn->credit($teacherAmount, $comment)) {
+                $this->error = $txn->getError();
+                return false;
+            }
+            $txn->sendEmail();
+        }
+        $txn = new AdminTransaction($class['ordcls_id'], AppConstant::GCLASS);
+        if (!$txn->logEarningTxn($earnings)) {
+            $this->error = $txn->getError();
+            return false;
+        }
+        return true;
     }
 
 }

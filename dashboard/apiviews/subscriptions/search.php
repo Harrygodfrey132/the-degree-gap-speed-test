@@ -1,7 +1,7 @@
 <?php
 
 $titleLabel = Label::getLabel('LBL_{lang-name}_-_{lesson-count}_LESSONS');
-$naLabel = Label::getLabel('LBL_N/A');
+$naLabel = Label::getLabel('LBL_NA');
 $statuses = Subscription::getStatuses();
 foreach ($subscriptions as &$subscription) {
     $status = $statuses[$subscription['ordsub_status']];

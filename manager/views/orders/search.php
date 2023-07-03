@@ -8,6 +8,7 @@ $arr_flds = [
     'order_item_count' => Label::getLabel('LBL_ITEMS'),
     'order_total_amount' => Label::getLabel('LBL_TOTAL'),
     'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
+    'order_reward_value' => Label::getLabel('LBL_REWARDS'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_status' => Label::getLabel('LBL_STATUS'),
@@ -46,6 +47,7 @@ foreach ($orders as $row) {
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
                 break;
             case 'order_discount_value':
+            case 'order_reward_value':
             case 'order_total_amount':
             case 'order_net_amount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
@@ -57,7 +59,7 @@ foreach ($orders as $row) {
                 $td->appendElement('plaintext', [], Order::getStatusArr($row[$key]), true);
                 break;
             case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_N/A'), true);
+                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], FatDate::format($row[$key], true), true);
@@ -72,6 +74,6 @@ if (count($orders) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_No_Records_Found'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmOrderSearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $pagingArr = ['pageCount' => ceil($recordCount / $post['pagesize']), 'pageSize' => $post['pagesize'], 'page' => $post['pageno'], 'recordCount' => $recordCount];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

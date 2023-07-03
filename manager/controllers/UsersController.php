@@ -128,7 +128,7 @@ class UsersController extends AdminBaseController
         }
         $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
         $page = $post['page'];
-        $srch = new SearchBase(User::DB_TBL, 'user');
+        $srch = new SearchBased(User::DB_TBL, 'user');
         $srch->joinTable(User::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
         $srch->addDirectCondition('user.user_deleted IS NULL');
         $srch->addOrder('user.user_active', 'DESC');
@@ -168,6 +168,9 @@ class UsersController extends AdminBaseController
         if (!empty($user_regdate_to)) {
             $user_regdate_to = MyDate::formatToSystemTimezone($user_regdate_to . " 23:59:59");
             $srch->addCondition('user.user_created', '<=', $user_regdate_to, 'AND', true);
+        }
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
         }
         $srch->addMultipleFields([
             'user.user_id', 'user_email', 'user_registered_as', 'user_verified',
@@ -395,10 +398,19 @@ class UsersController extends AdminBaseController
         if (empty(User::getAttributesById($userId, 'user_id'))) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
+        $db = FatApp::getDb();
+        $db->startTransaction();
         $user = new User($userId);
         if (!$user->updateStatus($status)) {
+            $db->rollbackTransaction();
             FatUtility::dieJsonError($user->getError());
         }
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $db->rollbackTransaction();
+            FatUtility::dieJsonError($record->getError());
+        }
+        $db->commitTransaction();
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
 
@@ -479,7 +491,7 @@ class UsersController extends AdminBaseController
      */
     private function getUserSearchForm(): Form
     {
-        $frm = new Form('frmUserSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_NAME_OR_EMAIL'), 'keyword', '', ['id' => 'keyword', 'autocomplete' => 'off']);
         $frm->addSelectBox(Label::getLabel('LBL_USER_TYPE'), 'type', User::getUserTypes(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_EMAIL_VERIFIED'), 'user_verified', AppConstant::getYesNoArr(), '', [], Label::getLabel('LBL_SELECT'));

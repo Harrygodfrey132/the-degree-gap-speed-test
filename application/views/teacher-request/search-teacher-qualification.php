@@ -44,7 +44,7 @@
                                                 </a>
                                                 <?php
                                             } else {
-                                                echo Label::getLabel('LBL_N/A');
+                                                echo Label::getLabel('LBL_NA');
                                             }
                                             ?>
                                         </div>

@@ -95,7 +95,7 @@ $pmethod = array_column($pmethods, 'pmethod_code', 'pmethod_id');
                             <div class="actions-group">
                                 <a href="javascript:view('<?php echo $order['order_id']; ?>', '<?php echo $order['order_type']; ?>');" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                     <svg class="icon icon--cancel icon--small">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#list'; ?>"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#list'; ?>"></use>
                                     </svg>
                                 </a>
                             </div>

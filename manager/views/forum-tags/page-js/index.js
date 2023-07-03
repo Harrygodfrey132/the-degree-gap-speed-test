@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    search(document.frmForumTagSearch);
+    search(document.srchForm);
 });
 (function () {
     var active = 1;
@@ -13,14 +13,14 @@ $(document).ready(function () {
     };
 
     goToSearchPage = function (pageno) {
-        var frm = document.frmLessonSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
 
     clearSearch = function () {
-        document.frmForumTagSearch.reset();
-        search(document.frmForumTagSearch);
+        document.srchForm.reset();
+        search(document.srchForm);
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('ForumTags', 'form', [id]), '', function (response) {
@@ -32,7 +32,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('ForumTags', 'setup'), fcom.frmData(frm), function (res) {
-            search(document.frmForumTagSearch);
+            search(document.srchForm);
             let element = $('.tabs_nav a.active').parent().next('li');
             $(document).trigger('close.facebox');
         });
@@ -44,7 +44,7 @@ $(document).ready(function () {
         }
         var data = 'ftag_id=' + id;
         fcom.updateWithAjax(fcom.makeUrl('ForumTags', 'deleteRecord'), data, function (res) {
-            search(document.frmForumTagSearch);
+            search(document.srchForm);
         });
     };
     restoreTag = function (id) {
@@ -53,7 +53,7 @@ $(document).ready(function () {
         }
         var data = 'ftag_id=' + id;
         fcom.updateWithAjax(fcom.makeUrl('ForumTags', 'restoreTag'), data, function (res) {
-            search(document.frmForumTagSearch);
+            search(document.srchForm);
         });
     };
     activeStatus = function (obj) {

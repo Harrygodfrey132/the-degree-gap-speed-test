@@ -54,6 +54,6 @@ if (count($logs) == 0) {
     $tbl->appendElement('tr')->appendElement('td', array('colspan' => count($flds)), Label::getLabel('LBL_No_Records_Found'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($post, array('name' => 'logPaging'));
+echo FatUtility::createHiddenFormFromData($post, array('name' => 'srchFormPaging'));
 $pagingArr = array('pageCount' => $pageCount, 'page' => $post['pageno'], 'recordCount' => $recordCount);
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);

@@ -36,21 +36,27 @@ class ForumReportedQuestionsController extends AdminBaseController
         $searchForm = $this->getSearchForm();
         $post = $searchForm->getFormDataFromArray(FatApp::getPostedData());
         $keyword = FatApp::getPostedData('keyword');
-        $status = FatApp::getPostedData('status', FatUtility::VAR_INT, -1);
         $srch = ForumReportedQuestion::getSearchObject($this->siteLangId);
         if (0 < strlen($keyword)) {
             $srch->addCondition('fque_title', 'like', '%' . $keyword . '%');
         }
-        if (-1 < $status) {
-            $srch->addCondition('fquerep_status', '=', $status);
+        if ($post['status'] != '') {
+            $srch->addCondition('fquerep_status', '=', $post['status']);
         }
-        $srch->addMultipleFields(['fquerep_frireason_id', 'IFNULL(frireason_name, frireason_identifier) as fquerep_title', 'fque_title', 'CONCAT(user_first_name, " ", user_last_name) AS username', 'fquerep_id', 'fquerep_added_on', 'fquerep_status']);
+        $srch->addMultipleFields([
+            'IFNULL(frireason_name, frireason_identifier) as fquerep_title', 'fque_title',
+            'CONCAT(user_first_name, " ", user_last_name) AS username', 'fquerep_frireason_id',
+            'fquerep_id', 'fquerep_added_on', 'fquerep_status'
+        ]);
         $post['pageno'] = $post['pageno'] ?? 1;
         $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
         $srch->addOrder('fquerep_id', 'DESC');
         $srch->addOrder('fquerep_status', 'ASC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $languages = Language::getAllNames();
         $this->sets([
@@ -170,7 +176,7 @@ class ForumReportedQuestionsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmReportedQueSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_keyword'), 'keyword', '');
         $statusArr = ForumQuestion::getReportStatusArray();
         $statusArr = ['-1' => Label::getLabel('LBL_All')] + $statusArr;

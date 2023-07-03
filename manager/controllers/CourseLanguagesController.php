@@ -28,9 +28,7 @@ class CourseLanguagesController extends AdminBaseController
      */
     public function index()
     {
-        $this->sets([
-            'canEdit' => $this->objPrivilege->canEditCourseLanguage(true),
-        ]);
+        $this->set('canEdit', $this->objPrivilege->canEditCourseLanguage(true));
         $this->_template->render();
     }
 
@@ -39,18 +37,17 @@ class CourseLanguagesController extends AdminBaseController
      */
     public function search()
     {
-        $srch = new SearchBase(CourseLanguage::DB_TBL, 'clang');
-        $srch->joinTable(
-            CourseLanguage::DB_TBL_LANG,
-            'LEFT JOIN',
-            'clanglang.clanglang_clang_id = clang.clang_id AND clanglang.clanglang_lang_id = ' . $this->siteLangId,
-            'clanglang'
-        );
+        $srch = new SearchBased(CourseLanguage::DB_TBL, 'clang');
+        $srch->joinTable(CourseLanguage::DB_TBL_LANG, 'LEFT JOIN', 'clanglang.clanglang_clang_id '
+                . ' = clang.clang_id AND clanglang.clanglang_lang_id = ' . $this->siteLangId, 'clanglang');
+        $srch->addCondition('clang_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addOrder('clang_order', 'ASC');
         $srch->addOrder('clang_active', 'DESC');
-        $srch->addCondition('clang_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
+        if (FatApp::getPostedData('export')) {
+            return ['post' => FatApp::getPostedData(), 'srch' => $srch];
+        }
         $this->sets([
             'arrListing' => FatApp::getDb()->fetchAll($srch->getResultSet()),
             'canEdit' => $this->objPrivilege->canEditCourseLanguage(true)
@@ -247,8 +244,8 @@ class CourseLanguagesController extends AdminBaseController
         $fld = $frm->addHiddenField('', 'clang_id');
         $fld->requirements()->setRequired();
         $fld->requirements()->setIntPositive();
-        $fld = $frm->addRequiredField(Label::getLabel('LBL_LANGUAGE_IDENTIFIER'), 'clang_identifier', '', 
-            ['id' => 'clang_identifier']
+        $fld = $frm->addRequiredField(Label::getLabel('LBL_LANGUAGE_IDENTIFIER'), 'clang_identifier', '',
+                ['id' => 'clang_identifier']
         );
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'clang_active', AppConstant::getActiveArr(), '', [], '');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_CHANGES'));
@@ -301,4 +298,5 @@ class CourseLanguagesController extends AdminBaseController
         }
         return false;
     }
+
 }

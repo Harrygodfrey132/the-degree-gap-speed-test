@@ -30,7 +30,7 @@ class Timezone extends MyAppModel
      * @param bool $active
      * @return SearchBase
      */
-    public static function getSearchObject(int $langId)
+    public static function getSearchObject(int $langId): SearchBase
     {
         $srch = new SearchBase(static::DB_TBL, 'tz');
         $srch->joinTable(static::DB_TBL_LANG, 'LEFT OUTER JOIN', 'tz_l.timezonelang_timezone_id '

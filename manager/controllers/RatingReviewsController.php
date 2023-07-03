@@ -58,7 +58,7 @@ class RatingReviewsController extends AdminBaseController
         if (!$post = $srchFrm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($srchFrm->getValidationErrors()));
         }
-        $srch = new SearchBase(RatingReview::DB_TBL, 'ratrev');
+        $srch = new SearchBased(RatingReview::DB_TBL, 'ratrev');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = ratrev.ratrev_user_id', 'learner');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = ratrev.ratrev_teacher_id', 'teacher');
         $srch->addMultipleFields([
@@ -95,6 +95,9 @@ class RatingReviewsController extends AdminBaseController
         $srch->addOrder('ratrev_id', 'DESC');
         $srch->setPageNumber($post['pageno']);
         $srch->setPageSize(FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $this->sets([
             'reviews' => FatApp::getDb()->fetchAll($srch->getResultSet()),
             'canEdit' => $canEdit,
@@ -178,7 +181,7 @@ class RatingReviewsController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmRatingReviewSearch');
+        $frm = new Form('srchForm');
         $frm->addHiddenField(Label::getLabel('LBL_REVIEW_BY'), 'ratrev_user_id');
         $frm->addHiddenField(Label::getLabel('LBL_REVIEW_TO'), 'ratrev_teacher_id');
         $frm->addTextBox(Label::getLabel('LBL_REVIEW_BY'), 'ratrev_user');

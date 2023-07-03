@@ -1,6 +1,5 @@
 /* global fcom, langLbl */
 $(function () {
-    var currentPage = 1;
     var dv = '#listItems';
     search = function (frm) {
         fcom.ajax(fcom.makeUrl('PackageClasses', 'search'), fcom.frmData(frm), function (t) {
@@ -14,12 +13,12 @@ $(function () {
     };
 
     clearSearch = function () {
-        document.frmSrch.reset();
-        document.frmSrch.teacher_id.value = '';
-        search(document.frmSrch);
+        document.srchForm.reset();
+        document.srchForm.teacher_id.value = '';
+        search(document.srchForm);
     };
     goToSearchPage = function (page) {
-        var frm = document.frmSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.page).val(page);
         search(frm);
     };
@@ -46,5 +45,5 @@ $(function () {
     $('input[name=\'teacher\']').keyup(function () {
         $('input[name=\'teacher_id\']').val('');
     });
-    search(document.frmSrch);
+    search(document.srchForm);
 });

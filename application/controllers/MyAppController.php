@@ -48,7 +48,6 @@ class MyAppController extends FatController
             'cookieConsent' => $this->cookieConsent,
             'messageData' => Message::getData(),
         ]);
-        $siteLanguages = $this->getSiteLanguages();
         if (!API_CALL) {
             $this->sets([
                 'siteLanguages' => $siteLanguages,
@@ -121,6 +120,7 @@ class MyAppController extends FatController
     protected function setLoggedUser()
     {
         UserAuth::isUserLogged();
+        UserAuth::setReferal();
         $this->siteUserType = User::LEARNER;
         $userId = API_CALL ? AppToken::getUserId() : UserAuth::getLoggedUserId();
         $this->siteUser = User::getDetail($userId);

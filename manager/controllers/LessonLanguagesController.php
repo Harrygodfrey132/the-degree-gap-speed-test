@@ -40,10 +40,11 @@ class LessonLanguagesController extends AdminBaseController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        $srch = new SearchBase(Order::DB_TBL, 'orders');
+        $srch = new SearchBased(Order::DB_TBL, 'orders');
         $srch->joinTable(Order::DB_TBL_LESSON, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'ordles');
         $srch->joinTable(TeachLanguage::DB_TBL, 'INNER JOIN', 'tlang.tlang_id = ordles.ordles_tlang_id', 'tlang');
-        $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id and tlanglang.tlanglang_lang_id =' . $this->siteLangId, 'tlanglang');
+        $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id '
+        . ' and tlanglang.tlanglang_lang_id =' . $this->siteLangId, 'tlanglang');
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_LESSON, Order::TYPE_SUBSCR]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addMultipleFields([
@@ -71,6 +72,9 @@ class LessonLanguagesController extends AdminBaseController
         $srch->setPageSize($post['pagesize']);
         $srch->addGroupBy('ordles_tlang_id');
         $srch->addOrder('totalsold', 'DESC');
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('postedData', $post);
         $this->set("records", $records);
@@ -87,7 +91,7 @@ class LessonLanguagesController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmLessonLanguages');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'ordles_tlang', '', ['id' => 'ordles_tlang', 'autocomplete' => 'off']);
         $frm->addHiddenField('', 'ordles_tlang_id', '', ['id' => 'ordles_tlang_id', 'autocomplete' => 'off']);
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'order_addedon_from', '', ['readonly' => 'readonly', 'class' => 'small dateTimeFld field--calender']);

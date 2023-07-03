@@ -1,0 +1,67 @@
+<?php
+
+defined('SYSTEM_INIT') or die('Invalid Usage.');
+if (count($records) == 0) {
+    $this->includeTemplate('_partial/no-record-found.php');
+    return;
+}
+$tooltips = [];
+$columnArr = [
+    'srno' => Label::getLabel('LBL_SRNO'),
+    'admtxn_amount' => Label::getLabel('LBL_EARNING'),
+    'admtxn_record_type' => Label::getLabel('LBL_EARNING_TYPE'),
+    'admtxn_datetime' => Label::getLabel('LBL_DATETIME'),
+    'admtxn_comment' => Label::getLabel('LBL_DESCRIPTION'),
+    'action' => Label::getLabel('LBL_ACTION'),
+];
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tr = $tbl->appendElement('thead')->appendElement('tr');
+foreach ($columnArr as $key => $value) {
+    $th = $tr->appendElement('th', ['title' => $tooltips[$key] ?? ''], $value);
+    if (!empty($tooltips[$key] ?? '')) {
+        $svg = $th->appendElement('svg', ['xmlns' => "http://www.w3.org/2000/svg", 'width' => "12", 'height' => "12", 'viewBox' => "0 0 24 24", 'style' => 'margin-left:3px;margin-bottom: -1px']);
+        $svg->appendElement('path', ['d' => "M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-.001 5.75c.69 0 1.251.56 1.251 1.25s-.561 1.25-1.251 1.25-1.249-.56-1.249-1.25.559-1.25 1.249-1.25zm2.001 12.25h-4v-1c.484-.179 1-.201 1-.735v-4.467c0-.534-.516-.618-1-.797v-1h3v6.265c0 .535.517.558 1 .735v.999z"]);
+    }
+}
+$srno = $post['pageno'] == 1 ? 0 : $post['pagesize'] * ($post['pageno'] - 1);
+foreach ($records as $row) {
+    $srno++;
+    $tr = $tbl->appendElement('tr');
+    foreach ($columnArr as $key => $val) {
+        $td = $tr->appendElement('td');
+        switch ($key) {
+            case 'srno':
+                $td->appendElement('plaintext', [], $srno);
+                break;
+            case 'admtxn_amount':
+                $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
+                break;
+            case 'admtxn_record_type':
+                $td->appendElement('plaintext', [], AdminTransaction::getTypes($row[$key]), true);
+                break;
+            case 'admtxn_datetime':
+                $td->appendElement('plaintext', [], MyDate::formatDate($row['admtxn_datetime']));
+                break;
+            case 'action':
+                $ul = $td->appendElement("ul", ["class" => "actions"]);
+                $li = $ul->appendElement("li");
+                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['admtxn_record_id'] . " , " . $row['admtxn_record_type'] . ")"], '<i class="ion-eye icon"></i>', true);
+                break;
+            default:
+                $td->appendElement('plaintext', [], $row[$key]);
+                break;
+        }
+    }
+}
+if (empty($records)) {
+    $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($columnArr)], Label::getLabel('LBL_No_Records_Found'));
+}
+echo $tbl->getHtml();
+$pagingArr = [
+    'pageSize' => $post['pagesize'],
+    'page' => $post['pageno'],
+    'recordCount' => $recordCount,
+    'pageCount' => ceil($recordCount / $post['pagesize']),
+];
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmSearchPaging']);
+$this->includeTemplate('_partial/pagination.php', $pagingArr, false);

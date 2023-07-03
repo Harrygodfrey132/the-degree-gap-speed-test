@@ -26,7 +26,6 @@ class WalletController extends AdminBaseController
     public function index()
     {
         $frmSearch = $this->getSearchForm();
-        $frmSearch->fill(FatApp::getPostedData());
         $this->set('frmSearch', $frmSearch);
         $this->_template->render();
     }
@@ -51,6 +50,9 @@ class WalletController extends AdminBaseController
         $srch->addOrder('order_id', 'DESC');
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
         $orders = $srch->fetchAndFormat();
         $this->set('post', $post);
         $this->set('orders', $orders);
@@ -67,7 +69,7 @@ class WalletController extends AdminBaseController
      */
     private function getSearchForm(): Form
     {
-        $frm = new Form('frmWalletSearch');
+        $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['id' => 'keyword', 'autocomplete' => 'off']);
         $frm->addSelectBox(Label::getLabel('LBL_Payment_Status'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'true']);

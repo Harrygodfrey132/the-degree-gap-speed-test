@@ -1,0 +1,87 @@
+<?php
+
+class ExportClasses extends Export
+{
+
+    public function __construct(int $langId, int $exportId = 0)
+    {
+        $this->type = static::CLASSES;
+        parent::__construct($langId, $exportId);
+    }
+
+    public function getFields(): array
+    {
+        $this->headers = [
+            'ordcls_id' => Label::getLabel('LBL_CLASS_ID'),
+            'order_id' => Label::getLabel('LBL_ORDER_ID'),
+            'learner_name' => Label::getLabel('LBL_LEARNER'),
+            'teacher_name' => Label::getLabel('LBL_TEACHER'),
+            'grpcls_tlang_id' => Label::getLabel('LBL_LANGUAGE'),
+            'ordcls_amount' => Label::getLabel('LBL_TOTAL'),
+            'ordcls_discount' => Label::getLabel('LBL_DISCOUNT'),
+            'ordcls_reward_discount' => Label::getLabel('LBL_REWARDS'),
+            'ordcls_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
+            'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
+            'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
+            'ordcls_status' => Label::getLabel('LBL_STATUS'),
+            'order_addedon' => Label::getLabel('LBL_DATETIME'),
+        ];
+        return [
+            'CONCAT(learner.user_first_name, " ", learner.user_last_name) AS learner_name',
+            'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
+            '(ordcls_amount - ordcls_discount - ordcls_reward_discount) AS ordcls_net_amount',
+            'ordcls_amount', 'ordcls_discount', 'order_id', 'ordcls_id', 'grpcls_tlang_id',
+            'order_payment_status', 'ordcls_status', 'order_pmethod_id', 'order_addedon',
+            'ordcls_reward_discount'
+        ];
+    }
+
+    public function writeData($fh, $rs): int
+    {
+        $count = 0;
+        $payins = PaymentMethod::getPayins();
+        $tlangs = TeachLanguage::getAllLangs($this->langId);
+        fputcsv($fh, array_values($this->headers));
+        while ($row = FatApp::getDb()->fetch($rs)) {
+            fputcsv($fh, [
+                'ordcls_id' => $row['ordcls_id'],
+                'order_id' => Order::formatOrderId($row['order_id']),
+                'learner_name' => $row['learner_name'],
+                'teacher_name' => $row['teacher_name'],
+                'grpcls_tlang_id' => $tlangs[$row['grpcls_tlang_id']] ?? 'NA',
+                'ordcls_amount' => MyUtility::formatMoney($row['ordcls_amount']),
+                'ordcls_discount' => MyUtility::formatMoney($row['ordcls_discount']),
+                'ordcls_reward_discount' => MyUtility::formatMoney($row['ordcls_reward_discount']),
+                'ordcls_net_amount' => MyUtility::formatMoney($row['ordcls_net_amount']),
+                'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
+                'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',
+                'ordcls_status' => OrderClass::getStatuses($row['ordcls_status']),
+                'order_addedon' => MyDate::formatDate($row['order_addedon']),
+            ]);
+            $count++;
+        }
+        return $count;
+    }
+
+    public static function formatFilter(array $filters): array
+    {
+        $row = [];
+        foreach ($filters as $key => $value) {
+            switch ($key) {
+                case 'order_payment_status':
+                    $filters[$key] = Order::getPaymentArr($value);
+                    break;
+                case 'ordcls_status':
+                    $filters[$key] = OrderClass::getStatuses($value);
+                    break;
+                case 'order_addedon_from':
+                case 'order_addedon_to':
+                    $filters[$key] = MyDate::formatDate($value, 'Y-m-d');
+            }
+            $label = ucwords(str_replace("_", " ", $key));
+            array_push($row, $label . ': ' . $filters[$key]);
+        }
+        return $row;
+    }
+
+}

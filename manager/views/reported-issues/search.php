@@ -67,5 +67,5 @@ if (count($records) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_No_Records_Found'));
 }
 echo $tbl->getHtml();
-echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmUserSearchPaging']);
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'srchFormPaging']);
 $this->includeTemplate('_partial/pagination.php', ['pageCount' => ceil($recordCount / $post['pageSize']), 'page' => $post['page'], 'pageSize' => $post['pageSize'], 'recordCount' => $recordCount], false);
