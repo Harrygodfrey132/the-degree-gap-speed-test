@@ -8,9 +8,6 @@
 <?php } ?>
 <main class="main">
     <div class='container container-fluid'>
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_Sales_Report'); ?></h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">

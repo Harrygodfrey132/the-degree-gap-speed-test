@@ -4,9 +4,6 @@ $frmSearch->getField('btn_submit')->attachField($frmSearch->getField('btn_clear'
 ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_LESSON_STATS'); ?></h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
