@@ -1,7 +1,8 @@
 <?php
 
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$arr_flds = ['listserial' => Label::getLabel('LBL_SRNO'),
+$arr_flds = [
+    'listserial' => Label::getLabel('LBL_SRNO'),
     'author_name' => Label::getLabel('LBL_Author_Name'),
     'bcontributions_author_email' => Label::getLabel('LBL_Author_Email'),
     'bcontributions_author_phone' => Label::getLabel('LBL_Author_Phone'),
@@ -11,7 +12,7 @@ $arr_flds = ['listserial' => Label::getLabel('LBL_SRNO'),
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered', 'id' => 'post']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'post']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);

@@ -9,7 +9,7 @@ $arr_flds = [
     'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);

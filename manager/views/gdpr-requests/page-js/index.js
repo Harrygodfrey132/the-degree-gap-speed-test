@@ -13,7 +13,7 @@ $(document).ready(function () {
     };
     view = function (requestId) {
         fcom.ajax(fcom.makeUrl('GdprRequests', 'view'), {id: requestId}, function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     updateStatus = function (frm) {

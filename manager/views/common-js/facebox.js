@@ -33,7 +33,7 @@
  *  The above will open a facebox with "some html" as the content.
  *
  *    jQuery.facebox(function($) {
- *      $.get('blah.html', function(data) { $.facebox(data) })
+ *      $.get('blah.html', function(data) { $.yocoachmodal(data) })
  *    })
  *
  *  The above will show a loading screen before the passed function is called,

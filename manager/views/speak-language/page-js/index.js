@@ -13,7 +13,7 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('SpeakLanguage', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -22,7 +22,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('SpeakLanguage', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.sLangId, langId);
@@ -33,7 +33,7 @@ $(document).ready(function () {
     }
     langForm = function (sLangId, langId) {
         fcom.ajax(fcom.makeUrl('SpeakLanguage', 'langForm', [sLangId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     langSetup = function (frm) {
@@ -42,7 +42,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('SpeakLanguage', 'langSetup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 if (!element.find('a').hasClass('media-js')) {
                     let langId = element.find('a').attr('data-id');
@@ -97,7 +97,7 @@ $(document).ready(function () {
     };
     mediaForm = function (sLangId) {
         fcom.ajax(fcom.makeUrl('SpeakLanguage', 'mediaForm', [sLangId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     removeFile = function (sLangId, fileType) {

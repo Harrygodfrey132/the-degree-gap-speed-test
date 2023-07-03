@@ -1,13 +1,15 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (count($logs)) { ?>
-    <section class="section">
-        <div class="sectionhead">
-            <h4><?php echo Label::getLabel('LBL_Issue_Log'); ?></h4>
+    <div class="card">
+        <div class="card-head">
+            <div class="card-head-label">
+                <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Issue_Log'); ?></h3>
+            </div>
             <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
-                <span class="-color-primary color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
+                <span class="color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
             <?php } ?>
         </div>
-        <div class="sectionbody">
+        <div class="card-table">
             <table class="table table--details">
                 <thead>
                     <tr>
@@ -41,24 +43,25 @@
                 </tbody>
             </table>
         </div>
-    </section>
+    </div>
 <?php } ?>
 <?php
 if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
     $frm->developerTags['colClassPrefix'] = 'col-md-';
     $frm->developerTags['fld_default_col'] = 12;
     $frm->setFormTagAttribute('id', 'actionForm');
-    $frm->setFormTagAttribute('class', 'web_form');
+    $frm->setFormTagAttribute('class', 'form');
     $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
-    ?>
-    <span class="gap"></span>
-    <span class="gap"></span>
-    <section class="section">
-        <div class="sectionhead">
-            <h4><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h4>
+?>
+
+    <div class="card">
+        <div class="card-head">
+            <div class="card-head-label">
+                <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h3>
+            </div>
         </div>
-        <div class="sectionbody">
+        <div class="card-table">
             <?php echo $frm->getFormHtml(); ?>
         </div>
-    </section>
+    </div>
 <?php } ?>

@@ -19,7 +19,7 @@ $(document).ready(function () {
     };
     urlForm = function (seourlId) {
         fcom.ajax(fcom.makeUrl('UrlRewriting', 'form'), {seourlId: seourlId}, function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     setup = function (frm) {

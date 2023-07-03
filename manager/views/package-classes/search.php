@@ -11,7 +11,7 @@ $arr_flds = [
     'grpcls_added_on' => Label::getLabel('LBL_CREATED'),
     'grpcls_status' => Label::getLabel('LBL_STATUS'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);

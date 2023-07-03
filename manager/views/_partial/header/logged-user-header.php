@@ -1,60 +1,137 @@
-<div id="wrapper">
+<div class="app">
+    <?php $this->includeTemplate('_partial/header/left-navigation.php') ?>
     <!--header start here-->
-    <header id="header" class="no-print">
-        <div class="headerwrap">
-            <div class="one_third_grid"><a href="javascript:void(0);" class="menutrigger"><span></span></a></div>
-            <div class="one_third_grid logo"><a href="<?php echo MyUtility::makeUrl('home'); ?>"><?php echo MyUtility::getLogo(); ?></a></div>
-            <div class="one_third_grid">
-                <ul class="iconmenus">
-                    <?php if ($controllerName == 'Home' && $actionName == 'index' && $objPrivilege->canViewSalesReport(true)) { ?>
-                        <li class="viewstore">
-                            <a title="<?php echo Label::getLabel('LBL_REGENERATE_STATS') . ' (' . $regendatedtime . ')'; ?>" onclick="regenerateStat();" href="javascript:void(0);">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M11 .543c.33-.029.663-.043 1-.043C18.351.5 23.5 5.649 23.5 12c0 .337-.014.67-.043 1h-1.506c-.502 5.053-4.766 9-9.951 9-5.523 0-10-4.477-10-10 0-5.185 3.947-9.449 9-9.95V.542zM11 13V4.062A8.001 8.001 0 0 0 12 20a8.001 8.001 0 0 0 7.938-7H11zm10.448-2A9.503 9.503 0 0 0 13 2.552V11h8.448z"/></svg>
-                            </a>
-                        </li>
-                    <?php } ?>
 
-                    <li class="viewstore">
-                        <a title="<?php echo Label::getLabel('LBL_View_Portal'); ?>" href="<?php echo CONF_WEBROOT_FRONT_URL; ?>" target="_blank"><img src="<?php echo CONF_WEBROOT_URL; ?>images/store.svg" width="20" alt=""></a>
-                    </li>
-                    <li class="erase">
-                        <a title="<?php echo Label::getLabel('LBL_Clear_Cache'); ?>" href="javascript:void(0)" onclick="clearCache()"><img class="iconerase" alt="" src="<?php echo CONF_WEBROOT_URL; ?>images/header_icon_2.svg"></a>
-                    </li>
-                    <li class="droplink">
-                        <a href="javascript:void(0)" title="Language"><img src="<?php echo CONF_WEBROOT_URL; ?>images/icon_langs.svg" width="20" alt=""></a>
-                        <div class="dropwrap">
-                            <div class="head"><?php echo Label::getLabel('LBL_Select_Language'); ?></div>
-                            <div class="body">
-                                <ul class="linksvertical">
-                                    <?php foreach ($siteLanguages as $langId => $language) { ?>
-                                        <li <?php echo ($siteLangId == $language['language_id']) ? 'class="is--active"' : ''; ?>><a href="javascript:void(0);" onClick="setSiteDefaultLang(<?php echo $language['language_id']; ?>)"><?php echo html_entity_decode($language['language_name']); ?></a></li>
-                                    <?php } ?>
-                                </ul>
-                            </div>
-                        </div>
-                    </li>
-                    <li class="droplink user-account">
-                        <figure class="user-account__media"><img id="leftmenuimgtag" alt="" src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_ADMIN_PROFILE_IMAGE, $adminLoggedId, Afile::SIZE_SMALL]); ?>" alt=""></figure>
-                        <div class="dropwrap">
-                            <div class="head"><?php echo Label::getLabel('LBL_Welcome'); ?> <?php echo $adminName; ?></div>
-                            <div class="body">
-                                <ul class="linksvertical">
-                                    <li class=""><a href="<?php echo MyUtility::makeUrl('profile'); ?>"><?php echo Label::getLabel('LBL_View_Profile'); ?></a></li>
-                                    <li class=""><a href="<?php echo MyUtility::makeUrl('profile', 'changePassword'); ?>"><?php echo Label::getLabel('LBL_Change_Password'); ?></a></li>
-                                    <li class=""><a href="javascript:void(0);" onclick="logout();"><?php echo Label::getLabel('LBL_Logout'); ?></a></li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="searchwrap">
-            <div class="searchform"><input type="text" /></div><a href="javascript:void(0)" class="searchclose searchtoggle"></a>
-        </div>
-    </header>
     <!--header end here-->
     <!--body start here-->
-    <div id="body">
-        <?php $this->includeTemplate('_partial/header/left-navigation.php') ?>
+    <div class="wrap">
+        <header class="main-header mainHeaderJs">
+            <div class="container-fluid">
+                <div class="main-header-inner">
+                    <div class="page-title">
+                        <h1>
+                            <?php
+                            if (!empty($this->variables['pageText']) && array_key_exists('pageTitle', $this->variables['pageText'])) {
+                                echo $this->variables['pageText']['pageTitle'];
+                            } else {
+                                echo Label::getLabel('NAV_DASHBOARD', $siteLangId);
+                            }
+                            ?>
+                        </h1>
+                        <?php if (isset($this->variables['pageText']['pageSummary'])) { ?>
+                            <span class="page-title-sub"> <?php echo $this->variables['pageText']['pageSummary']; ?> <a href="javascript:void(0)" class="openAlertJs" data-pageid="<?php echo $this->variables['pageText']['plangId']; ?>" data-name="<?php echo 'alert_' . $this->variables['pageText']['plangId']; ?>">
+                                    <?php if (!empty($this->variables['pageText']['pageWarringMsg'])) { ?>
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </a>
+                            </span>
+                        <?php } ?>
+                    <?php } ?>
+                    </div>
+                    <div class="main-header-toolbar">
+                        <div class="header-action">
+                            <div class="header-action__item">
+                                <?php if ($controllerName == 'Home' && $actionName == 'index' && $objPrivilege->canViewSalesReport(true)) { ?>
+                                    <a class="header-action__trigger" title="<?php echo Label::getLabel('LBL_REGENERATE_STATS') . ' (' . $regendatedtime . ')'; ?>" onclick="regenerateStat();" href="javascript:void(0);">
+                                        <span class="icon">
+                                            <svg class="svg" width="20" height="20">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icon-stats">
+                                                </use>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                <?php } ?>
+                            </div>
+                            <div class="header-action__item">
+                                <a class="header-action__trigger" title="<?php echo Label::getLabel('LBL_View_Portal'); ?>" href="<?php echo CONF_WEBROOT_FRONT_URL; ?>" target="_blank">
+                                    <span class="icon">
+                                        <svg class="svg" width="20" height="20">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icon-store">
+                                            </use>
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="header-action__item">
+                                <a class="header-action__trigger" title="<?php echo Label::getLabel('LBL_Clear_Cache'); ?>" href="javascript:void(0)" onclick="clearCache()">
+                                    <span class="icon">
+                                        <svg class="svg" width="20" height="20">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icon-cache">
+                                            </use>
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                            <div class="header-action__item">
+                                <div class="dropdown">
+                                    <a class="dropdown-toggle header-action__trigger no-after" data-bs-toggle="dropdown" href="javascript:void(0)">
+                                        <span class="icon">
+                                            <svg class="svg" width="20" height="20">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#icon-lang">
+                                                </use>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                    <div class="header-action__target dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim dropDownMenuBlockClose">
+                                        <div class="pt-3 pb-0 px-4">
+                                            <h6 class="mb-0"><?php echo Label::getLabel('LBL_Select_Language'); ?></h6>
+                                        </div>
+                                        <nav class="nav nav--header-account">
+                                            <?php foreach ($siteLanguages as $langId => $language) { ?>
+                                                <div <?php echo ($siteLangId == $language['language_id']) ? 'class="is--active"' : ''; ?>><a href="javascript:void(0);" onClick="setSiteDefaultLang(<?php echo $language['language_id']; ?>)"><?php echo html_entity_decode($language['language_name']); ?></a></div>
+                                            <?php } ?>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="header-action__item">
+                                <div class="dropdown header-account">
+                                    <a class="dropdown-toggle header-action__trigger no-before no-after" data-bs-toggle="dropdown" href="javascript:void(0)">
+                                        <span class="header-account__img">
+                                            <img id="leftmenuimgtag" alt="" src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_ADMIN_PROFILE_IMAGE, $adminLoggedId, Afile::SIZE_SMALL]); ?>" alt="">
+                                        </span>
+                                    </a>
+                                    <div class="header-action__target dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim dropDownMenuBlockClose">
+                                        <div class="header-account__avtar">
+                                            <div class="profile">
+                                                <div class="profile__img">
+                                                    <img id="leftmenuimgtag" alt="" src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_ADMIN_PROFILE_IMAGE, $adminLoggedId, Afile::SIZE_SMALL]); ?>" alt="">
+                                                </div>
+                                                <div class="profile__detail">
+                                                    <h6><?php echo Label::getLabel('LBL_HI'); ?>, <?php echo $adminName; ?></h6>
+                                                    <span><a href="mailto:">Email Address</a></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="separator m-0"></div>
+                                        <nav class="nav nav--header-account">
+                                            <a href="<?php echo MyUtility::makeUrl('profile'); ?>"><?php echo Label::getLabel('LBL_View_Profile'); ?></a>
+                                            <a href="<?php echo MyUtility::makeUrl('profile', 'changePassword'); ?>"><?php echo Label::getLabel('LBL_Change_Password'); ?></a>
+                                            <a href="javascript:void(0);" onclick="logout();"><?php echo Label::getLabel('LBL_Logout'); ?></a>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <?php if (isset($this->variables['pageText']['pageWarringMsg']) && !empty($this->variables['pageText']['pageWarringMsg']) && !Common::isSetCookie('alert_' . $this->variables['pageText']['plangId'])) { ?>
+                <div class="alert alert-solid-warning fade alertWarningJs show" role="alert">
+                    <div class="alert-icon"><i class="flaticon-warning"></i></div>
+                    <div class="alert-text"><?php echo nl2br($this->variables['pageText']['pageWarringMsg']); ?></div>
+                    <div class="alert-close">
+                        <button type="button" class="btn-close closeAlertJs <?php echo 'alert_' . $this->variables['pageText']['plangId']; ?>" data-bs-dismiss="alert" aria-label="Close" data-name="<?php echo 'alert_' . $this->variables['pageText']['plangId']; ?>">
+
+                        </button>
+                    </div>
+                </div>
+            <?php } ?>
+
+            <?php if (isset($this->variables['pageText']['pageRecommendations']) && !empty($this->variables['pageText']['pageRecommendations']) && !Common::isSetCookie('alert_' . $this->variables['pageText']['plangId'])) { ?>
+                <div class="alert alert-solid-info fade show" role="alert">
+                    <div class="alert-icon"><i class="flaticon-warning"></i></div>
+                    <div class="alert-text"><?php echo nl2br($this->variables['pageText']['pageRecommendations']); ?></div>
+                </div>
+            <?php } ?>
+        </header>

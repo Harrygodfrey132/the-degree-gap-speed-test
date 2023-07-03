@@ -8,7 +8,7 @@ $arr_flds = [
     'language_active' => Label::getLabel('LBL_Status'),
     'action' => Label::getLabel('LBL_Action'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -28,9 +28,15 @@ foreach ($arr_listing as $sn => $row) {
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 if ($canEdit) {
                     $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_Edit'), "onclick" => "editLanguageForm(" . $row['language_id'] . ")"], '<i class="ion-edit icon"></i>',
-                            true);
+                    $li->appendElement(
+                        'a',
+                        [
+                            'href' => 'javascript:void(0)', 'class' => 'button small green',
+                            'title' => Label::getLabel('LBL_Edit'), "onclick" => "editLanguageForm(" . $row['language_id'] . ")"
+                        ],
+                        '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#edit"></use></svg>',
+                        true
+                    );
                 }
                 break;
             case 'language_active':
@@ -38,7 +44,7 @@ foreach ($arr_listing as $sn => $row) {
                 if (!$row['language_active']) {
                     $active = '';
                 }
-                $statucAct = ( $canEdit === true ) ? 'toggleStatus(event,this)' : '';
+                $statucAct = ($canEdit === true) ? 'toggleStatus(event,this)' : '';
                 $str = '<label id="' . $row['language_id'] . '" class="statustab ' . $active . '" onclick="' . $statucAct . '">
 					  <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels"></span>
 					  <span class="switch-handles"></span>

@@ -16,7 +16,7 @@ if (!$canEdit) {
 } else {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered', 'id' => 'bpcategory']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'bpcategory']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -110,13 +110,13 @@ echo $tbl->getHtml();
 echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']);
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         var pcat_id = $('#bpcategory_parent').val();
         $('#bpcategory').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
                 order += '&pcat_id=' + pcat_id;
-                fcom.ajax(fcom.makeUrl('BlogPostCategories', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('BlogPostCategories', 'updateOrder'), order, function(res) {
                     searchBlogPostCategories(document.frmSearch);
                 });
             },

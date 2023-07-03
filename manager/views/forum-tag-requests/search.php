@@ -14,7 +14,7 @@ if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
 
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered table-dragable', 'id' => 'ForumReportIssueReasons']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'ForumReportIssueReasons']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');

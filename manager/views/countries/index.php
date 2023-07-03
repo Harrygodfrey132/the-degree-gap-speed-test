@@ -2,46 +2,39 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $search->setFormTagAttribute('onsubmit', 'searchCountry(this); return(false);');
 $search->setFormTagAttribute('id', 'frmSearch');
-$search->setFormTagAttribute('class', 'web_form');
+$search->setFormTagAttribute('class', 'form');
 $search->developerTags['colClassPrefix'] = 'col-md-';
 $search->developerTags['fld_default_col'] = 4;
 $search->getField('keyword')->addFieldtagAttribute('class', 'search-input');
 $search->getField('btn_clear')->addFieldtagAttribute('onclick', 'clearSearch();');
 ?>
-<div class='page'>
-    <div class='fixed_container'>
-        <div class="row">
-            <div class="space">
-                <div class="page__title">
-                    <div class="row">
-                        <div class="col--first col-lg-auto">
-                            <span class="page__icon"><i class="ion-android-star"></i></span>
-                            <h5><?php echo Label::getLabel('LBL_Manage_Countries'); ?> </h5>
-                            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
-                        </div>
-                        <div class="col-lg-auto">
-                            <div class="buttons-group">
-                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
-                            </div>
-                        </div>
+<main class="main">
+    <div class="container">
+        <div class="page__title">
+            <h5><?php echo Label::getLabel('LBL_Manage_Countries'); ?> </h5>
+        </div>
+        <div class="breadcrumb-wrap">
+            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+            <div class="action-toolbar">
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-head js--filter-trigger">
+                <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
+            </div>
+            <div class="card-body js--filter-target" style="display:none;">
+                <?php echo $search->getFormHtml(); ?>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-table">
+                <div id="listing" class="table-responsive">
+                    <div class="table-processing loaderJs">
+                        <div class="spinner spinner--sm spinner--brand"></div>
                     </div>
                 </div>
-                <section class="section searchform_filter">
-                    <div class="sectionhead">
-                        <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
-                    </div>
-                    <div class="sectionbody space togglewrap" style="display:none;">
-                        <?php echo $search->getFormHtml(); ?>
-                    </div>
-                </section>
-                <section class="section">
-                    <div class="sectionbody">
-                        <div class="tablewrap">
-                            <div id="listing"> <?php echo Label::getLabel('LBL_Processing...'); ?> </div>
-                        </div>
-                    </div>
-                </section>
             </div>
         </div>
     </div>
-</div>
+</main>

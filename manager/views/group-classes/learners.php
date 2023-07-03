@@ -5,7 +5,7 @@ $arr_flds = [
     'user_full_name' => Label::getLabel('LBL_Full_Name'),
     'user_email' => Label::getLabel('LBL_Email'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -30,24 +30,20 @@ foreach ($learners as $sn => $row) {
     }
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_STUDENTS'); ?></h4>
-    </div>
-    <div class="sectionbody space">
-        <div class="tabs_nav_container responsive flat">
-            <div class="tabs_panel_wrap">
-                <div class="tabs_panel">
-                    <div class="row">
-                        <?php
-                        if (count($learners) == 0) {
-                            $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
-                        }
-                        echo $tbl->getHtml();
-                        ?>
-                    </div>
-                </div>
-            </div>
+<div class="card">
+    <div class="card-head">
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_STUDENTS'); ?></h3>
         </div>
     </div>
-</section>
+    <div class="card-table">
+        <div class="table-responsive">
+            <?php
+            if (count($learners) == 0) {
+                $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
+            }
+            echo $tbl->getHtml();
+            ?>
+        </div>
+    </div>
+</div>

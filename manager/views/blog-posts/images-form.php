@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$imagesFrm->setFormTagAttribute('class', 'web_form form_horizontal');
+$imagesFrm->setFormTagAttribute('class', 'form form_horizontal');
 $imagesFrm->developerTags['colClassPrefix'] = 'col-md-';
 $imagesFrm->developerTags['fld_default_col'] = 12;
 $img_fld = $imagesFrm->getField('post_image');
@@ -11,34 +11,32 @@ $preferredDimensionsStr = '<small class="text--small">' . sprintf(Label::getLabe
 $htmlAfterField = $preferredDimensionsStr;
 $img_fld->htmlAfterField = $htmlAfterField;
 ?>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_Blog_Post_Setup'); ?></h4>
+<div class="card">
+    <div class="card-head">
+        <div class="card-head-label">
+            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Blog_Post_Setup'); ?></h3>
+        </div>
     </div>
-    <div class="sectionbody space">
-        <div class="row">		
-            <div class="col-sm-12">
-                <div class="tabs_nav_container responsive flat">
-                    <ul class="tabs_nav">
-                        <?php $inactive = ($post_id == 0) ? 'fat-inactive' : ''; ?>
-                        <li><a href="javascript:void(0);" onclick="blogPostForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                        <li><a href="javascript:void(0);" onclick="linksForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Link_Category'); ?></a></li>
-                        <?php foreach ($languages as $langId => $langName) { ?>
-                            <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
-                        <?php } ?>
-                        <li><a class="active" href="javascript:void(0);" onclick="postImages(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
-                    </ul>
-                    <div class="tabs_panel_wrap">
-                        <div class="tabs_panel">
-                            <div class="col-sm-12">
-                                <h4><?php echo Label::getLabel('LBL_Post_Images'); ?></h4>
-                                <?php echo $imagesFrm->getFormHtml(); ?>
-                                <div id="image-listing"></div>
-                            </div>
-                        </div>
-                    </div>
+    <div class="card-body">
+        <div class="tabs-container">
+            <nav class="tab tab-inline border-bottom">
+                <ul class="tabs-nav">
+                    <?php $inactive = ($post_id == 0) ? 'is-inactive' : ''; ?>
+                    <li><a href="javascript:void(0);" onclick="blogPostForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+                    <li><a href="javascript:void(0);" onclick="linksForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Link_Category'); ?></a></li>
+                    <?php foreach ($languages as $langId => $langName) { ?>
+                        <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+                    <?php } ?>
+                    <li><a class="active" href="javascript:void(0);" onclick="postImages(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
+                </ul>
+            </nav>
+            <div class="tabs-wrap mt-5">
+                <div class="tabs_panel">
+                    <h4><?php echo Label::getLabel('LBL_Post_Images'); ?></h4>
+                    <?php echo $imagesFrm->getFormHtml(); ?>
+                    <div id="image-listing"></div>
                 </div>
             </div>
         </div>
     </div>
-</section>
+</div>

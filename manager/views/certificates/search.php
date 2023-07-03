@@ -9,7 +9,7 @@ $arr_flds = [
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -37,7 +37,7 @@ foreach ($arrListing as $row) {
                 if ($row['certpl_status'] == AppConstant::NO) {
                     $active = 'inactive';
                 }
-                $str = '<label class="statustab ' . $active . '" '. (($canEdit) ? 'onclick="updateStatus(\'' . $row['certpl_code'] . '\', \''.$row['certpl_status'].'\')"':""). '>
+                $str = '<label class="statustab ' . $active . '" ' . (($canEdit) ? 'onclick="updateStatus(\'' . $row['certpl_code'] . '\', \'' . $row['certpl_status'] . '\')"' : "") . '>
 				  <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels "></span>
 				  <span class="switch-handles"></span>
 				</label>';

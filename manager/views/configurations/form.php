@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('class', 'web_form form_horizontal layout--' . $formLayout);
+$frm->setFormTagAttribute('class', 'form form_horizontal layout--' . $formLayout);
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = '12';
 if ($lang_id > 0) {
@@ -131,24 +131,28 @@ switch ($frmType) {
             $icon_img_fld = $frm->getField('icon_img');
             $icon_img_fld->value = '<img src="' . MyUtility::makeUrl('Image', 'show', [Afile::TYPE_PWA_APP_ICON, 0, Afile::SIZE_SMALL]) . '?' . time() . '" alt="' . Label::getLabel('LBL_App Icon') . '" style="height:80px;border:1px solid #AAA;">';
         }
-        $frm->setFormTagAttribute('class', 'web_form form_horizontal');
+        $frm->setFormTagAttribute('class', 'form form_horizontal');
         $frm->developerTags = ['colClassPrefix' => 'col-md-', 'fld_default_col' => 12];
         $frm->getField('pwa_settings[background_color]')->overrideFldType('color');
         $frm->getField('pwa_settings[theme_color]')->overrideFldType('color');
         break;
 }
 ?>
-<?php if (in_array($frmType, Configurations::getLangTypeForms())) { ?>
-    <ul class="tabs_nav innerul">
-        <?php if ($frmType != Configurations::FORM_MEDIA_AND_LOGOS) { ?>
-            <li><a href="javascript:void(0)" class="<?php echo ($lang_id == 0) ? 'active' : ''; ?>" onClick="getForm(<?php echo $frmType; ?>, '<?php echo $tbid; ?>')">Basic</a></li>
-        <?php } ?>
-        <?php foreach ($languages as $langId => $langName) { ?>
-            <li><a href="javascript:void(0);" class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : ''; ?>" onClick="getLangForm(<?php echo $frmType; ?>,<?php echo $langId; ?>, '<?php echo $tbid; ?>')"><?php echo $langName; ?></a></li>
-        <?php } ?>
-    </ul>
-<?php } ?>
-<div class="tabs_panel_wrap">
-    <?php echo $frm->getFormHtml(); ?>
 
+<div class="card-body">
+    <?php if (in_array($frmType, Configurations::getLangTypeForms())) { ?>
+        <nav class="tab tab-inline border-bottom px-4 mb-5">
+            <ul class="tabs-nav innerul">
+                <?php if ($frmType != Configurations::FORM_MEDIA_AND_LOGOS) { ?>
+                    <li><a href="javascript:void(0)" class="<?php echo ($lang_id == 0) ? 'active' : ''; ?>" onClick="getForm(<?php echo $frmType; ?>, '<?php echo $tbid; ?>')">Basic</a></li>
+                <?php } ?>
+                <?php foreach ($languages as $langId => $langName) { ?>
+                    <li><a href="javascript:void(0);" class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : ''; ?>" onClick="getLangForm(<?php echo $frmType; ?>,<?php echo $langId; ?>, '<?php echo $tbid; ?>')"><?php echo $langName; ?></a></li>
+                <?php } ?>
+            </ul>
+        </nav>
+    <?php } ?>
+    <div class="tabs-wrap">
+        <?php echo $frm->getFormHtml(); ?>
+    </div>
 </div>

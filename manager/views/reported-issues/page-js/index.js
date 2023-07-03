@@ -73,12 +73,12 @@ $(document).ready(function () {
     };
     view = function (issueId) {
         fcom.ajax(fcom.makeUrl('ReportedIssues', 'view', [issueId]), '', function (t) {
-            $.facebox(t, 'faceboxSmall');
+            $.yocoachmodal(t);
         });
     };
     actionForm = function (issrepId) {
         fcom.ajax(fcom.makeUrl('ReportedIssues', 'actionForm', [issrepId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
         });
     };
     setupAction = function (frm) {

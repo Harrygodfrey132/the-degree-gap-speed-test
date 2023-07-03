@@ -11,41 +11,35 @@ $frmSearch->setFormTagAttribute('style', 'display:none');
         </div>
     </div>
 <?php } ?>
-<div class='page'>
-    <div class='fixed_container'>
-        <div class="row">
-            <div class="space">
-                <div class="page__title">
-                    <div class="row">
-                        <div class="col--first">
-                            <span class="page__icon"><i class="ion-android-star"></i></span>
-                            <h5><?php echo Label::getLabel('LBL_MANAGE_CATEGORIES'); ?> </h5>
-                            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
-                        </div>
-                        <?php if ($canEdit || $parentId > 0) { ?>
-                            <div class="col-lg-auto">
-                                <div class="buttons-group">
-                                    <?php if ($parentId > 0) { ?>
-                                        <a href="<?php echo MyUtility::makeUrl('Categories'); ?>" class="btn-primary"><?php echo Label::getLabel('LBL_BACK'); ?></a>
-                                    <?php } ?>
-                                    <?php if ($canEdit) { ?>
-                                        <a href="javascript:void(0);" onclick="categoryForm(0, '<?php echo $siteLangId; ?>');" class="btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
-                                    <?php } ?>
-                                    <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
-                                </div>
-                            </div>
-                        <?php } ?>
+<main class="main">
+    <div class="container">
+        <div class="page__title">
+            <h5><?php echo Label::getLabel('LBL_MANAGE_CATEGORIES'); ?> </h5>
+        </div>
+        <div class="breadcrumb-wrap">
+            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+
+            <?php if ($canEdit || $parentId > 0) { ?>
+                <div class="action-toolbar">
+                    <?php if ($parentId > 0) { ?>
+                        <a href="<?php echo MyUtility::makeUrl('Categories'); ?>" class="btn btn-primary"><?php echo Label::getLabel('LBL_BACK'); ?></a>
+                    <?php } ?>
+                    <?php if ($canEdit) { ?>
+                        <a href="javascript:void(0);" onclick="categoryForm(0, '<?php echo $siteLangId; ?>');" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
+                    <?php } ?>
+                    <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+                </div>
+            <?php } ?>
+        </div>
+        <?php echo $frmSearch->getFormHtml(); ?>
+        <div class="card">
+            <div class="card-table">
+                <div id="listing" class="table-responsive">
+                    <div class="table-processing loaderJs">
+                        <div class="spinner spinner--sm spinner--brand"></div>
                     </div>
                 </div>
-                <?php echo $frmSearch->getFormHtml(); ?>
-                <section class="section">
-                    <div class="sectionbody">
-                        <div class="tablewrap">
-                            <div id="listing"> <?php echo Label::getLabel('LBL_PROCESSING'); ?></div>
-                        </div>
-                    </div>
-                </section>
             </div>
         </div>
     </div>
-</div>
+</main>

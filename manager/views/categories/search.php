@@ -36,7 +36,7 @@ if (!$canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
     $width['action'] = '5%';
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive', 'id' => 'categoriesList']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table', 'id' => 'categoriesList']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $key => $val) {
     $e = $th->appendElement('th', ['width' => $width[$key]], $val);
@@ -128,9 +128,9 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#categoriesList').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 updateOrder();
             },
             dragHandle: ".dragHandle",

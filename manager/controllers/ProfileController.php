@@ -170,7 +170,7 @@ class ProfileController extends AdminBaseController
     {
         $pwdFrm = $this->getPasswordFrm();
         $pwdFrm->setFormTagAttribute('id', 'getPwdFrm');
-        $pwdFrm->setFormTagAttribute('class', 'web_form');
+        $pwdFrm->setFormTagAttribute('class', 'form');
         $pwdFrm->setRequiredStarPosition('none');
         $pwdFrm->setValidatorJsObjectName('changeValidator');
         $pwdFrm->setFormTagAttribute("action", '');
@@ -239,5 +239,4 @@ class ProfileController extends AdminBaseController
         $frm->addSubmitButton(Label::getLabel('LBL_CHANGE'), 'btn_submit', Label::getLabel('LBL_CHANGE'), ['id' => 'btn_submit']);
         return $frm;
     }
-
 }

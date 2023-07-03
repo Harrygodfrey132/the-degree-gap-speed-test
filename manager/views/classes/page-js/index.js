@@ -41,7 +41,7 @@ $(document).ready(function () {
     };
     viewClass = function (ordclsId) {
         fcom.ajax(fcom.makeUrl('Classes', 'view'), {ordclsId: ordclsId}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     clearSearch = function () {

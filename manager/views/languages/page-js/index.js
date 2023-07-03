@@ -20,7 +20,7 @@ $(document).ready(function () {
     };
     languageForm = function (id) {
         fcom.ajax(fcom.makeUrl('Languages', 'form', [id]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     setupLanguage = function (frm) {
@@ -34,7 +34,7 @@ $(document).ready(function () {
     }
     editLanguageForm = function (languageId) {
         fcom.ajax(fcom.makeUrl('Languages', 'form', [languageId]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     toggleStatus = function (e, obj) {

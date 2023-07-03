@@ -16,7 +16,7 @@ if ($canEdit) {
 } else {
     unset($arr_flds['dragdrop']);
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered', 'id' => 'blockListingTbl']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'blockListingTbl']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -65,8 +65,8 @@ foreach ($arr_listing as $sn => $row) {
                     <span data-off="' . $activeLabel . '" data-on="' . $inactiveLabel . '" class="switch-labels"></span>
                     <span class="switch-handles ' . $statusClass . '"></span>
                   </label>';
-                  $td->appendElement('plaintext', [], $str, true);
-              
+                $td->appendElement('plaintext', [], $str, true);
+
                 break;
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
@@ -100,4 +100,3 @@ echo $tbl->getHtml();
         });
     });
 </script>
-

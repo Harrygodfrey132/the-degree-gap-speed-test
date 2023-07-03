@@ -61,7 +61,7 @@ $(document).ready(function () {
     };
     form = function (ratrevId) {
         fcom.ajax(fcom.makeUrl('RatingReviews', 'form'), 'ratrevId=' + ratrevId, function (res) {
-            $.facebox(res);
+            $.yocoachmodal(res);
         });
     };
     setup = function (form) {

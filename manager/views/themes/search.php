@@ -12,7 +12,7 @@ $arr_flds = array(
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table-responsive table--hoevered'));
+$tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table--hoevered'));
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', array(), $val);

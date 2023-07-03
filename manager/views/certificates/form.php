@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('class', 'web_form layout--' . $layoutDir);
+$frm->setFormTagAttribute('class', 'form layout--' . $layoutDir);
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('onsubmit', 'setup(); return false;');
@@ -8,7 +8,7 @@ $frm->setFormTagAttribute('onsubmit', 'setup(); return false;');
 $fld = $frm->getField('certpl_lang_id');
 $fld->setFieldTagAttribute('onchange', 'edit("' . $data['certpl_code'] . '", this.value); return false;');
 
-$mediaFrm->setFormTagAttribute('class', 'web_form layout--' . $layoutDir);
+$mediaFrm->setFormTagAttribute('class', 'form layout--' . $layoutDir);
 $mediaFrm->developerTags['colClassPrefix'] = 'col-md-';
 $mediaFrm->developerTags['fld_default_col'] = 12;
 $fld = $mediaFrm->getField('certpl_image');
@@ -19,208 +19,200 @@ $fld->setFieldTagAttribute('onclick', 'setupAndPreview();');
 $fld = $frm->getField('btn_reset');
 $fld->setFieldTagAttribute('onclick', 'resetToDefault()');
 ?>
-<div class='page'>
-    <div class='fixed_container'>
-        <div class="row">
-            <div class="space">
-                <div class="page__title">
-                    <div class="row">
-                        <div class="col--first">
-                            <span class="page__icon"><i class="ion-android-star"></i></span>
-                            <h5> <?php echo Label::getLabel('LBL_EDIT_CERTIFICATE'); ?> </h5>
-                            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
-                        </div>
-                    </div>
+<main class="main">
+    <div class="container">
+        <div class="page__title">
+            <h5><?php echo Label::getLabel('LBL_EDIT_CERTIFICATE'); ?> </h5>
+        </div>
+        <div class="breadcrumb-wrap">
+            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+        </div>
+        <div class="card">
+            <div class="card-head">
+                <div class="card-head-label">
+                    <h3 class="card-head-title"><?php echo Label::getLabel('LBL_CERTIFICATE_SETUP', $data['certpl_lang_id']); ?></h3>
                 </div>
-                <section class="section">
-                    <div class="sectionhead">
-                        <h4><?php echo Label::getLabel('LBL_CERTIFICATE_SETUP', $data['certpl_lang_id']); ?></h4>
-                    </div>
-                    <div class="sectionbody space">
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <?php echo $mediaFrm->getFormTag(); ?>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="field-set">
-                                            <div class="caption-wraper">
-                                                <label class="field_label">
-                                                    <?php echo Label::getLabel('LBL_BACKGROUND_IMAGE', $data['certpl_lang_id']); ?>
-                                                </label>
-                                            </div>
-                                            <div class="field-wraper">
-                                                <div class="field_cover">
-                                                    <?php echo $mediaFrm->getFieldHtml('certpl_image'); ?>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <?php echo $frm->getFieldHtml('certpl_id'); ?>
-                                </form>
-                                <?php echo $mediaFrm->getExternalJs(); ?>
-                                <?php echo $frm->getFormTag(); ?>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="field-set">
-                                            <div class="caption-wraper">
-                                                <label class="field_label">
-                                                    <?php echo Label::getLabel('LBL_LANGUAGE', $data['certpl_lang_id']); ?>
-                                                    <span class="spn_must_field">*</span>
-                                                </label>
-                                            </div>
-                                            <div class="field-wraper">
-                                                <div class="field_cover">
-                                                    <?php echo $frm->getFieldHtml('certpl_lang_id'); ?>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="field-set">
-                                            <div class="caption-wraper">
-                                                <label class="field_label">
-                                                    <?php echo Label::getLabel('LBL_NAME', $data['certpl_lang_id']); ?>
-                                                    <span class="spn_must_field">*</span>
-                                                </label>
-                                            </div>
-                                            <div class="field-wraper">
-                                                <div class="field_cover">
-                                                    <?php echo $frm->getFieldHtml('certpl_name'); ?>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="field-set">
-                                            <div class="caption-wraper">
-                                                <label class="field_label">
-                                                    <?php echo Label::getLabel('LBL_BODY', $data['certpl_lang_id']); ?>
-                                                    <span class="spn_must_field">*</span>
-                                                </label>
-                                            </div>
-                                            <div class="field-wraper">
-                                                <div class="layout--<?php echo $layoutDir; ?>">
-                                                    <div class="certificate certificateJs">
-                                                        <div class="certificate-media certificateMediaJs">
-                                                            <img src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE, 0, Afile::SIZE_LARGE]) . '?time=' . time() ?>">
-                                                        </div>
-                                                        <div class="certificate-content">
-                                                            <h1 class="certificate-title heading-js" contenteditable="true">
-                                                                <?php echo CommonHelper::renderHtml($content['heading']) ?>
-                                                            </h1>
-                                                            <br>
-                                                            <div class="certificate-subtitle content_part_1-js" contenteditable="true">
-                                                                <?php echo CommonHelper::renderHtml($content['content_part_1']) ?>
-                                                            </div>
-                                                            <div class="certificate-author learner-js" contenteditable="true">
-                                                                <?php echo CommonHelper::renderHtml($content['learner']) ?>
-                                                            </div>
-                                                            <div class="certificate-meta content_part_2-js" contenteditable="true">
-                                                                <?php echo CommonHelper::renderHtml($content['content_part_2']) ?>
-                                                            </div>
-                                                            <div class="certificate-signs">
-                                                                <div class="certificate-signs__left">
-                                                                    <div class="style-bold trainer-js" contenteditable="true">
-                                                                        <?php echo $content['trainer'] ?>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="certificate-signs__middle">
-                                                                    <div class="certificate-logo">
-                                                                        <img src="<?php echo MyUtility::makeUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_MEDIUM, $data['certpl_lang_id']]); ?>" alt="">
-                                                                    </div>
-                                                                </div>
-                                                                <div class="certificate-signs__right">
-                                                                    <div class="style-bold certificate_number-js" contenteditable="true">
-                                                                        <?php echo $content['certificate_number'] ?>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <h3><?php echo $frm->getFieldHtml('replacement_caption'); ?></h3>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <?php echo $frm->getFieldHtml('certpl_vars'); ?>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="field-set">
-                                            <div class="caption-wraper">
-                                                <label class="field_label">
-                                                    <?php echo Label::getLabel('LBL_STATUS', $data['certpl_lang_id']); ?>
-                                                    <span class="spn_must_field">*</span>
-                                                </label>
-                                            </div>
-                                            <div class="field-wraper">
-                                                <div class="field_cover">
-                                                    <?php echo $frm->getFieldHtml('certpl_status'); ?>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <?php if ($frm->getField('update_langs_data')) { ?>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <div class="field-set">
-                                                <div class="caption-wraper">
-                                                    <label class="field_label">
-
-                                                    </label>
-                                                </div>
-                                                <div class="field-wraper">
-                                                    <div class="field_cover">
-                                                        <?php echo $frm->getFieldHtml('update_langs_data'); ?>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                <?php } ?>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="field-set">
-                                            <div class="caption-wraper"><label class="field_label"></label></div>
-                                            <div class="field-wraper">
-                                                <div class="field_cover">
-                                                    <?php echo $frm->getFieldHtml('btn_save'); ?>
-                                                    <?php
-                                                    if ($frm->getField('autofill_lang')) {
-                                                        echo $frm->getFieldHtml('autofill_lang');
-                                                    }
-                                                    ?>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <?php echo $frm->getFieldHtml('certpl_code'); ?>
-                                    <?php echo $frm->getFieldHtml('certpl_id'); ?>
-                                    <?php echo $frm->getFieldHtml('catelang_id'); ?>
-                                    </form>
-                                    <?php echo $frm->getExternalJs(); ?>
+            </div>
+            <div class="card-body">
+                <?php echo $mediaFrm->getFormTag(); ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo Label::getLabel('LBL_BACKGROUND_IMAGE', $data['certpl_lang_id']); ?>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $mediaFrm->getFieldHtml('certpl_image'); ?>
                                 </div>
                             </div>
                         </div>
-                </section>
+                    </div>
+                </div>
+                <?php echo $frm->getFieldHtml('certpl_id'); ?>
+                </form>
+                <?php echo $mediaFrm->getExternalJs(); ?>
+                <?php echo $frm->getFormTag(); ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo Label::getLabel('LBL_LANGUAGE', $data['certpl_lang_id']); ?>
+                                    <span class="spn_must_field">*</span>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $frm->getFieldHtml('certpl_lang_id'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo Label::getLabel('LBL_NAME', $data['certpl_lang_id']); ?>
+                                    <span class="spn_must_field">*</span>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $frm->getFieldHtml('certpl_name'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo Label::getLabel('LBL_BODY', $data['certpl_lang_id']); ?>
+                                    <span class="spn_must_field">*</span>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="layout--<?php echo $layoutDir; ?>">
+                                    <div class="certificate certificateJs">
+                                        <div class="certificate-media certificateMediaJs">
+                                            <img src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE, 0, Afile::SIZE_LARGE]) . '?time=' . time() ?>">
+                                        </div>
+                                        <div class="certificate-content">
+                                            <h1 class="certificate-title heading-js" contenteditable="true">
+                                                <?php echo CommonHelper::renderHtml($content['heading']) ?>
+                                            </h1>
+                                            <br>
+                                            <div class="certificate-subtitle content_part_1-js" contenteditable="true">
+                                                <?php echo CommonHelper::renderHtml($content['content_part_1']) ?>
+                                            </div>
+                                            <div class="certificate-author learner-js" contenteditable="true">
+                                                <?php echo CommonHelper::renderHtml($content['learner']) ?>
+                                            </div>
+                                            <div class="certificate-meta content_part_2-js" contenteditable="true">
+                                                <?php echo CommonHelper::renderHtml($content['content_part_2']) ?>
+                                            </div>
+                                            <div class="certificate-signs">
+                                                <div class="certificate-signs__left">
+                                                    <div class="style-bold trainer-js" contenteditable="true">
+                                                        <?php echo $content['trainer'] ?>
+                                                    </div>
+                                                </div>
+                                                <div class="certificate-signs__middle">
+                                                    <div class="certificate-logo">
+                                                        <img src="<?php echo MyUtility::makeUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_MEDIUM, $data['certpl_lang_id']]); ?>" alt="">
+                                                    </div>
+                                                </div>
+                                                <div class="certificate-signs__right">
+                                                    <div class="style-bold certificate_number-js" contenteditable="true">
+                                                        <?php echo $content['certificate_number'] ?>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h3><?php echo $frm->getFieldHtml('replacement_caption'); ?></h3>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <?php echo $frm->getFieldHtml('certpl_vars'); ?>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo Label::getLabel('LBL_STATUS', $data['certpl_lang_id']); ?>
+                                    <span class="spn_must_field">*</span>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $frm->getFieldHtml('certpl_status'); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <?php if ($frm->getField('update_langs_data')) { ?>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="field-set">
+                                <div class="caption-wraper">
+                                    <label class="field_label">
+
+                                    </label>
+                                </div>
+                                <div class="field-wraper">
+                                    <div class="field_cover">
+                                        <?php echo $frm->getFieldHtml('update_langs_data'); ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <?php } ?>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="field-set">
+                            <div class="caption-wraper"><label class="field_label"></label></div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $frm->getFieldHtml('btn_save'); ?>
+                                    <?php
+                                    if ($frm->getField('autofill_lang')) {
+                                        echo $frm->getFieldHtml('autofill_lang');
+                                    }
+                                    ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php echo $frm->getFieldHtml('certpl_code'); ?>
+                    <?php echo $frm->getFieldHtml('certpl_id'); ?>
+                    <?php echo $frm->getFieldHtml('catelang_id'); ?>
+                    </form>
+                    <?php echo $frm->getExternalJs(); ?>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</main>
 <a target="_blank" id="previewCertificateJs" style="display:none;" href="<?php echo MyUtility::makeUrl('Certificates', 'generate'); ?>"></a>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -1,15 +1,15 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$imgFrm->addFormTagAttribute('class', 'web_form');
+$imgFrm->addFormTagAttribute('class', 'ggg');
 $imgFrm->setFormTagAttribute('action', MyUtility::makeUrl('Profile', 'uploadProfileImage'));
 $userNameFld = $frm->getField('admin_username');
 $userNameFld->addFieldTagAttribute('id', 'admin_username');
 $emailFld = $frm->getField('admin_email');
 $emailFld->addFieldTagAttribute('id', 'admin_email');
 $frm->setFormTagAttribute('id', 'profileInfoFrm');
-$frm->setFormTagAttribute('class', 'web_form');
+$frm->setFormTagAttribute('class', 'form');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
-$frm->developerTags['fld_default_col'] = 12;
+$frm->developerTags['fld_default_col'] = 6;
 $frm->setFormTagAttribute('onsubmit', 'updateProfileInfo(this); return(false);');
 $extensionLabel = Label::getLabel('LBL_ALLOWED_FILE_EXTS_{ext}');
 $maxSizeLabel = Label::getLabel('LBL_MAX_SIZE_{size}');
@@ -17,47 +17,56 @@ $fld = $imgFrm->getField('update_profile_img');
 $fld->htmlAfterField = '<span>' . str_replace('{size}', MyUtility::convertBitesToMb($fileSize) . ' MB', $maxSizeLabel) . '</span>';
 $fld->htmlAfterField .= '<br><span>' . str_replace('{ext}', implode(',', $fileExt), $extensionLabel) . '</span>';
 ?>
-<div class="col-lg-4 col-md-4 col-sm-4">
-    <div class="section section--profile-box -align-center">
-        <div class="sectionbody space">
-            <span class="-gap"></span><span class="-gap"></span>
-            <div class="avtar avtar--large"><img src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_ADMIN_PROFILE_IMAGE, AdminAuth::getLoggedAdminId(), 'LARGE']) . '?' . time(); ?>" alt=""></div>
-            <span class="-gap"></span><span class="-gap"></span>
-            <div class="btngroup--fix">
-                <?php echo $imgFrm->getFormTag(); ?>
-                <span class="btn btn--primary btn--sm btn--fileupload">
-                    <?php echo $imgFrm->getFieldHtml('user_profile_image'); ?>
-                </span>
-                <?php
-                echo $imgFrm->getFieldHtml('update_profile_img');
-                echo $imgFrm->getFieldHtml('rotate_left');
-                echo $imgFrm->getFieldHtml('rotate_right');
-                echo $imgFrm->getFieldHtml('remove_profile_img');
-                echo $imgFrm->getFieldHtml('action');
-                echo $imgFrm->getFieldHtml('img_data');
-                ?>
-                </form>
-                <?php echo $imgFrm->getExternalJS(); ?>
-                <?php if (!empty($image)) { ?>
-                    <p>
-                        <br>
-                        <a class="btn btn-primary outline" href="javascript:void(0)" onClick="removeProfileImage()">
-                            <?php echo Label::getLabel('LBL_REMOVE'); ?>
-                        </a>
-                    </p>
-                <?php } ?>
-                <div id="dispMessage"></div>
+<div class="col-lg-6">
+    <div class="card">
+        <div class="card-head">
+            <div class="card-head-label">
+                <h3 class="card-head-title">
+                    <?php echo Label::getLabel('LBL_MY_PROFILE'); ?>
+                </h3>
             </div>
-            <span class="-gap"></span><span class="-gap"></span>
         </div>
-    </div>
-</div>
-<div class="col-lg-8 col-md-8 col-sm-8">
-    <div class="section">
-        <div class="sectionbody space">
-            <div class="repeated-row">
-                <h5><?php echo Label::getLabel('LBL_MY_PROFILE'); ?></h5>
-                <?php echo $frm->getFormHtml(); ?>
+        <div class="card-body">
+            <div class="profile-details">
+                <div class="text-center">
+                    <div class="avatar avatar-outline avatar-circle">
+                        <div class="avatar__holder">
+                            <img src="<?php echo MyUtility::makeUrl('image', 'show', [Afile::TYPE_ADMIN_PROFILE_IMAGE, AdminAuth::getLoggedAdminId(), 'LARGE']) . '?' . time(); ?>" alt="">
+                        </div>
+                        <?php echo $imgFrm->getExternalJS(); ?>
+                        <?php if (!empty($image)) { ?>
+                            <a class="avatar__cancel" href="javascript:void(0)" onClick="removeProfileImage()">
+                                <svg class="svg" width="12" height="12">
+                                    <use xlink:href="/images/retina/sprite-actions.svg#delete">
+                                    </use>
+                                </svg>
+                            </a>
+                        <?php } ?>
+                        <span class="avatar__upload">
+                            <svg class="svg" width="12" height="12">
+                                <use xlink:href="/images/retina/sprite-actions.svg#edit">
+                                </use>
+                            </svg>
+                            <?php echo $imgFrm->getFieldHtml('user_profile_image'); ?>
+                        </span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <?php echo $imgFrm->getFormTag(); ?>
+                    <?php
+                    echo $imgFrm->getFieldHtml('update_profile_img');
+                    echo $imgFrm->getFieldHtml('rotate_left');
+                    echo $imgFrm->getFieldHtml('rotate_right');
+                    echo $imgFrm->getFieldHtml('remove_profile_img');
+                    echo $imgFrm->getFieldHtml('action');
+                    echo $imgFrm->getFieldHtml('img_data');
+                    ?>
+                    </form>
+                    <div id="dispMessage"></div>
+                </div>
+                <div class="mt-5">
+                    <?php echo $frm->getFormHtml(); ?>
+                </div>
             </div>
         </div>
     </div>

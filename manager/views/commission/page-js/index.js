@@ -15,7 +15,7 @@ $(document).ready(function () {
     };
     commissionForm = function (commissionId) {
         fcom.ajax(fcom.makeUrl('Commission', 'form', [commissionId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -29,7 +29,7 @@ $(document).ready(function () {
     };
     viewHistory = function (userId) {
         fcom.ajax(fcom.makeUrl('Commission', 'viewHistory', [userId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
         });
     };
     clearSearch = function () {

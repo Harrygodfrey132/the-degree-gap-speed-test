@@ -7,7 +7,7 @@ $arr_flds = [
     'meta_title' => Label::getLabel('LBL_Title'),
     'action' => Label::getLabel('LBL_Action'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -33,14 +33,26 @@ foreach ($arr_listing as $sn => $row) {
                     $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
                     $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_Edit'), "onclick" => "editMetaTagFormNew($metaId,'$metaType',$recordId)"], Label::getLabel('LBL_Edit'),
-                            true);
+                    $innerLiEdit->appendElement(
+                        'a',
+                        [
+                            'href' => 'javascript:void(0)', 'class' => 'button small green',
+                            'title' => Label::getLabel('LBL_Edit'), "onclick" => "editMetaTagFormNew($metaId,'$metaType',$recordId)"
+                        ],
+                        Label::getLabel('LBL_Edit'),
+                        true
+                    );
                     if ($metaType == MetaTag::META_GROUP_ADVANCED) {
                         $innerLiDelete = $innerUl->appendElement('li');
-                        $innerLiDelete->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                            'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord($metaId)"], Label::getLabel('LBL_Delete'),
-                                true);
+                        $innerLiDelete->appendElement(
+                            'a',
+                            [
+                                'href' => 'javascript:void(0)', 'class' => 'button small green',
+                                'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord($metaId)"
+                            ],
+                            Label::getLabel('LBL_Delete'),
+                            true
+                        );
                     }
                 }
                 break;

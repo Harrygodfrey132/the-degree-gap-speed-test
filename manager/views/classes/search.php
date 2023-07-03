@@ -17,7 +17,7 @@ $arr_flds = [
     'ordcls_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -31,7 +31,7 @@ foreach ($orders as $row) {
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "viewClass(" . $row['ordcls_id'] . ")"], '<i class="ion-eye icon"></i>', true);
+                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "viewClass(" . $row['ordcls_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 break;
             case 'order_id':
                 $td->appendElement('plaintext', [], Order::formatOrderId(FatUtility::int($row[$key])), true);

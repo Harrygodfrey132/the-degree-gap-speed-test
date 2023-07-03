@@ -31,7 +31,7 @@ $(document).ready(function () {
             fcom.updateFaceboxContent(t);
             fcom.setEditorLayout(langId);
             fcom.resetFaceboxHeight();
-            var frm = $('#facebox form')[0];
+            var frm = $('.modal form')[0];
             var validator = $(frm).validation({errordisplay: 3});
             $(frm).submit(function (e) {
                 e.preventDefault();

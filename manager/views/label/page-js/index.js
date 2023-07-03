@@ -20,7 +20,7 @@ $(document).ready(function () {
     };
     labelsForm = function (labelId) {
         fcom.ajax(fcom.makeUrl('Label', 'form', [labelId]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     setupLabels = function (frm) {
@@ -42,7 +42,7 @@ $(document).ready(function () {
     };
     importLabels = function () {
         fcom.ajax(fcom.makeUrl('Label', 'importLabelsForm'), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     autoFillLabel = function (tabel, labelKey, form) {

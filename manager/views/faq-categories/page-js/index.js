@@ -22,7 +22,7 @@ $(document).ready(function () {
     };
     faqToCmsForm = function () {
         fcom.ajax(fcom.makeUrl('FaqCategories', 'faqToCmsForm'), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     setupFaqToCms = function (frm) {

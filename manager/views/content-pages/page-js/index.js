@@ -5,7 +5,7 @@ $(document).ready(function () {
 (function () {
     pagesLayouts = function () {
         fcom.ajax(fcom.makeUrl('ContentPages', 'layouts'), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
+            $.yocoachmodal(t);
         });
     };
     goToSearchPage = function (page) {
@@ -49,7 +49,7 @@ $(document).ready(function () {
         fcom.ajax(fcom.makeUrl('ContentPages', 'langForm', [pageId, langId]), '', function (t) {
             fcom.updateFaceboxContent(t);
             fcom.setEditorLayout(langId);
-            var frm = $('#facebox form')[0];
+            var frm = $('.modal form')[0];
             var validator = $(frm).validation({ errordisplay: 3 });
             $(frm).submit(function (e) {
                 e.preventDefault();
@@ -102,7 +102,7 @@ $(document).ready(function () {
         searchPages(document.frmPagesSearch);
     };
     displayImageInFacebox = function (str) {
-        $.facebox('<img width="800px;" src="' + str + '">');
+        $.yocoachmodal('<img width="800px;" src="' + str + '">');
     };
 })();
 $(document).on('click', '.bgImageFile-Js', function () {

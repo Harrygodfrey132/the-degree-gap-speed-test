@@ -3,16 +3,19 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('id', 'actionForm');
-$frm->setFormTagAttribute('class', 'web_form form_horizontal');
+$frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
 ?>
-<span class="gap"></span>
-<span class="gap"></span>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h4>
+
+<div class="card">
+    <div class="card-head">
+        <div class="card-head-label">
+            <h3 class="card-head-title">
+                <?php echo Label::getLabel('LBL_ACTION_FORM'); ?>
+            </h3>
+        </div>
     </div>
-    <div class="sectionbody">
-<?php echo $frm->getFormHtml(); ?>
+    <div class="card-table">
+        <?php echo $frm->getFormHtml(); ?>
     </div>
-</section>
+</div>

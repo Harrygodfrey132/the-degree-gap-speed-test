@@ -8,7 +8,7 @@ $arr_flds = [
     'etpl_status' => Label::getLabel('LBL_Status'),
 ];
 $arr_flds['action'] = Label::getLabel('LBL_Action');
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);

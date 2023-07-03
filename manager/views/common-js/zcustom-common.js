@@ -64,12 +64,8 @@ function isJson(str) {
         getLoader: function () {
             return '<div class="circularLoader"><svg class="circular" height="30" width="30"><circle class="path" cx="25" cy="25.2" r="19.9" fill="none" stroke-width="6" stroke-miterlimit="10"></circle> </svg> </div>';
         },
-        updateFaceboxContent: function (t, cls) {
-            if (typeof cls == 'undefined' || cls == 'undefined') {
-                cls = '';
-            }
-            $.facebox(t, cls);
-            fcom.resetFaceboxHeight();
+        updateFaceboxContent: function (t, cls) { 
+            $.yocoachmodal(t);
         }
     });
     $(document).bind('reveal.facebox', function () {
@@ -329,3 +325,23 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
         });
     }
 })();
+
+
+
+
+$(document).on("click", ".sidebarOpenerBtnJs", function () {
+    if ($(this).hasClass('active')) {
+       // $.cookie('adminSidebar', 0, { expires: 30, path: siteConstants.rooturl });
+        $("body").attr("data-sidebar-minimize", "on");
+        $(this).removeClass("active");
+        $(this).attr('title', langLbl.clickToExpand);
+
+    } else {
+       // $.cookie('adminSidebar', 1, { expires: 30, path: siteConstants.rooturl });
+        $("body").attr("data-sidebar-minimize", "off");
+        $(this).addClass("active");
+        $(this).attr('title', langLbl.clickToHide);
+    }
+    $('#sidebar').addClass("animating");
+    setInterval(function () { $('#sidebar').removeClass("animating"); }, 2000);
+});

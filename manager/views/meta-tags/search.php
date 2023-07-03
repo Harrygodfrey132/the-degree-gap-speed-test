@@ -1,7 +1,7 @@
 <?php
 
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 
 if (!$canEdit) {
@@ -36,7 +36,7 @@ foreach ($arr_listing as $sn => $row) {
                     $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
                     $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "editMetaTagFormNew($metaId,'$metaType','".CommonHelper::htmlEntitiesDecode($row[$meta_record_id])."')"], Label::getLabel('LBL_Edit'), true);
+                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "editMetaTagFormNew($metaId,'$metaType','" . CommonHelper::htmlEntitiesDecode($row[$meta_record_id]) . "')"], Label::getLabel('LBL_Edit'), true);
                     if ($metaType == MetaTag::META_GROUP_OTHER) {
                         $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "deleteRecord($metaId)"], Label::getLabel('LBL_Delete'), true);
                     }
