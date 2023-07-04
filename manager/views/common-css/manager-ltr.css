@@ -20726,7 +20726,7 @@ button.toast-close-button {
     padding-right: 0 !important; }
     .modal.fixed-right .modal-dialog-vertical {
       height: 100%;
-      max-width: 500px;
+      max-width: 600px;
       margin: 0;
       margin-left: auto; }
       .modal.fixed-right .modal-dialog-vertical .modal-content {
@@ -20734,7 +20734,7 @@ button.toast-close-button {
         height: inherit;
         overflow-y: auto; }
         .modal.fixed-right .modal-dialog-vertical .modal-content .modal-header {
-          padding: 1.5rem 2rem; }
+          padding: 1.5rem; }
       .modal.fixed-right .modal-dialog-vertical-sm {
         max-width: 400px; }
       .modal.fixed-right .modal-dialog-vertical-md {
@@ -26096,13 +26096,13 @@ mark, .mark,
           flex-direction: column;
   padding: 0; }
   .form-edit-head {
-    padding: 0 2rem;
+    padding: 0 1.5rem;
     border-bottom: solid 1px #ddd; }
   .form-edit-body {
     -webkit-box-flex: 1;
         -ms-flex: 1 1 auto;
             flex: 1 1 auto;
-    padding: 1.5rem 2rem;
+    padding: 1.5rem;
     position: relative; }
     .form-edit-body .h3 {
       font-size: 1rem;
@@ -27845,6 +27845,30 @@ SWITCH 1 - ROUND
 .img-container {
   max-width: 100%;
   width: 100%; }
+
+.modal-header h5, .modal-header .h5 {
+  margin: 0; }
+
+.table-coloum tbody tr:last-child td {
+  border-bottom: solid 1px #ddd; }
+
+.table-coloum th {
+  font-weight: 500; }
+
+.table-coloum th,
+.table-coloum td {
+  padding: 8px 1.5rem;
+  vertical-align: top;
+  color: #000; }
+
+.table-group {
+  padding: 1rem 1.5rem; }
+  .table-group-head {
+    padding: 1rem 0; }
+    .table-group-head h6, .table-group-head .h6 {
+      font-size: 1.1rem; }
+  .table-group .table-coloum {
+    border: solid 1px #ddd; }
 
 .feedback-btn {
   position: fixed;

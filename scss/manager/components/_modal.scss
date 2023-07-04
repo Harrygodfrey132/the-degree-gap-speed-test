@@ -34,7 +34,7 @@
     padding-#{$end-direction}: 0 !important;
     .modal-dialog-vertical {
       height: 100%;
-      max-width: 500px;
+      max-width: 600px;
       margin: 0;
       margin-#{$start-direction}: auto;
       .modal-content {
@@ -42,7 +42,7 @@
         height: inherit;
         overflow-y: auto;
         .modal-header {
-          padding: 1.5rem 2rem;
+          padding: 1.5rem;
         }
       }
       &-sm {

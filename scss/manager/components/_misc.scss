@@ -1902,12 +1902,12 @@ mark,
   //height: 100%;
   padding: 0;
   &-head {
-    padding: 0 2rem;
+    padding: 0 1.5rem;
     border-bottom: $border;
   }
   &-body {
     flex: 1 1 auto;
-    padding: 1.5rem 2rem;
+    padding: 1.5rem;
     position: relative;
     .h3 {
       font-size: 1rem;
@@ -3564,7 +3564,6 @@ SWITCH 1 - ROUND
     }
   }
 }
-
 // Dashboard
 
 /* box ---------------------- */
@@ -3574,32 +3573,25 @@ SWITCH 1 - ROUND
   display: inline-block;
   position: relative;
   background: #fff;
-
   position: relative;
 }
-
 .box--white .box__body.space {
   padding: 0 20px 20px;
 }
-
 .box__head {
   padding: 0 0 10px 0;
   position: relative;
 }
-
 .box--white .box__head {
   padding: 20px;
 }
-
 .box--white .box__head:before {
   left: 15px;
   top: 24px;
 }
-
 .box__body {
   overflow: hidden;
 }
-
 .box__head h4 {
   text-transform: capitalize;
   font-size: 18px;
@@ -3614,11 +3606,6 @@ SWITCH 1 - ROUND
   padding: 0;
 }
 
-// .space,
-// .tabs_panel {
-//   padding: 20px 0;
-// }
-
 /* statistics ---------------------- */
 
 .box--stats .box__body {
@@ -3627,13 +3614,11 @@ SWITCH 1 - ROUND
   color: var(--body-color);
   margin: 0;
 }
-
 .box--stats .box__body h6 {
   padding: 0;
   font-size: 12px;
   opacity: 0.6;
 }
-
 .box--stats h3 {
   margin: 0 0 10px 0;
   font-size: 2em;
@@ -3667,7 +3652,6 @@ SWITCH 1 - ROUND
     }
   }
 }
-
 .stats__link {
   position: absolute;
   left: 0;
@@ -3684,22 +3668,17 @@ SWITCH 1 - ROUND
   list-style: none;
   border-bottom: 1px solid #ddd;
 }
-
 .nav--floated li {
   float: left;
   margin: 0 20px 0 0;
 }
-
 .nav--floated li a {
   height: 40px;
-
   line-height: 40px;
   color: var(--body-color);
-
   display: block;
   position: relative;
 }
-
 .nav--floated li a:after {
   position: absolute;
   left: 0;
@@ -3710,11 +3689,9 @@ SWITCH 1 - ROUND
   content: "";
   display: none;
 }
-
 .nav--floated li a.active:after {
   display: block;
 }
-
 .nav--floated li a:active,
 .nav--floated li a:focus,
 .nav--floated li a.active {
@@ -3760,7 +3737,6 @@ SWITCH 1 - ROUND
     }
   }
 }
-
 .ion-close-round {
   display: flex;
   justify-content: center;
@@ -3779,24 +3755,6 @@ SWITCH 1 - ROUND
     top: 50%;
   }
 }
-
-// .list-inline {
-//   li {
-//     display: inline-block;
-//     padding: 0 10px 10px 0;
-//   }
-
-//   label {
-//     background: #fff;
-//     height: 42px;
-//     border: 1px solid #eaeaea;
-//     border-radius: 5px;
-//     display: inline-block;
-//     margin: 0 2px 0 0;
-//     padding: 10px 20px 10px 10px;
-//   }
-// }
-
 .form_horizontal h3,
 .form_horizontal .form__heading,
 .form__heading {
@@ -3806,14 +3764,12 @@ SWITCH 1 - ROUND
   padding: 12px 15px;
   border-radius: $radius2;
 }
-
 .form [type="button"] {
   &.logoFiles-Js {
     margin-left: 0px;
     margin-right: 10px;
   }
 }
-
 //
 .listview {
   .list {
@@ -3845,7 +3801,6 @@ SWITCH 1 - ROUND
     }
   }
 }
-
 .border-box--space.border-box {
   padding: 20px;
 }
@@ -3868,4 +3823,42 @@ SWITCH 1 - ROUND
 .img-container {
   max-width: 100%;
   width: 100%;
+}
+.modal-header {
+  h5 {
+    margin: 0;
+  }
+}
+
+.table-coloum {
+  tbody {
+    tr {
+      &:last-child {
+        td {
+          border-bottom: $border;
+        }
+      }
+    }
+  }
+  th {
+    font-weight: 500;
+  }
+  th,
+  td {
+    padding: 8px 1.5rem;
+    vertical-align: top;
+    color: #000;
+  }
+}
+.table-group {
+  padding: 1rem 1.5rem;
+  &-head {
+    padding: 1rem 0;
+    h6 {
+      font-size: 1.1rem;
+    }
+  }
+  .table-coloum {
+    border: $border;
+  }
 }

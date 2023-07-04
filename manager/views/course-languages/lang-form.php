@@ -8,30 +8,25 @@ $langFld = $langFrm->getField('clanglang_lang_id');
 $langFld->addFieldTagAttribute('class', 'hide');
 $langFld->setWrapperAttribute('class', 'hide');
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title">
-                <?php echo Label::getLabel('LBL_COURSE_LANGUAGE_SETUP'); ?>
-            </h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title">
+            <?php echo Label::getLabel('LBL_COURSE_LANGUAGE_SETUP'); ?>
+        </h3>
     </div>
-    <div class="card-body">
-        <div class="tabs-container">
-            <nav class="tab tab-inline border-bottom">
-                <ul class="tabs-nav">
-                    <li><a href="javascript:void(0);" onclick="form(<?php echo $cLangId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                    <?php foreach ($languages as $langId => $langName) { ?>
-                        <li><a class="<?php echo ($lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" data-id="<?php echo $langId; ?>" onclick="langForm(<?php echo $cLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                    <?php } ?>
-                    <!-- <li><a href="javascript:void(0);" class="media-js" onclick="mediaForm(<?php echo $cLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li> -->
-                </ul>
-            </nav>
-            <div class="tabs-wrap mt-5">
-                <div class="tabs_panel">
-                    <?php echo $langFrm->getFormHtml(); ?>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
+<div class="form-edit-head">
+    <nav class="tab tab-inline">
+        <ul class="tabs-nav">
+            <li><a href="javascript:void(0);" onclick="form(<?php echo $cLangId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+            <?php foreach ($languages as $langId => $langName) { ?>
+                <li><a class="<?php echo ($lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" data-id="<?php echo $langId; ?>" onclick="langForm(<?php echo $cLangId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+            <?php } ?>
+            <!-- <li><a href="javascript:void(0);" class="media-js" onclick="mediaForm(<?php echo $cLangId ?>);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li> -->
+        </ul>
+    </nav>
+</div>
+<div class="form-edit-body">
+    <?php echo $langFrm->getFormHtml(); ?>
 </div>

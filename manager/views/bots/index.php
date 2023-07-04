@@ -23,10 +23,8 @@ if (!$canEdit) {
             </div>
         </div>
         <div class="card">
-            <div class="card-table">
-                <div class="tabs-wrap">
-                    <?php echo $frm->getFormHtml(); ?>
-                </div>
+            <div class="card-body">
+                <?php echo $frm->getFormHtml(); ?>
             </div>
         </div>
     </div>

@@ -12,7 +12,7 @@
         <h6><?php echo Label::getLabel('LBL_ISSUE_STATUS'); ?>:</strong><?php echo Issue::getStatusArr($issue['repiss_status']); ?></h6>
     </div>
     <div class="card-table">
-        <table class="table table--details">
+        <table class="table table-coloum">
             <thead>
                 <tr>
                     <th><?php echo Label::getLabel('LBL_ACTION_BY'); ?></th>
@@ -53,7 +53,7 @@
         </div>
     </div>
     <div class="card-table">
-        <table class="table table--details">
+        <table class="table table-coloum">
             <tbody>
                 <tr>
                     <td><strong><?php echo Label::getLabel('LBL_LANGUAGE'); ?>:</strong> <?php echo $issue['ordles_tlang_name']; ?></td>

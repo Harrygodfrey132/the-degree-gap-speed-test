@@ -181,5 +181,4 @@ class ForumTagRequestsController extends AdminBaseController
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         return $frm;
     }
-
 }

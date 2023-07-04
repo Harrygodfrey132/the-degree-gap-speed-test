@@ -51,7 +51,7 @@ $payins[0] = Label::getLabel('LBL_NA');
             </div>
             <div class="card-table">
                 <div class="table-responsive">
-                    <table class="table table--details">
+                    <table class="table table-coloum">
                         <tr>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</strong> <?php echo Order::formatOrderId($order["order_id"]); ?></td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: </strong> <?php echo FatDate::format($order['order_addedon'], true); ?></td>

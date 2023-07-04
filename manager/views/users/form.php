@@ -15,13 +15,12 @@ if (MyUtility::getLayoutDirection() == 'rtl') {
     $phoneField->addFieldTagAttribute('style', 'direction: ltr;text-align:right;');
 }
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_USER_SETUP'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_USER_SETUP'); ?></h3>
     </div>
-    <div class="card-body">
-        <?php echo $frmUser->getFormHtml(); ?>
-    </div>
+</div>
+<div class="form-edit-body">
+    <?php echo $frmUser->getFormHtml(); ?>
 </div>

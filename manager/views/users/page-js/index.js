@@ -86,12 +86,12 @@ $(document).ready(function () {
     transactions = function (userId) {
         var frm = document.transactionPaging;
         fcom.ajax(fcom.makeUrl('Users', 'transaction', [userId]), fcom.frmData(frm), function (response) {
-           $.yocoachmodal(response, false,'modal-dialog-vertical-lg');
+           $.yocoachmodal(response, false);
         });
     };
     transactionForm = function (userId) {
         fcom.ajax(fcom.makeUrl('Users', 'transactionForm', [userId]), '', function (response) {
-            $.yocoachmodal(response, false,'modal-dialog-vertical-sm');
+            $.yocoachmodal(response, false);
         });
     };
     setupTransaction = function (frm) {
