@@ -531,6 +531,11 @@ class TeachersController extends MyAppController
         $this->_template->render(false, false);
     }
 
+    public function availability(int $userId)
+    {
+        $this->_template->render(false, false);
+    }
+
     /**
      * Get Availability Form
      * 
