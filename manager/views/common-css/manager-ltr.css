@@ -28300,6 +28300,102 @@ SWITCH 1 - ROUND
     left: auto;
     right: 0; } }
 
+.log-icon {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  border-radius: 60px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin: 0 auto;
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 5px solid #fff; }
+  .log-icon svg {
+    width: 24px;
+    height: 24px;
+    display: block; }
+
+.log-item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  width: 100%;
+  position: relative;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 1rem 0 0.5rem;
+  font-size: 13px; }
+  .log-item:before {
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    content: "";
+    width: 2px;
+    background-color: #ddd; }
+    @media (min-width: 576px) {
+      .log-item:before {
+        left: 45px; } }
+  .log-item:first-child:before {
+    top: 1rem; }
+  .log-item:last-child:before {
+    bottom: 1rem; }
+  .log-item__media {
+    width: 56px;
+    position: relative; }
+    @media (min-width: 576px) {
+      .log-item__media {
+        width: 90px; } }
+  .log-item__content {
+    width: calc(100% - 56px);
+    padding: 0 1rem;
+    padding-top: 6px; }
+    @media (min-width: 576px) {
+      .log-item__content {
+        width: calc(100% - 90px); } }
+  .log-item .log-date {
+    font-size: 12px;
+    text-transform: uppercase;
+    opacity: 0.7; }
+  .log-item .log-title {
+    display: block; }
+  .log-item .log-author {
+    font-weight: 600; }
+  .log-item.is-inprogress .log-icon {
+    background-color: #e8f0ff; }
+    .log-item.is-inprogress .log-icon svg {
+      fill: #5578eb; }
+  .log-item.is-rejected .log-icon {
+    background-color: #fae8e9; }
+    .log-item.is-rejected .log-icon svg {
+      fill: #fd397a; }
+  .log-item.is-approved .log-icon {
+    background-color: #dbece7; }
+    .log-item.is-approved .log-icon svg {
+      fill: #1dc9b7; }
+  .log-item .repeat-element {
+    font-size: 90%;
+    padding: 0.5rem; }
+    .log-item .repeat-element__title {
+      font-weight: 700; }
+  .log-item .log-comments {
+    position: relative;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin: 1rem 0 0; }
+
 #particles-js {
   position: absolute;
   width: 100%;
