@@ -14,31 +14,26 @@ if (!empty($testimonialImg)) {
 }
 $fld2->htmlAfterField = $htmlAfterField;
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Testimonial_Media_setup'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Testimonial_Media_setup'); ?></h3>
     </div>
-    <div class="card-body">
-        <div class="tabs-container">
-            <nav class="tab tab-inline border-bottom">
-                <ul class="tabs-nav">
-                    <li><a href="javascript:void(0)" onclick="editTestimonialForm(<?php echo $testimonialId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                    <?php
-                    $inactive = ($testimonialId == 0) ? 'is-inactive' : '';
-                    foreach ($languages as $langId => $langName) {
-                    ?>
-                        <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($testimonialId > 0) { ?> onclick="editTestimonialLangForm(<?php echo $testimonialId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
-                    <?php } ?>
-                    <li><a class="active" href="javascript:void(0)" onclick="testimonialMediaForm(<?php echo $testimonialId ?>);"><?php echo Label::getLabel('LBL_Media'); ?></a></li>
-                </ul>
-            </nav>
-            <div class="tabs-wrap mt-5">
-                <div class="tabs_panel">
-                    <?php echo $testimonialMediaFrm->getFormHtml(); ?>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
+<div class="form-edit-head">
+    <nav class="tab tab-inline">
+        <ul>
+            <li><a href="javascript:void(0)" onclick="editTestimonialForm(<?php echo $testimonialId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+            <?php
+            $inactive = ($testimonialId == 0) ? 'is-inactive' : '';
+            foreach ($languages as $langId => $langName) {
+            ?>
+                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($testimonialId > 0) { ?> onclick="editTestimonialLangForm(<?php echo $testimonialId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+            <?php } ?>
+            <li><a class="active" href="javascript:void(0)" onclick="testimonialMediaForm(<?php echo $testimonialId ?>);"><?php echo Label::getLabel('LBL_Media'); ?></a></li>
+        </ul>
+    </nav>
+</div>
+<div class="form-edit-body">
+    <?php echo $testimonialMediaFrm->getFormHtml(); ?>
 </div>

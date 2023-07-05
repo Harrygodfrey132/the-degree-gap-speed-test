@@ -7,13 +7,12 @@ $frm->developerTags['fld_default_col'] = 12;
 $submitField = $frm->getField('btn_submit');
 $submitField->htmlBeforeField = "<p>" . html_entity_decode(nl2br($metoolInfo)) . "<p><br>";
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_MEETING_TOOL_SETUP'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_MEETING_TOOL_SETUP'); ?></h3>
     </div>
-    <div class="card-body">
-        <?php echo $frm->getFormHtml(); ?>
-    </div>
+</div>
+<div class="form-edit-body">
+    <?php echo $frm->getFormHtml(); ?>
 </div>

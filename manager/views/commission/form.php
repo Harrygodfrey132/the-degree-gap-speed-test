@@ -8,18 +8,18 @@ if ($commissionId > 0) {
     $frm->getField('user_name')->addFieldTagAttribute('disabled', true);
 }
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title">
-                <?php echo Label::getLabel('LBL_COMMISSION_SETUP'); ?>
-            </h3>
-        </div>
-    </div>
-    <div class="card-body">
-        <?php echo $frm->getFormHtml(); ?>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title">
+            <?php echo Label::getLabel('LBL_COMMISSION_SETUP'); ?>
+        </h3>
     </div>
 </div>
+<div class="form-edit-body">
+    <?php echo $frm->getFormHtml(); ?>
+</div>
+
 <script>
     $("document").ready(function() {
         $("input[name='user_name']").autocomplete({

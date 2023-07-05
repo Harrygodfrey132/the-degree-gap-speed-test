@@ -9,28 +9,26 @@ $key = key($blockTypes);
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
         <div class="card">
-            <div class="card-body">
-                <div class="tabs-container">
-                    <nav class="tab tab-inline border-bottom">
-                        <ul class="tabs-nav blocksTabJs">
-                            <?php $count = 1; ?>
-                            <?php if (!empty($blockTypes)) { ?>
-                                <?php foreach ($blockTypes as $type => $label) { ?>
+            <div class="card-head py-0">
+                <nav class="tab tab-inline">
+                    <ul class="blocksTabJs">
+                        <?php $count = 1; ?>
+                        <?php if (!empty($blockTypes)) { ?>
+                            <?php foreach ($blockTypes as $type => $label) { ?>
 
-                                    <li>
-                                        <a class="<?php echo ($key == $type) ? 'active' : ''; ?>" data-type="<?php echo $type; ?>" href="javascript:void(0);" onclick="searchBlocks(<?php echo $type; ?>)">
-                                            <?php echo $label; ?>
-                                        </a>
-                                    </li>
-                                <?php } ?>
+                                <li>
+                                    <a class="<?php echo ($key == $type) ? 'active' : ''; ?>" data-type="<?php echo $type; ?>" href="javascript:void(0);" onclick="searchBlocks(<?php echo $type; ?>)">
+                                        <?php echo $label; ?>
+                                    </a>
+                                </li>
                             <?php } ?>
-                        </ul>
-                    </nav>
-                    <div id="frmBlock" class="tabs-wrap mt-4">
-                        <div class="table-responsive">
-                            <div class="tabs_panel"></div>
-                        </div>
-                    </div>
+                        <?php } ?>
+                    </ul>
+                </nav>
+            </div>
+            <div class="card-table">
+                <div id="frmBlock" class="mt-3">
+                    <div class="table-responsive"> </div>
                 </div>
             </div>
         </div>

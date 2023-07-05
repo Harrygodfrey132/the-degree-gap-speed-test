@@ -5,6 +5,7 @@
         <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Contribution_Detail'); ?></h3>
     </div>
 </div>
+
 <div class="form-edit-body p-0">
     <div class="table-group mb-1">
         <div class="table-group-head">

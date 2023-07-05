@@ -18,37 +18,32 @@ if ($cpage_layout == ContentPage::CONTENT_PAGE_LAYOUT1_TYPE) {
     $fld->htmlAfterField = $htmlAfterField;
 }
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Content_Pages_Setup'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Content_Pages_Setup'); ?></h3>
     </div>
-    <div class="card-body">
-        <div class="tabs-container">
-            <nav class="tab tab-inline border-bottom">
-                <ul class="tabs-nav">
-                    <li><a href="javascript:void(0);" onclick="addForm(<?php echo $cpage_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                    <?php
-                    if ($cpage_id > 0) {
-                        foreach ($languages as $langId => $langName) {
-                    ?>
-                            <li><a class="<?php echo ($cpage_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $cpage_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
-                    <?php
-                        }
-                    }
-                    ?>
-                </ul>
-            </nav>
-            <div class="tabs-wrap mt-5">
-                <div class="tabs_panel">
-                    <?php
-                    echo $blockLangFrm->getFormTag();
-                    echo $blockLangFrm->getFormHtml(false);
-                    echo '</form>';
-                    ?>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
+<div class="form-edit-head">
+    <nav class="tab tab-inline">
+        <ul>
+            <li><a href="javascript:void(0);" onclick="addForm(<?php echo $cpage_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+            <?php
+            if ($cpage_id > 0) {
+                foreach ($languages as $langId => $langName) {
+            ?>
+                    <li><a class="<?php echo ($cpage_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $cpage_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+            <?php
+                }
+            }
+            ?>
+        </ul>
+    </nav>
+</div>
+<div class="form-edit-body">
+    <?php
+    echo $blockLangFrm->getFormTag();
+    echo $blockLangFrm->getFormHtml(false);
+    echo '</form>';
+    ?>
 </div>

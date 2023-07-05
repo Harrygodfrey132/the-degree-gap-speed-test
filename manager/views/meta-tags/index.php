@@ -7,11 +7,11 @@
                 <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
-        <div class="grid-layout tabs-container">
+        <div class="grid-layout">
             <div class="grid-layout-left">
                 <div class="card card-sticky">
                     <nav class="tab tab-vertical">
-                        <ul class="tabs-nav">
+                        <ul>
                             <?php
                             $itr = 0;
                             foreach ($tabsArr as $metaType => $metaDetail) {
@@ -26,9 +26,7 @@
                 </div>
             </div>
             <div class="grid-layout-right">
-                <div class="tabs-wrap">
-                    <div class="tabs-container" id="frmBlock"></div>
-                </div>
+                <div id="frmBlock"></div>
             </div>
         </div>
     </div>
