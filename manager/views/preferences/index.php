@@ -6,9 +6,6 @@
 </div>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_MANAGE_PREFERENCES'); ?> > <?php echo Preference::getPreferenceTypeArr()[$type]; ?> </h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">

@@ -20,25 +20,20 @@ foreach ($displayTypes as $type => $display) {
     $field->htmlAfterField .= '<div style="margin-top:15px;">' . str_replace('{ext}', $imageExts, $extensionLabel) . '</div>';
 }
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_SLIDE_IMAGE_SETUP'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_SLIDE_IMAGE_SETUP'); ?></h3>
     </div>
-    <div class="card-body">
-        <div class="tabs-container">
-            <nav class="tab tab-inline border-bottom">
-                <ul class="tabs-nav">
-                    <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-                    <li><a class="active" href="javascript:void(0);" onclick="slideMediaForm(<?php echo $slideId; ?>, 0);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
-                </ul>
-            </nav>
-            <div class="tabs-wrap mt-5">
-                <div class="tabs_panel">
-                    <?php echo $form->getFormHtml(); ?>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
+<div class="form-edit-head">
+    <nav class="tab tab-inline">
+        <ul>
+            <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+            <li><a class="active" href="javascript:void(0);" onclick="slideMediaForm(<?php echo $slideId; ?>, 0);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+        </ul>
+    </nav>
+</div>
+<div class="form-edit-body">
+    <?php echo $form->getFormHtml(); ?>
 </div>

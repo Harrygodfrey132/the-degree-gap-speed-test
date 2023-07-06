@@ -15,16 +15,16 @@ if ($admin_id > 0) {
     $emailFld->addFieldTagAttribute('disabled', 'disabled');
 }
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Admin_User_Setup'); ?></h3>
-        </div>
-    </div>
-    <div class="card-body">
-        <?php echo $frm->getFormHtml(); ?>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Admin_User_Setup'); ?></h3>
     </div>
 </div>
+<div class="form-edit-body">
+    <?php echo $frm->getFormHtml(); ?>
+</div>
+
 <script>
     $("[name='admin_timezone']").select2();
 </script>

@@ -15,9 +15,6 @@ $srchFrm->developerTags['fld_default_col'] = 3;
 <?php } ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_TEACHER_PERFORMANCE'); ?></h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">

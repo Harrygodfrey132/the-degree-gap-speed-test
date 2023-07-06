@@ -10,7 +10,7 @@
             <?php } ?>
         </div>
         <div class="card-table">
-            <table class="table table--details">
+            <table class="table table-coloum">
                 <thead>
                     <tr>
                         <th><?php echo Label::getLabel('LBL_ACTION_BY'); ?></th>

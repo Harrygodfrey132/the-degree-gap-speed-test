@@ -7,9 +7,6 @@ $frmSearch->developerTags['fld_default_col'] = 4;
 ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_Manage_Home_Page_Slides'); ?> </h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <?php if ($canEdit) { ?>

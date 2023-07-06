@@ -7,15 +7,14 @@ $form->developerTags['fld_default_col'] = 12;
 $submitField = $form->getField('btn_submit');
 $submitField->htmlBeforeField = "<p>" . html_entity_decode($config['info']) . "<p><br>";
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title">
-                <?php echo Label::getLabel('LBL_FIXER_CURRENCY_CONVERSION_CONFIGURATION'); ?>
-            </h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title">
+            <?php echo Label::getLabel('LBL_FIXER_CURRENCY_CONVERSION_CONFIGURATION'); ?>
+        </h3>
     </div>
-    <div class="card-body">
-        <?php echo $form->getFormHtml(); ?>
-    </div>
+</div>
+<div class="form-edit-body">
+    <?php echo $form->getFormHtml(); ?>
 </div>

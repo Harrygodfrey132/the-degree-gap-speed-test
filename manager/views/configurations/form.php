@@ -139,10 +139,10 @@ switch ($frmType) {
 }
 ?>
 
-<div class="card-body">
+<div class="card-head py-0">
     <?php if (in_array($frmType, Configurations::getLangTypeForms())) { ?>
-        <nav class="tab tab-inline border-bottom px-4 mb-5">
-            <ul class="tabs-nav innerul">
+        <nav class="tab tab-inline">
+            <ul>
                 <?php if ($frmType != Configurations::FORM_MEDIA_AND_LOGOS) { ?>
                     <li><a href="javascript:void(0)" class="<?php echo ($lang_id == 0) ? 'active' : ''; ?>" onClick="getForm(<?php echo $frmType; ?>, '<?php echo $tbid; ?>')">Basic</a></li>
                 <?php } ?>
@@ -152,7 +152,7 @@ switch ($frmType) {
             </ul>
         </nav>
     <?php } ?>
-    <div class="tabs-wrap">
-        <?php echo $frm->getFormHtml(); ?>
-    </div>
+</div>
+<div class="card-body">
+    <?php echo $frm->getFormHtml(); ?>
 </div>

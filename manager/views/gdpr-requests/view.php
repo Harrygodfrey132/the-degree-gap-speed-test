@@ -1,32 +1,41 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title">
-                <?php echo Label::getLabel('LBL_REQUEST_DETAIL'); ?>
-            </h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title">
+            <?php echo Label::getLabel('LBL_REQUEST_DETAIL'); ?>
+        </h3>
     </div>
-    <div class="card-table">
-        <div class="table-responsive">
-            <table class="table table--details">
-                <tbody>
-                    <tr>
-                        <td><strong><?php echo Label::getLabel('LBL_Username'); ?>:</strong> <?php echo $data['user_first_name'] . ' ' . $data['user_last_name']; ?></td>
-                        <td><strong><?php echo Label::getLabel('LBL_Request_Added'); ?>:</strong> <?php echo MyDate::formatDate($data['gdpreq_added_on']); ?></td>
-                        <td><strong><?php echo Label::getLabel('LBL_REQUEST_MODIFIED'); ?>:</strong> <?php echo ($data['gdpreq_status'] == GdprRequest::STATUS_PENDING) ? Label::getLabel('LBL_NA') : MyDate::formatDate($data['gdpreq_updated_on']); ?></td>
-                    </tr>
-                    <tr>
-                        <td colspan="3"><strong><?php echo Label::getLabel('LBL_Erasure_Request_Reason'); ?>:</strong>
-                            <?php echo nl2br($data['gdpreq_reason']); ?>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="pt-5">
-            <?php if ($data['gdpreq_status'] == GdprRequest::STATUS_PENDING) { ?>
-                <h3 class="form-heading"><?php echo Label::getLabel('LBL_Change_Status'); ?></h3>
+</div>
+<div class="form-edit-body p-0">
+    <table class="table table-coloum">
+        <tbody>
+            <tr>
+                <th><?php echo Label::getLabel('LBL_Username'); ?>:</th>
+                <td><?php echo $data['user_first_name'] . ' ' . $data['user_last_name']; ?></td>
+            </tr>
+            <tr>
+                <th><?php echo Label::getLabel('LBL_Request_Added'); ?>:</th>
+                <td><?php echo MyDate::formatDate($data['gdpreq_added_on']); ?></td>
+            </tr>
+            <tr>
+                <th><?php echo Label::getLabel('LBL_REQUEST_MODIFIED'); ?>:</th>
+                <td><?php echo ($data['gdpreq_status'] == GdprRequest::STATUS_PENDING) ? Label::getLabel('LBL_NA') : MyDate::formatDate($data['gdpreq_updated_on']); ?></td>
+            </tr>
+            <tr>
+                <th><?php echo Label::getLabel('LBL_Erasure_Request_Reason'); ?>:</th>
+                <td><?php echo nl2br($data['gdpreq_reason']); ?></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="table-group">
+        <?php if ($data['gdpreq_status'] == GdprRequest::STATUS_PENDING) { ?>
+            <div class="table-group-head">
+                <h6 class="mb-0">
+                    <?php echo Label::getLabel('LBL_Change_Status'); ?>
+                </h6>
+            </div>
+            <div class="table-group-body">
                 <?php
                 $frm->setFormTagAttribute('class', 'form form_horizontal');
                 $frm->setFormTagAttribute('onsubmit', 'updateStatus(this); return false;');
@@ -34,8 +43,8 @@
                 $frm->developerTags['fld_default_col'] = '10';
                 echo $frm->getFormHtml();
                 ?>
+            </div>
 
-            <?php } ?>
-        </div>
+        <?php } ?>
     </div>
 </div>

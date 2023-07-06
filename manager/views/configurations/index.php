@@ -1,17 +1,14 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_MANAGE_CONFIGURATION_&_SETTINGS'); ?> </h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
-        <div class="grid-layout tabs-container">
+        <div class="grid-layout">
             <div class="grid-layout-left">
                 <div class="card card-sticky">
                     <nav class="tab tab-vertical">
-                        <ul class="tabs-nav">
+                        <ul>
                             <?php
                             $count = 1;
                             foreach ($tabs as $formType => $tabName) {
@@ -32,9 +29,7 @@
             </div>
             <div class="grid-layout-right">
                 <div class="card">
-                    <div id="frmBlock" class="tabs-wrap">
-                        <div class="tabs_panel"></div>
-                    </div>
+                    <div id="frmBlock"></div>
                 </div>
             </div>
 

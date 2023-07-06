@@ -1,9 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_MANAGE_APP_LABELS'); ?> </h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <?php if ($canEdit) { ?>

@@ -149,10 +149,10 @@ class ForumController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         if (!FatApp::getDb()->updateFromArray(
-                        ForumQuestion::DB_TBL,
-                        ['fque_status' => ForumQuestion::FORUM_QUE_ARCHIVED, 'fque_updated_on' => date('Y-m-d H:i:s')],
-                        ['smt' => 'fque_id = ?', 'vals' => [$id]]
-                )) {
+            ForumQuestion::DB_TBL,
+            ['fque_status' => ForumQuestion::FORUM_QUE_ARCHIVED, 'fque_updated_on' => date('Y-m-d H:i:s')],
+            ['smt' => 'fque_id = ?', 'vals' => [$id]]
+        )) {
             FatUtility::dieJsonError(FatApp::getDb()->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_Marked_As_Archived'));
@@ -169,10 +169,10 @@ class ForumController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         if (!FatApp::getDb()->updateFromArray(
-                        ForumQuestion::DB_TBL,
-                        ['fque_deleted' => AppConstant::YES, 'fque_updated_on' => date('Y-m-d H:i:s')],
-                        ['smt' => 'fque_id = ?', 'vals' => [$id]]
-                )) {
+            ForumQuestion::DB_TBL,
+            ['fque_deleted' => AppConstant::YES, 'fque_updated_on' => date('Y-m-d H:i:s')],
+            ['smt' => 'fque_id = ?', 'vals' => [$id]]
+        )) {
             FatUtility::dieJsonError(FatApp::getDb()->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_Question_Deleted_SUCCESSFULLY'));
@@ -198,5 +198,4 @@ class ForumController extends AdminBaseController
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         return $frm;
     }
-
 }

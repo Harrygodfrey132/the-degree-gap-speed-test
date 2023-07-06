@@ -9,9 +9,6 @@ $submitBtn->developerTags['col'] = 6;
 ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_Manage_Blog_Posts'); ?> <?php echo (isset($bpCatData['bpcategory_identifier'])) ? $bpCatData['bpcategory_identifier'] : ''; ?></h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">

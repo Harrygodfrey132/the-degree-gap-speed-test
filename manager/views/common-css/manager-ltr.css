@@ -20726,7 +20726,7 @@ button.toast-close-button {
     padding-right: 0 !important; }
     .modal.fixed-right .modal-dialog-vertical {
       height: 100%;
-      max-width: 500px;
+      max-width: 600px;
       margin: 0;
       margin-left: auto; }
       .modal.fixed-right .modal-dialog-vertical .modal-content {
@@ -20734,7 +20734,7 @@ button.toast-close-button {
         height: inherit;
         overflow-y: auto; }
         .modal.fixed-right .modal-dialog-vertical .modal-content .modal-header {
-          padding: 1.5rem 2rem; }
+          padding: 1.5rem; }
       .modal.fixed-right .modal-dialog-vertical-sm {
         max-width: 400px; }
       .modal.fixed-right .modal-dialog-vertical-md {
@@ -26096,13 +26096,13 @@ mark, .mark,
           flex-direction: column;
   padding: 0; }
   .form-edit-head {
-    padding: 0 2rem;
+    padding: 0 1.5rem;
     border-bottom: solid 1px #ddd; }
   .form-edit-body {
     -webkit-box-flex: 1;
         -ms-flex: 1 1 auto;
             flex: 1 1 auto;
-    padding: 1.5rem 2rem;
+    padding: 1.5rem;
     position: relative; }
     .form-edit-body .h3 {
       font-size: 1rem;
@@ -27846,6 +27846,30 @@ SWITCH 1 - ROUND
   max-width: 100%;
   width: 100%; }
 
+.modal-header h5, .modal-header .h5 {
+  margin: 0; }
+
+.table-coloum tbody tr:last-child td {
+  border-bottom: solid 1px #ddd; }
+
+.table-coloum th {
+  font-weight: 500; }
+
+.table-coloum th,
+.table-coloum td {
+  padding: 8px 1.5rem;
+  vertical-align: top;
+  color: #000; }
+
+.table-group {
+  padding: 1rem 1.5rem; }
+  .table-group-head {
+    padding: 1rem 0; }
+    .table-group-head h6, .table-group-head .h6 {
+      font-size: 1.1rem; }
+  .table-group .table-coloum {
+    border: solid 1px #ddd; }
+
 .feedback-btn {
   position: fixed;
   bottom: 10px;
@@ -28275,6 +28299,102 @@ SWITCH 1 - ROUND
   body[dir="rtl"] .alert-position--bottom-left {
     left: auto;
     right: 0; } }
+
+.log-icon {
+  width: 52px;
+  height: 52px;
+  position: relative;
+  border-radius: 60px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  margin: 0 auto;
+  background-color: rgba(0, 0, 0, 0.05);
+  border: 5px solid #fff; }
+  .log-icon svg {
+    width: 24px;
+    height: 24px;
+    display: block; }
+
+.log-item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  width: 100%;
+  position: relative;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  padding: 1rem 0 0.5rem;
+  font-size: 13px; }
+  .log-item:before {
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    content: "";
+    width: 2px;
+    background-color: #ddd; }
+    @media (min-width: 576px) {
+      .log-item:before {
+        left: 45px; } }
+  .log-item:first-child:before {
+    top: 1rem; }
+  .log-item:last-child:before {
+    bottom: 1rem; }
+  .log-item__media {
+    width: 56px;
+    position: relative; }
+    @media (min-width: 576px) {
+      .log-item__media {
+        width: 90px; } }
+  .log-item__content {
+    width: calc(100% - 56px);
+    padding: 0 1rem;
+    padding-top: 6px; }
+    @media (min-width: 576px) {
+      .log-item__content {
+        width: calc(100% - 90px); } }
+  .log-item .log-date {
+    font-size: 12px;
+    text-transform: uppercase;
+    opacity: 0.7; }
+  .log-item .log-title {
+    display: block; }
+  .log-item .log-author {
+    font-weight: 600; }
+  .log-item.is-inprogress .log-icon {
+    background-color: #e8f0ff; }
+    .log-item.is-inprogress .log-icon svg {
+      fill: #5578eb; }
+  .log-item.is-rejected .log-icon {
+    background-color: #fae8e9; }
+    .log-item.is-rejected .log-icon svg {
+      fill: #fd397a; }
+  .log-item.is-approved .log-icon {
+    background-color: #dbece7; }
+    .log-item.is-approved .log-icon svg {
+      fill: #1dc9b7; }
+  .log-item .repeat-element {
+    font-size: 90%;
+    padding: 0.5rem; }
+    .log-item .repeat-element__title {
+      font-weight: 700; }
+  .log-item .log-comments {
+    position: relative;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin: 1rem 0 0; }
 
 #particles-js {
   position: absolute;

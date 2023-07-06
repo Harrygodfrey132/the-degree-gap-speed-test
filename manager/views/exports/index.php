@@ -11,9 +11,6 @@ $btn_clear->addFieldTagAttribute('onclick', 'clearSearch()');
 ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_EXPORTS_HISTORY'); ?> </h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">

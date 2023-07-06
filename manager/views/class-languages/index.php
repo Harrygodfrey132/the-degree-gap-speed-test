@@ -8,9 +8,6 @@ $srchFrm->developerTags['fld_default_col'] = 3;
 ?>
 <main class="main">
     <div class="container container-fluid">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_Classes_Top_Languages'); ?></h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">

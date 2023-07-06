@@ -16,30 +16,25 @@ $urlFld->setFieldTagAttribute('onkeyup', "getSlugUrl(this,this.value)");
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Blog_Post_Setup'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Blog_Post_Setup'); ?></h3>
     </div>
-    <div class="card-body">
-        <div class="tabs-container">
-            <nav class="tab tab-inline border-bottom">
-                <ul class="tabs-nav">
-                    <?php $inactive = ($post_id == 0) ? 'is-inactive' : ''; ?>
-                    <li><a class="active" href="javascript:void(0);" onclick="blogPostForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-                    <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="linksForm(<?php echo $post_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Link_Category'); ?></a></li>
-                    <?php foreach ($languages as $langId => $langName) { ?>
-                        <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
-                    <?php } ?>
-                    <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="postImages(<?php echo $post_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
-                </ul>
-            </nav>
-            <div class="tabs-wrap mt-5">
-                <div class="tabs_panel">
-                    <?php echo $frm->getFormHtml(); ?>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
+<div class="form-edit-head">
+    <nav class="tab tab-inline">
+        <ul class="tabs-nav">
+            <?php $inactive = ($post_id == 0) ? 'is-inactive' : ''; ?>
+            <li><a class="active" href="javascript:void(0);" onclick="blogPostForm(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+            <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="linksForm(<?php echo $post_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Link_Category'); ?></a></li>
+            <?php foreach ($languages as $langId => $langName) { ?>
+                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+            <?php } ?>
+            <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($post_id > 0) { ?> onclick="postImages(<?php echo $post_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
+        </ul>
+    </nav>
+</div>
+<div class="form-edit-body">
+    <?php echo $frm->getFormHtml(); ?>
 </div>

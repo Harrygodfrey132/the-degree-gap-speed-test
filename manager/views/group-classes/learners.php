@@ -30,20 +30,19 @@ foreach ($learners as $sn => $row) {
     }
 }
 ?>
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_STUDENTS'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_STUDENTS'); ?></h3>
     </div>
-    <div class="card-table">
-        <div class="table-responsive">
-            <?php
-            if (count($learners) == 0) {
-                $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
-            }
-            echo $tbl->getHtml();
-            ?>
-        </div>
+</div>
+<div class="form-edit-body p-0">
+    <div class="table-responsive">
+        <?php
+        if (count($learners) == 0) {
+            $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
+        }
+        echo $tbl->getHtml();
+        ?>
     </div>
 </div>

@@ -13,9 +13,6 @@ $frmSearch->setFormTagAttribute('style', 'display:none');
 <?php } ?>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_MANAGE_CATEGORIES'); ?> </h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
 

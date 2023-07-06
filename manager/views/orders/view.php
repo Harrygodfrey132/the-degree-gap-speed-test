@@ -30,9 +30,6 @@ $payins[0] = Label::getLabel('LBL_NA');
 </script>
 <main class="main">
     <div class="container">
-        <div class="page__title">
-            <h5><?php echo Label::getLabel('LBL_ORDER_DETAIL'); ?></h5>
-        </div>
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
         </div>
@@ -54,7 +51,7 @@ $payins[0] = Label::getLabel('LBL_NA');
             </div>
             <div class="card-table">
                 <div class="table-responsive">
-                    <table class="table table--details">
+                    <table class="table table-coloum">
                         <tr>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</strong> <?php echo Order::formatOrderId($order["order_id"]); ?></td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: </strong> <?php echo FatDate::format($order['order_addedon'], true); ?></td>

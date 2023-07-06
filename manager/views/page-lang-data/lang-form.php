@@ -13,15 +13,14 @@ $edFld->htmlBeforeField = '<br/><a class="themebtn btn-primary" onClick="resetTo
     <?php echo (isset($epageData)) ? html_entity_decode($epageData['epage_default_content']) : ''; ?>
 </div>
 <!-- ] -->
-<div class="card">
-    <div class="card-head">
-        <div class="card-head-label">
-            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_PAGE_LANG_SETUP'); ?></h3>
-        </div>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_PAGE_LANG_SETUP'); ?></h3>
     </div>
-    <div class="card-body">
-        <div class="tabs-container">
-            <nav class="tab tab-inline border-bottom">
+</div>
+<div class="form-edit-head">
+    <nav class="tab tab-inline">
         <ul>
             <?php foreach ($languages as $langId => $langName) { ?>
                 <li>
@@ -33,7 +32,7 @@ $edFld->htmlBeforeField = '<br/><a class="themebtn btn-primary" onClick="resetTo
         </ul>
     </nav>
 </div>
-<div class="form-edit-body p-4">
+<div class="form-edit-body">
     <?php
     echo $pageLangFrm->getFormTag();
     echo $pageLangFrm->getFormHtml(false);
