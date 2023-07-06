@@ -131,6 +131,8 @@ class ZoomMeeting extends AbstractMeeting
             'agenda' => $meeting['title'],
             'duration' => $meeting['duration'],
             'timezone' => $meeting['timezone'],
+            'recordId' => $meeting['recordId'],
+            'recordType' => $meeting['recordType'],
             'start_time' => date('c', strtotime($meeting['starttime'])),
             'type' => 2
         ];
@@ -573,6 +575,40 @@ class ZoomMeeting extends AbstractMeeting
         } catch (Exception $error) {
             return $error->getMessage();
         }
+    }
+
+    public function eventSettlements(array $post)
+    {
+        $event = strtolower($post['event'] ?? '');
+        if ('endpoint.url_validation' == $event) {
+            $res = [
+                'plainToken' => $post['payload']['plainToken'],
+                'encryptedToken' => hash_hmac('sha256', $post['payload']['plainToken'], 'gxurybhzRQ2vdeEOaNOnPg')
+            ];
+            die(json_encode($res));
+        }
+        if ('meeting.ended' != $event) {
+            return true;
+        }
+        $hostId = $post['payload']['object']['host_id'] ?? '';
+        $srch = new SearchBase(static::DB_TBL_USERS);
+        $srch->addCondition('zmusr_zoom_id', '=', $hostId);
+        $srch->doNotCalculateRecords();
+        $user = FatApp::getDb()->fetch($srch->getResultSet());
+        if (empty($user)) {
+            return true;
+        }
+        $meet = new Meeting($user['zmusr_user_id'], User::TEACHER);
+        if (!$meet->initMeeting($this->tool['metool_id'])) {
+            return true;
+        }
+        $recordId = FatUtility::int($post['recordId'] ?? 0);
+        $recordType = FatUtility::int($post['recordType'] ?? 0);
+        if (empty($recordId) || empty($recordType)) {
+            return true;
+        }
+        $meet->endMeeting($recordId, $recordType);
+        return true;
     }
 
 }
