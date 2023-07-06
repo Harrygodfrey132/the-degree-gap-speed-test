@@ -577,7 +577,7 @@ class ZoomMeeting extends AbstractMeeting
         }
     }
 
-    public function eventSettlements(array $post)
+    public function eventSettlements(array $post): bool
     {
         $event = strtolower($post['event'] ?? '');
         if ('endpoint.url_validation' == $event) {
