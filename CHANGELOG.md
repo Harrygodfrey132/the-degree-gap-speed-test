@@ -1,3 +1,15 @@
+## TV-4.4.0.20230706
+
+Features:
+
+    - Jitsi(JAAS) a new Meeting Tool
+    - Refer and earn reward points module
+    - Switch for universal google analytics
+    - Export features for all modules in admin
+    - Lesson cancellation fee to teacher and admin
+    - Group Chats: Chats for group classes/package
+    - Admin earnings txn per lesson/class/course
+
 ## RV-4.1.0 (12-06-2022)
 
 Features:
