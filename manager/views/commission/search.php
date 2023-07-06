@@ -35,17 +35,13 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions"]);
-                $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_HISTORY'), "onclick" => "viewHistory(" . $row['user_id'] . ")"], '<i class="ion-grid icon"></i>', true);
+                $action = new Action($row['comm_id']);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "commissionForm(" . $row['comm_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#edit"></use></svg>', true);
-                    if (!empty($row['comm_user_id'])) {
-                        $li = $ul->appendElement("li");
-                        $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DELETE'), "onclick" => "delete('" . $row['comm_id'] . "')"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#delete"></use></svg>', true);
-                    }
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'commissionForm(' . $row['comm_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'delete(' . $row['comm_id'] . ')');
                 }
+                $action->addOtherBtn(Label::getLabel('LBL_HISTORY'), 'viewHistory(' . $row['user_id'] . ')','history','javascript:void(0)');
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key] ?? '-');

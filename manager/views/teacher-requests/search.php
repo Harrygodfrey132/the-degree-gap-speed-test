@@ -37,58 +37,15 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], TeacherRequest::getStatuses($row['tereq_status']), true);
                 break;
             case 'action':
-                $data = [
-                    'siteLangId' => $siteLangId,
-                    'recordId' => $row['tereq_user_id']
-                ];
                 if ($canEdit) {
-                    $data['otherButtons'] = [
-                        [
-                            'attr' => [
-                                'href' => 'javascript:void(0)',
-                                'onclick' => 'view(' . $row['tereq_id'] . ')',
-                                'title' => Label::getLabel('LBL_VIEW', $siteLangId),
-                            ],
-                            'label' => '<svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#view">
-                                                </use>
-                                         </svg>'
-                        ],
-                        [
-                            'attr' => [
-                                'href' => 'javascript:void(0)',
-                                'onclick' => 'searchQualifications(' .  $row['tereq_user_id'] . ')',
-                                'title' => Label::getLabel('LBL_QUALIFICATIONS', $siteLangId),
-                            ],
-                            'label' => '<svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#qualifications">
-                                                </use>
-                                         </svg>'
-                        ]
-                    ];
-                    if ($canEdit && empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
-                        $data['dropdownButtons']['otherButtons'] = [
-                            [
-                                'attr' => [
-                                    'href' => 'javascript:void(0)',
-                                    'onclick' => 'changeStatusForm(' . $row['tereq_id'] . ')',
-                                    'title' => Label::getLabel('LBL_CHANGE_STATUS', $siteLangId),
-                                ],
-                                'label' => '<i class="icn">
-                                                <svg class="svg" width="18" height="18">
-                                                    <use
-                                                        xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#change-status">
-                                                    </use>
-                                                </svg>
-                                            </i>' . Label::getLabel('LBL_CHANGE_STATUS', $siteLangId),
-                            ]
-                        ];
+                    $action = new Action($row['tereq_id']);
+                    $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['tereq_id'] . ')');
+                    $action->addOtherBtn(Label::getLabel('LBL_QUALIFICATIONS'),  'searchQualifications(' . $row['tereq_user_id'] . ')', 'qualifications');
+                    if (empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
+                        $action->addOtherBtn(Label::getLabel('LBL_CHANGE_STATUS'),  'changeStatusForm(' . $row['tereq_id'] . ')', 'change_status');
                     }
                 }
-                $actionItems = $this->includeTemplate('_partial/listing-action-buttons.php', $data, false, true);
-                $td->appendElement('plaintext', $tdAttr, $actionItems, true);
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 /* ] */
                 break;
             case 'tereq_date':

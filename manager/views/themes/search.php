@@ -46,45 +46,20 @@ foreach ($arr_listing as $sn => $row) {
                 break;
             case 'action':
                 if ($canEdit) {
-                    $ul = $td->appendElement("ul", array("class" => "actions actions--centered"));
-                    $li = $ul->appendElement("li", array('class' => 'droplink'));
-
-                    $li->appendElement('a', array('href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')), '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', array('class' => 'dropwrap'));
-                    $innerUl = $innerDiv->appendElement('ul', array('class' => 'linksvertical'));
-
-                    $innerLiEdit = $innerUl->appendElement('li');
-
-                    /* Edit */
+                    $action = new Action($row['theme_id']);
                     if ($row['theme_is_default'] == AppConstant::NO) {
-                        $innerLiEdit->appendElement('a', array('href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "edit(" . $row['theme_id'] . ", 'update')"), Label::getLabel('LBL_Edit'), true);
-
-                        /* Delete */
-                        $innerLiDelete = $innerUl->appendElement('li');
-                        $innerLiDelete->appendElement('a', array('href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteTheme(" . $row['theme_id'] . ")"), Label::getLabel('LBL_Delete'), true);
+                        $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'edit(' . $row['theme_id'] . ',"update")');
+                        $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteTheme(' . $row['theme_id'] . ')');
                     }
-
-                    /* Clone */
-                    $innerLiClone = $innerUl->appendElement('li');
-                    $innerLiClone->appendElement('a', array(
-                        'href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_Clone'), "onclick" => "edit(" . $row['theme_id'] . ", 'clone')"
-                    ), Label::getLabel('LBL_Clone'), true);
-
-                    /* Preview */
-                    $innerLiPreview = $innerUl->appendElement('li');
+                    $action->addOtherBtn(Label::getLabel('LBL_Clone'),  'edit(' . $row['theme_id'] . ',"clone")', 'clone');
                     $url = MyUtility::makeUrl('Themes', 'preview', array($row['theme_id']));
-                    $innerLiPreview->appendElement('a', array('href' => $url, 'class' => 'button small green', 'title' => Label::getLabel('LBL_Preview'), 'target' => '_blank'), Label::getLabel('LBL_Preview'), true);
-
-                    /* Activate */
+                    $action->addOtherBtn(Label::getLabel('LBL_Preview'), 'javascript:void(0)', 'view',$url,'_blank');
                     if ($activeThemeId != $row['theme_id']) {
-                        $innerLiActivate = $innerUl->appendElement('li');
-                        $lbl = Label::getLabel('LBL_Click_To_Activate');
-                        $innerLiActivate->appendElement('a', array('href' => 'javascript:void(0)', 'class' => "button small", 'title' => $lbl, "onclick" => "activate(" . $row['theme_id'] . ")"), $lbl, true);
+                        $action->addOtherBtn(Label::getLabel('LBL_Click_To_Activate'), 'activate(' . $row['theme_id'] . ')', 'activate');
                     }
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
-
             default:
                 $td->appendElement('plaintext', array(), $row[$key], true);
                 break;

@@ -24,6 +24,7 @@ foreach ($arr_listing as $sn => $row) {
     $tr->setAttribute("id", $row['currency_id']);
     foreach ($arr_flds as $key => $val) {
         $td = $tr->appendElement('td');
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         switch ($key) {
             case 'dragdrop':
                 if ($row['currency_active'] == AppConstant::ACTIVE) {
@@ -73,15 +74,11 @@ foreach ($arr_listing as $sn => $row) {
 
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                $action = new Action($row['currency_id']);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "editCurrencyForm(" . $row['currency_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'editCurrencyForm(' . $row['currency_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

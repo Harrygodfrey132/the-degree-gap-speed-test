@@ -2,7 +2,7 @@
 <?php $isCourseEnabled = Course::isEnabled(); ?>
 <sidebar class="sidebar sidebar-hoverable" id="sidebar" data-close-on-click-outside="sidebar">
     <div class="sidebar-logo">
-        <button class="sidebar-toggle sidebarOpenerBtnJs " type="button" title="">
+        <button class="sidebar-toggle sidebarOpenerBtnJs active" type="button" title="">
             <span class="sidebar-toggle-icon"><span class="toggle-line"></span></span>
         </button>
         <a class="logo" href="<?php echo MyUtility::makeUrl('home'); ?>"><?php echo MyUtility::getLogo(); ?></a>

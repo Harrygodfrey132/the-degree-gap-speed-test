@@ -83,87 +83,17 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $yesNoArr[$verified], true);
                 break;
             case 'action':
-                //
-                $data = [
-                    'siteLangId' => $siteLangId,
-                    'recordId' => $row['user_id']
-                ];
+                $action = new Action($row['user_id']);
+                $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['user_id'] . ')');
                 if ($canEdit) {
-                    $data['editButton'] = [
-                        'href' => 'javascript:void(0)',
-                        'onclick' => 'userForm(' . $row['user_id'] . ')',
-                        'title' => Label::getLabel('LBL_EDIT', $siteLangId),
-                        'label' => ' <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#edit">
-                                                </use>
-                                            </svg>'
-                    ];
-                    $data['deleteButton'] = false;
-
-                    $data['otherButtons'] = [
-                        [
-                            'attr' => [
-                                'href' => 'javascript:void(0)',
-                                'onclick' => 'userLogin(' . $row['user_id'] . ')',
-                                'title' => Label::getLabel('LBL_LOGIN_INTO_PROFILE', $siteLangId),
-                            ],
-                            'label' => '<svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#login">
-                                                </use>
-                                         </svg>'
-                        ]
-                    ];
-
-                    $data['dropdownButtons']['otherButtons'] = [
-                        [
-                            'attr' => [
-                                'href' => 'javascript:void(0)',
-                                'onclick' => 'transactions(' . $row['user_id'] . ')',
-                                'title' => Label::getLabel('LBL_TRANSACTIONS', $siteLangId),
-                            ],
-                            'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#sync-currency">
-                                                </use>
-                                            </svg>
-                                        </i>' . Label::getLabel('LBL_TRANSACTIONS', $siteLangId),
-                        ],
-                        [
-                            'attr' => [
-                                'href' => 'javascript:void(0)',
-                                'onclick' => 'changePassword(' . $row['user_id'] . ')',
-                                'title' => Label::getLabel('LBL_CHANGE_PASSWORD', $siteLangId),
-                            ],
-                            'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#password-email">
-                                                </use>
-                                            </svg>
-                                        </i>' . Label::getLabel('LBL_CHANGE_PASSWORD', $siteLangId),
-                        ],
-                        [
-                            
-                            'attr' => [
-                                'href' => 'javascript:void(0)',
-                                'onclick' => 'view(' . $row['user_id'] . ')',
-                                'title' => Label::getLabel('LBL_VIEW', $siteLangId),
-                            ],
-                            'label' => '<i class="icn">
-                                            <svg class="svg" width="18" height="18">
-                                                <use
-                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#view">
-                                                </use>
-                                            </svg>
-                                        </i>' . Label::getLabel('LBL_VIEW', $siteLangId),
-                        ]
-                    ];
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'userForm(' . $row['user_id'] . ')');
                 }
-                $actionItems = $this->includeTemplate('_partial/listing-action-buttons.php', $data, false,true);
-                $td->appendElement('plaintext', $tdAttr, $actionItems, true);
+                $action->addOtherBtn(Label::getLabel('LBL_LOGIN_INTO_PROFILE'),  'userLogin(' . $row['user_id'] . ')', 'login');
+                $action->addOtherBtn(Label::getLabel('LBL_TRANSACTIONS'), 'transactions(' . $row['user_id'] . ')', 'sync-currency');
+                if ($canEdit) {
+                    $action->addOtherBtn(Label::getLabel('LBL_CHANGE_PASSWORD'), 'changePassword(' . $row['user_id'] . ')', 'password-email');
+                }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key] ?? Label::getLabel('LBL_NA'), true);

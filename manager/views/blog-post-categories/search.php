@@ -85,17 +85,12 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                $action = new Action($row['bpcategory_id']);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "addCategoryForm(" . $row['bpcategory_id'] . ")"], Label::getLabel('LBL_Edit'), true);
-                    $innerLiDelete = $innerUl->appendElement('li');
-                    $innerLiDelete->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord(" . $row['bpcategory_id'] . ")"], Label::getLabel('LBL_Delete'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'addCategoryForm(' . $row['bpcategory_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'deleteRecord(' . $row['bpcategory_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

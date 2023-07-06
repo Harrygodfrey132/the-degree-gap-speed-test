@@ -61,20 +61,15 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions centered"]);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
+                    $action = new Action($row['ftag_id']);
                     if (0 == $row['ftag_deleted']) {
-                        $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "form(" . $row['ftag_id'] . ")"], Label::getLabel('LBL_EDIT'), true);
-                        $innerLiDelete = $innerUl->appendElement("li");
-                        $innerLiDelete->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DELETE'), "onclick" => "deleteRecord(" . $row['ftag_id'] . ")"], Label::getLabel('LBL_DELETE'), true);
+                        $action->addEditBtn(Label::getLabel('LBL_Edit'),  'form(' . $row['ftag_id'] . ')');
+                        $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['ftag_id'] . ')');
                     } elseif (1 == $row['ftag_deleted']) {
-                        $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Restore_Forum_Tag'), "onclick" => "restoreTag(" . $row['ftag_id'] . ")"], Label::getLabel('LBL_Restore_Tag'), true);
+                        $action->addOtherBtn(Label::getLabel('LBL_Restore_Tag'),  'restoreTag(' . $row['ftag_id'] . ')', 'restore');
                     }
+                    $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 }
                 break;
             default:

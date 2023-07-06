@@ -63,21 +63,16 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                $action = new Action($row['pmethod_id']);
                 if ($canEdit && (!is_null($row['pmethod_settings']) || !is_null($row['pmethod_fees']))) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     if (!is_null($row['pmethod_settings'])) {
-                        $innerLi = $innerUl->appendElement('li');
-                        $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Settings'), "onclick" => "settingForm('" . $row['pmethod_id'] . "')"], Label::getLabel('LBL_Settings'), true);
+                        $action->addOtherBtn(Label::getLabel('LBL_Settings'),'settingForm("' . $row['pmethod_id'] . '")','view','javascript:void(0)');
                     }
                     if (!is_null($row['pmethod_fees']) && $row['pmethod_type'] == PaymentMethod::TYPE_PAYOUT) {
-                        $innerLi = $innerUl->appendElement('li');
-                        $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Settings'), "onclick" => "txnfeeForm('" . $row['pmethod_id'] . "')"], Label::getLabel('LBL_TXN_FEE'), true);
+                        $action->addOtherBtn(Label::getLabel('LBL_TXN_FEE'),'txnfeeForm("' . $row['pmethod_id'] . '")','fee','javascript:void(0)');
                     }
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

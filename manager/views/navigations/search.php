@@ -45,17 +45,12 @@
                         $td->appendElement('plaintext', [], $str, true);
                         break;
                     case 'action':
-                        $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                        $li = $ul->appendElement("li", ['class' => 'droplink']);
-                        $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                        $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                        $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
+                        $action = new Action($row['nav_id']);
                         if ($canEdit) {
-                            $innerLiEdit = $innerUl->appendElement('li');
-                            $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "addFormNew(" . $row['nav_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                            $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'addFormNew(' . $row['nav_id'] . ')');
                         }
-                        $innerLiPages = $innerUl->appendElement("li");
-                        $innerLiPages->appendElement('a', ['href' => MyUtility::makeUrl('Navigations', 'pages', [$row['nav_id']]), 'class' => 'button small green', 'title' => Label::getLabel('LBL_Pages')], Label::getLabel('LBL_Pages'), true);
+                        $action->addOtherBtn(Label::getLabel('LBL_Pages'), 'javascript:void(0)', 'pages',MyUtility::makeUrl('Navigations', 'pages', [$row['nav_id']]));
+                        $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                         break;
                     default:
                         $td->appendElement('plaintext', [], $row[$key], true);

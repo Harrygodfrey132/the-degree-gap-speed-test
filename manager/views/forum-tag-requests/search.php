@@ -57,16 +57,12 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'action':
                 if ($canEdit && ForumTagRequest::STATUS_PENDING == $row['ftagreq_status']) {
-                    $ul = $td->appendElement("ul", ["class" => "actions actions centered"]);
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Change_Status')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Change_Status'), "onclick" => "getStatusChangeForm(" . $row['ftagreq_id'] . ")"], Label::getLabel('LBL_Change_Status'), true);
+                    $action = new Action($row['ftagreq_id']);
+                    $action->addOtherBtn(Label::getLabel('LBL_Change_Status'),  'getStatusChangeForm(' . $row['ftagreq_id'] . ')', 'change_status');
                 } else {
                     $td->appendElement('plaintext', [], Label::getLabel('ERR_NA'), true);
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

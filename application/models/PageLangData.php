@@ -3,7 +3,7 @@
 /**
  * Admin Class is used to handle Admin Statistic
  *  
- * @package YoGigs
+ * @package YoCoach
  * @author Fatbit Team
  */
 class PageLangData extends MyAppModel

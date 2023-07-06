@@ -39,8 +39,11 @@ foreach ($records as $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $td->appendElement('plaintext', [], '');
-                $td->appendElement('a', ['href' => 'javascript:void(0);', "onclick" => "meetingToolForm(" . $row['metool_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                $action = new Action($row['metool_id']);
+                if ($canEdit) {
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'meetingToolForm(' . $row['metool_id'] . ')');
+                }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

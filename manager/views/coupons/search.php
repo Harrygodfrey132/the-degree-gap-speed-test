@@ -44,20 +44,13 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], AppConstant::getActiveArr($row[$key]));
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
+                $action = new Action($row['coupon_id']);
                 if ($canEdit) {
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "form(" . $row['coupon_id'] . ")"], Label::getLabel('LBL_Edit'), true);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Delete'), "onclick" => "remove(" . $row['coupon_id'] . ")"], Label::getLabel('LBL_Delete'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'form(' . $row['coupon_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'remove(' . $row['coupon_id'] . ')');
                 }
-                $innerLiHistory = $innerUl->appendElement('li');
-                $innerLiHistory->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => Label::getLabel('LBL_History'), "onclick" => "couponHistory(" . $row['coupon_id'] . ")"], Label::getLabel('LBL_History'), true);
+                $action->addOtherBtn(Label::getLabel('LBL_History'), 'couponHistory(' . $row['coupon_id'] . ')', 'history', 'javascript:void(0)');
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'coupon_title':
                 $td->appendElement('plaintext', [], $row[$key], true);

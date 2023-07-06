@@ -45,17 +45,12 @@ foreach ($records as $sn => $row) {
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $viewLi = $innerUl->appendElement('li');
-                $viewLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['repiss_id'] . ")"], Label::getLabel('LBL_View'), true);
+                $action = new Action($row['repiss_id']);
+                $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['repiss_id'] . ')');
                 if ($canEdit && $row['repiss_status'] == Issue::STATUS_ESCALATED) {
-                    $actionLi = $innerUl->appendElement("li");
-                    $actionLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Action'), "onclick" => "actionForm(" . $row['repiss_id'] . ")"], Label::getLabel('LBL_Action'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_Action'), 'actionForm(' . $row['repiss_id'] . ')', 'action', 'javascript:void(0)');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key] ?? 'NA', true);

@@ -43,11 +43,11 @@ foreach ($gdprRequests as $sn => $row) {
                 $td->appendElement('plaintext', [], GdprRequest::getStatusArr($row[$key]), true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions"]);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "view(" . $row['gdpreq_id'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
+                    $action = new Action($row['gdpreq_id']);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'view(' . $row['gdpreq_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

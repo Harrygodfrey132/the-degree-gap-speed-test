@@ -31,15 +31,10 @@ foreach ($records as $sn => $row) {
                 $td->appendElement('plaintext', [], $langCodes[$row[$key]] ?? Label::getLabel('LBL_NA'));
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $innerLiEdit = $innerUl->appendElement('li');
-                $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "urlForm(" . $row['seourl_id'] . ")"], Label::getLabel('LBL_Edit'), true);
-                $innerLiDelete = $innerUl->appendElement('li');
-                $innerLiDelete->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord(" . $row['seourl_id'] . ")"], Label::getLabel('LBL_Delete'), true);
+                $action = new Action($row['seourl_id']);
+                $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'urlForm(' . $row['seourl_id'] . ')');
+                $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['seourl_id'] . ')');
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

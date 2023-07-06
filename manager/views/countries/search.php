@@ -34,15 +34,11 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('img', ['src' => CONF_WEBROOT_FRONTEND . 'flags/' . strtolower($row['country_code']) . '.svg', 'style' => 'border:1px solid #DDD;width:30px;'], '');
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                $action = new Action($row['country_id']);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "editCountryFormNew(" . $row['country_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_Edit'), 'editCountryFormNew(' . $row['country_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'country_active':
                 $active = "";
