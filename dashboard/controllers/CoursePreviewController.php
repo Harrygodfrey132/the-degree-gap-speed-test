@@ -168,11 +168,12 @@ class CoursePreviewController extends DashboardController
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-
-        if (!empty($video['lecsrc_link'])) {
-            $this->set('videoUrl', (new Video())->getUrl($video['lecsrc_link'], true));
-        }
-        $this->_template->render(false, false);
+        $videoUrl = !empty($video) ? (new Video())->getUrl($video['lecsrc_link'], true): '';
+        FatUtility::dieJsonSuccess([
+            'videoUrl' => $videoUrl ?? '',
+            'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture]['lecture_order'].'. '. $lectures[$prevLecture]['lecture_title']: '',
+            'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture]['lecture_order'].'. '. $lectures[$nextLecture]['lecture_title'] : '',
+        ]);
     }
 
     /**
