@@ -62,57 +62,6 @@ foreach ($userLangData as $tlang) {
     }
     array_push($teacherLangPrices, ['tlang_name' => $tlang['tlang_name'], 'slabs' => $slabs]);
 }
-foreach ($reviews as &$review) {
-    $review['user_image'] = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $review['ratrev_user_id'], Afile::SIZE_SMALL]);
-    $review['ratrev_created'] = MyDate::formatDate($review['ratrev_created'], 'M d, Y');
-}
-$teacher['detail_list'] = [
-    [
-        'title' => Label::getLabel('LBL_INTRODUCTION'),
-        'layout_type' => 'introduction',
-        'lists' => [
-            [
-                'title' => Label::getLabel('LBL_TEACH'),
-                'value' => $teacher['teacherTeachLanguageName'],
-            ],
-            [
-                'title' => Label::getLabel('LBL_SPEAK'),
-                'value' => $spokenLangs,
-            ],
-            [
-                'title' => Label::getLabel('LBL_ABOUT_THE_TUTOR'),
-                'value' => $teacher['user_biography'],
-            ],
-        ]
-    ],
-    [
-        'title' => Label::getLabel('LBL_LESSON_PRICES'),
-        'layout_type' => 'price',
-        'lists' => $teacherLangPrices
-    ],
-    [
-        'title' => Label::getLabel('LBL_TEACHING_EXPERTISE'),
-        'layout_type' => 'expertise',
-        'lists' => $preferences
-    ],
-    [
-        'title' => Label::getLabel('LBL_QUALIFICATIONS'),
-        'layout_type' => 'qualifications',
-        'lists' => $teacherQualifications
-    ],
-];
-if (!empty($reviews)) {
-    array_push($teacher['detail_list'], [
-        'title' => Label::getLabel('LBL_REVIEWS'),
-        'layout_type' => 'reviews',
-        'lists' => $reviews
-    ]);
-}
-$teacher['user_trial_enabled'] = FatUtility::int($freeTrialEnabled);
-$teacher['user_trial_availed'] = FatUtility::int($isFreeTrailAvailed);
-$teacher['user_trial_duration'] = FatApp::getConfig('CONF_TRIAL_LESSON_DURATION', FatUtility::VAR_INT);
-unset($teacher['testat_timeslots'], $teacher['teacherTeachLanguageName'], $teacher['proficiencyArr']);
-$teacher['msg'] = Label::getLabel('API_TEACHER_PROFILE_DETAILS');
 
 $durationLabel = Label::getLabel('LBL_({n}_MINS)');
 $seatsLabel = Label::getLabel('LBL_{n}_SEATS');
@@ -144,6 +93,61 @@ foreach ($classes as &$class) {
         'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingGap . ' minute')),
     ];
 }
+foreach ($reviews as &$review) {
+    $review['user_image'] = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $review['ratrev_user_id'], Afile::SIZE_SMALL]);
+    $review['ratrev_created'] = MyDate::formatDate($review['ratrev_created'], 'M d, Y');
+}
+$teacher['detail_list'] = [
+    [
+        'title' => Label::getLabel('LBL_INTRODUCTION'),
+        'layout_type' => 'introduction',
+        'lists' => [
+            [
+                'title' => Label::getLabel('LBL_TEACH'),
+                'value' => $teacher['teacherTeachLanguageName'],
+            ],
+            [
+                'title' => Label::getLabel('LBL_SPEAK'),
+                'value' => $spokenLangs,
+            ],
+            [
+                'title' => Label::getLabel('LBL_ABOUT_THE_TUTOR'),
+                'value' => $teacher['user_biography'],
+            ],
+        ]
+    ],
+    [
+        'title' => Label::getLabel('LBL_LESSON_PRICES'),
+        'layout_type' => 'price',
+        'lists' => $teacherLangPrices
+    ],
+    [
+        'title' => Label::getLabel('LBL_GROUP_CLASSES'),
+        'layout_type' => 'classes',
+        'lists' => $classes
+    ],
+    [
+        'title' => Label::getLabel('LBL_TEACHING_EXPERTISE'),
+        'layout_type' => 'expertise',
+        'lists' => $preferences
+    ],
+    [
+        'title' => Label::getLabel('LBL_QUALIFICATIONS'),
+        'layout_type' => 'qualifications',
+        'lists' => $teacherQualifications
+    ],
+];
+if (!empty($reviews)) {
+    array_push($teacher['detail_list'], [
+        'title' => Label::getLabel('LBL_REVIEWS'),
+        'layout_type' => 'reviews',
+        'lists' => $reviews
+    ]);
+}
+$teacher['user_trial_enabled'] = FatUtility::int($freeTrialEnabled);
+$teacher['user_trial_availed'] = FatUtility::int($isFreeTrailAvailed);
+$teacher['user_trial_duration'] = FatApp::getConfig('CONF_TRIAL_LESSON_DURATION', FatUtility::VAR_INT);
+unset($teacher['testat_timeslots'], $teacher['teacherTeachLanguageName'], $teacher['proficiencyArr']);
+$teacher['msg'] = Label::getLabel('API_TEACHER_PROFILE_DETAILS');
 
-$teacher['classes'] = $classes;
 MyUtility::dieJsonSuccess($teacher);
