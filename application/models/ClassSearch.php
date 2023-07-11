@@ -189,7 +189,7 @@ class ClassSearch extends YocoachSearch
                 $row['class_time_info'] = $ongoingLabel;
             }
             $row['grpcls_tlang_name'] = $teachLangs[$row['grpcls_tlang_id']] ?? '';
-            $row = array_merge($row, $classPlans[$row['grpcls_id']] ?? ['plan_id' => 0]);
+            $row['plan'] = $classPlans[$row['grpcls_id']] ?? ['plan_id' => 0];
             $row = $this->addUserDetails($row);
             $row['isClassCanceled'] = $this->isClassCanceled($row);
             $row['canRateClass'] = $this->canRateClass($row);

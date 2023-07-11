@@ -8,6 +8,7 @@ $reportIssueDuration = FatApp::getConfig('CONF_REPORT_ISSUE_HOURS_AFTER_COMPLETI
 $escalateIssueDuration = FatApp::getConfig('CONF_ESCALATED_ISSUE_HOURS_AFTER_RESOLUTION');
 foreach ($allClasses as $class) {
     array_push($classes, [
+        'plan' => $class['plan'],
         'ordcls_id' => $class['ordcls_id'],
         'grpcls_id' => $class['grpcls_id'],
         'grpcls_tlang_id' => $class['grpcls_tlang_id'],
