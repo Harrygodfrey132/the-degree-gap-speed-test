@@ -71,10 +71,31 @@ $lecsrcId = $frm->getField('lecsrc_id');
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-12">
+                        <?php
+                        if ($lectureRes && !empty($lectureRes['lecsrc_link_name'])) {
+                        ?>
+                            <div class="col-md-1">
+                                <div class="page-steps" style="padding:0;">
+                                    <ul>
+                                        <li class="is-active <?php echo ($lectureRes['lecsrc_duration'] > 0) ? 'is-completed' : 'is-progress'; ?>">
+                                            <span class="step-sign">
+                                                <a></a>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        <?php
+                        }
+                        ?>
+
+
+                        <div class="col-md-11">
                             <div class="field-set">
-                                <?php if (!empty($videoFld->value)) { ?>
-                                    Attached file
+                                <?php if (!empty($videoFld->value)) {
+                                    echo $lectureRes['lecsrc_link_name'];
+                                ?>
+
                                     <a href="javascript:void(0);" onclick="removeLectureVideo('<?php echo $lecsrcId->value; ?>');" class="btn btn--equal btn--transparent is-hover color-gray-1000">
                                         <svg class="icon icon--edit icon--small">
                                             <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#trash"></use>

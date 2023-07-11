@@ -1,28 +1,40 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+
 <?php
 if ($lecture) {
     if (!empty($videoUrl)) { ?>
         <div class="course-video ratio ratio--2by1 ">
-            <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
             <script>
-                const iframe = document.querySelector("iframe");
-                const player = VdoPlayer.getInstance(iframe);
+                // var iframes = document.querySelectorAll('iframe');
+                // if (iframes.length > 0) {
 
-                player.video.addEventListener("play", function() {
-                    alert('Playing');
-                    console.log("Video is playing");
-                });
-                // player.video.addEventListener("ended", function() {
-                //     alert('complete');
-                //     console.log("Video is complete");
-                // });
-                $(player.video).bind("ended", function() {
-                    alert('Video ended!');
-                });
-                player.api.getTotalPlayed().then(function(data) {
-                    alert('Video playback');
-                    console.log("Video playback: ", data);
-                });
+                //     for (var i = 0; i < iframes.length; i++) {
+                //         if (iframes[i].dataset.id == 'vdocipher') {
+
+                //             iframes[i].parentNode.removeChild(iframes[i]);
+                //         }
+
+                //     }
+                // }
+            </script>
+            <iframe data-id="vdocipher" src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
+            <script>
+                var iframe = document.querySelector("iframe");
+                var player = VdoPlayer.getInstance(iframe);
+
+                const playvideo = () => {
+                    player.video.play();
+                };
+
+
+
+                var endedHandler = () => {
+                    getLecture(1, 1);
+                    playvideo();
+                };
+                player.video.addEventListener("play", playvideo);
+
+                player.video.addEventListener("ended", endedHandler);
             </script>
         </div>
         <div class="directions">

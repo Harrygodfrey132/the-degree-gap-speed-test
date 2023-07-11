@@ -481,6 +481,8 @@ $levels = Course::getCourseLevels();
                                                                     <?php
                                                                     foreach ($section['lectures'] as $lesson) {
                                                                         $showPreview = false;
+
+                                                                        $courseId = $lesson['lecture_course_id'];
                                                                         $rsrcId = array_search($lesson['lecture_id'], $videos);
                                                                         if ($rsrcId && $lesson['lecture_is_trial']) {
                                                                             $showPreview = true;
@@ -488,7 +490,7 @@ $levels = Course::getCourseLevels();
                                                                     ?>
                                                                         <div class="course-topic">
                                                                             <?php if ($showPreview) { ?>
-                                                                                <a href="javascript:void(0);" onclick="openMedia('<?php echo $rsrcId ?>');" class="course-topic__action">
+                                                                                <a href="javascript:void(0);" onclick="openMedia('<?php echo $rsrcId; ?>');" class="course-topic__action">
                                                                                 <?php } ?>
                                                                                 <div class="course-topic__title">
                                                                                     <svg class="icon icon--play icon--xsmall margin-right-3 color-gray-800">

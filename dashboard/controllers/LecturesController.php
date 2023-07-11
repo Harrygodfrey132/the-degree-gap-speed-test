@@ -30,9 +30,9 @@ class LecturesController extends DashboardController
     public function search(int $lectureId)
     {
         /* get lectures list */
-            $obj = new LectureSearch();
-            $lecture = $obj->getById($lectureId);
-            $this->set('lecture', $lecture);
+        $obj = new LectureSearch();
+        $lecture = $obj->getById($lectureId);
+        $this->set('lecture', $lecture);
 
         $this->_template->render(false, false);
     }
@@ -73,12 +73,12 @@ class LecturesController extends DashboardController
             $srch->setPageSize(1);
             $data = FatApp::getDb()->fetch($srch->getResultSet());
         }
-        
+
         /* get form and fill */
         $frm = $this->getForm();
         $frm->fill($data);
         $this->set('frm', $frm);
-        
+
         $lectureDivId = $lectureId;
         if ($lectureId < 1) {
             $lectureDivId = FatApp::getPostedData('lecture_order', FatUtility::VAR_INT, 0) . '1';
@@ -188,7 +188,7 @@ class LecturesController extends DashboardController
 
         $obj = new Lecture($lectureId);
         $data = $obj->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-        // pr($data);
+
         $data['lecsrc_lecture_id'] = $lectureId;
         $data['lecsrc_course_id'] = $lecture['lecture_course_id'];
 
@@ -200,7 +200,10 @@ class LecturesController extends DashboardController
             'frm' => $frm,
             'lecture' => $lecture,
             'lectureId' => $lectureId,
+            'lectureRes' => $data,
         ]);
+
+
 
         $this->_template->render(false, false);
     }
@@ -232,7 +235,6 @@ class LecturesController extends DashboardController
             if (!$resource || $resource['lecsrc_lecture_id'] != $post['lecsrc_lecture_id']) {
                 FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_DATA_SENT'));
             }
-
         }
         $lecture = new Lecture($post['lecsrc_lecture_id']);
         if (!$lecture->setupMedia($post + $_FILES)) {

@@ -112,9 +112,9 @@ class Course extends MyAppModel
     {
         if ($this->getMainTableRecordId() > 0) {
             $course = static::getAttributesById($this->getMainTableRecordId(), [
-                        'course_status',
-                        'course_active',
-                        'course_user_id'
+                'course_status',
+                'course_active',
+                'course_user_id'
             ]);
             if (!$course) {
                 $this->error = Label::getLabel('LBL_COURSE_NOT_FOUND');
@@ -384,10 +384,10 @@ class Course extends MyAppModel
             }
             /* update course progress status */
             if (!FatApp::getDb()->updateFromArray(
-                            CourseProgress::DB_TBL,
-                            ['crspro_status' => CourseProgress::CANCELLED],
-                            ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$request['ordcrs_id']]]
-                    )) {
+                CourseProgress::DB_TBL,
+                ['crspro_status' => CourseProgress::CANCELLED],
+                ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$request['ordcrs_id']]]
+            )) {
                 $this->error = Label::getLabel('LBL_AN_ERROR_HAS_OCCURRED');
                 $db->rollbackTransaction();
                 return false;
@@ -691,7 +691,8 @@ class Course extends MyAppModel
             'IF(cate.cate_deleted IS NULL AND cate.cate_status = ' . AppConstant::ACTIVE . ', 1, 0) course_cate',
             'IF(course.course_subcate_id > 0 AND (subcate.cate_deleted IS NOT NULL OR subcate.cate_status = ' . AppConstant::INACTIVE . '), 0, 1) course_subcate',
             'IF(clang.clang_deleted IS NULL AND clang.clang_active = ' . AppConstant::ACTIVE . ', 1, 0) course_clang',
-            "IF(course_preview_video != '', 1, 0) course_preview_video"
+            "IF(course_video_ready = '1', 1, 0) course_preview_video",
+
         ]);
         $srch->addCondition('course.course_id', '=', $courseId);
         $srch->setPageSize(1);
@@ -700,6 +701,22 @@ class Course extends MyAppModel
         if ($courseData) {
             $criteria = array_merge($criteria, $courseData);
         }
+
+
+        /* check lecture resource with video link */
+        $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('lecsrc_course_id', '=', $courseId);
+        $srch->addCondition('lecsrc_type', '=', Lecture::TYPE_RESOURCE_EXTERNAL_URL);
+        $srch->addCondition('lecsrc_duration', '=', 0);
+        $srch->addDirectCondition('lecsrc_deleted IS NULL');
+        $lectureResource = FatApp::getDb()->fetch($srch->getResultSet());
+        if (($courseData && $courseData['course_sections'] > 0) && ($lectureResource && $lectureResource['lecsrc_duration'] == 0)) {
+
+            $criteria['course_lectures'] = 0;
+        }
+        /*  check lecture resource with video link*/
 
         /* check sections without lectures */
         $srch = new SearchBase(Section::DB_TBL);
@@ -1042,10 +1059,10 @@ class Course extends MyAppModel
         $courseData = static::getAttributesById($this->getMainTableRecordId(), ['course_cate_id', 'course_subcate_id']);
         $srch = new SearchBase(Course::DB_TBL);
         $srch->joinTable(
-                Category::DB_TBL,
-                'INNER JOIN',
-                'c.cate_id = course_cate_id OR c.cate_id = course_subcate_id',
-                'c'
+            Category::DB_TBL,
+            'INNER JOIN',
+            'c.cate_id = course_cate_id OR c.cate_id = course_subcate_id',
+            'c'
         );
         $srch->addCondition('course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addCondition('course_status', '=', static::PUBLISHED);
@@ -1082,7 +1099,10 @@ class Course extends MyAppModel
         $srch->joinTable(Course::DB_TBL_LANG, 'LEFT JOIN', 'crsdetail.course_id = course.course_id', 'crsdetail');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
         $srch->joinTable(
-                Course::DB_TBL_REFUND_REQUEST, 'LEFT JOIN', 'corere.corere_ordcrs_id = ordcrs.ordcrs_id', 'corere'
+            Course::DB_TBL_REFUND_REQUEST,
+            'LEFT JOIN',
+            'corere.corere_ordcrs_id = ordcrs.ordcrs_id',
+            'corere'
         );
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addDirectCondition('DATE_ADD(orders.order_addedon, INTERVAL ' . $days . ' DAY) < "' . date('Y-m-d H:i:s') . '"', 'AND');
@@ -1200,5 +1220,4 @@ class Course extends MyAppModel
         }
         return true;
     }
-
 }

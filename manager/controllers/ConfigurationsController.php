@@ -559,6 +559,7 @@ class ConfigurationsController extends AdminBaseController
                     $frm->addHtml('', '', '<h3>' . Label::getLabel("LBL_VIDEO_CIPHER_API_KEY") . '</h3>');
                     $fld2 = $frm->addTextBox(Label::getLabel('LBL_VIDEO_CIPHER_API_KEY'), 'CONF_VIDEO_CIPHER_API_KEY');
                     $fld2->htmlAfterField = '<small>' . Label::getLabel("LBL_VIDEO_CIPHER_API_KEY_MESSAGE") . '</small>';
+                    $fld2 = $frm->addRadioButtons(Label::getLabel("LBL_Video_Cipher_Live"), 'CONF_ENABLE_LIVE_VIDEO_CIPHER', AppConstant::getYesNoArr(), '', ['class' => 'list-inline']);
                 }
                 break;
             case Configurations::FORM_MAINTAINANCE_AND_SSL:

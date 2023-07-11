@@ -87,6 +87,7 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
 <!-- [ BODY ========= -->
 <div class="body">
     <!-- [ BODY PANEL ========= -->
+    <script src="https://player.vdocipher.com/v2/api.js"></script>
     <div class="body-panel">
         <div class="section-intro videoContentJs">
 
@@ -250,4 +251,3 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
                 var currentLectureId = "0";
                 var courseId = "<?php echo $course['course_id'] ?>";
             </script>
-            <script src="https://player.vdocipher.com/v2/api.js"></script>

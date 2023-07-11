@@ -25,7 +25,7 @@ class Video
         return $this->error;
     }
 
-    public function getUrl(string $id)
+    public function getUrl(string $id, $autoPlay = false)
     {
         if (empty($id)) {
             return false;
@@ -37,11 +37,25 @@ class Video
         if (isset($result['message'])) {
             return false;
         }
-        return VideoCipher::VIDEO_URL . '?otp=' . $result['otp'] . '&playbackInfo=' . $result['playbackInfo'];
+        $autoplaystr = ($autoPlay) ? '&autoplay=true' : "";
+
+        return VideoCipher::VIDEO_URL . '?otp=' . $result['otp'] . '&playbackInfo=' . $result['playbackInfo'] . $autoplaystr;
     }
 
     public function upload($file)
     {
+
+
+
+        $VideoExtentions =  Afile::getAllowedExts(Afile::TYPE_COURSE_PREVIEW_VIDEO);
+
+        $fileExtention = pathinfo($file['name'], PATHINFO_EXTENSION);
+
+        if (!in_array($fileExtention, $VideoExtentions)) {
+            $this->error = Label::getLabel('LBL_VIDEO_EXTENTION_IS_NOT_ALLOWED');
+            return false;
+        }
+
         if (!$credentials = $this->instance->getCredentials()) {
             $this->error = $this->instance->getError();
             return false;
@@ -52,16 +66,19 @@ class Video
         }
         $this->videoId = $credentials['videoId'];
         $credentials = (array)$credentials['clientPayload'];
+
+
+
         $this->instance->params = [
+            'policy' => $credentials['policy'],
             'key' => $credentials['key'],
-            'success_action_status' => 201,
-            'success_action_redirect' => MyUtility::makeFullUrl('Courses', 'videoUploadSuccess'),
             'x-amz-signature' => $credentials['x-amz-signature'],
             'x-amz-credential' => $credentials['x-amz-credential'],
             'x-amz-algorithm' => $credentials['x-amz-algorithm'],
             'x-amz-date' => $credentials['x-amz-date'],
-            'policy' => $credentials['policy'],
-            'uploadLink' => $credentials['uploadLink']
+            'success_action_status' => 201,
+            'success_action_redirect' => "",
+            'uploadLink' => $credentials['uploadLink'],
         ];
 
         if (!$this->instance->upload($file)) {

@@ -68,7 +68,7 @@ class CoursePreviewController extends DashboardController
     {
         $courseId = FatApp::getPostedData('course_id', FAtUtility::VAR_INT, 0);
         $lectureId = FatApp::getPostedData('lecture_id', FAtUtility::VAR_INT, 0);
-        
+
         /* get next lecture */
         $lectureId = $this->getNextPrevLecture($courseId, $lectureId, $next);
         FatUtility::dieJsonSuccess(['lecture_id' => $lectureId]);
@@ -168,7 +168,10 @@ class CoursePreviewController extends DashboardController
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-        $this->set('videoUrl', (new Video())->getUrl($video['lecsrc_link']));
+
+        if (!empty($video['lecsrc_link'])) {
+            $this->set('videoUrl', (new Video())->getUrl($video['lecsrc_link'], true));
+        }
         $this->_template->render(false, false);
     }
 
@@ -269,7 +272,7 @@ class CoursePreviewController extends DashboardController
         ]);
         $this->_template->render(false, false);
     }
-    
+
     /**
      * Get reviews list
      */

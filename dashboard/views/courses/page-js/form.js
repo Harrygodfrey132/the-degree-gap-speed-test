@@ -1,7 +1,7 @@
 var lectureId;
-$(function () {
-    generalForm = function () {
-        fcom.ajax(fcom.makeUrl('Courses', 'generalForm', [courseId]), '', function (res) {
+$(function() {
+    generalForm = function() {
+        fcom.ajax(fcom.makeUrl('Courses', 'generalForm', [courseId]), '', function(res) {
             $('#pageContentJs').html(res);
             var id = $('textarea[name="course_details"]').attr('id');
             window["oEdit_" + id].disableFocusOnLoad = true;
@@ -11,50 +11,50 @@ $(function () {
         });
     };
 
-    mediaForm = function (process = true) {
-        fcom.ajax(fcom.makeUrl('Courses', 'mediaForm', [courseId]), '', function (res) {
+    mediaForm = function(process = true) {
+        fcom.ajax(fcom.makeUrl('Courses', 'mediaForm', [courseId]), '', function(res) {
             $('#pageContentJs').html(res);
             getCourseEligibility();
         }, { process: process });
     };
-    intendedLearnersForm = function () {
-        fcom.ajax(fcom.makeUrl('Courses', 'intendedLearnersForm', [courseId]), '', function (res) {
+    intendedLearnersForm = function() {
+        fcom.ajax(fcom.makeUrl('Courses', 'intendedLearnersForm', [courseId]), '', function(res) {
             $('#pageContentJs').html(res);
             getCourseEligibility();
         });
     };
-    addFld = function (type) {
+    addFld = function(type) {
         $('.typesAreaJs' + type + " .typesListJs").append($('.typesAreaJs' + type + " .typeFieldsJs:last").clone().find("input:text, input:hidden").val("").end());
         var obj = $('.typesAreaJs' + type + " .typeFieldsJs:last");
         $(obj).find("a.sortHandlerJs").removeClass('sortHandlerJs');
         $(obj).find("a.removeRespJs").attr('onclick', "removeIntendedLearner(this, 0);").show();
         $(obj).find(".field-count").attr('field-count', $(obj).find(".field-count").data('length'));
     };
-    setupIntendedLearners = function (frm) {
+    setupIntendedLearners = function(frm) {
         if (!$(frm).validate()) {
             return;
         }
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setupIntendedLearners'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setupIntendedLearners'), data, function(res) {
             priceForm();
             getCourseEligibility();
         });
     };
-    updateIntendedOrder = function () {
+    updateIntendedOrder = function() {
         var order = [];
-        $('.sortable_ids').each(function () {
+        $('.sortable_ids').each(function() {
             order.push($(this).val());
         });
         fcom.ajax(fcom.makeUrl('Courses', 'updateIntendedOrder'), {
             'order': order
-        }, function (res) {
+        }, function(res) {
             intendedLearnersForm();
         });
     }
-    removeIntendedLearner = function (obj, id) {
+    removeIntendedLearner = function(obj, id) {
         if (id > 0) {
             if (confirm(langLbl.confirmRemove)) {
-                fcom.updateWithAjax(fcom.makeUrl('Courses', 'deleteIntendedLearner', [id]), '', function (res) {
+                fcom.updateWithAjax(fcom.makeUrl('Courses', 'deleteIntendedLearner', [id]), '', function(res) {
                     $(obj).parents('.typeFieldsJs').remove();
                 });
             }
@@ -63,14 +63,14 @@ $(function () {
             $(obj).parents('.typeFieldsJs').remove();
         }
     };
-    priceForm = function () {
-        fcom.ajax(fcom.makeUrl('Courses', 'priceForm', [courseId]), '', function (res) {
+    priceForm = function() {
+        fcom.ajax(fcom.makeUrl('Courses', 'priceForm', [courseId]), '', function(res) {
             $('#pageContentJs').html(res);
             updatePriceForm($('input[name="course_type"]:checked').val());
             getCourseEligibility();
         });
     };
-    updatePriceForm = function (type) {
+    updatePriceForm = function(type) {
         if (type == TYPE_FREE) {
             $('select[name="course_currency_id"], input[name="course_price"]').attr("data-fatreq", '{"required":false}').val('');
             $('.reqFldsJs').hide();
@@ -80,46 +80,46 @@ $(function () {
             $('.reqFldsJs').show();
         }
     };
-    setupPrice = function (frm) {
+    setupPrice = function(frm) {
         if (!$(frm).validate()) {
             return;
         }
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setupPrice'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setupPrice'), data, function(res) {
             curriculumForm();
             getCourseEligibility();
         });
     };
-    curriculumForm = function () {
-        fcom.ajax(fcom.makeUrl('Courses', 'curriculumForm', [courseId]), '', function (res) {
+    curriculumForm = function() {
+        fcom.ajax(fcom.makeUrl('Courses', 'curriculumForm', [courseId]), '', function(res) {
             $('#pageContentJs').html(res);
             searchSections();
             getCourseEligibility();
         });
     };
-    settingsForm = function () {
-        fcom.ajax(fcom.makeUrl('Courses', 'settingsForm', [courseId]), '', function (res) {
+    settingsForm = function() {
+        fcom.ajax(fcom.makeUrl('Courses', 'settingsForm', [courseId]), '', function(res) {
             $('#pageContentJs').html(res);
             getCourseEligibility();
         });
     };
-    setupSettings = function (frm) {
+    setupSettings = function(frm) {
         if (!$(frm).validate()) {
             return;
         }
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setupSettings'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setupSettings'), data, function(res) {
             settingsForm();
         });
     };
-    setup = function () {
+    setup = function() {
         var frm = $('#frmCourses');
         if (!$(frm).validate()) {
             return;
         }
 
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setup'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Courses', 'setup'), data, function(res) {
             $('#mainHeadingJs').text(res.title);
             window.history.pushState('page', document.title, fcom.makeUrl('Courses', 'form', [res.courseId]));
             courseId = res.courseId;
@@ -127,41 +127,41 @@ $(function () {
             getCourseEligibility();
         });
     };
-    setupMedia = function () {
+    setupMedia = function() {
         var frm = $('#frmCourses')[0];
         var data = new FormData(frm);
         frm.reset();
-        fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setupMedia'), data, function (res) {
+        fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setupMedia'), data, function(res) {
             if (res.status == 1) {
                 mediaForm(false);
                 getCourseEligibility();
             }
         }, { fOutMode: 'json' });
     };
-    uploadVideo = function () {
+    uploadVideo = function() {
         var data = new FormData($('#frmCourses')[0]);
-        fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setupVideo'), data, function (res) {
+        fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setupVideo'), data, function(res) {
             if (res.status == 1) {
                 mediaForm();
                 getCourseEligibility();
             }
         }, { fOutMode: 'json' });
     };
-    removeMedia = function (type = '') {
+    removeMedia = function(type = '') {
         if (confirm(langLbl.confirmRemove)) {
-            fcom.updateWithAjax(fcom.makeUrl('Courses', 'removeMedia', [courseId]), { type }, function (res) {
+            fcom.updateWithAjax(fcom.makeUrl('Courses', 'removeMedia', [courseId]), { type }, function(res) {
                 mediaForm();
                 getCourseEligibility();
             });
         }
     };
     generalForm();
-    getCourseEligibility = function () {
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'getEligibilityStatus', [courseId]), '', function (res) {
+    getCourseEligibility = function() {
+        fcom.updateWithAjax(fcom.makeUrl('Courses', 'getEligibilityStatus', [courseId]), '', function(res) {
             setCompletedStatus(res.criteria);
         }, { 'process': false });
     };
-    setCompletedStatus = function (criteria) {
+    setCompletedStatus = function(criteria) {
         $('.general-info-js, .intended-learner-js, .course-price-js, .curriculum-js, .course-setting-js').removeClass('is-completed').addClass('is-progress');
         $('.btnApprovalJs').addClass('d-none');
         if (criteria.course_lang == 1 && criteria.course_image == 1 && criteria.course_preview_video == 1 && criteria.course_cate == 1 && criteria.course_subcate == 1 && criteria.course_clang == 1) {
@@ -186,9 +186,9 @@ $(function () {
     getCourseEligibility();
 
     /* Sections [ */
-    sectionForm = function (id) {
+    sectionForm = function(id) {
         var section_order = $('#courseSectionOrderJs').val();
-        fcom.ajax(fcom.makeUrl('Sections', 'form', [courseId]), { section_order, id }, function (res) {
+        fcom.ajax(fcom.makeUrl('Sections', 'form', [courseId]), { section_order, id }, function(res) {
             $('.message-display').remove();
             if (id > 0) {
                 $('#sectionId' + id + " .sectionCardJs").hide();
@@ -200,44 +200,44 @@ $(function () {
             }
         });
     };
-    setupSection = function (frm) {
+    setupSection = function(frm) {
         if (!$(frm).validate()) {
             return;
         }
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('Sections', 'setup'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Sections', 'setup'), data, function(res) {
             $(frm).parents('.card-panel').remove();
             searchSections();
             getCourseEligibility();
         });
     };
-    updateSectionOrder = function () {
+    updateSectionOrder = function() {
         var order = [''];
-        $('#sectionAreaJs .card-panel').each(function () {
+        $('#sectionAreaJs .card-panel').each(function() {
             order.push($(this).data('id'));
         });
         fcom.ajax(fcom.makeUrl('Sections', 'updateOrder', [courseId]), {
             'order': order
-        }, function (res) {
+        }, function(res) {
             searchSections();
         });
     };
-    removeSection = function (id) {
+    removeSection = function(id) {
         if (confirm(langLbl.confirmRemove)) {
-            fcom.ajax(fcom.makeUrl('Sections', 'delete', [id]), '', function (res) {
+            fcom.ajax(fcom.makeUrl('Sections', 'delete', [id]), '', function(res) {
                 searchSections();
                 getCourseEligibility();
             });
         }
     };
-    cancelSection = function (id) {
+    cancelSection = function(id) {
         $("#sectionForm" + id).remove();
         if ($('#sectionAreaJs .card-panel').length < 1) {
             searchSections();
         }
     };
-    searchSections = function (sectionId) {
-        fcom.ajax(fcom.makeUrl('Sections', 'search', [courseId]), { 'section_id': sectionId }, function (res) {
+    searchSections = function(sectionId) {
+        fcom.ajax(fcom.makeUrl('Sections', 'search', [courseId]), { 'section_id': sectionId }, function(res) {
             if (sectionId > 0) {
                 $('#sectionId' + sectionId).html(res);
                 return;
@@ -249,9 +249,9 @@ $(function () {
     /* ] */
 
     /* Lectures [ */
-    lectureForm = function (sectionId, lectureId = 0) {
+    lectureForm = function(sectionId, lectureId = 0) {
         var lectureOrder = $('#lectureOrderJs').val();
-        fcom.ajax(fcom.makeUrl('Lectures', 'form', [sectionId]), { 'lecture_id': lectureId, 'lecture_order': lectureOrder, 'course_id': courseId }, function (res) {
+        fcom.ajax(fcom.makeUrl('Lectures', 'form', [sectionId]), { 'lecture_id': lectureId, 'lecture_order': lectureOrder, 'course_id': courseId }, function(res) {
             /* for edit, append form to the current lecture area */
             if ($('#sectionLectures' + lectureId).length > 0) {
                 $('#sectionLectures' + lectureId).replaceWith(res).show();
@@ -265,110 +265,110 @@ $(function () {
             fcom.setEditorLayout(siteLangId);
         });
     };
-    $(document).on('submit', 'form[name=frmLecture]', function (event) {
+    $(document).on('submit', 'form[name=frmLecture]', function(event) {
         var frm = $(this);
         if (!$(frm).validate()) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Lectures', 'setup'), fcom.frmData(frm), function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Lectures', 'setup'), fcom.frmData(frm), function(res) {
             $(frm).parents('.card-group-js').attr('id', 'sectionLectures' + res.lectureId);
             lectureMediaForm(res.lectureId);
             getCourseEligibility();
         });
         return false;
     });
-    updateLectureOrder = function () {
+    updateLectureOrder = function() {
         var order = [''];
-        $('#sectionAreaJs .lecturePanelJs').each(function () {
+        $('#sectionAreaJs .lecturePanelJs').each(function() {
             order.push($(this).data('id'));
         });
         fcom.ajax(fcom.makeUrl('Lectures', 'updateOrder'), {
             'order': order
-        }, function (res) {
+        }, function(res) {
             searchSections();
         });
     };
-    removeLecture = function (sectionId, id) {
+    removeLecture = function(sectionId, id) {
         if (confirm(langLbl.confirmRemove)) {
-            fcom.ajax(fcom.makeUrl('Lectures', 'delete', [id]), '', function (res) {
+            fcom.ajax(fcom.makeUrl('Lectures', 'delete', [id]), '', function(res) {
                 searchSections(sectionId);
                 getCourseEligibility();
             });
         }
     };
-    cancelLecture = function (lectureId) {
-        fcom.ajax(fcom.makeUrl('Lectures', 'search', [lectureId]), '', function (res) {
+    cancelLecture = function(lectureId) {
+        fcom.ajax(fcom.makeUrl('Lectures', 'search', [lectureId]), '', function(res) {
             var ele = $('#sectionLectures' + lectureId);
             $('#sectionLectures' + lectureId).before(res);
             $(ele).remove();
         });
     };
-    removeLectureForm = function (sectionId, id) {
+    removeLectureForm = function(sectionId, id) {
         $(id).remove();
         if ($('#sectionId' + sectionId + ' .lecturesListJs .card-group-js').length == 0) {
             $('#sectionId' + sectionId + ' .lecturesListJs').hide();
         }
     };
-    lectureMediaForm = function (lectureId) {
-        fcom.ajax(fcom.makeUrl('Lectures', 'mediaForm', [lectureId]), '', function (res) {
+    lectureMediaForm = function(lectureId) {
+        fcom.ajax(fcom.makeUrl('Lectures', 'mediaForm', [lectureId]), '', function(res) {
             $('#sectionLectures' + lectureId).html(res);
         });
     };
 
-    setupLectureMedia = function (frm) {
+    setupLectureMedia = function(frm) {
         if (!$("#" + frm).validate()) {
             return;
         }
         var data = new FormData($("#" + frm)[0]);
-        fcom.ajaxMultipart(fcom.makeUrl('Lectures', 'setupMedia'), data, function (res) {
+        fcom.ajaxMultipart(fcom.makeUrl('Lectures', 'setupMedia'), data, function(res) {
             lectureResourceForm(res.lectureId);
         }, { fOutMode: 'json' });
     };
-    removeLectureVideo = function (id) {
+    removeLectureVideo = function(id) {
         if (confirm(langLbl.confirmRemove)) {
             var lecture_id = $('input[name="lecsrc_lecture_id"]').val();
-            fcom.updateWithAjax(fcom.makeUrl('Lectures', 'removeMedia'), { id, lecture_id, courseId }, function (res) {
+            fcom.updateWithAjax(fcom.makeUrl('Lectures', 'removeMedia'), { id, lecture_id, courseId }, function(res) {
                 lectureMediaForm(lecture_id);
                 getCourseEligibility();
             });
         }
     };
-    lectureResourceForm = function (lectureId, process = true) {
-        fcom.ajax(fcom.makeUrl('LectureResources', 'index', [lectureId]), '', function (res) {
+    lectureResourceForm = function(lectureId, process = true) {
+        fcom.ajax(fcom.makeUrl('LectureResources', 'index', [lectureId]), '', function(res) {
             $('#sectionLectures' + lectureId).html(res);
         }, { process: process });
     };
-    setupLectureResrc = function (frm) {
+    setupLectureResrc = function(frm) {
         if (!$(frm).validate()) {
             return;
         }
         var data = new FormData(frm);
-        fcom.ajaxMultipart(fcom.makeUrl('LectureResources', 'setup'), data, function (res) {
+        fcom.ajaxMultipart(fcom.makeUrl('LectureResources', 'setup'), data, function(res) {
             lectureResourceForm(res.lectureId, false);
             $.facebox.close();
         }, { fOutMode: 'json' });
     };
-    uploadResource = function (id) {
+    uploadResource = function(id) {
         var frm = $('#' + id)[0];
         setupLectureResrc(frm);
     };
-    removeLectureResrc = function (id, lectureId) {
+    removeLectureResrc = function(id, lectureId) {
         if (confirm(langLbl.confirmRemove)) {
-            fcom.ajax(fcom.makeUrl('LectureResources', 'delete', [id]), '', function (res) {
+            fcom.ajax(fcom.makeUrl('LectureResources', 'delete', [id]), '', function(res) {
                 lectureResourceForm(lectureId);
             });
         }
     };
-    getResources = function (lecId) {
-        fcom.ajax(fcom.makeUrl('LectureResources', 'resources', [lecId]), '', function (res) {
+    getResources = function(lecId) {
+        fcom.ajax(fcom.makeUrl('LectureResources', 'resources', [lecId]), '', function(res) {
             $.facebox(res, 'facebox-medium padding-0');
             lectureId = lecId;
             searchResources(document.frmResourceSearch);
         });
     };
-    searchResources = function (frm, page = 1) {
+    searchResources = function(frm, page = 1) {
         document.frmResourceSearch.page.value = page;
-        fcom.updateWithAjax(fcom.makeUrl('LectureResources', 'search', [lectureId]), fcom.frmData(frm), function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('LectureResources', 'search', [lectureId]), fcom.frmData(frm), function(res) {
             if (page > 1) {
                 $('#listingJs').append(res.html);
             } else {
@@ -382,20 +382,20 @@ $(function () {
             }
         });
     };
-    resourcePaging = function (_obj) {
+    resourcePaging = function(_obj) {
         searchResources(document.frmResourceSearch, $(_obj).data('page'));
     };
     /* ] */
-    submitForReview = function () {
+    submitForReview = function() {
         if (confirm(langLbl.confirmCourseSubmission)) {
-            fcom.updateWithAjax(fcom.makeUrl('Courses', 'submitForApproval', [courseId]), '', function (res) {
+            fcom.updateWithAjax(fcom.makeUrl('Courses', 'submitForApproval', [courseId]), '', function(res) {
                 window.location = fcom.makeUrl('Courses');
             });
         }
     }
 });
-$(document).ready(function () {
-    $('body').on('input', 'input[type="text"], textarea', function () {
+$(document).ready(function() {
+    $('body').on('input', 'input[type="text"], textarea', function() {
         var ele = $(this).parent();
         if ($(ele).hasClass('field-count')) {
             var max = parseInt($(ele).data('length'));
@@ -410,8 +410,8 @@ $(document).ready(function () {
         }
     });
 });
-getSubCategories = function (id, selectedId = 0) {
-    fcom.ajax(fcom.makeUrl('Courses', 'getSubcategories', [id, selectedId]), '', function (res) {
+getSubCategories = function(id, selectedId = 0) {
+    fcom.ajax(fcom.makeUrl('Courses', 'getSubcategories', [id, selectedId]), '', function(res) {
         $("#subCategories").html(res);
     });
 };

@@ -12,8 +12,10 @@ class VideoCipher extends FatModel
     private $method = 'POST';
     private $folder = 'c3aa3ea38c3842ebadaf5d7ee96075b4';
     public $params = [];
+    private $hostUrl = "";
 
-    const HOST = 'https://dev.vdocipher.com/api/';
+    const HOST_DEV = 'https://dev.vdocipher.com/api/';
+    const HOST_LIVE = 'https://vdocipher.com/api/';
     const VIDEO_URL = 'https://player.vdocipher.com/v2/';
 
     public function __construct()
@@ -35,9 +37,12 @@ class VideoCipher extends FatModel
     {
         $this->apiKey = FatApp::getConfig('CONF_VIDEO_CIPHER_API_KEY');
         if (empty($this->apiKey)) {
-            $this->error = Label::getLabel("LBL_CONFIGURATION_NOT_SET");
+            $this->error = Label::getLabel("LBL_CIPHER_CONFIGURATION_NOT_SET");
             return false;
         }
+        $isLive =  FatApp::getConfig('CONF_ENABLE_LIVE_VIDEO_CIPHER');
+        $this->hostUrl = ($isLive) ? self::HOST_LIVE : self::HOST_DEV;
+
         return true;
     }
 
@@ -47,15 +52,15 @@ class VideoCipher extends FatModel
             $this->error = Label::getLabel("LBL_INVALID_ID");
             return false;
         }
-        $this->setEndpoint(self::HOST . "videos/" . $id . "/otp");
+        $this->setEndpoint($this->hostUrl . "videos/" . $id . "/otp");
         return $this->exeCurlRequest();
     }
 
     public function getCredentials()
     {
         $this->method = 'PUT';
-        $this->endpoint = self::HOST . 'videos?title=CourseVideo&folderId=' . $this->folder;
-        
+        $this->endpoint = $this->hostUrl . 'videos?title=CourseVideo&folderId=' . $this->folder;
+
         if (!$response = $this->exeCurlRequest()) {
             return false;
         }
@@ -66,7 +71,7 @@ class VideoCipher extends FatModel
     {
         $this->method = 'GET';
         $this->params = [];
-        $this->endpoint = self::HOST . 'videos/' . $id;
+        $this->endpoint = $this->hostUrl . 'videos/' . $id;
         if (!$response = $this->exeCurlRequest()) {
             return false;
         }
@@ -76,8 +81,8 @@ class VideoCipher extends FatModel
     public function remove(string $id)
     {
         $this->method = 'DELETE';
-        $this->endpoint = self::HOST . 'videos?videos=' . $id;
-        
+        $this->endpoint = $this->hostUrl . 'videos?videos=' . $id;
+
         if (!$response = $this->exeCurlRequest()) {
             return false;
         }
@@ -86,43 +91,14 @@ class VideoCipher extends FatModel
 
     public function upload($file)
     {
-        $uploadCredentials = $this->params;
-        $url = $this->endpoint;
-
-        $filePath = $file['tmp_name'];
-        $ch = curl_init($uploadCredentials['uploadLink']);
-        curl_setopt ($ch, CURLOPT_POST, 1);
-        curl_setopt ($ch, CURLOPT_POSTFIELDS, [
-            'policy' => $uploadCredentials['policy'],
-            'key'    => $uploadCredentials['key'],
-            'x-amz-signature' => $uploadCredentials['x-amz-signature'],
-            'x-amz-algorithm' => $uploadCredentials['x-amz-algorithm'],
-            'x-amz-date' => $uploadCredentials['x-amz-date'],
-            'x-amz-credential' => $uploadCredentials['x-amz-credential'],
-            'success_action_status' => 201,
-            'success_action_redirect' => '',
-            'file' => new \CurlFile($filePath, $file['type'], $file['name']),
-        ]);
-        curl_setopt( $ch, CURLOPT_FOLLOWLOCATION, 1);
-        curl_setopt( $ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt( $ch, CURLOPT_SSL_VERIFYHOST, 0);
-        curl_setopt( $ch, CURLOPT_SSL_VERIFYPEER, 0);
-
-        $response = curl_exec($ch);
-        $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        $err = curl_error($ch);
-
-        curl_close($ch);
-
-        if (!$err && $httpcode === 201) {
-            return true;
-        } else {
-            $this->error = "cURL Error #:" . (($err) ? $err : $response);
+        $this->method = 'POST';
+        if (!$response = $this->exeCurlRequest($file)) {
             return false;
         }
+        return true;
     }
 
-    private function exeCurlRequest()
+    private function exeCurlRequest($file = false)
     {
         $headers = array(
             "Accept: application/json",
@@ -130,31 +106,54 @@ class VideoCipher extends FatModel
             "Content-Type: application/json"
         );
         $params = !empty($this->params) ? json_encode($this->params) : [];
-        $curl = curl_init();
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => $this->endpoint,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST => true,
-            CURLOPT_ENCODING => "",
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 30,
-            CURLOPT_SSL_VERIFYHOST => 0,
-            CURLOPT_SSL_VERIFYPEER => 0,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => $this->method,
-            CURLOPT_POSTFIELDS => $params,
-            CURLOPT_HTTPHEADER => $headers,
-        ));
+
+        if ($file) {
+            $uploadCredentials = $this->params;
+            $filePath = $file['tmp_name'];
+            $filetype = $file['type'];
+            $filename = $file['name'];
+            $curl = curl_init($uploadCredentials['uploadLink']);
+            unset($uploadCredentials['uploadLink']);
+            curl_setopt($curl, CURLOPT_POST, 1);
+            $uploadCredentials['file'] =  new \CurlFile($filePath, $filetype, $filename);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $uploadCredentials);
+            curl_setopt($curl, CURLOPT_FOLLOWLOCATION, 1);
+        } else {
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $params);
+            curl_setopt($curl, CURLOPT_URL, $this->endpoint);
+            curl_setopt($curl, CURLOPT_ENCODING, "");
+            curl_setopt($curl, CURLOPT_MAXREDIRS, 10);
+            curl_setopt($curl, CURLOPT_TIMEOUT, 30);
+            curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $this->method);
+            curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+        }
+
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+
         $response = curl_exec($curl);
+        $httpcode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
         $err = curl_error($curl);
         curl_close($curl);
-        if ($err) {
-            $this->error = "cURL Error #:" . $err;
-            return false;
-        } elseif (!empty($response['message'])) {
-            $this->error = "Error :" . $response['message'];
-            return false;
+        if ($file) {
+            if (!$err && $httpcode === 201) {
+                return true;
+            } else {
+                $this->error = "cURL Error #:" . (($err) ? $err : $response);
+                return false;
+            }
+        } else {
+            if ($err) {
+                $this->error = "cURL Error #:" . $err;
+                return false;
+            } elseif (!empty($response['message'])) {
+                $this->error = "Error :" . $response['message'];
+                return false;
+            }
+            return (array)json_decode($response, true);
         }
-        return (array)json_decode($response, true);
     }
 }

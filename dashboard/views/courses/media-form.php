@@ -12,6 +12,24 @@ $fld = $frm->getField('btn_submit');
 $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
 $fld = $frm->getField('btn_submit');
 ?>
+<style>
+    .media-placeholder__reload {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        cursor: pointer;
+    }
+
+    .media-placeholder__reload svg {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        display: block;
+        fill: var(--color-primary);
+    }
+</style>
 <?php echo $frm->getFormTag(); ?>
 <div class="page-layout">
     <div class="page-layout__small">
@@ -86,7 +104,7 @@ $fld = $frm->getField('btn_submit');
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
                                 <div class="media-placeholder ratio ratio--16by9">
-                                    <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo !empty($videoUrl) ? 'block' : 'none'; ?>">
+                                    <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>">
                                         <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
                                         <!-- [ DEFAULT ICON ========= -->
                                         <a href="javascript:void(0)" class="close" onclick="removeMedia();"></a>
@@ -94,6 +112,12 @@ $fld = $frm->getField('btn_submit');
                                     <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo empty($videoUrl) ? 'block' : 'none'; ?>">
                                         <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
                                     </svg>
+                                    <span class="media-placeholder__reload" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
+                                        <a href=" javascript:void(0)" onclick="mediaForm();"> <svg width="100%" height="100%">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
+                                            </svg>
+                                            <span class="underline color-primary margin-top-2">Click to Reload</span></a>
+                                    </span>
                                     <!-- ] -->
                                 </div>
                             </div>
@@ -104,7 +128,16 @@ $fld = $frm->getField('btn_submit');
                                 </h6>
                                 <p class="style-italic margin-bottom-8">
                                     <?php
-                                    echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO_INFO');
+                                    $lblVideo = Label::getLabel('LBL_COURSE_PREVIEW_VIDEO_INFO');
+                                    echo str_replace(
+                                        ['{extensionsVideo}', '{filesizeVideo}'],
+                                        [implode(', ', $extensionsVideo), $filesizeVideo],
+                                        $lblVideo
+                                    );
+                                    ?>
+
+                                    <?php
+
                                     echo Label::getLabel('LBL_LEARN_HOW_TO_MAKE_YOURS_AWESOME!');
                                     ?>
                                 </p>

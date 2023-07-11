@@ -1,21 +1,21 @@
 var filtersCount = '';
-$(document).ready(function () {
-    search = function (frmSearch) {
+$(document).ready(function() {
+    search = function(frmSearch) {
         fcom.process();
         var data = fcom.frmData(frmSearch);
-        fcom.ajax(fcom.makeUrl('Courses', 'search'), data, function (response) {
+        fcom.ajax(fcom.makeUrl('Courses', 'search'), data, function(response) {
             $('#listing').html(response);
-            (filtersCount > 0) ? $('.mobMoreCountJs').text(filtersCount).show() : $('.mobMoreCountJs').text(filtersCount).hide();
+            (filtersCount > 0) ? $('.mobMoreCountJs').text(filtersCount).show(): $('.mobMoreCountJs').text(filtersCount).hide();
             $(".gototop").trigger('click');
         });
     };
-    gotoPage = function (pageno) {
+    gotoPage = function(pageno) {
         var frm = document.frmSearchPaging;
         $(frm.pageno).val(pageno);
         search(frm);
     };
 
-    clearFieldFilter = function (name) {
+    clearFieldFilter = function(name) {
         $('select[name="' + name + '"]').val('');
         $('select[name="' + name + '"]').val('').trigger("change");
         $('input[name="' + name + '"], input[name="record_id"], input[name="type"]').val('');
@@ -24,7 +24,7 @@ $(document).ready(function () {
         $('.select2-selection__arrow').show();
         searchByFilters();
     };
-    applyFilters = function (name, reset = false) {
+    applyFilters = function(name, reset = false) {
         if ($('select[name="' + name + '"]').val().trim() != '') {
             $('.submit-' + name + '-js').hide();
             $('.reset-' + name + '-js').show();
@@ -35,23 +35,23 @@ $(document).ready(function () {
         }
         searchByFilters();
     };
-    searchByFilters = function (close = 0) {
+    searchByFilters = function(close = 0) {
         if (close == 0) {
             search(document.frmSearch);
             closeFilter();
-    }
+        }
     };
 
     /* Category [ */
-    searchByCategory = function (reset = false) {
+    searchByCategory = function(reset = false) {
         var categories = '';
-        $('.categorySelectJs input[type="checkbox"]:checked').each(function () {
+        $('.categorySelectJs input[type="checkbox"]:checked').each(function() {
             var text = $(this).parent().find('.select-option__item').text();
             categories += (categories == '') ? text : ', ' + text;
         });
         if (categories != '') {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + categories +
-                    '</span><span class="selected-filters__action" onclick="clearCategorySearch();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearCategorySearch();"></span></div>';
             $('.catgPlaceholderJs').html(placeholder);
         } else {
             $('.catgPlaceholderJs').html(categoryLbl);
@@ -61,14 +61,14 @@ $(document).ready(function () {
         }
         searchByFilters();
     };
-    onkeyupCategory = function () {
+    onkeyupCategory = function() {
         $('.categOptParentJS').hide();
         var keyword = ($('input[name="category"]').val()).toLowerCase();
-        $('.categorySelectJs li').each(function () {
+        $('.categorySelectJs li').each(function() {
             $(this).find('.categorySelectOptJs:contains("' + keyword + '")').parents('.categOptParentJS').show();
         });
     };
-    clearCategorySearch = function (close = 0) {
+    clearCategorySearch = function(close = 0) {
         $('input[name="course_cate_id[]"]').prop('checked', false);
         $('input[name="category"]').val('');
         $('.categOptParentJS, .categOptParentJS li').show();
@@ -76,17 +76,17 @@ $(document).ready(function () {
         searchByFilters(close);
         countCatgFilters();
     };
-    $('.categorySelectJs input[type="checkbox"]').change(function () {
+    $('.categorySelectJs input[type="checkbox"]').change(function() {
         countCatgFilters();
     });
-    countCatgFilters = function () {
+    countCatgFilters = function() {
         var catg = $('.categorySelectJs').find('input[type="checkbox"]:checked').length;
-        (catg > 0) ? $('.catgCountJs').text(catg).show() : $('.catgCountJs').text(catg).hide();
+        (catg > 0) ? $('.catgCountJs').text(catg).show(): $('.catgCountJs').text(catg).hide();
     };
     /* ] */
 
     /* Price [ */
-    searchByPrice = function (reset = false) {
+    searchByPrice = function(reset = false) {
         var price = [];
         if (!isNaN(parseInt($('input[name="price_from"]').val()))) {
             price.push($('input[name="price_from"]').val());
@@ -94,12 +94,12 @@ $(document).ready(function () {
         if (!isNaN(parseInt($('input[name="price_till"]').val()))) {
             price.push($('input[name="price_till"]').val());
         }
-        $('input[name="price[]"]:checked').each(function () {
+        $('input[name="price[]"]:checked').each(function() {
             price.push($(this).parent().find('.select-option__item').text());
         });
         if (price.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + price.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
             $('.pricePlaceholderJs').html(placeholder);
         } else {
             $('.pricePlaceholderJs').html(priceLbl);
@@ -109,14 +109,14 @@ $(document).ready(function () {
         }
         searchByFilters();
     };
-    $('.priceSelectJs input[type="checkbox"]').change(function () {
+    $('.priceSelectJs input[type="checkbox"]').change(function() {
         countPriceFilters();
     });
-    countPriceFilters = function () {
+    countPriceFilters = function() {
         var price = $('.priceSelectJs').find('input[type="checkbox"]:checked').length;
-        (price > 0) ? $('.priceCountJs').text(price).show() : $('.priceCountJs').text(price).hide();
+        (price > 0) ? $('.priceCountJs').text(price).show(): $('.priceCountJs').text(price).hide();
     };
-    clearPrice = function (close = 0) {
+    clearPrice = function(close = 0) {
         $('input[name="price[]"]').prop('checked', false);
         $('input[name="price_from"], input[name="price_till"]').val('');
         $('.pricePlaceholderJs').html(priceLbl);
@@ -126,11 +126,11 @@ $(document).ready(function () {
     /* ] */
 
     /* Rating [ */
-    searchByRating = function (reset = false) {
+    searchByRating = function(reset = false) {
         var rating = $('.ratingSelectJs input[type="radio"]:checked').parent().find('.select-option__item').text();
         if (rating != '') {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + rating +
-                    '</span><span class="selected-filters__action" onclick="clearRating();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearRating();"></span></div>';
             $('.ratingPlaceholderJs').html(placeholder);
         } else {
             $('.ratingPlaceholderJs').html(ratingLbl);
@@ -140,36 +140,36 @@ $(document).ready(function () {
         }
         searchByFilters();
     };
-    clearRating = function (close = 0) {
+    clearRating = function(close = 0) {
         $('input[name="course_ratings"]').prop('checked', false);
         $('.ratingPlaceholderJs').html(ratingLbl);
         searchByFilters(close);
         countRatingFilters();
     };
-    $('.ratingSelectJs input[type="radio"]').change(function () {
+    $('.ratingSelectJs input[type="radio"]').change(function() {
         countRatingFilters();
     });
-    countRatingFilters = function () {
+    countRatingFilters = function() {
         var rating = $('.ratingSelectJs').find('input[type="radio"]:checked').length;
-        (rating > 0) ? $('.ratingCountJs').text(rating).show() : $('.ratingCountJs').text(rating).hide();
+        (rating > 0) ? $('.ratingCountJs').text(rating).show(): $('.ratingCountJs').text(rating).hide();
     };
     /* ] */
 
     /* Course Level [ */
-    clearLevelFilters = function () {
+    clearLevelFilters = function() {
         $('.levelFiltersJs').find('input[type="checkbox"]').prop('checked', false);
         $('input[name="course_levels"]').val('');
         $('.levelFiltersJs li').show();
         countLevelFilters();
     };
-    countLevelFilters = function () {
+    countLevelFilters = function() {
         var levels = $('.levelFiltersJs').find('input[type="checkbox"]:checked').length;
-        (levels > 0) ? $('.levelCountJs').text(levels).show() : $('.levelCountJs').text(levels).hide();
+        (levels > 0) ? $('.levelCountJs').text(levels).show(): $('.levelCountJs').text(levels).hide();
     };
-    $('.levelFiltersJs input[type="checkbox"]').change(function () {
+    $('.levelFiltersJs input[type="checkbox"]').change(function() {
         countLevelFilters();
     });
-    onkeyupLevels = function () {
+    onkeyupLevels = function() {
         $('.levelFiltersJs li').hide();
         var keyword = ($('input[name="course_levels"]').val()).toLowerCase();
         $('.levelFiltersJs li .levelSelectOptJs:contains("' + keyword + '")').parent().parent().show();
@@ -177,20 +177,20 @@ $(document).ready(function () {
     /* ] */
 
     /* Languages [ */
-    $('.langFiltersJs input[type="checkbox"]').change(function () {
+    $('.langFiltersJs input[type="checkbox"]').change(function() {
         countLangFilters();
     });
-    countLangFilters = function () {
+    countLangFilters = function() {
         var languages = $('.langFiltersJs').find('input[type="checkbox"]:checked').length;
-        (languages > 0) ? $('.langCountJs').text(languages).show() : $('.langCountJs').text(languages).hide();
+        (languages > 0) ? $('.langCountJs').text(languages).show(): $('.langCountJs').text(languages).hide();
     };
-    clearLangSearch = function () {
+    clearLangSearch = function() {
         $('.langFiltersJs').find('input[type="checkbox"]').prop('checked', false);
         $('input[name="course_languages"]').val('');
         $('.langFiltersJs li').show();
         countLangFilters();
     };
-    onkeyupLangs = function () {
+    onkeyupLangs = function() {
         $('.langFiltersJs li').hide();
         var keyword = ($('input[name="course_languages"]').val()).toLowerCase();
         $('.langFiltersJs li .langSelectOptJs:contains("' + keyword + '")').parent().parent().show();
@@ -198,12 +198,12 @@ $(document).ready(function () {
     /* ] */
 
     /* Sorting */
-    toggleSort = function (obj) {
+    toggleSort = function(obj) {
         $('body').toggleClass('sort-active');
         $(obj).toggleClass('is-active');
         $(obj).siblings('.sort-target-js').slideToggle();
     };
-    priceSortSearch = function (sorting) {
+    priceSortSearch = function(sorting) {
         document.frmSearch.price_sorting.value = sorting;
         $("body").removeClass('sort-active');
         search(document.frmSearch);
@@ -211,58 +211,58 @@ $(document).ready(function () {
     /* ] */
 
     /* More Filters [ */
-    applyMoreFilters = function () {
+    applyMoreFilters = function() {
         searchByFilters();
         countSelectedFilters();
     };
-    clearAllFiltersWeb = function () {
+    clearAllFiltersWeb = function() {
         $('.moreFiltersJs').find('input[type="checkbox"]').prop('checked', false);
         $('.categOptParentJS, .categOptParentJS li, .levelFiltersJs li, .langFiltersJs li').show();
         searchByFilters();
         countSelectedFilters();
     };
-    clearAllFiltersMobile = function () {
+    clearAllFiltersMobile = function() {
         $('.basicFiltersJs input[type="radio"], .basicFiltersJs input[type="checkbox"]').prop('checked', false);
         $('.moreFiltersJs input[type="text"], .basicFiltersJs input[type="text"]').val('');
         filtersCount = '';
         clearAllFiltersWeb();
     };
-    countSelectedFilters = function () {
+    countSelectedFilters = function() {
         var levels = $('.levelFiltersJs').find('input[type="checkbox"]:checked').length;
         var languages = $('.langFiltersJs').find('input[type="checkbox"]:checked').length;
         var count = levels + languages;
-        (levels > 0) ? $('.levelCountJs').text(levels).show() : $('.levelCountJs').text(levels).hide();
-        (languages > 0) ? $('.langCountJs').text(languages).show() : $('.langCountJs').text(languages).hide();
-        (count > 0) ? $('.moreCountJs').text(count).show() : $('.moreCountJs').text(count).hide();
+        (levels > 0) ? $('.levelCountJs').text(levels).show(): $('.levelCountJs').text(levels).hide();
+        (languages > 0) ? $('.langCountJs').text(languages).show(): $('.langCountJs').text(languages).hide();
+        (count > 0) ? $('.moreCountJs').text(count).show(): $('.moreCountJs').text(count).hide();
 
         var categories = $('.categorySelectJs').find('input[type="checkbox"]:checked').length;
         var prices = $('.priceSelectJs').find('input[type="checkbox"]:checked').length;
         var ratings = $('.ratingSelectJs').find('input[type="radio"]:checked').length;
-        (categories > 0) ? $('.catgCountJs').text(categories).show() : $('.catgCountJs').text(categories).hide();
-        (prices > 0) ? $('.priceCountJs').text(prices).show() : $('.priceCountJs').text(prices).hide();
-        (ratings > 0) ? $('.ratingCountJs').text(ratings).show() : $('.ratingCountJs').text(ratings).hide();
+        (categories > 0) ? $('.catgCountJs').text(categories).show(): $('.catgCountJs').text(categories).hide();
+        (prices > 0) ? $('.priceCountJs').text(prices).show(): $('.priceCountJs').text(prices).hide();
+        (ratings > 0) ? $('.ratingCountJs').text(ratings).show(): $('.ratingCountJs').text(ratings).hide();
         filtersCount = count + categories + prices + ratings;
     };
-    closeFilter = function () {
+    closeFilter = function() {
         $("body").removeClass('filter-active is-filter-show');
         $("#filter-panel").removeClass('is-filter-visible');
         $("body").trigger('click');
     };
     /* ] */
 
-    showPreviewVideo = function (courseId) {
-        fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function (resp) {
+    showPreviewVideo = function(courseId) {
+        fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function(resp) {
             $.facebox(resp);
         });
     };
-    $(document).bind('close.facebox', function () {
+    $(document).bind('close.facebox', function() {
         $('#facebox .content').empty();
     });
     let options = [];
     $('select[name="keyword"]').select2({
         placeholder: langLbl.courseSrchPlaceholder,
         language: {
-            searching: function () {
+            searching: function() {
                 return langLbl.searching;
             }
         },
@@ -271,10 +271,10 @@ $(document).ready(function () {
             type: 'post',
             dataType: 'json',
             delay: 1000,
-            processResults: function (data) {
+            processResults: function(data) {
                 if (data.length > 0) {
-                    $.each(data, function (key, value) {
-                        $.each(value.children, function (key1, value1) {
+                    $.each(data, function(key, value) {
+                        $.each(value.children, function(key1, value1) {
                             options[value1.id] = {
                                 type: value.type,
                                 text: value1.text
@@ -287,7 +287,7 @@ $(document).ready(function () {
                 }
             }
         }
-    }).on("select2:select", function (e) {
+    }).on("select2:select", function(e) {
         var group = options[e.params.data.id].type;
         var text = options[e.params.data.id].text;
         var reset = false;
@@ -299,9 +299,9 @@ $(document).ready(function () {
         $('input[name="search_keyword"]').val(text);
         applyFilters('keyword', reset);
     });
-    
+
     /* filters */
-    $('.filter-item__trigger-js').click(function (event) {
+    $('.filter-item__trigger-js').click(function(event) {
         if ($(event.target).hasClass('selected-filters__action')) {
             return;
         }
@@ -344,7 +344,7 @@ $(document).ready(function () {
         }
     });
 
-    $('body').click(function (e) {
+    $('body').click(function(e) {
         if ($(e.target).parents('.filter-item').length == 0) {
             $('.filter-item__trigger-js').siblings('.filter-item__target-js').slideUp();
             $('.filter-item__trigger-js').removeClass('is-active');
@@ -356,10 +356,10 @@ $(document).ready(function () {
         $('.filters-layout__item-second .filter-item__trigger').addClass('is-active');
         $('.filters-layout__item-second .filter-item__target').show();
     }
-    toggleCourseFavorite = function (courseId, el) {
+    toggleCourseFavorite = function(courseId, el) {
         var status = $(el).data('status');
         var data = 'course_id= ' + courseId + '&status=' + status;
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'toggleFavorite', [], confWebDashUrl), data, function (resp) {
+        fcom.updateWithAjax(fcom.makeUrl('Courses', 'toggleFavorite', [], confWebDashUrl), data, function(resp) {
             if (status == 0) {
                 $(el).data("status", 1).addClass("is-active");
             } else {
@@ -367,7 +367,7 @@ $(document).ready(function () {
             }
         });
     };
-    searchByKeyword = function () {
+    searchByKeyword = function() {
         var keywordData = {
             id: $('input[name="record_id"]').val(),
             text: $('input[name="search_keyword"]').val(),
@@ -394,9 +394,9 @@ $(document).ready(function () {
     };
 
     /* Search Fileter Sticky */
-    shrinkFilters = function () {
+    shrinkFilters = function() {
         var shrink = 40;
-        $(window).scroll(function () {
+        $(window).scroll(function() {
             var scroll = window.pageYOffset || document.documentElement.scrollTop;
             if (scroll >= shrink) {
                 $('.section--listing').addClass('is-filter-fixed');
@@ -414,4 +414,3 @@ $(document).ready(function () {
     searchByFilters();
     shrinkFilters();
 });
-

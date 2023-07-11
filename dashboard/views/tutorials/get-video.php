@@ -1,4 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+
 <?php
 if ($lecture) {
     if (!empty($videoUrl)) { ?>
@@ -7,22 +8,10 @@ if ($lecture) {
             <script>
                 const iframe = document.querySelector("iframe");
                 const player = VdoPlayer.getInstance(iframe);
-
-                player.video.addEventListener("play", function() {
-                    alert('Playing');
-                    console.log("Video is playing");
-                });
-                // player.video.addEventListener("ended", function() {
-                //     alert('complete');
-                //     console.log("Video is complete");
-                // });
-                $(player.video).bind("ended", function() {
-                    alert('Video ended!');
-                });
-                player.api.getTotalPlayed().then(function(data) {
-                    alert('Video playback');
-                    console.log("Video playback: ", data);
-                });
+                const endedHandler = () => {
+                    getLecture(1, 1);
+                };
+                player.video.addEventListener("ended", endedHandler);
             </script>
         </div>
         <div class="directions">

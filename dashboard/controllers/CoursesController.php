@@ -206,29 +206,33 @@ class CoursesController extends DashboardController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         /* validate course id */
-        if (!$course = Course::getAttributesById($courseId, ['course_id', 'course_preview_video'])) {
+        if (!$course = Course::getAttributesById($courseId, ['course_id', 'course_preview_video', 'course_video_ready'])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-
         /* get form and fill */
         $frm = $this->getMediaForm();
-        $frm->fill($course);
 
+
+        $frm->fill($course);
         /* get course image required dimensions */
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
         $image = $file->getFile($courseId);
         $dimensions = $file->getImageSizes(Afile::SIZE_LARGE);
-
         $video = new Video();
 
         $this->sets([
             'frm' => $frm,
             'courseId' => $courseId,
             'videoUrl' => $video->getUrl($course['course_preview_video']),
+            'videoReady' => $course['course_video_ready'],
             'extensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
             'dimensions' => $dimensions,
             'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
+            'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
+            'videoFilesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
             'image' => $image,
+            'filesizeVideo' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_COURSE_PREVIEW_VIDEO)),
+            'extensionsVideo' => Afile::getAllowedExts(Afile::TYPE_COURSE_PREVIEW_VIDEO),
         ]);
         $this->_template->render(false, false);
     }
@@ -279,7 +283,9 @@ class CoursesController extends DashboardController
 
     public function setupVideo()
     {
+
         $courseId = FatApp::getPostedData('course_id', FatUtility::VAR_INT, 0);
+
         if ($courseId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_ID'));
         }
@@ -294,11 +300,13 @@ class CoursesController extends DashboardController
 
         /* remove previous video if exists */
         $videoId = Course::getAttributesById($courseId, 'course_preview_video');
+
         if (!empty($videoId)) {
             if (!$video->remove($videoId)) {
                 FatUtility::dieJsonError($video->getError());
             }
         }
+
         $course->setFldValue('course_preview_video', $video->getVideoId());
         if (!$course->save()) {
             FatUtility::dieJsonError($course->getError());

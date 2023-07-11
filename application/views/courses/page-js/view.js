@@ -1,13 +1,14 @@
-$(document).ready(function () {
-    showPreviewVideo = function (courseId) {
-        fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function (resp) {
+$(document).ready(function() {
+    showPreviewVideo = function(courseId) {
+
+        fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function(resp) {
             $.facebox(resp);
         });
     };
-    toggleCourseFavorite = function (courseId, el) {
+    toggleCourseFavorite = function(courseId, el) {
         var status = $(el).data('status');
         var data = 'course_id= ' + courseId + '&status=' + status;
-        fcom.updateWithAjax(fcom.makeUrl('Courses', 'toggleFavorite', [], confWebDashUrl), data, function (resp) {
+        fcom.updateWithAjax(fcom.makeUrl('Courses', 'toggleFavorite', [], confWebDashUrl), data, function(resp) {
             if (status == 0) {
                 $(el).data("status", 1).addClass("is-active");
             } else {
@@ -15,26 +16,26 @@ $(document).ready(function () {
             }
         });
     };
-    $(document).bind('close.facebox', function () {
+    $(document).bind('close.facebox', function() {
         $('#facebox .content').empty();
     });
-    sortReviews = function (val) {
+    sortReviews = function(val) {
         document.reviewFrm.sorting.value = val;
         reviews();
     };
-    reviews = function () {
+    reviews = function() {
         var data = fcom.frmData(document.reviewFrm);
-        fcom.ajax(fcom.makeUrl('Courses', 'reviews'), data, function (resp) {
+        fcom.ajax(fcom.makeUrl('Courses', 'reviews'), data, function(resp) {
             $('#reviewsListingJs').html(resp);
         });
     };
     reviews();
-    gotoPage = function (pageNo) {
+    gotoPage = function(pageNo) {
         document.reviewFrm.pageno.value = pageNo;
         reviews();
     };
-    openMedia = function (rsrcId) {
-        fcom.ajax(fcom.makeUrl('Courses', 'resource', [rsrcId]), '', function (resp) {
+    openMedia = function(rsrcId) {
+        fcom.ajax(fcom.makeUrl('Courses', 'resource', [rsrcId]), '', function(resp) {
             if ($('#facebox').length > 0 && $('#facebox').is(':visible')) {
                 $('#facebox .content').html(resp);
             } else {
@@ -54,20 +55,20 @@ $(document).ready(function () {
         nextArrow: '<button class="slick-next cursor-hide" aria-label="Next" type="button">Next</button>',
         responsive: [{
                 breakpoint: 1199,
-                settings: {slidesToShow: 3, dots: true, arrows: false, }
+                settings: { slidesToShow: 3, dots: true, arrows: false, }
             },
             {
                 breakpoint: 1023,
-                settings: {slidesToShow: 2, dots: true, arrows: false, }
+                settings: { slidesToShow: 2, dots: true, arrows: false, }
             },
             {
                 breakpoint: 767,
-                settings: {slidesToShow: 2, dots: true, arrows: false, }
+                settings: { slidesToShow: 2, dots: true, arrows: false, }
             },
 
             {
                 breakpoint: 576,
-                settings: {slidesToShow: 1, dots: true, arrows: false, }
+                settings: { slidesToShow: 1, dots: true, arrows: false, }
             }
 
         ]
@@ -75,7 +76,7 @@ $(document).ready(function () {
 
     jQuery(window).scroll(checkActiveSection);
     jQuery(document).ready(checkActiveSection);
-    jQuery('.page-nav-js li a').click(function (e) {
+    jQuery('.page-nav-js li a').click(function(e) {
         var idSectionGoto = jQuery(this).closest('li').data('id');
         $('html, body').stop().animate({
             scrollTop: jQuery('.panels-container-js .panel-content-js[data-id="' + idSectionGoto + '"]').offset().top - 100
@@ -88,7 +89,7 @@ $(document).ready(function () {
 
     if ($(window).width() < 576) {
         $(".panel-target-js").hide();
-        $(".panel-trigger-js").click(function (e) {
+        $(".panel-trigger-js").click(function(e) {
             e.preventDefault();
             if ($(this).parents('.panel-content-js').hasClass('is-active')) {
                 $(this).siblings('.panel-target-js').slideUp();
@@ -101,7 +102,7 @@ $(document).ready(function () {
             }
         });
     }
-    showLectures = function (obj, id) {
+    showLectures = function(obj, id) {
         if ($(obj).hasClass('is-active')) {
             $(obj).removeClass('is-active');
             $('.lecturesListJs' + id).slideUp();
@@ -114,7 +115,7 @@ $(document).ready(function () {
 
 function checkActiveSection() {
     var fromTop = jQuery(window).scrollTop();
-    jQuery('.panels-container-js .panel-content-js').each(function () {
+    jQuery('.panels-container-js .panel-content-js').each(function() {
         var sectionOffset = jQuery(this).offset();
         let OffsetTop = sectionOffset.top - 120;
         if (OffsetTop <= fromTop) {
