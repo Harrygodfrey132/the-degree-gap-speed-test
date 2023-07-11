@@ -14,6 +14,7 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
         const FLASHCARD_TYPE_ID = '<?php echo $lesson['ordles_id']; ?>';
         const FLASHCARD_TLANG_ID = '<?php echo $lesson['ordles_tlang_id']; ?>';
 <?php } ?>
+    const TOKEN = '';
     const SCHEDULED = <?php echo Lesson::SCHEDULED ?>;
     const CANCELLED = <?php echo Lesson::CANCELLED ?>;
     const COMPLETED = <?php echo Lesson::COMPLETED ?>;

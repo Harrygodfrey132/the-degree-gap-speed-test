@@ -102,7 +102,7 @@ class ZoomMeeting extends AbstractMeeting
             return false;
         }
         $meeting['appUrl'] = $this->getAppUrl();
-        $meeting['joinUrl'] = $this->getJoinUrl($meet['recordId'], $meet['recordType']);
+        $meeting['joinUrl'] = $this->getJoinUrl($meet['recordId'], $meet['recordType'], $userId);
         return $meeting;
     }
 
@@ -185,24 +185,27 @@ class ZoomMeeting extends AbstractMeeting
      * @param int $recordType
      * @return string
      */
-    public function getJoinUrl(int $recordId, int $recordType): string
+    public function getJoinUrl(int $recordId, int $recordType, int $userId): string
     {
+        $apptoken = (new AppToken())->getToken($userId);
+        $token = $apptoken['apptkn_token'] ?? '';
         $meetingConfig = [
             "mn" => $this->meeting['id'], "name" => $this->meeting['user_first_name'] . ' ' . $this->meeting['user_last_name'],
             "pwd" => '', "role" => $this->meeting['user_role'],
             "email" => $this->meeting['user_email'],
             "lang" => "en-US",
             "signature" => $this->meeting['user_signature'],
-            "leaveUrl" => MyUtility::makeFullUrl('Meeting', 'leave', [$recordId, $recordType]),
+            "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType]) . '?token=' . $token,
             "china" => 0,
-            'sdkKey' => $this->settings['sdk_client_id']
+            'sdkKey' => $this->settings['sdk_client_id'],
+            'token' => $token
         ];
         $configs = [];
         foreach ($meetingConfig as $key => $value) {
             $string = $this->encodeURIComponent($key) . '=' . $this->encodeURIComponent($value);
             array_push($configs, $string);
         }
-        return MyUtility::makeFullUrl('Meeting', 'start', [$recordId, $recordType]) . '?' . implode("&", $configs);
+        return MyUtility::makeUrl('Meeting', 'start', [$recordId, $recordType]) . '?' . implode("&", $configs);
     }
 
     public function getAppUrl()
