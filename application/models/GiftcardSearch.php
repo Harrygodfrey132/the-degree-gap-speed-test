@@ -109,6 +109,7 @@ class GiftcardSearch extends YocoachSearch
         }
         foreach ($rows as $key => $row) {
             $row['order_addedon'] = MyDate::convert($row['order_addedon']);
+            $row['ordgift_expiry'] = MyDate::convert($row['ordgift_expiry']);
             $rows[$key] = $row;
         }
         return $rows;

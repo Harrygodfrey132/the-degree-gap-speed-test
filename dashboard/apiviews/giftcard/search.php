@@ -4,6 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 foreach ($orders as &$order) {
     $order['formattedOrderId'] = Order::formatOrderId($order['order_id']);
     $order['order_date'] = MyDate::showDate($order['order_addedon'], true);
+    $order['ordgift_expiry'] = MyDate::showDate($order['ordgift_expiry'], true);
     $order['order_total_amount'] = MyUtility::formatMoney($order['order_total_amount']);
     $order['ordgift_status'] = Giftcard::getStatuses($order['ordgift_status']);
 }
