@@ -30,6 +30,7 @@ foreach ($subOrders as $subOrder) {
     }
 }
 if (in_array($order['order_type'], $techOrders)) {
+    $order['order_item_count'] = count($items);
     array_push($order['order_details'], [
         'title' => str_replace('{n}', $order['order_item_count'], Label::getLabel('LBL_ITEMS_IN_ORDER_{n}')),
         'layout_type' => 'items',
