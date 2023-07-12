@@ -18,7 +18,7 @@ foreach ($subOrders as $subOrder) {
             'title' => str_replace('{id}', $subOrder['ordles_id'], Label::getLabel('LBL_LESSON_ID-{id}')),
             'status' => Lesson::getStatuses($subOrder['ordles_status']),
             'start_time' => ($subOrder['ordles_status'] == Lesson::SCHEDULED) ? $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($subOrder['ordles_lesson_starttime'])))) : MyDate::formatDate($subOrder['ordles_lesson_starttime']),
-            'end_time' => ($subOrder['ordles_status'] == Lesson::SCHEDULED) ? $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($subOrder['ordles_lesson_starttime'])))) : MyDate::formatDate($subOrder['ordles_lesson_starttime']),
+            'end_time' => ($subOrder['ordles_status'] == Lesson::SCHEDULED) ? $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($subOrder['ordles_lesson_endtime'])))) : MyDate::formatDate($subOrder['ordles_lesson_endtime']),
         ]);
     } else if (in_array($order['order_type'], [Order::TYPE_GCLASS, Order::TYPE_PACKGE])) {
         array_push($items, [
