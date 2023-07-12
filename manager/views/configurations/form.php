@@ -34,82 +34,6 @@ switch ($frmType) {
         $courseEnable->setFieldTagAttribute('onchange', 'checkCourses(this)');
         $courseEnable->setFieldTagAttribute('id', 'confEnableCoursesJs');
         break;
-    case Configurations::FORM_MEDIA_AND_LOGOS:
-        $isCourseEnabled = Course::isEnabled();
-        $frm->developerTags['fld_default_col'] = '6';
-        $desktopLogoFld = $frm->getField('front_logo');
-        if ($isCourseEnabled) {
-            $certLogoFld = $frm->getField('certificate_logo');
-        }
-        $faviconFld = $frm->getField('favicon');
-        $blogImg = $frm->getField('blog_img');
-        $lessonImg = $frm->getField('lesson_img');
-        $applyToTeachImage = $frm->getField('apply_to_teach_banner');
-        if ($canEdit) {
-            $desktopLogoFld->htmlAfterField = str_replace(['{width}', '{height}'], ['200', '100'], Label::getLabel('LBL_For_best_view_width_{width}px_and_height_{height}px'));
-            if ($isCourseEnabled) {
-                $certLogoFld->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '140*47');
-            }
-            $faviconFld->htmlAfterField = str_replace(['{dimensions}', '{ext}'], ['16*16', '.ico'], Label::getLabel('LBL_FAV_DIMENSIONS_{dimensions}_AND_EXTENSION_{ext}'));
-            $blogImg->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*600');
-            $lessonImg->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*900');
-            $applyToTeachImage->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*900');
-        } else {
-            $desktopLogoFld->setFieldTagAttribute('class', 'hide');
-            if ($isCourseEnabled) {
-                $certLogoFld->setFieldTagAttribute('class', 'hide');
-            }
-            $faviconFld->setFieldTagAttribute('class', 'hide');
-            $lessonImg->setFieldTagAttribute('class', 'hide');
-            $blogImg->setFieldTagAttribute('class', 'hide');
-            $applyToTeachImage->setFieldTagAttribute('class', 'hide');
-        }
-        if (!empty($mediaData[Afile::TYPE_FRONT_LOGO])) {
-            $desktopLogoFld->htmlAfterField .= '<div class="uploaded--image">';
-            $desktopLogoFld->htmlAfterField .= MyUtility::getLogo($lang_id);
-            if ($canEdit) {
-                $desktopLogoFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_FRONT_LOGO . ', ' . $lang_id . ', this);" ><i class="ion-close-round"></i></a>';
-            }
-            $desktopLogoFld->htmlAfterField .= '</div><br>';
-        }
-        if ($isCourseEnabled) {
-            if (!empty($mediaData[Afile::TYPE_CERTIFICATE_LOGO])) {
-                $certLogoFld->htmlAfterField .= '<div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_MEDIUM, $lang_id]) . '?' . time() . '"> ';
-                if ($canEdit) {
-                    $certLogoFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_CERTIFICATE_LOGO . ', ' . $lang_id . ', this);" ><i class="ion-close-round"></i></a>';
-                }
-                $certLogoFld->htmlAfterField .= '</div><br>';
-            }
-        }
-        if (!empty($mediaData[Afile::TYPE_FAVICON])) {
-            $faviconFld->htmlAfterField .= '<div class="uploaded--image"><img src="' . MyUtility::getFavicon($lang_id) . '?' . time() . '"> ';
-            if ($canEdit) {
-                $faviconFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_FAVICON . ', ' . $lang_id . ', this);" ><i class="ion-close-round"></i></a>';
-            }
-            $faviconFld->htmlAfterField .= '</div><br>';
-        }
-        if (!empty($mediaData[Afile::TYPE_BLOG_PAGE_IMAGE])) {
-            $blogImg->htmlAfterField .= '<div class="uploaded--image" style="width:100%"><img src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time() . '">';
-            if ($canEdit) {
-                $blogImg->htmlAfterField .= '<a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_BLOG_PAGE_IMAGE . ', ' . $lang_id . ', this);" ><i class="ion-close-round"></i></a>';
-            }
-            $blogImg->htmlAfterField .= '</div><br>';
-        }
-        if (!empty($mediaData[Afile::TYPE_APPLY_TO_TEACH_BANNER])) {
-            $applyToTeachImage->htmlAfterField .= '<div class="uploaded--image" style="width:100%"><img src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time() . '">';
-            if ($canEdit) {
-                $applyToTeachImage->htmlAfterField .= '<a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_APPLY_TO_TEACH_BANNER . ', ' . $lang_id . ', this);" ><i class="ion-close-round"></i></a>';
-            }
-            $applyToTeachImage->htmlAfterField .= '</div><br>';
-        }
-        if (!empty($mediaData[Afile::TYPE_LESSON_PAGE_IMAGE])) {
-            $lessonImg->htmlAfterField .= '<div class="uploaded--image" style="width:100%"><img src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_LESSON_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time() . '">';
-            if ($canEdit) {
-                $lessonImg->htmlAfterField .= '<a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_LESSON_PAGE_IMAGE . ', ' . $lang_id . ', this);"><i class="ion-close-round"></i></a>';
-            }
-            $lessonImg->htmlAfterField .= '</div><br>';
-        }
-        break;
     case Configurations::FORM_THIRD_PARTY_APIS:
         $googleClientJson = $frm->getField('CONF_GOOGLE_CLIENT_JSON');
         if ($isGoogleAuthSet) {
@@ -153,6 +77,213 @@ switch ($frmType) {
         </nav>
     <?php } ?>
 </div>
-<div class="card-body">
-    <?php echo $frm->getFormHtml(); ?>
+
+<?php if ($frmType != Configurations::FORM_MEDIA_AND_LOGOS) { ?>
+    <div class="card-body">
+        <?php echo $frm->getFormHtml(); ?>
+    </div>
+<?php } ?>
 </div>
+
+<?php
+if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
+    $isCourseEnabled = Course::isEnabled();
+    $frm->developerTags['fld_default_col'] = '12';
+    $fronLogo = $frm->getField('front_logo');
+
+    $faviconFld = $frm->getField('favicon');
+    $blogImg = $frm->getField('blog_img');
+    $lessonImg = $frm->getField('lesson_img');
+    $applyToTeachImage = $frm->getField('apply_to_teach_banner');
+
+?>
+    <div class="card-body">
+        <?php echo $frm->getFormTag(); ?>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <h6><?php echo $fronLogo->getCaption(); ?></h6>
+                    <span class="form-text text-muted">
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo str_replace(['{width}', '{height}'], ['200', '100'], Label::getLabel('LBL_For_best_view_width_{width}px_and_height_{height}px')) ?></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <?php $logoImg = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_FRONT_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time();
+                    if (!empty($mediaData[Afile::TYPE_FRONT_LOGO])) { ?>
+                        <?php $logoImg =  MyUtility::getLogo($lang_id); ?>
+                    <?php } ?>
+                    <div class="uploaded--image">
+                        <?php echo $logoImg; ?>
+                        <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FRONT_LOGO ?>', ' <?php echo$lang_id ?>', this);">
+                            <i class="ion-close-round"></i>
+                        </a>
+                    </div>
+                    </br>
+                    <?php echo $fronLogo->getHtml(); ?>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="separator separator-dashed my-5">
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <h6><?php echo $faviconFld->getCaption(); ?></h6>
+                    <span class="form-text text-muted">
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo str_replace(['{width}', '{height}'], ['200', '100'], Label::getLabel('LBL_For_best_view_width_{width}px_and_height_{height}px')) ?></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <?php if (!empty($mediaData[Afile::TYPE_FAVICON])) { ?>
+                        <div class="uploaded--image">
+                            <img src=" <?php echo MyUtility::getFavicon($lang_id) . '?' . time(); ?>">
+                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FAVICON ?>', ' <?php echo $lang_id ?>', this);">
+                                <i class="ion-close-round"></i>
+                            </a>
+                        </div>
+                    <?php } ?>
+                    </br>
+                    <?php echo $faviconFld->getHtml(); ?>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="separator separator-dashed my-5">
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <h6><?php echo $blogImg->getCaption(); ?></h6>
+                    <span class="form-text text-muted">
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*600'); ?></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <?php if (!empty($mediaData[Afile::TYPE_BLOG_PAGE_IMAGE])) { ?>
+                        <div class="uploaded--image">
+                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
+                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_BLOG_PAGE_IMAGE ?>', ' <?php echo $lang_id ?>', this);">
+                                <i class="ion-close-round"></i>
+                            </a>
+                        </div>
+                    <?php } ?>
+                    </br>
+                    <?php echo $blogImg->getHtml(); ?>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="separator separator-dashed my-5">
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <h6><?php echo $blogImg->getCaption(); ?></h6>
+                    <span class="form-text text-muted">
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*600'); ?></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <?php if (!empty($mediaData[Afile::TYPE_LESSON_PAGE_IMAGE])) { ?>
+                        <div class="uploaded--image">
+                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_LESSON_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
+                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_LESSON_PAGE_IMAGE ?>', ' <?php echo $lang_id ?>', this);">
+                                <i class="ion-close-round"></i>
+                            </a>
+                        </div>
+                    <?php } ?>
+                    </br>
+                    <?php echo $lessonImg->getHtml(); ?>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="separator separator-dashed my-5">
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <h6><?php echo $applyToTeachImage->getCaption(); ?></h6>
+                    <span class="form-text text-muted">
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*900'); ?></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <?php if (!empty($mediaData[Afile::TYPE_APPLY_TO_TEACH_BANNER])) { ?>
+                        <div class="uploaded--image">
+                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
+                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_APPLY_TO_TEACH_BANNER ?>', ' <?php echo $lang_id ?>', this);">
+                                <i class="ion-close-round"></i>
+                            </a>
+                        </div>
+                    <?php } ?>
+                    <div class="uploaded--image">
+                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
+                        </div>
+                    </br>
+                    <?php echo $applyToTeachImage->getHtml(); ?>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="separator separator-dashed my-5">
+
+                    </div>
+                </div>
+            </div>
+            <?php if ($isCourseEnabled) {
+                $certLogoFld = $frm->getField('certificate_logo');
+            ?>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <h6><?php echo $certLogoFld->getCaption(); ?></h6>
+                        <span class="form-text text-muted">
+                            <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '140*47'); ?></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <?php if (!empty($mediaData[Afile::TYPE_CERTIFICATE_LOGO])) { ?>
+                            <div class="uploaded--image">
+                                <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
+                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_CERTIFICATE_LOGO ?>', ' <?php echo $lang_id ?>', this);">
+                                    <i class="ion-close-round"></i>
+                                </a>
+                            </div>
+                        <?php } ?>
+                        </br>
+                        <?php echo $certLogoFld->getHtml(); ?>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="separator separator-dashed my-5">
+
+                        </div>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
+        <?php
+        echo  $frm->getFieldHTML('lang_id');
+        echo $frm->getFieldHTML('form_type');
+        ?>
+        </form>
+    </div>
+    <?php echo $frm->getExternalJS(); ?>
+<?php } ?>
