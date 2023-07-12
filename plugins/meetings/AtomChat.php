@@ -232,7 +232,7 @@ class AtomChat extends AbstractMeeting
         return '';
     }
 
-    public function eventSettlements(array $post): bool
+    public function eventSettlements(array $post)
     {
         return true;
     }

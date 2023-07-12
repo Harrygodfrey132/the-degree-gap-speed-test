@@ -186,7 +186,7 @@ class LessonSpace extends AbstractMeeting
         return $url;
     }
 
-    public function eventSettlements(array $post): bool
+    public function eventSettlements(array $post)
     {
         return true;
     }

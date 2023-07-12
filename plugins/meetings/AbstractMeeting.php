@@ -68,8 +68,6 @@ abstract class AbstractMeeting extends FatModel
 
     /**
      * Event Settlements
-     * 
-     * @return bool
      */
-    abstract public function eventSettlements(array $post): bool;
+    abstract public function eventSettlements(array $post);
 }
