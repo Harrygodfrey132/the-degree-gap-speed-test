@@ -47,7 +47,8 @@ class NotificationsController extends DashboardController
         $srch->setPageSize($post['pagesize']);
         $notifications = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($notifications as $key => $notification) {
-            $notifications[$key]['notifi_added'] = MyDate::convert($notification['notifi_added']);
+            $notification['notifi_added'] = MyDate::convert($notification['notifi_added']);
+            $notifications[$key] = $notification;
         }
         $this->sets([
             'notifications' => $notifications,
@@ -73,7 +74,7 @@ class NotificationsController extends DashboardController
         $srch->setPageSize(1);
         $notification = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($notification)) {
-            if(API_CALL){
+            if (API_CALL) {
                 MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
             }
             FatApp::redirectUser(MyUtility::makeUrl('notifications', '', [], CONF_WEBROOT_DASHBOARD));
@@ -86,7 +87,7 @@ class NotificationsController extends DashboardController
             $notifi = new Notification($this->siteUserId);
             $notifi->markRead([$notificationId]);
         }
-        if(API_CALL){
+        if (API_CALL) {
             MyUtility::dieJsonSuccess(Label::getLabel('LBL_NOTIFICATION_READ_SUCCESSFULLY'));
         }
         FatApp::redirectUser($link);
@@ -112,7 +113,7 @@ class NotificationsController extends DashboardController
     public function changeStatus()
     {
         $notificationIds = FatApp::getPostedData('record_ids');
-        if(empty($notificationIds)){
+        if (empty($notificationIds)) {
             MyUtility::dieJsonError(Label::getLabel('LBL_UNBALE_TO_CHANGE_STATUS'));
         }
         $notificationIds = explode(',', $notificationIds);
@@ -144,4 +145,5 @@ class NotificationsController extends DashboardController
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         return $frm;
     }
+
 }
