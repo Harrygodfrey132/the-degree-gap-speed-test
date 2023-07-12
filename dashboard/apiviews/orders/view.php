@@ -4,7 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $techOrders = [Order::TYPE_LESSON, Order::TYPE_SUBSCR, Order::TYPE_GCLASS, Order::TYPE_PACKGE];
 $order['order_type_text'] = Order::getTypeArr($order['order_type']);
 $order['order_format_id'] = Order::formatOrderId($order['order_id']);
-$order['order_addedon'] = $myDate->convertToLocal(date('M d, Y', strtotime(MyDate::formatDate($order['order_addedon']))));
+$order['order_addedon'] = $myDate->convertToLocal(date('M d, Y H:i', strtotime(MyDate::formatDate($order['order_addedon']))));
 $order['order_status_text'] = Order::getStatusArr($order['order_status']);
 $order['order_payment_status'] = Order::getPaymentArr($order['order_payment_status']);
 $order['order_total_amount'] = MyUtility::formatMoney($order['order_total_amount']);
