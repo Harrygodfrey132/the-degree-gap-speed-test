@@ -11,7 +11,7 @@ if (empty($threads)) {
         if ($row['thread_read'] == AppConstant::NO) {
             $liClass = '';
         }
-?>
+        ?>
 
         <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?>">
             <div class="msg-list__left">
@@ -27,7 +27,7 @@ if (empty($threads)) {
             </div>
             <div class="msg-list__right">
                 <div class="msg-meta d-flex align-items-center">
-                    <date class="msg-date"><?php echo MyDate::formatDate($row['thread_updated'], 'Y-m-d'); ?></date>
+                    <date class="msg-date"><?php echo MyDate::showDate($row['thread_updated'], true); ?></date>
                     <h6><?php echo $title; ?></h6>
                 </div>
 
@@ -43,7 +43,7 @@ if (empty($threads)) {
             </div>
             <a href="javascript:void(0);" onclick="getThread(<?php echo $row['thread_id']; ?>, 1);" class="msg-list__action msg-list__action-js"></a>
         </div>
-<?php
+        <?php
     }
 }
 ?>

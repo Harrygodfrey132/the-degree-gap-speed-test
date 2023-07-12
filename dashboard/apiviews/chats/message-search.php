@@ -1,11 +1,13 @@
 <?php
+
 foreach ($records as $key => $record) {
-    if(isset($record['file_id'])){
-        $record['downloadAttachment'] =  MyUtility::makeUrl('Chats', 'downloadAttachment', [$record['msg_id']]);
+    if (isset($record['file_id'])) {
+        $record['downloadAttachment'] = MyUtility::makeUrl('Chats', 'downloadAttachment', [$record['msg_id']]);
         $fromMe = ($record['user_id'] == $siteUserId);
         $minutes = (time() - strtotime($record['msg_created'])) / 60;
         $record['canDeleteAttachment'] = ($fromMe && $minutes <= $deleteDuration);
     }
+    $record['msg_created'] = MyDate::showDate($record['msg_created'], true);
     $records[$key] = $record;
 }
 $messages = [];

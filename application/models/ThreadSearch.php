@@ -112,6 +112,7 @@ class ThreadSearch extends SearchBase
                 $record['thread_record_id'] = $record['grpcls_parent'] ?? $record['grpcls_id'];
             }
             $record['thread_type'] = $this->threadType;
+            $record['thread_updated'] = MyDate::convert($record['thread_updated']);
             $records[$key] = array_merge($record, $messages[$threadId] ?? [], $unreadCount[$threadId] ?? []);
         }
         return $records;
