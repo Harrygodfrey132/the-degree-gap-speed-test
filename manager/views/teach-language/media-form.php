@@ -10,19 +10,6 @@ $fld1 = $mediaFrm->getField('tlang_image');
 $fld1->addFieldTagAttribute('class', 'btn btn--primary btn--sm');
 $extensionLabel = Label::getLabel('LBL_ALLOWED_FILE_EXTS_{extension}');
 $demensionLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_ARE_WIDTH_{width}_&_HEIGHT_{height}');
-$preferredDimensionsStr = '<span class="uploadimage--info" >' . str_replace(['{width}', '{height}'], ['240px', '240px'], $demensionLabel) . '</span>';
-$preferredDimensionsStr .= '<span class="uploadimage--info" >' . str_replace('{extension}', $teachLangExt, $extensionLabel) . '</span>';
-$htmlAfterField = $preferredDimensionsStr;
-$htmlAfterField .= '<div id="flag-image-listing">';
-if (!empty($image)) {
-    $htmlAfterField .= '<div class="row g-4"><div class="col-md-4"><div class="logoWrap"><div class="logothumb"> <img src="' . MyUtility::makeUrl('image', 'show', [Afile::TYPE_TEACHING_LANGUAGES, $image['file_record_id'], Afile::SIZE_SMALL]) . '?' . time() . '" title="' . $image['file_name'] . '" alt="' . $image['file_name'] . '">';
-    if ($canEdit) {
-        $htmlAfterField .= '<a class="deleteLink white" href="javascript:void(0);" onclick="removeFile(' . $tLangId . ', ' . Afile::TYPE_TEACHING_LANGUAGES . ');" class="delete"><i class="ion-close-round"></i></a>';
-    }
-    $htmlAfterField .= '</div></div></div></div>';
-}
-$htmlAfterField .= '</div>';
-$fld1->htmlAfterField = $htmlAfterField;
 ?>
 
 <div class="card-head">
@@ -42,5 +29,39 @@ $fld1->htmlAfterField = $htmlAfterField;
     </nav>
 </div>
 <div class="form-edit-body">
-    <?php echo $mediaFrm->getFormHtml(); ?>
+    <?php echo $mediaFrm->getFormTag(); ?>
+    <div class="row">
+         <div class="col-md-6">
+            <div class="form-group">
+                <h6><?php $fld1->getCaption(); ?></h6>
+                <span class="form-text text-muted">
+                    <strong><?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?> : </strong> <?php echo str_replace(['{width}', '{height}'], ['240px', '240px'], $demensionLabel) ?><?php echo str_replace('{extension}', $teachLangExt, $extensionLabel)?></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                    <div class="uploaded--image">
+                    <?php  if (!empty($image)) {?>
+                        <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_TEACHING_LANGUAGES, $image['file_record_id'], Afile::SIZE_SMALL]) . '?' . time() . '" title="' . $image['file_name'] . '" alt="' . $image['file_name']; ?>">
+                    <?php }else{?>
+                         <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_TEACHING_LANGUAGES,0, Afile::SIZE_SMALL]) . '?' . time() . '" title="" alt=""'?>">
+                       <?php }?>
+                      <?php  if ($canEdit && !empty($image)) {?>
+                            <a class="deleteLink white" href="javascript:void(0);" onclick="removeFile('<?php echo $tLangId ?>', '<?php echo Afile::TYPE_TEACHING_LANGUAGES ?>');" class="delete"><i class="ion-close-round"></i></a>
+                      <?php } ?>
+                    </div>
+                <br>
+                    <?php echo $imageFile->getHtml(); ?>
+                    <?php echo $fld1->getHtml(); ?>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group">
+                <div class="separator separator-dashed my-5">
+
+                </div>
+            </div>
+        </div>
+        </div>
+    </form>
 </div>

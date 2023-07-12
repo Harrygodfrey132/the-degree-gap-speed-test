@@ -110,15 +110,17 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <?php $logoImg = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_FRONT_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time();
-                    if (!empty($mediaData[Afile::TYPE_FRONT_LOGO])) { ?>
-                        <?php $logoImg =  MyUtility::getLogo($lang_id); ?>
-                    <?php } ?>
+                    <?php $logoImg = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_FRONT_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
+
+                    <?php $logoImg =  MyUtility::getLogo($lang_id); ?>
                     <div class="uploaded--image">
                         <?php echo $logoImg; ?>
-                        <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FRONT_LOGO ?>', ' <?php echo$lang_id ?>', this);">
+                        <?php if (!empty($mediaData[Afile::TYPE_FRONT_LOGO])) { ?>
+                        <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FRONT_LOGO ?>', '<?php echo $lang_id ?>', this);">
                             <i class="ion-close-round"></i>
                         </a>
+                    <?php } ?>
+
                     </div>
                     </br>
                     <?php echo $fronLogo->getHtml(); ?>
@@ -140,14 +142,20 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <?php if (!empty($mediaData[Afile::TYPE_FAVICON])) { ?>
+
+                    <?php $img =  MyUtility::getFavicon($lang_id) . '?' . time(); ?>
                         <div class="uploaded--image">
-                            <img src=" <?php echo MyUtility::getFavicon($lang_id) . '?' . time(); ?>">
-                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FAVICON ?>', ' <?php echo $lang_id ?>', this);">
-                                <i class="ion-close-round"></i>
-                            </a>
-                        </div>
+                            <img src=" <?php echo $img; ?>">
+                            <?php if (!empty($mediaData[Afile::TYPE_FAVICON])) {
+
+                       ?>
+                       <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FAVICON ?>', '<?php echo $lang_id ?>', this);">
+                              <i class="ion-close-round"></i>
+                          </a>
                     <?php } ?>
+
+                        </div>
+
                     </br>
                     <?php echo $faviconFld->getHtml(); ?>
                 </div>
@@ -168,14 +176,16 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <?php if (!empty($mediaData[Afile::TYPE_BLOG_PAGE_IMAGE])) { ?>
+                    <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                         <div class="uploaded--image">
-                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
-                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_BLOG_PAGE_IMAGE ?>', ' <?php echo $lang_id ?>', this);">
+                            <img src=" <?php echo $img; ?>">
+                            <?php if (!empty($mediaData[Afile::TYPE_BLOG_PAGE_IMAGE])) {
+                                $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
+                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_BLOG_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);">
                                 <i class="ion-close-round"></i>
-                            </a>
+                                </a>
+                            <?php } ?>
                         </div>
-                    <?php } ?>
                     </br>
                     <?php echo $blogImg->getHtml(); ?>
                 </div>
@@ -196,14 +206,18 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <?php if (!empty($mediaData[Afile::TYPE_LESSON_PAGE_IMAGE])) { ?>
+                        <?php
+                             $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_LESSON_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time();
+                         ?>
                         <div class="uploaded--image">
-                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_LESSON_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
-                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_LESSON_PAGE_IMAGE ?>', ' <?php echo $lang_id ?>', this);">
-                                <i class="ion-close-round"></i>
-                            </a>
+                            <img src=" <?php echo $img; ?>">
+                            <?php if (!empty($mediaData[Afile::TYPE_LESSON_PAGE_IMAGE])) {
+                                 ?>
+                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_LESSON_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);">
+                                        <i class="ion-close-round"></i>
+                                    </a>
+                            <?php } ?>
                         </div>
-                    <?php } ?>
                     </br>
                     <?php echo $lessonImg->getHtml(); ?>
                 </div>
@@ -224,16 +238,14 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <?php if (!empty($mediaData[Afile::TYPE_APPLY_TO_TEACH_BANNER])) { ?>
+                        <?php $img = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time();  ?>
                         <div class="uploaded--image">
-                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
-                            <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_APPLY_TO_TEACH_BANNER ?>', ' <?php echo $lang_id ?>', this);">
-                                <i class="ion-close-round"></i>
-                            </a>
-                        </div>
-                    <?php } ?>
-                    <div class="uploaded--image">
-                            <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
+                            <img src=" <?php echo $img ?>">
+                            <?php if (!empty($mediaData[Afile::TYPE_APPLY_TO_TEACH_BANNER])) {?>
+                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_APPLY_TO_TEACH_BANNER ?>', '<?php echo $lang_id ?>', this);">
+                                        <i class="ion-close-round"></i>
+                                    </a>
+                            <?php }?>
                         </div>
                     </br>
                     <?php echo $applyToTeachImage->getHtml(); ?>
@@ -258,14 +270,16 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
-                        <?php if (!empty($mediaData[Afile::TYPE_CERTIFICATE_LOGO])) { ?>
+                            <?php $img = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                             <div class="uploaded--image">
                                 <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
-                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_CERTIFICATE_LOGO ?>', ' <?php echo $lang_id ?>', this);">
-                                    <i class="ion-close-round"></i>
-                                </a>
+                                <?php if (!empty($mediaData[Afile::TYPE_CERTIFICATE_LOGO])) {?>
+                                    <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_CERTIFICATE_LOGO ?>', '<?php echo $lang_id ?>', this);">
+                                            <i class="ion-close-round"></i>
+                                    </a>
+                                <?php } ?>
+
                             </div>
-                        <?php } ?>
                         </br>
                         <?php echo $certLogoFld->getHtml(); ?>
                     </div>

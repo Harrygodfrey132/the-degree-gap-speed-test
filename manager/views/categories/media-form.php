@@ -5,17 +5,8 @@ $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupMedia(this); return(false);');
 $categoryImageFld = $frm->getField('category_image');
-if ($canEdit) {
-    $categoryImageFld->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '100*100');
-} else {
+if (!$canEdit) {
     $categoryImageFld->setFieldTagAttribute('class', 'hide');
-}
-if (!empty($categoryImage)) {
-    $categoryImageFld->htmlAfterField .= '<div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CATEGORY_IMAGE, $categoryId, Afile::SIZE_MEDIUM]) . '?' . time() . '"> ';
-    if ($canEdit) {
-        $categoryImageFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_CATEGORY_IMAGE . ', ' . $categoryId . ' , this);" ><i class="ion-close-round"></i></a>';
-    }
-    $categoryImageFld->htmlAfterField .= '</div><br>';
 }
 ?>
 
@@ -45,5 +36,41 @@ if (!empty($categoryImage)) {
     </nav>
 </div>
 <div class="form-edit-body">
-    <?php echo $frm->getFormHtml(); ?>
+    <?php echo $frm->getFormTag(); ?>
+    <div class="row">
+         <div class="col-md-6">
+            <div class="form-group">
+                <h6><?php $categoryImageFld->getCaption(); ?></h6>
+                <span class="form-text text-muted">
+                    <strong><?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?> : </strong> <?php echo sprintf(Label::getLabel('LBL_Dimensions_%s'), '100*100') ?></span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                    <div class="uploaded--image">
+                    <?php  if (!empty($categoryImage)) {?>
+                        <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE,$categoryId, Afile::SIZE_SMALL]) . '?' . time(); ?>">
+                    <?php }else{?>
+                         <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE,0, Afile::SIZE_SMALL]) . '?' . time() . '" title="" alt=""'?>">
+                       <?php }?>
+                      <?php  if ($canEdit && !empty($categoryImage)) { ?>
+                            <a class="deleteLink white" href="javascript:void(0);" onclick="removeMedia('<?php echo Afile::TYPE_CATEGORY_IMAGE ?>','<?php echo $categoryId ?>',this);" class="delete"><i class="ion-close-round"></i></a>
+                      <?php } ?>
+                    </div>
+                <br>
+                    <?php
+                     echo $categoryImageFld->getHtml(); ?>
+                     <?php
+                     echo $frm->getFieldHtml('category_id'); ?>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-group">
+                <div class="separator separator-dashed my-5">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    </form>
 </div>
