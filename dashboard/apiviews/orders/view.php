@@ -160,13 +160,13 @@ if (!empty($opayment)) {
         ['title' => Label::getLabel('LBL_AMOUNT'), 'value' => MyUtility::formatMoney($opayment['ordpay_amount'])],
         ['title' => Label::getLabel('LBL_PAYMENT_METHOD'), 'value' => $payins[$opayment['ordpay_pmethod_id']] ?? 'NA'],
     ];
+    array_push($order['order_details'], [
+        'title' => Label::getLabel('LBL_PAYMENT_HISTORY'),
+        'layout_type' => 'payment',
+        'lists' => $orderPayments
+    ]);
 }
 
-array_push($order['order_details'], [
-    'title' => Label::getLabel('LBL_PAYMENT_HISTORY'),
-    'layout_type' => 'payment',
-    'lists' => $orderPayments
-]);
 unset($order['orderPayments']);
 $order['msg'] = Label::getLabel('API_ORDER_DETAILS');
 MyUtility::dieJsonSuccess($order);
