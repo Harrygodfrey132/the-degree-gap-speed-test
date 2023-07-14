@@ -372,7 +372,8 @@ class MyAppController extends FatController
             'disabled_modules' => [
                 'group_classes' => FatApp::getConfig('CONF_GROUP_CLASSES_DISABLED', FatUtility::VAR_INT, 0)
             ],
-            'labels' => MyUtility::makeFullUrl('cache', strtolower($this->siteLanguage['language_code']) . '.json')
+            'labels' => MyUtility::makeFullUrl('cache', strtolower($this->siteLanguage['language_code']) . '.json'),
+            'systemCurrencyCode' => MyUtility::getSystemCurrency()['currency_code'],
         ]);
     }
 
