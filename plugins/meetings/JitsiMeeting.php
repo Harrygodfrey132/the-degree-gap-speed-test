@@ -176,9 +176,4 @@ class JitsiMeeting extends AbstractMeeting
         
     }
 
-    public function eventSettlements(array $post)
-    {
-        return true;
-    }
-
 }

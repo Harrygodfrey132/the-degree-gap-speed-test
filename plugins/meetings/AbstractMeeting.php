@@ -65,9 +65,4 @@ abstract class AbstractMeeting extends FatModel
      * @return bool
      */
     abstract public function removeLicenses(): bool;
-
-    /**
-     * Event Settlements
-     */
-    abstract public function eventSettlements(array $post);
 }

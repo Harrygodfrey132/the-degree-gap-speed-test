@@ -51,8 +51,6 @@ class ZoomMeeting extends AbstractMeeting
                 empty($this->settings['oauth_account_id']) ||
                 empty($this->settings['oauth_client_id']) ||
                 empty($this->settings['oauth_client_secret']) ||
-                empty($this->settings['oauth_secret_token']) ||
-                empty($this->settings['oauth_verification_token']) ||
                 empty($this->settings['sdk_client_id']) ||
                 empty($this->settings['sdk_client_secret'])
         ) {
@@ -579,44 +577,6 @@ class ZoomMeeting extends AbstractMeeting
             return $result['access_token'];
         } catch (Exception $error) {
             return $error->getMessage();
-        }
-    }
-
-    public function eventSettlements(array $post)
-    {
-        $event = strtolower($post['event'] ?? '');
-        if ('endpoint.url_validation' == $event) {
-            $this->endpointUrlValidation($post);
-        }
-        if ('meeting.ended' != $event) {
-            $this->meetingEnded($post);
-        }
-    }
-
-    private function endpointUrlValidation(array $post)
-    {
-        $plainToken = $post['payload']['plainToken'] ?? '';
-        $encryptedToken = hash_hmac('sha256', $plainToken, $this->settings['oauth_secret_token']);
-        die(json_encode(['plainToken' => $plainToken, 'encryptedToken' => $encryptedToken]));
-    }
-
-    private function meetingEnded(array $post)
-    {
-        $uuid = $post['payload']['object']['uuid'] ?? '';
-        $srch = new SearchBase(Meeting::DB_TBL);
-        $srch->addDirectCondition('meet_details LIKE %' . $uuid . '%');
-        $meets = FatApp::getDb()->fetchAll($srch->getResultSet());
-        foreach ($meets as $meet) {
-            $recordId = FatUtility::int($meet['meet_record_id'] ?? 0);
-            $recordType = FatUtility::int($meet['meet_record_type'] ?? 0);
-            if (empty($recordId) || empty($recordType)) {
-                return true;
-            }
-            $meet = new Meeting($meet['meet_user_id'], User::TEACHER);
-            if (!$meet->initMeeting($meet['meet_metool_id'])) {
-                return true;
-            }
-            $meet->endMeeting($recordId, $recordType);
         }
     }
 
