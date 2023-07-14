@@ -3,6 +3,7 @@
 $seatsLabel = Label::getLabel('LBL_{n}_SEATS');
 $durationLabel = Label::getLabel('LBL_({n}_MINS)');
 $bookingGap = FatApp::getConfig('CONF_CLASS_BOOKING_GAP');
+$offerPriceLabel = Label::getLabel('LBL_{percentages}%_OFF_ON_{duration}_MINUTES_SESSION');
 $class = [
     'grpcls_id' => $class['grpcls_id'],
     'grpcls_type' => $class['grpcls_type'],
@@ -33,6 +34,7 @@ $class = [
     'grpcls_already_booked' => $class['grpcls_already_booked'],
     'bookBeforeTime' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
     'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingGap . ' minute')),
+    'offers' => ($class['class_offer'] > 0) ? str_replace(['{duration}', '{percentages}'], [$class['grpcls_duration'], $class['class_offer']], $offerPriceLabel) : '',
     'canBookClass' => $class['canBookClass'],
     'package_classes' => []
 ];
