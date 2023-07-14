@@ -35,6 +35,7 @@ $class = [
     'bookBeforeTime' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
     'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingGap . ' minute')),
     'offers' => ($class['class_offer'] > 0) ? str_replace(['{duration}', '{percentages}'], [$class['grpcls_duration'], $class['class_offer']], $offerPriceLabel) : '',
+    'userProfileLink' => MyUtility::makeFullUrl('Teachers', 'view', [$class['user_username']]),
     'canBookClass' => $class['canBookClass'],
     'package_classes' => []
 ];
