@@ -26,7 +26,7 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('CourseLanguages', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -35,7 +35,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('CourseLanguages', 'setup'), fcom.frmData(frm), function (res) {
             search(false);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.cLangId, langId, false);
@@ -46,7 +46,7 @@ $(document).ready(function () {
     }
     langForm = function (cLangId, langId, process = true) {
         fcom.ajax(fcom.makeUrl('CourseLanguages', 'langForm', [cLangId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         }, {process: process});
     };
     langSetup = function (frm) {
@@ -55,7 +55,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('CourseLanguages', 'langSetup'), fcom.frmData(frm), function (res) {
             search(false);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.cLangId, langId, false);

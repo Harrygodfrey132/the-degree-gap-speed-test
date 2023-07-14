@@ -36,7 +36,7 @@ $(document).ready(function () {
     };
     edit = function (themeId, action) {
         fcom.ajax(fcom.makeUrl('Themes', 'edit'), {themeId: themeId, action: action}, function (res) {
-            $.facebox(res);
+            $.yocoachmodal(res);
             jscolor.installByClassName('jscolor');
         });
     };

@@ -40,7 +40,7 @@ $(document).ready(function () {
     };
     viewLesson = function (ordlesId) {
         fcom.ajax(fcom.makeUrl('Lessons', 'view'), {ordlesId: ordlesId}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     clearSearch = function () {

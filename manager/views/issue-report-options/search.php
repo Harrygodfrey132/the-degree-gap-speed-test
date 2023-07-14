@@ -12,7 +12,7 @@ if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
 
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered table-dragable', 'id' => 'IssueReportOptions']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'IssueReportOptions']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -26,6 +26,7 @@ foreach ($arrListing as $sn => $row) {
     $tr->setAttribute("id", $row['tissueopt_id']);
     foreach ($arrFlds as $key => $val) {
         $td = $tr->appendElement('td');
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         switch ($key) {
             case 'dragdrop':
                 if ($row['tissueopt_active'] == AppConstant::ACTIVE) {
@@ -59,21 +60,38 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions centered"]);
+                $data = [
+                    'siteLangId' => $siteLangId,
+                    'recordId' => $row['tissueopt_id']
+                ];
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_EDIT'), "onclick" => "form(" . $row['tissueopt_id'] . ")"
-                            ], Label::getLabel('LBL_EDIT'), true);
-                    $innerLiDelete = $innerUl->appendElement("li");
-                    $innerLiDelete->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_DELETE'), "onclick" => "deleteRecord(" . $row['tissueopt_id'] . ")"
-                            ], Label::getLabel('LBL_DELETE'), true);
+                    $data['editButton'] = [
+                        'href' => 'javascript:void(0)',
+                        'onclick' => 'form(' . $row['tissueopt_id'] . ')',
+                        'title' => Label::getLabel('LBL_EDIT', $siteLangId),
+                        'label' => ' <svg class="svg" width="18" height="18">
+                                                <use
+                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>'
+                    ];
+                    $data['otherButtons'] = [
+                        [
+                            'attr' => [
+                                'href' => 'javascript:void(0)',
+                                'onclick' => 'deleteRecord(' . $row['tissueopt_id'] . ')',
+                                'title' => Label::getLabel('LBL_DELETE', $siteLangId),
+                            ],
+                            'label' => '<svg class="svg" width="18" height="18">
+                                                <use
+                                                    xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#delete">
+                                                </use>
+                                         </svg>'
+                        ]
+                    ];
                 }
+                $actionItems = $this->includeTemplate('_partial/listing-action-buttons.php', $data, false,true);
+                $td->appendElement('plaintext', $tdAttr, $actionItems, true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key] ?? Label::getLabel('LBL_NA'), true);
@@ -87,11 +105,11 @@ if (count($arrListing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#IssueReportOptions').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('IssueReportOptions', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('IssueReportOptions', 'updateOrder'), order, function(res) {
                     search(document.frmIssueReoprtOptions);
                 });
             },

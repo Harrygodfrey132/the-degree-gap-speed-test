@@ -9,24 +9,33 @@ function css() {
             .pipe(sass())
             .pipe(autoprefixer())
             .pipe(dest('application/views/css'))
-            .pipe(dest('dashboard/views/css'));
+                .pipe(dest('dashboard/views/css'));
+        
     var frontend = src('scss/frontend*.scss')
             .pipe(sass())
             .pipe(autoprefixer())
-            .pipe(dest('application/views/css'));
+                .pipe(dest('application/views/css'));
+        
     var dashboard = src('scss/dashboard*.scss')
             .pipe(sass())
             .pipe(autoprefixer())
-            .pipe(dest('dashboard/views/css'));
+                .pipe(dest('dashboard/views/css'));
+        
+   var manager = src('scss/manager*.scss')
+            .pipe(sass())
+            .pipe(autoprefixer())
+                .pipe(dest('manager/views/common-css'));
+        
     var course = src('scss/course-personal*.scss')
             .pipe(sass())
             .pipe(autoprefixer())
-            .pipe(dest('dashboard/views/css'));
+                .pipe(dest('dashboard/views/css'));
+        
     var forum = src('scss/forum*.scss')
             .pipe(sass())
             .pipe(autoprefixer())
             .pipe(dest('application/views/css'));
-    return (common, frontend, dashboard, course, forum);
+    return (common, frontend, dashboard, manager, course, forum);
 }
 
 function watchFiles() {

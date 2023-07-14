@@ -23,13 +23,13 @@ $(document).ready(function () {
 
     view = function (reportId) {
         fcom.ajax(fcom.makeUrl('ForumReportedQuestions', 'view', [reportId]), '', function (t) {
-            $.facebox(t, 'faceboxSmall');
+            $.yocoachmodal(t);
         });
     };
 
     actionForm = function (reportId) {
         fcom.ajax(fcom.makeUrl('ForumReportedQuestions', 'actionForm', [reportId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
         });
     };
 

@@ -9,7 +9,7 @@ $flds = array(
     'rescheduledCount' => Label::getLabel('LBL_RESCHEDULED'),
     'cancelledCount' => Label::getLabel('LBL_CANCELLED')
 );
-$tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table-responsive table--hovered'));
+$tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table--hovered'));
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($flds as $val) {
     $e = $th->appendElement('th', array(), $val);

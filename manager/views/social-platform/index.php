@@ -1,19 +1,15 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class='page'>
-    <div class='fixed_container'>
-        <div class="row">
-            <div class="space">
-                <div class="page__title">
-                    <div class="row">
-                        <div class="col--first">
-                            <span class="page__icon"><i class="ion-android-star"></i></span>
-                            <h5><?php echo Label::getLabel('LBL_Manage_Social_Platforms'); ?> </h5>
-                            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
-                        </div>
-                    </div>
+<main class="main">
+    <div class="container">
+        <div class="breadcrumb-wrap">
+            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+        </div>
+        <div class="card">
+            <div id="listing" class="table-responsive">
+                <div class="table-processing loaderJs">
+                    <div class="spinner spinner--sm spinner--brand"></div>
                 </div>
-                <section class="section" id="listing">  <?php echo Label::getLabel('LBL_Processing....'); ?> 	</section>
-            </div>		
+            </div>
         </div>
     </div>
-</div>
+</main>

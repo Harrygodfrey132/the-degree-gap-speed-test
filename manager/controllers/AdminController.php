@@ -46,10 +46,42 @@ class AdminController extends FatController
         if (!FatUtility::isAjaxCall()) {
             $this->set('jsVariables', $this->getJsVariables($siteLanguages));
         }
+        if (!FatUtility::isAjaxCall() && $this->_actionName == 'index') {
+            $this->setPageHelpText($this->getControllerName(true));
+        }
         if ($this->layoutDirection == 'rtl') {
             $this->_template->addCss('css/style--arabic.css');
         }
     }
+
+    public function getControllerName($pagekey = false)
+    {
+        if (false === $pagekey) {
+            return str_replace('Controller', '', $this->_controllerName);
+        }
+        $arr = explode('-', FatUtility::camel2dashed($this->_controllerName));
+        array_pop($arr);
+        return implode('-', $arr);
+    }
+
+      /**
+     * Set Page title and Help text etc.
+     */
+    protected function setPageHelpText($pageKey)
+    {
+        $pageData = PageLangData::getAttributesByKey($pageKey, $this->siteLangId);
+        $this->set('pageText',
+            [
+                'pageTitle' => $pageData['plang_title'] ?? static::getControllerName(true),
+                'plangId' => $pageData['plang_id'] ?? '',
+                'pageSummary' => $pageData['plang_summary'] ?? '',
+                'pageWarringMsg' => $pageData['plang_warring_msg'] ?? '',
+                'pageRecommendations' => $pageData['plang_recommendations'] ?? '',
+                'pageHelpingText' => $pageData['plang_helping_text'] ?? '',
+            ]
+        ); 
+    }
+
 
     /**
      * Set Logged Admin

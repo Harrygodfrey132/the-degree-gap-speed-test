@@ -8,7 +8,7 @@ $arr_flds = [
     'etpl_status' => Label::getLabel('LBL_Status'),
 ];
 $arr_flds['action'] = Label::getLabel('LBL_Action');
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -41,19 +41,14 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green'], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
+                $action = new Action($row['etpl_code']);
                 if ($canEdit) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "editEtplLangForm('" . $row['etpl_code'] . "' , " . $langId . ")"], Label::getLabel('LBL_Edit'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'editEtplLangForm("' . $row['etpl_code'] . '",' . $langId . ')');
                 }
                 if ($row['etpl_code'] != 'emails_header_footer_layout') {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => MyUtility::makeUrl('EmailTemplates', 'preview', [$row['etpl_code'], $row['etpl_lang_id']]), 'target' => '_blank', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Preview')], Label::getLabel('LBL_Preview'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_Preview'), 'javascript:void(0)', 'preview', MyUtility::makeUrl('EmailTemplates', 'preview', [$row['etpl_code'], $row['etpl_lang_id']]),'_blank');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

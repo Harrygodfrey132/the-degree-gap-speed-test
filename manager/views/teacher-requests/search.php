@@ -11,7 +11,7 @@ $arrFlds = [
     'status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -21,6 +21,7 @@ foreach ($arrListing as $sn => $row) {
     $srNo++;
     $tr = $tbl->appendElement('tr');
     foreach ($arrFlds as $key => $val) {
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'listserial':
@@ -36,19 +37,15 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], TeacherRequest::getStatuses($row['tereq_status']), true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW'), "onclick" => "view(" . $row['tereq_id'] . ");"], Label::getLabel('LBL_VIEW'), true);
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_QUALIFICATIONS'), "onclick" => "searchQualifications(" . $row['tereq_user_id'] . ");"], Label::getLabel('LBL_QUALIFICATIONS'), true);
-                if ($canEdit && empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_CHANGE_STATUS'), "onclick" => "changeStatusForm(" . $row['tereq_id'] . ");"], Label::getLabel('LBL_CHANGE_STATUS'), true);
+                if ($canEdit) {
+                    $action = new Action($row['tereq_id']);
+                    $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['tereq_id'] . ')');
+                    $action->addOtherBtn(Label::getLabel('LBL_QUALIFICATIONS'),  'searchQualifications(' . $row['tereq_user_id'] . ')', 'qualifications');
+                    if (empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
+                        $action->addOtherBtn(Label::getLabel('LBL_CHANGE_STATUS'),  'changeStatusForm(' . $row['tereq_id'] . ')', 'change_status');
+                    }
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 /* ] */
                 break;
             case 'tereq_date':

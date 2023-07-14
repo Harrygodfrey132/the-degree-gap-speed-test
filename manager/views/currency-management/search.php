@@ -12,7 +12,7 @@ if (!$canEdit) {
 } else {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive', 'id' => 'currencyList']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'currencyList']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -24,6 +24,7 @@ foreach ($arr_listing as $sn => $row) {
     $tr->setAttribute("id", $row['currency_id']);
     foreach ($arr_flds as $key => $val) {
         $td = $tr->appendElement('td');
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         switch ($key) {
             case 'dragdrop':
                 if ($row['currency_active'] == AppConstant::ACTIVE) {
@@ -73,15 +74,11 @@ foreach ($arr_listing as $sn => $row) {
 
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                $action = new Action($row['currency_id']);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "editCurrencyForm(" . $row['currency_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'editCurrencyForm(' . $row['currency_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);
@@ -95,11 +92,11 @@ if (count($arr_listing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#currencyList').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('CurrencyManagement', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('CurrencyManagement', 'updateOrder'), order, function(res) {
                     searchCurrency(document.frmCurrencySearch);
                 });
             },

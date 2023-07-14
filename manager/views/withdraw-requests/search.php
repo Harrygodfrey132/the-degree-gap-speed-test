@@ -13,7 +13,7 @@ $arrFlds = [
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -77,17 +77,12 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $statusArr[$row['withdrawal_status']], true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
                 if ($canEdit && empty($row['user_deleted']) && $row['withdrawal_status'] == WithdrawRequest::STATUS_PENDING) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_APPROVE'), "onclick" => "updateStatus(" . $row['withdrawal_id'] . "," . WithdrawRequest::STATUS_COMPLETED . " , '" . Label::getLabel('LBL_APPROVE') . "')"], Label::getLabel('LBL_APPROVE'), true);
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DECLINE'), "onclick" => "updateStatus(" . $row['withdrawal_id'] . "," . WithdrawRequest::STATUS_DECLINED . " ,'" . Label::getLabel('LBL_DECLINE') . "')"], Label::getLabel('LBL_DECLINE'), true);
+                    $action = new Action($row['withdrawal_id']);
+                    $action->addOtherBtn(Label::getLabel('LBL_APPROVE'),  'updateStatus(' . $row['withdrawal_id'] . ',"'. WithdrawRequest::STATUS_COMPLETED .'","'.Label::getLabel('LBL_APPROVE').'")', 'approve');
+                    $action->addOtherBtn(Label::getLabel('LBL_DECLINE'),  'updateStatus(' . $row['withdrawal_id'] . ',"'. WithdrawRequest::STATUS_DECLINED .'","'.Label::getLabel('LBL_DECLINE').'")', 'decline');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

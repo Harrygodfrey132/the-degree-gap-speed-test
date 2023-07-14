@@ -10,7 +10,7 @@ $arr_flds = [
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -23,10 +23,11 @@ foreach ($arr_listing as $sn => $row) {
     $tr = $tbl->appendElement('tr');
     $tr->setAttribute("id", $row['testimonial_id']);
     if ($row['testimonial_active'] != AppConstant::ACTIVE) {
-        /* $tr->setAttribute ("class","fat-inactive"); */
+        /* $tr->setAttribute ("class","is"); */
     }
     foreach ($arr_flds as $key => $val) {
         $td = $tr->appendElement('td');
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         switch ($key) {
             case 'listserial':
                 $td->appendElement('plaintext', [], $sr_no);
@@ -53,22 +54,12 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions centered"]);
+                $action = new Action($row['testimonial_id']);
                 if ($canEdit) {
-                    //$li = $ul->appendElement("li");
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_Edit'), "onclick" => "editTestimonialFormNew(" . $row['testimonial_id'] . ")"], Label::getLabel('LBL_Edit'),
-                            true);
-                    $innerLiDelete = $innerUl->appendElement("li");
-                    $innerLiDelete->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green',
-                        'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord(" . $row['testimonial_id'] . ")"], Label::getLabel('LBL_Delete'),
-                            true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'form(' . $row['testimonial_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['testimonial_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

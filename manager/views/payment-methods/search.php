@@ -12,7 +12,7 @@ if (!$canEdit) {
 } else {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive', 'id' => 'paymentMethod']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'paymentMethod']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -63,21 +63,16 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                $action = new Action($row['pmethod_id']);
                 if ($canEdit && (!is_null($row['pmethod_settings']) || !is_null($row['pmethod_fees']))) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
                     if (!is_null($row['pmethod_settings'])) {
-                        $innerLi = $innerUl->appendElement('li');
-                        $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Settings'), "onclick" => "settingForm('" . $row['pmethod_id'] . "')"], Label::getLabel('LBL_Settings'), true);
+                        $action->addOtherBtn(Label::getLabel('LBL_Settings'),'settingForm("' . $row['pmethod_id'] . '")','view','javascript:void(0)');
                     }
                     if (!is_null($row['pmethod_fees']) && $row['pmethod_type'] == PaymentMethod::TYPE_PAYOUT) {
-                        $innerLi = $innerUl->appendElement('li');
-                        $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Settings'), "onclick" => "txnfeeForm('" . $row['pmethod_id'] . "')"], Label::getLabel('LBL_TXN_FEE'), true);
+                        $action->addOtherBtn(Label::getLabel('LBL_TXN_FEE'),'txnfeeForm("' . $row['pmethod_id'] . '")','fee','javascript:void(0)');
                     }
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);
@@ -91,11 +86,11 @@ if (count($arr_listing) == 0) {
 echo $tbl->getHtml();
 ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#paymentMethod').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('PaymentMethods', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('PaymentMethods', 'updateOrder'), order, function(res) {
                     searchGateway(document.frmGatewaySearch);
                 });
             },

@@ -14,7 +14,7 @@ $columnArr = [
     'admtxn_comment' => Label::getLabel('LBL_DESCRIPTION'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $tr = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($columnArr as $key => $value) {
     $th = $tr->appendElement('th', ['title' => $tooltips[$key] ?? ''], $value);
@@ -45,7 +45,7 @@ foreach ($records as $row) {
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['admtxn_record_id'] . " , " . $row['admtxn_record_type'] . ")"], '<i class="ion-eye icon"></i>', true);
+                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['admtxn_record_id'] . " , " . $row['admtxn_record_type'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

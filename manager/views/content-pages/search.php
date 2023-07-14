@@ -9,7 +9,7 @@ $arr_flds = [
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -28,18 +28,12 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $row[$key] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'action':
+                $action = new Action($row['cpage_id']);
                 if ($canEdit) {
-                    $ul = $td->appendElement("ul", ["class" => "actions"]);
-                    $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement("li");
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "addFormNew(" . $row['cpage_id'] . ")"], Label::getLabel('LBL_Edit'), true);
-                    $innerLiDelete = $innerUl->appendElement("li");
-                    $innerLiDelete->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord(" . $row['cpage_id'] . ")"], Label::getLabel('LBL_Delete'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_Edit'), 'addFormNew(' . $row['cpage_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'deleteRecord(' . $row['cpage_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

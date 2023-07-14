@@ -18,7 +18,7 @@ $arrFlds['tlang_active'] = Label::getLabel('LBL_STATUS');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered table-dragable', 'id' => 'teachingLangages']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'teachingLangages']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -32,6 +32,7 @@ foreach ($arrListing as $sn => $row) {
     $tr->setAttribute("id", $row['tlang_id']);
     foreach ($arrFlds as $key => $val) {
         $td = $tr->appendElement('td');
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         switch ($key) {
             case 'dragdrop':
                 if ($row['tlang_active'] == AppConstant::ACTIVE) {
@@ -69,33 +70,12 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions centered"]);
+               $action = new Action($row['tlang_id']);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement(
-                        'a',
-                        [
-                            'href' => 'javascript:void(0)', 'class' => 'button small green',
-                            'title' => Label::getLabel('LBL_EDIT'), "onclick" => "form(" . $row['tlang_id'] . ")"
-                        ],
-                        Label::getLabel('LBL_EDIT'),
-                        true
-                    );
-                    $innerLiDelete = $innerUl->appendElement("li");
-                    $innerLiDelete->appendElement(
-                        'a',
-                        [
-                            'href' => 'javascript:void(0)', 'class' => 'button small green',
-                            'title' => Label::getLabel('LBL_DELETE'), "onclick" => "deleteRecord(" . $row['tlang_id'] . ")"
-                        ],
-                        Label::getLabel('LBL_DELETE'),
-                        true
-                    );
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'form(' . $row['tlang_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['tlang_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

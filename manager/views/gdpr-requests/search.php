@@ -13,7 +13,7 @@ $arr_flds = [
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $th->appendElement('th', [], $val);
@@ -43,11 +43,11 @@ foreach ($gdprRequests as $sn => $row) {
                 $td->appendElement('plaintext', [], GdprRequest::getStatusArr($row[$key]), true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions"]);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li");
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "view(" . $row['gdpreq_id'] . ")"], '<i class="ion-eye icon"></i>', true);
+                    $action = new Action($row['gdpreq_id']);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'view(' . $row['gdpreq_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

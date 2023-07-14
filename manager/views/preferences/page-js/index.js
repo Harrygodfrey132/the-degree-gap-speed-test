@@ -16,7 +16,7 @@ $(document).ready(function () {
     };
     preferenceForm = function (id, type) {
         fcom.ajax(fcom.makeUrl('Preferences', 'form', [id, type]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -25,7 +25,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Preferences', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.preferenceId, langId);
@@ -36,7 +36,7 @@ $(document).ready(function () {
     }
     langForm = function (preferenceId, langId) {
         fcom.ajax(fcom.makeUrl('Preferences', 'langForm', [preferenceId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     langSetup = function (frm) {
@@ -45,7 +45,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Preferences', 'langSetup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.preferenceId, langId);

@@ -31,7 +31,7 @@ $(document).ready(function () {
         }
 
         fcom.ajax(fcom.makeUrl('ForumTagRequests', 'statusChangeForm', [id]), {}, function (response) {
-            $.facebox(response, 'facebox-small');
+            $.yocoachmodal(response);
         });
     }
 

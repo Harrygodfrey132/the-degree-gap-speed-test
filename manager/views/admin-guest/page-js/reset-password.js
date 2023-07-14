@@ -59,7 +59,7 @@
         });
     }
     // Add a class of "floatLabel" to the input field
-    floatLabel(".web_form input[type='text'], .web_form input[type='password'], .web_form input[type='email'], .web_form select, .web_form textarea, .web_form input[type='file']");
+    floatLabel(".form input[type='text'], .form input[type='password'], .form input[type='email'], .form select, .form textarea, .form input[type='file']");
     /* wave ripple effect */
     var parent, ink, d, x, y;
     $(".themebtn, .leftmenu > li > a, .actions > li > a, .leftlinks > li > a,.profilecover .profileinfo,.pagination li a, .circlebutton").click(function (e) {

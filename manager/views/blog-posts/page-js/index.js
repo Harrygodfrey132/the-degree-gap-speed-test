@@ -63,7 +63,7 @@ $(document).delegate('.language-js', 'change', function () {
         });
     };
     langSetup = function () {
-        var frm = $('#facebox form')[0];
+        var frm = $('.modal form')[0];
         $(frm).validation({errordisplay: 3});
         if ($(frm).validate() == false) {
             return;
@@ -108,7 +108,7 @@ $(document).delegate('.language-js', 'change', function () {
         fcom.resetEditorInstance();
         fcom.ajax(fcom.makeUrl('BlogPosts', 'imagesForm', [post_id]), '', function (t) {
             images(post_id);
-            $.facebox(t);
+            $.yocoachmodal(t);
         });
     };
     images = function (post_id, lang_id) {

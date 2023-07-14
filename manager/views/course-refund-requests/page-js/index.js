@@ -42,7 +42,7 @@ $(document).ready(function () {
     };
     view = function (reqId) {
         fcom.ajax(fcom.makeUrl('CourseRefundRequests', 'view', [reqId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
         });
     };
     updateStatus = function (frm) {
@@ -63,7 +63,7 @@ $(document).ready(function () {
     };
     changeStatusForm = function (reqId) {
         fcom.ajax(fcom.makeUrl('CourseRefundRequests', 'form', [reqId]), '', function (response) {
-            $.facebox(response, 'faceboxWidth');
+            $.yocoachmodal(response);
             showHideCommentBox();
         });
     };

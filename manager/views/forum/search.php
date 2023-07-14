@@ -9,7 +9,7 @@ $arrFlds['fque_added_on'] = Label::getLabel('LBL_Added_On');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered table-dragable', 'id' => 'teachingLangages']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'teachingLangages']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -41,43 +41,15 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('div', [], $row['user_name'], true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions centered"]);
                 if ($canEdit) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiView = $innerUl->appendElement('li');
-                    $innerLiView->appendElement(
-                            'a',
-                            [
-                                'href' => 'javascript:void(0)', 'class' => 'button small green', "onclick" => "view(" . $row['fque_id'] . ")", 'title' => Label::getLabel('LBL_View')
-                            ],
-                            Label::getLabel('LBL_View'),
-                            true
-                    );
+                    $action = new Action($row['fque_id']);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'view(' . $row['fque_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['fque_id'] . ')');
                     if (0 < $row['fstat_comments'] || 1 == $row['fque_comments_allowed']) {
-                        $innerLiView->appendElement(
-                                'a',
-                                [
-                                    'href' => 'javascript:void(0)', 'class' => 'button small green', "onclick" => "viewComments(" . $row['fque_id'] . ")", 'title' => Label::getLabel('LBL_View_Comments')
-                                ],
-                                Label::getLabel('LBL_View_Comments'),
-                                true
-                        );
+                        $action->addOtherBtn(Label::getLabel('LBL_View_Comments'),  'viewComments(' . $row['fque_id'] . ')', 'comments');
                     }
-                    $innerLiDelete = $innerUl->appendElement("li");
-                    $innerLiDelete->appendElement(
-                            'a',
-                            [
-                                'href' => 'javascript:void(0)', 'class' => 'button small green',
-                                'title' => Label::getLabel('LBL_DELETE'), "onclick" => "
-                            deleteRecord(" . $row['fque_id'] . ")"
-                            ],
-                            Label::getLabel('LBL__DELETE'),
-                            true
-                    );
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

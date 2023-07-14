@@ -1,25 +1,20 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('class', 'web_form form_horizontal');
+$frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupLabels(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $fld = $frm->getField('key');
 $fld->setFieldTagAttribute('disabled', 'disabled');
 ?>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_Manage_Labels'); ?></h4>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title">
+            <?php echo Label::getLabel('LBL_Manage_Labels'); ?>
+        </h3>
     </div>
-    <div class="sectionbody space">
-        <div class="row">	
-            <div class="col-sm-12">
-                <div class=" sectionbody space">
-                    <div class="border-box border-box--space">
-                        <?php echo $frm->getFormHtml(); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+</div>
+<div class="form-edit-body">
+    <?php echo $frm->getFormHtml(); ?>
+</div>

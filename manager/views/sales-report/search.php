@@ -15,7 +15,7 @@ $columnArr = [
     'slstat_credit_discount' => Label::getLabel('LBL_REWARDS'),
     'slstat_net_sales' => Label::getLabel('LBL_NET_SALES'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $tr = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($columnArr as $key => $value) {
     $th = $tr->appendElement('th', ['title' => $tooltips[$key] ?? ''], $value);

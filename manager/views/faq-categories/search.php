@@ -11,7 +11,7 @@ $arr_flds['faqcat_active'] = Label::getLabel('LBL_Status');
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive', 'id' => 'faqcat']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table', 'id' => 'faqcat']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $key => $val) {
     $e = $th->appendElement('th', [], $val);
@@ -57,26 +57,18 @@ foreach ($arr_listing as $sn => $row) {
                 }
                 $statusAct = ($canEdit === true) ? 'toggleStatus(event,this,' . AppConstant::YES . ')' : 'toggleStatus(event,this,' . AppConstant::NO . ')';
                 $statusClass = ($canEdit === false) ? 'disabled' : '';
-                $str = '<label class="statustab -txt-uppercase">
+                $str = '<label class="statustab text-uppercase">
                      <input ' . $active . ' type="checkbox" id="switch' . $row['faqcat_id'] . '" value="' . $row['faqcat_id'] . '" onclick="' . $statusAct . '" class="switch-labels"/>
                     <i class="switch-handles ' . $statusClass . '"></i></label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $innerLiEdit = $innerUl->appendElement('li');
+                $action = new Action($row['faqcat_id']);
                 if ($canEdit) {
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "addFaqCatForm(" . $row['faqcat_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'addFaqCatForm(' . $row['faqcat_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'deleteRecord(' . $row['faqcat_id'] . ')');
                 }
-                if ($canEdit) {
-                    $innerLiDelete = $innerUl->appendElement('li');
-                    $innerLiDelete->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteRecord(" . $row['faqcat_id'] . ")"], Label::getLabel('LBL_Delete'), true);
-                }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);
@@ -88,7 +80,7 @@ if (count($arr_listing) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_No_Records_Found'));
 }
 $frm = new Form('frmFaqCatListing', ['id' => 'frmFaqCatListing']);
-$frm->setFormTagAttribute('class', 'web_form last_td_nowrap');
+$frm->setFormTagAttribute('class', 'form last_td_nowrap');
 $frm->setFormTagAttribute('onsubmit', 'formAction(this, reloadList ); return(false);');
 $frm->setFormTagAttribute('action', MyUtility::makeUrl('FaqCategories', 'toggleBulkStatuses'));
 $frm->addHiddenField('', 'status');
@@ -99,11 +91,11 @@ echo $tbl->getHtml();
 </form>
 <?php echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPaging']); ?>
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('#faqcat').tableDnD({
-            onDrop: function (table, row) {
+            onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('FaqCategories', 'updateOrder'), order, function (res) {
+                fcom.ajax(fcom.makeUrl('FaqCategories', 'updateOrder'), order, function(res) {
                     searchFaqCategories(document.frmSearch);
                 });
             },
