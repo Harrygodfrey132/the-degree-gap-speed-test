@@ -72,6 +72,7 @@ class MessageSearch extends SearchBase
         $attachments = static::getAttachments($msgIds);
         $userColors = static::getUserColors($userIds, $this->threadId);
         foreach ($records as $key => $record) {
+            $record['msg_created_utc'] = $record['msg_created'];
             $record['msg_created'] = MyDate::convert($record['msg_created']);
             $record['user_name'] = $userNames[$record['user_id']];
             $record['user_color'] = $userColors[$record['user_id']];
