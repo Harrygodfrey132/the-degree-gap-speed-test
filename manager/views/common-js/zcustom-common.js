@@ -363,6 +363,12 @@ $(document).ready(function () {
     });
 
     $(".navLinkJs.active:not(.noCollapseJs)").closest('ul').addClass('show').siblings('.menuLinkJs').addClass('active').removeClass('collapsed');
+
+    $('.tabs-nav-js li a').click(function () {
+        $('.tabs-nav-js li a').removeClass('active');
+        $(this).addClass('active');
+    });
+
 });
 
 

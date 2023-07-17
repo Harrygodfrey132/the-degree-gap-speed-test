@@ -10,7 +10,7 @@
         <div class="grid-layout">
             <div class="grid-layout-left">
                 <div class="card card-sticky">
-                    <nav class="tab tab-vertical">
+                    <nav class="tab tab-vertical tabs-nav-js">
                         <ul>
                             <?php
                             $itr = 0;
