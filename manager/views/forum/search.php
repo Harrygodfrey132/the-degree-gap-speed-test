@@ -43,10 +43,10 @@ foreach ($arrListing as $sn => $row) {
             case 'action':
                 if ($canEdit) {
                     $action = new Action($row['fque_id']);
-                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'view(' . $row['fque_id'] . ')');
+                    $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['fque_id'] . ')');
                     $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['fque_id'] . ')');
                     if (0 < $row['fstat_comments'] || 1 == $row['fque_comments_allowed']) {
-                        $action->addOtherBtn(Label::getLabel('LBL_View_Comments'),  'viewComments(' . $row['fque_id'] . ')', 'comments');
+                        $action->addOtherBtn(Label::getLabel('LBL_View_Comments'),  'viewComments(' . $row['fque_id'] . ')', 'comment');
                     }
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);

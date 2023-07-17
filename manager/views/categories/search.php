@@ -99,21 +99,13 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Action')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-
-                $ul = $td->appendElement("ul", ["class" => "actions"]);
-                if ($canEdit) {
                     $langId = !empty($row['catelang_lang_id']) ? $row['catelang_lang_id'] : 0;
-                    $actionLi = $innerUl->appendElement("li");
-                    $actionLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "categoryForm(" . $row['cate_id'] . ", '" . $langId . "')"], Label::getLabel('LBL_EDIT'), true);
-
-                    $actionLi = $innerUl->appendElement("li");
-                    $actionLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_DELETE'), "onclick" => "remove('" . $row['cate_id'] . "')"], Label::getLabel('LBL_DELETE'), true);
-                }
+                    $action = new Action($row['cate_id']);
+                    if ($canEdit) {
+                        $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'categoryForm(' . $row['cate_id'] . ', "' . $langId . '")');
+                        $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'remove("' . $row['cate_id'] . '")');
+                    }
+                    $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], CommonHelper::renderHtml($row[$key] ?? '-'));

@@ -44,9 +44,9 @@ foreach ($rows as $row) {
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]));
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions"]);
-                $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => MyUtility::makeUrl('Exports', 'download', [$row['export_id']]), 'class' => 'button small green', 'title' => Label::getLabel('LBL_Download')], '<i class="ion-save icon">D</i>', true);
+                $action = new Action($row['export_id']);
+                $action->addOtherBtn(Label::getLabel('LBL_Download'),  'javascript::void();', 'icon-download', MyUtility::makeUrl('Exports', 'download', [$row['export_id']]));
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

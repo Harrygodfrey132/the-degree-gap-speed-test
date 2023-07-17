@@ -29,7 +29,7 @@ class Action
 
     public  function addRemoveBtn(string $title, string $onclick): void
     {
-        $this->addBtn(self::REMOVE, $title, $onclick, 'delete', 'javascript:void(0);', 'javascript:void(0);');
+        $this->addBtn(self::REMOVE, $title, $onclick, 'delete', 'javascript:void(0);');
     }
 
     public  function addOtherBtn(string $title, string $onclick, string $icon, string $href = 'javascript:void(0);', string $target = null): void

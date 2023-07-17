@@ -34,19 +34,12 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], MyDate::formatDate($row['corere_created']));
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_ACTION')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW'), "onclick" => "view(" . $row['corere_id'] . ");"], Label::getLabel('LBL_VIEW'), true);
-
+                $action = new Action($row['corere_id']);
+                $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['corere_id'] . ')');
                 if ($canEdit && $row['corere_status'] == Course::REFUND_PENDING) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_CHANGE_STATUS'), "onclick" => "changeStatusForm(" . $row['corere_id'] . ");"], Label::getLabel('LBL_CHANGE_STATUS'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_CHANGE_STATUS'), 'changeStatusForm("' . $row['corere_id'] . '")', 'edit', 'javascript:void(0)');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], CommonHelper::renderHtml($row[$key] ?? '-'));

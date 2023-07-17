@@ -38,7 +38,6 @@ foreach ($arrListing as $sn => $row) {
                 $action = new Action($row['comm_id']);
                 if ($canEdit) {
                     $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'commissionForm(' . $row['comm_id'] . ')');
-                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'delete(' . $row['comm_id'] . ')');
                 }
                 $action->addOtherBtn(Label::getLabel('LBL_HISTORY'), 'viewHistory(' . $row['user_id'] . ')','history','javascript:void(0)');
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);

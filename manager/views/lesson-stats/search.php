@@ -36,12 +36,12 @@ foreach ($logs as $sn => $row) {
                 break;
             case 'rescheduledCount':
                 $action = 'viewLogs(' . intval($row['user_id']) . ',' . SessionLog::LESSON_RESCHEDULED_LOG . ',1)';
-                $label = ' <a href = "javascript:void(0);" onclick = ' . $action . '>' . Label::getLabel('LBL_SESSIONS') . '</a>';
+                $label = ' <a class="link-dotted link-text" href = "javascript:void(0);" onclick = ' . $action . '>' . Label::getLabel('LBL_SESSIONS') . '</a>';
                 $td->appendElement('plaintext', array(), intval($row[$key]) > 0 ? ($row[$key] . $label) : $row[$key], true);
                 break;
             case 'cancelledCount':
                 $action = 'viewLogs(' . intval($row['user_id']) . ',' . SessionLog::LESSON_CANCELLED_LOG . ',1)';
-                $label = ' <a href = "javascript:void(0);" onclick = ' . $action . '>' . Label::getLabel('LBL_SESSIONS') . '</a>';
+                $label = ' <a class="link-dotted link-text" href = "javascript:void(0);" onclick = ' . $action . '>' . Label::getLabel('LBL_SESSIONS') . '</a>';
                 $td->appendElement('plaintext', array(), intval($row[$key]) > 0 ? ($row[$key] . $label) : $row[$key], true);
                 break;
             default:

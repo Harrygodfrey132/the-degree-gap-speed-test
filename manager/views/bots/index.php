@@ -8,13 +8,7 @@ if (!$canEdit) {
     $frm->removeField($submitBtn);
 }
 ?>
-<?php if ($canEdit) { ?>
-    <div class='page-alert'>
-        <div class="alert alert--info">
-            <span><?php echo stripslashes(Label::getLabel('NOTE_Robots_File_Modification')); ?></span>
-        </div>
-    </div>
-<?php } ?>
+
 <main class="main">
     <div class="container">
         <div class="breadcrumb-wrap">
