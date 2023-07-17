@@ -1,11 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<?php if ($canEdit) { ?>
-    <div class='page-alert'>
-        <div class="alert alert--info">
-            <span><?php echo Label::getLabel('LBL_SPOKEN_LANGUAGE_UPDATE_NOTICE'); ?></span>
-        </div>
-    </div>
-<?php } ?>
+
 <main class="main">
     <div class="container">
         <div class="breadcrumb-wrap">
