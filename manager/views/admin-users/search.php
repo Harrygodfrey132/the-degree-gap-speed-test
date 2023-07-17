@@ -33,10 +33,10 @@ foreach ($arr_listing as $sn => $row) {
                 $action = new Action($row['admin_id']);
                 if ($canEdit) {
                     $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'editForm(' . $row['admin_id'] . ')');
-                    $action->addOtherBtn(Label::getLabel('LBL_CHANGE_PASSWORD'), 'changePasswordForm(' . $row['admin_id'] . ')', 'change-password');
+                    $action->addOtherBtn(Label::getLabel('LBL_CHANGE_PASSWORD'), 'changePasswordForm(' . $row['admin_id'] . ')', 'password');
                 }
                 if ($row['admin_id'] > 1 && $row['admin_id'] != $adminLoggedInId && $canViewAdminPermissions) {
-                    $action->addOtherBtn(Label::getLabel('LBL_Admin_Permissions'), 'javascript:void(0)', 'permisssions', MyUtility::makeUrl('AdminUsers', 'permissions', [$row['admin_id']]));
+                    $action->addOtherBtn(Label::getLabel('LBL_Admin_Permissions'), 'javascript:void(0)', 'user-permission', MyUtility::makeUrl('AdminUsers', 'permissions', [$row['admin_id']]));
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;

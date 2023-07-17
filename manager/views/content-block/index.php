@@ -11,7 +11,7 @@ $key = key($blockTypes);
         <div class="card">
             <div class="card-head py-0">
                 <nav class="tab tab-inline">
-                    <ul class="blocksTabJs">
+                    <ul>
                         <?php $count = 1; ?>
                         <?php if (!empty($blockTypes)) { ?>
                             <?php foreach ($blockTypes as $type => $label) { ?>

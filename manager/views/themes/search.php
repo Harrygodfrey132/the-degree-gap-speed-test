@@ -12,7 +12,7 @@ $arr_flds = array(
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table--hoevered'));
+$tbl = new HtmlElement('table', array('width' => '100%', 'class' => 'table table--hovered'));
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', array(), $val);
@@ -53,9 +53,9 @@ foreach ($arr_listing as $sn => $row) {
                     }
                     $action->addOtherBtn(Label::getLabel('LBL_Clone'),  'edit(' . $row['theme_id'] . ',"clone")', 'clone');
                     $url = MyUtility::makeUrl('Themes', 'preview', array($row['theme_id']));
-                    $action->addOtherBtn(Label::getLabel('LBL_Preview'), 'javascript:void(0)', 'view',$url,'_blank');
+                    $action->addOtherBtn(Label::getLabel('LBL_Preview'), 'javascript:void(0)', 'view', $url, '_blank');
                     if ($activeThemeId != $row['theme_id']) {
-                        $action->addOtherBtn(Label::getLabel('LBL_Click_To_Activate'), 'activate(' . $row['theme_id'] . ')', 'activate');
+                        $action->addOtherBtn(Label::getLabel('LBL_Click_To_Activate'), 'activate(' . $row['theme_id'] . ')', 'active');
                     }
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
