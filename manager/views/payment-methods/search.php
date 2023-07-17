@@ -66,7 +66,7 @@ foreach ($arr_listing as $sn => $row) {
                 $action = new Action($row['pmethod_id']);
                 if ($canEdit && (!is_null($row['pmethod_settings']) || !is_null($row['pmethod_fees']))) {
                     if (!is_null($row['pmethod_settings'])) {
-                        $action->addOtherBtn(Label::getLabel('LBL_Settings'),'settingForm("' . $row['pmethod_id'] . '")','view','javascript:void(0)');
+                        $action->addOtherBtn(Label::getLabel('LBL_Settings'),'settingForm("' . $row['pmethod_id'] . '")','edit','javascript:void(0)');
                     }
                     if (!is_null($row['pmethod_fees']) && $row['pmethod_type'] == PaymentMethod::TYPE_PAYOUT) {
                         $action->addOtherBtn(Label::getLabel('LBL_TXN_FEE'),'txnfeeForm("' . $row['pmethod_id'] . '")','fee','javascript:void(0)');

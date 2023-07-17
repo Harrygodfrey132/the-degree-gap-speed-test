@@ -349,15 +349,13 @@ $(document).on("click", ".sidebarOpenerBtnJs", function () {
 /* Active Sidebar Link. */
 $(document).ready(function () {
     var uri = window.location.pathname.replace(/^\/|\/$/g, "");
-
     $(".sidebarMenuJs .navLinkJs").each(function () {
         var attr = $(this).attr("href");
         var href = '';
         if (typeof attr !== 'undefined' && attr !== false) {
             var href = attr.replace(/^\/|\/$/g, "");
         }
-
-        if (uri == href) {
+        if (uri.includes(href)) {
             markNavActive($(this));
         }
     });
