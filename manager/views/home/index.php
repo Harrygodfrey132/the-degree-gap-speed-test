@@ -3,57 +3,99 @@
 <!--main panel start here-->
 <?php $durationType = MyDate::getDurationTypesArr(); ?>
 <?php $isCourseEnabled = Course::isEnabled(); ?>
-<?php $class = ($isCourseEnabled) ? 'col-xl-3 col-md-6' : 'col-xl-3 col-md-6' ?>
-<main class="main">
+<?php $class = ($isCourseEnabled) ? '' : '' ?>
+<main class="main is-dashboard">
     <div class="container container-fluid">
-        <div class="row">
-            <div class="<?php echo $class; ?>">
-                <div class="stats">
-                    <span class="stats__icon">
-                        <img src="<?php echo CONF_WEBROOT_URL ?>images/reve-1.svg" alt="">
-                    </span>
-                    <div class="stats__content">
-                        <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_LESSONS_REVENUE'); ?></h6>
-                        <h3 class="counter" data-currency="1"><?php echo MyUtility::formatMoney($stats['ALL_LESSONS_REVENUE'] ?? 0); ?></h3>
-                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo MyUtility::formatMoney($stats['TM_LESSONS_REVENUE'] ?? 0); ?></strong></p>
-                        <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('Lessons'); ?>" class="stats__link"></a>
-                        <?php } ?>
+        <div class="grid-layout">
+            <div class="grid-layout__item">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="<?php echo $class; ?>">
+                            <div class="stats stats-bg-1">
+                                <span class="stats__icon">
+                                    <img src="<?php echo CONF_WEBROOT_URL ?>images/lesson-revenue.svg" alt="">
+                                </span>
+                                <div class="stats__content">
+                                    <h6><?php echo Label::getLabel('LBL_LESSONS_REVENUE'); ?></h6>
+                                    <h3 class="counter" data-currency="1"><?php echo MyUtility::formatMoney($stats['ALL_LESSONS_REVENUE'] ?? 0); ?></h3>
+                                    <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo MyUtility::formatMoney($stats['TM_LESSONS_REVENUE'] ?? 0); ?></strong></p>
+                                    <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
+                                        <a href="<?php echo MyUtility::makeUrl('Lessons'); ?>" class="stats__link"></a>
+                                    <?php } ?>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="<?php echo $class; ?>">
+                            <div class="card">
+                                <div class="card-head">
+                                    <div class="card-head-label">
+                                        <h2 class="card-head-caption">Lessons Overview</h2>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="stats__row">
+                                        <h6><?php echo Label::getLabel('LBL_TOTAL_LESSONS'); ?></h6>
+                                        <h3 class="counter" data-currency="0"><?php echo $stats['ALL_LESSONS_TOTAL'] ?? 0; ?></h3>
+                                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_LESSONS_TOTAL'] ?? 0; ?></strong></p>
+                                        <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
+                                            <a href="<?php echo MyUtility::makeUrl('Lessons') . '?order_payment_status=' . Order::ISPAID; ?>" class="stats__link"></a>
+                                        <?php } ?>
+                                    </div>
+                                    <div class="stats__row">
+                                        <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_COMPLETED_LESSONS'); ?></h6>
+                                        <h3 class="counter" data-currency="0"><?php echo $stats['ALL_COMPLETED_LESSONS'] ?? 0; ?></h3>
+                                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_COMPLETED_LESSONS'] ?? 0; ?></strong></p>
+                                        <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
+                                            <a href="<?php echo MyUtility::makeUrl('Lessons') . '?order_payment_status=' . Order::ISPAID . '&ordles_status=' . Lesson::COMPLETED; ?>" class="stats__link"></a>
+                                        <?php } ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="<?php echo $class; ?>">
+                            <div class="stats stats-bg-2">
+                                <span class="stats__icon">
+                                    <img src="<?php echo CONF_WEBROOT_URL ?>images/class-revenue.svg" alt="">
+                                </span>
+                                <div class="stats__content">
+                                    <h6><?php echo Label::getLabel('LBL_CLASSES_REVENUE'); ?></h6>
+                                    <h3 class="counter" data-currency="1"><?php echo MyUtility::formatMoney($stats['ALL_CLASSES_REVENUE'] ?? 0); ?></h3>
+                                    <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo MyUtility::formatMoney($stats['TM_CLASSES_REVENUE'] ?? 0); ?></strong></p>
+                                    <?php if ($objPrivilege->canViewClassesOrders(true)) { ?>
+                                        <a href="<?php echo MyUtility::makeUrl('Classes'); ?>" class="stats__link"></a>
+                                    <?php } ?>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="<?php echo $class; ?>">
-                <div class="stats">
-                    <span class="stats__icon">
-                        <img src="<?php echo CONF_WEBROOT_URL ?>images/reve-2.svg" alt="">
-                    </span>
-                    <div class="stats__content">
-                        <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_CLASSES_REVENUE'); ?></h6>
-                        <h3 class="counter" data-currency="1"><?php echo MyUtility::formatMoney($stats['ALL_CLASSES_REVENUE'] ?? 0); ?></h3>
-                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo MyUtility::formatMoney($stats['TM_CLASSES_REVENUE'] ?? 0); ?></strong></p>
-                        <?php if ($objPrivilege->canViewClassesOrders(true)) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('Classes'); ?>" class="stats__link"></a>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
-            <?php if ($isCourseEnabled) { ?>
-                <div class="col-xl-3 col-md-6">
-                    <div class="stats">
+            <div class="grid-layout__item">
+                <?php if ($isCourseEnabled) { ?>
+                    <div class="stats  stats-bg-3">
                         <span class="stats__icon">
-                            <img src="<?php echo CONF_WEBROOT_URL ?>images/reve-2.svg" alt="">
+                            <img src="<?php echo CONF_WEBROOT_URL ?>images/courses-revenue.svg" alt="">
                         </span>
                         <div class="stats__content">
-                            <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_COURSES_REVENUE'); ?></h6>
+                            <h6><?php echo Label::getLabel('LBL_COURSES_REVENUE'); ?></h6>
                             <h3 class="counter" data-currency="1"><?php echo MyUtility::formatMoney($stats['ALL_COURSES_REVENUE'] ?? 0); ?></h3>
-                            <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo MyUtility::formatMoney($stats['TM_COURSES_REVENUE'] ?? 0); ?></strong></p>
+                            <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo MyUtility::formatMoney($stats['TM_COURSES_REVENUE'] ?? 0); ?></strong></p>
                             <?php if ($objPrivilege->canViewCourses(true)) { ?>
                                 <a href="<?php echo MyUtility::makeUrl('CourseOrders'); ?>" class="stats__link"></a>
                             <?php } ?>
                         </div>
                     </div>
-                </div>
-            <?php } ?>
+                <?php } ?>
+            </div>
+            <div class="grid-layout__item"></div>
+            <div class="grid-layout__item"></div>
+        </div>
+
+        <div class="row">
+
             <div class="<?php echo $class; ?>">
                 <div class="stats">
                     <span class="stats__icon">
@@ -71,21 +113,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="<?php echo $class; ?>">
-                <div class="stats">
-                    <span class="stats__icon">
-                        <img src="<?php echo CONF_WEBROOT_URL ?>images/total-lessons.svg" alt="">
-                    </span>
-                    <div class="stats__content">
-                        <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_TOTAL_LESSONS'); ?></h6>
-                        <h3 class="counter" data-currency="0"><?php echo $stats['ALL_LESSONS_TOTAL'] ?? 0; ?></h3>
-                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_LESSONS_TOTAL'] ?? 0; ?></strong></p>
-                        <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('Lessons') . '?order_payment_status=' . Order::ISPAID; ?>" class="stats__link"></a>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
+
             <div class="<?php echo $class; ?>">
                 <div class="stats">
                     <span class="stats__icon">
@@ -118,21 +146,7 @@
                     </div>
                 </div>
             <?php } ?>
-            <div class="<?php echo $class; ?>">
-                <div class="stats">
-                    <span class="stats__icon">
-                        <img src="<?php echo CONF_WEBROOT_URL ?>images/completed-lessons.svg" alt="">
-                    </span>
-                    <div class="stats__content">
-                        <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_COMPLETED_LESSONS'); ?></h6>
-                        <h3 class="counter" data-currency="0"><?php echo $stats['ALL_COMPLETED_LESSONS'] ?? 0; ?></h3>
-                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_COMPLETED_LESSONS'] ?? 0; ?></strong></p>
-                        <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('Lessons') . '?order_payment_status=' . Order::ISPAID . '&ordles_status=' . Lesson::COMPLETED; ?>" class="stats__link"></a>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
+
         </div>
         <div class="row">
             <div class="<?php echo $class; ?>">
@@ -233,7 +247,7 @@
         <div class="card">
             <div class="card-head">
                 <div class="card-head-label">
-                    <h3 class="card-head-title"><?php echo Label::getLabel('LBL_STATISTICS'); ?></h3>
+                    <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_STATISTICS'); ?></h3>
                 </div>
             </div>
             <div class="card-body">
@@ -264,37 +278,99 @@
             </div>
         </div>
         <div class="row">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-head-label">
+                            <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_ANALYTICS_EVENT_MEASUREMENTS'); ?></h3>
+                        </div>
+                        <div class="card-head-toolbar">
+                            <div class="dropdown">
+                                <button type="button" class="btn btn-gray btn-icon dropdown-toggle dropdownBtnJs" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> All </button>
+                                <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                    <ul>
+                                        <?php
+                                        foreach ($durationType as $key => $value) {
+                                            $datetime = MyDate::getStartEndDate($key);
+                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                        ?>
+                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                        <?php } ?>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="scrollbar scrollbar-js analytics-event-measurements"></div>
+                        <div class="analytic-event-chart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-head-label">
+                            <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUITIONS'); ?></h3>
+                        </div>
+                        <div class="card-head-toolbar">
+                            <div class="dropdown">
+                                <button type="button" class="btn btn-gray btn-icon dropdown-toggle dropdownBtnJs" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> All </button>
+                                <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                    <ul>
+                                        <?php
+                                        foreach ($durationType as $key => $value) {
+                                            $datetime = MyDate::getStartEndDate($key);
+                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                        ?>
+                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                        <?php } ?>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="scrollbar scrollbar-js analytics-traffic--acquitions"></div>
+                        <div class="analytic-traffic-chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
             <?php $class = ($isCourseEnabled) ? 'col-xl-4 col-lg-6' : 'col-xl-4 col-lg-6' ?>
             <div class="<?php echo $class; ?>">
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_TOP_CLASS_LANGUAGES') . ' (<span class="languageDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h3>
+                            <h2 class="card-head-caption"><?php echo Label::getLabel('LBL_TOP_CLASS_LANGUAGES') . ' (<span class="languageDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h2>
                         </div>
                         <div class="card-head-toolbar">
-                            <ul class="actions">
-                                <li class="droplink">
-                                    <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                    <div class="dropwrap">
-                                        <ul class="linksvertical">
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
-                                                <li><a href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
-                                    </div>
-                                </li>
-                            </ul>
+                            <div class="dropdown">
+                                <button type="button" class="btn btn-gray btn-icon dropdown-toggle dropdownBtnJs" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> All </button>
+                                <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                    <ul>
+                                        <?php
+                                        foreach ($durationType as $key => $value) {
+                                            $datetime = MyDate::getStartEndDate($key);
+                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                        ?>
+                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                        <?php } ?>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="card-body">
-                        <div class="scrollbar scrollbar-js">
-                            <ul class="list list--vertical theme--txtcolor theme--hovercolor topClassLanguage"></ul>
+                    <div class="card-table">
+                        <div class="scrollbar">
+                            <ul class="list list--table topClassLanguage"></ul>
                         </div>
                     </div>
                 </div>
@@ -303,32 +379,30 @@
                 <div class="card">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_TOP_LESSON_LANGUAGES') . ' (<span class="languageDurationType-js2">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h3>
+                            <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_TOP_LESSON_LANGUAGES') . ' (<span class="languageDurationType-js2">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h3>
                         </div>
                         <div class="card-head-toolbar">
-                            <ul class="actions">
-                                <li class="droplink">
-                                    <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                    <div class="dropwrap">
-                                        <ul class="linksvertical">
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
-                                                <li><a href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
-                                    </div>
-                                </li>
-                            </ul>
+                            <div class="dropdown">
+                                <button type="button" class="btn btn-gray btn-icon dropdown-toggle dropdownBtnJs" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> All </button>
+                                <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                    <ul>
+                                        <?php
+                                        foreach ($durationType as $key => $value) {
+                                            $datetime = MyDate::getStartEndDate($key);
+                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                        ?>
+                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                        <?php } ?>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="card-body">
-                        <div class="scrollbar scrollbar-js">
-                            <ul class="list list--vertical theme--txtcolor theme--hovercolor topLessonLanguage"></ul>
+                    <div class="card-table">
+                        <div class="scrollbar">
+                            <ul class="list list--table topLessonLanguage"></ul>
                         </div>
                     </div>
                 </div>
@@ -338,108 +412,37 @@
                     <div class="card card-height">
                         <div class="card-head">
                             <div class="card-head-label">
-                                <h3 class="card-head-title"><?php echo Label::getLabel('LBL_TOP_COURSE_CATEGORIES') . ' (<span class="crsCatgDurationType-js2">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h3>
+                                <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_TOP_COURSE_CATEGORIES') . ' (<span class="crsCatgDurationType-js2">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h3>
                             </div>
                             <div class="card-head-toolbar">
-                                <ul class="actions">
-                                    <li class="droplink">
-                                        <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                        <div class="dropwrap">
-                                            <ul class="linksvertical">
-                                                <?php
-                                                foreach ($durationType as $key => $value) {
-                                                    $datetime = MyDate::getStartEndDate($key);
-                                                    $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                    $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                    $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                                ?>
-                                                    <li><a href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                                <?php } ?>
-                                            </ul>
-                                        </div>
-                                    </li>
-                                </ul>
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-gray btn-icon dropdown-toggle dropdownBtnJs" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> All </button>
+                                    <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                        <ul>
+                                            <?php
+                                            foreach ($durationType as $key => $value) {
+                                                $datetime = MyDate::getStartEndDate($key);
+                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                            ?>
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="card-body">
-                            <div class="scrollbar scrollbar-js">
-                                <ul class="list list--vertical theme--txtcolor theme--hovercolor topCourseCategories"></ul>
+                        <div class="card-table">
+                            <div class="scrollbar">
+                                <ul class="list list--table topCourseCategories"></ul>
                             </div>
                         </div>
                     </div>
                 </div>
             <?php } ?>
         </div>
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="card">
-                    <div class="card-head">
-                        <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ANALYTICS_EVENT_MEASUREMENTS'); ?></h3>
-                        </div>
-                        <div class="card-head-toolbar">
-                            <ul class="actions">
-                                <li class="droplink">
-                                    <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                    <div class="dropwrap">
-                                        <ul class="linksvertical">
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
-                                                <li><a href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="scrollbar scrollbar-js analytics-event-measurements">
-                        </div>
-                        <div class="analytic-event-chart"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="card">
-                    <div class="card-head">
-                        <div class="card-head-label">
-                            <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUITIONS'); ?></h3>
-                        </div>
-                        <div class="card-head-toolbar">
-                            <ul class="actions">
-                                <li class="droplink">
-                                    <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                    <div class="dropwrap">
-                                        <ul class="linksvertical">
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
-                                                <li><a href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="scrollbar scrollbar-js analytics-traffic--acquitions">
-                        </div>
-                        <div class="analytic-traffic-chart"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+
     </div>
 </main>
 <script>
