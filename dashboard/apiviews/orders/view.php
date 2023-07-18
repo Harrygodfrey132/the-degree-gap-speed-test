@@ -4,7 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $techOrders = [Order::TYPE_LESSON, Order::TYPE_SUBSCR, Order::TYPE_GCLASS, Order::TYPE_PACKGE];
 $order['order_type_text'] = Order::getTypeArr($order['order_type']);
 $order['order_format_id'] = Order::formatOrderId($order['order_id']);
-$order['order_addedon'] = $myDate->convertToLocal(date('M d, Y H:i', strtotime(MyDate::formatDate($order['order_addedon']))));
+$order['order_addedon'] = MyDate::showDate($order['order_addedon'], true);
 $order['order_status_text'] = Order::getStatusArr($order['order_status']);
 $order['order_payment_status'] = Order::getPaymentArr($order['order_payment_status']);
 $order['order_total_amount'] = MyUtility::formatMoney($order['order_total_amount']);
@@ -17,15 +17,15 @@ foreach ($subOrders as $subOrder) {
         array_push($items, [
             'title' => str_replace('{id}', $subOrder['ordles_id'], Label::getLabel('LBL_LESSON_ID-{id}')),
             'status' => Lesson::getStatuses($subOrder['ordles_status']),
-            'start_time' => ($subOrder['ordles_status'] == Lesson::SCHEDULED) ? $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($subOrder['ordles_lesson_starttime'])))) : MyDate::formatDate($subOrder['ordles_lesson_starttime']),
-            'end_time' => ($subOrder['ordles_status'] == Lesson::SCHEDULED) ? $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($subOrder['ordles_lesson_endtime'])))) : MyDate::formatDate($subOrder['ordles_lesson_endtime']),
+            'start_time' => MyDate::showDate($subOrder['ordles_lesson_starttime'], true),
+            'end_time' => MyDate::showDate($subOrder['ordles_lesson_endtime'], true),
         ]);
     } else if (in_array($order['order_type'], [Order::TYPE_GCLASS, Order::TYPE_PACKGE])) {
         array_push($items, [
             'title' => str_replace('{id}', $subOrder['ordcls_id'], Label::getLabel('LBL_CLASS_ID_-{id}')),
             'status' => OrderClass::getStatuses($subOrder['ordcls_status']),
-            'start_time' => $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($subOrder['grpcls_start_datetime'])))),
-            'end_time' => $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($subOrder['grpcls_end_datetime'])))),
+            'start_time' => MyDate::showDate($subOrder['grpcls_start_datetime'], true),
+            'end_time' => MyDate::showDate($subOrder['grpcls_end_datetime'], true),
         ]);
     }
 }
@@ -158,7 +158,7 @@ if (!empty($opayment)) {
         ['title' => Label::getLabel('LBL_DATETIME'), 'value' => $opayment['ordpay_datetime']],
         ['title' => Label::getLabel('LBL_TXN_ID'), 'value' => $opayment['ordpay_txn_id']],
         ['title' => Label::getLabel('LBL_AMOUNT'), 'value' => MyUtility::formatMoney($opayment['ordpay_amount'])],
-        ['title' => Label::getLabel('LBL_PAYMENT_METHOD'), 'value' => $payins[$opayment['ordpay_pmethod_id']] ?? 'NA'],
+        ['title' => Label::getLabel('LBL_PAYMENT_METHOD'), 'value' => $pmethods[$opayment['ordpay_pmethod_id']] ?? 'NA'],
     ];
     array_push($order['order_details'], [
         'title' => Label::getLabel('LBL_PAYMENT_HISTORY'),
