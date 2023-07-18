@@ -55,7 +55,7 @@ function getMessageCount() {
             return;
         }
         $('.message-badge').removeAttr("data-count");
-    }, { process: false });
+    }, {process: false});
 }
 
 function getThread(id, page) {
@@ -95,16 +95,15 @@ function sendThreadMessage(frm) {
     fcom.process();
     var formData = new FormData(frm);
     fcom.ajaxMultipart(fcom.makeUrl('Chats', 'messageSetup'), formData, function (data) {
-        // return false;
         messageThreadPage = 1;
         getThread(data.threadId);
         threadListing(document.frmThreadSearch);
-    }, { fOutMode: 'json' });
+    }, {fOutMode: 'json'});
     return false;
 }
 
 function selectFile(obj) {
-    if(!obj.files[0]){
+    if (!obj.files[0]) {
         return false;
     }
     $('#message').attr('data-fatreq', '{"required":false,"lengthrange":[0,1000]}');
@@ -128,7 +127,7 @@ function deleteAttachment(msgId) {
     fcom.updateWithAjax(fcom.makeUrl('Chats', 'removeAttachment'), formData, function (res) {
         var msgDiv = $('#msgRow' + msgId);
         msgDiv.find('.chat-attachment').remove();
-        if (msgDiv.find('.chat__message').text().trim() < 1) {
+        if ((msgDiv.find('.chat-text').text()).length < 1) {
             msgDiv.remove();
         }
         return;

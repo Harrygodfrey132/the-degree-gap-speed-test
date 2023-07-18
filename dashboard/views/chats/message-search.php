@@ -28,7 +28,6 @@ if ($page == 1) {
                     <div class="msg-list align-items-center">
                         <div class="msg-list__left">
                             <div class="avtar avtar--xsmall avtar--round avtar--group">
-
                                 <?php
                                 if ($type == Thread::PRIVATE) {
                                     echo '<img src="' . $threadImage . '" alt="' . $threadName . '" />';
@@ -69,7 +68,6 @@ if ($page == 1) {
                     continue;
                 }
                 ?>
-
                 <div class="chat <?php echo (!$fromMe) ? 'chat--incoming' : 'chat--outgoing'; ?>" id="msgRow<?php echo $row['msg_id'] ?>">
                     <?php if (!$fromMe) { ?>
                         <div class="chat__media">
@@ -80,13 +78,11 @@ if ($page == 1) {
                     <?php } ?>
                     <div class="chat__content">
                         <div class="chat__message">
-
                             <span style="color:<?php echo $row['user_color'] ?> !important" class="chat__user color-<?php echo ($fromMe) ? 'black' : 'primary' ?> bold-600 margin-bottom-2 d-block"><?php echo $row['user_name']; ?></span>
-
-                            <?php
-                            if (isset($row['file_id'])) {
-                                echo nl2br($row['msg_text']);
-                                ?>
+                            <?php if (!empty($row['msg_text'])) { ?>
+                                <div class="chat-text"><?php echo nl2br($row['msg_text']); ?></div>
+                            <?php } ?>
+                            <?php if (isset($row['file_id'])) { ?>
                                 <div class="chat-attachment">
                                     <div class="chat-attachment__item">
                                         <div class="chat-attachment__media">
@@ -114,29 +110,19 @@ if ($page == 1) {
                                                     <svg class="icon icon--close icon--small" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                                     <path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z"></path>
                                                     </svg>
-                                                </a><?php
-                                            }
-                                            ?>
+                                                </a>
+                                            <?php } ?>
                                         </div>
                                     </div>
-                                </div><?php
-                            } else {
-                                echo nl2br($row['msg_text']);
-                            }
-                            ?>
-
-
+                                </div>
+                            <?php } ?>
                             <div class="chat__meta font-xsmall color-light margin-top-4">
-
                                 <time class="chat__time"><?php echo date('Y-m-d H:i', $msgDateUnix); ?></time>
                             </div>
-
                         </div>
-
                     </div>
                 </div>
-            <?php } ?>
-            <?php if ($page == 1) { ?>
+            <?php } if ($page == 1) { ?>
             </div>
         </div>
         <div class="chat-room__footer">
