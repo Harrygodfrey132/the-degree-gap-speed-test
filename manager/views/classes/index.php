@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $srchFrm->setFormTagAttribute('onsubmit', 'searchClass(this); return(false);');
-$srchFrm->setFormTagAttribute('id', 'frmClassSearch');
+$srchFrm->setFormTagAttribute('id', 'srchForm');
 $srchFrm->setFormTagAttribute('class', 'form');
 $srchFrm->developerTags['colClassPrefix'] = 'col-md-';
 $srchFrm->developerTags['fld_default_col'] = 3;
