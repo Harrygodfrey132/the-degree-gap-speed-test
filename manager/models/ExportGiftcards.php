@@ -40,7 +40,7 @@ class ExportGiftcards extends Export
                 'ordgift_status' => Giftcard::getStatuses($row['ordgift_status']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',
-                'order_addedon' => MyDate::formatDate($row['order_addedon']),
+                'order_addedon' => MyDate::convert($row['order_addedon'])
             ]);
             $count++;
         }
