@@ -39,6 +39,7 @@ class ChatsController extends DashboardController
             return new DateTime($b['thread_updated']) <=> new DateTime($a['thread_updated']);
         });
         $this->set('threads', $threads);
+        $this->set('threadId', $post['thread_id']);
         $this->_template->render(false, false);
     }
 
@@ -232,6 +233,7 @@ class ChatsController extends DashboardController
     private function getThreadSearchForm(): Form
     {
         $frm = new Form('frmThreadSearch');
+        $frm->addHiddenField('', 'thread_id');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
         $options = [1 => Label::getLabel('LBL_READ'), 0 => Label::getLabel('LBL_UNREAD')];
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', $options);

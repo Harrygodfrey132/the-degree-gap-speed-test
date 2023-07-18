@@ -12,8 +12,7 @@ if (empty($threads)) {
             $liClass = '';
         }
         ?>
-
-        <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?>">
+        <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?> <?php echo ($threadId == $row['thread_id']) ? 'is-active' : '' ?>">
             <div class="msg-list__left">
                 <div class="avtar avtar--xsmall avtar--round avtar--group">
                     <?php
@@ -30,7 +29,6 @@ if (empty($threads)) {
                     <date class="msg-date"><?php echo MyDate::showDate($row['thread_updated'], true); ?></date>
                     <h6><?php echo $title; ?></h6>
                 </div>
-
                 <div class="msg-meta d-flex align-items-center justify-content-between">
                     <?php if (isset($row['msg_text'])) { ?>
                         <p><?php echo CommonHelper::truncateCharacters($row['msg_text'], 280); ?></p>
@@ -39,7 +37,6 @@ if (empty($threads)) {
                         <span class="msg-count"><?php echo $unread_count; ?></span>
                     <?php } ?>
                 </div>
-
             </div>
             <a href="javascript:void(0);" onclick="getThread(<?php echo $row['thread_id']; ?>, 1);" class="msg-list__action msg-list__action-js"></a>
         </div>

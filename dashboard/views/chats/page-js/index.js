@@ -81,7 +81,6 @@ function getThread(id, page) {
             $('.chat-list').prepend(res);
         }
         getMessageCount();
-        threadListing(document.frmThreadSearch);
     });
     $('html').addClass('show-message-details');
 }
@@ -92,11 +91,13 @@ function sendThreadMessage(frm) {
             return;
         }
     }
+    threadId = frm.thread_id.value
     fcom.process();
     var formData = new FormData(frm);
     fcom.ajaxMultipart(fcom.makeUrl('Chats', 'messageSetup'), formData, function (data) {
         messageThreadPage = 1;
-        getThread(data.threadId);
+        getThread(threadId);
+        document.frmThreadSearch.thread_id.value = threadId;
         threadListing(document.frmThreadSearch);
     }, {fOutMode: 'json'});
     return false;
