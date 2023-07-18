@@ -11,8 +11,8 @@ $arr_flds = [
     'order_reward_value' => Label::getLabel('LBL_REWARDS'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-    'order_status' => Label::getLabel('LBL_STATUS'),
     'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
+    'order_status' => Label::getLabel('LBL_STATUS'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
