@@ -25,7 +25,7 @@ class HomeController extends AdminBaseController
     public function index()
     {
         $this->_template->addJs(['js/chartist.min.js', 'js/jquery.counterup.js', 'js/slick.min.js']);
-        $this->_template->addCss(['css/chartist.css']);
+        //$this->_template->addCss(['css/chartist.css']);
         if (strpos($_SERVER['HTTP_USER_AGENT'], 'Trident/7.0; rv:11.0') !== false) {
             $this->_template->addCss('css/ie.css');
         }
@@ -157,5 +157,4 @@ class HomeController extends AdminBaseController
         }
         FatUtility::dieJsonError(Label::getLabel('MSG_PLEASE_SELECT_ANY_LANGUAGE'));
     }
-
 }

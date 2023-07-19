@@ -8,13 +8,18 @@ $btn-padding: 0 1.25rem;
   border-width: 2px;
   border-radius: $common-radius !important;
   display: inline-flex;
+  justify-content: center;
   align-items: center;
+  text-align: center;
   &:focus-visible {
     outline: 1px solid #000;
     box-shadow: none;
   }
   &:hover {
     outline: none !important;
+  }
+  &-xl {
+    height: 50px;
   }
   //versions
   &-brand {
@@ -63,6 +68,25 @@ $btn-padding: 0 1.25rem;
     background: none;
     border-color: $border-color;
     color: $txt-body;
+  }
+  &-orange {
+    background: #ff5200;
+    color: #fff;
+    &:hover {
+      background: #ff5200;
+      color: #fff;
+    }
+  }
+  &-select {
+    box-shadow: 0px 2px 3px #0000000d;
+    border: 1px solid #d7dae2;
+    border-radius: 4px;
+    padding: 0 0.875rem 0 1.25rem;
+    gap: 10px;
+    height: 40px;
+    @include media-breakpoint-down(md) {
+      height: 30px;
+    }
   }
   &-block {
     display: block !important;

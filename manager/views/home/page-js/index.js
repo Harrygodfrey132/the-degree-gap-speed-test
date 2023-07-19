@@ -7,21 +7,21 @@ var eventChart = null;
 var trafficChart = null;
 (function () {
     getTopClassLanguage = function (interval, intervalText) {
-        $('.topClassLanguage').html('<li>' + fcom.getLoader() + '</li>');
+        $('.topClassLanguage').html(fcom.getLoader());
         fcom.ajax(fcom.makeUrl('Home', 'topClassLanguages'), { interval: interval }, function (response) {
             $('.topClassLanguage').html(response);
             $('.languageDurationType-js').text(intervalText);
         }, { process: false });
     };
     getTopLessonLanguage = function (interval, intervalText) {
-        $('.topLessonLanguage').html('<li>' + fcom.getLoader() + '</li>');
+        $('.topLessonLanguage').html(fcom.getLoader());
         fcom.ajax(fcom.makeUrl('Home', 'topLessonLanguages'), { interval: interval }, function (response) {
             $('.topLessonLanguage').html(response);
             $('.languageDurationType-js2').text(intervalText);
         }, { process: false });
     };
     getEventMeasurements = function (interval, intervalText) {
-        $('.analytics-event-measurements').html('<li>' + fcom.getLoader() + '</li>');
+        $('.analytics-event-measurements').html(fcom.getLoader());
         $('.analytic-event-chart').html('');
         chartEventData = null;
         if (eventChart) {
@@ -29,28 +29,38 @@ var trafficChart = null;
             eventChart.detach();
             eventChart = null;    
         }
-        
+         $('.eventDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsEvents'), { interval: interval }, function (response) {
             $('.analytics-event-measurements').html(response);
-            $('.eventDurationType-js').text(intervalText);
+           
             if (chartEventData) {
-               eventChart =  new Chartist.Pie('.analytic-event-chart', chartEventData, {}, {});
+               eventChart =  new Chartist.Pie('.analytic-event-chart', chartEventData, {
+                                donut: true,
+                                donutWidth: 40,
+                                donutSolid: true,
+                                startAngle: 280,
+                                showLabel: false
+                            }, {});
             }
         }, { process: false });
     };
     getTrafficAcquitions = function (interval, intervalText) {
-        $('.analytics-traffic--acquitions').html('<li>' + fcom.getLoader() + '</li>');
+        $('.analytics-traffic--acquitions').html(fcom.getLoader());
         $('.analytic-traffic-chart').html('');
         chartTrafficData = null;
         if (trafficChart) {
             trafficChart.detach();
             trafficChart = null;
         }
+         $('.trafficDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsTrafficAcquitions'), { interval: interval }, function (response) {
             $('.analytics-traffic--acquitions').html(response);
-            $('.trafficDurationType-js').text(intervalText);
             if (chartTrafficData) {
-                trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, {}, {});
+                trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, { donut: true,
+                                donutWidth: 40,
+                                donutSolid: true,
+                                startAngle: 280,
+                                showLabel: false}, {});
             }
         }, { process: false });
     };
