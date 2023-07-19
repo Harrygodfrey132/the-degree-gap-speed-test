@@ -1,9 +1,13 @@
 <?php
-
 if (empty($statsInfo)) {
-    echo "<li>" . Label::getLabel('LBL_NO_RECORD_FOUND') . "</li>";
+    echo "<div class='no-record-found text-center'>" . Label::getLabel('LBL_NO_RECORD_FOUND') . "</div>";
     exit;
 }
-foreach ($statsInfo as $row) {
-    echo '<li>' . $row['category'] . ' <span class="count">' . $row['totalsold'] . ' sold</span></li>';
-}
+?>
+<ul class="list list--table">
+    <?php
+    foreach ($statsInfo as $row) {
+        echo '<li>' . $row['category'] . ' <span class="count">' . $row['totalsold'] . ' sold</span></li>';
+    }
+    ?>
+</ul>

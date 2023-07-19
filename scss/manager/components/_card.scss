@@ -26,6 +26,7 @@ $card: "card";
   &-height {
     height: calc(100% - 20px);
   }
+
   &-head {
     $selfHead: &;
     display: flex;
@@ -62,6 +63,14 @@ $card: "card";
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+    &-caption {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      color: #111111;
     }
     .text-muted {
       font-size: 0.8rem;
