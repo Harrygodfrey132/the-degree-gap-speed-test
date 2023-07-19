@@ -48,7 +48,7 @@ foreach ($records as $sn => $row) {
                 $action = new Action($row['repiss_id']);
                 $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['repiss_id'] . ')');
                 if ($canEdit && $row['repiss_status'] == Issue::STATUS_ESCALATED) {
-                    $action->addOtherBtn(Label::getLabel('LBL_Action'), 'actionForm(' . $row['repiss_id'] . ')', 'action', 'javascript:void(0)');
+                    $action->addOtherBtn(Label::getLabel('LBL_Update'), 'actionForm(' . $row['repiss_id'] . ')', 'edit', 'javascript:void(0)');
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;

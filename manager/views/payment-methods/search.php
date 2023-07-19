@@ -69,7 +69,7 @@ foreach ($arr_listing as $sn => $row) {
                         $action->addOtherBtn(Label::getLabel('LBL_Settings'),'settingForm("' . $row['pmethod_id'] . '")','edit','javascript:void(0)');
                     }
                     if (!is_null($row['pmethod_fees']) && $row['pmethod_type'] == PaymentMethod::TYPE_PAYOUT) {
-                        $action->addOtherBtn(Label::getLabel('LBL_TXN_FEE'),'txnfeeForm("' . $row['pmethod_id'] . '")','fee','javascript:void(0)');
+                        $action->addOtherBtn(Label::getLabel('LBL_TXN_FEE'),'txnfeeForm("' . $row['pmethod_id'] . '")','sync-currency','javascript:void(0)');
                     }
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
