@@ -17,6 +17,7 @@ class AdminEarningsController extends AdminBaseController
     public function __construct(string $action)
     {
         parent::__construct($action);
+        $this->objPrivilege->canViewAdminEarningsReport();
     }
 
     /**
