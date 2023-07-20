@@ -100,8 +100,8 @@ class AdminTransaction extends MyAppModel
             return true;
         }
         $vars = [$this->recordId, static::getTypes($this->recordType)];
-        $label = Label::getLabel('LBL_EARNINGS_ON_{recordType}_ID_:_{recordId}');
-        $comments = str_replace(['{recordId}', '{recordType}'], $vars, $label);
+        $label = Label::getLabel('LBL_EARNINGS_ON_{RECORDTYPE}_ID_:_{RECORDID}');
+        $comments = str_replace(['{RECORDID}', '{RECORDTYPE}'], $vars, $label);
         return $this->store($earnings, self::formatComments($comments));
     }
 
