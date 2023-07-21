@@ -50,7 +50,7 @@ class CategoriesController extends AdminBaseController
         }
         $srch = new SearchBased(Category::DB_TBL, 'catg');
         $srch->joinTable(Category::DB_LANG_TBL, 'LEFT OUTER JOIN', 'catg.cate_id = '
-            . ' catg_l.catelang_cate_id AND catg_l.catelang_lang_id = ' . $this->siteLangId, 'catg_l');
+                . ' catg_l.catelang_cate_id AND catg_l.catelang_lang_id = ' . $this->siteLangId, 'catg_l');
         $srch->addCondition('cate_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         if (isset($post['parent_id'])) {
             $srch->addCondition('cate_parent', '=', $post['parent_id']);
@@ -358,12 +358,8 @@ class CategoriesController extends AdminBaseController
     {
         $frm = new Form('frmCategoryMedia', ['id' => 'imageFrm']);
         $frm->addHiddenField('', 'category_id', $categoryId);
-        $fld = $frm->addButton(
-            Label::getLabel('LBL_IMAGE'),
-            'category_image',
-            Label::getLabel('LBL_Upload_Image'),
-            ['class' => 'categoryFile-Js', 'id' => 'post_image', 'data-file_type' => Afile::TYPE_CATEGORY_IMAGE, 'data-frm' => 'frmCategoryMedia']
-        );
+        $fld = $frm->addButton(Label::getLabel('LBL_IMAGE'), 'category_image', Label::getLabel('LBL_Upload_Image'),
+                ['class' => 'categoryFile-Js', 'id' => 'post_image', 'data-file_type' => Afile::TYPE_CATEGORY_IMAGE, 'data-frm' => 'frmCategoryMedia']);
         return $frm;
     }
 
@@ -436,4 +432,5 @@ class CategoriesController extends AdminBaseController
         }
         return $nodes;
     }
+
 }

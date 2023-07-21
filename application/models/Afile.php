@@ -839,9 +839,9 @@ class Afile extends FatModel
                 static::SIZE_LARGE => [1000, 563]
             ],
             static::TYPE_CATEGORY_IMAGE => [
-                static::SIZE_SMALL => [70, 70],
-                static::SIZE_MEDIUM => [100, 100],
-                static::SIZE_LARGE => [150, 150]
+                static::SIZE_SMALL => [60, 60],
+                static::SIZE_MEDIUM => [120, 120],
+                static::SIZE_LARGE => [240, 240]
             ],
         ];
         if ($size === null) {
