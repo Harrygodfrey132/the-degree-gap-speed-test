@@ -633,7 +633,7 @@ class Afile extends FatModel
             case static::TYPE_BANNER_SECOND_IMAGE:
             case static::TYPE_TEACHING_LANGUAGES:
             case static::TYPE_OPENGRAPH_IMAGE:
-                return ['png', 'jpg', 'jpeg', 'gif', 'svg'];
+                return ['png', 'jpg', 'jpeg'];
             case static::TYPE_BLOG_CONTRIBUTION:
             case static::TYPE_USER_QUALIFICATION_FILE:
             case static::TYPE_TEACHER_APPROVAL_PROOF:
