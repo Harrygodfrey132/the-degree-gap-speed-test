@@ -5,7 +5,7 @@ class ExportOrders extends Export
 
     public function __construct(int $langId, int $exportId = 0)
     {
-        $this->type = static::TEACHER_REQUESTS;
+        $this->type = static::ORDERS;
         parent::__construct($langId, $exportId);
     }
 
