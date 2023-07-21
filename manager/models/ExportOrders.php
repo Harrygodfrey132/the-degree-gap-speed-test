@@ -40,7 +40,7 @@ class ExportOrders extends Export
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
-                'order_id' => $row['order_id'],
+                'order_id' => Order::formatOrderId($row['order_id']),
                 'user_full_name' => $row['user_full_name'],
                 'order_type' => Order::getTypeArr($row['order_type']),
                 'order_item_count' => $row['order_item_count'],
