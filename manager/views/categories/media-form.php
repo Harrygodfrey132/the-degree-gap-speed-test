@@ -38,7 +38,7 @@ if (!$canEdit) {
 <div class="form-edit-body">
     <?php echo $frm->getFormTag(); ?>
     <div class="row">
-         <div class="col-md-6">
+        <div class="col-md-6">
             <div class="form-group">
                 <h6><?php $categoryImageFld->getCaption(); ?></h6>
                 <span class="form-text text-muted">
@@ -47,21 +47,39 @@ if (!$canEdit) {
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                    <div class="uploaded--image">
-                    <?php  if (!empty($categoryImage)) {?>
-                        <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE,$categoryId, Afile::SIZE_SMALL]) . '?' . time(); ?>">
-                    <?php }else{?>
-                         <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE,0, Afile::SIZE_SMALL]) . '?' . time() . '" title="" alt=""'?>">
-                       <?php }?>
-                      <?php  if ($canEdit && !empty($categoryImage)) { ?>
-                            <a class="deleteLink white" href="javascript:void(0);" onclick="removeMedia('<?php echo Afile::TYPE_CATEGORY_IMAGE ?>','<?php echo $categoryId ?>',this);" class="delete"><i class="ion-close-round"></i></a>
-                      <?php } ?>
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <?php if (!empty($categoryImage)) { ?>
+                                <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE, $categoryId, Afile::SIZE_SMALL]) . '?' . time(); ?>">
+                            <?php } else { ?>
+                                <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE, 0, Afile::SIZE_SMALL]) . '?' . time() . '" title="" alt=""' ?>">
+                            <?php } ?>
+                            <div class="dropzone-uploaded-action">
+                                <ul class="actions">
+                                    <li>
+                                        <a id="post_image" href="javascript:void(0)" class="categoryFile-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $categoryImageFld->getFieldTagAttribute('data-file_type') ?>" data-frm="<?php echo $categoryImageFld->getFieldTagAttribute('data-frm') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <?php if ($canEdit && !empty($categoryImage)) { ?>
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_CATEGORY_IMAGE ?>', '<?php echo $categoryId ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                    <?php
+                                    echo $frm->getFieldHtml('category_id'); ?>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
-                <br>
-                    <?php
-                     echo $categoryImageFld->getHtml(); ?>
-                     <?php
-                     echo $frm->getFieldHtml('category_id'); ?>
             </div>
         </div>
         <div class="col-md-12">

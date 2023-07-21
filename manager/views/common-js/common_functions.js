@@ -200,14 +200,14 @@ $(document).ready(function () {
         if (!ink.height() && !ink.width()) {
             //use parent's width or height whichever is larger for the diameter to make a circle which can cover the entire element.
             d = Math.max(parent.outerWidth(), parent.outerHeight());
-            ink.css({height: d, width: d});
+            ink.css({ height: d, width: d });
         }
         //get click coordinates
         //logic = click coordinates relative to page - parent's position relative to page - half of self height/width to make it controllable from the center;
         x = e.pageX - parent.offset().left - ink.width() / 2;
         y = e.pageY - parent.offset().top - ink.height() / 2;
         //set the position and add class .animate
-        ink.css({top: y + 'px', left: x + 'px'}).addClass("animate");
+        ink.css({ top: y + 'px', left: x + 'px' }).addClass("animate");
     })
     /* for forms elements */
     function floatLabel(inputType) {
@@ -398,13 +398,13 @@ $(document).ready(function () {
         $(this).toggleClass("active");
         $('.js--filter-target').slideToggle();
     });
- 
+
     //  $('.js--filter-trigger').click(function () {
     //     $(this).toggleClass("active");
     //     $('.js--filter-target').slideToggle();
     //  });
-    
-    
+
+
     $(document).ready(function () {
         $('.system_message').hide();
         if ($('.system_message').find('.div_error').length > 0 || $('.system_message').find('.div_msg').length > 0) {
@@ -460,7 +460,7 @@ $(document).ready(function () {
                 // Show
                 this.show = function () {
                     var pos = $(this).position();
-                    $(this).siblings('ul.dropdown-menu').css({top: pos.top + $(this).outerHeight(), left: pos.left});
+                    $(this).siblings('ul.dropdown-menu').css({ top: pos.top + $(this).outerHeight(), left: pos.left });
                     $(this).siblings('ul.dropdown-menu').show();
                 }
                 // Hide
@@ -539,11 +539,11 @@ function getNotifications() {
 (function () {
     Slugify = function (str, str_val_id, is_slugify) {
         var str = str.toString().toLowerCase()
-                .replace(/\s+/g, '-')           // Replace spaces with -
-                .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-                .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-                .replace(/^-+/, '')             // Trim - from start of text
-                .replace(/-+$/, '');
+            .replace(/\s+/g, '-')           // Replace spaces with -
+            .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+            .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+            .replace(/^-+/, '')             // Trim - from start of text
+            .replace(/-+$/, '');
         if ($("#" + is_slugify).val() == 0)
             $("#" + str_val_id).val(str);
     };
@@ -587,4 +587,13 @@ function formAction(frm, callback) {
     });
 }
 
- 
+$(document).ready(function () {
+    $('[data-bs-toggle="tooltip"]').tooltip({
+        trigger: 'hover'
+    }).on('click', function () {
+        setTimeout(() => {
+            $(this).tooltip('hide');
+        }, 100);
+    });
+});
+

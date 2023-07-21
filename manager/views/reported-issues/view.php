@@ -1,4 +1,11 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+$statusClsArr = [
+    User::TEACHER => ['cls' => 'is-inprogress', 'html' => '<div class="log-item__media"><span class="log-icon" data-toggle="tooltip"data-placement="top" data-original-title="In-progress"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.463,4.433A10,10,0,0,1,20.19,17.74L17,12h3A8,8,0,0,0,6.46,6.228l-1-1.8ZM18.537,19.567A10,10,0,0,1,3.81,6.26L7,12H4a8,8,0,0,0,13.54,5.772Z"></path></svg></span></div>'],
+    User::LEARNER => ['cls' => 'is-rejected', 'html' => '<div class="log-item__media"><span class="log-icon" data-toggle="tooltip"data-placement="top" data-original-title="Rejected"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,22A10,10,0,1,1,22,12,10,10,0,0,1,12,22Zm0-2a8,8,0,1,0-8-8A8,8,0,0,0,12,20Zm-1-5h2v2H11Zm0-8h2v6H11Z"></path></svg></span></div>'],
+    User::SUPPORT =>  ['cls' => 'is-approved', 'html' => '<div class="log-item__media"><span class="log-icon" data-toggle="tooltip"data-placement="top" data-original-title="Approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10,15.172l9.192-9.193,1.415,1.414L10,18,3.636,11.636,5.05,10.222Z"></path></svg></span></div>']
+];
+$logs = array_reverse($logs);
+?>
 
 <div class="card-head">
     <div class="card-head-label">
@@ -13,109 +20,45 @@
 </div>
 <div class="form-edit-body">
     <div class="log-list">
-        <div class="log-item is-approved">
-            <div class="log-item__media">
-                <span class="log-icon" data-toggle="tooltip" data-placement="top" data-original-title="Approved">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path d="M10,15.172l9.192-9.193,1.415,1.414L10,18,3.636,11.636,5.05,10.222Z"></path>
-                    </svg>
-                </span>
-            </div>
-            <div class="log-item__content">
-                <span class="log-date">15 Sept 2022</span>
-                <span class="log-title">
-                    <span class="log-author">Admin: </span><span class="log-message">Request Status Approved</span>
-                </span>
-                <div style="display:block;">
-                    <div class="log-comments">
-                        <div class="repeat-element">
-                            <div class="repeat-element__title">Comments</div>
-                            <div class="repeat-element__content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy </div>
+        <?php foreach ($logs as $log) { ?>
+            <div class="log-item <?php echo $statusClsArr[$log['reislo_added_by_type']]['cls']; ?>">
+                <?php echo $statusClsArr[$log['reislo_added_by_type']]['html']; ?>
+                <div class="log-item__content">
+                    <span class="log-date"><?php  echo MyDate::formatDate($log['reislo_added_on'], 'd M Y'); ?></span>
+                    <span class="log-title">
+                        <span class="log-author"> <?php echo $log['user_fullname']; ?> <?php echo '(' . Issue::getUserTypeArr($log['reislo_added_by_type']) . ')'; ?></span><span class="log-message"> <?php echo $actionArr[$log['reislo_action']]; ?></span>
+                    </span>
+                    <div style="display:block;">
+                        <div class="log-comments">
+                            <div class="repeat-element">
+                                <div class="repeat-element__title"><?php echo Label::getLabel('LBL_COMMENTS'); ?></div>
+                                <div class="repeat-element__content"><?php echo nl2br($log['reislo_comment']); ?> </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="log-item is-inprogress">
-            <div class="log-item__media">
-                <span class="log-icon" data-toggle="tooltip" data-placement="top" data-original-title="In-progress">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path d="M5.463,4.433A10,10,0,0,1,20.19,17.74L17,12h3A8,8,0,0,0,6.46,6.228l-1-1.8ZM18.537,19.567A10,10,0,0,1,3.81,6.26L7,12H4a8,8,0,0,0,13.54,5.772Z"></path>
-                    </svg>
-                </span>
-            </div>
-            <div class="log-item__content">
-                <span class="log-date">14 Sept 2022</span>
-                <span class="log-title">
-                    <span class="log-author">Stephen Fleming: </span><span class="log-message">Product Re-submit again for assessment</span>
-                </span>
-                <div class="log-comments">
-                    <div class="repeat-element">
-                        <div class="repeat-element__title">Comments</div>
-                        <div class="repeat-element__content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy </div>
-                    </div>
-                </div>
 
-            </div>
-        </div>
-        <div class="log-item is-rejected">
-            <div class="log-item__media">
-                <span class="log-icon" data-toggle="tooltip" data-placement="top" data-original-title="Rejected">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path d="M12,22A10,10,0,1,1,22,12,10,10,0,0,1,12,22Zm0-2a8,8,0,1,0-8-8A8,8,0,0,0,12,20Zm-1-5h2v2H11Zm0-8h2v6H11Z"></path>
-                    </svg>
-                </span>
-            </div>
+        <?php } ?>
+        <div class="log-item <?php echo $statusClsArr[User::LEARNER]['cls']; ?>">
+            <?php echo $statusClsArr[User::LEARNER]['html']; ?>
             <div class="log-item__content">
-                <span class="log-date">12 Sept 2022</span>
+                <span class="log-date"><?php echo MyDate::formatDate($issue['repiss_reported_on'], 'd M Y'); ?></span>
                 <span class="log-title">
-                    <span class="log-author">Admin: </span><span class="log-message">Request Status Un-approved </span>
+                    <span class="log-author"> <?php echo $issue['learner_full_name'];; ?> <?php echo '(' . Issue::getUserTypeArr(User::LEARNER) . ')'; ?></span><span class="log-message"> <?php echo $issue['repiss_title']; ?></span>
                 </span>
-                <div class="log-comments">
-                    <div class="repeat-element">
-                        <div class="repeat-element__title">Comments</div>
-                        <div class="repeat-element__content">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy </div>
+                <div style="display:block;">
+                    <div class="log-comments">
+                        <div class="repeat-element">
+                            <div class="repeat-element__title"><?php echo Label::getLabel('LBL_COMMENTS'); ?></div>
+                            <div class="repeat-element__content"><?php echo nl2br($issue['repiss_comment']); ?> </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-
-<table class="table table-coloum">
-    <thead>
-        <tr>
-            <th><?php echo Label::getLabel('LBL_ACTION_BY'); ?></th>
-            <th><?php echo Label::getLabel('LBL_ACTION'); ?></th>
-            <th><?php echo Label::getLabel('LBL_COMMENT'); ?></th>
-            <th><?php echo Label::getLabel('LBL_ACTION_ON'); ?></th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-                <?php echo $issue['learner_full_name']; ?>
-                <?php echo '(' . Issue::getUserTypeArr(User::LEARNER) . ')'; ?>
-            </td>
-            <td><?php echo $issue['repiss_title']; ?></td>
-            <td><?php echo nl2br($issue['repiss_comment']); ?></td>
-            <td><?php echo MyDate::formatDate($issue['repiss_reported_on']); ?></td>
-        </tr>
-        <?php foreach ($logs as $log) { ?>
-            <tr>
-                <td>
-                    <?php echo $log['user_fullname']; ?>
-                    <?php echo '(' . Issue::getUserTypeArr($log['reislo_added_by_type']) . ')'; ?>
-                </td>
-                <td><?php echo $actionArr[$log['reislo_action']]; ?></td>
-                <td><?php echo nl2br($log['reislo_comment']); ?></td>
-                <td><?php echo MyDate::formatDate($log['reislo_added_on']); ?></td>
-            </tr>
-        <?php } ?>
-    </tbody>
-</table>
-
 
 <div class="table-group">
     <div class="table-group-head">

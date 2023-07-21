@@ -23,16 +23,10 @@ foreach ($arrListing as $row) {
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_OPTIONS')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-
-                $innerLiEdit = $innerUl->appendElement('li');
-                $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0);', 'onclick' => 'view("' . $row['course_id'] . '")', 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW')], Label::getLabel('LBL_VIEW'), true);
-                $innerLiEdit = $innerUl->appendElement('li');
-                $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0);', 'onclick' => 'userLogin("' . $row['course_teacher_id'] . '", "' . $row['course_id'] . '", "preview")', 'class' => 'button small green', 'title' => Label::getLabel('LBL_PREVIEW')], Label::getLabel('LBL_PREVIEW'), true);
+                $action = new Action($row['course_id']);
+                $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['course_id'] . ')');
+                $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['course_teacher_id'] . '", "' . $row['course_id'] . '","preview")', 'edit', 'javascript:void(0)');
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'teacher_name':
                 $td->appendElement('plaintext', [], $row['teacher_first_name'] . ' ' . $row['teacher_last_name'], true);

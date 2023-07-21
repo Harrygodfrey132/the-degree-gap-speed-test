@@ -41,23 +41,15 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $title, true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_ACTION')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW'), "onclick" => "view(" . $row['coapre_id'] . ");"], Label::getLabel('LBL_VIEW'), true);
+                $action = new Action($row['coapre_id']);
+                $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['coapre_id'] . ')');
                 if (empty($row['course_deleted'])) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0);', 'class' => 'button small green', 'title' => Label::getLabel('LBL_PREVIEW'), 'onclick' => 'userLogin("' . $row['user_id'] . '", "' . $row['coapre_course_id'] . '")'], Label::getLabel('LBL_PREVIEW'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['user_id'] . '", "' . $row['coapre_course_id'] . '")', 'preview', 'javascript:void(0)');
                 }
-
                 if ($canEdit && $row['coapre_status'] == Course::REQUEST_PENDING) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_CHANGE_STATUS'), "onclick" => "changeStatusForm(" . $row['coapre_id'] . ");"], Label::getLabel('LBL_CHANGE_STATUS'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_CHANGE_STATUS'), 'changeStatusForm("' . $row['coapre_id'] . '")', 'edit', 'javascript:void(0)');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], CommonHelper::renderHtml($row[$key] ?? '-'));

@@ -74,9 +74,15 @@ foreach ($logs as $sn => $row) {
         <div class="card-head-label">
             <h3 class="card-head-title"><?php echo $logTypeLabel . ' - <span class="label--info">' . $user['user_first_name'] . ' ' . $user['user_last_name'] . '</span>'; ?></h3>
         </div>
-        <a onClick="exportReport(<?php echo $post['user_id']; ?>, <?php echo $post['reportType']; ?>)" class='btn btn-primary export-btn btn-sm'><?php echo Label::getLabel('LBL_EXPORT_CSV') ?></a>
+        
     </div>
     <div class="card-body">
+         <div class="row">
+            <div class="col-md-3">
+                <a onClick="exportReport(<?php echo $post['user_id']; ?>, <?php echo $post['reportType']; ?>)" class='btn btn-primary export-btn btn-sm'><?php echo Label::getLabel('LBL_EXPORT_CSV') ?></a>
+            </div>
+        </div>
+        </br>
         <div class="table-responsive">
             <?php
             if (empty($logs)) {
@@ -88,5 +94,7 @@ foreach ($logs as $sn => $row) {
             $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
             ?>
         </div>
+       
+        
     </div>
 </div>

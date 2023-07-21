@@ -380,3 +380,18 @@ markNavActive = function (ele) {
     $(target).addClass('show');
 };
 
+
+$( document ).ready(function() {
+    setTimeout(myGreeting, 5000);
+    function myGreeting() {
+         /* Bind bootstrap tooltip with ajax elements. */
+            $('[data-bs-toggle="tooltip"]').tooltip({
+                trigger: 'hover'
+            }).on('click', function () {
+                setTimeout(() => {
+                    $(this).tooltip('hide');
+                }, 100);
+            });
+      }  
+});
+ 

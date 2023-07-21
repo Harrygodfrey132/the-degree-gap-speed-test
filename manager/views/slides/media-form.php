@@ -20,52 +20,78 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
     <nav class="tab tab-inline">
         <ul>
             <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-            <li><a class="active" href="javascript:void(0);" onclick="slideMediaForm(<?php echo $slideId; ?>, 0);"><?php echo Label::getLabel('LBL_MEDIA'); ?></a></li>
+            <?php
+            $inactive = ($slideId == 0) ? 'is-inactive' : '';
+            foreach ($languages as $langKey => $langName) {
+            ?>
+                <li class=" lang-li-js <?php echo $inactive; ?>">
+                    <a class="<?php echo ($langKey == $langId) ? 'active' : '' ?>" href="javascript:void(0);" data-id="<?php echo $langKey; ?>" <?php if ($slideId > 0) { ?> onclick="slideMediaForm(<?php echo $slideId; ?>, <?php echo $langKey ?>);" <?php } ?>>
+                        <?php echo $langName; ?>
+                    </a>
+                </li>
+            <?php } ?>
         </ul>
     </nav>
 </div>
 <div class="form-edit-body">
-<?php echo $form->getFormTag(); ?>
+    <?php echo $form->getFormTag(); ?>
     <div class="row">
-    <?php
-    foreach ($displayTypes as $type => $display) {
-        $field = $form->getField('slide_image_' . $type);
+        <?php
+        foreach ($displayTypes as $type => $display) {
+            $field = $form->getField('slide_image_' . $type);
         ?>
-         <div class="col-md-6">
-            <div class="form-group">
-                <h6><?php $field->getCaption(); ?></h6>
-                <span class="form-text text-muted">
-                    <strong><?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?></strong> <?php echo str_replace('{dimensions}', $dimensions[$type], $dimensionsLabel) ?><?php echo str_replace('{ext}', $imageExts, $extensionLabel)?></span>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                    <div class="uploaded--image">
-                        <img src="<?php echo  MyUtility::makeUrl('image', 'show', [$type, $slideId, Afile::SIZE_SMALL, $langId]) . '?' . time(); ?>">
-                    </div>
-                <br>
-                <?php echo $field->getHtml(); ?>
-            </div>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-                <div class="separator separator-dashed my-5">
 
+            <div class="col-md-6">
+                <div class="form-group">
+                    <h6><?php $field->getCaption(); ?></h6>
+                    <span class="form-text text-muted">
+                        <strong><?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?></strong> <?php echo str_replace('{dimensions}', $dimensions[$type], $dimensionsLabel) ?><?php echo str_replace('{ext}', $imageExts, $extensionLabel) ?></span>
                 </div>
             </div>
-        </div>
-     <?php
-    }
-        ?>
-        </div>
-        <div class="col-md-12">
-            <div class="form-group">
-            <?php echo $form->getFieldHTML('btn_submit'); ?>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <img id="<?php echo  $field->getName();?>" src="<?php echo  MyUtility::makeUrl('image', 'show', [$type, $slideId, Afile::SIZE_SMALL, $langId]) . '?' . time(); ?>">
+                            <div class="dropzone-uploaded-action">
+                                <ul class="actions">
+                                    <li>
+                                        <a id="post_image" href="javascript:void(0)" class="homepageSlide-Js" data-fld="<?php echo  $field->getName();?>" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <?php 
+                        $field->setFieldTagAttribute('class', 'hide slideImages');
+                        echo $field->getHtml(); 
+                    ?>
+                </div>
             </div>
-        </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="separator separator-dashed my-5">
 
-    <?php echo $form->getFieldHTML('slide_id');?>
-</form>
-<?php echo $form->getExternalJS(); ?>
+                    </div>
+                </div>
+            </div>
+        <?php
+        }
+        ?>
     </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            <?php echo $form->getFieldHTML('btn_submit'); ?>
+        </div>
+    </div>
+
+    <?php echo $form->getFieldHTML('slide_id'); ?>
+    </form>
+    <?php echo $form->getExternalJS(); ?>
+</div>
 </div>
