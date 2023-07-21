@@ -122,6 +122,7 @@ class SlidesController extends AdminBaseController
             'images' => $images,
             'dimensions' => $this->dimensionsArray(),
             'imageExts' => implode(',', Afile::getAllowedExts(Afile::TYPE_HOME_BANNER_DESKTOP)),
+            'languages' => Language::getAllNames()
         ]);
         $this->_template->render(false, false);
     }

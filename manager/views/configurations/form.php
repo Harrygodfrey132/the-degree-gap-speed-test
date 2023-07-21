@@ -110,20 +110,34 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <?php $logoImg = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_FRONT_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
-
-                    <?php $logoImg =  MyUtility::getLogo($lang_id); ?>
-                    <div class="uploaded--image">
-                        <?php echo $logoImg; ?>
-                        <?php if (!empty($mediaData[Afile::TYPE_FRONT_LOGO])) { ?>
-                        <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FRONT_LOGO ?>', '<?php echo $lang_id ?>', this);">
-                            <i class="ion-close-round"></i>
-                        </a>
-                    <?php } ?>
-
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <?php $logoImg =  MyUtility::getLogo($lang_id); ?>
+                            <?php echo $logoImg; ?>
+                            <div class="dropzone-uploaded-action">
+                                <ul class="actions">
+                                    <li>
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $fronLogo->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <?php if (!empty($mediaData[Afile::TYPE_FRONT_LOGO])) { ?>
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_FRONT_LOGO ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
-                    </br>
-                    <?php echo $fronLogo->getHtml(); ?>
                 </div>
             </div>
             <div class="col-md-12">
@@ -142,22 +156,34 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-
-                    <?php $img =  MyUtility::getFavicon($lang_id) . '?' . time(); ?>
-                        <div class="uploaded--image">
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <?php $img =  MyUtility::getFavicon($lang_id) . '?' . time(); ?>
                             <img src=" <?php echo $img; ?>">
-                            <?php if (!empty($mediaData[Afile::TYPE_FAVICON])) {
-
-                       ?>
-                       <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_FAVICON ?>', '<?php echo $lang_id ?>', this);">
-                              <i class="ion-close-round"></i>
-                          </a>
-                    <?php } ?>
-
+                            <div class="dropzone-uploaded-action">
+                                <ul class="actions">
+                                    <li>
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $faviconFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <?php if (!empty($mediaData[Afile::TYPE_FAVICON])) { ?>
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_FAVICON ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
                         </div>
-
-                    </br>
-                    <?php echo $faviconFld->getHtml(); ?>
+                    </div>
                 </div>
             </div>
             <div class="col-md-12">
@@ -176,18 +202,34 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
-                        <div class="uploaded--image">
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                             <img src=" <?php echo $img; ?>">
-                            <?php if (!empty($mediaData[Afile::TYPE_BLOG_PAGE_IMAGE])) {
-                                $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
-                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_BLOG_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);">
-                                <i class="ion-close-round"></i>
-                                </a>
-                            <?php } ?>
+                            <div class="dropzone-uploaded-action">
+                                <ul class="actions">
+                                    <li>
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $blogImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <?php if (!empty($mediaData[Afile::TYPE_BLOG_PAGE_IMAGE])) { ?>
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_BLOG_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
                         </div>
-                    </br>
-                    <?php echo $blogImg->getHtml(); ?>
+                    </div>
                 </div>
             </div>
             <div class="col-md-12">
@@ -199,27 +241,41 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <h6><?php echo $blogImg->getCaption(); ?></h6>
+                    <h6><?php echo $lessonImg->getCaption(); ?></h6>
                     <span class="form-text text-muted">
                         <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*600'); ?></span>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                        <?php
-                             $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_LESSON_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time();
-                         ?>
-                        <div class="uploaded--image">
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_LESSON_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                             <img src=" <?php echo $img; ?>">
-                            <?php if (!empty($mediaData[Afile::TYPE_LESSON_PAGE_IMAGE])) {
-                                 ?>
-                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_LESSON_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);">
-                                        <i class="ion-close-round"></i>
-                                    </a>
-                            <?php } ?>
+                            <div class="dropzone-uploaded-action">
+                                <ul class="actions">
+                                    <li>
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $lessonImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <?php if (!empty($mediaData[Afile::TYPE_LESSON_PAGE_IMAGE])) { ?>
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_LESSON_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
                         </div>
-                    </br>
-                    <?php echo $lessonImg->getHtml(); ?>
+                    </div>
                 </div>
             </div>
             <div class="col-md-12">
@@ -238,19 +294,37 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                        <?php $img = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time();  ?>
-                        <div class="uploaded--image">
-                            <img src=" <?php echo $img ?>">
-                            <?php if (!empty($mediaData[Afile::TYPE_APPLY_TO_TEACH_BANNER])) {?>
-                                <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_APPLY_TO_TEACH_BANNER ?>', '<?php echo $lang_id ?>', this);">
-                                        <i class="ion-close-round"></i>
-                                    </a>
-                            <?php }?>
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
+                            <img src=" <?php echo $img; ?>">
+                            <div class="dropzone-uploaded-action">
+                                <ul class="actions">
+                                    <li>
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $applyToTeachImage->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <?php if (!empty($mediaData[Afile::TYPE_APPLY_TO_TEACH_BANNER])) { ?>
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_APPLY_TO_TEACH_BANNER ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
                         </div>
-                    </br>
-                    <?php echo $applyToTeachImage->getHtml(); ?>
+                    </div>
                 </div>
             </div>
+
             <div class="col-md-12">
                 <div class="form-group">
                     <div class="separator separator-dashed my-5">
@@ -270,18 +344,35 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 </div>
                 <div class="col-md-6">
                     <div class="form-group">
-                            <?php $img = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
-                            <div class="uploaded--image">
-                                <img src=" <?php echo MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>">
-                                <?php if (!empty($mediaData[Afile::TYPE_CERTIFICATE_LOGO])) {?>
-                                    <a class="remove--img" href="javascript:void(0);" onclick="removeMedia(' <?php echo Afile::TYPE_CERTIFICATE_LOGO ?>', '<?php echo $lang_id ?>', this);">
-                                            <i class="ion-close-round"></i>
-                                    </a>
-                                <?php } ?>
-
+                        <div class="dropzone mt-3 dropzoneContainerJs">
+                            <div class="dropzone-uploaded dropzoneUploadedJs">
+                                <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
+                                <img src=" <?php echo $img; ?>">
+                                <div class="dropzone-uploaded-action">
+                                    <ul class="actions">
+                                        <li>
+                                            <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $certLogoFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                        <?php if (!empty($mediaData[Afile::TYPE_CERTIFICATE_LOGO])) { ?>
+                                            <li>
+                                                <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_CERTIFICATE_LOGO ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                    <svg class="svg" width="18" height="18">
+                                                        <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                        </use>
+                                                    </svg>
+                                                </a>
+                                            </li>
+                                        <?php } ?>
+                                    </ul>
+                                </div>
                             </div>
-                        </br>
-                        <?php echo $certLogoFld->getHtml(); ?>
+                        </div>
+
                     </div>
                 </div>
                 <div class="col-md-12">

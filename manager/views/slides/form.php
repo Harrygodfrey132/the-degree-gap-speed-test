@@ -15,7 +15,16 @@ $slideFrm->developerTags['fld_default_col'] = 12;
     <nav class="tab tab-inline">
         <ul>
             <li><a class="active" href="javascript:void(0)" onclick="slideForm(<?php echo $slide_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
-            <li class="<?php echo ($slide_id == 0) ? 'is-inactive' : ''; ?>"><a href="javascript:void(0)" <?php if ($slide_id > 0) { ?> onclick="slideMediaForm(<?php echo $slide_id ?>);" <?php } ?>><?php echo Label::getLabel('LBL_Media'); ?></a></li>
+            <?php
+            $inactive = ($slide_id == 0) ? 'is-inactive' : '';
+            foreach ($languages as $langId => $langName) {
+            ?>
+                <li class=" lang-li-js <?php echo $inactive; ?>">
+                    <a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php if ($slide_id > 0) { ?>  onclick="slideMediaForm(<?php echo $slide_id; ?>, <?php echo $langId ?>);" <?php } ?>>
+                        <?php echo $langName; ?>
+                    </a>
+                </li>
+            <?php } ?>
         </ul>
     </nav>
 </div>

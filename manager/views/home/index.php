@@ -163,8 +163,8 @@
                         </span>
                         <div class="stats__content">
                             <h6><?php echo Label::getLabel('LBL_TOTAL_ORDERS'); ?></h6>
-                            <h3 class="counter" data-currency="0"><?php echo $stats['ALL_USERS_TOTAL'] ?? 0; ?></h3>
-                            <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_USERS_TOTAL'] ?? 0; ?></strong></p>
+                            <h3 class="counter" data-currency="0"><?php echo $stats['ALL_ORDERS_TOTAL'] ?? 0; ?></h3>
+                            <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_ORDERS_TOTAL'] ?? 0; ?></strong></p>
                             <?php if ($objPrivilege->canViewUsers(true)) { ?>
                                 <a href="<?php echo MyUtility::makeUrl('Users'); ?>" class="stats__link"></a>
                             <?php } ?>

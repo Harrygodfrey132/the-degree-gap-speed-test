@@ -20,6 +20,13 @@ var trafficChart = null;
             $('.languageDurationType-js2').text(intervalText);
         }, { process: false });
     };
+    getTopCourseCategories = function (interval, intervalText) {
+        $('.topCourseCategories').html('<li>' + fcom.getLoader() + '</li>');
+        fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), { interval: interval }, function (response) {
+            $('.topCourseCategories').html(response);
+            $('.crsCatgDurationType-js2').text(intervalText);
+        }, { process: false });
+    };
     getEventMeasurements = function (interval, intervalText) {
         $('.analytics-event-measurements').html(fcom.getLoader());
         $('.analytic-event-chart').html('');
@@ -27,20 +34,27 @@ var trafficChart = null;
         if (eventChart) {
             eventChart.off();
             eventChart.detach();
-            eventChart = null;    
+            eventChart = null;
         }
-         $('.eventDurationType-js').text(intervalText);
+        $('.eventDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsEvents'), { interval: interval }, function (response) {
             $('.analytics-event-measurements').html(response);
-           
+
             if (chartEventData) {
-               eventChart =  new Chartist.Pie('.analytic-event-chart', chartEventData, {
-                                donut: true,
-                                donutWidth: 40,
-                                donutSolid: true,
-                                startAngle: 280,
-                                showLabel: false
-                            }, {});
+                eventChart = new Chartist.Pie('.analytic-event-chart', chartEventData, {
+                    donut: true,
+                    donutWidth: 40,
+                    donutSolid: true,
+                    startAngle: 280,
+                    labelInterpolationFnc: function(value,idx) {
+                        var sum = chartEventData.series.reduce((accumulator, currentValue) => {
+                            return parseInt(accumulator) + parseInt(currentValue)
+                          },0);
+                        return (parseInt(chartEventData.series[idx]) / sum * 100).toFixed(2) + '%';
+                      }
+                }, {
+                    
+                });
             }
         }, { process: false });
     };
@@ -52,15 +66,24 @@ var trafficChart = null;
             trafficChart.detach();
             trafficChart = null;
         }
-         $('.trafficDurationType-js').text(intervalText);
+        $('.trafficDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsTrafficAcquitions'), { interval: interval }, function (response) {
             $('.analytics-traffic--acquitions').html(response);
             if (chartTrafficData) {
-                trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, { donut: true,
-                                donutWidth: 40,
-                                donutSolid: true,
-                                startAngle: 280,
-                                showLabel: false}, {});
+                trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, {
+                    donut: true,
+                    donutWidth: 40,
+                    donutSolid: true,
+                    startAngle: 280,
+                    labelInterpolationFnc: function(value,idx) {
+                        var sum = chartTrafficData.series.reduce((accumulator, currentValue) => {
+                            return parseInt(accumulator) + parseInt(currentValue)
+                          },0);
+                        return (parseInt(chartTrafficData.series[idx]) / sum * 100).toFixed(2) + '%';
+                      }
+                }, {
+                   
+                });
             }
         }, { process: false });
     };
@@ -89,6 +112,7 @@ $(document).ready(function () {
     getTopLessonLanguage();
     getEventMeasurements();
     getTrafficAcquitions();
+    getTopCourseCategories();
     $('.carousel--oneforth-js').slick(getSlickSliderSettings(4));
     $('.statistics-nav-js li a').click(function () {
         $('.statistics-tab-js .tabs_panel').hide();
