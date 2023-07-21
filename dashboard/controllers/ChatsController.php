@@ -28,17 +28,15 @@ class ChatsController extends DashboardController
      */
     public function threadSearch()
     {
+        $post = FatApp::getPostedData();
         $frm = $this->getThreadSearchForm();
-        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
-
-        //threads
-        $privateThreads = Thread::getUserThreads($this->siteUserId, Thread::PRIVATE, $post);
-        $groupThreads = Thread::getUserThreads($this->siteUserId, Thread::GROUP, $post);
-        $threads = array_merge($privateThreads, $groupThreads);
-        usort($threads, function ($a, $b) {
-            return new DateTime($b['thread_updated']) <=> new DateTime($a['thread_updated']);
-        });
-        $this->set('threads', $threads);
+        $post = $frm->getFormDataFromArray($post);
+        $srch = new ThreadSearch($this->siteUserId);
+        $srch->applyPrimaryConditions();
+        $srch->applySearchConditions($post);
+        $srch->addSearchListingFields();
+        $srch->addOrder('thread_updated', 'DESC');
+        $this->set('threads', $srch->fetchAndFormat());
         $this->set('threadId', $post['thread_id']);
         $this->_template->render(false, false);
     }

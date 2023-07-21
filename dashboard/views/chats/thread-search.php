@@ -6,11 +6,7 @@ if (empty($threads)) {
     foreach ($threads as $sn => $row) {
         $id = $row['thread_record_id'];
         $title = $row['thread_title'];
-        $unread_count = isset($row['unread_count']) ? $row['unread_count'] : 0;
-        $liClass = 'is-read';
-        if ($row['thread_read'] == AppConstant::NO) {
-            $liClass = '';
-        }
+        $liClass = ($row['thread_read'] == AppConstant::YES) ? 'is-read' : '';
         ?>
         <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?> <?php echo ($threadId == $row['thread_id']) ? 'is-active' : '' ?>">
             <div class="msg-list__left">
@@ -33,8 +29,8 @@ if (empty($threads)) {
                     <?php if (isset($row['msg_text'])) { ?>
                         <p><?php echo CommonHelper::truncateCharacters($row['msg_text'], 280); ?></p>
                     <?php } ?>
-                    <?php if ($unread_count > AppConstant::NO) { ?>
-                        <span class="msg-count"><?php echo $unread_count; ?></span>
+                    <?php if ($row['thread_unread'] > AppConstant::NO) { ?>
+                        <span class="msg-count"><?php echo $row['thread_unread']; ?></span>
                     <?php } ?>
                 </div>
             </div>
@@ -43,4 +39,3 @@ if (empty($threads)) {
         <?php
     }
 }
-?>

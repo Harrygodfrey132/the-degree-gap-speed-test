@@ -13,6 +13,7 @@ foreach ($threads as $sn => $row) {
         'thread_type' => $row['thread_type'],
         'message_text' => $row['msg_text'],
         'thread_read' => $row['thread_read'],
+        'thread_unread' => $row['thread_unread'],
         'message_date' => MyDate::showDate($row['msg_created'], true),
         'thread_image' => $image
     ]);
