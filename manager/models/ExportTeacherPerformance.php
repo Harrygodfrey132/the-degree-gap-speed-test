@@ -15,13 +15,14 @@ class ExportTeacherPerformance extends Export
             'teacher_name' => Label::getLabel('LBL_TEACHER'),
             'testat_lessons' => Label::getLabel('LBL_LESSONS'),
             'testat_classes' => Label::getLabel('LBL_CLASSES'),
+            'testat_courses' => Label::getLabel('LBL_COURSES'),
             'testat_students' => Label::getLabel('LBL_STUDENTS'),
             'testat_reviewes' => Label::getLabel('LBL_REVIEWES'),
             'testat_ratings' => Label::getLabel('LBL_RATINGS')
         ];
         return [
             'CONCAT(user_first_name, " ", user_last_name) as teacher_name', 'testat_lessons',
-            'testat_classes', 'testat_students', 'testat_reviewes', 'testat_ratings',
+            'testat_classes', 'testat_courses', 'testat_students', 'testat_reviewes', 'testat_ratings',
         ];
     }
 
