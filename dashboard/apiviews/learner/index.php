@@ -57,6 +57,8 @@ if (!empty($upComingLessons)) {
         'order_type' => $lessons[0]['order_type'],
         'user_country_name' => $lessons[0]['country_name'],
         'duration' => str_replace(['{n}'], [$lessons[0]['ordles_duration']], $durationLabel),
+        'ordles_lesson_starttime' => $lesson['ordles_lesson_starttime'],
+        'ordles_lesson_endtime' => $lesson['ordles_lesson_endtime'],
         'startDate' => $myDate->convertToLocal(date('l, M d, Y', $lessons[0]['ordles_starttime_unix'])),
         'startTime' => date('H:i', $lessons[0]['ordles_starttime_unix']),
         'title' => str_replace(['{title}', '{name}'], [$lessons[0]['ordles_title'], $lessons[0]['user_name']], $lessonTitle),
