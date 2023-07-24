@@ -357,4 +357,21 @@ class PlansController extends DashboardController
         $this->_template->render(false, false);
     }
 
+    /**
+     * Download Plan File
+     * 
+     * @param int $planId
+     * @param int $fileId
+     */
+    public function download(int $planId, int $fileId)
+    {
+        $plan = new Plan($planId);
+        $userId = $this->siteUserId;
+        if (!$plan->canDownload($userId, $fileId)) {
+            FatUtility::dieJsonError($plan->getError());
+        }
+        $file = new Afile(Afile::TYPE_LESSON_PLAN_FILE);
+        $file->downloadById($fileId);
+    }
+
 }
