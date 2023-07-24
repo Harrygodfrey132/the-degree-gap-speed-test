@@ -343,6 +343,11 @@ class PlansController extends DashboardController
      */
     public function viewAssignedPlan($planId)
     {
+        $plan = new Plan($planId);
+        $userId = $this->siteUserId;
+        if (!$plan->canViewPlan($userId, $planId)) {
+            FatUtility::dieJsonError($plan->getError());
+        }
         $srch = new SearchBase(Plan::DB_TBL);
         $srch->addMultipleFields(['plan_id', 'plan_title', 'plan_level', 'plan_teacher_id', 'plan_detail']);
         $srch->addCondition('plan_id', '=', FatUtility::int($planId));

@@ -176,4 +176,42 @@ class Plan extends MyAppModel
         return true;
     }
 
+    public function canViewPlan(int $userId): bool
+    {
+        $planId = $this->getMainTableRecordId();
+        if (empty($planId) || empty($userId)) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+        $teacherId = Plan::getAttributesById($planId, 'plan_teacher_id');
+        if ($teacherId == $userId) {
+            return true;
+        }
+        $srch = new SearchBase(Lesson::DB_TBL, 'ordles');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
+        $srch->joinTable(Plan::DB_TBL_LESSON, 'LEFT JOIN', 'planles.planles_ordles_id = ordles.ordles_id', 'planles');
+        $srch->addCondition('planles.planles_plan_id', '=', $planId);
+        $srch->addCondition('orders.order_user_id', '=', $userId);
+        $srch->addFld('orders.order_id');
+        $srch->doNotCalculateRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (!empty($row)) {
+            return true;
+        }
+        $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
+        $srch->joinTable(Order::DB_TBL_GCLASS, 'INNER JOIN', 'ordcls.ordcls_grpcls_id = grpcls.grpcls_id', 'ordcls');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'ordcls.ordcls_order_id = orders.order_id', 'orders');
+        $srch->joinTable(Plan::DB_TBL_GCLASS, 'LEFT JOIN', 'plancls.plancls_grpcls_id = grpcls.grpcls_id', 'plancls');
+        $srch->addCondition('plancls.plancls_plan_id', '=', $planId);
+        $srch->addCondition('orders.order_user_id', '=', $userId);
+        $srch->addFld('orders.order_id');
+        $srch->doNotCalculateRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (!empty($row)) {
+            return true;
+        }
+        $this->error = Label::getLabel('LBL_ACCESS_DENIED');
+        return false;
+    }
+
 }
