@@ -58,7 +58,9 @@ class ChatsController extends DashboardController
         $srch = new MessageSearch($this->siteUserId, $threadId);
         $srch->applyPrimaryConditions();
         $srch->addSearchListingFields();
-        if (!API_CALL) {
+        if (API_CALL) {
+            $srch->addOrder('msg_id', 'ASC');
+        } else {
             $srch->addOrder('msg_id', 'DESC');
         }
         $srch->setPageNumber($post['page']);
