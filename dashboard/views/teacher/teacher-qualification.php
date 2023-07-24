@@ -46,7 +46,7 @@
                                             echo Label::getLabel('LBL_NA');
                                         } else {
                                         ?>
-                                            <a href="<?php echo MyUtility::makeFullUrl('Image', 'download', [Afile::TYPE_USER_QUALIFICATION_FILE, $qualificationData['uqualification_id']], CONF_WEBROOT_FRONT_URL); ?>" target="_blank" class="attachment-file">
+                                            <a href="<?php echo MyUtility::makeFullUrl('Teacher', 'downloadQualification', [$qualificationData['uqualification_id']]); ?>" target="_blank" class="attachment-file">
                                                 <svg class="icon icon--issue icon--attachement icon--small color-primary">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach' ?>"></use>
                                                 </svg>

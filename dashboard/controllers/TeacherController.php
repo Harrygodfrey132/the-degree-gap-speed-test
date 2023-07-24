@@ -622,4 +622,14 @@ class TeacherController extends DashboardController
         FatUtility::dieJsonSuccess(['data' => $availability->getAvailability($start, $end)]);
     }
 
+    public function downloadQualification(int $id)
+    {
+        $userId = UserQualification::getAttributesById($id, 'uqualification_user_id');
+        if ($userId != $this->siteUserId) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_Access_Denied'));
+        }
+        $file = new Afile(Afile::TYPE_USER_QUALIFICATION_FILE, 0);
+        $file->downloadByRecordId($id);
+    }
+
 }
