@@ -8,7 +8,8 @@ $frm->setFormTagAttribute('onsubmit', 'setupPaypalInfo(this); return(false);');
 $ub_paypal_email_address = $frm->getField('ub_paypal_email_address');
 $ub_paypal_email_address->developerTags['col'] = 8;
 $btnBack = $frm->getField('btn_back');
-$btnBack->addFieldTagAttribute('onclick', 'bankInfoForm();');
+$onClickBack = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : '$(".teacher-preferences-js").trigger("click");';
+$btnBack->addFieldTagAttribute('onclick', $onClickBack);
 ?>
 <div class="content-panel__head">
     <div class="d-flex align-items-center justify-content-between">
