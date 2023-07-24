@@ -144,7 +144,16 @@ class ThreadSearch extends SearchBase
         $srch->addCondition('msg.msg_thread_id', 'IN', $threadIds);
         $srch->addGroupBy('msg.msg_thread_id');
         $srch->doNotCalculateRecords();
-        return FatApp::getDb()->fetchAll($srch->getResultSet(), 'thread_id');
+        $rows = FatApp::getDb()->fetchAll($srch->getResultSet(), 'thread_id');
+        if (!empty($rows)) {
+            $files = MessageSearch::getAttachments(array_column($rows, 'msg_id'));
+            foreach ($rows as $key => $row) {
+                $filename = $files[$row['msg_id']]['file_name'] ?? $row['msg_text'];
+                $row['msg_text'] = empty($row['msg_text']) ? $filename : $row['msg_text'];
+                $rows[$key] = $row;
+            }
+        }
+        return $rows;
     }
 
     /**
