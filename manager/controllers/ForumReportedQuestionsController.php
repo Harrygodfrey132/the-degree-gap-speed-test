@@ -46,7 +46,7 @@ class ForumReportedQuestionsController extends AdminBaseController
         $srch->addMultipleFields([
             'IFNULL(frireason_name, frireason_identifier) as fquerep_title', 'fque_title',
             'CONCAT(user_first_name, " ", user_last_name) AS username', 'fquerep_frireason_id',
-            'fquerep_id', 'fquerep_added_on', 'fquerep_status'
+            'fquerep_id', 'fquerep_added_on', 'fquerep_status', 'fque_id'
         ]);
         $post['pageno'] = $post['pageno'] ?? 1;
         $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
@@ -178,14 +178,12 @@ class ForumReportedQuestionsController extends AdminBaseController
     {
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_keyword'), 'keyword', '');
-        $statusArr = ForumQuestion::getReportStatusArray();
-        $statusArr = ['-1' => Label::getLabel('LBL_All')] + $statusArr;
-        $frm->addSelectBox(Label::getLabel('LBL_Status'), 'status', $statusArr, '', array(), '');
+        $frm->addSelectBox(Label::getLabel('LBL_Status'), 'status', ForumQuestion::getReportStatusArray(), '', [], Label::getLabel('LBL_SELECT'));
+        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
+        $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fldCancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));
         $fldSubmit->attachField($fldCancel);
-        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
-        $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         return $frm;
     }
 
@@ -209,4 +207,5 @@ class ForumReportedQuestionsController extends AdminBaseController
         $frm->addSubmitButton('', 'submit', Label::getLabel('LBL_Save'));
         return $frm;
     }
+
 }
