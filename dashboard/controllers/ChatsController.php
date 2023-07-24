@@ -146,7 +146,7 @@ class ChatsController extends DashboardController
             MyUtility::dieJsonError($thread->getError());
         }
         /* Setup Thread Message */
-        $upload = $_FILES['upload'] ?? [];
+        $upload = empty($_FILES['upload']) ? [] : $_FILES['upload'];
         $threadId = $thread->getMainTableRecordId();
         $message = new ThreadMessage($threadId);
         if (!$message->setupMessage($this->siteUserId, $post['message'], $upload)) {
@@ -181,6 +181,7 @@ class ChatsController extends DashboardController
         $db->startTransaction();
         $threadId = $post['thread_id'];
         $message = new ThreadMessage($threadId);
+        $post['upload'] = empty($post['upload']) ? [] : $post['upload'];
         if (!$message->setupMessage($this->siteUserId, $post['message'], $post['upload'])) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError($message->getError());
