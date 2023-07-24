@@ -281,12 +281,20 @@ class PlansController extends DashboardController
             FatUtility::dieJsonError(Label::getLabel('LBL_Access_Denied'));
         }
         if ($planType == Plan::PLAN_TYPE_CLASSES) {
+            $teacherId = GroupClass::getAttributesById($recordId, 'grpcls_teacher_id');
+            if ($teacherId != $this->siteUserId) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_Access_Denied'));
+            }
             $data = ['plancls_grpcls_id' => $recordId, 'plancls_plan_id' => $planId];
             FatApp::getDb()->deleteRecords('tbl_plan_classes', ['smt' => 'plancls_grpcls_id = ?', 'vals' => [$recordId]]);
             if (!FatApp::getDb()->insertFromArray('tbl_plan_classes', $data, false, [], $data)) {
                 FatUtility::dieJsonError(FatApp::getDb()->getError());
             }
         } else {
+            $teacherId = Lesson::getAttributesById($recordId, 'ordles_teacher_id');
+            if ($teacherId != $this->siteUserId) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_Access_Denied'));
+            }
             $data = ['planles_ordles_id' => $recordId, 'planles_plan_id' => $planId];
             FatApp::getDb()->deleteRecords('tbl_plan_lessons', ['smt' => 'planles_ordles_id = ?', 'vals' => [$recordId]]);
             if (!FatApp::getDb()->insertFromArray('tbl_plan_lessons', $data, false, [], $data)) {
@@ -307,11 +315,19 @@ class PlansController extends DashboardController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         if ($planType == Plan::PLAN_TYPE_CLASSES) {
+            $teacherId = GroupClass::getAttributesById($recordId, 'grpcls_teacher_id');
+            if ($teacherId != $this->siteUserId) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_Access_Denied'));
+            }
             $data = ['smt' => 'plancls_grpcls_id = ?', 'vals' => [$recordId]];
             if (!FatApp::getDb()->deleteRecords('tbl_plan_classes', $data)) {
                 FatUtility::dieJsonError(FatApp::getDb()->getError());
             }
         } else {
+            $teacherId = Lesson::getAttributesById($recordId, 'ordles_teacher_id');
+            if ($teacherId != $this->siteUserId) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_Access_Denied'));
+            }
             $data = ['smt' => 'planles_ordles_id = ?', 'vals' => [$recordId]];
             if (!FatApp::getDb()->deleteRecords('tbl_plan_lessons', $data)) {
                 FatUtility::dieJsonError(FatApp::getDb()->getError());
