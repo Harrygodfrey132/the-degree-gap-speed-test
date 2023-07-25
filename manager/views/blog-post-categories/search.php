@@ -117,7 +117,7 @@ echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'srchFormPagin
                 var order = $.tableDnD.serialize('id');
                 order += '&pcat_id=' + pcat_id;
                 fcom.ajax(fcom.makeUrl('BlogPostCategories', 'updateOrder'), order, function (res) {
-                    searchBlogPostCategories(document.frmSearch);
+                    searchBlogPostCategories(document.srchForm);
                 });
             },
             dragHandle: ".dragHandle",

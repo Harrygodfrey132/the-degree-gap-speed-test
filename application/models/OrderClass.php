@@ -604,6 +604,7 @@ class OrderClass extends MyAppModel
             'orders.order_user_id', 'grpcls.grpcls_id',
             'ordcls.ordcls_id', 'ordcls.ordcls_amount',
             'ordcls.ordcls_discount',
+            'ordcls.ordcls_reward_discount',
         ]);
         $srch->doNotLimitRecords();
         $srch->doNotCalculateRecords();

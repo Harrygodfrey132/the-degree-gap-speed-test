@@ -36,7 +36,7 @@ class AdminEarningsController extends AdminBaseController
     {
         $post = FatApp::getPostedData();
         $post['pageno'] = $post['pageno'] ?? 1;
-        $post['pagesize'] = AppConstant::PAGESIZE;
+        $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
         $frm = $this->getSearchForm();
         if (!$post = $frm->getFormDataFromArray($post)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
@@ -46,7 +46,7 @@ class AdminEarningsController extends AdminBaseController
         $srch->addSearchListingFields();
         $srch->addOrder('admtxn_datetime', 'DESC');
         $srch->setPageNumber($post['pageno']);
-        $srch->setPageSize(AppConstant::PAGESIZE);
+        $srch->setPageSize($post['pagesize']);
         if (FatApp::getPostedData('export')) {
             return ['post' => FatApp::getPostedData(), 'srch' => $srch];
         }
@@ -56,39 +56,6 @@ class AdminEarningsController extends AdminBaseController
             'recordCount' => $srch->recordCount(),
         ]);
         $this->_template->render(false, false);
-    }
-
-    /**
-     * View Order Detail
-     */
-    public function view()
-    {
-        $ordId = FatApp::getPostedData('ordId');
-        $recordType = FatApp::getPostedData('recordType');
-        if (empty($ordId) || empty($recordType)) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
-        $langId = $this->siteLangId;
-        $adminId = $this->siteAdminId;
-        $srch = new ClassSearch($langId, $adminId, User::SUPPORT);
-        $srch->addCondition('ordcls.ordcls_id', '=', $ordId);
-        $path = 'admin-earnings/class-view.php';
-        if ($recordType == AppConstant::LESSON) {
-            $srch = new LessonSearch($langId, $adminId, User::SUPPORT);
-            $srch->addCondition('ordles.ordles_id', '=', $ordId);
-            $path = 'admin-earnings/lesson-view.php';
-        }
-        $srch->applyPrimaryConditions();
-        $srch->addSearchDetailFields();
-        $srch->setPageNumber(1);
-        $srch->setPageSize(1);
-        $orders = $srch->fetchAndFormat();
-        if (count($orders) < 1) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
-
-        $this->set('order', current($orders));
-        $this->_template->render(false, false, $path);
     }
 
     /**
