@@ -131,8 +131,14 @@ class WalletController extends DashboardController
         if (!$order->placeWalletOrder($post['amount'], $post['pmethod_id'])) {
             MyUtility::dieJsonError($order->getError());
         }
-        $url = MyUtility::makeFullUrl('Payment', 'charge', [$order->getMainTableRecordId()], CONF_WEBROOT_FRONT_URL);
-        MyUtility::dieJsonSuccess(['msg' => Label::getLabel('MSG_REDIRECTING_TO_PAYMENT_GATEWAY'), 'redirectUrl' => $url]);
+        $orderId = $order->getMainTableRecordId();
+        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$orderId], CONF_WEBROOT_FRONT_URL);
+        MyUtility::dieJsonSuccess([
+            'order_id' => $orderId,
+            'redirectUrl' => $redirectUrl,
+            'view_order_id' => $orderId,
+            'msg' => Label::getLabel('MSG_REDIRECTING_PLEASE_WAIT'),
+        ]);
     }
 
     /**
