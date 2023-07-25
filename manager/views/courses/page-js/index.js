@@ -49,7 +49,7 @@ $(document).ready(function () {
 
     view = function (courseId) {
         fcom.ajax(fcom.makeUrl('Courses', 'view', [courseId]), '', function (res) {
-            $.facebox(res, 'faceboxWidth');
+            $.yocoachmodal(res);
         });
     };
     userLogin = function (userId, courseId, action = 'edit') {

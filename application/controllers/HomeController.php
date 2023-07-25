@@ -234,7 +234,6 @@ class HomeController extends MyAppController
     /**
      * Function to get languages for autocomplete filter
      * 
-     * @param int $langId
      * @return array
      */
     public function getLanguages(string $keyword): array
@@ -255,4 +254,5 @@ class HomeController extends MyAppController
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 
+    
 }

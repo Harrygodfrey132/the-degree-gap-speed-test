@@ -7,50 +7,83 @@ var eventChart = null;
 var trafficChart = null;
 (function () {
     getTopClassLanguage = function (interval, intervalText) {
-        $('.topClassLanguage').html('<li>' + fcom.getLoader() + '</li>');
+        $('.topClassLanguage').html(fcom.getLoader());
         fcom.ajax(fcom.makeUrl('Home', 'topClassLanguages'), { interval: interval }, function (response) {
             $('.topClassLanguage').html(response);
             $('.languageDurationType-js').text(intervalText);
         }, { process: false });
     };
     getTopLessonLanguage = function (interval, intervalText) {
-        $('.topLessonLanguage').html('<li>' + fcom.getLoader() + '</li>');
+        $('.topLessonLanguage').html(fcom.getLoader());
         fcom.ajax(fcom.makeUrl('Home', 'topLessonLanguages'), { interval: interval }, function (response) {
             $('.topLessonLanguage').html(response);
             $('.languageDurationType-js2').text(intervalText);
         }, { process: false });
     };
+    getTopCourseCategories = function (interval, intervalText) {
+        $('.topCourseCategories').html('<li>' + fcom.getLoader() + '</li>');
+        fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), { interval: interval }, function (response) {
+            $('.topCourseCategories').html(response);
+            $('.crsCatgDurationType-js2').text(intervalText);
+        }, { process: false });
+    };
     getEventMeasurements = function (interval, intervalText) {
-        $('.analytics-event-measurements').html('<li>' + fcom.getLoader() + '</li>');
+        $('.analytics-event-measurements').html(fcom.getLoader());
         $('.analytic-event-chart').html('');
         chartEventData = null;
         if (eventChart) {
             eventChart.off();
             eventChart.detach();
-            eventChart = null;    
+            eventChart = null;
         }
-        
+        $('.eventDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsEvents'), { interval: interval }, function (response) {
             $('.analytics-event-measurements').html(response);
-            $('.eventDurationType-js').text(intervalText);
+
             if (chartEventData) {
-               eventChart =  new Chartist.Pie('.analytic-event-chart', chartEventData, {}, {});
+                eventChart = new Chartist.Pie('.analytic-event-chart', chartEventData, {
+                    donut: true,
+                    donutWidth: 40,
+                    donutSolid: true,
+                    startAngle: 280,
+                    labelInterpolationFnc: function(value,idx) {
+                        var sum = chartEventData.series.reduce((accumulator, currentValue) => {
+                            return parseInt(accumulator) + parseInt(currentValue)
+                          },0);
+                        return (parseInt(chartEventData.series[idx]) / sum * 100).toFixed(2) + '%';
+                      }
+                }, {
+                    
+                });
             }
         }, { process: false });
     };
     getTrafficAcquitions = function (interval, intervalText) {
-        $('.analytics-traffic--acquitions').html('<li>' + fcom.getLoader() + '</li>');
+        $('.analytics-traffic--acquitions').html(fcom.getLoader());
         $('.analytic-traffic-chart').html('');
         chartTrafficData = null;
         if (trafficChart) {
             trafficChart.detach();
             trafficChart = null;
         }
+        $('.trafficDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsTrafficAcquitions'), { interval: interval }, function (response) {
             $('.analytics-traffic--acquitions').html(response);
-            $('.trafficDurationType-js').text(intervalText);
             if (chartTrafficData) {
-                trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, {}, {});
+                trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, {
+                    donut: true,
+                    donutWidth: 40,
+                    donutSolid: true,
+                    startAngle: 280,
+                    labelInterpolationFnc: function(value,idx) {
+                        var sum = chartTrafficData.series.reduce((accumulator, currentValue) => {
+                            return parseInt(accumulator) + parseInt(currentValue)
+                          },0);
+                        return (parseInt(chartTrafficData.series[idx]) / sum * 100).toFixed(2) + '%';
+                      }
+                }, {
+                   
+                });
             }
         }, { process: false });
     };

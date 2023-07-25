@@ -44,6 +44,8 @@ class AdminStatistic
             'ALL_UNSCHEDULE_LESSONS' => static::getUnscheduleLessons(true),
             'TM_USERS_TOTAL' => static::getUsersTotal(),
             'ALL_USERS_TOTAL' => static::getUsersTotal(true),
+            'TM_ORDERS_TOTAL' => static::getOrdersTotal(),
+            'ALL_ORDERS_TOTAL' => static::getOrdersTotal(true),
         ];
         if (Course::isEnabled()) {
             $stats['TM_COURSES_REVENUE'] = static::getCoursesRevenue();
@@ -645,5 +647,26 @@ class AdminStatistic
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet(), 'groupDate');
+    }
+
+     /**
+     * Get ORDERS Total
+     * 
+     * @param bool $all
+     * @return int
+     */
+    private static function getOrdersTotal(bool $all = false): int
+    {
+        $srch = new SearchBase(Order::DB_TBL);
+        if (!$all) {
+            $datetime = MyDate::getStartEndDate(MyDate::TYPE_THIS_MONTH, NULL, true);
+            $srch->addCondition('order_addedon', '>=', $datetime['startDate']);
+            $srch->addCondition('order_addedon', '<=', $datetime['endDate']);
+        }
+        $srch->addMultipleFields(['COUNT(order_id) AS totalOrders']);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $records = FatApp::getDb()->fetch($srch->getResultSet());
+        return $records['totalOrders'] ?? 0;
     }
 }

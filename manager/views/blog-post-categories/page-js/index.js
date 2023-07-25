@@ -70,7 +70,7 @@ $(document).ready(function () {
     };
     categoryMediaForm = function (prodCatId) {
         fcom.ajax(fcom.makeUrl('BlogPostCategories', 'mediaForm', [prodCatId]), '', function (t) {
-            $.facebox(t);
+            $.yocoachmodal(t);
         });
     };
     deleteRecord = function (id) {

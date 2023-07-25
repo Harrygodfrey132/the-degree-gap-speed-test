@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="sectionbody">
-    <div class="tablewrap" >
+<div class="card-table">
+    <div class="table-responsive">
         <?php
         $arr_flds = [
             'listserial' => Label::getLabel('LBL_SRNO'),
@@ -11,7 +11,7 @@
         if ($canEdit) {
             $arr_flds['action'] = Label::getLabel('LBL_Action');
         }
-        $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+        $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
         $activeLabel = Label::getLabel('LBL_ACTIVE');
         $inactiveLabel = Label::getLabel('LBL_INACTIVE');
         $th = $tbl->appendElement('thead')->appendElement('tr');
@@ -51,15 +51,11 @@
                         $td->appendElement('plaintext', [], $str, true);
                         break;
                     case 'action':
-                        $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                        $action = new Action($row['splatform_id']);
                         if ($canEdit) {
-                            $li = $ul->appendElement("li", ['class' => 'droplink']);
-                            $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                            $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                            $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                            $innerLiEdit = $innerUl->appendElement('li');
-                            $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "addFormNew(" . $row['splatform_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                            $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'addFormNew(' . $row['splatform_id'] . ')');
                         }
+                        $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                         break;
                     default:
                         $td->appendElement('plaintext', [], $row[$key], true);
@@ -72,5 +68,5 @@
         }
         echo $tbl->getHtml();
         ?>
-    </div> 
-</div>	
+    </div>
+</div>

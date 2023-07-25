@@ -24,7 +24,7 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('ForumTags', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -33,7 +33,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('ForumTags', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             $(document).trigger('close.facebox');
         });
     };

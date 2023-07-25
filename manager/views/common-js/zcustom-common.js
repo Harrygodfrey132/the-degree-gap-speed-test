@@ -65,11 +65,7 @@ function isJson(str) {
             return '<div class="circularLoader"><svg class="circular" height="30" width="30"><circle class="path" cx="25" cy="25.2" r="19.9" fill="none" stroke-width="6" stroke-miterlimit="10"></circle> </svg> </div>';
         },
         updateFaceboxContent: function (t, cls) {
-            if (typeof cls == 'undefined' || cls == 'undefined') {
-                cls = '';
-            }
-            $.facebox(t, cls);
-            fcom.resetFaceboxHeight();
+            $.yocoachmodal(t);
         }
     });
     $(document).bind('reveal.facebox', function () {
@@ -127,11 +123,11 @@ function isJson(str) {
         if (pos == undefined)
             pos = 'pre';
         var str = str.toString().toLowerCase()
-                .replace(/\s+/g, '-')           // Replace spaces with -
-                .replace(/[^\w\-\/]+/g, '')       // Remove all non-word chars
-                .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-                .replace(/^-+/, '')             // Trim - from start of text
-                .replace(/-+$/, '');
+            .replace(/\s+/g, '-')           // Replace spaces with -
+            .replace(/[^\w\-\/]+/g, '')       // Remove all non-word chars
+            .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+            .replace(/^-+/, '')             // Trim - from start of text
+            .replace(/-+$/, '');
         if (extra && pos == 'pre') {
             str = extra + '/' + str;
         }
@@ -196,10 +192,10 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
             prevArrow: '<a data-role="none" class="slick-prev" aria-label="previous"></a>',
             nextArrow: '<a data-role="none" class="slick-next" aria-label="next"></a>',
             responsive: [
-                {breakpoint: 1050, settings: {slidesToShow: slidesToShow - 1}},
-                {breakpoint: 990, settings: {slidesToShow: 3}},
-                {breakpoint: 767, settings: {slidesToShow: 2}},
-                {breakpoint: 400, settings: {slidesToShow: 1}}
+                { breakpoint: 1050, settings: { slidesToShow: slidesToShow - 1 } },
+                { breakpoint: 990, settings: { slidesToShow: 3 } },
+                { breakpoint: 767, settings: { slidesToShow: 2 } },
+                { breakpoint: 400, settings: { slidesToShow: 1 } }
             ]
         }
     } else {
@@ -211,10 +207,10 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
             prevArrow: '<a data-role="none" class="slick-prev" aria-label="previous"></a>',
             nextArrow: '<a data-role="none" class="slick-next" aria-label="next"></a>',
             responsive: [
-                {breakpoint: 1050, settings: {slidesToShow: slidesToShow - 1}},
-                {breakpoint: 990, settings: {slidesToShow: 3}},
-                {breakpoint: 767, settings: {slidesToShow: 2}},
-                {breakpoint: 400, settings: {slidesToShow: 1}}
+                { breakpoint: 1050, settings: { slidesToShow: slidesToShow - 1 } },
+                { breakpoint: 990, settings: { slidesToShow: 3 } },
+                { breakpoint: 767, settings: { slidesToShow: 2 } },
+                { breakpoint: 400, settings: { slidesToShow: 1 } }
             ]
         }
     }
@@ -222,11 +218,11 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
 (function () {
     Slugify = function (str, str_val_id, is_slugify) {
         var str = str.toString().toLowerCase()
-                .replace(/\s+/g, '-')           // Replace spaces with -
-                .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-                .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-                .replace(/^-+/, '')             // Trim - from start of text
-                .replace(/-+$/, '');
+            .replace(/\s+/g, '-')           // Replace spaces with -
+            .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+            .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+            .replace(/^-+/, '')             // Trim - from start of text
+            .replace(/-+$/, '');
         if ($("#" + is_slugify).val() == 0)
             $("#" + str_val_id).val(str);
     };
@@ -251,7 +247,7 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
         });
     };
     escapeHtml = function (text) {
-        var map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+        var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
         return text.replace(/[&<>"']/g, function (m) {
             return map[m];
         });
@@ -290,7 +286,7 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
     };
     resetIframe = function (frame) {
         var height = $(frame).contents().height();
-        $(frame).css({height: height + 'px'});
+        $(frame).css({ height: height + 'px' });
         $(frame).parent('.iframe-content').css('height', height + 'px');
     };
     translateAndAutoFill = function (tableName, recordId, toLangId) {
@@ -329,3 +325,73 @@ function getSlickSliderSettings(slidesToShow, slidesToScroll, layoutDirection) {
         });
     }
 })();
+
+
+
+
+$(document).on("click", ".sidebarOpenerBtnJs", function () {
+    if ($(this).hasClass('active')) {
+        // $.cookie('adminSidebar', 0, { expires: 30, path: siteConstants.rooturl });
+        $("body").attr("data-sidebar-minimize", "on");
+        $(this).removeClass("active");
+        $(this).attr('title', langLbl.clickToExpand);
+
+    } else {
+        // $.cookie('adminSidebar', 1, { expires: 30, path: siteConstants.rooturl });
+        $("body").attr("data-sidebar-minimize", "off");
+        $(this).addClass("active");
+        $(this).attr('title', langLbl.clickToHide);
+    }
+    $('#sidebar').addClass("animating");
+    setInterval(function () { $('#sidebar').removeClass("animating"); }, 2000);
+});
+
+/* Active Sidebar Link. */
+$(document).ready(function () {
+    var uri = window.location.pathname.replace(/^\/|\/$/g, "");
+    $(".sidebarMenuJs .navLinkJs").each(function () {
+        var attr = $(this).attr("href");
+        var href = '';
+        if (typeof attr !== 'undefined' && attr !== false) {
+            var href = attr.replace(/^\/|\/$/g, "");
+        }
+        if (uri.includes(href)) {
+            markNavActive($(this));
+        }
+    });
+
+    $(".navLinkJs.active:not(.noCollapseJs)").closest('ul').addClass('show').siblings('.menuLinkJs').addClass('active').removeClass('collapsed');
+
+    $('.tabs-nav-js li a').click(function () {
+        $('.tabs-nav-js li a').removeClass('active');
+        $(this).addClass('active');
+    });
+
+});
+
+
+markNavActive = function (ele) {
+    if (!ele.hasClass("active")) {
+        ele.addClass("active");
+    }
+    var menuLink = ele.parents("li").find(".menuLinkJs");
+    menuLink.addClass("active").removeClass('collapsed');
+    var target = menuLink.data('bsTarget');
+    $(target).addClass('show');
+};
+
+
+$( document ).ready(function() {
+    setTimeout(myGreeting, 5000);
+    function myGreeting() {
+         /* Bind bootstrap tooltip with ajax elements. */
+            $('[data-bs-toggle="tooltip"]').tooltip({
+                trigger: 'hover'
+            }).on('click', function () {
+                setTimeout(() => {
+                    $(this).tooltip('hide');
+                }, 100);
+            });
+      }  
+});
+ 

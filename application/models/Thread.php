@@ -376,9 +376,9 @@ class Thread extends MyAppModel
      * @param array $post
      * @return array
      */
-    public static function getUserThreads(int $userId, int $type, array $post): array
+    public static function getUserThreads(int $userId, array $post): array
     {
-        $srch = new ThreadSearch($userId, $type);
+        $srch = new ThreadSearch($userId);
         $srch->applyPrimaryConditions();
         $srch->applySearchConditions($post);
         $srch->addSearchListingFields();
@@ -409,9 +409,7 @@ class Thread extends MyAppModel
         $unreadThreads = FatApp::getDb()->fetchAll($srch->getResultSet());
 
         foreach ($unreadThreads as $unreadThread) {
-            $userPrivateThreads = static::getUserThreads($unreadThread['thusr_user_id'], static::PRIVATE, ['status' => 0, 'keyword' => '']);
-            $userGroupThreads = static::getUserThreads($unreadThread['thusr_user_id'], static::GROUP, ['status' => 0, 'keyword' => '']);
-            $totalUnreadThreads = array_merge($userPrivateThreads, $userGroupThreads);
+            $totalUnreadThreads = static::getUserThreads($unreadThread['thusr_user_id'],  ['status' => 0, 'keyword' => '']);
             $tpl = new FatTemplate('ChatsController', 'getMailTemplate');
             $tpl->set('totalUnreadThreads', $totalUnreadThreads);
             $tpl->set('headingImages', static::HEADINGIMAGE);

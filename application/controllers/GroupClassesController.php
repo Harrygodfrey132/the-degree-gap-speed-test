@@ -61,7 +61,7 @@ class GroupClassesController extends MyAppController
             'recordCount' => $srch->recordCount(),
             'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP')
         ]);
-        IF(API_CALL){
+        if(API_CALL){
             $myDate = new MyDate();
             $myDate->setMonthAndWeekNames();
             $this->set('myDate', $myDate);

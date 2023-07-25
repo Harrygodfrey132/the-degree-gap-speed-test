@@ -616,8 +616,14 @@ class Lesson extends MyAppModel
         $srch->addCondition('order_status', '=', Order::STATUS_COMPLETED);
         $srch->addCondition('ordles_status', 'IN', [static::UNSCHEDULED, static::SCHEDULED]);
         $srch->addMultipleFields([
+<<<<<<< HEAD
             'ordles.ordles_commission','ordles.ordles_lesson_starttime', 'ordles.ordles_amount', 'order_discount_value', 'order_net_amount', 'ordles_discount', 'ordles_reward_discount',
             'ordles.ordles_order_id', 'ordles.ordles_id', 'ordles.ordles_id', 'ordles.ordles_tlang_id', 'order_item_count',
+=======
+            'ordles.ordles_lesson_starttime', 'ordles.ordles_amount', 'order_discount_value',
+            'order_net_amount', 'ordles_discount', 'ordles_reward_discount', 'ordles.ordles_commission',
+            'ordles.ordles_order_id', 'ordles.ordles_id', 'ordles.ordles_tlang_id', 'order_item_count',
+>>>>>>> a28c0e00b6ce9011852a526159ce473e5aff3711
             'ordles.ordles_lesson_endtime', 'ordles.ordles_teacher_id', 'ordles.ordles_teacher_id as teacher_id', 'order_total_amount',
             'teacher.user_first_name as teacher_first_name', 'teacher.user_last_name as teacher_last_name',
             'teacher.user_email as teacher_email', 'teacher.user_timezone as teacher_timezone',

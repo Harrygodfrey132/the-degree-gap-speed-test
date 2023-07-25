@@ -13,7 +13,7 @@ $arrFlds = [
     'user_active' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -28,6 +28,7 @@ foreach ($arrListing as $sn => $row) {
     $srNo++;
     $tr = $tbl->appendElement('tr', []);
     foreach ($arrFlds as $key => $val) {
+        $tdAttr = ('action' == $key) ? ['class' => 'align-right'] : [];
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'listserial':
@@ -82,25 +83,17 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $yesNoArr[$verified], true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW'), "onclick" => "view(" . $row['user_id'] . ");"], Label::getLabel('LBL_VIEW'), true);
-                $innerLi = $innerUl->appendElement('li');
+                $action = new Action($row['user_id']);
+                $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['user_id'] . ')');
                 if ($canEdit) {
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT'), "onclick" => "userForm(" . $row['user_id'] . ");"], Label::getLabel('LBL_EDIT'), true);
-                    $innerLi = $innerUl->appendElement("li");
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'userForm(' . $row['user_id'] . ')');
                 }
-                $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_TRANSACTIONS'), "onclick" => "transactions(" . $row['user_id'] . ");"], Label::getLabel('LBL_TRANSACTIONS'), true);
-                $innerLi = $innerUl->appendElement('li');
+                $action->addOtherBtn(Label::getLabel('LBL_LOGIN_INTO_PROFILE'),  'userLogin(' . $row['user_id'] . ')', 'login');
+                $action->addOtherBtn(Label::getLabel('LBL_TRANSACTIONS'), 'transactions(' . $row['user_id'] . ')', 'sync-currency');
                 if ($canEdit) {
-                    $innerLi->appendElement('a', ['href' => "javascript:void(0)", 'onClick' => "changePassword(" . $row['user_id'] . ");", 'class' => 'button small green redirect--js', 'title' => Label::getLabel('LBL_CHANGE_PASSWORD')], Label::getLabel('LBL_CHANGE_PASSWORD'), true);
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => "javascript:void(0)", 'onClick' => "userLogin(" . $row['user_id'] . ");", 'class' => 'button small green redirect--js', 'title' => Label::getLabel('LBL_LOGIN_INTO_PROFILE')], Label::getLabel('LBL_LOGIN_INTO_PROFILE'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_CHANGE_PASSWORD'), 'changePassword(' . $row['user_id'] . ')', 'password');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key] ?? Label::getLabel('LBL_NA'), true);

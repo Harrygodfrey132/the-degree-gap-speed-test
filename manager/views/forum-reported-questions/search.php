@@ -10,7 +10,7 @@ $arrFlds['fquerep_added_on'] = Label::getLabel('LBL_Added_By');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered table-dragable', 'id' => 'teachingLangages']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'teachingLangages']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
@@ -33,17 +33,14 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $reportStatus[$row['fquerep_status']]);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $viewLi = $innerUl->appendElement('li');
-                $viewLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['fquerep_id'] . ")"], Label::getLabel('LBL_View'), true);
-                if ($row['fquerep_status'] == ForumQuestion::QUEST_REPORTED_PENDING) {
-                    $actionLi = $innerUl->appendElement("li");
-                    $actionLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Action'), "onclick" => "actionForm(" . $row['fquerep_id'] . ")"], Label::getLabel('LBL_Action'), true);
+                $action = new Action($row['fque_id']);
+                $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['fquerep_id'] . ')');
+                if ($canEdit) {
+                    if ($row['fquerep_status'] == ForumQuestion::QUEST_REPORTED_PENDING) {
+                        $action->addOtherBtn(Label::getLabel('LBL_Action'),  'actionForm(' . $row['fquerep_id'] . ')', 'edit');
+                    }
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

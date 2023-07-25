@@ -16,7 +16,7 @@ if ($canEdit) {
 } else {
     unset($arr_flds['dragdrop']);
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered', 'id' => 'blockListingTbl']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'blockListingTbl']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -65,19 +65,15 @@ foreach ($arr_listing as $sn => $row) {
                     <span data-off="' . $activeLabel . '" data-on="' . $inactiveLabel . '" class="switch-labels"></span>
                     <span class="switch-handles ' . $statusClass . '"></span>
                   </label>';
-                  $td->appendElement('plaintext', [], $str, true);
-              
+                $td->appendElement('plaintext', [], $str, true);
+
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
+                $action = new Action($row['epage_id']);
                 if ($canEdit && $row['epage_editable'] == AppConstant::YES) {
-                    $li = $ul->appendElement("li", ['class' => 'droplink']);
-                    $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                    $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                    $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                    $innerLiEdit = $innerUl->appendElement('li');
-                    $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "addBlockFormNew(" . $row['epage_id'] . ")"], Label::getLabel('LBL_Edit'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_Edit'), 'addBlockFormNew(' . $row['epage_id'] . ')');
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);
@@ -100,4 +96,3 @@ echo $tbl->getHtml();
         });
     });
 </script>
-

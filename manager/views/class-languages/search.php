@@ -10,7 +10,7 @@ $arrFlds = [
     'totalsold' => Label::getLabel('LBL_TOTAL_SOLD'),
     'action' => Label::getLabel('LBL_ACTION')
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -33,7 +33,7 @@ foreach ($records as $sn => $row) {
                     'class' => 'button small green',
                     'title' => Label::getLabel('LBL_View'),
                     "onclick" => "viewAll(" . $row['tlang_id'] . ")"
-                        ], '<i class="ion-eye icon"></i>', true);
+                ], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

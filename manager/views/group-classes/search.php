@@ -14,7 +14,7 @@ $arr_flds = [
     'grpcls_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_Action'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -47,17 +47,12 @@ foreach ($classes as $sn => $row) {
                 $td->appendElement('plaintext', [], GroupClass::getStatuses($row[$key]), true);
                 break;
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green'], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => 'javascript:;', 'onclick' => 'viewLearners(' . $row['grpcls_id'] . ');', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View_Learners')], Label::getLabel('LBL_Learners'), true);
+                $action = new Action($row['grpcls_id']);
+                $action->addViewBtn(Label::getLabel('LBL_View_Learners'),'viewLearners(' . $row['grpcls_id'] . ')');
                 if ($row['grpcls_type'] == GroupClass::TYPE_PACKAGE) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => MyUtility::makeUrl('PackageClasses') . '?grpcls_parent=' . $row['grpcls_id'], 'class' => 'button small green', 'title' => Label::getLabel('LBL_CLasses')], Label::getLabel('LBL_CLasses'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_CLasses'),'javascript:void(0)','classes',MyUtility::makeUrl('PackageClasses') . '?grpcls_parent=' . $row['grpcls_id']);
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], html_entity_decode($row[$key]));

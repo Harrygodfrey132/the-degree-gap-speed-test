@@ -17,7 +17,7 @@ $arr_flds = [
     'ordcrs_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -29,15 +29,9 @@ foreach ($arrListing as $row) {
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'action':
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_OPTIONS')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-
-                $innerLiEdit = $innerUl->appendElement('li');
-                $innerLiEdit->appendElement('a', ['href' => MyUtility::makeUrl('Orders', 'view', [$row['order_id']]), 'class' => 'button small green', 'title' => Label::getLabel('LBL_VIEW')], Label::getLabel('LBL_VIEW'), true);
-
+                $action = new Action($row['order_id']);
+                $action->addOtherBtn(Label::getLabel('LBL_VIEW'), 'javascript:void(0)', 'view', MyUtility::makeUrl('Orders', 'view', [$row['order_id']]));
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'order_id':
                 $td->appendElement('plaintext', [], Order::formatOrderId(FatUtility::int($row[$key])), true);

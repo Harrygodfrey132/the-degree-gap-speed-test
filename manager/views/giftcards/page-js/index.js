@@ -17,7 +17,7 @@ $(document).ready(function () {
     };
     viewGiftCard = function (ordgiftId) {
         fcom.ajax(fcom.makeUrl('Giftcards', 'view'), {ordgiftId: ordgiftId}, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     reloadOrderList = function () {

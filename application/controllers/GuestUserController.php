@@ -167,9 +167,9 @@ class GuestUserController extends MyAppController
             'autoLogin' => $autoLogin
         ];
         if (API_CALL && $autoLogin) {
-            $response = array_merge($response, [
-                'token' => $auth->getToken(), 'user' => User::getDetail(UserAuth::getLoggedUserId())
-            ]);
+            $response['token'] = $auth->getToken();
+            $response['user'] = User::getDetail(UserAuth::getLoggedUserId());
+            $response['user']['user_photo'] = User::getPhoto(UserAuth::getLoggedUserId());
         }
         MyUtility::dieJsonSuccess($response);
     }

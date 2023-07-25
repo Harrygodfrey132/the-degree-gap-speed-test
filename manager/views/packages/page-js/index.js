@@ -40,7 +40,7 @@ $(document).ready(function () {
     };
     view = function (ordpkgId) {
         fcom.ajax(fcom.makeUrl('Packages', 'view'), {ordpkgId: ordpkgId}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     clearSearch = function () {

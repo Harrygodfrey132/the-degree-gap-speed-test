@@ -19,7 +19,7 @@ class AppToken extends FatModel
         $srch->addCondition('apptkn_user_id', '=', $userId);
         $srch->doNotCalculateRecords();
         $rs = $srch->getResultSet();
-        return FatApp::getDb()->fetch($rs);
+        return FatApp::getDb()->fetch($rs) ?? [];
     }
 
     public function getData(string $token)

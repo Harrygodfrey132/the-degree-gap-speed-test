@@ -172,7 +172,7 @@ class Issue extends MyAppModel
             '{session_type}' => $sessionType,
             '{class_lesson_name}' => $data['ordles_title'],
             '{schedule_date}' => MyDate::showDate($data['ordles_lesson_starttime']),
-            '{start_time}' => MyDate::showDate($data['ordles_lesson_starttime']),
+            '{start_time}' => MyDate::showTime($data['ordles_lesson_starttime']),
             '{end_time}' => MyDate::showTime($data['ordles_lesson_endtime']),
             '{time_offset}' => "(" . CONF_SERVER_TIMEZONE . " " . MyDate::getOffset(CONF_SERVER_TIMEZONE) . ")",
             '{learner_comment}' => nl2br($logs['reislo_comment']),

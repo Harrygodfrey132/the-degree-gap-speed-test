@@ -8,6 +8,7 @@ $arr_flds = [
     'ordsub_enddate' => Label::getLabel('LBL_END_DATE'),
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
+    'order_total_amount' => Label::getLabel('LBL_AMOUNT'),
     'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
     'order_reward_value' => Label::getLabel('LBL_REWARDS'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
@@ -15,7 +16,7 @@ $arr_flds = [
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
     'ordsub_status' => Label::getLabel('LBL_STATUS')
 ];
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive table--hovered']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -43,6 +44,7 @@ foreach ($subscriptions as $row) {
             case 'order_type':
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
                 break;
+            case 'order_total_amount':
             case 'order_net_amount':
             case 'ordles_discount':
             case 'order_discount_value':

@@ -156,3 +156,56 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 ('CONF_REWARD_POINT_MINIMUM_USE', '10', 0),
 ('CONF_REWARD_POINT_MULTIPLIER', '10', 0);
 DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_REFERRAL_SETTINGS'; 
+
+-- ----------------------------------------
+-- task-106266-csv-export
+-- ----------------------------------------
+CREATE TABLE tbl_export_logs (
+  export_id int NOT NULL,
+  export_file varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  export_sql text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  export_type varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  export_records int NOT NULL,
+  export_filters json DEFAULT NULL,
+  export_status int NOT NULL,
+  export_headers json NOT NULL,
+  export_started datetime DEFAULT NULL,
+  export_finished datetime DEFAULT NULL,
+  export_download datetime DEFAULT NULL,
+  export_created datetime NOT NULL,
+  export_updated datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE tbl_export_logs  ADD PRIMARY KEY (export_id);
+ALTER TABLE tbl_export_logs  MODIFY export_id int NOT NULL AUTO_INCREMENT;
+
+-- ----------------------------------------
+-- Task-106735 Zoom JWT to OAuth App
+-- ----------------------------------------
+DELETE FROM `tbl_meeting_tools` WHERE `tbl_meeting_tools`.`metool_code` = 'ZoomMeeting';
+INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `metool_iframe`, `metool_settings`, `metool_info`) VALUES
+(3, 'ZoomMeeting', 1, 1, '[{\"oauth_account_id\":{\"type\":\"text\",\"label\":\"LBL_oauth_account_id\",\"value\":\"Oauth Account Id\",\"options\":[],\"helptext\":\"account id\",\"placeholder\":\"account id\"}},{\"oauth_client_id\":{\"type\":\"text\",\"label\":\"LBL_oauth_client_id\",\"value\":\"Oauth Client Id\",\"options\":[],\"helptext\":\"client id\",\"placeholder\":\"client id\"}},{\"oauth_client_secret\":{\"type\":\"text\",\"label\":\"LBL_oauth_client_secret\",\"value\":\"Oauth Client Secret\",\"options\":[],\"helptext\":\"client secret\",\"placeholder\":\"client secret\"}},{\"sdk_client_id\":{\"type\":\"text\",\"label\":\"LBL_sdk_client_id\",\"value\":\"Sdk Client Id\",\"options\":[],\"helptext\":\"Meeting SDK client id\",\"placeholder\":\"Meeting SDK client id\"}},{\"sdk_client_secret\":{\"type\":\"text\",\"label\":\"LBL_sdk_client_secret\",\"value\":\"Sdk Client Secret\",\"options\":[],\"helptext\":\"Meeting SDK client secret\",\"placeholder\":\"Meeting SDK client secret\"}},{\"license_count\":{\"type\":\"text\",\"label\":\"LBL_LICENSE_COUNT\",\"value\":\"10\",\"options\":[],\"helptext\":\"License Count\",\"placeholder\":\"License Count\"}},{\"free_meeting_duration\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"45\",\"options\":[],\"helptext\":\"Free Meeting Duration\",\"placeholder\":\"Free Meeting Duration\"}},{\"join_from_app\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"1\",\"options\":[],\"helptext\":\"Join From App\",\"placeholder\":\"Join From App\"}},{\"version\":{\"type\":\"text\",\"label\":\"LBL_ZOOM_VERSION\",\"value\":\"2.13.0\",\"options\":[],\"helptext\":\"Zoom Version\",\"placeholder\":\"Zoom Version\"}}]', 'The Zoom Developer Platform is an open platform that allows third-party developers to build applications and integrations upon Zoom’s video-first unified communications platform. Leverage APIs, Webhooks and SDKs to build custom applications and super-power your business with a powerful collaboration suite.');
+
+-- ----------------------------------------
+-- task-110120-admin-theme-intigration
+-- ----------------------------------------
+CREATE TABLE `tbl_pages_language_data` (
+  `plang_id` int NOT NULL,
+  `plang_key` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_lang_id` int NOT NULL,
+  `plang_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_summary` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_warring_msg` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_recommendations` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_replacements` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_helping_text` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `tbl_pages_language_data`
+  ADD PRIMARY KEY (`plang_id`),
+  ADD UNIQUE KEY `plang_key` (`plang_key`,`plang_lang_id`);
+
+ALTER TABLE `tbl_pages_language_data`
+  MODIFY `plang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES
+(1, 'page-lang-data', 1, 'Page lang data', 'Page lang data', 'Page lang data', 'Page lang data', '', 'Page lang data');

@@ -110,7 +110,7 @@ $(document).ready(function () {
         if (ch == false) {
             $('#confEnableCoursesJs').prop('checked', true);
             fcom.ajax(fcom.makeUrl('Configurations', 'checkCourses'), {}, function (res) {
-                $.facebox(res);
+                $.yocoachmodal(res);
             });
         }
     };
@@ -121,7 +121,7 @@ $(document).ready(function () {
     };
     contactTeam = function () {
         fcom.ajax(fcom.makeUrl('Configurations', 'contactTeam'), {}, function (res) {
-            $.facebox(res);
+            $.yocoachmodal(res);
         });
     };
     setupContactReq = function (frm) {

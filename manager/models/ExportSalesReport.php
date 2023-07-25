@@ -15,6 +15,7 @@ class ExportSalesReport extends Export
             'slstat_date' => Label::getLabel('LBL_DATE'),
             'slstat_total_sales' => Label::getLabel('LBL_GROSS_SALES'),
             'slstat_discount' => Label::getLabel('LBL_DISCOUNT'),
+            'slstat_credit_discount' => Label::getLabel('LBL_REWARDS'),
             'slstat_net_sales' => Label::getLabel('LBL_NET_SALES'),
         ];
         return [
@@ -22,6 +23,7 @@ class ExportSalesReport extends Export
             '(IFNULL(slstat_les_sales,0) + IFNULL(slstat_cls_sales,0) + IFNULL(slstat_les_discount,0) '
             . ' + IFNULL(slstat_cls_discount,0)) AS slstat_total_sales',
             '(IFNULL(slstat_les_discount,0) + IFNULL(slstat_cls_discount,0)) AS slstat_discount',
+            '(IFNULL(slstat_les_credit_discount,0) + IFNULL(slstat_cls_credit_discount,0)) AS slstat_credit_discount',
             '(IFNULL(slstat_les_sales,0) + IFNULL(slstat_cls_sales,0)) AS slstat_net_sales',
         ];
     }
@@ -35,6 +37,7 @@ class ExportSalesReport extends Export
                 'slstat_date' => MyDate::formatDate($row['slstat_date'], 'Y-m-d'),
                 'slstat_total_sales' => MyUtility::formatMoney($row['slstat_total_sales']),
                 'slstat_discount' => MyUtility::formatMoney($row['slstat_discount']),
+                'slstat_credit_discount' => MyUtility::formatMoney($row['slstat_credit_discount']),
                 'slstat_net_sales' => MyUtility::formatMoney($row['slstat_net_sales']),
             ]);
             $count++;

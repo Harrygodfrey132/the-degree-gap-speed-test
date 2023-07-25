@@ -124,7 +124,7 @@
                                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject'; ?>"></use>
                                                                     </svg>
                                                                 </span>
-                                                                <?php echo Label::getLabel('LBL_LANGUAGES'); ?>
+                                                                <?php echo Label::getLabel('LBL_POPULAR_LANGUAGES'); ?>
                                                             </a>
                                                         </li>
                                                         <?php
@@ -143,7 +143,7 @@
                                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#icon-subject-filter'; ?>"></use>
                                                                     </svg>
                                                                 </span>
-                                                                <?php echo Label::getLabel('LBL_COURSES'); ?>
+                                                                <?php echo Label::getLabel('LBL_TOP_COURSES_CATEGORIES'); ?>
                                                             </a>
                                                         </li>
                                                         <?php
@@ -207,11 +207,7 @@
                 echo $this->includeTemplate('home/_partial/topTeachers.php', ['topRatedTeachers' => $topRatedTeachers, 'siteLangId' => $siteLangId, 'isCourseAvailable' => $isCourseAvailable], false);
                 break;
             case ExtraPage::BLOCK_BROWSE_TUTOR:
-                ?>
-                <section class="section section--cta" style="background-image:url(<?php echo CONF_WEBROOT_FRONTEND ?>images/2000x600.jpg);">
-                    <?php echo FatUtility::decodeHtmlEntities($row['epage_content']); ?>
-                </section>
-                <?php
+                echo FatUtility::decodeHtmlEntities($row['epage_content']);
                 break;
             case ExtraPage::BLOCK_CLASSES:
                 echo $this->includeTemplate('home/_partial/upcomingClasses.php', ['classes' => $classes, 'bookingBefore' => $bookingBefore, 'siteUserId' => $siteUserId], false);

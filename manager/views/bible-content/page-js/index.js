@@ -20,8 +20,8 @@ $(document).ready(function () {
     addForm = function (id) {
         fcom.resetEditorInstance();
         fcom.ajax(fcom.makeUrl('BibleContent', 'form', [id]), '', function (t) {
-            $.facebox(t, 'faceboxWidth');
-            var frm = $('#facebox form')[0];
+            $.yocoachmodal(t);
+            var frm = $('.modal form')[0];
             var validator = $(frm).validation({errordisplay: 3});
             $(frm).submit(function (e) {
                 e.preventDefault();
@@ -46,8 +46,8 @@ $(document).ready(function () {
     addLangForm = function (pageId, langId) {
         fcom.resetEditorInstance();
         fcom.ajax(fcom.makeUrl('BibleContent', 'langForm', [pageId, langId]), '', function (t) {
-            $.facebox(t);
-            var frm = $('#facebox form')[0];
+            $.yocoachmodal(t);
+            var frm = $('.modal form')[0];
             var validator = $(frm).validation({errordisplay: 3});
             $(frm).submit(function (e) {
                 e.preventDefault();

@@ -31,4 +31,14 @@ class HomeController extends AccountController
         FatUtility::dieJsonSuccess(['slug' => $slug]);
     }
 
+    public function paymentMethods()
+    {
+        $minAmount = FatApp::getConfig('MINIMUM_GIFT_CARD_AMOUNT');
+        $wallet = ($this->siteUser['user_wallet_balance'] > $minAmount);
+        $this->set('balance', $this->siteUser['user_wallet_balance']);
+        $this->set('methods', PaymentMethod::getPayins($wallet));
+        $this->set('currency', MyUtility::getSystemCurrency());
+        $this->_template->render(false, false);
+    }
+
 }

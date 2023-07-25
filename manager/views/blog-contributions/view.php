@@ -1,54 +1,59 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_Contribution_Detail'); ?></h4>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Contribution_Detail'); ?></h3>
     </div>
-    <div class="sectionbody space">
-        <div class="border-box border-box--space">
-            <table class="table table-responsive table--hovered">
+</div>
+
+<div class="form-edit-body p-0">
+    <div class="table-group mb-1">
+        <div class="table-group-head">
+            <h6 class="mb-0"><?php echo Label::getLabel('LBL_Details'); ?></h6>
+        </div>
+        <div class="table-group-body">
+            <table class="table table-coloum">
                 <tr>
-                    <td style="width: 35%;"><?php echo Label::getLabel('LBL_FULL_NAME'); ?></td>
+                    <th style="width: 35%;"><?php echo Label::getLabel('LBL_FULL_NAME'); ?></th>
                     <td><?php echo ucfirst($data['bcontributions_author_first_name'] . ' ' . $data['bcontributions_author_last_name']); ?></td>
                 </tr>
                 <tr>
-                    <td><?php echo Label::getLabel('LBL_EMAIL'); ?></td>
+                    <th><?php echo Label::getLabel('LBL_EMAIL'); ?></th>
                     <td><?php echo $data['bcontributions_author_email']; ?></td>
                 </tr>
                 <tr>
-                    <td><?php echo Label::getLabel('LBL_PHONE'); ?></td>
+                    <th><?php echo Label::getLabel('LBL_PHONE'); ?></th>
                     <td><?php echo $data['bcontributions_author_phone']; ?></td>
                 </tr>
                 <tr>
-                    <td><?php echo Label::getLabel('LBL_POSTED_ON'); ?></td>
+                    <th><?php echo Label::getLabel('LBL_POSTED_ON'); ?></th>
                     <td><?php echo MyDate::formatDate($data['bcontributions_added_on']); ?></td>
                 </tr>
                 <tr>
-                    <td><?php echo Label::getLabel('LBL_STATUS'); ?></td>
+                    <th><?php echo Label::getLabel('LBL_STATUS'); ?></th>
                     <td><?php echo $statusArr[$data['bcontributions_status']]; ?></td>
                 </tr>
                 <?php if (!empty($fileData)) { ?>
                     <tr>
-                        <td><?php echo Label::getLabel('LBL_ATTACHED_FILE'); ?></td>
+                        <th><?php echo Label::getLabel('LBL_ATTACHED_FILE'); ?></th>
                         <td><a target="_new" href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_BLOG_CONTRIBUTION, $fileData['file_record_id']]); ?>"><?php echo $fileData['file_name']; ?></a></td>
                     </tr>
                 <?php } ?>
             </table>
-            <div class="repeatedrow">
-                <div class="form_horizontal">
-                    <h3><i class="ion-person icon"></i><?php echo Label::getLabel('LBL_Update_Status'); ?></h3>
-                </div>
-                <div class="rowbody">
-                    <div class="listview">
-                        <?php
-                        $frm->setFormTagAttribute('class', 'web_form form_horizontal');
-                        $frm->developerTags['colClassPrefix'] = 'col-sm-';
-                        $frm->developerTags['fld_default_col'] = '12';
-                        $frm->setFormTagAttribute('onsubmit', 'updateStatus(this); return(false);');
-                        echo $frm->getFormHtml();
-                        ?>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
-</section>
+    <div class="table-group">
+        <div class="table-group-head">
+            <h6 class="mb-0"><?php echo Label::getLabel('LBL_Update_Status'); ?></h6>
+        </div>
+        <div class="table-group-body">
+            <?php
+            $frm->setFormTagAttribute('class', 'form form_horizontal');
+            $frm->developerTags['colClassPrefix'] = 'col-sm-';
+            $frm->developerTags['fld_default_col'] = '12';
+            $frm->setFormTagAttribute('onsubmit', 'updateStatus(this); return(false);');
+            echo $frm->getFormHtml();
+            ?>
+        </div>
+    </div>
+</div>

@@ -1,6 +1,6 @@
 /* global fcom */
 $(document).ready(function () {
-    searchClass(document.frmClassSearch);
+    searchClass(document.srchForm);
     $("input[name='ordcls_tlang']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'autoCompleteJson'),
@@ -26,12 +26,12 @@ $(document).ready(function () {
 (function () {
     var dv = '#listing';
     goToSearchPage = function (pageno) {
-        var frm = document.frmClassSearchPaging;
+        var frm = document.srchFormPaging;
         $(frm.pageno).val(pageno);
         searchClass(frm);
     };
     reloadList = function () {
-        searchClass(document.frmClassSearchPaging);
+        searchClass(document.srchFormPaging);
     };
     searchClass = function (form) {
         var data = data = fcom.frmData(form);
@@ -41,12 +41,12 @@ $(document).ready(function () {
     };
     viewClass = function (ordclsId) {
         fcom.ajax(fcom.makeUrl('Classes', 'view'), {ordclsId: ordclsId}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     clearSearch = function () {
-        document.frmClassSearch.reset();
+        document.srchForm.reset();
         $("input[name='ordcls_tlang_id']").val('');
-        searchClass(document.frmClassSearch);
+        searchClass(document.srchForm);
     };
 })();

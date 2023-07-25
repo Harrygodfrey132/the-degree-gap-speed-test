@@ -141,12 +141,15 @@ class FatTemplate
         return $str;
     }
 
-    public function includeTemplate($tplPath, $variables = [], $convertVariablesToHtmlentities = true)
+    public function includeTemplate($tplPath, $variables = [], $convertVariablesToHtmlentities = true, $return_content = false)
     {
         $template = new FatTemplate('', '');
         FatApplication::getInstance()->setVariablesToTemplateFromProvider($tplPath, $template);
         foreach ($variables as $key => $val) {
             $template->set($key, $val);
+        }
+        if ($return_content) {
+            return $template->render(false, false, $tplPath, $return_content, $convertVariablesToHtmlentities);
         }
         $template->render(false, false, $tplPath, false, $convertVariablesToHtmlentities);
     }

@@ -17,12 +17,12 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('TeachLanguage', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     langForm = function (tLangId, langId) {
         fcom.ajax(fcom.makeUrl('TeachLanguage', 'langForm', [tLangId, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -31,7 +31,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.tLangId, langId);
@@ -46,7 +46,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'langSetup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 if (!element.find('a').hasClass('media-js')) {
                     let langId = element.find('a').attr('data-id');
@@ -97,7 +97,7 @@ $(document).ready(function () {
 
     mediaForm = function (tLangId) {
         fcom.ajax(fcom.makeUrl('TeachLanguage', 'mediaForm', [tLangId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     removeFile = function (tLangId, fileType) {

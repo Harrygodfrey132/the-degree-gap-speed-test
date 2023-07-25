@@ -188,11 +188,20 @@
         .is-preview-on.is-filter-fixed .section-filters{
             top:60px;
         }
-        .is-preview-on .sidebar{top:30px;}
+        .is-preview-on .sidebar{
+            top:30px;
+        }
     }
 
     @media(max-width:1199px){
-         .is-preview-on .sidebar__secondary{top:30px;}
+        .is-preview-on .sidebar__secondary{
+            top:30px;
+        }
+    }
+    @media(max-width:767px){
+        .is-preview-on .sidebar__secondary{
+            top:auto;
+        }
     }
     .preview-container__cell{
         display: -webkit-box;
@@ -420,8 +429,13 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
         var interval = setInterval(function () {
             var startTime = parseInt($.cookie(key));
             var currentTime = parseInt((new Date()).getTime() / 1000);
+            if ($.cookie(key) == undefined || $.cookie(key) == 0) {
+                clearInterval(interval);
+                return;
+            }
             if (startTime - currentTime < 1) {
                 clearInterval(interval);
+                $.cookie(key, 0);
                 fcom.ajax(fcom.makeUrl('Home', 'requestDemo', [], '/'), '', function (res) {
                     $.facebox(res);
                 });
@@ -429,10 +443,10 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
             }
         }, 1000);
     }
-    requestDemoPopup('DEMO_REQUEST1', 30);
-    requestDemoPopup('DEMO_REQUEST2', 2 * 60);
-    requestDemoPopup('DEMO_REQUEST3', 4 * 60);
-    requestDemoPopup('DEMO_REQUEST4', 8 * 60);
+    requestDemoPopup('DEMO_REQUEST1', 60);
+    requestDemoPopup('DEMO_REQUEST2', 180);
+    requestDemoPopup('DEMO_REQUEST3', 300);
+    requestDemoPopup('DEMO_REQUEST4', 480);
 
     function closePreview() {
         $('.preview-header').slideUp();

@@ -6,7 +6,7 @@ $arrFlds = [
 ];
 $user_timezone = MyUtility::getSiteTimezone();
 $tbl = new HtmlElement('table', ['class' => 'table-listing']);
-foreach ($notifications as $sn => $notifi) {;
+foreach ($notifications as $sn => $notifi) {
     $notiTrcls = (is_null($notifi['notifi_read'])) ? '' : 'is-read';
     $tr = $tbl->appendElement('tr', ['class' => $notiTrcls]);
     $bell = '/images/bell-colored.svg';

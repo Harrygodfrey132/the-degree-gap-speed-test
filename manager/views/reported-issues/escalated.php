@@ -1,47 +1,34 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php
 $frm->setFormTagAttribute('onsubmit', 'search(this, 1); return(false);');
-$frm->setFormTagAttribute('class', 'web_form');
+$frm->setFormTagAttribute('class', 'form');
 $fld = $frm->getField('btn_clear');
 $fld->addFieldTagAttribute('onclick', 'clearSearch()');
 ?>
-<div class='page'>
-    <div class='fixed_container'>
-        <div class="row">
-            <div class="space">
-                <div class="page__title">
-                    <div class="row">
-                        <div class="col--first">
-                            <span class="page__icon">
-                                <i class="ion-android-star"></i></span>
-                            <h5><?php echo Label::getLabel('LBL_Escalated_Issues'); ?> </h5>
-                            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
-                        </div>
-                        <div class="col-lg-auto">
-                            <div class="buttons-group">
-                                <a href="javascript:void(0);" onclick="exportCSV();" class="btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
-                            </div>
-                        </div>
+<main class="main">
+    <div class="container">
+        <div class="breadcrumb-wrap">
+            <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+            <div class="action-toolbar">
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-head js--filter-trigger">
+                <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
+            </div>
+            <div class="card-body js--filter-target" style="display:none;">
+                <?php echo $frm->getFormHtml(); ?>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-table">
+                <div id="issueListing" class="table-responsive">
+                    <div class="table-processing loaderJs">
+                        <div class="spinner spinner--sm spinner--brand"></div>
                     </div>
                 </div>
-                <section class="section searchform_filter">
-                    <div class="sectionhead">
-                        <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
-                    </div>
-                    <div class="sectionbody space togglewrap" style="display:none;">
-                        <?php echo $frm->getFormHtml(); ?>
-                    </div>
-                </section>
-                <section class="section">
-                    <div class="sectionbody">
-                        <div class="tablewrap">
-                            <div id="issueListing">
-                                <?php echo Label::getLabel('LBL_Processing...'); ?>
-                            </div>
-                        </div>
-                    </div>
-                </section>
             </div>
         </div>
     </div>
-</div>
+</main>

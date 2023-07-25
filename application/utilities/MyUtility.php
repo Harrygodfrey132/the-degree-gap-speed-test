@@ -424,7 +424,7 @@ class MyUtility extends FatUtility
             'Quit' => Label::getLabel('LBL_QUIT'),
             'Proceed' => Label::getLabel('LBL_PROCEED'),
             'Confirm' => Label::getLabel('LBL_CONFIRM'),
-            'language' => Label::getLabel('Lbl_Language'),
+            'language' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'timezoneString' => Label::getLabel('LBL_TIMEZONE_STRING'),
             'myTimeZoneLabel' => Label::getLabel('LBL_MY_CURRENT_TIME'),
             'gdprDeleteAccDesc' => Label::getLabel('LBL_GDPR_DELETE_ACCOUNT_REQUEST_DESCRIPTION'),

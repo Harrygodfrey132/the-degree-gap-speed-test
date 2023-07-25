@@ -22,7 +22,7 @@ $(document).ready(function () {
     };
     form = function (id) {
         fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'form', [id]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setup = function (frm) {
@@ -31,7 +31,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('ForumReportIssueReasons', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchFrmfrireasons);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.id, langId);
@@ -42,7 +42,7 @@ $(document).ready(function () {
     }
     langForm = function (id, langId) {
         fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'langForm', [id, langId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     langSetup = function (frm) {
@@ -52,7 +52,7 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('ForumReportIssueReasons', 'langSetup'), data, function (res) {
             search(document.srchFrmfrireasons);
-            let element = $('.tabs_nav a.active').parent().next('li');
+            let element = $('.tabs-nav a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.id, langId);

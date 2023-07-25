@@ -11,7 +11,7 @@ $arr_flds = [
 if ($canEdit || $canViewAdminPermissions) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
-$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-responsive']);
+$tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
@@ -30,22 +30,15 @@ foreach ($arr_listing as $sn => $row) {
                 if ($row['admin_id'] == $adminLoggedInId || $row['admin_id'] == 1) {
                     break;
                 }
-                $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
+                $action = new Action($row['admin_id']);
                 if ($canEdit) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "editForm(" . $row['admin_id'] . ")"], Label::getLabel('LBL_Edit'), true);
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Change_Password'), "onclick" => "changePasswordForm(" . $row['admin_id'] . ")"], Label::getLabel('LBL_Change_Password'), true);
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'editForm(' . $row['admin_id'] . ')');
+                    $action->addOtherBtn(Label::getLabel('LBL_CHANGE_PASSWORD'), 'changePasswordForm(' . $row['admin_id'] . ')', 'password');
                 }
-
                 if ($row['admin_id'] > 1 && $row['admin_id'] != $adminLoggedInId && $canViewAdminPermissions) {
-                    $innerLi = $innerUl->appendElement('li');
-                    $innerLi->appendElement('a', ['href' => MyUtility::makeUrl('AdminUsers', 'permissions', [$row['admin_id']]), 'class' => 'button small green redirect--js', 'title' => Label::getLabel('LBL_Permissions')], Label::getLabel('LBL_Permissions'), true);
+                    $action->addOtherBtn(Label::getLabel('LBL_Admin_Permissions'), 'javascript:void(0)', 'user-permission', MyUtility::makeUrl('AdminUsers', 'permissions', [$row['admin_id']]));
                 }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'admin_active':
                 if ($row['admin_id'] > 1 && $row['admin_id'] != $adminLoggedInId) {

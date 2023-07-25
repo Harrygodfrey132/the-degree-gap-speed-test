@@ -200,14 +200,14 @@ $(document).ready(function () {
         if (!ink.height() && !ink.width()) {
             //use parent's width or height whichever is larger for the diameter to make a circle which can cover the entire element.
             d = Math.max(parent.outerWidth(), parent.outerHeight());
-            ink.css({height: d, width: d});
+            ink.css({ height: d, width: d });
         }
         //get click coordinates
         //logic = click coordinates relative to page - parent's position relative to page - half of self height/width to make it controllable from the center;
         x = e.pageX - parent.offset().left - ink.width() / 2;
         y = e.pageY - parent.offset().top - ink.height() / 2;
         //set the position and add class .animate
-        ink.css({top: y + 'px', left: x + 'px'}).addClass("animate");
+        ink.css({ top: y + 'px', left: x + 'px' }).addClass("animate");
     })
     /* for forms elements */
     function floatLabel(inputType) {
@@ -233,19 +233,19 @@ $(document).ready(function () {
         });
     }
     // Add a class of "floatLabel" to the input field
-    floatLabel(".web_form input[type='text'], .web_form input[type='password'], .web_form input[type='email'], .web_form select, .web_form textarea, .web_form input[type='file']");
+    floatLabel(".form input[type='text'], .form input[type='password'], .form input[type='email'], .form select, .form textarea, .form input[type='file']");
     /* for common tabs */
     $(".tabs_panel").hide();
-    $('.tabs_panel_wrap').find(".tabs_panel:first").show();
+    $('.tabs-wrap').find(".tabs_panel:first").show();
     /* if in tab mode */
-    $(".tabs_nav li a").click(function () {
+    $(".tabs-nav li a").click(function () {
         var activeTab = $(this).attr("rel");
         if ($("#" + activeTab).is(':visible')) {
             return;
         }
-        //$(this).parents('.tabs_nav_container:first').find(".tabs_panel").hide();
+        //$(this).parents('.tabs-container:first').find(".tabs_panel").hide();
         $("#" + activeTab).fadeIn();
-        $(this).parents('.tabs_nav_container:first').find(".tabs_nav li a").removeClass("active");
+        $(this).parents('.tabs-container:first').find(".tabs-nav li a").removeClass("active");
         $(this).addClass("active");
         $(".togglehead").removeClass("active");
         $(".togglehead[rel^='" + activeTab + "']").addClass("active");
@@ -266,20 +266,20 @@ $(document).ready(function () {
     });
     /* if in drawer mode */
     $(".togglehead").click(function () {
-        $(this).parents('.tabs_panel_wrap:first').find(".tabs_panel").hide();
+        $(this).parents('.tabs-wrap:first').find(".tabs_panel").hide();
         var d_activeTab = $(this).attr("rel");
-        $(window).scrollTop($(this).parents('.tabs_panel_wrap:first').offset().top - 50);
+        $(window).scrollTop($(this).parents('.tabs-wrap:first').offset().top - 50);
         if ($(this).hasClass("active")) {
             $(".togglehead").removeClass("active");
-            $(this).parents('.tabs_nav_container:first').find(".tabs_nav li a").removeClass("active");
+            $(this).parents('.tabs-container:first').find(".tabs-nav li a").removeClass("active");
             return false;
         } else {
             $("#" + d_activeTab).fadeIn();
         }
         $(".togglehead").removeClass("active");
         $(this).addClass("active");
-        $(this).parents('.tabs_nav_container:first').find(".tabs_nav li a").removeClass("active");
-        $(".tabs_nav li a[rel^='" + d_activeTab + "']").addClass("active");
+        $(this).parents('.tabs-container:first').find(".tabs-nav li a").removeClass("active");
+        $(".tabs-nav li a[rel^='" + d_activeTab + "']").addClass("active");
         if ($(this).attr('data-chart')) {
             if (layoutDirection != 'rtl') {
                 $position = 'start';
@@ -394,10 +394,17 @@ $(document).ready(function () {
     }
     window.onload = showContent;
     /* for search form toggle */
-    $(document).delegate('.togglelink a, .section.searchform_filter .sectionhead', 'click', function () {
+    $(document).delegate('.js--filter-trigger', 'click', function () {
         $(this).toggleClass("active");
-        $('.togglewrap').slideToggle();
+        $('.js--filter-target').slideToggle();
     });
+
+    //  $('.js--filter-trigger').click(function () {
+    //     $(this).toggleClass("active");
+    //     $('.js--filter-target').slideToggle();
+    //  });
+
+
     $(document).ready(function () {
         $('.system_message').hide();
         if ($('.system_message').find('.div_error').length > 0 || $('.system_message').find('.div_msg').length > 0) {
@@ -453,7 +460,7 @@ $(document).ready(function () {
                 // Show
                 this.show = function () {
                     var pos = $(this).position();
-                    $(this).siblings('ul.dropdown-menu').css({top: pos.top + $(this).outerHeight(), left: pos.left});
+                    $(this).siblings('ul.dropdown-menu').css({ top: pos.top + $(this).outerHeight(), left: pos.left });
                     $(this).siblings('ul.dropdown-menu').show();
                 }
                 // Hide
@@ -532,11 +539,11 @@ function getNotifications() {
 (function () {
     Slugify = function (str, str_val_id, is_slugify) {
         var str = str.toString().toLowerCase()
-                .replace(/\s+/g, '-')           // Replace spaces with -
-                .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
-                .replace(/\-\-+/g, '-')         // Replace multiple - with single -
-                .replace(/^-+/, '')             // Trim - from start of text
-                .replace(/-+$/, '');
+            .replace(/\s+/g, '-')           // Replace spaces with -
+            .replace(/[^\w\-]+/g, '')       // Remove all non-word chars
+            .replace(/\-\-+/g, '-')         // Replace multiple - with single -
+            .replace(/^-+/, '')             // Trim - from start of text
+            .replace(/-+$/, '');
         if ($("#" + is_slugify).val() == 0)
             $("#" + str_val_id).val(str);
     };
@@ -579,3 +586,14 @@ function formAction(frm, callback) {
         showActionsBtns();
     });
 }
+
+$(document).ready(function () {
+    $('[data-bs-toggle="tooltip"]').tooltip({
+        trigger: 'hover'
+    }).on('click', function () {
+        setTimeout(() => {
+            $(this).tooltip('hide');
+        }, 100);
+    });
+});
+

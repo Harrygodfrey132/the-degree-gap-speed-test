@@ -15,12 +15,12 @@ $(document).ready(function () {
     };
     view = function (utrequestId) {
         fcom.ajax(fcom.makeUrl('TeacherRequests', 'view', [utrequestId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     changeStatusForm = function (utrequestId) {
         fcom.ajax(fcom.makeUrl('TeacherRequests', 'changeStatusForm', [utrequestId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     showHideCommentBox = function (val) {
@@ -41,7 +41,7 @@ $(document).ready(function () {
     };
     searchQualifications = function (userId) {
         fcom.ajax(fcom.makeUrl('TeacherRequests', 'searchQualifications', [userId]), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     goToSearchPage = function (page) {

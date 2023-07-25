@@ -171,9 +171,7 @@ class ForumTagRequestsController extends AdminBaseController
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '');
         $languages = Language::getAllNames();
         $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', $languages, '', [], Label::getLabel('LBL_SELECT'));
-        $status = ForumTagRequest::getStatusArray();
-        $status = [-1 => Label::getLabel('LBL_SELECT')] + $status;
-        $frm->addSelectBox(Label::getLabel('LBL_status'), 'req_status', $status, '', [], '');
+        $frm->addSelectBox(Label::getLabel('LBL_status'), 'req_status', ForumTagRequest::getStatusArray(), '', [], Label::getLabel('LBL_SELECT'));
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fldCancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));
         $fld_submit->attachField($fldCancel);

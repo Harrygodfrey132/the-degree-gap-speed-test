@@ -279,12 +279,12 @@ class Reminder extends FatModel
     {
         $controller = (!empty($row['grpcls_id'])) ? 'Classes' : 'Lessons';
         if ($userType == User::TEACHER) {
-            $row['start'] = MyDate::convert($row['start'], $row['teacher_timezone']);
-            $row['end'] = MyDate::convert($row['end'], $row['teacher_timezone']);
+            $startdate = MyDate::convert($row['start'], $row['teacher_timezone']);
+            $enddate = MyDate::convert($row['end'], $row['teacher_timezone']);
             $vars = [
                 '{name}' => $row['learner_first_name'] . ' ' . $row['learner_last_name'],
-                '{start}' => MyDate::showDate($row['start'], true),
-                '{end}' => MyDate::showDate($row['end'], true),
+                '{start}' => MyDate::showDate($startdate, true),
+                '{end}' => MyDate::showDate($enddate, true),
                 '{link}' => MyUtility::makeFullUrl($controller, 'view', [$row['record_id']], CONF_WEBROOT_DASHBOARD)
             ];
             if (!empty($row['grpcls_id'])) {
@@ -303,12 +303,12 @@ class Reminder extends FatModel
                 $recordId = (!empty($row['grpcls_id'])) ? $row['ordcls_id'] : $row['record_id'];
                 $name = $row['title'];
             }
-            $row['start'] = MyDate::convert($row['start'], $row['learner_timezone']);
-            $row['end'] = MyDate::convert($row['end'], $row['learner_timezone']);
+            $startdate = MyDate::convert($row['start'], $row['learner_timezone']);
+            $enddate = MyDate::convert($row['end'], $row['learner_timezone']);
             $vars = [
                 '{name}' => $name,
-                '{start}' => MyDate::showDate($row['start'], true),
-                '{end}' => MyDate::showDate($row['end'], true),
+                '{start}' => MyDate::showDate($startdate, true),
+                '{end}' => MyDate::showDate($enddate, true),
                 '{link}' => MyUtility::makeFullUrl($controller, 'view', [$recordId], CONF_WEBROOT_DASHBOARD)
             ];
             return [

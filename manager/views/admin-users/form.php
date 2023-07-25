@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('class', 'web_form form_horizontal');
+$frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupAdminUser(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
@@ -15,16 +15,16 @@ if ($admin_id > 0) {
     $emailFld->addFieldTagAttribute('disabled', 'disabled');
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_Admin_User_Setup'); ?></h4>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Admin_User_Setup'); ?></h3>
     </div>
-    <div class="sectionbody space">
-        <div class="border-box border-box--space">
-            <?php echo $frm->getFormHtml(); ?>
-        </div>
-    </div>						
-</section>
+</div>
+<div class="form-edit-body">
+    <?php echo $frm->getFormHtml(); ?>
+</div>
+
 <script>
     $("[name='admin_timezone']").select2();
 </script>

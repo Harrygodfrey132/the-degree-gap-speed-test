@@ -307,7 +307,7 @@ class AdminUsersController extends AdminBaseController
     private function getAllAccessForm(): Form
     {
         $frm = new Form('frmAllAccess');
-        $frm->setFormTagAttribute('class', 'web_form form_horizontal');
+        $frm->setFormTagAttribute('class', 'form form_horizontal');
         $fld = $frm->addSelectBox(Label::getLabel('LBL_Select_permission_for_all_modules'), 'permissionForAll', AdminPrivilege::getPermissions(), '', ['class' => 'permissionForAll'], Label::getLabel('LBL_Select'));
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Apply_to_All'), ['onclick' => 'updatePermission(0);return false;']);
         return $frm;
@@ -333,5 +333,4 @@ class AdminUsersController extends AdminBaseController
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
         return $frm;
     }
-
 }

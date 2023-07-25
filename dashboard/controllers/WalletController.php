@@ -101,6 +101,7 @@ class WalletController extends DashboardController
     {
         $this->set('form', $this->getAddMoneyForm());
         $this->set('currency', MyUtility::getSystemCurrency());
+        $this->set('balance', $this->siteUser['user_wallet_balance']);
         $this->_template->render(false, false);
     }
 

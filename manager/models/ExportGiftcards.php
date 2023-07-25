@@ -15,9 +15,9 @@ class ExportGiftcards extends Export
             'order_id' => Label::getLabel('LBL_Order_ID'),
             'user_full_name' => Label::getLabel('LBL_user_name'),
             'order_total_amount' => Label::getLabel('LBL_Total'),
+            'ordgift_status' => Label::getLabel('LBL_STATUS'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
-            'ordgift_status' => Label::getLabel('LBL_STATUS'),
             'order_addedon' => Label::getLabel('LBL_DATETIME'),
         ];
         return [
@@ -40,7 +40,7 @@ class ExportGiftcards extends Export
                 'ordgift_status' => Giftcard::getStatuses($row['ordgift_status']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',
-                'order_addedon' => MyDate::formatDate($row['order_addedon']),
+                'order_addedon' => MyDate::convert($row['order_addedon'])
             ]);
             $count++;
         }

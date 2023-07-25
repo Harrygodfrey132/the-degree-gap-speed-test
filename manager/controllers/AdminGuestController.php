@@ -38,7 +38,7 @@ class AdminGuestController extends AdminController
         $frm->setValidatorJsObjectName('loginValidator');
         $frm->setFormTagAttribute('onsubmit', 'login(this, loginValidator); return(false);');
         $frm->setFormTagAttribute('id', 'adminLoginForm');
-        $frm->setFormTagAttribute('class', 'web_form');
+        $frm->setFormTagAttribute('class', 'form');
         $frm->setRequiredStarPosition('none');
         $frm->setRequiredStarWith('none');
         $frm->setJsErrorDisplay(FORM::FORM_ERROR_TYPE_AFTER_FIELD);
@@ -81,7 +81,7 @@ class AdminGuestController extends AdminController
     {
         $forgotFrm = $this->getForgotForm();
         $forgotFrm->setFormTagAttribute('id', 'frmForgot');
-        $forgotFrm->setFormTagAttribute('class', 'web_form');
+        $forgotFrm->setFormTagAttribute('class', 'form');
         $forgotFrm->setRequiredStarPosition('none');
         $forgotFrm->setValidatorJsObjectName('forgotValidator');
         $forgotFrm->setFormTagAttribute('onsubmit', 'forgotPassword(this, forgotValidator); return false;');
@@ -150,7 +150,7 @@ class AdminGuestController extends AdminController
         }
         $frm = $this->getResetPasswordForm($adminId, trim($token));
         $frm->setFormTagAttribute('id', 'frmResetPassword');
-        $frm->setFormTagAttribute('class', 'web_form');
+        $frm->setFormTagAttribute('class', 'form');
         $frm->setRequiredStarPosition('none');
         $frm->setValidatorJsObjectName('resetValidator');
         $frm->setFormTagAttribute("action", '');
@@ -270,5 +270,4 @@ class AdminGuestController extends AdminController
         $frm->addSubmitButton('', 'btn_reset', Label::getLabel('LBL_Reset_Pasword'));
         return $frm;
     }
-
 }

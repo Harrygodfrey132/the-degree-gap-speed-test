@@ -83,4 +83,25 @@ $(document).ready(function () {
             slideMediaForm(response.slideId, response.langId);
         }, { fOutMode: 'json' });
     };
+    
+    $(document).on('click', '.homepageSlide-Js', function () {
+        var fld = $(this).data('fld');
+        $('input[name="'+fld+'"]').trigger('click');
+    });
+
+    $(document).on('change', '.slideImages', function () {
+        var input = this;
+        var url = $(this).val();
+        let fldName = $(this).attr('name');
+        var ext = url.substring(url.lastIndexOf('.') + 1).toLowerCase();
+        if (input.files && input.files[0]&& (ext == "gif" || ext == "png" || ext == "jpeg" || ext == "jpg")) 
+         {
+            var reader = new FileReader();
+            reader.onload = function (e) {
+               console.log('#'+fldName);
+               $('#'+fldName).attr('src', e.target.result);
+            }
+           reader.readAsDataURL(input.files[0]);
+        }
+      });
 })();

@@ -345,8 +345,10 @@ class MyAppController extends FatController
             ],
             'orderTypes' => [
                 ['id' => Order::TYPE_LESSON, 'name' => Order::getTypeArr(Order::TYPE_LESSON)],
-                ['id' => Order::TYPE_GCLASS, 'name' => Order::getTypeArr(Order::TYPE_GCLASS)],
                 ['id' => Order::TYPE_SUBSCR, 'name' => Order::getTypeArr(Order::TYPE_SUBSCR)],
+                ['id' => Order::TYPE_GCLASS, 'name' => Order::getTypeArr(Order::TYPE_GCLASS)],
+                ['id' => Order::TYPE_PACKGE, 'name' => Order::getTypeArr(Order::TYPE_PACKGE)],
+                ['id' => Order::TYPE_COURSE, 'name' => Order::getTypeArr(Order::TYPE_COURSE)],
                 ['id' => Order::TYPE_WALLET, 'name' => Order::getTypeArr(Order::TYPE_WALLET)],
                 ['id' => Order::TYPE_GFTCRD, 'name' => Order::getTypeArr(Order::TYPE_GFTCRD)],
             ],
@@ -370,7 +372,8 @@ class MyAppController extends FatController
             'disabled_modules' => [
                 'group_classes' => FatApp::getConfig('CONF_GROUP_CLASSES_DISABLED', FatUtility::VAR_INT, 0)
             ],
-            'labels' => MyUtility::makeFullUrl('cache', strtolower($this->siteLanguage['language_code']) . '.json')
+            'labels' => MyUtility::makeFullUrl('cache', strtolower($this->siteLanguage['language_code']) . '.json'),
+            'systemCurrencyCode' => MyUtility::getSystemCurrency()['currency_code'],
         ]);
     }
 

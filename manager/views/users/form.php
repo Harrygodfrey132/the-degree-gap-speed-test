@@ -4,7 +4,7 @@ $frmUser->getField('user_username')->setFieldTagAttribute('disabled', 'disabled'
 $frmUser->getField('user_email')->setFieldTagAttribute('disabled', 'disabled');
 $frmUser->developerTags['colClassPrefix'] = 'col-md-';
 $frmUser->developerTags['fld_default_col'] = 12;
-$frmUser->setFormTagAttribute('class', 'web_form form_horizontal');
+$frmUser->setFormTagAttribute('class', 'form form_horizontal');
 $frmUser->setFormTagAttribute('onsubmit', 'setupUser(this); return(false);');
 $countryFld = $frmUser->getField('user_country_id');
 $countryFld->setFieldTagAttribute('id', 'user_country_id');
@@ -15,17 +15,12 @@ if (MyUtility::getLayoutDirection() == 'rtl') {
     $phoneField->addFieldTagAttribute('style', 'direction: ltr;text-align:right;');
 }
 ?>
-<section class="section">
-    <div class="sectionhead">
-        <h4><?php echo Label::getLabel('LBL_USER_SETUP'); ?></h4>
+
+<div class="card-head">
+    <div class="card-head-label">
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_USER_SETUP'); ?></h3>
     </div>
-    <div class="sectionbody space">
-        <div class="tabs_nav_container responsive flat">
-            <div class="tabs_panel_wrap">
-                <div class="tabs_panel">
-                    <?php echo $frmUser->getFormHtml(); ?>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+</div>
+<div class="form-edit-body">
+    <?php echo $frmUser->getFormHtml(); ?>
+</div>
