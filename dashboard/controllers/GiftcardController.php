@@ -122,8 +122,19 @@ class GiftcardController extends DashboardController
         if (!$order->placeGiftcardOrder($post)) {
             MyUtility::dieJsonError($order->getError());
         }
-        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$order->getMainTableRecordId()], CONF_WEBROOT_FRONT_URL);
-        MyUtility::dieJsonSuccess(['msg' => Label::getLabel('MSG_REDIRECTING_PLEASE_WAIT'), 'redirectUrl' => $redirectUrl]);
+        $orderId = $order->getMainTableRecordId();
+        $viewOrderId = $orderId;
+        $relatedOrderId = Order::getAttributesById($orderId, 'order_related_order_id');
+        if (!empty($relatedOrderId)) {
+            $viewOrderId = FatUtility::int($relatedOrderId);
+        }
+        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [], CONF_WEBROOT_FRONT_URL);
+        MyUtility::dieJsonSuccess([
+            'order_id' => $orderId,
+            'redirectUrl' => $redirectUrl,
+            'view_order_id' => $viewOrderId,
+            'msg' => Label::getLabel('MSG_REDIRECTING_PLEASE_WAIT'),
+        ]);
     }
 
     /**
