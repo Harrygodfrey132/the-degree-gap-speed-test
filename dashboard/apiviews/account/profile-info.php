@@ -10,6 +10,8 @@ foreach ($payoutMethods as &$payoutMethod) {
         $payoutMethod['pmethod_fees']['fee'] = $payoutFee;
     }
 }
+
+$siteUser['isProfileImageEmpty'] = empty($userImage);
 $siteUser['payoutMethods'] = array_values($payoutMethods);
 $siteUser['user_wallet_balance'] = MyUtility::formatMoney($siteUser['user_wallet_balance']);
 $siteUser['user_timezone_text'] = MyDate::timeZoneListing()[$siteUser['user_timezone']] ?? Label::getLabel('LBL_NA');
