@@ -429,9 +429,9 @@ class WalletController extends DashboardController
             'recordCount' => $srch->recordCount()
         ]);
         if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
+            $balance = User::getWalletBalance($this->siteUserId);
+            $this->set('balance', $balance);
+            $this->set('canWithdraw', $balance >= FatApp::getConfig("CONF_MIN_WITHDRAW_LIMIT"));
         }
         $this->_template->render(false, false);
     }
