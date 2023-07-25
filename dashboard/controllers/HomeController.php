@@ -36,9 +36,12 @@ class HomeController extends AccountController
         $amount = FatApp::getPostedData('amount', FatUtility::VAR_FLOAT, 0);
         $minAmount = max(FatApp::getConfig('MINIMUM_GIFT_CARD_AMOUNT'), $amount);
         $wallet = ($this->siteUser['user_wallet_balance'] > $minAmount);
-        $this->set('balance', $this->siteUser['user_wallet_balance']);
-        $this->set('methods', PaymentMethod::getPayins($wallet));
-        $this->set('currency', MyUtility::getSystemCurrency());
+        $this->sets([
+            'currency' => MyUtility::getSystemCurrency(),
+            'methods' => PaymentMethod::getPayins($wallet),
+            'balance' => $this->siteUser['user_wallet_balance'],
+            'walletPayId' => PaymentMethod::getByCode(WalletPay::KEY)['pmethod_id'],
+        ]);
         $this->_template->render(false, false);
     }
 
