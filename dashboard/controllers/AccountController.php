@@ -154,10 +154,7 @@ class AccountController extends DashboardController
                 'js/cropper.js',
                 'js/jquery-confirm.min.js'
             ]);
-        } else {
-            $this->set('siteUser', $this->siteUser);
         }
-
         $this->_template->render();
     }
 
