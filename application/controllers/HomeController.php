@@ -253,6 +253,4 @@ class HomeController extends MyAppController
         $srch->setPageSize(5);
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
-
-    
 }
