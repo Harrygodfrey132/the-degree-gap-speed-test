@@ -17,9 +17,6 @@ class ReferController extends DashboardController
     public function __construct(string $action)
     {
         parent::__construct($action);
-        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            FatUtility::exitWithErrorCode(404);
-        }
     }
 
     /**
@@ -27,6 +24,9 @@ class ReferController extends DashboardController
      */
     public function index()
     {
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            FatUtility::exitWithErrorCode(404);
+        }
         $referCode = RewardPoint::getReferCode($this->siteUserId);
         $frm = $this->getSearchForm();
         $creditBalance = User::getRewardBalance($this->siteUserId);
@@ -46,6 +46,9 @@ class ReferController extends DashboardController
      */
     public function sendMails()
     {
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_NOT_ENABLE'));
+        }
         $post = FatApp::getPostedData()['mails'];
         foreach ($post as $value) {
             if (!filter_var($value, FILTER_VALIDATE_EMAIL)) {
@@ -75,6 +78,9 @@ class ReferController extends DashboardController
      */
     public function search()
     {
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_NOT_ENABLE'));
+        }
         $post = FatApp::getPostedData();
         $post['pageno'] = $post['pageno'] ?? 1;
         $post['pagesize'] = AppConstant::PAGESIZE;
