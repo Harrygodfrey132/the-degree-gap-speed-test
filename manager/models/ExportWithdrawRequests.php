@@ -12,6 +12,7 @@ class ExportWithdrawRequests extends Export
     public function getFields(): array
     {
         $this->headers = [
+            'withdrawal_id' => Label::getLabel('LBL_ID'),
             'user_name' => Label::getLabel('LBL_USER'),
             'user_email' => Label::getLabel('LBL_EMAIL'),
             'withdrawal_transaction_fee' => Label::getLabel('LBL_TXN_FEE'),
@@ -27,7 +28,7 @@ class ExportWithdrawRequests extends Export
             'withdrawal_bank_address' => Label::getLabel('LBL_ADDRESS'),
         ];
         return [
-            'user_first_name', 'user_last_name', 'user_email',
+            'user_first_name', 'user_last_name', 'user_email', 'withdrawal_id',
             'withdrawal_transaction_fee', 'withdrawal_amount', 'withdrawal_comments',
             'withdrawal_request_date', 'withdrawal_status', 'withdrawal_paypal_email_id',
             'withdrawal_bank', 'withdrawal_account_holder_name', 'withdrawal_account_number',
@@ -41,6 +42,7 @@ class ExportWithdrawRequests extends Export
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
+                'withdrawal_id' => WithdrawRequest::formatRequestNumber($row["withdrawal_id"]),
                 'user_name' => $row["user_first_name"] . ' ' . $row["user_last_name"],
                 'user_email' => $row["user_email"],
                 'withdrawal_transaction_fee' => MyUtility::formatMoney($row['withdrawal_transaction_fee']),
