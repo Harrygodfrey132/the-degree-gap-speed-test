@@ -29,7 +29,7 @@ foreach ($records as $sn => $row) {
                 $div->appendElement('plaintext', [], $sr_no);
                 break;
             case 'repnt_datetime':
-                $div->appendElement('plaintext', [], MyDate::formatDate($row['repnt_datetime']));
+                $div->appendElement('plaintext', [], MyDate::showDate($row['repnt_datetime'], true));
                 break;
             default:
                 $div->appendElement('div', ['class' => 'flex-cell__content'], $row[$key], true);
