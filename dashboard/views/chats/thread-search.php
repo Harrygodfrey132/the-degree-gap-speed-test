@@ -7,7 +7,7 @@ if (empty($threads)) {
         $id = $row['thread_record_id'];
         $title = $row['thread_title'];
         $liClass = ($row['thread_read'] == AppConstant::YES) ? 'is-read' : '';
-        ?>
+?>
         <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?> <?php echo ($threadId == $row['thread_id']) ? 'is-active' : '' ?>">
             <div class="msg-list__left">
                 <div class="avtar avtar--xsmall avtar--round avtar--group">
@@ -34,8 +34,8 @@ if (empty($threads)) {
                     <?php } ?>
                 </div>
             </div>
-            <a href="javascript:void(0);" onclick="getThread(<?php echo $row['thread_id']; ?>, 1);" class="msg-list__action msg-list__action-js"></a>
+            <a title="<?php echo ($row['thread_type'] != Thread::PRIVATE ? $title : ''); ?>" href="javascript:void(0);" onclick="getThread(<?php echo $row['thread_id']; ?>, 1);" class="msg-list__action msg-list__action-js"></a>
         </div>
-        <?php
+<?php
     }
 }
