@@ -132,7 +132,8 @@ class WalletController extends DashboardController
             MyUtility::dieJsonError($order->getError());
         }
         $orderId = $order->getMainTableRecordId();
-        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$orderId], CONF_WEBROOT_FRONT_URL);
+        $rootUrl = (API_CALL) ? CONF_WEBROOT_FRONTEND . 'api/' : CONF_WEBROOT_FRONTEND;
+        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$orderId], $rootUrl);
         MyUtility::dieJsonSuccess([
             'order_id' => $orderId,
             'redirectUrl' => $redirectUrl,
