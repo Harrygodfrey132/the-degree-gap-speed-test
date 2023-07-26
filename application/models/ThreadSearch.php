@@ -137,8 +137,11 @@ class ThreadSearch extends SearchBase
     private function getLastMessages(array $threadIds): array
     {
         $srch = new SearchBase(Thread::DB_TBL_THREAD_MSGS, 'msg');
-        $srch->joinTable(Thread::DB_TBL_THREAD_MSGS, 'LEFT OUTER JOIN', 'msg_temp.msg_id > msg.msg_id AND msg_temp.msg_thread_id = msg.msg_thread_id', 'msg_temp');
-        $srch->addMultipleFields(['msg.msg_id', 'msg.msg_thread_id as thread_id', 'msg.msg_text', 'msg.msg_user_id', 'msg.msg_created']);
+        $on = 'msg.msg_deleted IS NULL AND msg_temp.msg_deleted IS NULL AND ';
+        $on .= 'msg_temp.msg_id > msg.msg_id AND msg_temp.msg_thread_id = msg.msg_thread_id';
+        $srch->joinTable(Thread::DB_TBL_THREAD_MSGS, 'LEFT JOIN', $on, 'msg_temp');
+        $srch->addMultipleFields(['msg.msg_id', 'msg.msg_thread_id as thread_id',
+            'msg.msg_text', 'msg.msg_user_id', 'msg.msg_created']);
         $srch->addDirectCondition('msg_temp.msg_id IS NULL');
         $srch->addDirectCondition('msg.msg_deleted IS NULL');
         $srch->addCondition('msg.msg_thread_id', 'IN', $threadIds);

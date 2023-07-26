@@ -147,6 +147,8 @@ class AccountController extends DashboardController
      */
     public function profileInfo()
     {
+        $file = new Afile(Afile::TYPE_USER_PROFILE_IMAGE);
+        $this->set('userImage', $file->getFile($this->siteUserId));
         $this->set('payoutMethods', PaymentMethod::getPayouts());
         if (!API_CALL) {
             $this->_template->addJs([
@@ -154,10 +156,7 @@ class AccountController extends DashboardController
                 'js/cropper.js',
                 'js/jquery-confirm.min.js'
             ]);
-        } else {
-            $this->set('siteUser', $this->siteUser);
         }
-
         $this->_template->render();
     }
 

@@ -131,8 +131,14 @@ class WalletController extends DashboardController
         if (!$order->placeWalletOrder($post['amount'], $post['pmethod_id'])) {
             MyUtility::dieJsonError($order->getError());
         }
-        $url = MyUtility::makeFullUrl('Payment', 'charge', [$order->getMainTableRecordId()], CONF_WEBROOT_FRONT_URL);
-        MyUtility::dieJsonSuccess(['msg' => Label::getLabel('MSG_REDIRECTING_TO_PAYMENT_GATEWAY'), 'redirectUrl' => $url]);
+        $orderId = $order->getMainTableRecordId();
+        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$orderId], CONF_WEBROOT_FRONT_URL);
+        MyUtility::dieJsonSuccess([
+            'order_id' => $orderId,
+            'redirectUrl' => $redirectUrl,
+            'view_order_id' => $orderId,
+            'msg' => Label::getLabel('MSG_REDIRECTING_PLEASE_WAIT'),
+        ]);
     }
 
     /**
@@ -221,14 +227,29 @@ class WalletController extends DashboardController
         $frm = $this->getWithdrawalForm($payoutMethodId, $balance);
         $data = (new User($this->siteUserId))->getUserBankInfo();
         $frm->fill($data);
-        $this->sets(['frm' => $frm]);
+        $this->sets([
+            'frm' => $frm, 'balance' => $balance,
+            'txnFee' => $this->getTxnFee($payoutMethodId)
+        ]);
         $this->_template->render(false, false);
+    }
+
+    private function getTxnFee($payoutMethodId)
+    {
+        $paymentMethod = PaymentMethod::getPayouts();
+        $txnFeeArr = array_column($paymentMethod, 'pmethod_fees', 'pmethod_id');
+        $txnFee = json_decode($txnFeeArr[$payoutMethodId] ?? '', true);
+        $payoutFee = MyUtility::formatMoney($txnFee['fee']);
+        if ($txnFee['type'] == AppConstant::PERCENTAGE) {
+            $payoutFee = MyUtility::formatPercent($txnFee['fee']);
+        }
+        return Label::getLabel('LBL_Transaction_Fee') . ' ' . $payoutFee;
     }
 
     /**
      *
      * @param int $payoutMethodId
-     * @param int $langId
+     * @param int $balance
      * @return void
      */
     private function getWithdrawalForm(int $payoutMethodId, $balance = 0)
