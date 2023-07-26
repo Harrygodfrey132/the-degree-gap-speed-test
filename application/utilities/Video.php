@@ -52,7 +52,7 @@ class Video
         $fileExtention = pathinfo($file['name'], PATHINFO_EXTENSION);
 
         if (!in_array($fileExtention, $VideoExtentions)) {
-            $this->error = Label::getLabel('LBL_VIDEO_EXTENTION_IS_NOT_ALLOWED');
+            $this->error = Label::getLabel('LBL_VIDEO_EXTENSION_IS_NOT_ALLOWED');
             return false;
         }
 

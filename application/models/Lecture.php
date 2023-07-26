@@ -377,11 +377,9 @@ class Lecture extends MyAppModel
         pr($videoData); */
 
 
-        $duration = 0;
         $data = [
             'lecsrc_id' => $post['lecsrc_id'],
             'lecsrc_type' => static::TYPE_RESOURCE_EXTERNAL_URL,
-            'lecsrc_duration' => $duration,
             'lecsrc_link' => $video->getVideoId(),
             'lecsrc_lecture_id' => $this->getMainTableRecordId(),
             'lecsrc_course_id' => $post['lecsrc_course_id'],
@@ -405,22 +403,22 @@ class Lecture extends MyAppModel
 
 
         /* update lecture duration */
-        if (!$this->setDuration()) {
-            return false;
-        }
-        /* update section duration */
-        $sectionId = Lecture::getAttributesById($this->getMainTableRecordId(), 'lecture_section_id');
-        $section = new Section($sectionId);
-        if (!$section->setDuration()) {
-            $this->error = $section->getError();
-            return false;
-        }
-        /* update course duration */
-        $course = new Course($post['lecsrc_course_id']);
-        if (!$course->setDuration()) {
-            $this->error = $course->getError();
-            return false;
-        }
+        // if (!$this->setDuration()) {
+        //     return false;
+        // }
+        // /* update section duration */
+        // $sectionId = Lecture::getAttributesById($this->getMainTableRecordId(), 'lecture_section_id');
+        // $section = new Section($sectionId);
+        // if (!$section->setDuration()) {
+        //     $this->error = $section->getError();
+        //     return false;
+        // }
+        // /* update course duration */
+        // $course = new Course($post['lecsrc_course_id']);
+        // if (!$course->setDuration()) {
+        //     $this->error = $course->getError();
+        //     return false;
+        // }
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
             return false;

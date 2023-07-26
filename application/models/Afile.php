@@ -894,7 +894,6 @@ class Afile extends FatModel
         $maxUploadSizeAllowed = CommonHelper::getMaximumFileUploadSize(true);
         switch ($type) {
             case static::TYPE_COURSE_PREVIEW_VIDEO:
-                return $maxUploadSizeAllowed;
             case static::TYPE_TEACHER_APPROVAL_IMAGE:
             case static::TYPE_PAYIN:
             case static::TYPE_USER_PROFILE_IMAGE:

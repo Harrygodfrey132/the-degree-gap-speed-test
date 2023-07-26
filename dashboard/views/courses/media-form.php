@@ -131,7 +131,7 @@ $fld = $frm->getField('btn_submit');
                                     $lblVideo = Label::getLabel('LBL_COURSE_PREVIEW_VIDEO_INFO');
                                     echo str_replace(
                                         ['{extensionsVideo}', '{filesizeVideo}'],
-                                        [implode(', ', $extensionsVideo), $filesizeVideo],
+                                        [implode(', ', $videoExtensions), $filesize],
                                         $lblVideo
                                     );
                                     ?>

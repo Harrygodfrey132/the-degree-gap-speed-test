@@ -423,7 +423,7 @@ class CoursesController extends MyAppController
         $srch->addCondition('course.course_status', '=', Course::PUBLISHED);
         $srch->addCondition('course.course_active', '=', AppConstant::ACTIVE);
         $srch->addCondition('teacher.user_username', '!=', "");
-        $srch->addMultiplefields(['course.course_id as id', 'crsdetail.course_title as name']);
+        $srch->addMultipleFields(['course.course_id as id', 'crsdetail.course_title as name']);
         if (!empty($keyword)) {
             $srch->addCondition('crsdetail.course_title', 'LIKE', '%' . $keyword . '%');
         }
@@ -450,7 +450,7 @@ class CoursesController extends MyAppController
         $cnd->attachCondition('teacher.user_last_name', 'LIKE', '%' . $keyword . '%', 'OR');
         $cnd->attachCondition('mysql_func_CONCAT(teacher.user_first_name, " ", teacher.user_last_name)', 'LIKE', '%' . $keyword . '%', 'OR', true);
         $srch->addOrder('teacher.user_first_name', 'ASC');
-        $srch->addMultiplefields(['teacher.user_id as id', 'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) as name']);
+        $srch->addMultipleFields(['teacher.user_id as id', 'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) as name']);
         $srch->setPageSize(5);
         $srch->doNotCalculateRecords();
         $teachers = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -497,86 +497,72 @@ class CoursesController extends MyAppController
 
     public function vdoCipherCallBack()
     {
-
-        $db = FatApp::getDb();
         $callbackData = file_get_contents("php://input");
         $callbackData =   json_decode($callbackData, true);
 
         $videoId = $callbackData['payload']['id'];
         $videoLength = $callbackData['payload']['length'];
+
+
         $srch = new SearchBase(Course::DB_TBL, 'tc');
         $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
         $srch->addCondition('tc.course_preview_video', '=', $videoId);
-        $srch->addMultiplefields(['tc.course_id', 'tc.course_preview_video', 'tc.course_video_ready']);
+        $srch->addFld('tc.course_id');
         $course = FatApp::getDb()->fetch($srch->getResultSet());
-
         if ($course) {
             $courseObj = new Course($course['course_id']);
-            $data['course_video_ready'] = 1;
-            $courseObj->assignValues($data);
+            $courseObj->assignValues(['course_video_ready' => 1]);
             if (!$courseObj->save()) {
                 $logfile = '../user-uploads/vdoCipher' . date('Y-m-d') . '.log';
                 error_log("\n\nError In Update Course Video - " . $courseObj->getError(), 3, $logfile);
                 exit;
             }
+            MyUtility::dieJsonSuccess('');
         }
-
 
 
         $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE, 'tlr');
         $srch->doNotCalculateRecords();
         $srch->addCondition('tlr.lecsrc_link', '=', $videoId);
         $srch->addCondition('tlr.lecsrc_type', '=', Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-        $srch->addMultiplefields(['tlr.lecsrc_id', 'tlr.lecsrc_link', 'tlr.lecsrc_duration', 'lecsrc_lecture_id', 'lecsrc_course_id']);
-        $lectResources = FatApp::getDb()->fetch($srch->getResultSet());
-        $dataLectRes = array();
-        $getSection = array();
-        if ($lectResources) {
-            $dataLectRes['lecsrc_duration'] = $videoLength;
-            $dataLectRes['lecsrc_id'] = $lectResources['lecsrc_id'];
+        $srch->addMultipleFields(['tlr.lecsrc_id', 'lecsrc_lecture_id', 'lecsrc_course_id']);
+        if (!$lectResources = FatApp::getDb()->fetch($srch->getResultSet())) {
+            exit;
         }
 
-        if ($dataLectRes) {
+        $logfile = '../user-uploads/vdoCipher' . date('Y-m-d') . '.log';
 
-            if (!$db->insertFromArray(Lecture::DB_TBL_LECTURE_RESOURCE, $dataLectRes, true, [], $dataLectRes)) {
-                $logfile = '../user-uploads/vdoCipher' . date('Y-m-d') . '.log';
-                error_log("\n\nError In Update Dupration In Lecture Resource - " . $db->getError(), 3, $logfile);
-                exit;
-            }
+        $dataLectRes = [
+            'lecsrc_duration' => $videoLength,
+            'lecsrc_id' => $lectResources['lecsrc_id']
+        ];
+        $db = FatApp::getDb();
+        if (!$db->insertFromArray(Lecture::DB_TBL_LECTURE_RESOURCE, $dataLectRes, true, [], $dataLectRes)) {
+            error_log("\n\nError In Update Duration In Lecture Resource - " . $db->getError(), 3, $logfile);
+            exit;
         }
 
-
-        if ($lectResources && $lectResources['lecsrc_lecture_id'] > 0) {
-            $lectureObj = new Lecture($lectResources['lecsrc_lecture_id']);
-            /* update lecture duration */
-            if (!$lectureObj->setDuration()) {
-                $logfile = '../user-uploads/vdoCipher' . date('Y-m-d') . '.log';
-                error_log("\n\nError In Update Dupration In Lecture Resource - " . $lectureObj->getError(), 3, $logfile);
-                exit;
-            }
-            $getSection = $lectureObj->getAttributesById($lectResources['lecsrc_lecture_id'], array('lecture_section_id'));
+        /* update lecture duration */
+        $lectureObj = new Lecture($lectResources['lecsrc_lecture_id']);
+        if (!$lectureObj->setDuration()) {
+            error_log("\n\nError In Update Duration In Lecture Resource - " . $lectureObj->getError(), 3, $logfile);
+            exit;
         }
 
-        if ($getSection && $getSection['lecture_section_id'] > 0) {
-            /* update section duration */
-            $section = new Section($getSection['lecture_section_id']);
-            if (!$section->setDuration()) {
-                $logfile = '../user-uploads/vdoCipher' . date('Y-m-d') . '.log';
-                error_log("\n\nError In Update Dupration In Section - " . $section->getError(), 3, $logfile);
-                exit;
-            }
+        /* update section duration */
+        $sectionId = Lecture::getAttributesById($lectResources['lecsrc_lecture_id'], 'lecture_section_id');
+        $section = new Section($sectionId);
+        if (!$section->setDuration()) {
+            error_log("\n\nError In Update Duration In Section - " . $section->getError(), 3, $logfile);
+            exit;
         }
 
         /* update course duration */
-        if ($lectResources && $lectResources['lecsrc_course_id'] > 0) {
-            $course = new Course($lectResources['lecsrc_course_id']);
-            if (!$course->setDuration()) {
-                $logfile = '../user-uploads/vdoCipher' . date('Y-m-d') . '.log';
-                error_log("\n\nError In Update Dupration In Course - " . $course->getError(), 3, $logfile);
-                exit;
-            }
+        $course = new Course($lectResources['lecsrc_course_id']);
+        if (!$course->setDuration()) {
+            error_log("\n\nError In Update Duration In Course - " . $course->getError(), 3, $logfile);
+            exit;
         }
-        // update duration for course and releated tables like section and lecture
-
     }
 }

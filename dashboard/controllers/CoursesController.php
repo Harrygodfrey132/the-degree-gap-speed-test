@@ -212,7 +212,6 @@ class CoursesController extends DashboardController
         /* get form and fill */
         $frm = $this->getMediaForm();
 
-
         $frm->fill($course);
         /* get course image required dimensions */
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
@@ -229,32 +228,10 @@ class CoursesController extends DashboardController
             'dimensions' => $dimensions,
             'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
             'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
-            'videoFilesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
-            'image' => $image,
-            'filesizeVideo' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_COURSE_PREVIEW_VIDEO)),
-            'extensionsVideo' => Afile::getAllowedExts(Afile::TYPE_COURSE_PREVIEW_VIDEO),
+            'image' => $image
         ]);
         $this->_template->render(false, false);
     }
-
-    /**
-     * Setup course preview video
-     *
-     * @return json
-     */
-    /* public function setupPreviewVideo()
-    {
-        $frm = $this->getMediaForm();
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
-            FatUtility::dieJsonError(current($frm->getValidationErrors()));
-        }
-        $course = new Course($post['course_id'], $this->siteUserId, $this->siteUserType, $this->siteLangId);
-        $course->setFldValue('course_preview_video', $post['course_preview_video']);
-        if (!$course->save()) {
-            FatUtility::dieJsonError($course->getError());
-        }
-        FatUtility::dieJsonSuccess(Label::getLabel('LBL_SETUP_SUCCESSFUL'));
-    } */
 
     /**
      * Setup course media
@@ -281,9 +258,13 @@ class CoursesController extends DashboardController
         FatUtility::dieJsonSuccess(Label::getLabel('MSG_FILE_UPLOADED_SUCCESSFULLY'));
     }
 
+    /**
+     * Setup course preview video
+     *
+     * @return json
+     */
     public function setupVideo()
     {
-
         $courseId = FatApp::getPostedData('course_id', FatUtility::VAR_INT, 0);
 
         if ($courseId < 1) {
@@ -300,7 +281,6 @@ class CoursesController extends DashboardController
 
         /* remove previous video if exists */
         $videoId = Course::getAttributesById($courseId, 'course_preview_video');
-
         if (!empty($videoId)) {
             if (!$video->remove($videoId)) {
                 FatUtility::dieJsonError($video->getError());
