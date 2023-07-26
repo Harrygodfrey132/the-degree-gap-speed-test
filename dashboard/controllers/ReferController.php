@@ -49,9 +49,12 @@ class ReferController extends DashboardController
         if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
             MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_NOT_ENABLE'));
         }
-        $post = FatApp::getPostedData()['mails'];
-        foreach ($post as $value) {
-            if (!filter_var($value, FILTER_VALIDATE_EMAIL)) {
+        $emails = (array) FatApp::getPostedData('mails');
+        if (empty($emails)) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_EMPTY_OR_INVALID_EMAIL'));
+        }
+        foreach ($emails as $email) {
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 MyUtility::dieJsonError(Label::getLabel('LBL_Invalid_Email_Format'));
             }
         }
@@ -63,10 +66,10 @@ class ReferController extends DashboardController
             '{user_full_name}' => $user['user_first_name'] . ' ' . $user['user_last_name'],
             '{referral_url}' => MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referal=' . $referCode,
         ];
-        foreach ($post as $value) {
+        foreach ($emails as $email) {
             $mail = new FatMailer($this->siteLangId, 'referral_invitation_mail');
             $mail->setVariables($vars);
-            if (!$mail->sendMail([$value])) {
+            if (!$mail->sendMail([$email])) {
                 return false;
             }
         }
