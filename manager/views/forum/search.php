@@ -4,6 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arrFlds['listserial'] = Label::getLabel('LBL_SR_NO');
 $arrFlds['fque_title'] = Label::getLabel('LBL_Title');
 $arrFlds['fque_user'] = Label::getLabel('LBL_User');
+$arrFlds['fque_lang_id'] = Label::getLabel('LBL_Language');
 $arrFlds['fque_status'] = Label::getLabel('LBL_Status');
 $arrFlds['fque_added_on'] = Label::getLabel('LBL_Added_On');
 if ($canEdit) {
@@ -39,14 +40,16 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'fque_user':
                 $td->appendElement('div', [], $row['user_name'], true);
+            case 'fque_lang_id':
+                $td->appendElement('div', [], $languages[$row['fque_lang_id']] ?? '', true);
                 break;
             case 'action':
                 if ($canEdit) {
                     $action = new Action($row['fque_id']);
-                    $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['fque_id'] . ')');
-                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['fque_id'] . ')');
+                    $action->addViewBtn(Label::getLabel('LBL_View'), 'view(' . $row['fque_id'] . ')');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'deleteRecord(' . $row['fque_id'] . ')');
                     if (0 < $row['fstat_comments'] || 1 == $row['fque_comments_allowed']) {
-                        $action->addOtherBtn(Label::getLabel('LBL_View_Comments'),  'viewComments(' . $row['fque_id'] . ')', 'comment');
+                        $action->addOtherBtn(Label::getLabel('LBL_View_Comments'), 'viewComments(' . $row['fque_id'] . ')', 'comment');
                     }
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);

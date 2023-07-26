@@ -33,54 +33,50 @@ class ForumQuestionSearch extends SearchBased
      */
     public function applyPrimaryConditions(): void
     {
-        $this->addCondition('fque.fque_deleted', '=', 'mysql_func_' . AppConstant::NO, 'AND', true);
+        $this->addDirectCondition('fque.fque_deleted = 0');
     }
 
     /**
      * Apply Search Conditions
      *
-     * @param array $dataToSearch
+     * @param array $post
      * @return void
      */
-    public function applySearchConditions(array $dataToSearch): void
+    public function applySearchConditions(array $post): void
     {
-        if (1 > count($dataToSearch)) {
+        if (1 > count($post)) {
             return;
         }
-        if (!empty($dataToSearch['lang_id'])) {
-            $this->addCondition('fque.fque_lang_id', '=', 'mysql_func_' . $dataToSearch['lang_id'], 'AND', true);
+        if (!empty($post['lang_id'])) {
+            $this->addCondition('fque.fque_lang_id', '=', $post['lang_id']);
         }
-        if (!empty($dataToSearch['id'])) {
-            $this->addCondition('fque.fque_id', '=', 'mysql_func_' . $dataToSearch['id'], 'AND', true);
+        if (!empty($post['id'])) {
+            $this->addCondition('fque.fque_id', '=', $post['id']);
         }
-        if (!empty($dataToSearch['fque_slug'])) {
-            $this->addCondition('fque.fque_slug', '=', $dataToSearch['fque_slug']);
+        if (!empty($post['fque_slug'])) {
+            $this->addCondition('fque.fque_slug', '=', $post['fque_slug']);
         }
-        if (!empty($dataToSearch['user_id'])) {
-            $this->addCondition('fque.fque_user_id', '=', 'mysql_func_' . $dataToSearch['user_id'], 'AND', true);
+        if (!empty($post['user_id'])) {
+            $this->addCondition('fque.fque_user_id', '=', $post['user_id']);
         }
-        if (!empty($dataToSearch['date_from'])) {
-            $this->addCondition('fque.fque_added_on', '>=', $dataToSearch['date_from']);
+        if (!empty($post['date_from'])) {
+            $this->addCondition('fque.fque_added_on', '>=', $post['date_from']);
         }
-        if (!empty($dataToSearch['date_till'])) {
-            $this->addCondition('fque.fque_added_on', '<=', $dataToSearch['date_till']);
+        if (!empty($post['date_till'])) {
+            $this->addCondition('fque.fque_added_on', '<=', $post['date_till']);
         }
-        if (array_key_exists('keyword', $dataToSearch)) {
-            $keyword = trim($dataToSearch['keyword']);
-            if (!empty($dataToSearch['keyword'])) {
-                $this->addCondition('fque.fque_title', 'LIKE', '%' . $dataToSearch['keyword'] . '%')
-                        ->attachCondition('fque.fque_description', 'LIKE', '%' . $dataToSearch['keyword'] . '%');
-            }
+        if (!empty($post['keyword'] ?? '')) {
+            $this->addCondition('fque.fque_title', 'LIKE', '%' . $post['keyword'] . '%')
+                    ->attachCondition('fque.fque_description', 'LIKE', '%' . $post['keyword'] . '%');
         }
-        if (!empty($dataToSearch['tags'])) {
-            $this->addCondition('ftagque_ftag_id', 'IN', $dataToSearch['tags']);
+        if (!empty($post['tags'])) {
+            $this->addCondition('ftagque_ftag_id', 'IN', $post['tags']);
         }
     }
 
-    public function applySearchByType($type): void
+    public function applySearchByType(int $type): void
     {
         $this->searchByPopular = false;
-        $type = FatUtility::int($type);
         if (static::TYPE_ACTIVE == $type) {
             $this->addStatusCondition([ForumQuestion::FORUM_QUE_PUBLISHED]);
         } elseif (static::TYPE_ANSWERED == $type) {
@@ -129,20 +125,12 @@ class ForumQuestionSearch extends SearchBased
         $this->addCondition('user.user_active', '=', AppConstant::YES);
     }
 
-    public function addDeletedCondition($deleted = 0)
-    {
-        $this->addCondition('fque.fque_deleted', '=', 'mysql_func_' . $deleted, 'AND', true);
-    }
-
     public function addStatusCondition(array $status)
     {
         if (1 > count($status)) {
             $status = [FORUM_QUE_PUBLISHED];
         }
-        $status = array_map(function ($statusVals) {
-            return 'mysql_func_' . $statusVals;
-        }, $status);
-        $this->addCondition('fque.fque_status', 'IN', $status, 'AND', true);
+        $this->addCondition('fque.fque_status', 'IN', FatUtility::int($status));
     }
 
     public function addKeywordSearchCondition($keyword = '')
@@ -150,9 +138,9 @@ class ForumQuestionSearch extends SearchBased
         $this->addCondition('fque.fque_title', 'LIKE', '%' . $keyword . '%');
     }
 
-    public function addLanguageCondition($langId)
+    public function addLanguageCondition(int $langId)
     {
-        $this->addCondition('fque.fque_lang_id', '=', 'mysql_func_' . $langId, 'AND', true);
+        $this->addCondition('fque.fque_lang_id', '=', $langId);
     }
 
     public function addUserIdCondition($userId)
@@ -187,10 +175,7 @@ class ForumQuestionSearch extends SearchBased
         $this->doNotCalculateRecords();
         $this->setPageSize(5);
         $this->setPageNumber(1);
-        $order = [
-            'stats_count' => 'DESC'
-        ];
-        $this->addOrderBy($order);
+        $this->addOrderBy(['stats_count' => 'DESC']);
         return FatApp::getDb()->fetchAll($this->getResultSet());
     }
 
@@ -229,19 +214,10 @@ class ForumQuestionSearch extends SearchBased
     public static function getListingFields()
     {
         return [
-            'fque_id',
-            'fque_title',
-            'fque_slug',
-            'fque_status',
-            'fque_description',
-            'fque_added_on',
-            'fque_comments_allowed',
-            'fque_updated_on',
-            'fque_deleted',
-            'user_id',
-            "CONCAT_WS(' ', user_first_name, user_last_name) as user_name",
-            'user_first_name',
-            'user_last_name',
+            'fque_id', 'fque_title', 'fque_slug', 'fque_status', 'fque_description',
+            'fque_added_on', 'fque_comments_allowed', 'fque_updated_on', 'fque_deleted',
+            'user_id', "CONCAT_WS(' ', user_first_name, user_last_name) as user_name",
+            'user_first_name', 'user_last_name', 'fque_lang_id'
         ];
     }
 

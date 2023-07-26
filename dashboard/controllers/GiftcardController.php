@@ -128,7 +128,7 @@ class GiftcardController extends DashboardController
         if (!empty($relatedOrderId)) {
             $viewOrderId = FatUtility::int($relatedOrderId);
         }
-        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [], CONF_WEBROOT_FRONT_URL);
+        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$orderId], CONF_WEBROOT_FRONT_URL);
         MyUtility::dieJsonSuccess([
             'order_id' => $orderId,
             'redirectUrl' => $redirectUrl,
