@@ -120,6 +120,7 @@ class ThreadSearch extends SearchBase
             'thread.thread_type' => 'thread_type',
             'thread.thread_updated' => 'thread_updated',
             'thusr.thusr_read' => 'thread_read',
+            'thusr.thusr_color' => 'thusr_color',
             'grpcls.grpcls_id' => 'grpcls_id',
             'grpcls.grpcls_title' => 'grpcls_title',
             'grpcls.grpcls_parent' => 'grpcls_parent',
