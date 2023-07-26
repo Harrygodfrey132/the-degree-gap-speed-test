@@ -6,10 +6,6 @@ $arr_flds = [
     'export_type' => Label::getLabel('LBL_TYPE'),
     'export_filters' => Label::getLabel('LBL_FILTERS'),
     'export_records' => Label::getLabel('LBL_RECORDS'),
-    'export_created' => Label::getLabel('LBL_SCHEDULED'),
-    'export_started' => Label::getLabel('LBL_STARTED'),
-    'export_finished' => Label::getLabel('LBL_COMPLETED'),
-    'export_download' => Label::getLabel('LBL_DOWNLOADED'),
     'export_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
@@ -36,12 +32,6 @@ foreach ($rows as $row) {
                 break;
             case 'export_status':
                 $td->appendElement('plaintext', [], Export::getStatuses($row[$key]));
-                break;
-            case 'export_created':
-            case 'export_started':
-            case 'export_finished':
-            case 'export_download':
-                $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]));
                 break;
             case 'action':
                 $action = new Action($row['export_id']);

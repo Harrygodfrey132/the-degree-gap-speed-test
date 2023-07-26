@@ -48,7 +48,6 @@ class ExportSearch extends YocoachSearch
     {
         $frm = new Form('srchForm');
         $frm->addSelectBox(Label::getLabel('LBL_Type'), 'export_type', Export::getTypes(), '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addSelectBox(Label::getLabel('LBL_Status'), 'export_status', Export::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
