@@ -223,16 +223,16 @@ class TutorialsController extends DashboardController
         ]);
         $srch->addCondition('lecture.lecture_id', 'IN', [$lectureId, $lectureIds['next'], $lectureIds['previous']]);
         $lectures = $srch->fetchAndFormat();
-        $this->sets([
-            'lecture' => isset($lectures[$lectureId]) ? $lectures[$lectureId]: [],
-            'previousLecture' => isset($lectures[$lectureIds['previous']]) ? $lectures[$lectureIds['previous']] : [],
-            'nextLecture' => isset($lectures[$lectureIds['next']]) ? $lectures[$lectureIds['next']] : [],
-        ]);
+
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-        $this->set('videoUrl', (new Video())->getUrl($video['lecsrc_link']));
-        $this->_template->render(false, false, 'tutorials/get-video.php');
+        $videoUrl = !empty($video) ? (new Video())->getUrl($video['lecsrc_link'], true) : '';
+        FatUtility::dieJsonSuccess([
+            'videoUrl' => $videoUrl ?? '',
+            'previousLecture' => isset($lectures[$lectureIds['previous']]) ? $lectures[$lectureIds['previous']]['lecture_order'] . '. ' . $lectures[$lectureIds['previous']]['lecture_title'] : '',
+            'nextLecture' => isset($lectures[$lectureIds['next']]) ? $lectures[$lectureIds['next']]['lecture_order'] . '. ' . $lectures[$lectureIds['next']]['lecture_title'] : '',
+        ]);
     }
 
     /**

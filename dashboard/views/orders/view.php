@@ -88,7 +88,7 @@ $subOrder = current($subOrders);
                                 <div class="detail-info__row"><?php echo $subOrder['course_title']; ?></div>
                                 <div class="detail-info__row">
                                     <?php echo $subOrder['clang_name']; ?>,
-                                    <?php echo YouTube::convertDuration($subOrder['course_duration']); ?>
+                                    <?php echo Video::convertDuration($subOrder['course_duration']); ?>
                                 </div>
                                 <div class="detail-info__row">
                                     <?php echo Label::getLabel('LBL_PRICE'); ?>:

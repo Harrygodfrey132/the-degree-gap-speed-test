@@ -19,12 +19,10 @@ $(function() {
 
 
     removeEvent = function(player) {
-        console.log("event removed")
         player.video.removeEventListener("ended", endedHandler);
     }
 
     addedEvent = function(player) {
-        console.log("hiii add event")
         player.video.addEventListener("ended", endedHandler);
     }
 
@@ -61,11 +59,11 @@ $(function() {
                 $('.videoContentJs div.course-video').show();
                 $('iframe[data-id="vdocipher"]').attr('src', res.videoUrl);
                 if (res.nextLecture) {
-                    $('.directions-next.getNextJs span.directions-title').html(res.nextLecture);
+                    $('.directions-next.getNextJs .directionTitleJs').html(res.nextLecture);
                     $('.directions-next.getNextJs').show();
                 }
                 if (res.previousLecture) {
-                   $('.directions-prev.getPrevJs span.directions-title').html(res.previousLecture);
+                   $('.directions-prev.getPrevJs .directionTitleJs').html(res.previousLecture);
                    $('.directions-prev.getPrevJs').show();
                 }
             } else {

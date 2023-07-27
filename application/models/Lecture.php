@@ -373,10 +373,6 @@ class Lecture extends MyAppModel
                 return false;
             }
         }
-        /* $videoData = $video->getDetails($video->getVideoId());
-        pr($videoData); */
-
-
         $data = [
             'lecsrc_id' => $post['lecsrc_id'],
             'lecsrc_type' => static::TYPE_RESOURCE_EXTERNAL_URL,
@@ -399,26 +395,7 @@ class Lecture extends MyAppModel
             $this->error = $db->getError();
             return false;
         }
-
-
-
-        /* update lecture duration */
-        // if (!$this->setDuration()) {
-        //     return false;
-        // }
-        // /* update section duration */
-        // $sectionId = Lecture::getAttributesById($this->getMainTableRecordId(), 'lecture_section_id');
-        // $section = new Section($sectionId);
-        // if (!$section->setDuration()) {
-        //     $this->error = $section->getError();
-        //     return false;
-        // }
-        // /* update course duration */
-        // $course = new Course($post['lecsrc_course_id']);
-        // if (!$course->setDuration()) {
-        //     $this->error = $course->getError();
-        //     return false;
-        // }
+        
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
             return false;

@@ -171,7 +171,7 @@ class Certificate extends MyAppModel
                 $data['course_clang_name'],
                 MyDate::showDate($date),
                 $data['cert_number'],
-                YouTube::convertDuration($data['course_duration'])
+                Video::convertDuration($data['course_duration'])
             ],
             $content
         );

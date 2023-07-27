@@ -503,7 +503,6 @@ class CoursesController extends MyAppController
         $videoId = $callbackData['payload']['id'];
         $videoLength = $callbackData['payload']['length'];
 
-
         $srch = new SearchBase(Course::DB_TBL, 'tc');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
@@ -518,9 +517,8 @@ class CoursesController extends MyAppController
                 error_log("\n\nError In Update Course Video - " . $courseObj->getError(), 3, $logfile);
                 exit;
             }
-            MyUtility::dieJsonSuccess('');
+            MyUtility::dieJsonSuccess('Callback Received Successfully');
         }
-
 
         $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE, 'tlr');
         $srch->doNotCalculateRecords();
@@ -564,5 +562,6 @@ class CoursesController extends MyAppController
             error_log("\n\nError In Update Duration In Course - " . $course->getError(), 3, $logfile);
             exit;
         }
+        MyUtility::dieJsonSuccess('Callback Received Successfully');
     }
 }

@@ -2,6 +2,7 @@ var tutor = false;
 var notes = false;
 var lecture = false;
 var reviews = false;
+var vdoPlayer = true;
 $(function () {
     loadLecture = function (lectureId) {
         if (lecture == false || lectureId > 0) {
@@ -21,9 +22,25 @@ $(function () {
     };
     getVideo = function (lectureId) {
         var progressId = $('#progressId').val();
-        fcom.ajax(fcom.makeUrl('Tutorials', 'getVideo', [lectureId, progressId]), '', function (res) {
-            $('.videoContentJs').html(res);
-        }, { 'process': false });
+        fcom.updateWithAjax(fcom.makeUrl('Tutorials', 'getVideo', [lectureId, progressId]), '', function (res) {
+            $('iframe[data-id="vdocipher"]').attr('src', '');
+            $('.directions-next.getNextJs').hide();
+            $('.directions-prev.getPrevJs').hide();
+            if (res.videoUrl) {
+                $('.videoContentJs div.course-video').show();
+                $('iframe[data-id="vdocipher"]').attr('src', res.videoUrl);
+                if (res.nextLecture) {
+                    $('.directions-next.getNextJs .directionTitleJs').html(res.nextLecture);
+                    $('.directions-next.getNextJs').show();
+                }
+                if (res.previousLecture) {
+                    $('.directions-prev.getPrevJs .directionTitleJs').html(res.previousLecture);
+                    $('.directions-prev.getPrevJs').show();
+                }
+            } else {
+                $('.videoContentJs div.course-video').hide();
+            }
+        });
     };
     setCurrentLecture = function (lectureId) {
         $('.lecturesListJs .lecture, .sectionListJs').removeClass('is-active');

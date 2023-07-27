@@ -71,7 +71,7 @@
                             </dl>
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_DURATION'); ?></dt>
-                                <dd><?php echo YouTube::convertDuration($requestData['coapre_duration']); ?></dd>
+                                <dd><?php echo Video::convertDuration($requestData['coapre_duration']); ?></dd>
                             </dl>
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_LEVEL'); ?></dt>

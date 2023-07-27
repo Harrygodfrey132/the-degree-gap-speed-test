@@ -91,13 +91,11 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
     <div class="body-panel">
         <div class="section-intro videoContentJs">
             <div class="course-video ratio ratio--2by1 " style="display: none;">
-                <script>
-                </script>
                 <iframe data-id="vdocipher" src="" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
                 <script>
                     var iframe = document.querySelector("iframe");
                     var player = VdoPlayer.getInstance(iframe);
-    
+
                     const playvideo = () => {
                         player.video.play();
                     };
@@ -106,17 +104,17 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
                         playvideo();
                     };
                     player.video.addEventListener("play", playvideo);
-    
+
                     player.video.addEventListener("ended", endedHandler);
                 </script>
             </div>
             <div class="directions">
                 <a href="javascript:void(0)" class="directions-prev getPrevJs" style="display:none;">
-                    <span class="directions-title"></span>
+                    <span class="directions-title directionTitleJs"></span>
                     <span href="javascript:void(0)" class="directions-prev__control"></span>
                 </a>
                 <a href="javascript:void(0)" class="directions-next getNextJs" style="display:none;">
-                    <span class="directions-title"></span>
+                    <span class="directions-title directionTitleJs"></span>
                     <span href="javascript:void(0)" class="directions-next__control"></span>
                 </a>
             </div>
@@ -199,7 +197,7 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
                                                     0
                                                 </span>
                                                 <?php
-                                                echo ' / ' . $section['section_lectures'] . ' | ' . YouTube::convertDuration($section['section_duration']);
+                                                echo ' / ' . $section['section_lectures'] . ' | ' . Video::convertDuration($section['section_duration']);
                                                 ?>
                                             </p>
                                         </div>
@@ -229,7 +227,7 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
                                                                             </use>
                                                                         </svg>
                                                                         <span>
-                                                                            <?php echo YouTube::convertDuration($lesson['lecture_duration']); ?>
+                                                                            <?php echo Video::convertDuration($lesson['lecture_duration']); ?>
                                                                         </span>
                                                                     </div>
                                                                     <?php

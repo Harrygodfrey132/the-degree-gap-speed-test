@@ -28,7 +28,7 @@
 
                                         <?php
 
-                                        echo YouTube::convertDuration($lecture['lecture_duration'], true, true, true, false);
+                                        echo Video::convertDuration($lecture['lecture_duration'], true, true, true, false);
                                         ?>
                                     </div>
                                 </div>

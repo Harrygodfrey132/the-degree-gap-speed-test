@@ -160,11 +160,7 @@ class CoursePreviewController extends DashboardController
         $srch->addSearchListingFields();
         $srch->addCondition('lecture.lecture_id', 'IN', $lectureIds);
         $lectures = $srch->fetchAndFormat();
-        $this->sets([
-            'lecture' => isset($lectures[$lectureId]) ? $lectures[$lectureId] : [],
-            'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture] : [],
-            'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture] : [],
-        ]);
+
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
