@@ -96,8 +96,6 @@ class Video
         $this->videoId = $credentials['videoId'];
         $credentials = (array)$credentials['clientPayload'];
 
-
-
         $this->instance->params = [
             'policy' => $credentials['policy'],
             'key' => $credentials['key'],
@@ -109,7 +107,6 @@ class Video
             'success_action_redirect' => "",
             'uploadLink' => $credentials['uploadLink'],
         ];
-
         if (!$this->instance->upload($file)) {
             $this->error = $this->instance->getError();
             return false;

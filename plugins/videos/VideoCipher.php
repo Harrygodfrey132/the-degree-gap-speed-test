@@ -10,7 +10,7 @@ class VideoCipher extends FatModel
     private $apiKey;
     private $endpoint = '';
     private $method = 'POST';
-    private $folder = 'c3aa3ea38c3842ebadaf5d7ee96075b4';
+    private $folderId = '';
     public $params = [];
     private $hostUrl = "";
 
@@ -40,6 +40,7 @@ class VideoCipher extends FatModel
             $this->error = Label::getLabel("LBL_CIPHER_CONFIGURATION_NOT_SET");
             return false;
         }
+        $this->folderId = FatApp::getConfig('CONF_VIDEO_CIPHER_FOLDER_ID'); 
         $isLive =  FatApp::getConfig('CONF_ENABLE_LIVE_VIDEO_CIPHER');
         $this->hostUrl = ($isLive) ? self::HOST_LIVE : self::HOST_DEV;
 
@@ -59,7 +60,10 @@ class VideoCipher extends FatModel
     public function getCredentials()
     {
         $this->method = 'PUT';
-        $this->endpoint = $this->hostUrl . 'videos?title=CourseVideo&folderId=' . $this->folder;
+        $this->endpoint = $this->hostUrl . 'videos?title=CourseVideo';
+        if (!empty($this->folderId)) {
+            $this->endpoint .= '&folderId=' . $this->folderId;
+        }
 
         if (!$response = $this->exeCurlRequest()) {
             return false;
@@ -83,7 +87,7 @@ class VideoCipher extends FatModel
         $this->method = 'DELETE';
         $this->endpoint = $this->hostUrl . 'videos?videos=' . $id;
 
-        if (!$response = $this->exeCurlRequest()) {
+        if (!$this->exeCurlRequest()) {
             return false;
         }
         return true;
@@ -92,7 +96,7 @@ class VideoCipher extends FatModel
     public function upload($file)
     {
         $this->method = 'POST';
-        if (!$response = $this->exeCurlRequest($file)) {
+        if (!$this->exeCurlRequest($file)) {
             return false;
         }
         return true;
@@ -106,7 +110,6 @@ class VideoCipher extends FatModel
             "Content-Type: application/json"
         );
         $params = !empty($this->params) ? json_encode($this->params) : [];
-
         if ($file) {
             $uploadCredentials = $this->params;
             $filePath = $file['tmp_name'];
