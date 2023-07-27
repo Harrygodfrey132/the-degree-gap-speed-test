@@ -1,5 +1,16 @@
 <?php
 
+use Jose\Component\Core\AlgorithmManager;
+use Jose\Component\Signature\Algorithm\RS256;
+use Jose\Component\Signature\JWSBuilder;
+use Jose\Component\KeyManagement\JWKFactory;
+use Jose\Component\Signature\Serializer\CompactSerializer;
+
+function warning_handler()
+{
+    throw new Exception(Label::getLabel("MSG_JITSI_CONFIGURATION_ERROR"), 1);
+}
+
 /**
  * Jitsi Meeting
  */
@@ -40,9 +51,9 @@ class JitsiMeeting extends AbstractMeeting
         }
         /* Validate Meeting Tool Settings */
         if (
-                empty($this->settings['app_id']) ||
-                empty($this->settings['api_key']) ||
-                empty($this->settings['private_key'])
+            empty($this->settings['app_id']) ||
+            empty($this->settings['api_key']) ||
+            empty($this->settings['private_key'])
         ) {
             $this->error = Label::getLabel("MSG_JITSI_MEETING_NOT_CONFIGURED");
             return false;
@@ -82,12 +93,14 @@ class JitsiMeeting extends AbstractMeeting
         ]);
 
         try {
-            $algorithm = new \Jose\Component\Core\AlgorithmManager([new Jose\Component\Signature\Algorithm\RS256()]);
-            $jwsBuilder = new \Jose\Component\Signature\JWSBuilder($algorithm);
-            $jwk = Jose\Component\KeyManagement\JWKFactory::createFromKeyFile($this->privateKey);
+            $algorithm = new AlgorithmManager([new RS256()]);
+            $jwsBuilder = new JWSBuilder($algorithm);
+            set_error_handler('warning_handler', E_WARNING);
+            $jwk = JWKFactory::createFromKeyFile($this->privateKey);
+            restore_error_handler();
             $protectedHeader = ['alg' => 'RS256', 'kid' => $this->settings['api_key'], 'typ' => 'JWT'];
             $jws = $jwsBuilder->create()->withPayload($payload)->addSignature($jwk, $protectedHeader)->build();
-            return (new \Jose\Component\Signature\Serializer\CompactSerializer())->serialize($jws, 0);
+            return (new CompactSerializer())->serialize($jws, 0);
         } catch (\Exception $e) {
             $this->error = $e->getMessage();
             return false;
@@ -173,7 +186,5 @@ class JitsiMeeting extends AbstractMeeting
 
     public function exeCurlRequest(string $method, string $url, array $params)
     {
-        
     }
-
 }

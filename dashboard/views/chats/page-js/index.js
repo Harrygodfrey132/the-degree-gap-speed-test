@@ -83,6 +83,8 @@ function getThread(id, page) {
         getMessageCount();
     });
     $('html').addClass('show-message-details');
+    document.frmThreadSearch.thread_id.value = id;
+    threadListing(document.frmThreadSearch);
 }
 
 function sendThreadMessage(frm) {

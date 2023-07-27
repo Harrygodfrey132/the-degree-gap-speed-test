@@ -43,7 +43,7 @@ class ExportUsers extends Export
                 'user_is_teacher' => AppConstant::getYesNoArr(FatUtility::int($row['user_is_teacher'])),
                 'user_active' => AppConstant::getYesNoArr(FatUtility::int($row['user_active'])),
                 'user_featured' => AppConstant::getYesNoArr(FatUtility::int($row['user_featured'])),
-                'user_verified' => MyDate::formatDate($row['user_verified']),
+                'user_verified' => $row['user_verified']?Label::getLabel('LBL_YES'):Label::getLabel('LBL_NO'),
                 'user_created' => MyDate::formatDate($row['user_created']),
             ]);
             $count++;

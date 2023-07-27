@@ -38,7 +38,7 @@ class ExportGdprRequests extends Export
                 'user_email' => $row['user_email'],
                 'gdpreq_reason' => $row['gdpreq_reason'],
                 'gdpreq_added_on' => MyDate::formatDate($row['gdpreq_added_on']),
-                'gdpreq_updated_on' => MyDate::formatDate($row['gdpreq_updated_on']),
+                'gdpreq_updated_on' => $row['gdpreq_updated_on']?MyDate::formatDate($row['gdpreq_updated_on']):Label::getLabel('LBL_NA'),
                 'gdpreq_status' => GdprRequest::getStatusArr($row['gdpreq_status']),
             ]);
             $count++;

@@ -162,7 +162,7 @@ abstract class Export extends MyAppModel
         $this->assignValues([
             'export_sql' => $this->sql,
             'export_type' => $this->type,
-            'export_file' => uniqid() . '.csv',
+            'export_file' => self::getTypes($this->type) . '_' . uniqid() . '.csv',
             'export_status' => static::SCHEDULED,
             'export_filters' => json_encode($this->filters),
             'export_headers' => json_encode($this->headers),
@@ -252,6 +252,9 @@ abstract class Export extends MyAppModel
         unset($post['page'], $post['pageno'], $post['pagesize'], $post['pageSize']);
         $this->filters = [];
         foreach ($post as $key => $value) {
+            if ($key == 'teacher_id') {
+                continue;
+            }
             if ($value != '') {
                 $this->filters[$key] = $value;
             }

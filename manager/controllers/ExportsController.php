@@ -64,5 +64,4 @@ class ExportsController extends AdminBaseController
             FatUtility::exitWithErrorCode(404);
         }
     }
-
 }
