@@ -1,8 +1,8 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="container container--fixed">
     <div class="page__head"></div>
-<div class="page__body">
-    <div class="page-content">
+<div class="page__body page__body-flex">
+ 
 
       
             <div class="error">
@@ -21,12 +21,11 @@
                                 <li class="list-group--item">If you reached here by clicking a link, let us know that the link is incorrect</li>
                                 <li class="list-group--item">Whoops! Forget that this ever happened, and go find a tutor..</li>
                             </ul>
-                            <a href="<?php echo MyUtility::makeUrl('Teachers'); ?>" class="btn btn--primary"><?php echo Label::getLabel('LBL_FIND_A_TEACHER'); ?></a>
+                            <a href="<?php echo MyUtility::makeUrl('Teachers', '', [], CONF_WEBROOT_FRONTEND); ?>" class="btn btn--primary"><?php echo Label::getLabel('LBL_FIND_A_TEACHER'); ?></a>
                         </div>
                     </div>
                 </div>
             </div>
-      
-    </div>
 
 
+            </div>

@@ -227,13 +227,10 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                 <div class="row justify-content-between align-items-center">
                     <div class="col-md-5">
                         <p>
-                            <?php
-                            if (MyUtility::isDemoUrl()) {
-                                echo CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT'), ['{YEAR}' => '&copy; ' . date("Y"), '{PRODUCT}' => '<a target="_blank"  href="https://yo-coach.com">Yo!Coach</a>', '{OWNER}' => '<a target="_blank"  class="underline" href="https://www.fatbit.com/">FATbit Technologies</a>']);
-                            } else {
-                                echo Label::getLabel('LBL_COPYRIGHT') . ' &copy; ' . date("Y ") . FatApp::getConfig("CONF_WEBSITE_NAME_" . MyUtility::getSiteLangId(), FatUtility::VAR_STRING);
-                            }
-                            ?>
+                            Copyright &copy; <?php echo date("Y"); ?>
+                            <span class="bold-600"><?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?></span>
+                            Powered by  <a target="_blank"  class="bold-600" href="https://www.yo-coach.com/?demo_form">Yo!Coach</a>
+                            developed by <a target="_blank"  class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit</a>
                         </p>
                     </div>
                     <div class="col-md-auto">
@@ -255,14 +252,14 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                 <span id="cookieconsent:desc" class="cc-message">
                     <?php echo FatUtility::decodeHtmlEntities(FatApp::getConfig('CONF_COOKIES_TEXT_' . $siteLangId, FatUtility::VAR_STRING, '')); ?>
                     <?php
-                    $readMorePage = FatApp::getConfig('CONF_COOKIES_BUTTON_LINK', FatUtility::VAR_INT);
+                    $readMorePage = FatApp::getConfig('CONF_COOKIES_BUTTON_LINK', FatUtility::VAR_INT, 0);
                     if ($readMorePage) {
-                    ?>
+                        ?>
                         <a href="<?php echo MyUtility::makeUrl('cms', 'view', [$readMorePage]); ?>"><?php echo Label::getLabel('LBL_READ_MORE'); ?></a></span>
-            <?php } ?>
-            </span>
-            <a href="javascript:void(0)" class="cc-close" onClick="acceptAllCookies();"><?php echo Label::getLabel('LBL_ACCEPT_COOKIES'); ?></a>
-            <a href="javascript:void(0)" class="cc-close" onClick="cookieConsentForm();"><?php echo Label::getLabel('LBL_CHOOSE_COOKIES'); ?></a>
+                <?php } ?>
+                </span>
+                <a href="javascript:void(0)" class="cc-close" onClick="acceptAllCookies();"><?php echo Label::getLabel('LBL_ACCEPT_COOKIES'); ?></a>
+                <a href="javascript:void(0)" class="cc-close" onClick="cookieConsentForm();"><?php echo Label::getLabel('LBL_CHOOSE_COOKIES'); ?></a>
             </div>
         <?php } ?>
     </div>
@@ -276,5 +273,4 @@ if (!empty(FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '
 }
 ?>
 </body>
-
 </html>

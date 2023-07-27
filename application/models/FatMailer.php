@@ -294,6 +294,9 @@ class FatMailer extends FatModel
     private function replaceVariables(string $string): string
     {
         foreach ($this->variables as $key => $value) {
+            if (is_null($key) || is_null($value)) {
+                continue;
+            }
             $string = str_replace($key, $value, $string);
         }
         return $string;
@@ -447,4 +450,5 @@ class FatMailer extends FatModel
         }
         return true;
     }
+
 }

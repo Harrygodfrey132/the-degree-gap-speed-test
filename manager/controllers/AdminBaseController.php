@@ -42,46 +42,22 @@ class AdminBaseController extends AdminController
 
     public function translateAndAutoFill()
     {
-        $tabelName  = FatApp::getPostedData('tableName', FatUtility::VAR_STRING, '');
-        $recordId  = FatApp::getPostedData('recordId', FatUtility::VAR_STRING, 0);
-        $toLangId  = FatApp::getPostedData('toLangId', FatUtility::VAR_INT, 0);
+        $tabelName = FatApp::getPostedData('tableName', FatUtility::VAR_STRING, '');
+        $recordId = FatApp::getPostedData('recordId', FatUtility::VAR_STRING, 0);
+        $toLangId = FatApp::getPostedData('toLangId', FatUtility::VAR_INT, 0);
         if (empty($tabelName) || empty($recordId)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        $toLangId =  empty($toLangId) ? null : [$toLangId];
+        $toLangId = empty($toLangId) ? null : [$toLangId];
         $translator = new Translator(FatApp::getConfig('CONF_DEFAULT_LANG'), $toLangId);
         if (!$translator->translateAndAutoFill($tabelName, $recordId, FatApp::getPostedData())) {
             FatUtility::dieJsonError($translator->getError());
         }
-        $table = ($tabelName == CertificateTemplate::DB_TBL) ? 'certificate' : '';
         FatUtility::dieJsonSuccess([
             'msg' => Label::getLabel('LBL_LANGUAGE_CONTENT_UPDATE'),
             'fields' => $translator->getTranslatedFields(),
-            'table' => $table
+            'table' => $tabelName
         ]);
     }
 
-    public function export()
-    {
-        $exportClass = 'Export' . str_replace("Controller", "", $this->_controllerName);
-        $export = new $exportClass($this->siteLangId);
-        $export->setSearchObject($this->search());
-        if (!$export->setup()) {
-            FatUtility::dieJsonError($export->getError());
-        }
-        if (!$export->start()) {
-            FatUtility::dieJsonError($export->getError());
-        }
-        $rows = $export->create();
-        if ($rows === false) {
-            FatUtility::dieJsonError($export->getError());
-        }
-        if (!$export->complete($rows)) {
-            FatUtility::dieJsonError($export->getError());
-        }
-        FatUtility::dieJsonSuccess([
-            'exportId' => $export->getMainTableRecordId(),
-            'msg' => Label::getLabel('LBL_Export_Completed_Successfully')
-        ]);
-    }
 }

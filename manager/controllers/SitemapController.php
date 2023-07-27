@@ -66,7 +66,7 @@ class SitemapController extends AdminBaseController
             $this->startSitemapXml();
         }
         echo "<url>
-                <loc> " . htmlentities($url) . "</loc>
+                <loc> " . $url . "</loc>
                 <lastmod>" . date('Y-m-d') . "</lastmod>
                 <changefreq>weekly</changefreq>
                 <priority>0.8</priority>
@@ -98,7 +98,7 @@ class SitemapController extends AdminBaseController
     {
         global $sitemapListInc;
         ob_start();
-        echo "<?xml version='1.0' encoding='UTF-8'?>
+        echo "<?xml version='1.0' encoding='utf-16' standalone='no' ?>
 		<sitemapindex xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xsi:schemaLocation='http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/siteindex.xsd' xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>\n";
         for ($i = 1; $i <= $sitemapListInc; $i++) {
             echo "<sitemap><loc>" . MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . "sitemap/list_" . $i . ".xml</loc></sitemap>\n";

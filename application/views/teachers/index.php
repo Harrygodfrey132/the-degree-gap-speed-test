@@ -20,7 +20,7 @@ $priceTill = $srchFrm->getField('price_till');
 $lastseen = $srchFrm->getField('user_lastseen');
 $featured = $srchFrm->getField('user_featured');
 $jslabels = json_encode([
-    'allLanguages' => Label::getLabel('LBL_ALL_LANGUAGES'),
+    'allLanguages' => Label::getLabel('LBL_ALL_TEACH_LANGUAGES'),
     'selectTiming' => Label::getLabel('LBL_SELECT_TIMING'),
     'allPrices' => Label::getLabel('LBL_ALL_PRICES'),
         ]);
@@ -65,7 +65,7 @@ $jslabels = json_encode([
                             <div class="filter-item">
                                 <div class="filter-item__trigger filter-item__trigger-js cursor-pointer">
                                     <div class="filter-item__label">
-                                        <?php echo Label::getLabel('LBL_LANGUAGE'); ?>
+                                        <?php echo Label::getLabel('LBL_TEACH_LANGUAGE'); ?>
                                         <span class="filters-count d-sm-none language-count-js" style="display: none;"></span>
                                     </div>
                                     <div class="filter-item__field d-none d-sm-block">

@@ -92,6 +92,9 @@ class LanguagesController extends AdminBaseController
      */
     public function setup()
     {
+        if (MyUtility::isDemoUrl()) {
+            FatUtility::dieJsonError(Label::getLabel('MSG_NOT_ALLOWED_ON_DEMO'));
+        }
         $this->objPrivilege->canEditLanguage();
         $frm = $this->getForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
@@ -133,6 +136,9 @@ class LanguagesController extends AdminBaseController
      */
     public function changeStatus()
     {
+        if (MyUtility::isDemoUrl()) {
+            FatUtility::dieJsonError(Label::getLabel('MSG_NOT_ALLOWED_ON_DEMO'));
+        }
         $this->objPrivilege->canEditLanguage();
         $languageId = FatApp::getPostedData('languageId', FatUtility::VAR_INT, 0);
         if (0 >= $languageId) {

@@ -616,16 +616,15 @@ $auto-suggest: "auto-suggest";
 
 @media(min-width: theme('breakpoints.sm','value')){
     .home.home-index {
-        & .section{padding:calc(3rem + 1vw) 0;}
+        & .section{padding:calc(2rem + 1vw) 0;}
     }
 }
 
 
 
-
 @media(min-width: theme('breakpoints.sm','value')){
 
-    .home.home-index .#{$hero} + .section{padding-top: calc(5rem + 2vw);}
+    .home.home-index .#{$hero} + .section{padding-top: calc(2rem + 1vw);}
     
     }
     

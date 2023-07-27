@@ -63,7 +63,10 @@ class BlogController extends MyAppController
 
     public function category($categoryId)
     {
-        $this->set('bpCategoryId', $categoryId);
+        $categoryName = BlogPostCategory::getCategoryName($this->siteLangId, $categoryId);
+        $this->set('bpCategoryId', BlogPostCategory::getRootCategoryId($categoryId));
+        $this->set('currCategoryId', $categoryId);
+        $this->set('categoryName', $categoryName);
         $this->set('allcats', BlogPostCategory::getParentChilds($this->siteLangId));
         $this->_template->render(true, true, 'blog/index.php');
     }

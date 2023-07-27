@@ -96,7 +96,7 @@ $footer: "footer";
     &-middle{
         @media(min-width: theme('breakpoints.sm','value')){
             &{
-                padding: theme('padding.20') 0;
+                padding: theme('padding.10') 0;
             }
         }
         @media(max-width: theme('breakpoints.sm','value')){
@@ -113,7 +113,7 @@ $footer: "footer";
     }
     &-lower{background-color:rgba(255,255,255,0.1); padding: theme('padding.5') 0;
         @media(min-width: theme('breakpoints.sm','value')){
-            &{padding: theme('padding.8') 0;}
+            &{padding: theme('padding.5') 0;}
         }
         & p{color: inherit; margin-bottom: 0; opacity: 0.7;
             & a{color: inherit;}

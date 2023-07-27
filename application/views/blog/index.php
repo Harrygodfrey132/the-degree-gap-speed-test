@@ -32,17 +32,16 @@
                     <li class="<?php echo ($actionName == 'index') ? 'is-active' : ''; ?>"><a href="<?php echo MyUtility::makeUrl('Blog'); ?>"><?php echo Label::getLabel('LBL_All_Blogs'); ?></a></li>
                     <?php
                     foreach ($allcats as $category) {
-                        if (FatUtility::int($category['bpcategory_featured']) == AppConstant::NO) {
+                        if (empty($category['bpcategory_featured'])) {
                             continue;
                         }
                         $categoryId = FatUtility::int($category['bpcategory_id']);
-                        $childBlogCount = BlogPost::getPostsCount($siteLangId, $categoryId);
                         ?>
                         <li class="has-categories-dropdown <?php echo ($bpCategoryId == $categoryId) ? 'is-active' : ''; ?>">
-                            <a href="<?php echo ($bpCategoryId != $categoryId) ? MyUtility::makeUrl('Blog', 'category', array($categoryId)) : 'javascript:void(0);'; ?>">
+                            <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$categoryId]); ?>">
                                 <?php
                                 echo $category['bpcategory_name'];
-                                echo ($childBlogCount > 0) ? " (" . $childBlogCount . ")" : '';
+                                echo ($category['countChildBlogPosts'] > 0) ? " (" . $category['countChildBlogPosts'] . ")" : '';
                                 ?>
                             </a>
                             <span class="categories-touch-trigger cate-trigger-js"></span>
@@ -53,7 +52,10 @@
                                             <?php foreach ($category['children'] as $childCat) { ?>
                                                 <li>
                                                     <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$childCat['bpcategory_id']]); ?>">
-                                                        <?php echo $childCat['bpcategory_name']; ?>
+                                                        <?php
+                                                        echo $childCat['bpcategory_name'];
+                                                        echo ($childCat['countChildBlogPosts'] > 0) ? " (" . $childCat['countChildBlogPosts'] . ")" : '';
+                                                        ?>
                                                     </a>
                                                 </li>
                                             <?php } ?>
@@ -68,13 +70,28 @@
                             <a href="javascript:void(0)" class="categories-toggle toggle__trigger-js"><span></span></a>
                             <div class="categories-target toggle__target-js" style="display: none;">
                                 <ul class="nav-subcategories">
-                                    <?php foreach ($allcats as $cat) { ?>
+                                    <?php
+                                    foreach ($allcats as $cat) {
+                                        if (!empty($cat['bpcategory_featured'])) {
+                                            continue;
+                                        }
+                                        ?>
                                         <li>
                                             <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$cat['bpcategory_id']]); ?>">
                                                 <?php echo $cat['bpcategory_name']; ?>
                                                 <?php echo ($cat['countChildBlogPosts'] > 0) ? '(' . $cat['countChildBlogPosts'] . ')' : ''; ?>
                                             </a>
                                         </li>
+                                        <?php foreach ($cat['children'] as $childCat) { ?>
+                                            <li>
+                                                <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$childCat['bpcategory_id']]); ?>">
+                                                    <?php
+                                                    echo $cat['bpcategory_name'] . ' » ' . $childCat['bpcategory_name'];
+                                                    echo ($childCat['countChildBlogPosts'] > 0) ? " (" . $childCat['countChildBlogPosts'] . ")" : '';
+                                                    ?>
+                                                </a>
+                                            </li>
+                                        <?php } ?>
                                     <?php } ?>
                                 </ul>
                             </div>
@@ -85,13 +102,24 @@
         </nav>
     </div>
 </section>
-<section class="section section--blogs">
+<section class="section--blogs">
     <div class="container container--narrow">
+        <div class="row">
+            <div class="container">
+                <div class="breadcrumb-list padding-bottom-0">
+                    <ul>
+                        <li><a href="<?php echo MyUtility::makeUrl(); ?>"><?php echo Label::getLabel('LBL_Home'); ?></a></li>
+                        <li><a href="<?php echo MyUtility::makeUrl('Blog'); ?>"><?php echo Label::getLabel('LBL_Blog'); ?></a></li>
+                        <li><?php echo (empty($categoryName) ? Label::getLabel('LBL_All') : $categoryName); ?></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
         <div id='listing'></div>
     </div>
 </section>
 <script>
-    var bpCategoryId = <?php echo!empty($bpCategoryId) ? $bpCategoryId : 0; ?>;
+    var bpCategoryId = <?php echo!empty($currCategoryId) ? $currCategoryId : 0; ?>;
 </script>
 </div>
 <script>

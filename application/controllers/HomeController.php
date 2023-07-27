@@ -39,14 +39,14 @@ class HomeController extends MyAppController
                         $this->set('popularLanguages', TeachLanguage::getPopularLangs($this->siteLangId));
                         break;
                     case ExtraPage::BLOCK_TOP_RATED_TEACHERS:
-                        $this->set('topRatedTeachers', $this->getTopRatedTeachers());
+                        $this->set('topRatedTeachers', TeacherSearch::getTopRatedTeachers($this->siteLangId, 0));
                         break;
                     case ExtraPage::BLOCK_CLASSES:
                         $class = new GroupClassSearch($this->siteLangId, $this->siteUserId, $this->siteUserType);
                         $this->set('classes', $class->getUpcomingClasses());
                         break;
                     case ExtraPage::BLOCK_COURSES:
-                        $course = new CourseSearch($this->siteLangId, $this->siteUserId, 0);  
+                        $course = new CourseSearch($this->siteLangId, $this->siteUserId, 0);
                         $this->set('courses', $course->getPopularCourses());
                         break;
                     case ExtraPage::BLOCK_TESTIMONIALS:
@@ -57,10 +57,10 @@ class HomeController extends MyAppController
                         break;
                     case ExtraPage::BLOCK_TOP_COURSE_CATEGORIES:
                         $this->set('categories', Category::getTopCategories($this->siteLangId));
-                    default: 
+                    default:
                         break;
                 }
-            } 
+            }
         }
         $slides = Slide::getSlides();
         $this->sets([
@@ -75,8 +75,8 @@ class HomeController extends MyAppController
             $course = new CourseSearch($this->siteLangId, $this->siteUserId, 0);
             $this->set('courses', $course->getPopularCourses());
         }
-        $this->set('frm', $this->getSearchForm()); 
-        $this->set('isCourseAvailable', $isCourseAvailable); 
+        $this->set('frm', $this->getSearchForm());
+        $this->set('isCourseAvailable', $isCourseAvailable);
         if ($isCourseAvailable) {
             $this->_template->render(true, true, 'home/courses-home.php');
         } else {
@@ -119,7 +119,6 @@ class HomeController extends MyAppController
         FatUtility::dieJsonSuccess(Label::getLabel('MSG_SUCCESSFULLY_SUBSCRIBED'));
     }
 
-
     /**
      * Auto Complete JSON
      */
@@ -130,7 +129,7 @@ class HomeController extends MyAppController
 
         $courses = $teachers = $classes = $languages = [];
 
-        if(Course::isEnabled() && ($type == AppConstant::FILTER_ALL || $type == AppConstant::FILTER_COURSE)) {
+        if (Course::isEnabled() && ($type == AppConstant::FILTER_ALL || $type == AppConstant::FILTER_COURSE)) {
             $courses = $this->getCourses($keyword);
         }
         if ($type == AppConstant::FILTER_ALL || $type == AppConstant::FILTER_TEACHER) {
@@ -160,39 +159,6 @@ class HomeController extends MyAppController
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $btnSubmit->attachField($frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear')));
         return $frm;
-    }
-
-    /**
-     * Get Top Rated Teachers
-     * 
-     * @return array
-     */
-    private function getTopRatedTeachers(): array
-    {
-        $srch = new TeacherSearch($this->siteLangId, $this->siteUserId, User::LEARNER);
-        $srch->addMultipleFields([
-            'teacher.user_first_name', 'teacher.user_last_name',
-            'teacher.user_id', 'user_username', 'testat.testat_ratings',
-            'teacher.user_country_id', 'testat.testat_reviewes', 'testat.testat_lessons',
-            'testat.testat_students', 'testat.testat_classes'
-        ]);
-        $srch->applyPrimaryConditions();
-        $srch->addCondition('testat_ratings', '>', 0);
-        $srch->addOrder('testat_ratings', 'DESC');
-        $srch->addOrder('testat_reviewes', 'DESC');
-        $srch->setPageSize(8);
-        $srch->doNotCalculateRecords();
-        $records = FatApp::getDb()->fetchAll($srch->getResultSet(), 'user_id');
-        $countryIds = array_column($records, 'user_country_id');
-        $teacherIds = array_column($records, 'user_id');
-        $countries = TeacherSearch::getCountryNames($this->siteLangId, $countryIds);
-        $courses = TeacherSearch::getCourses($teacherIds);
-        foreach ($records as $key => $record) {
-            $records[$key]['courses'] = $courses[$record['user_id']] ?? 0;
-            $records[$key]['country_name'] = $countries[$record['user_country_id']] ?? '';
-            $records[$key]['full_name'] = $record['user_first_name'] . ' ' . $record['user_last_name'];
-        }
-        return $records;
     }
 
     public function requestDemo()
@@ -278,7 +244,7 @@ class HomeController extends MyAppController
         $srch->joinTable(Order::DB_TBL, 'LEFT JOIN', 'orders.order_id = ordles.ordles_id', 'orders');
         $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id AND tlanglang.tlanglang_lang_id = ' . $this->siteLangId, 'tlanglang');
         $srch->addMultiplefields(['tlang_id as id', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as name', 'tlang_slug as slug']);
-        $cond = $srch->addCondition('tlanglang.tlang_name', 'LIKE', '%' . $keyword . '%');  
+        $cond = $srch->addCondition('tlanglang.tlang_name', 'LIKE', '%' . $keyword . '%');
         $cond->attachCondition('tlang.tlang_identifier', 'LIKE', '%' . $keyword . '%');
         $srch->addCondition('tlang.tlang_active', '=', AppConstant::YES);
         $srch->addOrder('count(orders.order_id)', 'DESC');

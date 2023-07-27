@@ -64,9 +64,13 @@ class CommonHelper
         if (NavigationLinks::NAVLINK_TYPE_CMS == $type) {
             $url = MyUtility::makeUrl('cms', 'view', [$pageId], CONF_WEBROOT_FRONTEND);
         } elseif (NavigationLinks::NAVLINK_TYPE_EXTERNAL_PAGE == $type) {
-            $url = str_replace('{SITEROOT}', CONF_WEBROOT_FRONTEND, $nav_url);
-            $url = str_replace('{siteroot}', CONF_WEBROOT_FRONTEND, $url);
-            $url = CommonHelper::processURLString($url);
+            if (strpos(strtolower($nav_url), '{siteroot}') !== false) {
+                $url = str_replace('{SITEROOT}', '', $nav_url);
+                $url = str_replace('{siteroot}', '', $url);
+                $url = MyUtility::makeUrl($url, CONF_WEBROOT_FRONTEND);
+            } else {
+                $url = CommonHelper::processURLString($nav_url);
+            }
         } elseif (NavigationLinks::NAVLINK_TYPE_CATEGORY_PAGE == $type) {
             $url = MyUtility::makeUrl('category', 'view', [$categoryId], CONF_WEBROOT_FRONTEND);
         }

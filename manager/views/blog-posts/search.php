@@ -68,7 +68,7 @@ foreach ($arr_listing as $sn => $row) {
                 }
                 break;
             case 'categories':
-                $td->appendElement('plaintext', [], implode(", ", explode(",", $row['categories'])), true);
+                $td->appendElement('plaintext', [], implode(", ", explode(",", $row['categories'] ?? '')), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

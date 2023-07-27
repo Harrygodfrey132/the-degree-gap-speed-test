@@ -5,15 +5,15 @@ $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('class', 'web_form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupMedia(this); return(false);');
 $categoryImageFld = $frm->getField('category_image');
-if($canEdit) {
-    $categoryImageFld->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '100*100');
-}else{
+if ($canEdit) {
+    $categoryImageFld->htmlAfterField = sprintf(Label::getLabel('LBL_Dimensions_%s'), '240*240');
+} else {
     $categoryImageFld->setFieldTagAttribute('class', 'hide');
 }
 if (!empty($categoryImage)) {
     $categoryImageFld->htmlAfterField .= '<div class="uploaded--image"><img src="' . MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CATEGORY_IMAGE, $categoryId, Afile::SIZE_MEDIUM]) . '?' . time() . '"> ';
     if ($canEdit) {
-        $categoryImageFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_CATEGORY_IMAGE . ', '.$categoryId.' , this);" ><i class="ion-close-round"></i></a>';
+        $categoryImageFld->htmlAfterField .= '<a  class="remove--img" href="javascript:void(0);" onclick="removeMedia(' . Afile::TYPE_CATEGORY_IMAGE . ', ' . $categoryId . ' , this);" ><i class="ion-close-round"></i></a>';
     }
     $categoryImageFld->htmlAfterField .= '</div><br>';
 }
@@ -31,7 +31,7 @@ if (!empty($categoryImage)) {
                         <?php
                         $inactive = ($categoryId == 0) ? 'fat-inactive' : '';
                         foreach ($languages as $langId => $langName) {
-                        ?>
+                            ?>
                             <li class=" lang-li-js <?php echo $inactive; ?>">
                                 <a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php if ($categoryId > 0) { ?> onclick="langForm(<?php echo $categoryId; ?>, <?php echo $langId; ?>);" <?php } ?>>
                                     <?php echo $langName; ?>

@@ -1,5 +1,4 @@
 <?php
-
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (0 == count($records)) {
     $this->includeTemplate('_partial/no-record-found.php');
@@ -25,7 +24,7 @@ foreach ($records as $sn => $comment) {
         $div->appendElement('div', ['class' => 'flex-cell__label'], $val, true);
         switch ($key) {
             case 'fquecom_comment':
-                $div->appendElement('div', ['class' => 'flex-cell__content'], $comment[$key], true);
+                $div->appendElement('div', ['class' => 'flex-cell__content'], nl2br($comment[$key]), true);
                 break;
             case 'user_detail':
                 $dv = $div->appendElement('div', ['class' => 'flex-cell__content d-sm-block']);
@@ -41,7 +40,14 @@ foreach ($records as $sn => $comment) {
         }
     }
 }
-echo $tbl->getHtml();
+?>
+
+<div class="facebox-panel">
+    <div class="facebox-panel__body padding-bottom-0">
+<?php echo $tbl->getHtml(); ?>
+    </div>
+</div>
+<?php
 $postedData['page'] = $page;
 echo FatUtility::createHiddenFormFromData($postedData, ['name' => 'frmUserSearchPaging']);
 $pagingArr = [
@@ -52,3 +58,4 @@ $pagingArr = [
     'callBackJsFunc' => 'goToCommentsSearchPage'
 ];
 $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
+?>

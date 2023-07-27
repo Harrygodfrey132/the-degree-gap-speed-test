@@ -182,7 +182,7 @@ class ConfigurationsController extends AdminBaseController
 
         $record = new Configurations();
         /* if ($frmType == Configurations::FORM_COMMON_SETTINGS) {
-          if ($post['CONF_ENABLE_COURSES'] == AppConstant::NO && !$record->checkCourses()) {
+            if ($post['CONF_ENABLE_COURSES'] == AppConstant::NO && !$record->checkCourses()) {
                 FatUtility::dieJsonError($record->getError());
             }
         } */
@@ -470,6 +470,10 @@ class ConfigurationsController extends AdminBaseController
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_FREE_TRIAL") . "</small>";
                 $fld = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_COURSES"), 'CONF_ENABLE_COURSES', 1, [], false, 0);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_COURSES") . "</small>";
+                if (MyUtility::isDemoUrl()) {
+                    $fld->setFieldTagAttribute('disabled', 'disabled');
+                    $fld->htmlAfterField = "<small>" . Label::getLabel("NOTE_SETTINGS_NOT_ALLOWED_TO_BE_MODIFIED_ON_DEMO_VERSION") . "</small>";
+                }
                 $frm->addHtml('', 'Account', '<h3>' . Label::getLabel("LBL_NEW_ACCOUNT_SETTINGS") . '</h3>');
                 $fld5 = $frm->addCheckBox(Label::getLabel("LBL_Activate_Admin_Approval_After_Registration_(Sign_Up)"), 'CONF_ADMIN_APPROVAL_REGISTRATION', 1, [], false, 0);
                 $fld5->htmlAfterField = '<small>' . Label::getLabel("LBL_On_enabling_this_feature,_admin_need_to_approve_each_learner_after_registration_(Learner_cannot_login_until_admin_approves)") . '</small>';

@@ -181,7 +181,7 @@ class CoursesController extends DashboardController
         $frm = $this->getGeneralForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData(), [
             'course_cate_id', 'course_subcate_id', 'course_clang_id'
-        ])) {
+                ])) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $course = new Course($post['course_id'], $this->siteUserId, $this->siteUserType, $this->siteLangId);
@@ -211,8 +211,8 @@ class CoursesController extends DashboardController
         }
         /* get form and fill */
         $frm = $this->getMediaForm();
-
         $frm->fill($course);
+
         /* get course image required dimensions */
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
         $image = $file->getFile($courseId);
@@ -240,7 +240,9 @@ class CoursesController extends DashboardController
      */
     public function setupMedia()
     {
-        $frm = $this->getMediaForm();
+        $file = new Afile(Afile::TYPE_COURSE_IMAGE);
+        $image = $file->getFile(FatApp::getPostedData('course_id'));
+        $frm = $this->getMediaForm($image['file_id'] ?? 0);
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
@@ -266,10 +268,10 @@ class CoursesController extends DashboardController
     public function setupVideo()
     {
         $courseId = FatApp::getPostedData('course_id', FatUtility::VAR_INT, 0);
-
         if ($courseId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_ID'));
         }
+
         $course = new Course($courseId, $this->siteUserId, $this->siteUserType, $this->siteLangId);
         if (!$course->canEditCourse()) {
             FatUtility::dieJsonError($course->getError());
@@ -814,7 +816,7 @@ class CoursesController extends DashboardController
      * Get Course Media Form
      *
      */
-    private function getMediaForm(): Form
+    private function getMediaForm($fileId = 0): Form
     {
         $frm = new Form('frmCourses');
         $frm->addFileUpload(Label::getLabel('LBl_COURSE_IMAGE'), 'course_image');
@@ -899,12 +901,13 @@ class CoursesController extends DashboardController
             $frm->addHiddenField('', 'course_certificate', AppConstant::NO);
         }
         /* $frm->addTextArea(Label::getLabel('LBL_WELCOME_MESSAGE'), 'course_welcome')->requirements()->setRequired();
-        $fld = $frm->addTextArea(Label::getLabel('LBL_CONGRATULATIONS_MESSAGE'), 'course_congrats');
-        $fld->requirements()->setRequired(); */
+          $fld = $frm->addTextArea(Label::getLabel('LBL_CONGRATULATIONS_MESSAGE'), 'course_congrats');
+          $fld->requirements()->setRequired(); */
         $frm->addTextBox(Label::getLabel('LBL_COURSE_TAGS'), 'course_tags')->requirements()->setRequired();
         $frm->addHiddenField('', 'course_id')->requirements()->setInt();
         $frm->addSubmitButton('', 'btn_save', Label::getLabel('LBL_SAVE'));
         $frm->addButton('', 'btn_approval', Label::getLabel('LBL_SUBMIT_FOR_APPROVAL'));
         return $frm;
     }
+
 }

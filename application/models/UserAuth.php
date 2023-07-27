@@ -193,7 +193,7 @@ class UserAuth extends FatModel
             'user_ip' => $userip,
             'user_id' => $user['user_id'],
             'user_email' => $user['user_email'],
-            'user_username' => $user['user_username'],
+            'user_username' => $user['user_username'] ?? '',
             'user_first_name' => $user['user_first_name'],
             'user_last_name' => $user['user_last_name'],
             'user_token' => $user['user_token'] ?? '',
@@ -605,7 +605,7 @@ class UserAuth extends FatModel
      * @param string $email
      * @return bool|array
      */
-    public function facebookLogin(string $id, string $name, string $email = '')
+    public function facebookLogin(string $id, string $name, string $email = null)
     {
         if (empty($id)) {
             $this->error = Label::getLabel('ERR_INVALID_REQUEST');
@@ -678,7 +678,8 @@ class UserAuth extends FatModel
         $userObj->setFldValue('user_verified', date('Y-m-d H:i:s'));
         if (!$userObj->save()) {
             $db->rollbackTransaction();
-            $this->error = Label::getLabel("MSG_USER_COULD_NOT_BE_SET");
+            $this->error = $userObj->getError();
+            Label::getLabel("MSG_USER_COULD_NOT_BE_SET");
             return false;
         }
         if (!$userObj->setSettings($userData)) {
@@ -840,7 +841,7 @@ class UserAuth extends FatModel
             '{user_full_name}' => $user['user_first_name'] . ' ' . ($user['user_last_name'] ?? ''),
             '{contact_us_email}' => FatApp::getConfig('CONF_CONTACT_EMAIL'),
         ]);
-        if (!$mail->sendMail([$user['user_email']])) {
+        if (!empty($user['user_email']) && !$mail->sendMail([$user['user_email']])) {
             $this->error = $mail->getError();
             return false;
         }

@@ -424,7 +424,7 @@ class MyUtility extends FatUtility
             'Quit' => Label::getLabel('LBL_QUIT'),
             'Proceed' => Label::getLabel('LBL_PROCEED'),
             'Confirm' => Label::getLabel('LBL_CONFIRM'),
-            'language' => Label::getLabel('Lbl_Language'),
+            'language' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'timezoneString' => Label::getLabel('LBL_TIMEZONE_STRING'),
             'myTimeZoneLabel' => Label::getLabel('LBL_MY_CURRENT_TIME'),
             'gdprDeleteAccDesc' => Label::getLabel('LBL_GDPR_DELETE_ACCOUNT_REQUEST_DESCRIPTION'),
@@ -934,7 +934,7 @@ class MyUtility extends FatUtility
     public static function getLogo(int $langId = 0): string
     {
         if (static::isDemoUrl()) {
-            $src = static::makeFullUrl('Images', 'yocoach-logo.svg', [], CONF_WEBROOT_FRONTEND);
+            $src = static::makeFullUrl('Images', 'yocoach-logo.svg', [], CONF_WEBROOT_FRONTEND) . '?t=' . time();
         } else {
             $langId = empty($langId) ? MyUtility::getSiteLangId() : $langId;
             $src = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_FRONT_LOGO, 0, Afile::SIZE_LARGE, $langId], CONF_WEBROOT_FRONT_URL) . '?t=' . time();
@@ -970,7 +970,7 @@ class MyUtility extends FatUtility
         }
         return trim($slug, "-");
     }
-    
+
     public static function openGraphImage(int $id): string
     {
         if (static::isDemoUrl()) {

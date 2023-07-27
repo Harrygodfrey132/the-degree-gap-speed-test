@@ -234,6 +234,30 @@ class BlogPostCategory extends MyAppModel
         return $rows;
     }
 
+    public static function getCategoryName(int $langId, int $catId)
+    {
+        $srch = new SearchBase(BlogPostCategory::DB_TBL, 'bpc');
+        $srch->joinTable(BlogPostCategory::DB_TBL_LANG, 'LEFT JOIN', 'bpcategorylang_bpcategory_id = bpc.bpcategory_id AND bpcategorylang_lang_id = ' . $langId, 'bpc_l');
+        $srch->addMultipleFields(['bpcategory_parent', 'IFNULL(bpcategory_name, bpcategory_identifier) as bpcategory_name']);
+        $srch->addCondition('bpcategory_active', '=', AppConstant::ACTIVE);
+        $srch->addCondition('bpcategory_deleted', '=', AppConstant::NO);
+        $srch->addCondition('bpcategory_id', '=', $catId);
+        $srch->addOrder('bpcategory_order', 'ASC');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (!empty($row['bpcategory_parent'] ?? '')) {
+            return static::getCategoryName($langId, $row['bpcategory_parent']) . ' » ' . $row['bpcategory_name'];
+        }
+        return $row['bpcategory_name'] ?? '';
+    }
+
+    public static function getRootCategoryId(int $catId)
+    {
+        $parent = static::getAttributesById($catId, 'bpcategory_parent');
+        return empty($parent) ? $catId : $parent;
+    }
+
     /**
      * Can Mark Record Delete
      * 

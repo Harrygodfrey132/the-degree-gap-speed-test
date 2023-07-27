@@ -155,7 +155,7 @@ class AppLabelsController extends AdminBaseController
         $frm = new Form('frmLabels');
         $frm->addHiddenField('', 'applbl_key', $key);
         $languages = Language::getAllNames();
-        $frm->addTextBox(Label::getLabel('LBL_Key'), 'applbl_key', $key);
+        $frm->addTextBox(Label::getLabel('LBL_Key'), 'applbl_key_label', $key);
         foreach ($languages as $langId => $langName) {
             $fld = $frm->addTextArea($langName, 'applbl_value' . $langId);
             $fld->requirements()->setRequired();

@@ -1,12 +1,18 @@
 <?php
 
 defined('SYSTEM_INIT') or die('Invalid Usage.');
+
+$userTypes = User::getUserTypes();
+$userTypes[User::SUPPORT] = Label::getLabel('LBL_SUPPORT');
+
 $issueLogs = [];
 $issueLogs[] = [
     'user_fullname' => $issue['learner_full_name'],
     'title' => $issue['repiss_title'],
     'comments' => $issue['repiss_comment'],
-    'reislo_added_on' => MyDate::showDate($issue['repiss_reported_on'], true)
+    'reislo_added_on' => MyDate::showDate($issue['repiss_reported_on'], true),
+    'user_type' => User::LEARNER,
+    'user_type_text' => $userTypes[User::LEARNER],
 ];
 
 foreach ($logs as $log) {
@@ -15,6 +21,8 @@ foreach ($logs as $log) {
         'title' => Issue::getActionsArr($log['reislo_action']),
         'comments' => $log['reislo_comment'],
         'reislo_added_on' => MyDate::showDate($log['reislo_added_on'], true),
+        'user_type' => $log['reislo_added_by_type'],
+        'user_type_text' => $userTypes[$log['reislo_added_by_type']],
     ]);
 }
 

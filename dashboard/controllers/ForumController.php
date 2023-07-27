@@ -2,6 +2,7 @@
 
 class ForumController extends AccountController
 {
+
     /**
      * Initialize Forum Questions
      *
@@ -21,7 +22,6 @@ class ForumController extends AccountController
 
     public function search()
     {
-        $queList = [];
         $srch = new ForumQuestionSearch();
         $srch->applyPrimaryConditions();
         $status = FatApp::getPostedData('fque_status', FatUtility::VAR_INT, -1);
@@ -31,9 +31,7 @@ class ForumController extends AccountController
             $srch->addStatusCondition((array) $status);
         }
         if (0 < strlen($keyword)) {
-            $srchConds = [
-                'keyword' => $keyword,
-            ];
+            $srchConds = ['keyword' => $keyword,];
         }
         $srchConds['user_id'] = $this->siteUserId;
         $srchConds['lang_id'] = $this->siteLangId;
@@ -41,15 +39,8 @@ class ForumController extends AccountController
         $srch->joinWithStats();
         $srch->addOrderBy(['fque_status' => 'ASC']);
         $srch->addMultipleFields([
-            'fque_id',
-            'fque_title',
-            'fque_slug',
-            'fque_status',
-            'fque_comments_allowed',
-            'fstat_comments',
-            'fstat_likes',
-            'fstat_dislikes',
-            'fque_added_on',
+            'fque_id', 'fque_title', 'fque_slug', 'fque_status', 'fque_comments_allowed',
+            'fstat_comments', 'fstat_likes', 'fstat_dislikes', 'fque_added_on',
         ]);
         $post['pageno'] = (0 < $pageNo ? $pageNo : 1);
         $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
@@ -100,7 +91,7 @@ class ForumController extends AccountController
     {
         $id = FatUtility::int($id);
         $frm = $this->getForm();
-        $data['fque_id'] = 0;
+        $data['fque_id'] = $id;
         $data['fque_status'] = 0;
         if (1 > $id) {
             $data['fque_lang_id'] = $this->siteLangId;
@@ -118,12 +109,7 @@ class ForumController extends AccountController
             $tags = $que->getTags();
         }
         $frm->fill($data);
-        $this->sets([
-            "includeEditor" => true,
-            "tags" => $tags,
-            "frm" => $frm,
-            "data" => $data
-        ]);
+        $this->sets(["includeEditor" => true, "tags" => $tags, "frm" => $frm, "data" => $data]);
         $this->_template->addJs(['js/forum-common.js']);
         $this->_template->render(true, true, 'forum/add-form.php');
     }
@@ -236,7 +222,7 @@ class ForumController extends AccountController
         $fld->requirements()->setInt();
         $fld = $frm->addTextBox(Label::getLabel('LBL_Tags'), 'fque_tags');
         $fld = $frm->addHiddenField('', 'fque_sel_tags', '', ['id' => 'fque_sel_tags']);
-        $fld = $frm->addHiddenField('', 'fque_id');
+        $fld = $frm->addHiddenField('', 'fque_id', '', ['id' => 'fque_id']);
         $fld->requirements()->setRequired();
         $fld->requirements()->setInt();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_ASK_NOW'), ['class' => 'btn btn--primary']);
@@ -256,4 +242,5 @@ class ForumController extends AccountController
         $btnSubmit->attachField($frm->addResetButton('', 'btn_clear', Label::getLabel('LBL_CLEAR')));
         return $frm;
     }
+
 }

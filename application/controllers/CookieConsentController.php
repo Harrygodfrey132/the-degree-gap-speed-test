@@ -100,10 +100,21 @@ class CookieConsentController extends MyAppController
         if ($urlLangId !== false) {
             array_shift($uriPath);
         }
+        $langCode = '';
+        if (CONF_LANGCODE_URL && CONF_DEFAULT_LANG != $langId) {
+            $langCode = Language::getCodes($langId);
+        }
         $url = implode("/", $uriPath);
         $originalUrl = SeoUrl::getOriginalUrl($url);
         if (!empty($originalUrl['seourl_original'])) {
             $url = $originalUrl['seourl_original'];
+            $customUrl = SeoUrl::getCustomUrl($langId, $url);
+            if (!empty($customUrl)) {
+                $url = $customUrl['seourl_custom'];
+            }
+        }
+        if (CONF_LANGCODE_URL && CONF_DEFAULT_LANG != $langId && !empty($langCode)) {
+            $url = $langCode . '/' . $url;
         }
         FatCache::clearAll();
         $uriPath = explode("/", $url);

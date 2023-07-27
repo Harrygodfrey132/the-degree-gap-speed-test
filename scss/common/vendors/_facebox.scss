@@ -278,12 +278,11 @@ $facebox-panel: "facebox-panel";
     }
 
     @media(min-width: theme('breakpoints.sm','value')){
-        &{max-height: 85vh;}
+        &{max-height: 84vh;}
     }
+    
     @media(max-width: theme('breakpoints.sm','value')){
-        &{max-height: calc(100vh - 2rem);
-            // min-height: calc(100vh - 2rem);
-        }
+        &{max-height: 84vh;}
     }
 
     &__head{

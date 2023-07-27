@@ -57,7 +57,7 @@ class MetaTagsController extends AdminBaseController
         if ($metaType == MetaTag::META_GROUP_COURSE && !Course::isEnabled()) {
             FatUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
         }
-        
+
         $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
         $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
         $metaSrch = new MetaTagSearch($this->siteLangId);
@@ -130,6 +130,9 @@ class MetaTagsController extends AdminBaseController
         $this->objPrivilege->canEditMetaTags();
         $tabsArr = MetaTag::getTabsArr();
         $metaType = FatApp::getPostedData('meta_type', FatUtility::VAR_INT, MetaTag::META_GROUP_DEFAULT);
+        if ($metaType == MetaTag::META_GROUP_COURSE && !Course::isEnabled()) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
+        }
         $metaId = FatApp::getPostedData('meta_id', FatUtility::VAR_INT, 0);
         $frm = $this->getForm($metaType);
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
@@ -187,6 +190,9 @@ class MetaTagsController extends AdminBaseController
     public function langForm($metaId = 0, $langId = 0, int $metaType = MetaTag::META_GROUP_DEFAULT)
     {
         $this->objPrivilege->canEditMetaTags();
+        if ($metaType == MetaTag::META_GROUP_COURSE && !Course::isEnabled()) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
+        }
         $metaId = FatUtility::int($metaId);
         $langId = FatUtility::int($langId);
         if (!$data = MetaTag::getAttributesById($metaId)) {
@@ -222,6 +228,9 @@ class MetaTagsController extends AdminBaseController
         $metaTag = MetaTag::getAttributesById($metaId, ['meta_id', 'meta_type']);
         if (empty($metaTag)) {
             FatUtility::dieJsonError(Label::getLabel('MSG_INVALID_REQUEST'));
+        }
+        if ($metaTag['meta_type'] == MetaTag::META_GROUP_COURSE && !Course::isEnabled()) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
         }
         $data = FatApp::getPostedData();
         if (!$data['meta_other_meta_tags'] == '' && $data['meta_other_meta_tags'] == strip_tags($data['meta_other_meta_tags'])) {
@@ -619,4 +628,5 @@ class MetaTagsController extends AdminBaseController
         ];
         return $metaRecordColumns[$metaType];
     }
+
 }

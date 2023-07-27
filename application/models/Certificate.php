@@ -1,7 +1,5 @@
 <?php
 
-use JonnyW\PhantomJs\Client;
-
 /**
  * This class is used to handle certificates
  *
@@ -10,11 +8,12 @@ use JonnyW\PhantomJs\Client;
  */
 class Certificate extends MyAppModel
 {
+
     const DB_TBL = 'tbl_order_courses';
     const DB_TBL_PREFIX = 'ordcrs_';
     const CERTIFICATE_NO_PREFIX = 'YC_';
     const TYPE_COURSE = 'course_completion_certificate';
-    
+
     private $userId;
     private $langId;
 
@@ -47,7 +46,7 @@ class Certificate extends MyAppModel
             'mirrorMargins' => 0,
             'autoLangToFont' => true,
             'autoScriptToLang' => true,
-            'tempDir' => CONF_INSTALLATION_PATH . 'vendor/mpdf/mpdf/cache'
+            'tempDir' => CONF_UPLOADS_PATH
         ]);
         $mpdf->SetDirectionality(Language::getAttributesById($this->langId, 'language_direction'));
         $mpdf->WriteHTML($content);
@@ -90,23 +89,20 @@ class Certificate extends MyAppModel
             $this->error = $meta->getError();
             return false;
         }
-        if (
-            !FatApp::getDb()->insertFromArray(
-                MetaTag::DB_LANG_TBL, [
-                    'metalang_meta_id' => $meta->getMainTableRecordId(),
-                    'metalang_lang_id' => $this->langId,
-                    'meta_title' => $content,
-                    'meta_og_url' => MyUtility::makeFullUrl('Certificates', 'view', [$data['ordcrs_id']], CONF_WEBROOT_FRONTEND),
-                    'meta_og_title' => $content
-                ]
-            )
-        ) {
+        $metaData = [
+            'metalang_meta_id' => $meta->getMainTableRecordId(),
+            'metalang_lang_id' => $this->langId,
+            'meta_title' => $content,
+            'meta_og_url' => MyUtility::makeFullUrl('Certificates', 'view', [$data['ordcrs_id']], CONF_WEBROOT_FRONTEND),
+            'meta_og_title' => $content
+        ];
+        if (!FatApp::getDb()->insertFromArray(MetaTag::DB_LANG_TBL, $metaData)) {
             $this->error = $meta->getError();
             return false;
         }
         return true;
     }
-    
+
     /**
      * Get Course & User details for certificate
      *
@@ -117,12 +113,7 @@ class Certificate extends MyAppModel
     {
         $srch = new OrderCourseSearch($this->langId, $this->userId, 0);
         $srch->joinTable(CourseLanguage::DB_TBL, 'INNER JOIN', 'clang.clang_id = course.course_clang_id', 'clang');
-        $srch->joinTable(
-            CourseLanguage::DB_TBL_LANG,
-            'LEFT JOIN',
-            'clang.clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $this->langId,
-            'clanglang'
-        );
+        $srch->joinTable(CourseLanguage::DB_TBL_LANG, 'LEFT JOIN', 'clang.clang_id = clanglang.clanglang_clang_id AND clanglang.clanglang_lang_id = ' . $this->langId, 'clanglang');
         $srch->applyPrimaryConditions();
         $srch->addSearchListingFields();
         $srch->addMultipleFields([
@@ -155,25 +146,25 @@ class Certificate extends MyAppModel
         $title = htmlentities(stripslashes(utf8_encode($data['course_title'])), ENT_QUOTES);
         $date = MyDate::convert($data['crspro_completed']);
         $content = str_replace(
-            [
-                '{learner-name}',
-                '{teacher-name}',
-                '{course-name}',
-                '{course-language}',
-                '{course-completed-date}',
-                '{certificate-number}',
-                '{course-duration}'
-            ],
-            [
-                ucwords($data['learner_first_name'] . ' ' . $data['learner_last_name']),
-                ucwords($data['teacher_first_name'] . ' ' . $data['teacher_last_name']),
-                '<span class=\"courseNameJs\">' . $title . '</span>',
-                $data['course_clang_name'],
-                MyDate::showDate($date),
-                $data['cert_number'],
-                Video::convertDuration($data['course_duration'])
-            ],
-            $content
+                [
+                    '{learner_name}',
+                    '{teacher_name}',
+                    '{course_name}',
+                    '{course_language}',
+                    '{course_completed_date}',
+                    '{certificate_number}',
+                    '{course_duration}'
+                ],
+                [
+                    ucwords($data['learner_first_name'] . ' ' . $data['learner_last_name']),
+                    ucwords($data['teacher_first_name'] . ' ' . $data['teacher_last_name']),
+                    '<span class=\"courseNameJs\">' . $title . '</span>',
+                    $data['course_clang_name'],
+                    MyDate::showDate($date),
+                    $data['cert_number'],
+                    Video::convertDuration($data['course_duration'])
+                ],
+                $content
         );
         return json_decode($content, true);
     }
@@ -225,4 +216,5 @@ class Certificate extends MyAppModel
         }
         return $filePath;
     }
+
 }

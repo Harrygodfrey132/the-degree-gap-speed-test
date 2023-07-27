@@ -4,7 +4,7 @@ $frm->setFormTagAttribute('class', 'web_form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupLabels(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
-$fld = $frm->getField('applbl_key');
+$fld = $frm->getField('applbl_key_label');
 $fld->setFieldTagAttribute('disabled', 'disabled');
 ?>
 <section class="section">

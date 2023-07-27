@@ -465,8 +465,7 @@ class GuestUserController extends MyAppController
                 $profileRequest = $fb->get('/me?fields=id,name,email,first_name,last_name', $accessToken);
                 $userInfo = $profileRequest->getDecodedBody();
                 $auth = new UserAuth();
-                $userInfo['email'] = '';
-                if (!$user = $auth->facebookLogin($userInfo['id'], $userInfo['name'], $userInfo['email'])) {
+                if (!$user = $auth->facebookLogin($userInfo['id'], $userInfo['name'], $userInfo['email'] ?? null)) {
                     if (API_CALL) {
                         MyUtility::dieJsonError($auth->getError());
                     }

@@ -306,6 +306,9 @@ class CartController extends LoggedUserController
      */
     public function paymentSummary($orderType)
     {
+        if ($orderType == Order::TYPE_COURSE && !Course::isEnabled()) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
+        }
         $addAndPay = FatApp::getPostedData('add_and_pay', FatUtility::VAR_INT, 0);
         $cart = new Cart($this->siteUserId, $this->siteLangId);
         if (1 > $cart->getCount()) {
@@ -350,6 +353,10 @@ class CartController extends LoggedUserController
      */
     public function confirmOrder()
     {
+        $orderType = FatApp::getPostedData('order_type', FatUtility::VAR_INT, 0);
+        if ($orderType == Order::TYPE_COURSE && !Course::isEnabled()) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
+        }
         $cart = new Cart($this->siteUserId, $this->siteLangId);
         if ($cart->getCount() < 1) {
             MyUtility::dieJsonError(Label::getLabel('LBL_CART_IS_EMPTY'));

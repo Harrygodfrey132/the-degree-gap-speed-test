@@ -170,11 +170,7 @@ The following technical requirements are needed to set up Yo!Coach:
 
     **Note:** The command may vary depending upon the products and their version.
 
-12. **Create Procedure**
-
-    Login to admin dashboard and Open url https://yourdomain.com/admin/procedures to create procedures
-
-13. **Custom Configuration**
+12. **Custom Configuration**
 
     Update `{root}/conf/conf-common.php` as per your requirements
 

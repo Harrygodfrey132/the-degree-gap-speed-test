@@ -373,7 +373,7 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                                                                 <div class="d-flex align-items-center justify-content-between">
                                                                     <div>
                                                                         <h5>
-                                                                            <?php echo Label::getLabel('LBL_LANGUAGE'); ?>
+                                                                            <?php echo Label::getLabel('LBL_TEACH_LANGUAGE'); ?>
                                                                         </h5>
                                                                     </div>
                                                                     <div>

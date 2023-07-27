@@ -138,7 +138,7 @@
         top: 0;
         z-index: 12;
         width: 100%;
-        height: 60px;
+        height: 30px;
     }
     .preview-header a {
         color: inherit;
@@ -146,16 +146,17 @@
     .preview-progress__head{
         display: flex;
         align-items: center;
-        justify-content: space-between;
+
         font-size: 0.85rem;
-        padding-bottom: 0.4rem;
+
     }
     .progress-count{
         font-weight: 800;
         color: #ff793d;
+        padding:0 5px;
     }
     .preview-container{
-        min-height: 40px;
+        min-height: 30px;
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
@@ -166,6 +167,11 @@
         -ms-flex-pack: justify;
         justify-content: space-between;
     }
+
+    .is-preview-on .section-filters{
+        top:30px;
+    }
+
     @media(min-width:576px){
         .is-preview-on.home.home-index .header{
             position:relative;
@@ -176,11 +182,25 @@
         }
     }
     .is-preview-on .leftside{
-        padding-top: 132px;
+        padding-top: 98px;
     }
     @media(min-width:1199px){
         .is-preview-on.is-filter-fixed .section-filters{
             top:60px;
+        }
+        .is-preview-on .sidebar{
+            top:30px;
+        }
+    }
+
+    @media(max-width:1199px){
+        .is-preview-on .sidebar__secondary{
+            top:30px;
+        }
+    }
+    @media(max-width:767px){
+        .is-preview-on .sidebar__secondary{
+            top:auto;
         }
     }
     .preview-container__cell{
@@ -210,8 +230,8 @@
         justify-content: center;
     }
     .preview-controls__action{
-        width: 60px;
-        height: 60px;
+        width: 30px;
+        height: 30px;
         position: relative;
         display: -webkit-box;
         display: -ms-flexbox;
@@ -237,8 +257,8 @@
         opacity: 1;
     }
     .control-svg{
-        width: 32px;
-        height: 32px;
+        width: 20px;
+        height: 20px;
         position: relative;
         overflow: hidden;
     }
@@ -250,11 +270,13 @@
         fill: currentColor;
     }
     .btn-preview{
-        padding: 0.6rem 1.2rem;
+        padding:3px 1.2rem;
         border: 1px solid transparent;
         font-size: 13px;
         border-radius:3px;
         background: #5138EE;
+        margin-top:1px;
+        margin-bottom:1px;
     }
     .btn-preview:hover{
         color: #000;
@@ -264,12 +286,12 @@
         margin-left: auto;
     }
     .preview-close{
-        width: 60px;
-        height: 60px;
+        width: 30px;
+        height: 30px;
         position: relative;
         margin-left: 1rem;
         text-align: center;
-        line-height: 60px;
+        line-height: 30px;
         overflow: hidden;
     }
     .preview-close::before{
@@ -280,7 +302,7 @@
         bottom: 0;
         margin: auto;
         content: "+";
-        font-size:3rem;
+        font-size:24px;
         font-weight: 500;
         transform: rotate(45deg);
         -webkit-transform: rotate(45deg);
@@ -312,8 +334,8 @@
         font-size: 11px;
     }
     .preview-controls__action--admin .control-svg{
-        width: 30px;
-        height: 30px;
+        width: 16px;
+        height: 16px;
     }
     @media(max-width:1199px){
         .preview-container__cell.preview-container__middle{
@@ -357,11 +379,6 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
                 <div class="preview-progress__head">
                     <span>Database Restore In</span>
                     <span><span class="progress-count" id="restoreCounter">00:00:00</span></span>
-                </div>
-                <div class="preview-progress__body">
-                    <div class="progress-ui">
-                        <div class="progress-ui__bar" role="progressbar" style="width:25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
                 </div>
             </a>
         </div>
@@ -412,8 +429,13 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
         var interval = setInterval(function () {
             var startTime = parseInt($.cookie(key));
             var currentTime = parseInt((new Date()).getTime() / 1000);
+            if ($.cookie(key) == undefined || $.cookie(key) == 0) {
+                clearInterval(interval);
+                return;
+            }
             if (startTime - currentTime < 1) {
                 clearInterval(interval);
+                $.cookie(key, 0);
                 fcom.ajax(fcom.makeUrl('Home', 'requestDemo', [], '/'), '', function (res) {
                     $.facebox(res);
                 });
@@ -421,17 +443,17 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
             }
         }, 1000);
     }
-    requestDemoPopup('DEMO_REQUEST1', 30);
-    requestDemoPopup('DEMO_REQUEST2', 2 * 60);
-    requestDemoPopup('DEMO_REQUEST3', 4 * 60);
-    requestDemoPopup('DEMO_REQUEST4', 8 * 60);
+    requestDemoPopup('DEMO_REQUEST1', 60);
+    requestDemoPopup('DEMO_REQUEST2', 180);
+    requestDemoPopup('DEMO_REQUEST3', 300);
+    requestDemoPopup('DEMO_REQUEST4', 480);
 
     function closePreview() {
         $('.preview-header').slideUp();
         $('body').removeClass('is-preview-on');
     }
     function showRestorePopup() {
-        $.facebox('<div class="demo-data-inner"><div class="heading">Yo!Coach<span></span></div> <p>To enhance your demo experience, we periodically  restore our database every 24 hours.</p><br> <p>For technical issues :-</p> <ul> <li><strong>Call us at: </strong>+1 469 844 3346, +91 85919 19191, +91 95555 96666, +91 73075 70707, +91 93565 35757</li> <li><strong>Mail us at : </strong> <a href="mailto:sales@fatbit.com">sales@fatbit.com</a></li> </ul> <br> Create Your Online Tutoring & Consultation Platform With Yo!Coach <a href="https://www.fatbit.com/website-design-company/requestaquote.html" target="_blank">Click here</a></li></div>', 'restore-demo restore-demo-bg fbminwidth');
+        $.facebox('<div class="demo-data-inner"><div class="heading">Yo!Coach<span></span></div> <p>To enhance your demo experience, we periodically  restore our database every 4 hours.</p><br> <p>For technical issues :-</p> <ul> <li><strong>Call us at: </strong>+1 469 844 3346, +91 85919 19191, +91 95555 96666, +91 73075 70707, +91 93565 35757</li> <li><strong>Mail us at : </strong> <a href="mailto:sales@fatbit.com">sales@fatbit.com</a></li> </ul> <br> Create Your Online Tutoring & Consultation Platform With Yo!Coach <a href="https://www.fatbit.com/website-design-company/requestaquote.html" target="_blank" class="underline"><b>Click here</b></a></li></div>', 'restore-demo restore-demo-bg fbminwidth');
     }
     function restoreSystem() {
         fcom.process('Restore is in process..');

@@ -72,7 +72,7 @@ $fld = $frm->getField('btn_submit');
                                         </div>
                                     <?php } else { ?>
                                         <svg class="media-placeholder__default">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
                                         </svg>
                                     <?php } ?>
                                     <!-- ] -->
@@ -86,15 +86,15 @@ $fld = $frm->getField('btn_submit');
                                     <?php
                                     $lbl = Label::getLabel('LBL_COURSE_IMAGE_INFO');
                                     echo str_replace(
-                                        ['{extensions}', '{dimensions}', '{filesize}'],
-                                        [implode(', ', $extensions), implode('x', $dimensions), $filesize],
-                                        $lbl
+                                            ['{extensions}', '{dimensions}', '{filesize}'],
+                                            [implode(', ', $extensions), implode('x', $dimensions), $filesize],
+                                            $lbl
                                     );
                                     ?>
                                 </p>
                                 <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
                                     <svg class="icon icon--back margin-right-3">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
+                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
                                     </svg>
                                     <?php echo Label::getLabel('LBL_UPLOAD_FILE'); ?>
                                     <?php echo $crsFld->getHtml(); ?>

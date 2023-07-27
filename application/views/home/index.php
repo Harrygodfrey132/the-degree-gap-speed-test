@@ -53,7 +53,7 @@
                 <form method="POST" class="form" action="<?php echo MyUtility::makeFullUrl('Teachers', 'languages'); ?>" name="homeSearchForm" id="homeSearchForm">
                     <div class="slideshow-input">
                         <svg class="icon icon--search">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
                         </svg>
                         <input type="text" name="language" placeholder="<?php echo Label::getLabel('LBL_I_AM_LEARNING'); ?>" />
                         <input type="hidden" name="teachLangId" />
@@ -65,16 +65,16 @@
             <?php
             if (!empty($popularLanguages)) {
                 $lastkey = array_key_last($popularLanguages);
-            ?>
+                ?>
                 <div class="tags-inline">
                     <b><?php echo Label::getLabel("LBL_POPULAR:") ?></b>
                     <ul>
                         <?php
                         foreach ($popularLanguages as $language) {
                             $language['tlang_name'] = ($lastkey != $language['tlang_id']) ? $language['tlang_name'] . ', ' : $language['tlang_name'];
-                        ?>
+                            ?>
                             <li class="tags-inline__item"><a href="<?php echo MyUtility::makeUrl('teachers', 'languages', [$language['tlang_slug']]) ?>"><?php echo $language['tlang_name']; ?></a></li>
-                        <?php
+                            <?php
                         }
                         unset($lastkey);
                         ?>
@@ -83,13 +83,16 @@
             <?php } ?>
         </div>
     </section>
-<?php
+    <?php
 }
 
-if (!empty($contentBlocks)) { ?>
-    <?php foreach ($contentBlocks as $sn => $row) {
+if (!empty($contentBlocks)) {
+    ?>
+    <?php
+    foreach ($contentBlocks as $sn => $row) {
         switch ($row['epage_block_type']) {
-            case ExtraPage::BLOCK_POPULAR_LANGUAGES: ?>
+            case ExtraPage::BLOCK_POPULAR_LANGUAGES:
+                ?>
                 <?php if (!empty($popularLanguages)) { ?>
                     <section class="section section--language">
                         <div class="container container--narrow">
@@ -123,33 +126,30 @@ if (!empty($contentBlocks)) { ?>
                 }
                 break;
             case ExtraPage::BLOCK_COURSES:
-                echo $this->includeTemplate('home/_partial/popularCourseSection.php', ['courses' => $courses, 'siteLangId' => $siteLangId, 'siteUserId' => $siteUserId]);
+                echo $this->includeTemplate('home/_partial/popularCourseSection.php', ['courses' => $courses, 'siteLangId' => $siteLangId, 'siteUserId' => $siteUserId], false);
                 break;
             case ExtraPage::BLOCK_TOP_RATED_TEACHERS:
-                echo $this->includeTemplate('home/_partial/topTeachers.php', ['topRatedTeachers' => $topRatedTeachers, 'siteLangId' => $siteLangId, 'isCourseAvailable' => $isCourseAvailable]);
+                echo $this->includeTemplate('home/_partial/topTeachers.php', ['topRatedTeachers' => $topRatedTeachers, 'siteLangId' => $siteLangId, 'isCourseAvailable' => $isCourseAvailable], false);
                 break;
-            case ExtraPage::BLOCK_BROWSE_TUTOR: ?>
-                <section class="section section--cta" style="background-image:url(<?php echo CONF_WEBROOT_FRONTEND ?>images/2000x600.jpg);">
-                    <?php echo html_entity_decode($row['epage_content']); ?>
-                </section>
-                <?php
+            case ExtraPage::BLOCK_BROWSE_TUTOR:
+                echo FatUtility::decodeHtmlEntities($row['epage_content']);
                 break;
             case ExtraPage::BLOCK_CLASSES:
-                echo $this->includeTemplate('home/_partial/upcomingClasses.php', ['classes' => $classes, 'bookingBefore' => $bookingBefore, 'siteUserId' => $siteUserId]);
+                echo $this->includeTemplate('home/_partial/upcomingClasses.php', ['classes' => $classes, 'bookingBefore' => $bookingBefore, 'siteUserId' => $siteUserId], false);
                 break;
             case ExtraPage::BLOCK_WHY_US:
                 echo '<section class="section section--services">';
-                echo html_entity_decode($row['epage_content']);
+                echo FatUtility::decodeHtmlEntities($row['epage_content']);
                 echo '</section>';
                 break;
             case ExtraPage::BLOCK_TESTIMONIALS:
-                echo $this->includeTemplate('home/_partial/testimonialList.php', ['testmonialList' => $testmonialList]);
+                echo $this->includeTemplate('home/_partial/testimonialList.php', ['testmonialList' => $testmonialList], false);
                 break;
             case ExtraPage::BLOCK_HOW_TO_START_LEARNING:
-                echo html_entity_decode($row['epage_content']);
+                echo FatUtility::decodeHtmlEntities($row['epage_content']);
                 break;
             case ExtraPage::BLOCK_LATEST_BLOGS:
-                echo $this->includeTemplate('home/_partial/latestBlogs.php', ['blogPostsList' => $blogPostsList]);
+                echo $this->includeTemplate('home/_partial/latestBlogs.php', ['blogPostsList' => $blogPostsList], false);
                 break;
             default:
                 break;

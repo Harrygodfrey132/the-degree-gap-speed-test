@@ -43,7 +43,7 @@ class LearnerController extends DashboardController
             $myDate->setMonthAndWeekNames();
             $this->sets([
                 'myDate' => $myDate,
-                'topRatedTeachers' => User::getTopRatedTeachers($this->siteLangId, $this->siteUserId, 5),
+                'topRatedTeachers' => TeacherSearch::getTopRatedTeachers($this->siteLangId, 0),
                 'upComingLessons' => (new Lesson(0, $this->siteUserId, User::LEARNER))->getUpComingLesson($this->siteLangId),
                 'upComingClasses' => (new OrderClass(0, $this->siteUserId, User::LEARNER))->getUpComingClesss($this->siteLangId)
             ]);
