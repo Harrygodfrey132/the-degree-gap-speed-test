@@ -20,11 +20,12 @@ class ExportMetaTags extends Export
             'meta_og_title' => Label::getLabel('LBL_OG_TITLE'),
             'meta_og_url' => Label::getLabel('LBL_OG_LINK'),
             'meta_og_description' => Label::getLabel('LBL_OG_DESCRIPTION'),
+            'meta_identifier' => Label::getLabel('LBL_META_IDENTIFIER'),
         ];
         $titleField = $this->getTitleField($this->filters['metaType']);
         return [
             $titleField, 'meta_title', 'meta_keywords', 'meta_description',
-            'meta_other_meta_tags', 'meta_og_title', 'meta_og_url', 'meta_og_description',
+            'meta_other_meta_tags', 'meta_og_title', 'meta_og_url', 'meta_og_description','meta_identifier'
         ];
     }
 

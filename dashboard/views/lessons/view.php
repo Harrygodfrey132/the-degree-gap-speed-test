@@ -14,6 +14,7 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
         const FLASHCARD_TYPE_ID = '<?php echo $lesson['ordles_id']; ?>';
         const FLASHCARD_TLANG_ID = '<?php echo $lesson['ordles_tlang_id']; ?>';
 <?php } ?>
+    const TOKEN = '';
     const SCHEDULED = <?php echo Lesson::SCHEDULED ?>;
     const CANCELLED = <?php echo Lesson::CANCELLED ?>;
     const COMPLETED = <?php echo Lesson::COMPLETED ?>;
@@ -60,11 +61,11 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
                                 </p>
                             </div>
                         <?php } ?>
-                        <?php if ($lesson['ordles_status'] != Lesson::CANCELLED && $lesson['plan_id'] > 0) { ?>
+                        <?php if ($lesson['ordles_status'] != Lesson::CANCELLED && $lesson['plan']['plan_id'] > 0) { ?>
                             <div class="session-resource">
-                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan_id']; ?>')" class="attachment-file padding-2">
+                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan']['plan_id']; ?>')" class="attachment-file padding-2">
                                     <svg class="icon icon--issue icon--attachement icon--xsmall color-black"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use></svg>
-                                    <?php echo $lesson['plan_title'] ?>
+                                    <?php echo $lesson['plan']['plan_title'] ?>
                                 </a>
                                 <?php if ($siteUserType == User::TEACHER && ($lesson['ordles_starttime_unix'] - $lesson['ordles_currenttime_unix']) > 0) { ?>
                                     <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline attachment-file padding-2"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>

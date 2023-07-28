@@ -7,9 +7,17 @@ $frm->developerTags['fld_default_col'] = 12;
 
 $fld = $frm->getField('corere_status');
 $fld->setFieldTagAttribute('onChange', 'showHideCommentBox(this.value);');
+$label = Label::getLabel('LBL_NOTE:_LEARNER_HAS_ALREADY_COMPLETED_{percent}%_OF_THE_COURSE');
+if ($data['crspro_status'] == CourseProgress::COMPLETED) {
+    $label =  str_replace('{percent}', 100, $label);
+} else {
+    $label =  str_replace('{percent}', $data['crspro_progress'], $label);
+}
+$fld->htmlAfterField = '<small>' . $label . '</small>';
 
 $fld = $frm->getField('corere_comment');
 $fld->setWrapperAttribute('id', 'remarkField');
+$fld = $frm->getField('btn_submit');
 
 ?>
 <div class="card">
@@ -22,15 +30,5 @@ $fld->setWrapperAttribute('id', 'remarkField');
     </div>
     <div class="card-body">
         <?php echo $frm->getFormHtml(); ?>
-        <small>
-            <?php
-            $label = Label::getLabel('LBL_NOTE:_LEARNER_HAS_ALREADY_COMPLETED_{percent}%_OF_THE_COURSE');
-            if ($data['crspro_status'] == CourseProgress::COMPLETED) {
-                echo str_replace('{percent}', 100, $label);
-            } else {
-                echo str_replace('{percent}', $data['crspro_progress'], $label);
-            }
-            ?>
-        </small>
     </div>
 </div>

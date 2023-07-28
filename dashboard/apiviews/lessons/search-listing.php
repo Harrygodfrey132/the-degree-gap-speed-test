@@ -9,6 +9,7 @@ $durationLabel = Label::getLabel('LBL_({n}_MINS)');
 $lessonTitle = Label::getLabel('LBL_{title}_WITH_{name}');
 foreach ($allLessons as $lesson) {
     array_push($lessons, [
+        'plan' => $lesson['plan'],
         'ordles_id' => $lesson['ordles_id'],
         'ordles_title' => $lesson['lessonTitle'],
         'ordles_teacher_id' => $lesson['ordles_teacher_id'],

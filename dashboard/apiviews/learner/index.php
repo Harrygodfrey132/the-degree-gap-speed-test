@@ -33,7 +33,7 @@ if (!empty($upComingLessons)) {
             'ordles_duration_lbl' => str_replace(['{n}'], [$lesson['ordles_duration']], $durationLabel),
             'ordles_startTime' => (empty($lesson['ordles_starttime_unix'])) ? '' : date('H:i', $lesson['ordles_starttime_unix']),
             'ordles_startDate' => (empty($lesson['ordles_starttime_unix'])) ? '' : $myDate->convertToLocal(date('l, M d, Y', $lesson['ordles_starttime_unix'])),
-            'user_photo' => FatCache::getCachedUrl(MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $lesson['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '?t=' . time(),
+            'user_photo' => User::getPhoto($lesson['user_id']),
             'canRateLesson' => $lesson['canRateLesson'],
             'canReportIssue' => $lesson['canReportIssue'],
             'canCancelLesson' => $lesson['canCancelLesson'],
@@ -57,10 +57,12 @@ if (!empty($upComingLessons)) {
         'order_type' => $lessons[0]['order_type'],
         'user_country_name' => $lessons[0]['country_name'],
         'duration' => str_replace(['{n}'], [$lessons[0]['ordles_duration']], $durationLabel),
+        'ordles_lesson_starttime' => $lesson['ordles_lesson_starttime'],
+        'ordles_lesson_endtime' => $lesson['ordles_lesson_endtime'],
         'startDate' => $myDate->convertToLocal(date('l, M d, Y', $lessons[0]['ordles_starttime_unix'])),
         'startTime' => date('H:i', $lessons[0]['ordles_starttime_unix']),
         'title' => str_replace(['{title}', '{name}'], [$lessons[0]['ordles_title'], $lessons[0]['user_name']], $lessonTitle),
-        'user_photo' => FatCache::getCachedUrl(MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $lessons[0]['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '?t=' . time()
+        'user_photo' => User::getPhoto($lessons[0]['user_id'])
     ];
     $lessonStartUnix = $lessons[0]['ordles_starttime_unix'];
 }

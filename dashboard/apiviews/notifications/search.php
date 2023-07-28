@@ -1,6 +1,7 @@
 <?php
-foreach ($notifications as  &$notification) {
-    $notification['notifi_added'] = MyDate::formatDate($notification['notifi_added']);
+
+foreach ($notifications as &$notification) {
+    $notification['notifi_added'] = MyDate::showDate($notification['notifi_added'], true);
     $notification['notifi_read'] = (!is_null($notification['notifi_read']));
 }
 MyUtility::dieJsonSuccess([

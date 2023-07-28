@@ -5,7 +5,7 @@ class Fixer extends FatModel
 
     private $settings;
 
-    const BASE_URL = 'https://api.apilayer.com/fixer/';
+    const BASE_URL = 'https://data.fixer.io/api/latest';
 
     public function __construct()
     {
@@ -74,8 +74,8 @@ class Fixer extends FatModel
         if (is_null($currencies)) {
             $currencies = Currency::getAllCodes();
         }
-        $url = static::BASE_URL . "latest?base=" . $baseCurrency . "&symbols=" . implode(",", $currencies);
-        $response = $this->exeCurlRequest($url);
+        $params = ['base' => $baseCurrency, 'symbols' => implode(",", $currencies)];
+        $response = $this->exeCurlRequest(static::BASE_URL, $params);
         if (!empty($response['message'])) {
             $this->error = $response['message'];
             return false;
@@ -116,21 +116,11 @@ class Fixer extends FatModel
      * @param array $params
      * @return boolean
      */
-    private function exeCurlRequest(string $url, array $params = [], string $method = 'GET')
+    private function exeCurlRequest(string $url, array $params = [])
     {
-        $headers = [
-            'Content-Type: text/plain',
-            'apikey: ' . $this->settings['api_key']
-        ];
-        $curl = curl_init($url);
-        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+        $params['access_key'] = $this->settings['api_key'];
+        $curl = curl_init($url . '?' . http_build_query($params));
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($curl, CURLOPT_ENCODING, "");
-        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-        if (!empty($params)) {
-            curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($params));
-        }
         $curlResult = curl_exec($curl);
         if (curl_errno($curl)) {
             $this->error = 'Error:' . curl_error($curl);

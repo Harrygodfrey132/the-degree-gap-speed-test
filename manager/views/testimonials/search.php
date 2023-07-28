@@ -56,7 +56,7 @@ foreach ($arr_listing as $sn => $row) {
             case 'action':
                 $action = new Action($row['testimonial_id']);
                 if ($canEdit) {
-                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'form(' . $row['testimonial_id'] . ')');
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'editTestimonialForm(' . $row['testimonial_id'] . ')');
                     $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['testimonial_id'] . ')');
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);

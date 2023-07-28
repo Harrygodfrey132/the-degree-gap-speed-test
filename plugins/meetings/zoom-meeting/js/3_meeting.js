@@ -35,7 +35,7 @@
     }
     ZoomMtg.setZoomJSLib('https://source.zoom.us/' + ZOOM_VERSION + '/lib', '/av');
     ZoomMtg.preLoadWasm();
-    ZoomMtg.prepareJssdk();
+    ZoomMtg.prepareWebSDK();
     ZoomMtg.i18n.load(meetingConfig.lang);
     function beginJoin(signature) {
         ZoomMtg.init({

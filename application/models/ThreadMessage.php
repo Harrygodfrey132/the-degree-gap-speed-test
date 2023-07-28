@@ -140,6 +140,14 @@ class ThreadMessage extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        $this->mainTableRecordId = $msgId;
+        if (empty($msgData['msg_text'])) {
+            $this->setFldValue('msg_deleted', date('Y-m-d H:i:s'));
+            if (!$this->save()) {
+                $db->rollbackTransaction();
+                return false;
+            }
+        }
         $db->commitTransaction();
         return true;
     }

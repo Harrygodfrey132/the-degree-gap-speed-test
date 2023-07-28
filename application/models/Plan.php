@@ -106,4 +106,112 @@ class Plan extends MyAppModel
         return FatApp::getDb()->fetchAll($srch->getResultSet(), 'plancls_grpcls_id');
     }
 
+    /**
+     * Can Download Plan File
+     * 
+     * @param int $userId
+     * @param int $fileId
+     * @return bool
+     */
+    public function canDownload(int $userId, int $fileId): bool
+    {
+        $planId = $this->getMainTableRecordId();
+        if (empty($planId) || empty($userId) || empty($fileId)) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+        $srch = new SearchBase(Plan::DB_TBL, 'plan');
+        $srch->joinTable(Plan::DB_TBL_LESSON, 'LEFT JOIN', 'planles.planles_plan_id = plan.plan_id', 'planles');
+        $srch->joinTable(Plan::DB_TBL_GCLASS, 'LEFT JOIN', 'plancls.plancls_plan_id = plan.plan_id', 'plancls');
+        $srch->addMultipleFields(['plan_teacher_id', 'planles.planles_ordles_id', 'plancls.plancls_grpcls_id']);
+        $srch->addCondition('plan_id', '=', $planId);
+        $srch->doNotCalculateRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (empty($row)) {
+            $this->error = Label::getLabel('LBL_FILE_NOT_FOUND');
+            return false;
+        }
+        if (empty($row['planles_ordles_id']) && empty($row['plancls_grpcls_id'])) {
+            $srch = new SearchBase(Plan::DB_TBL, 'plan');
+            $srch->joinTable(Afile::DB_TBL, 'INNER JOIN', 'file.file_record_id = plan.plan_id', 'file');
+            $srch->addCondition('plan.plan_teacher_id', '=', $userId);
+            $srch->addCondition('file.file_id', '=', $fileId);
+            $srch->doNotCalculateRecords();
+            $row = FatApp::getDb()->fetch($srch->getResultSet());
+            if (empty($row)) {
+                $this->error = Label::getLabel('LBL_FILE_NOT_FOUND');
+                return false;
+            }
+            return true;
+        } elseif (!empty($row['planles_ordles_id'])) {
+            $srch = new SearchBase(Lesson::DB_TBL, 'ordles');
+            $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
+            $srch->addCondition('ordles.ordles_id', '=', $row['planles_ordles_id']);
+            $cnd = $srch->addCondition('orders.order_user_id', '=', $userId);
+            $cnd->attachCondition('ordles.ordles_teacher_id', '=', $userId);
+            $srch->addFld('orders.order_id');
+            $srch->doNotCalculateRecords();
+            $row = FatApp::getDb()->fetch($srch->getResultSet());
+            if (empty($row)) {
+                $this->error = Label::getLabel('LBL_FILE_NOT_FOUND');
+                return false;
+            }
+            return true;
+        } elseif (!empty($row['plancls_grpcls_id'])) {
+            $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
+            $srch->joinTable(Order::DB_TBL_GCLASS, 'INNER JOIN', 'ordcls.ordcls_grpcls_id = grpcls.grpcls_id', 'ordcls');
+            $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
+            $srch->addCondition('grpcls.grpcls_id', '=', $row['plancls_grpcls_id']);
+            $cnd = $srch->addCondition('orders.order_user_id', '=', $userId);
+            $cnd->attachCondition('grpcls.grpcls_teacher_id', '=', $userId);
+            $srch->addFld('orders.order_id');
+            $srch->doNotCalculateRecords();
+            $row = FatApp::getDb()->fetch($srch->getResultSet());
+            if (empty($row)) {
+                $this->error = Label::getLabel('LBL_FILE_NOT_FOUND');
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public function canViewPlan(int $userId): bool
+    {
+        $planId = $this->getMainTableRecordId();
+        if (empty($planId) || empty($userId)) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+        $teacherId = Plan::getAttributesById($planId, 'plan_teacher_id');
+        if ($teacherId == $userId) {
+            return true;
+        }
+        $srch = new SearchBase(Lesson::DB_TBL, 'ordles');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
+        $srch->joinTable(Plan::DB_TBL_LESSON, 'LEFT JOIN', 'planles.planles_ordles_id = ordles.ordles_id', 'planles');
+        $srch->addCondition('planles.planles_plan_id', '=', $planId);
+        $srch->addCondition('orders.order_user_id', '=', $userId);
+        $srch->addFld('orders.order_id');
+        $srch->doNotCalculateRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (!empty($row)) {
+            return true;
+        }
+        $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
+        $srch->joinTable(Order::DB_TBL_GCLASS, 'INNER JOIN', 'ordcls.ordcls_grpcls_id = grpcls.grpcls_id', 'ordcls');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'ordcls.ordcls_order_id = orders.order_id', 'orders');
+        $srch->joinTable(Plan::DB_TBL_GCLASS, 'LEFT JOIN', 'plancls.plancls_grpcls_id = grpcls.grpcls_id', 'plancls');
+        $srch->addCondition('plancls.plancls_plan_id', '=', $planId);
+        $srch->addCondition('orders.order_user_id', '=', $userId);
+        $srch->addFld('orders.order_id');
+        $srch->doNotCalculateRecords();
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        if (!empty($row)) {
+            return true;
+        }
+        $this->error = Label::getLabel('LBL_ACCESS_DENIED');
+        return false;
+    }
+
 }

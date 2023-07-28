@@ -59,10 +59,10 @@ foreach ($arrListing as $sn => $row) {
                 if ($canEdit && ForumTagRequest::STATUS_PENDING == $row['ftagreq_status']) {
                     $action = new Action($row['ftagreq_id']);
                     $action->addOtherBtn(Label::getLabel('LBL_Change_Status'),  'getStatusChangeForm(' . $row['ftagreq_id'] . ')', 'change_status');
+                    $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 } else {
                     $td->appendElement('plaintext', [], Label::getLabel('ERR_NA'), true);
                 }
-                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);

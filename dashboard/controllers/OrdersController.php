@@ -104,12 +104,6 @@ class OrdersController extends DashboardController
             'pmethods' => PaymentMethod::getPayins(true, false),
             'countries' => Country::getNames($this->siteLangId),
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-            $this->set('payins', PaymentMethod::getPayins(true, false));
-        }
         $this->_template->render(false, false);
     }
 

@@ -141,7 +141,10 @@ class Cronjob
     public function sendUnreadMsgsNotifications(): string
     {
         $thread = new Thread(0);
-        return $thread->sendUnreadMsgsNotifications();
+        if (!$thread->sendUnreadMsgsNotifications()) {
+            return $thread->getError();
+        }
+        return 'completed unread notification mail successfully';
     }
 
     /**

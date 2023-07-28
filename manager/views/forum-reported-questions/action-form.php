@@ -7,7 +7,7 @@ $frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
 ?>
 
-<div class="card">
+<div class="form-edit-body">
     <div class="card-head">
         <div class="card-head-label">
             <h3 class="card-head-title">
@@ -15,7 +15,5 @@ $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
             </h3>
         </div>
     </div>
-    <div class="card-table">
-        <?php echo $frm->getFormHtml(); ?>
-    </div>
+    <?php echo $frm->getFormHtml(); ?>
 </div>

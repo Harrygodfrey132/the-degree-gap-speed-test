@@ -24,7 +24,7 @@ if (!$canEdit) {
             <?php
             $inactive = ($categoryId == 0) ? 'is-inactive' : '';
             foreach ($languages as $langId => $langName) {
-            ?>
+                ?>
                 <li class=" lang-li-js <?php echo $inactive; ?>">
                     <a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php if ($categoryId > 0) { ?> onclick="langForm(<?php echo $categoryId; ?>, <?php echo $langId; ?>);" <?php } ?>>
                         <?php echo $langName; ?>
@@ -47,39 +47,38 @@ if (!$canEdit) {
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                    <div class="dropzone mt-3 dropzoneContainerJs">
-                        <div class="dropzone-uploaded dropzoneUploadedJs">
-                            <?php if (!empty($categoryImage)) { ?>
-                                <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE, $categoryId, Afile::SIZE_SMALL]) . '?' . time(); ?>">
-                            <?php } else { ?>
-                                <img src="<?php echo  MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE, 0, Afile::SIZE_SMALL]) . '?' . time() . '" title="" alt=""' ?>">
-                            <?php } ?>
-                            <div class="dropzone-uploaded-action">
-                                <ul class="actions">
+                <div class="dropzone mt-3 dropzoneContainerJs">
+                    <div class="dropzone-uploaded dropzoneUploadedJs">
+                        <?php if (!empty($categoryImage)) { ?>
+                            <img src="<?php echo MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE, $categoryId, Afile::SIZE_SMALL]) . '?' . time(); ?>">
+                        <?php } else { ?>
+                            <img src="<?php echo MyUtility::makeFullUrl('image', 'show', [Afile::TYPE_CATEGORY_IMAGE, 0, Afile::SIZE_SMALL]) . '?' . time() . '" title="" alt=""' ?>">
+                        <?php } ?>
+                        <div class="dropzone-uploaded-action">
+                            <ul class="actions">
+                                <li>
+                                    <a id="post_image" href="javascript:void(0)" class="categoryFile-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $categoryImageFld->getFieldTagAttribute('data-file_type') ?>" data-frm="<?php echo $categoryImageFld->getFieldTagAttribute('data-frm') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <svg class="svg" width="18" height="18">
+                                        <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                        </use>
+                                        </svg>
+                                    </a>
+                                </li>
+                                <?php if ($canEdit && !empty($categoryImage)) { ?>
                                     <li>
-                                        <a id="post_image" href="javascript:void(0)" class="categoryFile-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $categoryImageFld->getFieldTagAttribute('data-file_type') ?>" data-frm="<?php echo $categoryImageFld->getFieldTagAttribute('data-frm') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_CATEGORY_IMAGE ?>', '<?php echo $categoryId ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
                                             <svg class="svg" width="18" height="18">
-                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
-                                                </use>
+                                            <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                            </use>
                                             </svg>
                                         </a>
                                     </li>
-                                    <?php if ($canEdit && !empty($categoryImage)) { ?>
-                                        <li>
-                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_CATEGORY_IMAGE ?>', '<?php echo $categoryId ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
-                                                <svg class="svg" width="18" height="18">
-                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
-                                                    </use>
-                                                </svg>
-                                            </a>
-                                        </li>
-                                    <?php } ?>
-                                    <?php
-                                    echo $frm->getFieldHtml('category_id'); ?>
-                                </ul>
-                            </div>
+                                <?php } ?>
+                                <?php echo $frm->getFieldHtml('category_id'); ?>
+                            </ul>
                         </div>
                     </div>
+                </div>
             </div>
         </div>
         <div class="col-md-12">
@@ -90,5 +89,5 @@ if (!$canEdit) {
             </div>
         </div>
     </div>
-    </form>
+</form>
 </div>

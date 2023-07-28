@@ -1,8 +1,9 @@
 <?php
+
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 foreach ($requests as &$request) {
-    $request['formattedWithdrawalId'] =  WithdrawRequest::formatRequestNumber($request['withdrawal_id']);
-    $request['withdrawal_request_date'] = $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($request['withdrawal_request_date']))));
+    $request['formattedWithdrawalId'] = WithdrawRequest::formatRequestNumber($request['withdrawal_id']);
+    $request['withdrawal_request_date'] = MyDate::showTime($request['withdrawal_request_date'], true);
     $request['withdrawal_status'] = WithdrawRequest::getStatuses($request['withdrawal_status']);
     $request['withdrawal_amount'] = MyUtility::formatMoney($request['withdrawal_amount']);
     $request['withdrawal_transaction_fee'] = MyUtility::formatMoney($request['withdrawal_transaction_fee']);
@@ -10,6 +11,9 @@ foreach ($requests as &$request) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_WITHDRAWAL_LISTING'),
     'requests' => $requests,
+    'balance' => $balance,
+    'balance_text' => MyUtility::formatMoney($balance),
+    'canWithdraw' => $canWithdraw,
     'recordCount' => $recordCount,
     'pageCount' => ceil($recordCount / $post['pagesize']),
 ]);

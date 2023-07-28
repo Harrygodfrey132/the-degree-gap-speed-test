@@ -1,8 +1,13 @@
 <?php
 
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$photo = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $teacher['user_id'], Afile::SIZE_MEDIUM]);
-$teacher['user_photo'] = FatCache::getCachedUrl($photo, CONF_DEF_CACHE_TIME, '.' . current(array_reverse(explode(".", $teacher['user_photo']))));
+$offerPriceLabel = Label::getLabel('LBL_{percentages}%_OFF_ON_{duration}_MINUTES_SESSION');
+$offers = [];
+foreach ($teacher['offers'] as $duration => $offer) {
+    array_push($offers, str_replace(['{duration}', '{percentages}'], [$duration, $offer], $offerPriceLabel));
+}
+$teacher['offers'] = $offers;
+$teacher['user_photo'] = User::getPhoto($teacher['user_id']);
 $teacher['user_teach_languages'] = $teacher['teacherTeachLanguageName'];
 $teacher['user_price'] = MyUtility::formatMoney($teacher['testat_minprice']) . ' - ' . MyUtility::formatMoney($teacher['testat_maxprice']);
 $teacher['user_country_photo'] = MyUtility::makeFullUrl() . 'flags/' . strtolower($teacher['user_country_code']) . '.png';
@@ -62,6 +67,37 @@ foreach ($userLangData as $tlang) {
     }
     array_push($teacherLangPrices, ['tlang_name' => $tlang['tlang_name'], 'slabs' => $slabs]);
 }
+
+$durationLabel = Label::getLabel('LBL_({n}_MINS)');
+$seatsLabel = Label::getLabel('LBL_{n}_SEATS');
+$classesLabel = Label::getLabel('LBL_{n}_CLASSES');
+$bookingGap = FatApp::getConfig('CONF_CLASS_BOOKING_GAP');
+foreach ($classes as &$class) {
+    $class = [
+        'grpcls_id' => $class['grpcls_id'],
+        'grpcls_type' => $class['grpcls_type'],
+        'grpcls_slug' => $class['grpcls_slug'],
+        'user_full_name' => $class['user_full_name'],
+        'grpcls_tlang_name' => $class['grpcls_tlang_name'],
+        'testat_ratings' => $class['testat_ratings'],
+        'testat_reviewes' => $class['testat_reviewes'],
+        'user_username' => $class['user_username'],
+        'grpcls_title' => $class['grpcls_title'],
+        'grpcls_entry_fee' => MyUtility::formatMoney($class['grpcls_entry_fee']),
+        'grpcls_total_seats_text' => str_replace(['{n}'], [$class['grpcls_total_seats']], $seatsLabel),
+        'grpcls_description' => $class['grpcls_description'],
+        'grpcls_sub_classes' => str_replace(['{n}'], [$class['grpcls_sub_classes']], $classesLabel),
+        'grpcls_duration' => str_replace(['{n}'], [$class['grpcls_duration']], $durationLabel),
+        'start_date' => $myDate->convertToLocal(date('D, d M, Y', $class['grpcls_starttime_unix'])),
+        'start_time' => date('H:i', $class['grpcls_starttime_unix']),
+        'grpcls_start_datetime' => $class['grpcls_start_datetime'],
+        'user_photo' => MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['grpcls_teacher_id'], Afile::SIZE_SMALL]) . '?t=' . time(),
+        'bookBeforeTime' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
+        'grpcls_already_booked' => $class['grpcls_already_booked'],
+        'canBookClass' => $class['canBookClass'],
+        'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingGap . ' minute')),
+    ];
+}
 foreach ($reviews as &$review) {
     $review['user_image'] = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $review['ratrev_user_id'], Afile::SIZE_SMALL]);
     $review['ratrev_created'] = MyDate::formatDate($review['ratrev_created'], 'M d, Y');
@@ -91,6 +127,11 @@ $teacher['detail_list'] = [
         'lists' => $teacherLangPrices
     ],
     [
+        'title' => Label::getLabel('LBL_GROUP_CLASSES'),
+        'layout_type' => 'classes',
+        'lists' => $classes
+    ],
+    [
         'title' => Label::getLabel('LBL_TEACHING_EXPERTISE'),
         'layout_type' => 'expertise',
         'lists' => $preferences
@@ -113,4 +154,5 @@ $teacher['user_trial_availed'] = FatUtility::int($isFreeTrailAvailed);
 $teacher['user_trial_duration'] = FatApp::getConfig('CONF_TRIAL_LESSON_DURATION', FatUtility::VAR_INT);
 unset($teacher['testat_timeslots'], $teacher['teacherTeachLanguageName'], $teacher['proficiencyArr']);
 $teacher['msg'] = Label::getLabel('API_TEACHER_PROFILE_DETAILS');
+
 MyUtility::dieJsonSuccess($teacher);

@@ -28,17 +28,16 @@ class ChatsController extends DashboardController
      */
     public function threadSearch()
     {
+        $post = FatApp::getPostedData();
         $frm = $this->getThreadSearchForm();
-        $post = $frm->getFormDataFromArray(FatApp::getPostedData());
-
-        //threads
-        $privateThreads = Thread::getUserThreads($this->siteUserId, Thread::PRIVATE, $post);
-        $groupThreads = Thread::getUserThreads($this->siteUserId, Thread::GROUP, $post);
-        $threads = array_merge($privateThreads, $groupThreads);
-        usort($threads, function ($a, $b) {
-            return new DateTime($b['thread_updated']) <=> new DateTime($a['thread_updated']);
-        });
-        $this->set('threads', $threads);
+        $post = $frm->getFormDataFromArray($post);
+        $srch = new ThreadSearch($this->siteUserId);
+        $srch->applyPrimaryConditions();
+        $srch->applySearchConditions($post);
+        $srch->addSearchListingFields();
+        $srch->addOrder('thread_updated', 'DESC');
+        $this->set('threads', $srch->fetchAndFormat());
+        $this->set('threadId', $post['thread_id']);
         $this->_template->render(false, false);
     }
 
@@ -59,7 +58,11 @@ class ChatsController extends DashboardController
         $srch = new MessageSearch($this->siteUserId, $threadId);
         $srch->applyPrimaryConditions();
         $srch->addSearchListingFields();
-        $srch->addOrder('msg_id', 'DESC');
+        if (API_CALL) {
+            $srch->addOrder('msg_id', 'ASC');
+        } else {
+            $srch->addOrder('msg_id', 'DESC');
+        }
         $srch->setPageNumber($post['page']);
         $srch->setPageSize(AppConstant::PAGESIZE);
         $this->sets([
@@ -147,7 +150,7 @@ class ChatsController extends DashboardController
             MyUtility::dieJsonError($thread->getError());
         }
         /* Setup Thread Message */
-        $upload = $_FILES['upload'] ?? [];
+        $upload = empty($_FILES['upload']) ? [] : $_FILES['upload'];
         $threadId = $thread->getMainTableRecordId();
         $message = new ThreadMessage($threadId);
         if (!$message->setupMessage($this->siteUserId, $post['message'], $upload)) {
@@ -182,6 +185,7 @@ class ChatsController extends DashboardController
         $db->startTransaction();
         $threadId = $post['thread_id'];
         $message = new ThreadMessage($threadId);
+        $post['upload'] = empty($post['upload']) ? [] : $post['upload'];
         if (!$message->setupMessage($this->siteUserId, $post['message'], $post['upload'])) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError($message->getError());
@@ -232,6 +236,7 @@ class ChatsController extends DashboardController
     private function getThreadSearchForm(): Form
     {
         $frm = new Form('frmThreadSearch');
+        $frm->addHiddenField('', 'thread_id');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
         $options = [1 => Label::getLabel('LBL_READ'), 0 => Label::getLabel('LBL_UNREAD')];
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', $options);

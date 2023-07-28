@@ -12,6 +12,9 @@ $submitBtn->developerTags['col'] = 6;
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
+            <?php if ($bpcategory_parent) { ?>
+                                    <a href="<?php echo MyUtility::makeUrl('BlogPostCategories'); ?>" class="btn-primary"><?php echo Label::getLabel('LBL_BACK'); ?></a>
+                                <?php } ?>
                 <?php if ($canEdit) { ?>
                     <a href="javascript:void(0);" onclick="addCategoryForm(0);" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
                 <?php } ?>

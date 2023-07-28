@@ -52,7 +52,7 @@ class LessonStatsController extends AdminBaseController
         $srch->addGroupBy('sesslog_user_id');
         $srch->addHaving('rescheduledCount', '>', 0);
         $srch->addHaving('cancelledCount', '>', 0, 'OR');
-        $srch->setPageSize(2);
+        $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];

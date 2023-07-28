@@ -1,6 +1,7 @@
 <?php
 
 $price = $price - (($discount * $price) / 100);
+$totalPrice = $totalPrice - (($discount * $totalPrice) / 100);
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_PRICE_SLABS'),
     'price' => MyUtility::formatMoney($price, false),

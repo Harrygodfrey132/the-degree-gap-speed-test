@@ -56,16 +56,11 @@
                                     }
                                     break;
                                 case 'action':
-                                    $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
                                     if ($canEdit) {
-                                        $li = $ul->appendElement("li", ['class' => 'droplink']);
-                                        $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                                        $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                                        $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                                        $innerLiEdit = $innerUl->appendElement('li');
-                                        $innerLiEdit->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "addNavigationLinkForm(" . $row['nlink_nav_id'] . ", " . $row['nlink_id'] . ")"], Label::getLabel('LBL_Edit'), true);
-                                        $innerLiDelete = $innerUl->appendElement('li');
-                                        $innerLiDelete->appendElement('a', ['href' => "javascript:void(0)", 'class' => 'button small green', 'title' => Label::getLabel('LBL_Delete'), "onclick" => "deleteNavigationLink(" . $row['nlink_nav_id'] . ", " . $row['nlink_id'] . ")"], Label::getLabel('LBL_Delete'), true);
+                                        $action = new Action($row['nlink_nav_id']);
+                                        $action->addEditBtn(Label::getLabel('LBL_Edit'),  'addNavigationLinkForm(' . $row['nlink_nav_id'] . ',' . $row['nlink_id'] . ')');
+                                        $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteNavigationLink(' . $row['nlink_nav_id'] . ',' . $row['nlink_id'] . ')');
+                                        $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                                     }
                                     break;
                                 default:

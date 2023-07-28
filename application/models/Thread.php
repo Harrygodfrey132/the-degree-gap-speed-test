@@ -304,7 +304,7 @@ class Thread extends MyAppModel
         $db = FatApp::getDb();
         $db->startTransaction();
         $record = new TableRecord(static::DB_TBL_USERS);
-        $record->assignValues(['thusr_read' => static::READ, 'thusr_last_read' => date('Y-m-d H:i')]);
+        $record->assignValues(['thusr_read' => static::READ, 'thusr_last_read' => date('Y-m-d H:i:s')]);
         if (!$record->update(['smt' => 'thusr_thread_id = ? AND thusr_user_id = ?', 'vals' => [$threadId, $userId]])) {
             $db->rollbackTransaction();
             $this->error = $record->getError();
@@ -376,9 +376,9 @@ class Thread extends MyAppModel
      * @param array $post
      * @return array
      */
-    public static function getUserThreads(int $userId, int $type, array $post): array
+    public static function getUserThreads(int $userId, array $post): array
     {
-        $srch = new ThreadSearch($userId, $type);
+        $srch = new ThreadSearch($userId);
         $srch->applyPrimaryConditions();
         $srch->applySearchConditions($post);
         $srch->addSearchListingFields();
@@ -395,7 +395,7 @@ class Thread extends MyAppModel
     public function sendUnreadMsgsNotifications()
     {
         if (FatApp::getConfig('CONF_ENABLE_UNREAD_MSG_NOTIFICATION') == AppConstant::NO) {
-            return 'Module is disabled';
+            return true;
         }
         $srch = new SearchBase(Thread::DB_TBL_USERS, 'thusr');
         $srch->joinTable('tbl_threads', 'INNER JOIN', 'thread.thread_id = thusr.thusr_thread_id', 'thread');
@@ -407,15 +407,9 @@ class Thread extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->addFld('thusr.thusr_user_id');
         $unreadThreads = FatApp::getDb()->fetchAll($srch->getResultSet());
-
         foreach ($unreadThreads as $unreadThread) {
-            $userPrivateThreads = static::getUserThreads($unreadThread['thusr_user_id'], static::PRIVATE, ['status' => 0, 'keyword' => '']);
-            $userGroupThreads = static::getUserThreads($unreadThread['thusr_user_id'], static::GROUP, ['status' => 0, 'keyword' => '']);
-            $totalUnreadThreads = array_merge($userPrivateThreads, $userGroupThreads);
-            $tpl = new FatTemplate('ChatsController', 'getMailTemplate');
-            $tpl->set('totalUnreadThreads', $totalUnreadThreads);
-            $tpl->set('headingImages', static::HEADINGIMAGE);
-            $threadsContent = $tpl->render(false, false, 'chats/notification-mail-template.php', true, false);
+            $totalUnreadThreads = static::getUserThreads($unreadThread['thusr_user_id'],  ['status' => 0, 'keyword' => '']);
+            $threadsContent = $this->getThreadContent($totalUnreadThreads);
             $user = User::getAttributesById($unreadThread['thusr_user_id'], ['user_first_name', 'user_last_name', 'user_email']);
             $totalUnreadCount = ThreadMessage::getUnreadCount($unreadThread['thusr_user_id']);
             $vars = [
@@ -436,6 +430,40 @@ class Thread extends MyAppModel
                 }
             }
         }
+        return true;
     }
 
+    private function getThreadContent($unreadThread)
+    {
+        $table = new HtmlElement('table', ['style' => 'border:1px solid #ddd;', 'cellspacing' => '0', 'cellpadding' => '0', 'border' => '0']);
+        $tbody = $table->appendElement('tbody');
+        foreach ($unreadThread as $thread) {
+            $unread_count = isset($thread['thread_unread']) ? $thread['thread_unread'] : 0;
+            $tr = $tbody->appendElement('tr');
+            $td = $tr->appendElement('td', ["padding" => "10px;", "font-size" => "13px;", "color" => "#333;", "border-bottom" => "1px solid #ddd;", "width" => "50"]);
+            $str = '<img src="' . MyUtility::makeFullUrl('Image', 'show', [static::HEADINGIMAGE[$thread['thread_type']], $thread['thread_record_id'], 'SIZE_SMALL'], CONF_WEBROOT_FRONTEND) . '" style="border-radius: 25px; width:50px;">';
+            $td->appendElement('plaintext', [], $str, true);
+            $td = $tr->appendElement('td', ["padding" => "10px;", "font-size" => "13px;", "color" => "#333;", "border-bottom" => "1px solid #ddd;", "width" => "153"]);
+            $msg = '<b>' . ucfirst($thread['thread_title']) . '</b><br>';
+            if (!empty($attachment)) {
+                if (!empty($thread['msg_text'])) {
+                    $msg = (strlen($thread['msg_text']) > 40) ? substr($thread['msg_text'], 0, 40) . '...' : $thread['msg_text'] . '<br>';
+                }
+                $msg .= '<svg style="width: 16px;float: left;height: 16px;padding: 6px 0 0 0;" class="icon icon--arrow icon--small color-white"">
+                        <use xlink:href="' . CONF_WEBROOT_URL . 'images/sprite.svg#attach"></use>
+                        </svg><span style="float: left;width: 100px;padding: 6px;">' . Label::getLabel('LBL_Attachment') . '<span></span></span>';
+            } else {
+                $msg .= (strlen($thread['msg_text']) > 60) ? substr($thread['msg_text'], 0, 60) . '...' : $thread['msg_text'];
+            }
+            $td->appendElement('plaintext', [], $msg, true);
+            $td = $tr->appendElement('td', ["padding" => "10px;", "font-size" => "13px;", "color" => "#333;", "border-bottom" => "1px solid #ddd;", "width" => "153"]);
+            $label = Label::getLabel('LBL_{msg-count}_Message(s)');
+            $count = ($unread_count > 99) ? '99+' : $unread_count;
+            $td->appendElement('plaintext', [], str_replace('{msg-count}', $count, $label), true);
+            $td = $tr->appendElement('td', ["padding" => "10px;", "font-size" => "13px;", "color" => "#333;", "border-bottom" => "1px solid #ddd;", "width" => "153"]);
+            $str = '<a target="_blank" href="' . MyUtility::makeFullUrl('Chats', 'index', [$thread['thread_id']], CONF_WEBROOT_DASHBOARD) . '" style="background:{secondary-color}; color:{secondary-inverse-color}; text-decoration:none;font-size:16px; font-weight:500;padding:10px 30px;display:inline-block;border-radius:3px;">' . Label::getLabel('LBL_View') . '</a>';
+            $td->appendElement('plaintext', [], $str, true);
+        }
+        return $table->getHtml();
+    }
 }

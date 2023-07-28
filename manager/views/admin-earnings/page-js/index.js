@@ -17,9 +17,14 @@ $(function () {
     closeForm = function () {
         $(document).trigger('close.facebox');
     }
-    view = function (ordId, recordType) {
-        fcom.ajax(fcom.makeUrl('AdminEarnings', 'view'), {ordId: ordId, recordType: recordType}, function (res) {
-            $.yocoachmodal(res);
+    viewLesson = function (ordlesId) {
+        fcom.ajax(fcom.makeUrl('Lessons', 'view'), {ordlesId: ordlesId}, function (res) {
+            $.facebox(res, 'facebox-medium');
+        });
+    };
+    viewClass = function (ordclsId) {
+        fcom.ajax(fcom.makeUrl('Classes', 'view'), {ordclsId: ordclsId}, function (res) {
+            $.facebox(res, 'facebox-medium');
         });
     };
     search();

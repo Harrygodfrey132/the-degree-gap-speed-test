@@ -149,10 +149,10 @@ class ForumController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         if (!FatApp::getDb()->updateFromArray(
-            ForumQuestion::DB_TBL,
-            ['fque_status' => ForumQuestion::FORUM_QUE_ARCHIVED, 'fque_updated_on' => date('Y-m-d H:i:s')],
-            ['smt' => 'fque_id = ?', 'vals' => [$id]]
-        )) {
+                        ForumQuestion::DB_TBL,
+                        ['fque_status' => ForumQuestion::FORUM_QUE_ARCHIVED, 'fque_updated_on' => date('Y-m-d H:i:s')],
+                        ['smt' => 'fque_id = ?', 'vals' => [$id]]
+                )) {
             FatUtility::dieJsonError(FatApp::getDb()->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_Marked_As_Archived'));
@@ -169,10 +169,10 @@ class ForumController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         if (!FatApp::getDb()->updateFromArray(
-            ForumQuestion::DB_TBL,
-            ['fque_deleted' => AppConstant::YES, 'fque_updated_on' => date('Y-m-d H:i:s')],
-            ['smt' => 'fque_id = ?', 'vals' => [$id]]
-        )) {
+                        ForumQuestion::DB_TBL,
+                        ['fque_deleted' => AppConstant::YES, 'fque_updated_on' => date('Y-m-d H:i:s')],
+                        ['smt' => 'fque_id = ?', 'vals' => [$id]]
+                )) {
             FatUtility::dieJsonError(FatApp::getDb()->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_Question_Deleted_SUCCESSFULLY'));
@@ -187,8 +187,7 @@ class ForumController extends AdminBaseController
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_keyword'), 'keyword', '');
         $frm->addSelectBox(Label::getLabel('LBL_Status'), 'fque_status', ForumQuestion::getQuestionStatusArray(), '', [], Label::getLabel('LBL_SELECT'));
-        $fld = $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', Language::getAllNames(), '', [], Label::getLabel('LBL_SELECT'));
-        $fld->requirements()->setIntPositive();
+        $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', Language::getAllNames(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly']);
         $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_till', '', ['readonly' => 'readonly']);
         $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
@@ -198,4 +197,5 @@ class ForumController extends AdminBaseController
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         return $frm;
     }
+
 }

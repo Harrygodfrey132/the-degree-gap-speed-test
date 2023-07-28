@@ -122,8 +122,20 @@ class GiftcardController extends DashboardController
         if (!$order->placeGiftcardOrder($post)) {
             MyUtility::dieJsonError($order->getError());
         }
-        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$order->getMainTableRecordId()], CONF_WEBROOT_FRONT_URL);
-        MyUtility::dieJsonSuccess(['msg' => Label::getLabel('MSG_REDIRECTING_PLEASE_WAIT'), 'redirectUrl' => $redirectUrl]);
+        $orderId = $order->getMainTableRecordId();
+        $viewOrderId = $orderId;
+        $relatedOrderId = Order::getAttributesById($orderId, 'order_related_order_id');
+        if (!empty($relatedOrderId)) {
+            $viewOrderId = FatUtility::int($relatedOrderId);
+        }
+        $rootUrl = (API_CALL) ? CONF_WEBROOT_FRONTEND . 'api/' : CONF_WEBROOT_FRONTEND;
+        $redirectUrl = MyUtility::makeFullUrl('Payment', 'charge', [$orderId], $rootUrl);
+        MyUtility::dieJsonSuccess([
+            'order_id' => $orderId,
+            'redirectUrl' => $redirectUrl,
+            'view_order_id' => $viewOrderId,
+            'msg' => Label::getLabel('MSG_REDIRECTING_PLEASE_WAIT'),
+        ]);
     }
 
     /**
@@ -148,6 +160,24 @@ class GiftcardController extends DashboardController
         $frm->addEmailField(Label::getLabel('LBL_RECEIVER_EMAIL'), 'ordgift_receiver_email', '', ['placeholder' => Label::getLabel('LBL_RECEIVER_EMAIL')]);
         $frm->addSubmitButton('', 'submit', Label::getLabel('LBL_SEND_GIFT_CARD'));
         return $frm;
+    }
+
+    /**
+     * Payment Methods
+     * Used for Mobile Apps
+     */
+    public function paymentMethods()
+    {
+        $amount = FatApp::getPostedData('amount', FatUtility::VAR_FLOAT, 0);
+        $minAmount = max(FatApp::getConfig('MINIMUM_GIFT_CARD_AMOUNT'), $amount);
+        $wallet = ($this->siteUser['user_wallet_balance'] > $minAmount);
+        $this->sets([
+            'currency' => MyUtility::getSystemCurrency(),
+            'methods' => PaymentMethod::getPayins($wallet),
+            'balance' => $this->siteUser['user_wallet_balance'],
+            'walletPayId' => PaymentMethod::getByCode(WalletPay::KEY)['pmethod_id'],
+        ]);
+        $this->_template->render(false, false);
     }
 
 }

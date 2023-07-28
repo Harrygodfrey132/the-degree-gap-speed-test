@@ -276,12 +276,12 @@ class TeacherSearch extends YocoachSearch
         if (!API_CALL || count($teacherIds) == 0) {
             return [];
         }
-        $srch = new SearchBase(Thread::DB_TBL_THREAD_USERS, 't1');
-        $srch->joinTable(Thread::DB_TBL_THREAD_USERS, 'INNER JOIN',
-                't1.threaduser_thread_id=t2.threaduser_thread_id', 't2');
-        $srch->addMultipleFields(['t2.threaduser_id', 't2.threaduser_thread_id']);
-        $srch->addCondition('t1.threaduser_id', '=', $userId);
-        $srch->addCondition('t2.threaduser_id', 'IN', $teacherIds);
+        $srch = new SearchBase(Thread::DB_TBL_USERS, 't1');
+        $srch->joinTable(Thread::DB_TBL_USERS, 'INNER JOIN',
+                't1.thusr_thread_id=t2.thusr_thread_id', 't2');
+        $srch->addMultipleFields(['t2.thusr_user_id', 't2.thusr_thread_id']);
+        $srch->addCondition('t1.thusr_user_id', '=', $userId);
+        $srch->addCondition('t2.thusr_user_id', 'IN', $teacherIds);
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }

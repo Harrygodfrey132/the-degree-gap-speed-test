@@ -13,7 +13,7 @@ $fileDisplay = $frm->getField('plan_file_display');
 if (!empty($files)) {
     $filesHtml = '<div class="field-set filelink">';
     foreach ($files as $file) {
-        $filesHtml .= '<span class="tag"><span><a target="_blank" href=' . MyUtility::makeFullUrl('Image', 'downloadById', [$file['file_id']], CONF_WEBROOT_FRONT_URL) . '>' .
+        $filesHtml .= '<span class="tag"><span><a target="_blank" href=' . MyUtility::makeFullUrl('Plans', 'download', [$planId, $file['file_id']]) . '>' .
                 ucwords($file['file_name']) . '&nbsp;</a></span><a href="javascript:void(0);" onclick="removeFile(this,' . $file['file_id'] . ', ' . $planId . ')">x</a></span>&nbsp;';
     }
     $filesHtml .= "</div>";

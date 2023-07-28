@@ -61,11 +61,11 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                         </div>
                         <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) { ?>
                             <div class="card-landscape__docs">
-                                <?php if ($lesson['plan_id'] > 0) { ?>
+                                <?php if ($lesson['plan']['plan_id'] > 0) { ?>
                                     <div class="d-flex align-items-center">
-                                        <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="attachment-file">
+                                        <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan']['plan_id']; ?>');" class="attachment-file">
                                             <svg class="icon icon--issue icon--attachement icon--xsmall color-black"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use></svg>
-                                            <?php echo $lesson['plan_title'] ?>
+                                            <?php echo $lesson['plan']['plan_title'] ?>
                                         </a>
                                         <?php if ($siteUserType == User::TEACHER) { ?>
                                             <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline color-black  btn btn--transparent btn--small"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>

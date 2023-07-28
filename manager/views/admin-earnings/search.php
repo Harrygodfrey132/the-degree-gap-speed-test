@@ -1,10 +1,6 @@
 <?php
 
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-if (count($records) == 0) {
-    $this->includeTemplate('_partial/no-record-found.php');
-    return;
-}
 $tooltips = [];
 $columnArr = [
     'srno' => Label::getLabel('LBL_SRNO'),
@@ -43,9 +39,22 @@ foreach ($records as $row) {
                 $td->appendElement('plaintext', [], MyDate::formatDate($row['admtxn_datetime']));
                 break;
             case 'action':
+                $trgt = '';
+                if ($row['admtxn_record_type'] == AppConstant::LESSON) {
+                    $onCLick = 'viewLesson(' . $row['admtxn_record_id'] . ')';
+                    $href = 'javascript:void(0)';
+                } else if ($row['admtxn_record_type'] == AppConstant::COURSE) {
+                    $onCLick = 'javascript:void(0)';
+                    $href = MyUtility::makeUrl('Orders', 'view', [$row['admtxn_record_id']]);
+                    $trgt = '_blank';
+                } else {
+                    $onCLick = 'viewClass(' . $row['admtxn_record_id'] . ')';
+                    $href = 'javascript:void(0)';
+
+                }
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => "view(" . $row['admtxn_record_id'] . " , " . $row['admtxn_record_type'] . ")"], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
+                $li->appendElement('a', ['href' => $href, 'target' => $trgt, 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => $onCLick], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

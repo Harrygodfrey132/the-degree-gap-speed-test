@@ -48,7 +48,7 @@ class ExportLessons extends Export
                 'order_id' => Order::formatOrderId($row['order_id']),
                 'learner_name' => $row['learner_name'],
                 'teacher_name' => $row['teacher_name'],
-                'ordles_tlang_id' => $tlangs[$row['ordles_tlang_id']] ?? 'NA',
+                'ordles_tlang_id' => $tlangs[$row['ordles_tlang_id']] ?? Label::getLabel('LBL_FREE_TRAIL'),
                 'ordles_amount' => MyUtility::formatMoney($row['ordles_amount']),
                 'ordles_discount' => MyUtility::formatMoney($row['ordles_discount']),
                 'ordles_reward_discount' => MyUtility::formatMoney($row['ordles_reward_discount']),

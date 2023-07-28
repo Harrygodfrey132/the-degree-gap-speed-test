@@ -63,6 +63,7 @@ class RewardPointSearch extends SearchBased
         $types = RewardPoint::getTypes();
         foreach ($rows as $key => $row) {
             $row['repnt_label'] = $types[$row['repnt_type']];
+            $row['repnt_datetime'] = MyDate::convert($row['repnt_datetime']);
             $rows[$key] = $row;
         }
         return $rows;

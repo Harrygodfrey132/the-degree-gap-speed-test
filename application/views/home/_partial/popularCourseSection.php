@@ -42,7 +42,7 @@
                                                             <div>
                                                                 <a href="javascript:void(0)" class="mark-option <?php echo ($course['is_favorite'] == AppConstant::YES) ? 'is-active' : ''; ?>" onclick="toggleCourseFavorite('<?php echo $course['course_id'] ?>', this)" data-status="<?php echo $course['is_favorite']; ?>">
                                                                     <svg class="icon icon--heart icon--small">
-                                                                        <use xlink:href="<?php echo CONF_WEBROOT_FRONTEND; ?>images/sprite.svg#icon-heart"></use>
+                                                                    <use xlink:href="<?php echo CONF_WEBROOT_FRONTEND; ?>images/sprite.svg#icon-heart"></use>
                                                                     </svg>
                                                                 </a>
                                                             </div>
@@ -50,8 +50,8 @@
                                                                 <div>
                                                                     <span class="short-tag">
                                                                         <svg class="icon icon--award margin-right-1">
-                                                                            <use xlink:href="<?php echo CONF_WEBROOT_FRONTEND; ?>images/sprite.svg#icon-course-certificate">
-                                                                            </use>
+                                                                        <use xlink:href="<?php echo CONF_WEBROOT_FRONTEND; ?>images/sprite.svg#icon-course-certificate">
+                                                                        </use>
                                                                         </svg>
                                                                         <span><?php echo Label::getLabel('LBL_CERTIFICATE'); ?></span>
                                                                     </span>
@@ -75,8 +75,7 @@
 
                                                         <h6 class="short-card__title  margin-bottom-4 margin-top-1">
                                                             <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [$course['course_slug']]); ?>" class="snakeline-hover">
-                                                                <?php
-                                                                echo (strlen($course['course_title']) > 70) ? CommonHelper::renderHtml(substr($course['course_title'], 0, 70)) . '...' : CommonHelper::renderHtml($course['course_title']); ?>
+                                                                <?php echo (strlen($course['course_title']) > 70) ? CommonHelper::renderHtml(substr($course['course_title'], 0, 70)) . '...' : CommonHelper::renderHtml($course['course_title']); ?>
                                                             </a>
                                                         </h6>
                                                         <?php
@@ -116,7 +115,7 @@
                                                             <div>
                                                                 <div class="rating">
                                                                     <svg class="rating__media">
-                                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/sprite.svg#rating"></use>
+                                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/sprite.svg#rating"></use>
                                                                     </svg>
                                                                     <span class="rating__value">
                                                                         <?php echo $course['course_ratings']; ?>
@@ -139,7 +138,7 @@
                                     <a href="<?php echo MyUtility::makeUrl('Courses', 'index') . '?catg=' . $cateId; ?>" class="btn btn--primary btn--wide">
                                         <?php
                                         $lbl = Label::getLabel('LBL_EXPLORE_{category}');
-                                        echo str_replace('{category}', CommonHelper::renderHtml(ucfirst($courses['categories'][$cateId])), $lbl);
+                                        echo str_replace('{category}', CommonHelper::renderHtml(ucfirst($courses['categories'][$cateId] ?? '')), $lbl);
                                         ?>
                                     </a>
                                 </div>
@@ -151,4 +150,5 @@
             </div>
         </div>
     </section>
-<?php }
+<?php
+}

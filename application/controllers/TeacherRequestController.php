@@ -675,6 +675,9 @@ class TeacherRequestController extends MyAppController
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ]);
+        if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+        }
         $user = new User();
         $user->assignValues($userData);
         if (FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO) {
@@ -687,6 +690,7 @@ class TeacherRequestController extends MyAppController
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }
+        $userId = $user->getMainTableRecordId();
         if (!$user->setSettings($userData)) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
@@ -694,6 +698,11 @@ class TeacherRequestController extends MyAppController
         if (!$user->setPassword($post['user_password'])) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
+        }
+        $record = new RewardPoint($userId);
+        if (!$record->registerRewards()) {
+            $db->rollbackTransaction();
+            FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
         }
         if (!$db->commitTransaction()) {
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));

@@ -830,6 +830,7 @@ class Translator extends FatModel
         $fields = [];
         $fieldsIndex = array_keys($this->textList);
         foreach ($translatedContent as $langCode => $translatedText) {
+            $langCode = strtolower($langCode);
             $langId = array_search($langCode, $this->langCodes);
             if ($langId === false) {
                 continue;

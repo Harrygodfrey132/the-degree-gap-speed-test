@@ -6,14 +6,9 @@ if (empty($threads)) {
     foreach ($threads as $sn => $row) {
         $id = $row['thread_record_id'];
         $title = $row['thread_title'];
-        $unread_count = isset($row['unread_count']) ? $row['unread_count'] : 0;
-        $liClass = 'is-read';
-        if ($row['thread_read'] == AppConstant::NO) {
-            $liClass = '';
-        }
+        $liClass = ($row['thread_read'] == AppConstant::YES) ? 'is-read' : '';
 ?>
-
-        <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?>">
+        <div class="msg-list msg-list--hovered <?php echo 'msg-list-' . $row['thread_id']; ?> <?php echo $liClass; ?> <?php echo ($threadId == $row['thread_id']) ? 'is-active' : '' ?>">
             <div class="msg-list__left">
                 <div class="avtar avtar--xsmall avtar--round avtar--group">
                     <?php
@@ -27,23 +22,20 @@ if (empty($threads)) {
             </div>
             <div class="msg-list__right">
                 <div class="msg-meta d-flex align-items-center">
-                    <date class="msg-date"><?php echo MyDate::formatDate($row['thread_updated'], 'Y-m-d'); ?></date>
+                    <date class="msg-date"><?php echo MyDate::showDate($row['thread_updated'], true); ?></date>
                     <h6><?php echo $title; ?></h6>
                 </div>
-
                 <div class="msg-meta d-flex align-items-center justify-content-between">
                     <?php if (isset($row['msg_text'])) { ?>
                         <p><?php echo CommonHelper::truncateCharacters($row['msg_text'], 280); ?></p>
                     <?php } ?>
-                    <?php if ($unread_count > AppConstant::NO) { ?>
-                        <span class="msg-count"><?php echo $unread_count; ?></span>
+                    <?php if ($row['thread_unread'] > AppConstant::NO) { ?>
+                        <span class="msg-count"><?php echo $row['thread_unread']; ?></span>
                     <?php } ?>
                 </div>
-
             </div>
-            <a href="javascript:void(0);" onclick="getThread(<?php echo $row['thread_id']; ?>, 1);" class="msg-list__action msg-list__action-js"></a>
+            <a title="<?php echo ($row['thread_type'] != Thread::PRIVATE ? $title : ''); ?>" href="javascript:void(0);" onclick="getThread(<?php echo $row['thread_id']; ?>, 1);" class="msg-list__action msg-list__action-js"></a>
         </div>
 <?php
     }
 }
-?>

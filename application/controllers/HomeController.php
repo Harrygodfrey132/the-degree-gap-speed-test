@@ -253,13 +253,4 @@ class HomeController extends MyAppController
         $srch->setPageSize(5);
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
-
-    /**
-     * MeetingCallback
-     */
-    public function meetingCallback()
-    {
-        var_dump($_REQUEST);
-    }
-
 }

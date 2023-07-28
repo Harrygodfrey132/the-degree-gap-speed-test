@@ -717,14 +717,14 @@ class ConfigurationsController extends AdminBaseController
                 $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_MINIMUM_REWARD_POINT_USE_LIMIT') . '</small>';
                 $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_REGISTRATION:') . '</h3>');
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_REGISTER_REWARDS"), 'CONF_REFERRER_REGISTER_REWARDS');
-                $fld->requirements()->setRange(1, 1000);
+                $fld->requirements()->setRange(0, 1000);
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERENT_REGISTER_REWARDS"), 'CONF_REFERENT_REGISTER_REWARDS');
-                $fld->requirements()->setRange(1, 1000);
+                $fld->requirements()->setRange(0, 1000);
                 $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_FIRST_PURCHASE:') . '</h3>');
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_PURCHASE_REWARDS"), 'CONF_REFERRER_PURCHASE_REWARDS');
-                $fld->requirements()->setRange(1, 1000);
+                $fld->requirements()->setRange(0, 1000);
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERENT_PURCHASE_REWARDS"), 'CONF_REFERENT_PURCHASE_REWARDS');
-                $fld->requirements()->setRange(1, 1000);
+                $fld->requirements()->setRange(0, 1000);
                 break;
         }
         $frm->addHiddenField('', 'form_type', $type);

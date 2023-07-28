@@ -39,7 +39,7 @@ foreach ($orders as $row) {
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row['order_total_amount']), true);
                 break;
             case 'order_addedon':
-                $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]));
+                $td->appendElement('plaintext', [], MyDate::showDate($row[$key], true));
                 break;
             case 'order_payment_status':
                 $td->appendElement('span', [], Order::getPaymentArr($row[$key]));
