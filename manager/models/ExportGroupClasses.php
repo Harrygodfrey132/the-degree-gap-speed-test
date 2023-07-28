@@ -24,7 +24,8 @@ class ExportGroupClasses extends Export
         ];
         return [
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) as teacher_name',
-            'grpcls.grpcls_title', 'grpcls_type', 'grpcls_total_seats', 'grpcls_entry_fee',
+            'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title',
+            'grpcls_type', 'grpcls_total_seats', 'grpcls_entry_fee',
             'grpcls_start_datetime', 'grpcls_end_datetime', 'grpcls_added_on', 'grpcls_status',
         ];
     }
