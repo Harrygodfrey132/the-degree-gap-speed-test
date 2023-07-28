@@ -355,7 +355,7 @@ $(document).ready(function () {
         if (typeof attr !== 'undefined' && attr !== false) {
             var href = attr.replace(/^\/|\/$/g, "");
         }
-        if (uri.includes(href)) {
+        if (uri == href || (uri.includes('navigations') && href.includes('navigations'))) {
             markNavActive($(this));
         }
     });
@@ -381,17 +381,17 @@ markNavActive = function (ele) {
 };
 
 
-$( document ).ready(function() {
+$(document).ready(function () {
     setTimeout(myGreeting, 5000);
     function myGreeting() {
-         /* Bind bootstrap tooltip with ajax elements. */
-            $('[data-bs-toggle="tooltip"]').tooltip({
-                trigger: 'hover'
-            }).on('click', function () {
-                setTimeout(() => {
-                    $(this).tooltip('hide');
-                }, 100);
-            });
-      }  
+        /* Bind bootstrap tooltip with ajax elements. */
+        $('[data-bs-toggle="tooltip"]').tooltip({
+            trigger: 'hover'
+        }).on('click', function () {
+            setTimeout(() => {
+                $(this).tooltip('hide');
+            }, 100);
+        });
+    }
 });
- 
+

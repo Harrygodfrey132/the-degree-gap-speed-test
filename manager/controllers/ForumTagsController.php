@@ -41,6 +41,9 @@ class ForumTagsController extends AdminBaseController
         if (0 < strlen($keyword)) {
             $cond = $srch->addCondition('ftag_name', 'like', '%' . $keyword . '%');
         }
+        if ($post['ftag_active'] != '') {
+            $srch->addCondition('ftag_active', '=', $post['ftag_active']);
+        }
         $post['pageno'] = $post['pageno'] ?? 1;
         $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
         $srch->setPageSize($post['pagesize']);
@@ -171,6 +174,7 @@ class ForumTagsController extends AdminBaseController
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_keyword'), 'keyword', '');
         $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', Language::getAllNames());
+        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'ftag_active', AppConstant::getActiveArr(), '', [], Label::getLabel('LBL_SELECT'));
         $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fldCancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));
         $fldSubmit->attachField($fldCancel);

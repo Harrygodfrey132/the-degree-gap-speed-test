@@ -35,11 +35,16 @@ foreach ($records as $sn => $comment) {
                 break;
             case 'user_detail':
                 $dv = $td->appendElement('div', ['class' => 'flex-cell__content']);
-                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_commented_by') . ':</strong> ' . $comment['user_first_name'] . ' ' . $comment['user_last_name'], true);
-                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_comment_Accepted') . ':</strong> ' . (1 == $comment['fquecom_accepted'] ? Label::getLabel('LBL_Yes') : '-'), true);
-                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_Comment_Added_on') . ':</strong> ' . MyDate::showDate($comment['fquecom_added_on'], true), true);
-                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_Comment_likes') . ':</strong> ' . $comment['fstat_likes'], true);
-                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_Comment_dislikes') . ':</strong> ' . $comment['fstat_dislikes'], true);
+                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_commented_by') . ':</strong>', true);
+                $dv->appendElement('div', [], $comment['user_first_name'] . ' ' . $comment['user_last_name'], true);
+                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_comment_Accepted') . ':</strong>', true);
+                $dv->appendElement('div', [], (1 == $comment['fquecom_accepted'] ? Label::getLabel('LBL_Yes') : '-'), true);
+                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_Comment_Added_on') . ':</strong>', true);
+                $dv->appendElement('div', [], MyDate::showDate($comment['fquecom_added_on'], true), true);
+                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_Comment_likes') . ':</strong> ', true);
+                $dv->appendElement('div', [], $comment['fstat_likes'], true);
+                $dv->appendElement('div', [], '<strong>' . Label::getLabel('LBL_Forum_Comment_dislikes') . ':</strong> ', true);
+                $dv->appendElement('div', [], $comment['fstat_dislikes'], true);
                 break;
             default:
                 $td->appendElement('div', ['class' => 'flex-cell__content'], $comment[$key], true);

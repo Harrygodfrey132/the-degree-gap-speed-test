@@ -80,6 +80,7 @@ $(document).ready(function () {
         var parentCat = null;
         var obj = parentObj = '';
         $('aside.leftside ul.leftmenu > li').each(function () {
+            alert('test data');
             var menuFound = false;
             if ($(this).hasClass('haschild')) {
                 parentCat = $(this);

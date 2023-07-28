@@ -4,13 +4,6 @@ $frmSearch->setFormTagAttribute('onsubmit', 'search(this); return(false);');
 $frmSearch->setFormTagAttribute('id', 'search');
 $frmSearch->setFormTagAttribute('style', 'display:none');
 ?>
-<?php if ($canEdit) { ?>
-    <div class='page-alert'>
-        <div class="alert alert--info">
-            <span><?php echo Label::getLabel('LBL_FEATURED_CATEGORIES_HELP_TEXT'); ?></span>
-        </div>
-    </div>
-<?php } ?>
 <main class="main">
     <div class="container">
         <div class="breadcrumb-wrap">
