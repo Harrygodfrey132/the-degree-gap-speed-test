@@ -43,7 +43,7 @@ var trafficChart = null;
             if (chartEventData) {
                 eventChart = new Chartist.Pie('.analytic-event-chart', chartEventData, {
                     donut: true,
-                    donutWidth: 40,
+                    donutWidth: 80,
                     donutSolid: true,
                     startAngle: 280,
                     labelInterpolationFnc: function(value,idx) {
@@ -72,7 +72,7 @@ var trafficChart = null;
             if (chartTrafficData) {
                 trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, {
                     donut: true,
-                    donutWidth: 40,
+                    donutWidth: 80,
                     donutSolid: true,
                     startAngle: 280,
                     labelInterpolationFnc: function(value,idx) {

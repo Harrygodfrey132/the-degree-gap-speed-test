@@ -12,6 +12,9 @@ echo '<ul class="list list--graph">';
 $labels = [];
 $series = [];
 foreach ($statsInfo as $key => $row) {
+    if ($key == 'page_view') {
+        continue;
+    }
     $labels[] = ucwords(str_replace('_', ' ', $key));
     $series[] = $row;
     echo '<li class="' . $eventCountLbl[$key]['cls'] . '">' . ucwords(str_replace('_', ' ', $key)) . ' <span class="count">' . $row . '</span></li>';
