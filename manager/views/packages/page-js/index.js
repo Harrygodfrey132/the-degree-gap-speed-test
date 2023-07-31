@@ -1,6 +1,6 @@
 /* global fcom */
 $(document).ready(function () {
-    searchPackage(document.search);
+    searchPackage(document.srchForm);
     $("input[name='ordcls_tlang']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'autoCompleteJson'),
