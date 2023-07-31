@@ -13,7 +13,7 @@ class ExportCourseRefundRequests extends Export
     {
         $this->headers = [
             'course_title' => Label::getLabel('LBL_COURSE_NAME'),
-            'teacher_name' => Label::getLabel('LBL_TEACHER_NAME'),
+            'teacher_name' => Label::getLabel('LBL_LEARNER_NAME'),
             'corere_status' => Label::getLabel('LBL_STATUS'),
             'corere_created' => Label::getLabel('LBL_REQUESTED'),
         ];

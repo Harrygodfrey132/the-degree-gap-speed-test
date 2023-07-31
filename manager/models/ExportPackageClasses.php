@@ -12,8 +12,8 @@ class ExportPackageClasses extends Export
     public function getFields(): array
     {
         $this->headers = [
-            'grppkg_title' => Label::getLabel('LBL_PACKAGE'),
             'grpcls_title' => Label::getLabel('LBL_CLASS_TITLE'),
+            'grppkg_title' => Label::getLabel('LBL_PACKAGE'),
             'teacher_name' => Label::getLabel('LBL_TEACHER'),
             'grpcls_start_datetime' => Label::getLabel('LBL_START_TIME'),
             'grpcls_end_datetime' => Label::getLabel('LBL_END_TIME'),
@@ -35,8 +35,8 @@ class ExportPackageClasses extends Export
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
-                'grppkg_title' => $row['grppkg_title'],
                 'grpcls_title' => $row['grpcls_title'],
+                'grppkg_title' => $row['grppkg_title'],
                 'teacher_name' => $row['teacher_name'],
                 'grpcls_start_datetime' => MyDate::formatDate($row['grpcls_start_datetime']),
                 'grpcls_end_datetime' => MyDate::formatDate($row['grpcls_end_datetime']),

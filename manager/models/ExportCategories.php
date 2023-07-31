@@ -15,7 +15,7 @@ class ExportCategories extends Export
             'cate_identifier' => Label::getLabel('LBL_IDENTIFIER'),
             'cate_name' => Label::getLabel('LBL_NAME'),
             'cate_subcategories' => Label::getLabel('LBL_SUB_CATEGORIES'),
-            'cate_records' => Label::getLabel('LBL_RECORDS'),
+            'cate_records' => Label::getLabel('LBL_COURSES'),
             'cate_featured' => Label::getLabel('LBL_FEATURED'),
             'cate_updated' => Label::getLabel('LBL_UPDATED'),
             'cate_status' => Label::getLabel('LBL_STATUS'),

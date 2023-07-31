@@ -17,10 +17,10 @@ class ExportWithdrawRequests extends Export
             'user_email' => Label::getLabel('LBL_EMAIL'),
             'withdrawal_transaction_fee' => Label::getLabel('LBL_TXN_FEE'),
             'withdrawal_amount' => Label::getLabel('LBL_AMOUNT'),
+            'account_details' => Label::getLabel('LBL_ACCOUNT_DETAILS'),
             'withdrawal_request_date' => Label::getLabel('LBL_DATE'),
             'withdrawal_status' => Label::getLabel('LBL_STATUS'),
             'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),
-            'account_details' => Label::getLabel('LBL_ACCOUNT_DETAILS'),
         ];
         return [
             'user_first_name', 'user_last_name', 'user_email', 'withdrawal_id',
@@ -63,10 +63,10 @@ class ExportWithdrawRequests extends Export
                 'user_email' => $row["user_email"],
                 'withdrawal_transaction_fee' => MyUtility::formatMoney($row['withdrawal_transaction_fee']),
                 'withdrawal_amount' => MyUtility::formatMoney($row['withdrawal_amount']),
+                'account_details' => $txt,
                 'withdrawal_request_date' => MyDate::formatDate($row['withdrawal_request_date']),
                 'withdrawal_status' => WithdrawRequest::getStatuses($row['withdrawal_status']),
                 'withdrawal_comments' => $row['withdrawal_comments'],
-                'account_details' => $txt
             ]);
             $count++;
         }
