@@ -59,13 +59,18 @@ $payins[0] = Label::getLabel('LBL_NA');
                         </tr>
                         <tr>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_TOTAL_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_total_amount"]); ?> </td>
-                            <td><strong><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_net_amount"]); ?> </td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_DISCOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?> </td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_REWARD_DISCOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_reward_value"]); ?> </td>
                         </tr>
                         <tr>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_net_amount"]); ?> </td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PAID'); ?>: </strong><?php echo MyUtility::formatMoney($totalPaidAmount); ?></td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PENDING'); ?>: </strong><?php echo MyUtility::formatMoney($pendingAmount); ?></td>
+                        </tr>
+                        <tr>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_STATUS'); ?>: </strong><?php echo Order::getStatusArr($order["order_status"]); ?></td>
+                            <td></td>
+                            <td></td>
                         </tr>
                     </table>
                 </div>
