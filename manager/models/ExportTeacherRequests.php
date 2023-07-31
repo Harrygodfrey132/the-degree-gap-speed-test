@@ -16,8 +16,8 @@ class ExportTeacherRequests extends Export
             'tereq_full_name' => Label::getLabel('LBL_USER'),
             'user_email' => Label::getLabel('LBL_EMAIL'),
             'tereq_comments' => Label::getLabel('LBL_COMMENTS'),
-            'tereq_status' => Label::getLabel('LBL_STATUS'),
             'tereq_date' => Label::getLabel('LBL_DATETIME'),
+            'tereq_status' => Label::getLabel('LBL_STATUS'),
         ];
         return [
             'CONCAT(tereq_first_name, " ", tereq_last_name) as tereq_full_name',
@@ -35,8 +35,8 @@ class ExportTeacherRequests extends Export
                 'tereq_full_name' => $row['tereq_full_name'],
                 'user_email' => $row['user_email'],
                 'tereq_comments' => $row['tereq_comments'],
-                'tereq_status' => TeacherRequest::getStatuses($row['tereq_status']),
                 'tereq_date' => MyDate::formatDate($row['tereq_date']),
+                'tereq_status' => TeacherRequest::getStatuses($row['tereq_status']),
             ]);
             $count++;
         }
