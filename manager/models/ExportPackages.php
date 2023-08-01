@@ -23,8 +23,8 @@ class ExportPackages extends Export
             'ordpkg_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
-            'ordpkg_status' => Label::getLabel('LBL_STATUS'),
             'order_addedon' => Label::getLabel('LBL_DATETIME'),
+            'ordpkg_status' => Label::getLabel('LBL_STATUS'),
         ];
         return [
             'CONCAT(learner.user_first_name, " ", learner.user_last_name) AS learner_name',
@@ -54,8 +54,8 @@ class ExportPackages extends Export
                 'ordpkg_net_amount' => MyUtility::formatMoney($row['ordpkg_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',
-                'ordpkg_status' => OrderClass::getStatuses($row['ordpkg_status']),
                 'order_addedon' => MyDate::formatDate($row['order_addedon']),
+                'ordpkg_status' => OrderClass::getStatuses($row['ordpkg_status']),
             ]);
             $count++;
         }
