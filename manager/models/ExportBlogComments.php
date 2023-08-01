@@ -15,8 +15,8 @@ class ExportBlogComments extends Export
             'bpcomment_author_name' => Label::getLabel('LBL_Author_Name'),
             'bpcomment_author_email' => Label::getLabel('LBL_Author_Email'),
             'bpcomment_content' => Label::getLabel('LBL_Comment'),
-            'post_title' => Label::getLabel('LBL_Post_Title'),
             'bpcomment_approved' => Label::getLabel('LBL_Status'),
+            'post_title' => Label::getLabel('LBL_Post_Title'),  
             'bpcomment_added_on' => Label::getLabel('LBL_Posted_On'),
         ];
         return [
@@ -34,8 +34,8 @@ class ExportBlogComments extends Export
                 'bpcomment_author_name' => $row['bpcomment_author_name'],
                 'bpcomment_author_email' => $row['bpcomment_author_email'],
                 'bpcomment_content' => $row['bpcomment_content'],
-                'post_title' => $row['post_title'],
                 'bpcomment_approved' => BlogPost::getCommentStatuses($row['bpcomment_approved']),
+                'post_title' => $row['post_title'],
                 'bpcomment_added_on' => MyDate::formatDate($row['bpcomment_added_on']),
             ]);
             $count++;

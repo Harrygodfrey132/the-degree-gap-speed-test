@@ -306,6 +306,9 @@ class OrderClass extends MyAppModel
                     return false;
                 }
                 $txn->sendEmail();
+                $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+                $notifi = new Notification($value['order_user_id'], Notification::TYPE_WALLET_CREDIT);
+                $notifi->sendNotification($notifiVar);
             }
             $txn = new AdminTransaction($value['ordcls_id'], AppConstant::GCLASS);
             if (!$txn->logEarningTxn($earnings)) {
