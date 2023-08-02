@@ -96,7 +96,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
             <!-- ] -->
             <!-- [ PAGE PANEL ========= -->
             <div class="page-view">
-                <div class="page-view__head">
+                <div class="page-view__head padding-bottom-5">
                     <div class="row align-items-center justify-content-between">
                         <div class="col-sm-6">
                             <h3><?php echo Label::getLabel('LBL_TRACK_YOUR_REFERRALS'); ?></h3>
@@ -115,7 +115,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                 </div>
                 <div class="page-view__body">
                     <!-- [ FILTERS ========= -->
-                    <div class="search-filter slide-target-js">
+                    <div class="search-filter slide-target-js margin-bottom-5">
                         <?php echo $frm->getFormHtml(); ?>
                     </div>
                     <div id="listing" class="table-scroll"></div>
