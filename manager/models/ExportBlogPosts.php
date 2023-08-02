@@ -19,8 +19,7 @@ class ExportBlogPosts extends Export
         ];
         return [
             'IFNULL(post_title,post_identifier) post_title',
-            'GROUP_CONCAT(IFNULL(bpcategory_name , bpcategory_identifier)) categories',
-            'post_published', 'post_published_on',
+            'GROUP_CONCAT(IFNULL(bpcategory_name , bpcategory_identifier)) categories', 'post_published_on', 'post_published'
         ];
     }
 
@@ -53,5 +52,4 @@ class ExportBlogPosts extends Export
         }
         return $row;
     }
-
 }

@@ -20,7 +20,7 @@ class ExportWithdrawRequests extends Export
             'account_details' => Label::getLabel('LBL_ACCOUNT_DETAILS'),
             'withdrawal_request_date' => Label::getLabel('LBL_DATE'),
             'withdrawal_status' => Label::getLabel('LBL_STATUS'),
-            'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),
+            'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),     
         ];
         return [
             'user_first_name', 'user_last_name', 'user_email', 'withdrawal_id',
@@ -62,6 +62,7 @@ class ExportWithdrawRequests extends Export
                 'user_name' => $row["user_first_name"] . ' ' . $row["user_last_name"],
                 'user_email' => $row["user_email"],
                 'withdrawal_transaction_fee' => MyUtility::formatMoney($row['withdrawal_transaction_fee']),
+                'account_details' => $txt,
                 'withdrawal_amount' => MyUtility::formatMoney($row['withdrawal_amount']),
                 'account_details' => $txt,
                 'withdrawal_request_date' => MyDate::formatDate($row['withdrawal_request_date']),

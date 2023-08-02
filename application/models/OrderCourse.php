@@ -281,6 +281,9 @@ class OrderCourse extends MyAppModel
                 return false;
             }
             $txn->sendEmail();
+            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refundAmt)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+            $notifi = new Notification($this->userId, Notification::TYPE_WALLET_CREDIT);
+            $notifi->sendNotification($notifiVar);
         }
         return true;
     }

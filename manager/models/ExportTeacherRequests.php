@@ -21,7 +21,7 @@ class ExportTeacherRequests extends Export
         ];
         return [
             'CONCAT(tereq_first_name, " ", tereq_last_name) as tereq_full_name',
-            'tereq_reference', 'user_email', 'tereq_comments', 'tereq_status', 'tereq_date',
+            'tereq_reference', 'user_email', 'tereq_comments', 'tereq_date', 'tereq_status'
         ];
     }
 
@@ -59,5 +59,4 @@ class ExportTeacherRequests extends Export
         }
         return $row;
     }
-
 }
