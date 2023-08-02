@@ -25,7 +25,7 @@ foreach ($arrListing as $row) {
             case 'action':
                 $action = new Action($row['course_id']);
                 $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['course_id'] . ')');
-                $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['course_teacher_id'] . '", "' . $row['course_id'] . '","preview")', 'edit', 'javascript:void(0)');
+                $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['course_teacher_id'] . '", "' . $row['course_id'] . '","preview")', 'preview', 'javascript:void(0)');
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'teacher_name':

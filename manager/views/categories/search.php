@@ -65,7 +65,7 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'cate_sub_categories':
                 if ($row['cate_subcategories'] > 0) {
-                    $td->appendElement('a', ['href' => MyUtility::makeUrl('Categories', 'index', [$row['cate_id']]), 'class' => 'button small green', 'title' => Label::getLabel('LBL_SUB_CATEGORIES')], $row['cate_subcategories'], true);
+                    $td->appendElement('a', ['href' => MyUtility::makeUrl('Categories', 'index', [$row['cate_id']]), 'class' => 'link-text link-underline', 'title' => Label::getLabel('LBL_SUB_CATEGORIES')], $row['cate_subcategories'], true);
                 } else {
                     $td->appendElement('plaintext', [], 0);
                 }
@@ -78,7 +78,7 @@ foreach ($arrListing as $sn => $row) {
                             if ($postedData['parent_id'] > 0) {
                                 $qryString = '?course_cateid=' . $postedData['parent_id'] . '&course_subcateid=' . $row['cate_id'];
                             }
-                            $td->appendElement('a', ['href' => MyUtility::makeUrl('Courses', 'index') . $qryString, 'class' => 'button small green', 'title' => Label::getLabel('LBL_COURSES')], $row['cate_records'], true);
+                            $td->appendElement('a', ['href' => MyUtility::makeUrl('Courses', 'index') . $qryString, 'class' => 'link-text link-underline', 'title' => Label::getLabel('LBL_COURSES')], $row['cate_records'], true);
                         } else {
                             $td->appendElement('plaintext', ['title' => Label::getLabel('LBL_COURSES')], $row['cate_records']);
                         }
@@ -99,13 +99,13 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'action':
-                    $langId = !empty($row['catelang_lang_id']) ? $row['catelang_lang_id'] : 0;
-                    $action = new Action($row['cate_id']);
-                    if ($canEdit) {
-                        $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'categoryForm(' . $row['cate_id'] . ', "' . $langId . '")');
-                        $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'remove("' . $row['cate_id'] . '")');
-                    }
-                    $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
+                $langId = !empty($row['catelang_lang_id']) ? $row['catelang_lang_id'] : 0;
+                $action = new Action($row['cate_id']);
+                if ($canEdit) {
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'categoryForm(' . $row['cate_id'] . ', "' . $langId . '")');
+                    $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'remove("' . $row['cate_id'] . '")');
+                }
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], CommonHelper::renderHtml($row[$key] ?? '-'));

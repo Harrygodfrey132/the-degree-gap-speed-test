@@ -58,7 +58,7 @@ foreach ($arrListing as $sn => $row) {
             case 'action':
                 if ($canEdit && ForumTagRequest::STATUS_PENDING == $row['ftagreq_status']) {
                     $action = new Action($row['ftagreq_id']);
-                    $action->addOtherBtn(Label::getLabel('LBL_Change_Status'),  'getStatusChangeForm(' . $row['ftagreq_id'] . ')', 'change_status');
+                    $action->addOtherBtn(Label::getLabel('LBL_Change_Status'),  'getStatusChangeForm(' . $row['ftagreq_id'] . ')', 'edit');
                     $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 } else {
                     $td->appendElement('plaintext', [], Label::getLabel('ERR_NA'), true);

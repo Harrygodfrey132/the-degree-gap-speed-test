@@ -28231,6 +28231,10 @@ SWITCH 1 - ROUND
     content: "";
     width: 16px;
     height: 16px;
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 16px;
+            flex: 0 0 16px;
+    max-width: 16px;
     border-radius: 50%;
     border: 3px solid;
     display: block; }
@@ -28283,15 +28287,26 @@ SWITCH 1 - ROUND
   .graph-data-2 .ct-series-c .ct-slice-pie {
     fill: #76b6ff; }
 
-.analytic-event-chart svg,
-.analytic-traffic-chart svg {
-  display: block;
-  margin: 0 auto; }
-  @media (min-width: 1200px) {
-    .analytic-event-chart svg,
-    .analytic-traffic-chart svg {
-      width: 200px !important;
-      height: 200px !important; } }
+.graph-data {
+  height: 100% !important; }
+
+.analytic-event-chart,
+.analytic-traffic-chart {
+  height: 100% !important;
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1; }
+  .analytic-event-chart .ct-label,
+  .analytic-traffic-chart .ct-label {
+    color: #fff !important;
+    fill: #fff !important; }
+  .analytic-event-chart svg,
+  .analytic-traffic-chart svg {
+    display: block;
+    margin: 0 auto; }
+
+.link-underline:not(:hover) {
+  text-decoration: underline; }
 
 .feedback-btn {
   position: fixed;
