@@ -882,7 +882,7 @@ class MyUtility extends FatUtility
             unset($data['msg']);
             $res['data'] = $data;
         }
-        die(FatUtility::convertToJson($res));
+        die(json_encode($res, JSON_PRESERVE_ZERO_FRACTION));
     }
 
     /**

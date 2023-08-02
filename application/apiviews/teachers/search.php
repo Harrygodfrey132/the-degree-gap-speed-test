@@ -9,7 +9,9 @@ foreach ($teachers as &$teacher) {
     $teacher['user_country_photo'] = MyUtility::makeFullUrl() . 'flags/' . strtolower($teacher['user_country_code']) . '.png';
     $teacher['user_price'] = MyUtility::formatMoney($teacher['testat_minprice']) . ' - ' . MyUtility::formatMoney($teacher['testat_maxprice']);
     $teacher['testat_sessions'] = $teacher['testat_lessons'] + $teacher['testat_classes'];
-    $teacher['testat_ratings'] = round($teacher['testat_ratings'], 2);
+    $teacher['testat_ratings'] = floatval($teacher['testat_ratings']);
+    $teacher['testat_minprice'] = floatval($teacher['testat_minprice']);
+    $teacher['testat_maxprice'] = floatval($teacher['testat_maxprice']);
     $offers = [];
     foreach ($teacher['offers'] as $duration => $offer) {
         array_push($offers, str_replace(['{duration}', '{percentages}'], [$duration, $offer], $offerPriceLabel));
@@ -22,6 +24,6 @@ foreach ($teachers as &$teacher) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_TEACHERS_SEARCH_LISTING'),
     'teachers' => $teachers,
-    'recordCount' => $recordCount,
-    'pageCount' => $pageCount,
+    'pageCount' => intval($pageCount),
+    'recordCount' => intval($recordCount),
 ]);
