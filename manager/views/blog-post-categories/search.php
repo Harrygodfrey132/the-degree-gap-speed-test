@@ -7,8 +7,8 @@ $arr_flds = [
 ];
 if (empty($parentData)) {
     $arr_flds['child_count'] = Label::getLabel('LBL_Subcategories');
-    $arr_flds['bpcategory_featured'] = Label::getLabel('LBL_featured');
 }
+$arr_flds['bpcategory_featured'] = Label::getLabel('LBL_featured');
 $arr_flds['bpcategory_active'] = Label::getLabel('LBL_Status');
 
 if (!$canEdit) {
