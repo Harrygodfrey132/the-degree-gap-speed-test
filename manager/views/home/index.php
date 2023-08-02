@@ -300,8 +300,8 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="graph-data graph-data-1">
-                            <div class="analytic-event-chart"></div>
+                        <div class="graph-data graph-data-1 d-block position-relative">
+                            <div id="analytic-event-chart" class="analytic-event-chart"></div>
                             <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
                         </div>
                     </div>
@@ -333,17 +333,14 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <div class="graph-data graph-data-2">
-                            <div class="analytic-traffic-chart"></div>
+                        <div class="graph-data graph-data-2 d-block position-relative">
+                            <div id="analytic-traffic-chart" class="analytic-traffic-chart"></div>
                             <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
-
-
         <div class="d-grid mt-4 pt-1 pt-lg-0 mt-lg-0" data-view="3">
             <div class="card card-height">
                 <div class="card-head">
