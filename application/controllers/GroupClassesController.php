@@ -70,7 +70,10 @@ class GroupClassesController extends MyAppController
      */
     public function view(string $slug)
     {
-        $srch = new GroupClassSearch($this->siteLangId, $this->siteUserId, $this->siteUserType);
+        $langId = $this->siteLangId;
+        $userId = $this->siteUserId;
+        $userType = $this->siteUserType;
+        $srch = new GroupClassSearch($langId, $userId, $userType);
         $srch->addCondition('grpcls.grpcls_slug', '=', $slug);
         $srch->applyOrderBy('grpcls_start_datetime');
         $srch->applyPrimaryConditions();
@@ -79,24 +82,19 @@ class GroupClassesController extends MyAppController
         $srch->setPageSize(1);
         $rows = $srch->fetchAndFormat();
         if (count($rows) < 1) {
-            if(API_CALL){
+            if (API_CALL) {
                 MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
             }
             FatUtility::exitWithErrorCode(404);
         }
         $class = current($rows);
-        $srch = new GroupClassSearch($this->siteLangId, $this->siteUserId, $this->siteUserType);
+        $srch = new GroupClassSearch($langId, $userId, $userType);
         $this->sets([
             'class' => $class,
             'moreClasses' => $srch->getMoreClasses($class['grpcls_teacher_id'], $class['grpcls_id']),
-            'pkgclses' => PackageSearch::getClasses($class['grpcls_id'], $this->siteLangId),
+            'pkgclses' => PackageSearch::getClasses($class['grpcls_id'], $langId),
             'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
         ]);
-        IF(API_CALL){
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render();
     }
 
