@@ -193,6 +193,9 @@ class OrderPackage extends MyAppModel
                 return false;
             }
             $txn->sendEmail();
+            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($totalRefundAmt)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+            $notifi = new Notification($package['order_user_id'], Notification::TYPE_WALLET_CREDIT);
+            $notifi->sendNotification($notifiVar);
         }
         if (!$this->updateBookedSeatsCount($packageId, -1)) {
             $this->error = $record->getError();

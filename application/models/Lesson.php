@@ -161,8 +161,8 @@ class Lesson extends MyAppModel
             $subscription = Subscription::getSubsByOrderId($lesson['ordles_order_id'], ['ordsub_startdate', 'ordsub_enddate']);
             if (!empty($subscription['ordsub_startdate'])) {
                 if (
-                        strtotime($post['ordles_lesson_starttime']) < strtotime($subscription['ordsub_startdate']) ||
-                        strtotime($post['ordles_lesson_endtime']) > strtotime($subscription['ordsub_enddate'])
+                    strtotime($post['ordles_lesson_starttime']) < strtotime($subscription['ordsub_startdate']) ||
+                    strtotime($post['ordles_lesson_endtime']) > strtotime($subscription['ordsub_enddate'])
                 ) {
                     $this->error = Label::getLabel('LBL_YOU_CAN_NOT_BOOK_LESSON_ON_THIS_TIME');
                     return false;
@@ -241,8 +241,8 @@ class Lesson extends MyAppModel
                 $subscription = Subscription::getSubsByOrderId($lesson['ordles_order_id'], ['ordsub_startdate', 'ordsub_enddate']);
                 if (!empty($subscription['ordsub_startdate'])) {
                     if (
-                            strtotime($post['ordles_lesson_starttime']) < strtotime($subscription['ordsub_startdate']) ||
-                            strtotime($post['ordles_lesson_endtime']) > strtotime($subscription['ordsub_enddate'])
+                        strtotime($post['ordles_lesson_starttime']) < strtotime($subscription['ordsub_startdate']) ||
+                        strtotime($post['ordles_lesson_endtime']) > strtotime($subscription['ordsub_enddate'])
                     ) {
                         $this->error = Label::getLabel('LBL_YOU_CAN_NOT_BOOK_LESSON_ON_THIS_TIME');
                         return false;
@@ -724,7 +724,7 @@ class Lesson extends MyAppModel
         $endTimeUnix = strtotime($row['ordles_lesson_endtime']);
         $reportTime = strtotime(" +" . $reportHours . " hour", $endTimeUnix);
         if (
-                ($row['ordles_status'] == Lesson::COMPLETED || ($row['ordles_status'] == Lesson::SCHEDULED &&
+            ($row['ordles_status'] == Lesson::COMPLETED || ($row['ordles_status'] == Lesson::SCHEDULED &&
                 empty($row['ordles_teacher_starttime']) && time() > $endTimeUnix)) && $reportTime > time()
         ) {
             return $row;
@@ -773,8 +773,8 @@ class Lesson extends MyAppModel
             }
             $lesson['lessons'][0] = $lesson;
         } elseif (
-                $lesson['ordles_type'] == Lesson::TYPE_REGULAR ||
-                $lesson['ordles_type'] == Lesson::TYPE_SUBCRIP
+            $lesson['ordles_type'] == Lesson::TYPE_REGULAR ||
+            $lesson['ordles_type'] == Lesson::TYPE_SUBCRIP
         ) {
             $lesson['ordles_amount'] = MyUtility::slotPrice(Lesson::getPrice($lesson), $lesson['ordles_duration']);
             if (empty($lesson['ordles_amount'])) {
@@ -809,7 +809,7 @@ class Lesson extends MyAppModel
             }
             foreach ($lessons as $time) {
                 if (
-                        strtotime($time['ordles_starttime']) < strtotime($value['ordles_endtime']) && strtotime($time['ordles_endtime']) > strtotime($value['ordles_starttime'])
+                    strtotime($time['ordles_starttime']) < strtotime($value['ordles_endtime']) && strtotime($time['ordles_endtime']) > strtotime($value['ordles_starttime'])
                 ) {
                     $this->error = Label::getLabel('LBL_LESSON_TIME_ARE_COLLAPES_WITH_EACH_OTHER');
                     return false;
@@ -1196,6 +1196,11 @@ class Lesson extends MyAppModel
             $this->error = $txn->getError();
             return false;
         }
+        if ($refund > 0) {
+            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+            $notifi = new Notification($lesson['order_user_id'], Notification::TYPE_WALLET_CREDIT);
+            $notifi->sendNotification($notifiVar);
+        }
         return true;
     }
 
@@ -1438,5 +1443,4 @@ class Lesson extends MyAppModel
         }
         return true;
     }
-
 }
