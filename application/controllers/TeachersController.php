@@ -151,7 +151,6 @@ class TeachersController extends MyAppController
         $cart = new Cart($this->siteUserId, $this->siteLangId);
         $checkoutForm = $cart->getCheckoutForm([0 => Label::getLabel('LBL_NA')]);
         $checkoutForm->fill(['order_type' => Order::TYPE_COURSE]);
-
         $this->sets([
             'teacher' => $teacher,
             'isFreeTrailAvailed' => $isFreeTrailAvailed,
@@ -168,9 +167,6 @@ class TeachersController extends MyAppController
             'setMonthAndWeekNames' => true,
         ]);
         if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
             $this->set('reviews', (new RatingReview($teacher['user_id']))->getReviews());
         }
         $this->_template->addJs([
