@@ -56,16 +56,10 @@ class GroupClassesController extends MyAppController
         $srch->setPageNumber($post['pageno']);
         $rows = $srch->fetchAndFormat();
         $this->sets([
-            'classes' => $rows,
-            'post' => $post,
+            'classes' => $rows, 'post' => $post,
             'recordCount' => $srch->recordCount(),
             'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP')
         ]);
-        if(API_CALL){
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render(false, false);
     }
 
@@ -94,7 +88,7 @@ class GroupClassesController extends MyAppController
         $srch = new GroupClassSearch($this->siteLangId, $this->siteUserId, $this->siteUserType);
         $this->sets([
             'class' => $class,
-            'moreClasses' => $srch->getMoreClasses($class['grpcls_teacher_id'], $class['grpcls_id']),               
+            'moreClasses' => $srch->getMoreClasses($class['grpcls_teacher_id'], $class['grpcls_id']),
             'pkgclses' => PackageSearch::getClasses($class['grpcls_id'], $this->siteLangId),
             'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
         ]);
