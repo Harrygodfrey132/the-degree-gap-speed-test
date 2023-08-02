@@ -211,6 +211,20 @@ class ForumQuestionSearch extends SearchBased
         return $recordCount;
     }
 
+    public function fetchAndFormat()
+    {
+        $records = FatApp::getDb()->fetchAll($this->getResultSet());
+        if (count($records) == 0) {
+            return [];
+        }
+
+        foreach ($records as $key => $record) {
+            $record['fque_added_on'] = MyDate::formatDate($record['fque_added_on']);
+            $records[$key] = $record;
+        }
+        return $records;
+    }
+
     public static function getListingFields()
     {
         return [
