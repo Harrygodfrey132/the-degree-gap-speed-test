@@ -3,7 +3,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 foreach ($txns as &$txn) {
     $txn['usrtxn_transaction_id'] = Transaction::formatTxnId($txn['usrtxn_id']);
-    $txn['usrtxn_datetime'] = $myDate->convertToLocal(date('M d, Y H:i:s', strtotime(MyDate::formatDate($txn['usrtxn_datetime']))));
+    $txn['usrtxn_datetime'] = MyDate::showDate($txn['usrtxn_datetime'], true);
     $txn['usrtxn_type'] = Transaction::getTypes($txn['usrtxn_type']);
     $txn['usrtxn_amount'] = $txn['usrtxn_amount'];
     $txn['usrtxn_comment'] = strval($txn['usrtxn_comment'] . ' ');
@@ -12,9 +12,9 @@ foreach ($txns as &$txn) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_TRANSACTION_LISTING'),
     'transaction' => $txns,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
     'user_wallet_balance' => MyUtility::formatMoney($siteUser['user_wallet_balance']),
-    'minimum_recharge' => FatApp::getConfig('MINIMUM_WALLET_RECHARGE_AMOUNT'),
+    'minimum_recharge' => intval(FatApp::getConfig('MINIMUM_WALLET_RECHARGE_AMOUNT')),
     'maximum_recharge' => 999999
 ]);

@@ -64,15 +64,9 @@ class WalletController extends DashboardController
             $txns[$key]['usrtxn_datetime'] = MyDate::convert($txn['usrtxn_datetime']);
         }
         $this->sets([
+            'post' => $post, 'txns' => $txns,
             'recordCount' => $srch->recordCount(),
-            'post' => $post,
-            'txns' => $txns,
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render(false, false);
     }
 
