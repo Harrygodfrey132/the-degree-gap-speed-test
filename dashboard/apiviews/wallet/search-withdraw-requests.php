@@ -14,6 +14,6 @@ MyUtility::dieJsonSuccess([
     'balance' => $balance,
     'balance_text' => MyUtility::formatMoney($balance),
     'canWithdraw' => $canWithdraw,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);
