@@ -1417,7 +1417,7 @@ class Lesson extends MyAppModel
      */
     private function paidToTeacher(array $lesson, float $percentage): bool
     {
-        $price = $lesson['ordles_amount'] - $lesson['ordles_discount'] - $lesson['ordles_reward_discount'];
+        $price = $lesson['ordles_amount'];
         $remainingAmount = FatUtility::float(($percentage / 100) * $price);
         $earnings = FatUtility::float(($lesson['ordles_commission'] / 100) * $remainingAmount);
         $teacherAmount = FatUtility::float($remainingAmount - $earnings);

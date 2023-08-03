@@ -79,12 +79,12 @@ class RewardPoint extends MyAppModel
         if (!$this->credit($this->userId, static::TYPE_PURCHASE, $rewards, $comment)) {
             return false;
         }
-        $settings = UserSetting::getSettings($this->userId);
-        $refBy = User::getDetail($settings['user_referred_by']);
+        $user = User::getDetail($this->userId);
+        $refById = FatUtility::int($user['user_referred_by']);
         $rewards = FatApp::getConfig('CONF_REFERRER_PURCHASE_REWARDS');
-        $username = $refBy['user_first_name'] . ' ' . $refBy['user_last_name'];
+        $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
-        return $this->credit($refBy['user_id'], static::TYPE_PURCHASE, $rewards, $comment);
+        return $this->credit($refById, static::TYPE_PURCHASE, $rewards, $comment);
     }
 
     /**

@@ -825,7 +825,7 @@ class OrderClass extends MyAppModel
      */
     private function paidToTeacher(array $class, float $percentage): bool
     {
-        $price = $class['ordcls_amount'] - $class['ordcls_discount'] - $class['ordcls_reward_discount'];
+        $price = $class['ordcls_amount'];
         $remainingAmount = FatUtility::float(($percentage / 100) * $price);
         $earnings = FatUtility::float(($class['ordcls_commission'] / 100) * $remainingAmount);
         $teacherAmount = FatUtility::float($remainingAmount - $earnings);
