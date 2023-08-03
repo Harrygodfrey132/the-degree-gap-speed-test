@@ -19,7 +19,6 @@ class PackagesController extends DashboardController
 
         $frm = PackageSearch::getSearchForm();
         $frm->fill(FatApp::getQueryStringData());
-        $this->set('setMonthAndWeekNames', true);
         $this->set('frm', $frm);
         $this->_template->addJs(['js/jquery.datetimepicker.js', 'js/moment.min.js', 'js/translate.fill.js']);
         $this->_template->render();
@@ -46,13 +45,9 @@ class PackagesController extends DashboardController
             $classCounts = GroupClassSearch::getSubClassesCounts(array_column($rows, 'grpcls_id'));
             $this->set('classCounts', $classCounts);
         }
-        $myDate = new MyDate();
-        $myDate->setMonthAndWeekNames();
         $this->sets([
-            'post' => $post,
-            'packages' => $rows,
+            'post' => $post, 'packages' => $rows,
             'recordCount' => $srch->recordCount(),
-            'myDate' => $myDate,
         ]);
         $this->_template->render(false, false);
     }
@@ -84,13 +79,9 @@ class PackagesController extends DashboardController
         $srch->addSearchListingFields();
         $srch->doNotLimitRecords();
         $srch->doNotCalculateRecords();
-
-        $myDate = new MyDate();
-        $myDate->setMonthAndWeekNames();
         $this->sets([
             'package' => $package,
             'subclasses' => $srch->fetchAndFormat(),
-            'myDate' => $myDate
         ]);
         $this->_template->render(false, false);
     }
@@ -212,7 +203,7 @@ class PackagesController extends DashboardController
                 $class['grpcls_id'] = $record->getId();
             }
             if (0 == $packageId) {
-                $thread =  new Thread(0);
+                $thread = new Thread(0);
                 if (!$thread->setupGroup($this->siteUserId, $record->getId())) {
                     $db->rollbackTransaction();
                     FatUtility::dieJsonError($thread->getError());

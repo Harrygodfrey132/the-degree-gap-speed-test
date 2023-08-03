@@ -5,7 +5,7 @@ $issueStatusArr = Issue::getStatusArr();
 foreach ($lessons as &$issue) {
     $issue = [
         'repiss_id' => $issue['repiss_id'],
-        'repiss_reported_on' => MyDate::showDate(MyDate::convert($issue['repiss_reported_on'])),
+        'repiss_reported_on' => MyDate::showDate($issue['repiss_reported_on']),
         'start_time' => MyDate::showDate($issue['ordles_lesson_starttime'], true),
         'repiss_title' => $issue['repiss_title'],
         'teacher_full_name' => $issue['teacher_full_name'],

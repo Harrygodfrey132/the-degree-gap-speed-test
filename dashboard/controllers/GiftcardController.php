@@ -54,15 +54,9 @@ class GiftcardController extends DashboardController
         $srch->setPageNumber($post['pageno']);
         $orders = $srch->fetchAndFormat();
         $this->sets([
-            'post' => $post,
-            'orders' => $orders,
+            'post' => $post, 'orders' => $orders,
             'recordCount' => $srch->recordCount()
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render(false, false);
     }
 

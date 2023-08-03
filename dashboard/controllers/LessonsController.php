@@ -31,11 +31,7 @@ class LessonsController extends DashboardController
             $data['ordles_lesson_starttime'] = '';
         }
         $frm->fill($data);
-        $this->sets([
-            'frm' => $frm,
-            'setMonthAndWeekNames' => true,
-            'userType', $this->siteUserType
-        ]);
+        $this->sets(['frm' => $frm]);
         $this->_template->addJs([
             'js/jquery.datetimepicker.js',
             'js/jquery.barrating.min.js',
@@ -79,11 +75,8 @@ class LessonsController extends DashboardController
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
         $rows = $srch->fetchAndFormat();
-        $myDate = new MyDate();
-        $myDate->setMonthAndWeekNames();
         $this->sets([
             'post' => $post,
-            'myDate' => $myDate,
             'planType' => Plan::PLAN_TYPE_LESSONS,
             'recordCount' => $srch->recordCount(),
             'allLessons' => (API_CALL) ? $rows : $srch->groupDates($rows),
@@ -134,7 +127,6 @@ class LessonsController extends DashboardController
             FatUtility::exitWithErrorCode(404);
         }
         $lesson = current($lessons);
-        $this->set('setMonthAndWeekNames', true);
         $this->sets(['lesson' => $lesson, 'play' => $play]);
         $this->set('joinFromApp', MeetingTool::canJoinFromApp($lesson['ordles_metool_id']));
         if (API_CALL) {

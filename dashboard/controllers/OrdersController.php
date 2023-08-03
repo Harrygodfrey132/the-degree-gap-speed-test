@@ -25,7 +25,6 @@ class OrdersController extends DashboardController
     public function index()
     {
         $this->set('frm', OrderSearch::getSearchForm());
-        $this->set('setMonthAndWeekNames', true);
         $this->_template->render();
     }
 
@@ -53,16 +52,10 @@ class OrdersController extends DashboardController
         $srch->setPageNumber($post['pageno']);
         $orders = $srch->fetchAndFormat();
         $this->sets([
-            'post' => $post,
-            'orders' => $orders,
+            'post' => $post, 'orders' => $orders,
             'recordCount' => $srch->recordCount(),
             'pmethods' => PaymentMethod::getAll()
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render(false, false);
     }
 

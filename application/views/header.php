@@ -16,22 +16,19 @@
         <link rel="preconnect" href="https://fonts.gstatic.com">
         <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
         <script type="text/javascript">
+            const confWebRootUrl = '<?php echo CONF_WEBROOT_URL; ?>';
+            const confFrontEndUrl = '<?php echo CONF_WEBROOT_URL; ?>';
+            const confWebDashUrl = '<?php echo CONF_WEBROOT_DASHBOARD; ?>';
+            const FTRAIL_TYPE = '<?php echo Lesson::TYPE_FTRAIL; ?>';
             var langLbl = <?php echo json_encode(CommonHelper::htmlEntitiesDecode($jsVariables)); ?>;
             var timeZoneOffset = '<?php echo MyDate::getOffset($siteTimezone); ?>';
             var layoutDirection = '<?php echo $siteLanguage['language_direction']; ?>';
             var SslUsed = '<?php echo FatApp::getConfig('CONF_USE_SSL'); ?>';
             var cookieConsent = <?php echo json_encode($cookieConsent); ?>;
-            const confWebRootUrl = '<?php echo CONF_WEBROOT_URL; ?>';
-            const confFrontEndUrl = '<?php echo CONF_WEBROOT_URL; ?>';
-            const confWebDashUrl = '<?php echo CONF_WEBROOT_DASHBOARD; ?>';
-            const FTRAIL_TYPE = '<?php echo Lesson::TYPE_FTRAIL; ?>';
             var ALERT_CLOSE_TIME = <?php echo FatApp::getConfig("CONF_AUTO_CLOSE_ALERT_TIME"); ?>;
-
-<?php if (isset($setMonthAndWeekNames) && $setMonthAndWeekNames) { ?>
-                var monthNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::getAllMonthName(false, $siteLangId))); ?>;
-                var weekDayNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::dayNames(false, $siteLangId))); ?>;
-                var meridiems = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::meridiems(false, $siteLangId))); ?>;
-<?php } ?>
+            var monthNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::getAllMonthName(false, $siteLangId))); ?>;
+            var weekDayNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::dayNames(false, $siteLangId))); ?>;
+            var meridiems = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::meridiems(false, $siteLangId))); ?>;
         </script>
         <?php if (!empty($includeEditor)) { ?>
             <script src="<?php echo CONF_WEBROOT_URL; ?>innovas/scripts/innovaeditor.js"></script>
@@ -40,9 +37,9 @@
         <?php if (FatApp::getConfig('CONF_ENABLE_PWA')) { ?>
             <link rel="manifest" href="<?php echo MyUtility::makeUrl('Pwa'); ?>">
             <script>
-                if ("serviceWorker" in navigator) {
-                    navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
-                }
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
+            }
             </script>
         <?php } ?>
         <?php

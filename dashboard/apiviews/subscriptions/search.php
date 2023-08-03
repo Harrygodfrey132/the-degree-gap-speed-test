@@ -13,8 +13,8 @@ foreach ($subscriptions as &$subscription) {
         'ordsub_id' => $subscription['ordsub_id'],
         'user_name' => implode(' ', [$subscription['first_name'], $subscription['last_name']]),
         'title' => str_replace(['{lang-name}', '{lesson-count}'], [$subscription['langName'], $subscription['lessonCount']], $titleLabel),
-        'start_date' => $myDate->convertToLocal(date('M d, Y', strtotime($subscription['ordsub_startdate']))),
-        'end_date' => $myDate->convertToLocal(date('M d, Y', strtotime($subscription['ordsub_enddate']))),
+        'start_date' => MyDate::showDate($subscription['ordsub_startdate']),
+        'end_date' => MyDate::showDate($subscription['ordsub_enddate']),
         'order_id' => $subscription['order_id'],
         'canCancel' => $subscription['canCancel']
     ];

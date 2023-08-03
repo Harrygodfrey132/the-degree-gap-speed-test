@@ -37,7 +37,6 @@ class TeachersController extends MyAppController
         $srchFrm->fill($postedData + $searchSession);
         unset($_SESSION[AppConstant::SEARCH_SESSION]);
         $this->set('srchFrm', $srchFrm);
-        $this->set('setMonthAndWeekNames', true);
         $this->set('languages', TeachLanguage::getAllLangs($this->siteLangId, true));
         $this->_template->addJs([
             'js/moment.min.js',
@@ -163,8 +162,7 @@ class TeachersController extends MyAppController
             'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
             'classes' => $class->getUpcomingClasses(['teacher_id' => $teacher['user_id']]),
             'userLangData' => UserTeachLanguage::getUserTeachLangs($this->siteLangId, $teacher['user_id']),
-            'freeTrialEnabled' => $freeTrialEnabled,
-            'setMonthAndWeekNames' => true,
+            'freeTrialEnabled' => $freeTrialEnabled
         ]);
         if (API_CALL) {
             $this->set('reviews', (new RatingReview($teacher['user_id']))->getReviews());
