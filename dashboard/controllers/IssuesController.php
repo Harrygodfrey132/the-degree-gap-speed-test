@@ -61,18 +61,13 @@ class IssuesController extends DashboardController
         $srch->setPageNumber($post['pageno']);
         $rows = $srch->fetchAndFormat();
         foreach ($rows as $key => $row) {
+            $rows[$key]['repiss_reported_on'] = MyDate::convert($row['repiss_reported_on']);
             $rows[$key]['ordles_lesson_starttime'] = MyDate::convert($row['ordles_lesson_starttime']);
         }
         $this->sets([
-            'post' => $post,
-            'lessons' => $rows,
+            'post' => $post, 'lessons' => $rows,
             'recordCount' => $srch->recordCount()
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render(false, false);
     }
 
@@ -155,15 +150,9 @@ class IssuesController extends DashboardController
         $issue['ordles_student_endtime'] = MyDate::convert($issue['ordles_student_endtime']);
         $issue['repiss_reported_on'] = MyDate::convert($issue['repiss_reported_on']);
         $this->sets([
-            'issue' => $issue,
-            'logs' => $logs,
+            'issue' => $issue, 'logs' => $logs,
             'order' => (new Order($orderId))->getOrderInfo(),
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render(false, false);
     }
 

@@ -36,13 +36,9 @@ class LearnerController extends DashboardController
             'totalClasses' => $schClassStats['totalClasses'],
             'totalCourses' => $courseStats['totalCourses'],
             'walletBalance' => User::getWalletBalance($this->siteUserId),
-            'setMonthAndWeekNames' => true,
         ]);
         if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
             $this->sets([
-                'myDate' => $myDate,
                 'topRatedTeachers' => TeacherSearch::getTopRatedTeachers($this->siteLangId, 0),
                 'upComingLessons' => (new Lesson(0, $this->siteUserId, User::LEARNER))->getUpComingLesson($this->siteLangId),
                 'upComingClasses' => (new OrderClass(0, $this->siteUserId, User::LEARNER))->getUpComingClesss($this->siteLangId)

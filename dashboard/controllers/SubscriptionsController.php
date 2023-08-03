@@ -54,11 +54,6 @@ class SubscriptionsController extends DashboardController
             'recordCount' => $srch->recordCount(),
             'subscriptions' =>  $rows,
         ]);
-        if(API_CALL){
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate',$myDate);
-        }
         $this->_template->render(false, false);
     }
 

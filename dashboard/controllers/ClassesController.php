@@ -50,7 +50,7 @@ class ClassesController extends DashboardController
         }
         $frm->fill($postData);
         $this->sets([
-            'frm' => $frm, 'setMonthAndWeekNames' => true,
+            'frm' => $frm,
             'upcomingClass' => $this->getUpcomingClass()
         ]);
         if (API_CALL) {
@@ -83,14 +83,11 @@ class ClassesController extends DashboardController
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
         $rows = $srch->fetchAndFormat();
-        $myDate = new MyDate();
-        $myDate->setMonthAndWeekNames();
         $this->sets([
             'post' => $post,
-            'myDate' => $myDate,
             'recordCount' => $srch->recordCount(),
             'planType' => Plan::PLAN_TYPE_CLASSES,
-            'allClasses' => (API_CALL) ? $rows : $srch->groupDates($rows),
+            'allClasses' => API_CALL ? $rows : $srch->groupDates($rows),
         ]);
         $this->_template->render(false, false, 'classes/search-listing.php');
     }

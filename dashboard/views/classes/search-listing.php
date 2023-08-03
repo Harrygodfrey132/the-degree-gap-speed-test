@@ -24,8 +24,8 @@ if (count($allClasses) == 0) {
                 <div class="card-landscape">
                     <div class="card-landscape__colum card-landscape__colum--first">
                         <div class="card-landscape__head">
-                            <time class="card-landscape__time"><?php echo date('H:i', $class['grpcls_starttime_unix']) . ' - ' . date('H:i', $class['grpcls_endtime_unix']); ?></time>
-                            <date class="card-landscape__date"><?php echo $myDate->convertToLocal(date('l, M d, Y', $class['grpcls_starttime_unix'])); ?></date>
+                            <time class="card-landscape__time"><?php echo MyDate::showTime($class['grpcls_start_datetime']) . ' - ' . MyDate::showTime($class['grpcls_end_datetime']); ?></time>
+                            <date class="card-landscape__date"><?php echo MyDate::showDate($class['grpcls_start_datetime']); ?></date>
                         </div>
                         <?php if ($classScheduled) { ?>
                             <div class="timer">

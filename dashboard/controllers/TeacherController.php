@@ -37,7 +37,6 @@ class TeacherController extends DashboardController
             'durationType' => MyDate::getDurationTypesArr(),
             'userTimezone' => $this->siteTimezone,
             'walletBalance' => User::getWalletBalance($this->siteUserId),
-            'setMonthAndWeekNames' => true,
             'courseCount' => $courseStats['totalCourses']
         ]);
         $this->_template->addJs([
@@ -331,7 +330,6 @@ class TeacherController extends DashboardController
      */
     public function availability()
     {
-        $this->set('setMonthAndWeekNames', true);
         $this->_template->addJs([
             'js/moment.min.js',
             'js/fullcalendar-luxon.min.js',

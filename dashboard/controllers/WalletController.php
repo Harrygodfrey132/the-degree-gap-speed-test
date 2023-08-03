@@ -21,7 +21,6 @@ class WalletController extends DashboardController
 
     public function index()
     {
-        $this->set('setMonthAndWeekNames', true);
         $this->set('frm', $this->getSearchForm());
         $this->set('balance', User::getWalletBalance($this->siteUserId));
         $this->_template->render();
@@ -64,15 +63,9 @@ class WalletController extends DashboardController
             $txns[$key]['usrtxn_datetime'] = MyDate::convert($txn['usrtxn_datetime']);
         }
         $this->sets([
+            'post' => $post, 'txns' => $txns,
             'recordCount' => $srch->recordCount(),
-            'post' => $post,
-            'txns' => $txns,
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         $this->_template->render(false, false);
     }
 
@@ -385,7 +378,6 @@ class WalletController extends DashboardController
 
     public function withdrawRequests()
     {
-        $this->set('setMonthAndWeekNames', true);
         $this->set('frm', $this->getSearchWithdrawRequestsForm());
         $this->set('canWithdraw', User::getWalletBalance($this->siteUserId) >= FatApp::getConfig("CONF_MIN_WITHDRAW_LIMIT"));
         $this->_template->render();

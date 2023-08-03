@@ -22,11 +22,11 @@ $class = [
     'grpcls_description' => $class['grpcls_description'],
     'grpcls_sub_classes' => str_replace(['{n}'], [$class['grpcls_sub_classes']], Label::getLabel('LBL_{n}_CLASSES')),
     'grpcls_duration' => str_replace(['{n}'], [$class['grpcls_duration']], $durationLabel),
-    'start_date' => $myDate->convertToLocal(date('D, d M, Y', $class['grpcls_starttime_unix'])),
-    'start_time' => date('H:i', $class['grpcls_starttime_unix']),
+    'start_date' => MyDate::showDate($class['grpcls_start_datetime']),
+    'start_time' => MyDate::showTime($class['grpcls_start_datetime']),
     'grpcls_start_datetime' => $class['grpcls_start_datetime'],
     'grpcls_banner' => MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_GROUP_CLASS_BANNER, $class['grpcls_id'], Afile::SIZE_LARGE]) . '?t=' . time(),
-    'user_photo' => MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['grpcls_teacher_id'], Afile::SIZE_SMALL]) . '?t=' . time(),
+    'user_photo' => User::getPhoto($class['grpcls_teacher_id']),
     'grpcls_total_seats_text' => str_replace(['{n}'], [$class['grpcls_total_seats']], $seatsLabel),
     'grpcls_left_seats' => $class['grpcls_total_seats'] - $class['grpcls_booked_seats'],
     'grpcls_booked_seats' => $class['grpcls_booked_seats'],
@@ -43,8 +43,8 @@ foreach ($pkgclses as $pkgcls) {
     $class['package_classes'][] = [
         'grpcls_title' => $pkgcls['grpcls_title'],
         'grpcls_duration' => str_replace(['{n}'], [$pkgcls['grpcls_duration']], $durationLabel),
-        'start_date' => $myDate->convertToLocal(date('D, d M, Y', strtotime($pkgcls['grpcls_start_datetime']))),
-        'start_time' => date('H:i', strtotime($pkgcls['grpcls_start_datetime'])),
+        'start_date' => MyDate::showDate($pkgcls['grpcls_start_datetime']),
+        'start_time' => MyDate::showTime($pkgcls['grpcls_start_datetime']),
     ];
 }
 $seatleft = $class['grpcls_total_seats'] - $class['grpcls_booked_seats'];

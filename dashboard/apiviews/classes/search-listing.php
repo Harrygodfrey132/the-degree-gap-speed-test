@@ -24,9 +24,9 @@ foreach ($allClasses as $class) {
         'grpcls_end_datetime' => $class['grpcls_end_datetime'],
         'grpcls_remaining_unix' => $class['grpcls_remaining_unix'],
         'grpcls_duration' => str_replace(['{n}'], [$class['grpcls_duration']], $durationLabel),
-        'grpcls_startTime' => date('H:i', $class['grpcls_starttime_unix']),
-        'grpcls_startDate' => $myDate->convertToLocal(date('l, M d, Y', $class['grpcls_starttime_unix'])),
-        'user_photo' => FatCache::getCachedUrl(MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '?t=' . time(),
+        'grpcls_startTime' => MyDate::showTime($class['grpcls_start_datetime']),
+        'grpcls_startDate' => MyDate::showDate($class['grpcls_start_datetime']),
+        'user_photo' => User::getPhoto($class['user_id']),
         'canRateClass' => $class['canRateClass'],
         'canReportClass' => $class['canReportClass'],
         'canCancelClass' => $class['canCancelClass'],
@@ -43,6 +43,6 @@ foreach ($allClasses as $class) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_CLASSES_LISTING'),
     'classes' => $classes,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

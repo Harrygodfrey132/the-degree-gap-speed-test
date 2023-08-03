@@ -365,32 +365,6 @@ class MyDate extends FatDate
     }
 
     /**
-     * Set Month and Week Names
-     *
-     * @return type
-     */
-    public function setMonthAndWeekNames()
-    {
-        $monthName = MyDate::getAllMonthName(true);
-        $monthName = array_merge($monthName['longName'], $monthName['shortName']);
-        $dateName = MyDate::dayNames(true);
-        $dateName = array_merge($dateName['longName'], $dateName['shortName']);
-        return $this->monthDateName = array_merge($monthName, $dateName, MyDate::meridiems(true));
-    }
-
-    /**
-     * Convert To Local
-     *
-     * @param type $dateTime
-     * @return type
-     */
-    public function convertToLocal($dateTime)
-    {
-        $monthDateName = (empty($this->monthDateName)) ? $this->setMonthAndWeekNames() : $this->monthDateName;
-        return str_replace(array_keys($monthDateName), $monthDateName, $dateTime);
-    }
-
-    /**
      * Get All Month Name
      *
      * @param bool $getWithKeys

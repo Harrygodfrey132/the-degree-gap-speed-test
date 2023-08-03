@@ -37,7 +37,6 @@ class TeachersController extends MyAppController
         $srchFrm->fill($postedData + $searchSession);
         unset($_SESSION[AppConstant::SEARCH_SESSION]);
         $this->set('srchFrm', $srchFrm);
-        $this->set('setMonthAndWeekNames', true);
         $this->set('languages', TeachLanguage::getAllLangs($this->siteLangId, true));
         $this->_template->addJs([
             'js/moment.min.js',
@@ -151,7 +150,6 @@ class TeachersController extends MyAppController
         $cart = new Cart($this->siteUserId, $this->siteLangId);
         $checkoutForm = $cart->getCheckoutForm([0 => Label::getLabel('LBL_NA')]);
         $checkoutForm->fill(['order_type' => Order::TYPE_COURSE]);
-
         $this->sets([
             'teacher' => $teacher,
             'isFreeTrailAvailed' => $isFreeTrailAvailed,
@@ -164,13 +162,9 @@ class TeachersController extends MyAppController
             'bookingBefore' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
             'classes' => $class->getUpcomingClasses(['teacher_id' => $teacher['user_id']]),
             'userLangData' => UserTeachLanguage::getUserTeachLangs($this->siteLangId, $teacher['user_id']),
-            'freeTrialEnabled' => $freeTrialEnabled,
-            'setMonthAndWeekNames' => true,
+            'freeTrialEnabled' => $freeTrialEnabled
         ]);
         if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
             $this->set('reviews', (new RatingReview($teacher['user_id']))->getReviews());
         }
         $this->_template->addJs([

@@ -78,16 +78,11 @@ class FlashcardsController extends DashboardController
             $flashCards[$key]['flashcard_addedon'] = MyDate::convert($flashCard['flashcard_addedon']);
         }
         $this->sets([
-            "cards"  => $flashCards,
+            "cards" => $flashCards,
             "postedData" => $post,
             "pageCount" => $srch->pages(),
             "recordCount" => $srch->recordCount()
         ]);
-        if (API_CALL) {
-            $myDate = new MyDate();
-            $myDate->setMonthAndWeekNames();
-            $this->set('myDate', $myDate);
-        }
         if ($post['view'] == Flashcard::VIEW_SHORT) {
             $this->_template->render(false, false, 'flashcards/shortsearch.php');
         } else {

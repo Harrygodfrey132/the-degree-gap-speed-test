@@ -189,7 +189,6 @@ class PaymentController extends MyAppController
         if (!API_CALL && $this->siteUserId > 0 && in_array($order['order_type'],
                         [Order::TYPE_LESSON, Order::TYPE_SUBSCR])) {
             $this->set('lessons', $this->getOrderLessons($orderId));
-            $this->set('setMonthAndWeekNames', true);
             $this->_template->addJs('js/moment.min.js');
             $this->_template->addJs('js/fullcalendar-luxon.min.js');
             $this->_template->addJs('js/fullcalendar.min.js');
