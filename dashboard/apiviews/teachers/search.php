@@ -18,6 +18,6 @@ foreach ($teachers as &$teacher) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_MY_TEACHERS'),
     'teachers' => array_values($teachers),
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

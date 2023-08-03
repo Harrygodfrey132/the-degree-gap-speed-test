@@ -15,8 +15,8 @@ $messages = [];
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('LBL_MESSAGE_LISTING'),
     'records' => array_values($records),
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / AppConstant::PAGESIZE),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / AppConstant::PAGESIZE)),
 ]);
 $messages['msg'] = Label::getLabel('LBL_MESSAGE_LISTING');
 MyUtility::dieJsonSuccess($messages);

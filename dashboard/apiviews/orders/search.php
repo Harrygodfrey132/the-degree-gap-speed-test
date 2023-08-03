@@ -23,6 +23,6 @@ foreach ($orders as &$order) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_ORDER_LISTING'),
     'orders' => $orders,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

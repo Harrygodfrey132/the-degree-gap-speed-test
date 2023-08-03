@@ -17,6 +17,6 @@ foreach ($favouritesData['Favourites'] as $favourite) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_FAVOURITE_LISTING'),
     'favourites' => $favourites,
-    'recordCount' => $favouritesData['pagingArr']['recordCount'],
-    'pageCount' => $favouritesData['pagingArr']['pageCount'],
+    'recordCount' => intval($favouritesData['pagingArr']['recordCount']),
+    'pageCount' => intval($favouritesData['pagingArr']['pageCount']),
 ]);

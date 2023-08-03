@@ -43,6 +43,6 @@ foreach ($allClasses as $class) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_CLASSES_LISTING'),
     'classes' => $classes,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

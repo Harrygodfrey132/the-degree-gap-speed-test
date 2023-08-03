@@ -16,6 +16,6 @@ foreach ($lessons as &$issue) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_ISSUE_REPORT_LISTING'),
     'issues' => $lessons,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

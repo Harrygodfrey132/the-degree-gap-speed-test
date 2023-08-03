@@ -22,6 +22,6 @@ foreach ($packages as &$package) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_PACKAGE_LISTING'),
     'packages' => $packages,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

@@ -13,6 +13,6 @@ foreach ($orders as $key => $order) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_GIFT_CARDS_LISTING'),
     'giftcards' => $orders,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

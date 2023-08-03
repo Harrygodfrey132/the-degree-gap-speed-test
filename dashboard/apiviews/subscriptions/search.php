@@ -22,6 +22,6 @@ foreach ($subscriptions as &$subscription) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_MY_SUBSCRIPTION'),
     'subscriptions' => array_values($subscriptions),
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);
