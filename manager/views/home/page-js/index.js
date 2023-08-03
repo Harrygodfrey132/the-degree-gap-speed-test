@@ -28,8 +28,8 @@ var trafficChart = null;
         }, { process: false });
     };
     getEventMeasurements = function (interval, intervalText) {
-        $('.analytics-event-measurements').html(fcom.getLoader());
-        $('.analytic-event-chart').html('');
+        $('.analytics-event-measurements').html('');
+        $('.analytic-event-chart').html(fcom.getLoader());
         chartEventData = null;
         if (eventChart) {
             eventChart.off();
@@ -39,28 +39,18 @@ var trafficChart = null;
         $('.eventDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsEvents'), { interval: interval }, function (response) {
             $('.analytics-event-measurements').html(response);
-
+            $('.analytic-event-chart').html('');
             if (chartEventData) {
-                eventChart = new Chartist.Pie('.analytic-event-chart', chartEventData, {
-                    donut: true,
-                    donutWidth: 40,
-                    donutSolid: true,
-                    startAngle: 280,
-                    labelInterpolationFnc: function(value,idx) {
-                        var sum = chartEventData.series.reduce((accumulator, currentValue) => {
-                            return parseInt(accumulator) + parseInt(currentValue)
-                          },0);
-                        return (parseInt(chartEventData.series[idx]) / sum * 100).toFixed(2) + '%';
-                      }
-                }, {
-                    
-                });
+                var dataTraficSrc = google.visualization.arrayToDataTable(chartEventData);
+                var optionsTraficSrc = { title: '', width: $('#analytic-event-chart').width(), height: 360, pieHole: 0.4, pieStartAngle: 100, legend: { position: 'bottom', textStyle: { fontSize: 12, alignment: 'center' } } };
+                var trafic = new google.visualization.PieChart(document.getElementById('analytic-event-chart'));
+                trafic.draw(dataTraficSrc, optionsTraficSrc);
             }
         }, { process: false });
     };
     getTrafficAcquitions = function (interval, intervalText) {
-        $('.analytics-traffic--acquitions').html(fcom.getLoader());
-        $('.analytic-traffic-chart').html('');
+        $('.analytics-traffic--acquitions').html('');
+        $('.analytic-traffic-chart').html(fcom.getLoader());
         chartTrafficData = null;
         if (trafficChart) {
             trafficChart.detach();
@@ -69,30 +59,21 @@ var trafficChart = null;
         $('.trafficDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsTrafficAcquitions'), { interval: interval }, function (response) {
             $('.analytics-traffic--acquitions').html(response);
+            $('.analytic-traffic-chart').html('');
             if (chartTrafficData) {
-                trafficChart = new Chartist.Pie('.analytic-traffic-chart', chartTrafficData, {
-                    donut: true,
-                    donutWidth: 40,
-                    donutSolid: true,
-                    startAngle: 280,
-                    labelInterpolationFnc: function(value,idx) {
-                        var sum = chartTrafficData.series.reduce((accumulator, currentValue) => {
-                            return parseInt(accumulator) + parseInt(currentValue)
-                          },0);
-                        return (parseInt(chartTrafficData.series[idx]) / sum * 100).toFixed(2) + '%';
-                      }
-                }, {
-                   
-                });
+                var dataTraficSrc = google.visualization.arrayToDataTable(chartTrafficData);
+                var optionsTraficSrc = { title: '', width: $('#analytic-traffic-chart').width(), height: 360, pieHole: 0.4, pieStartAngle: 100, legend: { position: 'bottom', textStyle: { fontSize: 12, alignment: 'center' } } };
+                var trafic = new google.visualization.PieChart(document.getElementById('analytic-traffic-chart'));
+                trafic.draw(dataTraficSrc, optionsTraficSrc);
             }
         }, { process: false });
     };
     getTopCourseCategories = function (interval, intervalText) {
         $('.topCourseCategories').html('<li>' + fcom.getLoader() + '</li>');
-        fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), {interval: interval}, function (response) {
+        fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), { interval: interval }, function (response) {
             $('.topCourseCategories').html(response);
             $('.crsCatgDurationType-js2').text(intervalText);
-        }, {process: false});
+        }, { process: false });
     };
     getStatisticsData = function () {
         $("#lessonEarning--js").html(fcom.getLoader());
@@ -134,7 +115,7 @@ $(document).ready(function () {
                 callChart('classEarning--js', Object.keys(chartData.classData), Object.values(chartData.classData), position);
             } else if (activeTab == 'tabs_3') {
                 callChart('courseEarning--js', Object.keys(chartData.courseData), Object.values(chartData.courseData), position);
-            }else if (activeTab == 'tabs_4') {
+            } else if (activeTab == 'tabs_4') {
                 callChart('userSignups--js', Object.keys(chartData.userData), Object.values(chartData.userData), position);
             }
         }

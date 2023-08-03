@@ -98,7 +98,7 @@
         }
 
         if (dialogClass != '' && !$("body ." + $.yocoachmodal.element + " .modal-dialog").hasClass(dialogClass)) {
-            $("body ." + $.yocoachmodal.element + " .modal-dialog").addClass(dialogClass);
+            $("body ." + $.yocoachmodal.element + " .modal-dialog").removeClass( "modal-dialog-vertical-sm  modal-dialog-vertical-md modal-dialog-vertical-lg" ).addClass(dialogClass);
         }
     }
 

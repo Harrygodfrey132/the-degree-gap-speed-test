@@ -44,7 +44,7 @@ foreach ($arrListing as $sn => $row) {
                 $action = new Action($row['coapre_id']);
                 $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['coapre_id'] . ')');
                 if (empty($row['course_deleted'])) {
-                    $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['user_id'] . '", "' . $row['coapre_course_id'] . '")', 'preview', 'javascript:void(0)');
+                    $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['user_id'] . '", "' . $row['coapre_course_id'] . '")', 'double-arrow-right', 'javascript:void(0)');
                 }
                 if ($canEdit && $row['coapre_status'] == Course::REQUEST_PENDING) {
                     $action->addOtherBtn(Label::getLabel('LBL_CHANGE_STATUS'), 'changeStatusForm("' . $row['coapre_id'] . '")', 'edit', 'javascript:void(0)');

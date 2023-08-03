@@ -4197,6 +4197,8 @@ SWITCH 1 - ROUND
       content: "";
       width: 16px;
       height: 16px;
+      flex: 0 0 16px;
+      max-width: 16px;
       border-radius: 50%;
       border: 3px solid;
       display: block;
@@ -4275,14 +4277,26 @@ SWITCH 1 - ROUND
     }
   }
 }
+.graph-data {
+  height: 100% !important;
+}
 .analytic-event-chart,
 .analytic-traffic-chart {
+  height: 100% !important;
+  flex: 1;
+  .ct-label {
+    color: #fff !important;
+    fill: #fff !important;
+  }
   svg {
     display: block;
     margin: 0 auto;
-    @include media-breakpoint-up(xl) {
-      width: 200px !important;
-      height: 200px !important;
-    }
+    // @include media-breakpoint-up(xl) {
+    //   width: 300px !important;
+    //   height: 300px !important;
+    // }
   }
+}
+.link-underline:not(:hover) {
+  text-decoration: underline;
 }

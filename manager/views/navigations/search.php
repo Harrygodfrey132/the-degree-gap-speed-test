@@ -49,7 +49,7 @@
                         if ($canEdit) {
                             $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'addFormNew(' . $row['nav_id'] . ')');
                         }
-                        $action->addOtherBtn(Label::getLabel('LBL_Pages'), 'javascript:void(0)', 'pages',MyUtility::makeUrl('Navigations', 'pages', [$row['nav_id']]));
+                        $action->addOtherBtn(Label::getLabel('LBL_Pages'), 'javascript:void(0)', 'list', MyUtility::makeUrl('Navigations', 'pages', [$row['nav_id']]));
                         $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                         break;
                     default:
