@@ -348,25 +348,38 @@ $(document).on("click", ".sidebarOpenerBtnJs", function () {
 
 /* Active Sidebar Link. */
 $(document).ready(function () {
-    var uri = window.location.pathname.replace(/^\/|\/$/g, "");
+    var excludeUrls = ['rating-reviews/index', 'preferences/index', 'reported-issues/escalated'];
+    var uri = window.location.pathname;
+    var isExclude = false;
+    excludeUrls.forEach((url) => {
+        console.log(url);
+        if (uri.includes(url)) {
+            isExclude = true;
+            return;
+        }
+    });
+    console.log(isExclude);
+    if (!isExclude) {
+        uri.replace(/^(\/(?:[^/]+\/){2}).*$/, '$1');
+    }
+    if (uri.charAt(0) == "/") uri = uri.substring(1);
+    if (uri.charAt(uri.length - 1) == "/") uri = uri.substring(0, uri.length - 1);
+    uri.replace(/^\/|\/$/g, "");
     $(".sidebarMenuJs .navLinkJs").each(function () {
         var attr = $(this).attr("href");
         var href = '';
         if (typeof attr !== 'undefined' && attr !== false) {
-            var href = attr.replace(/^\/|\/$/g, "");
+            href = attr.replace(/^\/|\/$/g, "");
         }
-        if (uri == href || (uri.includes('navigations') && href.includes('navigations'))) {
+        if (uri == href) {
             markNavActive($(this));
         }
     });
-
     $(".navLinkJs.active:not(.noCollapseJs)").closest('ul').addClass('show').siblings('.menuLinkJs').addClass('active').removeClass('collapsed');
-
     $('.tabs-nav-js li a').click(function () {
         $('.tabs-nav-js li a').removeClass('active');
         $(this).addClass('active');
     });
-
 });
 
 
