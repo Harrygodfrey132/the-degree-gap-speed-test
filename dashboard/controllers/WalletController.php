@@ -21,7 +21,6 @@ class WalletController extends DashboardController
 
     public function index()
     {
-        $this->set('setMonthAndWeekNames', true);
         $this->set('frm', $this->getSearchForm());
         $this->set('balance', User::getWalletBalance($this->siteUserId));
         $this->_template->render();
@@ -379,7 +378,6 @@ class WalletController extends DashboardController
 
     public function withdrawRequests()
     {
-        $this->set('setMonthAndWeekNames', true);
         $this->set('frm', $this->getSearchWithdrawRequestsForm());
         $this->set('canWithdraw', User::getWalletBalance($this->siteUserId) >= FatApp::getConfig("CONF_MIN_WITHDRAW_LIMIT"));
         $this->_template->render();

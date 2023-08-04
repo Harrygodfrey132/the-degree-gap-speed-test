@@ -3,8 +3,8 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $package = [
     'grpcls_title' => $package['grpcls_title'],
-    'grpcls_start_datetime' => $myDate->convertToLocal(date('D, d M, Y', $package['grpcls_starttime_unix'])),
-    'grpcls_start_time' => date('H:i', $package['grpcls_starttime_unix']),
+    'grpcls_start_datetime' => MyDate::showDate($package['grpcls_start_datetime']),
+    'grpcls_start_time' => MyDate::showTime($package['grpcls_start_datetime']),
     'teacher_full_name' => $package['teacher_full_name'],
     'teacher_country' => $package['teacher_country'],
     'ordpkg_status_text' => OrderPackage::getStatuses($package['ordpkg_status']),
@@ -15,8 +15,8 @@ $package = [
 foreach ($subclasses as &$class) {
     array_push($package['sub_classes'], [
         'grpcls_title' => $class['grpcls_title'],
-        'grpcls_startDate' => $myDate->convertToLocal(date('D, d Y', $class['grpcls_starttime_unix'])),
-        'grpcls_startTime' => date('H:i', $class['grpcls_starttime_unix']),
+        'grpcls_startDate' => MyDate::showDate($class['grpcls_start_datetime']),
+        'grpcls_startTime' => MyDate::showTime($class['grpcls_start_datetime']),
         'grpcls_duration' => str_replace(['{n}'], [$class['grpcls_duration']], Label::getLabel('LBL_({n}_MINS)')),
     ]);
 }

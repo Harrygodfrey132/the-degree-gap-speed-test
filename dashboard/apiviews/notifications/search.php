@@ -7,6 +7,6 @@ foreach ($notifications as &$notification) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_NOTIFICATION_LISTING'),
     'notifications' => $notifications,
-    'recordCount' => $recordCount,
-    'pageCount' => ceil($recordCount / $post['pagesize']),
+    'recordCount' => intval($recordCount),
+    'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
 ]);

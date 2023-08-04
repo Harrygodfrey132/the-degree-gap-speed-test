@@ -30,11 +30,9 @@
             var ALERT_CLOSE_TIME = '<?php echo FatApp::getConfig("CONF_AUTO_CLOSE_ALERT_TIME", FatUtility::VAR_INT, 0); ?>';
             var confWebRootUrl = '<?php echo CONF_WEBROOT_URL; ?>';
             var confFrontEndUrl = '<?php echo CONF_WEBROOT_FRONTEND; ?>';
-<?php if (isset($setMonthAndWeekNames) && $setMonthAndWeekNames) { ?>
-                var monthNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::getAllMonthName(false, $siteLangId))); ?>;
-                var weekDayNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::dayNames(false, $siteLangId))); ?>;
-                var meridiems = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::meridiems(false, $siteLangId))); ?>;
-<?php } ?>
+            var monthNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::getAllMonthName(false, $siteLangId))); ?>;
+            var weekDayNames = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::dayNames(false, $siteLangId))); ?>;
+            var meridiems = <?php echo json_encode(CommonHelper::htmlEntitiesDecode(MyDate::meridiems(false, $siteLangId))); ?>;
         </script>
         <?php echo $this->getJsCssIncludeHtml(!CONF_DEVELOPMENT_MODE); ?>
         <?php echo Common::setThemeColorStyle(true); ?>

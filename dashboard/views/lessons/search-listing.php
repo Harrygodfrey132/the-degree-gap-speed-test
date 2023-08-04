@@ -22,8 +22,8 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                         <?php if (!empty($lesson['ordles_starttime_unix']) || !empty($lesson['ordles_lesson_time_info'])) { ?>
                             <div class="card-landscape__head">
                                 <?php if (!empty($lesson['ordles_starttime_unix'])) { ?>
-                                    <time class="card-landscape__time"><?php echo date('H:i', $lesson['ordles_starttime_unix']) . ' - ' . date('H:i', $lesson['ordles_endtime_unix']); ?></time>
-                                    <date class="card-landscape__date"><?php echo $myDate->convertToLocal(date('l, M d, Y', $lesson['ordles_starttime_unix'])); ?></date>
+                                    <time class="card-landscape__time"><?php echo MyDate::showTime($lesson['ordles_lesson_starttime']) . ' - ' . MyDate::showTime($lesson['ordles_lesson_endtime']); ?></time>
+                                    <date class="card-landscape__date"><?php echo MyDate::showDate($lesson['ordles_lesson_starttime']); ?></date>
                                 <?php } ?>
                                 <?php if ($lesson['canScheduleLesson']) { ?>
                                     <a href="javascript:void(0);" onclick="scheduleForm('<?php echo $lesson['ordles_id']; ?>', '');" class="card-landscape__time"><?php echo Label::getLabel('LBL_SCHEDULE_NOW'); ?></a>

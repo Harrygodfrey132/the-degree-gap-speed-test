@@ -20,8 +20,8 @@ if (count($packages) == 0) {
             <div class="card-landscape">
                 <div class="card-landscape__colum card-landscape__colum--first">
                     <div class="card-landscape__head">
-                        <time class="card-landscape__time"><?php echo date('H:i', $package['grpcls_starttime_unix']); ?></time>
-                        <date class="card-landscape__date"><?php echo $myDate->convertToLocal(date('l, M d, Y', $package['grpcls_starttime_unix'])); ?></date>
+                        <time class="card-landscape__time"><?php echo MyDate::showTime($package['grpcls_start_datetime']); ?></time>
+                        <date class="card-landscape__date"><?php echo MyDate::showDate($package['grpcls_start_datetime']); ?></date>
                     </div>
                 </div>
                 <div class="card-landscape__colum card-landscape__colum--second">
