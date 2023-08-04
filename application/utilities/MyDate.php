@@ -28,11 +28,11 @@ class MyDate extends FatDate
     /**
      * Format Date to display
      *
-     * @param string $date
+     * @param mixed $date
      * @param bool $time
      * @return string
      */
-    public static function showDate(string $date = null, bool $time = false): string
+    public static function showDate($date = null, bool $time = false): string
     {
         static::setCalendarLabels();
         if (empty($date) || is_null($date) || (substr($date, 0, 10) === '0000-00-00')) {
@@ -50,10 +50,10 @@ class MyDate extends FatDate
     /**
      * Format Time to display
      *
-     * @param string $date
+     * @param mixed $date
      * @return string
      */
-    public static function showTime(string $date): string
+    public static function showTime($date = null): string
     {
         static::setCalendarLabels();
         if (empty($date) || is_null($date) || (substr($date, 0, 10) === '0000-00-00')) {
