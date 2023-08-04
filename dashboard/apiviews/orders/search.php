@@ -10,6 +10,10 @@ foreach ($orders as &$order) {
     ) {
         $order['payment_link'] = MyUtility::makeFullUrl('Payment', 'charge', [$order['order_id']], CONF_WEBROOT_FRONTEND);
     }
+    $order['view_order_id'] = $order['order_id'];
+    if (!empty($order['order_related_order_id'])) {
+        $order['view_order_id'] = $order['order_related_order_id'];
+    }
     $order['order_format_id'] = Order::formatOrderId($order['order_id']);
     $order['order_type_text'] = Order::getTypeArr($order['order_type']);
     $order['order_addedon'] = MyDate::showDate($order['order_addedon']);
