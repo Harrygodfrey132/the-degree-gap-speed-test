@@ -836,7 +836,7 @@ class OrderClass extends MyAppModel
             if (!$this->save()) {
                 return false;
             }
-            $comment = str_replace('{classid}', $class['ordcls_id'], Label::getLabel('LBL_PAYMENT_ON_CLASS_{classid}'));
+            $comment = str_replace('{classid}', $class['ordcls_id'], Label::getLabel('LBL_PAYMENT_ON_CANCELLED_CLASS_{classid}'));
             $txn = new Transaction($class['teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
             if (!$txn->credit($teacherAmount, $comment)) {
                 $this->error = $txn->getError();

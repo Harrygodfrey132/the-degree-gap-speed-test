@@ -261,7 +261,7 @@ class Cronjob
                 continue;
             }
             $userWalletBalance = User::getWalletBalance($value['learner_id']);
-            $totalAmount = $value['order_net_amount'] + $value['order_discount_value'];
+            $totalAmount = $value['order_total_amount'];
             if ($totalAmount > $userWalletBalance) {
                 $tabelRecord = new TableRecord(Subscription::DB_TBL);
                 $tabelRecord->assignValues(['ordsub_status' => Subscription::CANCELLED, 'ordsub_updated' => date('Y-m-d H:i:s')]);

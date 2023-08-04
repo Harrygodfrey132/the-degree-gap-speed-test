@@ -8,7 +8,7 @@ $btnReset = $frm->getField('btn_reset');
 $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
 $mailFrm->setFormTagAttribute('class', 'form');
 $mailFrm->setFormTagAttribute('onsubmit', 'sendMails(this); return(false);');
-$referralUrl = MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referal=' . $referCode;
+$referralUrl = MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referral=' . $referCode;
 $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL)], Label::getLabel('ASR_SHARE_TEXT'));
 ?>
 <!-- [ PAGE ========= -->
@@ -45,19 +45,20 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                     <div class="field-group">
                         <div class="field-group__head">
                             <h5><?php echo Label::getLabel('LBL_Share_The_Referral_Link'); ?></h5>
-                            <p><?php echo Label::getLabel('ASR_REFER_FRIEND_INVITE_INFO_TEXT'); ?></p>
+                            <p><?php $inviteInfoText = str_replace(['{website_name}'], [FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId)], Label::getLabel('ASR_REFER_FRIEND_INVITE_INFO_TEXT'));
+                                echo $inviteInfoText; ?></p>
                         </div>
                         <div class="field-group__body">
                             <div class="flex-elements">
                                 <div class="flex-elements__large">
                                     <div class="field-copy">
                                         <input id="referral_code" type="text" readonly value="<?php echo $referralUrl ?>">
-                                            <a onclick="copyCode();" href="javascript:void(0)" class="btn btn--equal btn--transparent color-primary is-hover">
-                                                <svg class="icon icon--copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                                    <path d="M7,6V3A1,1,0,0,1,8,2H20a1,1,0,0,1,1,1V17a1,1,0,0,1-1,1H17v3a1,1,0,0,1-1.007,1H4.007A1,1,0,0,1,3,21L3,7A1,1,0,0,1,4.01,6ZM5,8,5,20H15V8ZM9,6h8V16h2V4H9Z" />
-                                                </svg>
-                                                <span class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_COPY_URL'); ?></span>
-                                            </a>
+                                        <a onclick="copyCode();" href="javascript:void(0)" class="btn btn--equal btn--transparent color-primary is-hover">
+                                            <svg class="icon icon--copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                                <path d="M7,6V3A1,1,0,0,1,8,2H20a1,1,0,0,1,1,1V17a1,1,0,0,1-1,1H17v3a1,1,0,0,1-1.007,1H4.007A1,1,0,0,1,3,21L3,7A1,1,0,0,1,4.01,6ZM5,8,5,20H15V8ZM9,6h8V16h2V4H9Z" />
+                                            </svg>
+                                            <span class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_COPY_URL'); ?></span>
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="flex-elements__small">
@@ -99,7 +100,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                 <div class="page-view__head">
                     <div class="row align-items-center justify-content-between">
                         <div class="col-sm-6">
-                            <h3><?php echo Label::getLabel('LBL_TRACK_YOUR_REFERRALS'); ?></h3>
+                            <h3><?php echo Label::getLabel('LBL_TRACK_YOUR_REWARD_POINTS'); ?></h3>
                         </div>
                         <div class="col-sm-auto">
                             <div class="buttons-group d-flex align-items-center">

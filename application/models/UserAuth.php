@@ -28,7 +28,7 @@ class UserAuth extends FatModel
     public static function getReferal()
     {
         if (API_CALL) {
-            return $_REQUEST['referal'] ?? '';
+            return $_REQUEST['referral'] ?? '';
         }
         return $_SESSION[static::REFERAL_ELEMENT]['REFERAL'] ?? '';
     }

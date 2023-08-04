@@ -718,12 +718,12 @@ class ConfigurationsController extends AdminBaseController
                 $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_REGISTRATION:') . '</h3>');
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_REGISTER_REWARDS"), 'CONF_REFERRER_REGISTER_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
-                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERENT_REGISTER_REWARDS"), 'CONF_REFERENT_REGISTER_REWARDS');
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFEREE_REGISTER_REWARDS"), 'CONF_REFERENT_REGISTER_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
                 $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_FIRST_PURCHASE:') . '</h3>');
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_PURCHASE_REWARDS"), 'CONF_REFERRER_PURCHASE_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
-                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERENT_PURCHASE_REWARDS"), 'CONF_REFERENT_PURCHASE_REWARDS');
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_REFEREE_PURCHASE_REWARDS"), 'CONF_REFERENT_PURCHASE_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
                 break;
         }

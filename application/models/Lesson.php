@@ -1428,7 +1428,7 @@ class Lesson extends MyAppModel
             if (!$this->save()) {
                 return false;
             }
-            $comment = str_replace('{lessonid}', $lesson['ordles_id'], Label::getLabel('LBL_PAYMENT_ON_LESSON_{lessonid}'));
+            $comment = str_replace('{lessonid}', $lesson['ordles_id'], Label::getLabel('LBL_PAYMENT_ON_CANCELLED_LESSON_{lessonid}'));
             $txn = new Transaction($lesson['ordles_teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
             if (!$txn->credit($teacherAmount, $comment)) {
                 $this->error = $txn->getError();
