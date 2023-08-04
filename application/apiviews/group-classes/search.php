@@ -25,7 +25,7 @@ foreach ($classes as &$class) {
         'start_time' => MyDate::showTime($class['grpcls_start_datetime']),
         'grpcls_start_datetime' => $class['grpcls_start_datetime'],
         'user_photo' => User::getPhoto($class['grpcls_teacher_id']),
-        'bookBeforeTime' => $bookingBefore,
+        'bookBeforeTime' => intval($bookingBefore),
         'grpcls_already_booked' => $class['grpcls_already_booked'],
         'canBookClass' => $class['canBookClass'],
         'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingBefore . ' minute')),
