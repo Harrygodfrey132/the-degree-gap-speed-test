@@ -3,8 +3,9 @@
 
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
-    'testimonial_identifier' => Label::getLabel('LBL_Testimonial_Identifier'),
-    'testimonial_text' => Label::getLabel('LBL_Testimonial_Content'),
+    'testimonial_identifier' => Label::getLabel('LBL_Identifier'),
+    'testimonial_user_name' => Label::getLabel('LBL_Name'),
+    'testimonial_text' => Label::getLabel('LBL_Content'),
     'testimonial_active' => Label::getLabel('LBL_Status'),
 ];
 if ($canEdit) {

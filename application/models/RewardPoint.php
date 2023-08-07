@@ -36,6 +36,7 @@ class RewardPoint extends MyAppModel
      */
     public function registerRewards(): bool
     {
+
         if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
             return true;
         }
@@ -50,12 +51,27 @@ class RewardPoint extends MyAppModel
         if (!$this->credit($this->userId, static::TYPE_REGISTER, $rewards, $comment)) {
             return false;
         }
+        $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
+        $comment = Label::getLabel('LBL_REGISTRATION');
+        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+        if (!$notifi->sendNotification($vars)) {
+            return false;
+        }
         $user = User::getDetail($this->userId);
         $refById = FatUtility::int($user['user_referred_by']);
         $rewards = FatApp::getConfig('CONF_REFERRER_REGISTER_REWARDS');
         $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
-        return $this->credit($refById, static::TYPE_REGISTER, $rewards, $comment);
+        if (!$this->credit($refById, static::TYPE_REGISTER, $rewards, $comment)) {
+            return false;
+        }
+        $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
+        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+        if (!$notifi->sendNotification($vars)) {
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -75,16 +91,27 @@ class RewardPoint extends MyAppModel
             return true;
         }
         $rewards = FatApp::getConfig('CONF_REFERENT_PURCHASE_REWARDS');
-        $comment = Label::getLabel('LBL_FIRST_PURCHASE_REWARD_POINTS');
+        $comment = Label::getLabel('LBL_FIRST_PURCHASE');
         if (!$this->credit($this->userId, static::TYPE_PURCHASE, $rewards, $comment)) {
             return false;
         }
+        $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
+        $comment = Label::getLabel('LBL_FIRST_PURCHASE');
+        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+        $notifi->sendNotification($vars);
         $user = User::getDetail($this->userId);
         $refById = FatUtility::int($user['user_referred_by']);
         $rewards = FatApp::getConfig('CONF_REFERRER_PURCHASE_REWARDS');
         $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
-        return $this->credit($refById, static::TYPE_PURCHASE, $rewards, $comment);
+        if (!$this->credit($refById, static::TYPE_PURCHASE, $rewards, $comment)) {
+            return false;
+        }
+        $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
+        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+        $notifi->sendNotification($vars);
+        return true;
     }
 
     /**
@@ -99,7 +126,7 @@ class RewardPoint extends MyAppModel
         $comment = str_replace('{orderid}', Order::formatOrderId($orderId), $comment);
         return $this->debit($this->userId, static::TYPE_POINTS_USED, $points, $comment);
     }
-    
+
     /**
      * Refund Rewards
      * 
@@ -199,7 +226,7 @@ class RewardPoint extends MyAppModel
             return false;
         }
         $sql = 'UPDATE ' . UserSetting::DB_TBL . ' SET user_reward_points = '
-                . ' user_reward_points + ' . $rewards . ' WHERE user_id = ' . $userId;
+            . ' user_reward_points + ' . $rewards . ' WHERE user_id = ' . $userId;
         if (!FatApp::getDb()->query($sql)) {
             $this->error = FatApp::getDb()->getError();
             return false;
@@ -291,5 +318,4 @@ class RewardPoint extends MyAppModel
         $record->update(['smt' => 'user_id = ?', 'vals' => [$userId]]);
         return $code;
     }
-
 }

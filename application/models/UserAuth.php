@@ -35,8 +35,8 @@ class UserAuth extends FatModel
 
     public static function setReferal()
     {
-        if (!empty($_REQUEST['referal'] ?? "")) {
-            $_SESSION[static::REFERAL_ELEMENT]['REFERAL'] = $_REQUEST['referal'];
+        if (!empty($_REQUEST['referral'] ?? "")) {
+            $_SESSION[static::REFERAL_ELEMENT]['REFERAL'] = $_REQUEST['referral'];
         }
     }
 

@@ -360,11 +360,13 @@ class Order extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
-        $record = new RewardPoint($this->userId);
-        if (!$record->usedRewards($this->orderId, $this->rewardPoint)) {
-            $db->rollbackTransaction();
-            $this->error = $record->getError();
-            return false;
+        if ($this->rewardPoint) {
+            $record = new RewardPoint($this->userId);
+            if (!$record->usedRewards($this->orderId, $this->rewardPoint)) {
+                $db->rollbackTransaction();
+                $this->error = $record->getError();
+                return false;
+            }
         }
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
@@ -1284,8 +1286,11 @@ class Order extends MyAppModel
                 $whereArray = ['smt' => 'ordles_order_id = ?', 'vals' => [$order['order_id']]];
                 break;
             case Order::TYPE_SUBSCR:
-                if (!$db->updateFromArray(Lesson::DB_TBL, ['ordles_status' => Lesson::CANCELLED],
-                                ['smt' => 'ordles_order_id = ?', 'vals' => [$order['order_id']]])) {
+                if (!$db->updateFromArray(
+                    Lesson::DB_TBL,
+                    ['ordles_status' => Lesson::CANCELLED],
+                    ['smt' => 'ordles_order_id = ?', 'vals' => [$order['order_id']]]
+                )) {
                     $db->rollbackTransaction();
                     $this->error = $db->getError();
                     return false;
@@ -1300,8 +1305,11 @@ class Order extends MyAppModel
                 $whereArray = ['smt' => 'ordcls_order_id = ?', 'vals' => [$order['order_id']]];
                 break;
             case Order::TYPE_PACKGE:
-                if (!$db->updateFromArray(OrderClass::DB_TBL, ['ordcls_status' => OrderClass::CANCELLED],
-                                ['smt' => 'ordcls_order_id = ?', 'vals' => [$order['order_id']]])) {
+                if (!$db->updateFromArray(
+                    OrderClass::DB_TBL,
+                    ['ordcls_status' => OrderClass::CANCELLED],
+                    ['smt' => 'ordcls_order_id = ?', 'vals' => [$order['order_id']]]
+                )) {
                     $db->rollbackTransaction();
                     $this->error = $db->getError();
                     return false;
@@ -1321,8 +1329,11 @@ class Order extends MyAppModel
                 $srch->addCondition('ordcrs_order_id', '=', $order['order_id']);
                 $srch->addFld('crspro_id');
                 $progressData = FatApp::getDb()->fetch($srch->getResultSet());
-                if (!$db->updateFromArray(CourseProgress::DB_TBL, ['crspro_status' => CourseProgress::CANCELLED],
-                                ['smt' => 'crspro_id = ?', 'vals' => [$progressData['crspro_id']]])) {
+                if (!$db->updateFromArray(
+                    CourseProgress::DB_TBL,
+                    ['crspro_status' => CourseProgress::CANCELLED],
+                    ['smt' => 'crspro_id = ?', 'vals' => [$progressData['crspro_id']]]
+                )) {
                     $db->rollbackTransaction();
                     $this->error = $db->getError();
                     return false;
@@ -1372,5 +1383,4 @@ class Order extends MyAppModel
         $this->rewardPoint = $point;
         $this->rewardValue = $value;
     }
-
 }

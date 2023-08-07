@@ -56,14 +56,15 @@ $payins[0] = Label::getLabel('LBL_NA');
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</strong> <?php echo Order::formatOrderId($order["order_id"]); ?></td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_DATE'); ?>: </strong> <?php echo FatDate::format($order['order_addedon'], true); ?></td>
                             <td><strong><?php echo Label::getLabel('LBL_PAYMENT_STATUS'); ?>:</strong> <?php echo Order::getPaymentArr($order['order_payment_status']); ?></td>
-                        </tr>
-                        <tr>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_TOTAL_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_total_amount"]); ?> </td>
-                            <td><strong><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_net_amount"]); ?> </td>
-                            <td><strong><?php echo Label::getLabel('LBL_ORDER_DISCOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?> </td>
                         </tr>
                         <tr>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_DISCOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_discount_value"]); ?> </td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_REWARDS'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_reward_value"]); ?> </td>
+                            <td><strong><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>: </strong> <?php echo MyUtility::formatMoney($order["order_net_amount"]); ?> </td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PAID'); ?>: </strong><?php echo MyUtility::formatMoney($totalPaidAmount); ?></td>
+                        </tr>
+                        <tr>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PENDING'); ?>: </strong><?php echo MyUtility::formatMoney($pendingAmount); ?></td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_STATUS'); ?>: </strong><?php echo Order::getStatusArr($order["order_status"]); ?></td>
                         </tr>
