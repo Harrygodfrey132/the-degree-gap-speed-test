@@ -77,7 +77,6 @@ class AdminPrivilege
     const SECTION_COURSE_LANGUAGES = 70;
     const SECTION_MOBILE_APPS = 71;
     const SECTION_APP_LABELS = 72;
-    const SECTION_CSV_EXPORTS = 73;
     const SECTION_DISCUSSION_FORUM = 74;
     const SECTION_ADMIN_EARNINGS = 75;
     const SECTION_PAGE_LANG_DATA = 76;
@@ -195,7 +194,6 @@ class AdminPrivilege
             static::SECTION_DISCUSSION_FORUM => Label::getLabel('LBL_Discussion_Forum', $langId),
             static::SECTION_MOBILE_APPS => Label::getLabel('MSG_MOBILE_APPS', $langId),
             static::SECTION_APP_LABELS => Label::getLabel('LBL_APP_LABELS', $langId),
-            static::SECTION_CSV_EXPORTS => Label::getLabel('MSG_CSV_EXPORTS', $langId),
             static::SECTION_ADMIN_EARNINGS => Label::getLabel('MSG_ADMIN_EARNINGS', $langId),
             static::SECTION_PAGE_LANG_DATA => Label::getLabel('MSG_PAGE_LANG_DATA', $langId),
         ];
