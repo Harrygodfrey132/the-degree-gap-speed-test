@@ -64,7 +64,7 @@ class ReferController extends DashboardController
             '{user_first_name}' => $user['user_first_name'],
             '{user_last_name}' => $user['user_last_name'],
             '{user_full_name}' => $user['user_first_name'] . ' ' . $user['user_last_name'],
-            '{referral_url}' => MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referal=' . $referCode,
+            '{referral_url}' => MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referral=' . $referCode,
         ];
         foreach ($emails as $email) {
             $mail = new FatMailer($this->siteLangId, 'referral_invitation_mail');

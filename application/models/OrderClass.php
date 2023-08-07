@@ -825,7 +825,7 @@ class OrderClass extends MyAppModel
      */
     private function paidToTeacher(array $class, float $percentage): bool
     {
-        $price = $class['ordcls_amount'] - $class['ordcls_discount'] - $class['ordcls_reward_discount'];
+        $price = $class['ordcls_amount'];
         $remainingAmount = FatUtility::float(($percentage / 100) * $price);
         $earnings = FatUtility::float(($class['ordcls_commission'] / 100) * $remainingAmount);
         $teacherAmount = FatUtility::float($remainingAmount - $earnings);
@@ -836,7 +836,7 @@ class OrderClass extends MyAppModel
             if (!$this->save()) {
                 return false;
             }
-            $comment = str_replace('{classid}', $class['ordcls_id'], Label::getLabel('LBL_PAYMENT_ON_CLASS_{classid}'));
+            $comment = str_replace('{classid}', $class['ordcls_id'], Label::getLabel('LBL_PAYMENT_ON_CANCELLED_CLASS_{classid}'));
             $txn = new Transaction($class['teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
             if (!$txn->credit($teacherAmount, $comment)) {
                 $this->error = $txn->getError();

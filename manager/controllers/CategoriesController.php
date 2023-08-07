@@ -304,7 +304,6 @@ class CategoriesController extends AdminBaseController
         $fld = $frm->addHiddenField('', 'cate_type', Category::TYPE_COURSE);
         $fld = $frm->addTextBox(Label::getLabel('LBL_IDENTIFIER'), 'cate_identifier');
         $fld->requirements()->setRequired();
-        $fld->requirements()->setIntPositive();
         $parentCategories = Category::getCategoriesByParentId($this->siteLangId, 0, Category::TYPE_COURSE, false, false);
         if ($catgId > 0) {
             unset($parentCategories[$catgId]);

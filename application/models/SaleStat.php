@@ -226,7 +226,8 @@ class SaleStat extends FatModel
         $srch->addMultipleFields([
             'DATE(orders.order_addedon) AS slstat_date',
             'SUM(orders.order_net_amount) AS slstat_crs_sales',
-            'SUM(order_discount_value) AS slstat_crs_discount'
+            'SUM(order_discount_value) AS slstat_crs_discount',
+            'SUM(order_reward_value) AS slstat_crs_credit_discount'
         ]);
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_COURSE]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
@@ -239,6 +240,7 @@ class SaleStat extends FatModel
             $data[$row['slstat_date']]['slstat_date'] = $row['slstat_date'];
             $data[$row['slstat_date']]['slstat_crs_sales'] = $row['slstat_crs_sales'] ?? 0;
             $data[$row['slstat_date']]['slstat_crs_discount'] = $row['slstat_crs_discount'] ?? 0;
+            $data[$row['slstat_date']]['slstat_crs_credit_discount'] = $row['slstat_crs_credit_discount'] ?? 0;
         }
         return $data;
     }

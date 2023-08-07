@@ -12,6 +12,7 @@ class ExportTestimonials extends Export
     public function getFields(): array
     {
         $this->headers = [
+            'testimonial_identifier' => Label::getLabel('LBL_Name'),
             'testimonial_user_name' => Label::getLabel('LBL_Name'),
             'testimonial_text' => Label::getLabel('LBL_Content'),
             'testimonial_active' => Label::getLabel('LBL_Status'),
