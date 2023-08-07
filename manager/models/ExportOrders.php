@@ -58,28 +58,4 @@ class ExportOrders extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'order_type':
-                    $filters[$key] = Order::getTypeArr($value);
-                    break;
-                case 'order_payment_status':
-                    $filters[$key] = Order::getPaymentArr($value);
-                    break;
-                case 'order_status':
-                    $filters[$key] = Order::getStatusArr($value);
-                    break;
-                case 'date_from':
-                case 'date_to':
-                    $filters[$key] = MyDate::formatDate($value);
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

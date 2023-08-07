@@ -63,25 +63,4 @@ class ExportLessons extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'order_payment_status':
-                    $filters[$key] = Order::getPaymentArr($value);
-                    break;
-                case 'ordles_status':
-                    $filters[$key] = Lesson::getStatuses($value);
-                    break;
-                case 'order_addedon_from':
-                case 'order_addedon_to':
-                    $filters[$key] = MyDate::formatDate($value, 'Y-m-d');
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

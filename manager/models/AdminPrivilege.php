@@ -1645,17 +1645,6 @@ class AdminPrivilege
     }
 
     /**
-     * Can View Exports
-     *
-     * @param bool $returnResult
-     * @return type
-     */
-    public function canViewExportHistory(bool $returnResult = false)
-    {
-        return $this->checkPermission(static::SECTION_CSV_EXPORTS, static::PRIVILEGE_READ, $returnResult);
-    }
-
-    /**
      * Can View Admin Earnings Report
      *
      * @param bool $returnResult

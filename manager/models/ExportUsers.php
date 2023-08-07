@@ -44,30 +44,11 @@ class ExportUsers extends Export
                 'user_created' => MyDate::formatDate($row['user_created']),
                 'user_active' => AppConstant::getYesNoArr(FatUtility::int($row['user_active'])),
                 'user_featured' => AppConstant::getYesNoArr(FatUtility::int($row['user_featured'])),
-                'user_verified' => $row['user_verified']?Label::getLabel('LBL_YES'):Label::getLabel('LBL_NO'),
+                'user_verified' => $row['user_verified'] ? Label::getLabel('LBL_YES') : Label::getLabel('LBL_NO'),
             ]);
             $count++;
         }
         return $count;
-    }
-
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'type':
-                    $filters[$key] = User::getUserTypes($value);
-                    break;
-                case 'user_active':
-                case 'user_verified':
-                    $value = intval($value == null ? 0 : $value);
-                    $filters[$key] = AppConstant::getYesNoArr($value);
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
     }
 
 }

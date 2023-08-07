@@ -20,7 +20,7 @@ class ExportWithdrawRequests extends Export
             'account_details' => Label::getLabel('LBL_ACCOUNT_DETAILS'),
             'withdrawal_request_date' => Label::getLabel('LBL_DATE'),
             'withdrawal_status' => Label::getLabel('LBL_STATUS'),
-            'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),     
+            'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),
         ];
         return [
             'user_first_name', 'user_last_name', 'user_email', 'withdrawal_id',
@@ -46,15 +46,15 @@ class ExportWithdrawRequests extends Export
             switch ($row["pmethod_code"]) {
                 case BankPayout::KEY:
                     $txt .= $labelBankName . ': ' . $row["withdrawal_bank"];
-                    $txt .=  $labelAcName . ': ' . $row["withdrawal_account_holder_name"];
-                    $txt .=  $labelAcNumber . ': ' . $row["withdrawal_account_number"];
-                    $txt .=  $labelIfsc . ': ' . $row["withdrawal_ifc_swift_code"];
+                    $txt .= $labelAcName . ': ' . $row["withdrawal_account_holder_name"];
+                    $txt .= $labelAcNumber . ': ' . $row["withdrawal_account_number"];
+                    $txt .= $labelIfsc . ': ' . $row["withdrawal_ifc_swift_code"];
                     if (!empty($row["withdrawal_bank_address"])) {
-                        $txt .=  $labelBankAddress . ': ' . nl2br($row["withdrawal_bank_address"]);
+                        $txt .= $labelBankAddress . ': ' . nl2br($row["withdrawal_bank_address"]);
                     }
                     break;
                 case PaypalPayout::KEY:
-                    $txt .=  $labelPaypalEmail . ': ' . $row["withdrawal_paypal_email_id"];
+                    $txt .= $labelPaypalEmail . ': ' . $row["withdrawal_paypal_email_id"];
                     break;
             }
             fputcsv($fh, [
@@ -73,25 +73,4 @@ class ExportWithdrawRequests extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'status':
-                    $filters[$key] = WithdrawRequest::getStatuses($value);
-                    break;
-                case 'minprice':
-                case 'maxprice':
-                    $filters[$key] = MyUtility::formatMoney($value);
-                    break;
-                case 'date_from':
-                case 'date_to':
-                    $filters[$key] = MyDate::formatDate($value, 'Y-m-d');
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
 }

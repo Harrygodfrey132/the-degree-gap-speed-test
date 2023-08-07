@@ -264,6 +264,4 @@ abstract class Export extends MyAppModel
     abstract public function getFields(): array;
 
     abstract public function writeData($fh, $rs): int;
-
-    abstract public static function formatFilter(array $filters): array;
 }

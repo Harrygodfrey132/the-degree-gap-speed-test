@@ -39,14 +39,4 @@ class ExportCountries extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

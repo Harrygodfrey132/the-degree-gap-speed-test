@@ -46,22 +46,4 @@ class ExportRatingReviews extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'ratrev_status':
-                    $filters[$key] = RatingReview::getStatues($value);
-                    break;
-                case 'date_from':
-                case 'date_to':
-                    $filters[$key] = MyDate::formatDate($value);
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

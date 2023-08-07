@@ -37,19 +37,4 @@ class ExportUrlRewriting extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        $langs = Language::getAllNames();
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'seourl_lang_id':
-                    $filters[$key] = $langs[$value] ?? 'NA';
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

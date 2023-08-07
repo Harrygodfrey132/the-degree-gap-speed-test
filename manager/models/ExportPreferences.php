@@ -29,9 +29,4 @@ class ExportPreferences extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        return [];
-    }
-
 }

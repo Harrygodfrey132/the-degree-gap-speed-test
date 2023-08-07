@@ -42,19 +42,4 @@ class ExportForumReportedQuestions extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        $langs = Language::getAllNames();
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'status':
-                    $filters[$key] = ForumQuestion::getReportStatusArray($value);
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

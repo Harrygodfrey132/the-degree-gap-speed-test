@@ -16,7 +16,7 @@ class ExportBlogComments extends Export
             'bpcomment_author_email' => Label::getLabel('LBL_Author_Email'),
             'bpcomment_content' => Label::getLabel('LBL_Comment'),
             'bpcomment_approved' => Label::getLabel('LBL_Status'),
-            'post_title' => Label::getLabel('LBL_Post_Title'),  
+            'post_title' => Label::getLabel('LBL_Post_Title'),
             'bpcomment_added_on' => Label::getLabel('LBL_Posted_On'),
         ];
         return [
@@ -41,20 +41,6 @@ class ExportBlogComments extends Export
             $count++;
         }
         return $count;
-    }
-
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'bpcomment_approved':
-                    $filters[$key] = BlogPost::getCommentStatuses($value);
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
     }
 
 }

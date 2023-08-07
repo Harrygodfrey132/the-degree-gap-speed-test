@@ -40,23 +40,4 @@ class ExportLessonLanguages extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        $tlangs = TeachLanguage::getAllLangs(MyUtility::getSiteLangId());
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'ordles_tlang_id':
-                    $filters[$key] = $tlangs[$value] ?? 'NA';
-                    break;
-                case 'order_addedon_from':
-                case 'order_addedon_to':
-                    $filters[$key] = MyDate::formatDate($value, 'Y-m-d');
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

@@ -25,7 +25,7 @@ class ExportMetaTags extends Export
         $titleField = $this->getTitleField($this->filters['metaType']);
         return [
             $titleField, 'meta_title', 'meta_keywords', 'meta_description',
-            'meta_other_meta_tags', 'meta_og_title', 'meta_og_url', 'meta_og_description','meta_identifier'
+            'meta_other_meta_tags', 'meta_og_title', 'meta_og_url', 'meta_og_description', 'meta_identifier'
         ];
     }
 
@@ -38,24 +38,6 @@ class ExportMetaTags extends Export
             $count++;
         }
         return $count;
-    }
-
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'hasTagsAssociated':
-                    $filters[$key] = AppConstant::getYesNoArr($value);
-                    break;
-                case 'metaType':
-                    $filters[$key] = MetaTag::getTypes($value);
-                    break;
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
     }
 
     private function getTitleField(int $type)

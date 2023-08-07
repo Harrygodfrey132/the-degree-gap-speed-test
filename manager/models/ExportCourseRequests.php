@@ -40,11 +40,6 @@ class ExportCourseRequests extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        return [];
-    }
-
     public static function getCategories()
     {
         $srch = new SearchBased(Category::DB_TBL, 'cate');

@@ -47,25 +47,4 @@ class ExportGiftcards extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'order_payment_status':
-                    $filters[$key] = Order::getPaymentArr($value);
-                    break;
-                case 'giftcard_status':
-                    $filters[$key] = Giftcard::getStatuses($value);
-                    break;
-                case 'date_from':
-                case 'date_to':
-                    $filters[$key] = MyDate::formatDate($value, 'Y-m-d');
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

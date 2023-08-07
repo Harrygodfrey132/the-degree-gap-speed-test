@@ -39,26 +39,4 @@ class ExportForum extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        $langs = Language::getAllNames();
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'fque_status':
-                    $filters[$key] = ForumQuestion::getQuestionStatusArray($value);
-                    break;
-                case 'lang_id':
-                    $filters[$key] = $langs[$value] ?? 'NA';
-                    break;
-                case 'date_from':
-                case 'date_till':
-                    $filters[$key] = MyDate::formatDate($value, 'Y-m-d');
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

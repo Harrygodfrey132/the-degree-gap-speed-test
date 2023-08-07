@@ -48,22 +48,4 @@ class ExportPackageClasses extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'grpcls_status':
-                    $filters[$key] = GroupClass::getStatuses($value);
-                    break;
-                case 'grpcls_start_datetime':
-                case 'grpcls_end_datetime':
-                    $filters[$key] = MyDate::formatDate($value);
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }

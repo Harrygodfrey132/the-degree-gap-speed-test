@@ -47,22 +47,4 @@ class ExportReportedIssues extends Export
         return $count;
     }
 
-    public static function formatFilter(array $filters): array
-    {
-        unset($filters['learner_id'], $filters['teacher_id']);
-        $row = [];
-        foreach ($filters as $key => $value) {
-            switch ($key) {
-                case 'repiss_status':
-                    $filters[$key] = Issue::getStatusArr($value, 'Y-m-d');
-                    break;
-                case 'repiss_record_type':
-                    $filters[$key] = AppConstant::getClassTypes($value, 'Y-m-d');
-            }
-            $label = ucwords(str_replace("_", " ", $key));
-            array_push($row, $label . ': ' . $filters[$key]);
-        }
-        return $row;
-    }
-
 }
