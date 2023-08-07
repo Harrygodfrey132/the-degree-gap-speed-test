@@ -155,6 +155,7 @@ class OrderSearch extends YocoachSearch
             'orders.order_currency_value' => 'order_currency_value',
             'orders.order_payment_status' => 'order_payment_status',
             'orders.order_total_amount' => 'order_total_amount',
+            'order_related_order_id' => 'order_related_order_id',
             'orders.order_addedon' => 'order_addedon',
             'ordcrs.ordcrs_amount' => 'ordcrs_amount',
             'learner.user_email' => 'learner_email',

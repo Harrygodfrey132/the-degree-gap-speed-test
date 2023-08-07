@@ -131,7 +131,7 @@ MyUtility::dieJsonSuccess([
     'walletPayId' => $walletPayId,
     'availableCoupons' => array_values($availableCoupons),
     'isCouponApplied' => !empty($appliedCoupon) ? 1 : 0,
-    'orderType' => $orderType,
+    'orderType' => intval($orderType),
     'netAmount' => $cartNetAmount,
     'addAndPay' => FatUtility::int($addAndPay),
     'addAndPayText' => str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')),
