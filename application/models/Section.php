@@ -228,6 +228,7 @@ class Section extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
+
         /* update duration */
         $this->assignValues($row);
         if (!$this->save()) {

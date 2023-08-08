@@ -206,47 +206,31 @@ class CoursesController extends DashboardController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         /* validate course id */
-        if (!$course = Course::getAttributesById($courseId, ['course_id', 'course_preview_video'])) {
+        if (!$course = Course::getAttributesById($courseId, ['course_id', 'course_preview_video', 'course_video_ready'])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
+        /* get form and fill */
+        $frm = $this->getMediaForm();
+        $frm->fill($course);
 
         /* get course image required dimensions */
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
         $image = $file->getFile($courseId);
         $dimensions = $file->getImageSizes(Afile::SIZE_LARGE);
-        /* get form and fill */
-        $frm = $this->getMediaForm($image['file_id'] ?? 0);
-        $frm->fill($course);
+        $video = new Video();
+
         $this->sets([
             'frm' => $frm,
             'courseId' => $courseId,
+            'videoUrl' => $video->getUrl($course['course_preview_video']),
+            'videoReady' => $course['course_video_ready'],
             'extensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
             'dimensions' => $dimensions,
             'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
-            'image' => $image,
+            'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
+            'image' => $image
         ]);
         $this->_template->render(false, false);
-    }
-
-    /**
-     * Setup course preview video
-     *
-     * @return json
-     */
-    public function setupPreviewVideo()
-    {
-        $file = new Afile(Afile::TYPE_COURSE_IMAGE);
-        $image = $file->getFile(FatApp::getPostedData('course_id'));
-        $frm = $this->getMediaForm($image['file_id'] ?? 0);
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
-            FatUtility::dieJsonError(current($frm->getValidationErrors()));
-        }
-        $course = new Course($post['course_id'], $this->siteUserId, $this->siteUserType, $this->siteLangId);
-        $course->setFldValue('course_preview_video', $post['course_preview_video']);
-        if (!$course->save()) {
-            FatUtility::dieJsonError($course->getError());
-        }
-        FatUtility::dieJsonSuccess(Label::getLabel('LBL_SETUP_SUCCESSFUL'));
     }
 
     /**
@@ -259,8 +243,7 @@ class CoursesController extends DashboardController
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
         $image = $file->getFile(FatApp::getPostedData('course_id'));
         $frm = $this->getMediaForm($image['file_id'] ?? 0);
-        $frm->getField('course_preview_video')->requirements()->setRequired(false);
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData() + $_FILES)) {
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $course = new Course($post['course_id'], $this->siteUserId, $this->siteUserType, $this->siteLangId);
@@ -273,6 +256,42 @@ class CoursesController extends DashboardController
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
         if (!$file->saveFile($_FILES['course_image'], $post['course_id'], true)) {
             FatUtility::dieJsonError($file->getError());
+        }
+        FatUtility::dieJsonSuccess(Label::getLabel('MSG_FILE_UPLOADED_SUCCESSFULLY'));
+    }
+
+    /**
+     * Setup course preview video
+     *
+     * @return json
+     */
+    public function setupVideo()
+    {
+        $courseId = FatApp::getPostedData('course_id', FatUtility::VAR_INT, 0);
+        if ($courseId < 1) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_ID'));
+        }
+
+        $course = new Course($courseId, $this->siteUserId, $this->siteUserType, $this->siteLangId);
+        if (!$course->canEditCourse()) {
+            FatUtility::dieJsonError($course->getError());
+        }
+        $video = new Video();
+        if (!$video->upload($_FILES['course_preview_video'])) {
+            FatUtility::dieJsonSuccess($video->getError());
+        }
+
+        /* remove previous video if exists */
+        $videoId = Course::getAttributesById($courseId, 'course_preview_video');
+        if (!empty($videoId)) {
+            if (!$video->remove($videoId)) {
+                FatUtility::dieJsonError($video->getError());
+            }
+        }
+
+        $course->setFldValue('course_preview_video', $video->getVideoId());
+        if (!$course->save()) {
+            FatUtility::dieJsonError($course->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('MSG_FILE_UPLOADED_SUCCESSFULLY'));
     }
@@ -296,6 +315,11 @@ class CoursesController extends DashboardController
             }
             FatUtility::dieJsonSuccess(Label::getLabel('MSG_IMAGE_REMOVED_SUCCESSFULLY'));
         } else {
+            $videoId = Course::getAttributesById($courseId, 'course_preview_video');
+            $video = new Video();
+            if (!$video->remove($videoId)) {
+                FatUtility::dieJsonError($video->getError());
+            }
             $course->setFldValue('course_preview_video', '');
             if (!$course->save()) {
                 FatUtility::dieJsonError($course->getError());
@@ -462,7 +486,9 @@ class CoursesController extends DashboardController
             if ($price > $maxPrice) {
                 $label = Label::getLabel('LBL_COURSE_PRICE_CANNOT_BE_GREATER_THAN_{max-price}_{currency}');
                 $label = str_replace(
-                        ['{currency}', '{max-price}'], [MyUtility::getSystemCurrency()['currency_code'], $maxPrice], $label
+                    ['{currency}', '{max-price}'],
+                    [MyUtility::getSystemCurrency()['currency_code'], $maxPrice],
+                    $label
                 );
                 FatUtility::dieJsonError($label);
             }
@@ -793,14 +819,8 @@ class CoursesController extends DashboardController
     private function getMediaForm($fileId = 0): Form
     {
         $frm = new Form('frmCourses');
-        $fld = $frm->addFileUpload(Label::getLabel('LBl_COURSE_IMAGE'), 'course_image');
-        if ($fileId == 0) {
-            $fld->requirements()->setRequired();
-        }
-        $fld = $frm->addTextBox(Label::getLabel('LBl_YOUTUBE_URL'), 'course_preview_video');
-        $fld->requirements()->setRequired();
-        $fld->requirements()->setRegularExpressionToValidate(AppConstant::INTRODUCTION_VIDEO_LINK_REGEX);
-        $fld->requirements()->setCustomErrorMessage(Label::getLabel('MSG_PLEASE_ENTER_VALID_VIDEO_LINK'));
+        $frm->addFileUpload(Label::getLabel('LBl_COURSE_IMAGE'), 'course_image');
+        $frm->addFileUpload(Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'), 'course_preview_video');
         $frm->addHiddenField('', 'course_id')->requirements()->setInt();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_&_NEXT'));
         return $frm;
@@ -841,12 +861,12 @@ class CoursesController extends DashboardController
         $fld = $frm->addRadioButtons(Label::getLabel('LBL_TYPE'), 'course_type', Course::getTypes());
         $fld->requirements()->setRequired();
         $frm->addSelectBox(
-                Label::getLabel('LBL_CURRENCY'),
-                'course_currency_id',
-                Currency::getCurrencyNameWithCode($this->siteLangId),
-                '',
-                [],
-                Label::getLabel('LBL_SELECT')
+            Label::getLabel('LBL_CURRENCY'),
+            'course_currency_id',
+            Currency::getCurrencyNameWithCode($this->siteLangId),
+            '',
+            [],
+            Label::getLabel('LBL_SELECT')
         );
         $frm->addTextBox(Label::getLabel('LBL_PRICE'), 'course_price')->requirements()->setFloat();
         $frm->addHiddenField('', 'course_id')->requirements()->setInt();

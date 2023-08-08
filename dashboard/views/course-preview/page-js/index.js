@@ -1,23 +1,34 @@
 var tutor = false;
 var notes = false;
-$(function () {
-    getLecture = function (next = 1, lectureCompleted = 0) {
-        
+var vdoPlayer = true;
+$(function() {
+    getLecture = function(next = 1, lectureCompleted = 0) {
         fcom.updateWithAjax(fcom.makeUrl('CoursePreview', 'getLecture', [next]), {
             'course_id': courseId,
             'lecture_id': currentLectureId,
-        }, function (res) {
+        }, function(res) {
             if (lectureCompleted == 1) {
-                var sectionId = $('.lecturesListJs input[type="checkbox"][value="' + currentLectureId +'"]').data('section');
+                var sectionId = $('.lecturesListJs input[type="checkbox"][value="' + currentLectureId + '"]').data('section');
                 markComplete(sectionId, currentLectureId);
             }
             loadLecture(res.lecture_id);
-           
+
         });
     };
-    loadLecture = function (lectureId) {
+
+
+
+    removeEvent = function(player) {
+        player.video.removeEventListener("ended", endedHandler);
+    }
+
+    addedEvent = function(player) {
+        player.video.addEventListener("ended", endedHandler);
+    }
+
+    loadLecture = function(lectureId) {
         if (lectureId > 0) {
-            fcom.ajax(fcom.makeUrl('CoursePreview', 'getLectureData', [courseId, lectureId]), '', function (res) {
+            fcom.ajax(fcom.makeUrl('CoursePreview', 'getLectureData', [courseId, lectureId]), '', function(res) {
                 $('.lectureDetailJs').html(res);
                 getVideo(lectureId);
                 if ($('.lecturesListJs input[type="checkbox"][value="' + lectureId + '"]').is(':checked') == true) {
@@ -39,33 +50,55 @@ $(function () {
         $('.tabs-scrollable-js li').removeClass('is-active');
         $('.crsDetailTabJs').parent().addClass('is-active');
     };
-    getVideo = function (lectureId) {
-        fcom.ajax(fcom.makeUrl('CoursePreview', 'getVideo', [courseId, lectureId]), '', function (res) {
-            $('.videoContentJs').html(res);
+    getVideo = function(lectureId) {
+        fcom.updateWithAjax(fcom.makeUrl('CoursePreview', 'getVideo', [courseId, lectureId]), '', function(res) {      
+            $('iframe[data-id="vdocipher"]').attr('src', '');
+            $('.directions-next.getNextJs').hide();
+            $('.directions-prev.getPrevJs').hide();
+            if (res.videoUrl) {
+                $('.videoContentJs div.course-video').show();
+                $('iframe[data-id="vdocipher"]').attr('src', res.videoUrl);
+                if (res.nextLecture) {
+                    $('.directions-next.getNextJs .directionTitleJs').html(res.nextLecture);
+                    $('.directions-next.getNextJs').show();
+                }
+                if (res.previousLecture) {
+                   $('.directions-prev.getPrevJs .directionTitleJs').html(res.previousLecture);
+                   $('.directions-prev.getPrevJs').show();
+                }
+            } else {
+                $('.videoContentJs div.course-video').hide();
+            }
         });
     };
-    $('body').on('click', '.getNextJs', function () {
+
+
+
+
+
+
+    $('body').on('click', '.getNextJs', function() {
         if ($(this).attr('last-record') == 1) {
             return;
         }
         getLecture();
     });
-    $('body').on('click', '.getPrevJs', function () {
+    $('body').on('click', '.getPrevJs', function() {
         if ($(this).attr('last-record') == 1) {
             return;
         }
         getLecture(0);
     });
-    $('.lecturesListJs input[type="checkbox"]').change(function () {
+    $('.lecturesListJs input[type="checkbox"]').change(function() {
         setCompleteCount($(this).data('section'), $(this));
         if ($(this).is(':checked')) {
             $('#btnComplete' + $(this).val()).addClass('btn--disabled');
-        } else{
+        } else {
             $('#btnComplete' + $(this).val()).removeClass('btn--disabled');
         }
         setProgress();
     });
-    setCompleteCount = function (sectionId, obj) {
+    setCompleteCount = function(sectionId, obj) {
         $('.completedLecture' + sectionId).text($(obj).parents('.lecturesListJs').find('input[type="checkbox"]:checked').length);
 
         var totalLectures = parseInt($('.sidebarJs').find('input[type = "checkbox"]').length);
@@ -75,22 +108,22 @@ $(function () {
         lbl = lbl.replace("{percent}", percent.toFixed(2));
         $('.progressPercent').html(lbl);
     };
-    markComplete = function (sectionId, lectureId) {
-        var obj = $('.lecturesListJs input[type="checkbox"][value="' + lectureId +'"]');
+    markComplete = function(sectionId, lectureId) {
+        var obj = $('.lecturesListJs input[type="checkbox"][value="' + lectureId + '"]');
         $(obj).prop('checked', true);
         setCompleteCount(sectionId, obj);
         $('#btnComplete' + lectureId).addClass('btn--disabled');
         setProgress();
     };
-    setProgress = function () {
+    setProgress = function() {
         var totalLectures = parseInt($('.sidebarJs').find('input[type="checkbox"]').length);
         var completedLectures = parseInt($('.sidebarJs').find('input[type="checkbox"]:checked').length);
         var percent = (completedLectures * 100) / totalLectures;
         $('#progressBarJs').prop('style', "--percent:" + percent.toFixed(2));
     };
-    getTutorInfo = function () {
+    getTutorInfo = function() {
         if (tutor == false) {
-            fcom.ajax(fcom.makeUrl('CoursePreview', 'getTeacherDetail'), { 'course_id': courseId }, function (res) {
+            fcom.ajax(fcom.makeUrl('CoursePreview', 'getTeacherDetail'), { 'course_id': courseId }, function(res) {
                 $('.tutorInfoJs').html(res);
                 tutor = true;
             });
@@ -99,8 +132,8 @@ $(function () {
         $('.sidebarJs').css({ 'display': '' });
         $('.tutorInfoJs, .tabsPanelJs').show();
     };
-    getReviews = function () {
-        fcom.ajax(fcom.makeUrl('CoursePreview', 'getReviews'), { 'course_id': courseId }, function (res) {
+    getReviews = function() {
+        fcom.ajax(fcom.makeUrl('CoursePreview', 'getReviews'), { 'course_id': courseId }, function(res) {
             $('.lectureDetailJs, .notesJs, .reviewsJs, .tutorInfoJs').hide();
             $('.sidebarJs').css({ 'display': '' });
             $('.reviewsJs').html(res).show();
@@ -108,21 +141,21 @@ $(function () {
             searchReviews();
         });
     };
-    searchReviews = function () {
+    searchReviews = function() {
         var data = fcom.frmData(document.reviewFrm);
-        fcom.ajax(fcom.makeUrl('CoursePreview', 'searchReviews'), data, function (res) {
+        fcom.ajax(fcom.makeUrl('CoursePreview', 'searchReviews'), data, function(res) {
             $('.reviewSrchListJs').remove();
             $('.reviewsListJs').after(res);
         });
     };
-    goToReviewsSearchPage = function (page) {
+    goToReviewsSearchPage = function(page) {
         var frm = document.reviewFrm;
         $(frm.pageno).val(page);
         searchReviews(frm);
     };
-    getNotes = function () {
+    getNotes = function() {
         if (notes == false) {
-            fcom.ajax(fcom.makeUrl('LectureNotes', 'index'), { 'course_id': courseId, 'is_preview' : 1 }, function (res) {
+            fcom.ajax(fcom.makeUrl('LectureNotes', 'index'), { 'course_id': courseId, 'is_preview': 1 }, function(res) {
                 $('.notesJs').html(res);
                 notesSearch(document.frmNotesSearch);
                 notes = true;
@@ -132,24 +165,24 @@ $(function () {
         $('.sidebarJs').css({ 'display': '' });
         $('.notesJs, .tabsPanelJs').show();
     };
-    notesSearch = function (frm) {
+    notesSearch = function(frm) {
         var data = fcom.frmData(frm);
         data += '&is_preview=1';
-        fcom.ajax(fcom.makeUrl('LectureNotes', 'search'), data, function (res) {
+        fcom.ajax(fcom.makeUrl('LectureNotes', 'search'), data, function(res) {
             $('.notesListingJs').html(res);
         });
     };
-    clearNotesSearch = function () {
+    clearNotesSearch = function() {
         document.frmNotesSearch.reset();
         $('.notesHeadJs .form-search__action--reset').hide();
         notesSearch(document.frmNotesSearch);
     };
-    goToNotesSearchPage = function (page) {
+    goToNotesSearchPage = function(page) {
         var frm = document.frmNotesPaging;
         $(frm.page).val(page);
         notesSearch(frm);
     };
-    $('body').on('input', '#notesKeywordJs', function () {
+    $('body').on('input', '#notesKeywordJs', function() {
         var val = $(this).val();
         if (val != '') {
             $('.notesHeadJs .form-search__action--reset').show();

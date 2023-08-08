@@ -68,7 +68,7 @@ class CoursePreviewController extends DashboardController
     {
         $courseId = FatApp::getPostedData('course_id', FAtUtility::VAR_INT, 0);
         $lectureId = FatApp::getPostedData('lecture_id', FAtUtility::VAR_INT, 0);
-        
+
         /* get next lecture */
         $lectureId = $this->getNextPrevLecture($courseId, $lectureId, $next);
         FatUtility::dieJsonSuccess(['lecture_id' => $lectureId]);
@@ -160,15 +160,16 @@ class CoursePreviewController extends DashboardController
         $srch->addSearchListingFields();
         $srch->addCondition('lecture.lecture_id', 'IN', $lectureIds);
         $lectures = $srch->fetchAndFormat();
-        $this->sets([
-            'lecture' => isset($lectures[$lectureId]) ? $lectures[$lectureId] : [],
-            'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture] : [],
-            'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture] : [],
-        ]);
+
         /* get lecture video */
         $resource = new Lecture($lectureId);
-        $this->set('video', $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL));
-        $this->_template->render(false, false);
+        $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
+        $videoUrl = !empty($video) ? (new Video())->getUrl($video['lecsrc_link'], true): '';
+        FatUtility::dieJsonSuccess([
+            'videoUrl' => $videoUrl ?? '',
+            'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture]['lecture_order'].'. '. $lectures[$prevLecture]['lecture_title']: '',
+            'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture]['lecture_order'].'. '. $lectures[$nextLecture]['lecture_title'] : '',
+        ]);
     }
 
     /**
@@ -268,7 +269,7 @@ class CoursePreviewController extends DashboardController
         ]);
         $this->_template->render(false, false);
     }
-    
+
     /**
      * Get reviews list
      */

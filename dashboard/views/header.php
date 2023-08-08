@@ -4,7 +4,7 @@ $stickyDemoHeader = MyUtility::isDemoUrl() ? 'sticky-demo-header' : '';
 ?>
 <!doctype html>
 <html lang="en" dir="<?php echo $siteLanguage['language_direction']; ?>" class="<?php echo $stickyDemoHeader; ?>">
-    <head>
+<head>
         <!-- Basic Page Needs ======================== -->
         <meta charset="utf-8">
         <?php echo $this->writeMetaTags(); ?>
@@ -26,8 +26,7 @@ $stickyDemoHeader = MyUtility::isDemoUrl() ? 'sticky-demo-header' : '';
         $mainDashboardClass = (($controllerName == 'Teacher' || $controllerName == 'Learner') && $actionName == "index") ? "main-dashboard" : '';
         ?>
         <script type="text/javascript">
-            const LEARNER = <?php echo User::LEARNER; ?>;
-            const TEACHER = <?php echo User::TEACHER; ?>;
+
             var langLbl = <?php echo json_encode(CommonHelper::htmlEntitiesDecode($jsVariables)) ?>;
             var layoutDirection = '<?php echo MyUtility::getLayoutDirection(); ?>';
             var SslUsed = '<?php echo $sslUsed; ?>';
@@ -35,6 +34,8 @@ $stickyDemoHeader = MyUtility::isDemoUrl() ? 'sticky-demo-header' : '';
             var timeZoneOffset = '<?php echo MyDate::getOffset(MyUtility::getSiteTimezone()); ?>';
             var cookieConsent = <?php echo json_encode($cookieConsent); ?>;
             var userType = <?php echo FatUtility::int($siteUserType); ?>;
+            const LEARNER = <?php echo User::LEARNER; ?>;
+            const TEACHER = <?php echo User::TEACHER; ?>;
             var ALERT_CLOSE_TIME = '<?php echo FatApp::getConfig("CONF_AUTO_CLOSE_ALERT_TIME", FatUtility::VAR_INT, 0); ?>';
             var confWebRootUrl = '<?php echo CONF_WEBROOT_URL; ?>';
             var confFrontEndUrl = '<?php echo CONF_WEBROOT_FRONTEND; ?>';
@@ -59,34 +60,31 @@ $stickyDemoHeader = MyUtility::isDemoUrl() ? 'sticky-demo-header' : '';
         <?php echo Common::setThemeColorStyle(true); ?>
         <script>
             $(document).ready(function () {
-<?php if ($siteUserId > 0) { ?>
-                    setTimeout(getBadgeCount(), 1000);
-<?php }
-if (!empty($messageData['msgs'][0] ?? '')) {
-    ?>
-                    fcom.success('<?php echo $messageData['msgs'][0]; ?>');
-<?php }
-if (!empty($messageData['dialog'][0] ?? '')) {
-    ?>
-                    fcom.warning('<?php echo $messageData['dialog'][0]; ?>');
-<?php }
-if (!empty($messageData['errs'][0] ?? '')) {
-    ?>
-                    fcom.error('<?php echo $messageData['errs'][0]; ?>');
-    <?php } ?>
-            });
-        </script>
-    </head>
-        <?php $isPreviewOn = MyUtility::isDemoUrl() ? 'is-preview-on' : ''; ?>
-    <body class="dashboard-<?php echo (($siteUserType == User::TEACHER) ? 'teacher' : 'learner') . ' ' . strtolower($controllerName) . ' ' . strtolower($actionName) . ' ' . $mainDashboardClass . ' ' . $isPreviewOn; ?>">
-        <?php
-        if (MyUtility::isDemoUrl()) {
-            include(CONF_INSTALLATION_PATH . 'public/demo-header.php');
-        }
-        if (isset($_SESSION['preview_theme'])) {
-            $this->includeTemplate('header/preview.php', array(), false);
-        }
-        ?>
+            <?php if ($siteUserId > 0) { ?>
+                setTimeout(getBadgeCount(), 1000);
+            <?php }
+            if (!empty($messageData['msgs'][0] ?? '')) { ?>
+                fcom.success('<?php echo $messageData['msgs'][0]; ?>');
+            <?php }
+            if (!empty($messageData['dialog'][0] ?? '')) { ?>
+                fcom.warning('<?php echo $messageData['dialog'][0]; ?>');
+            <?php }
+            if (!empty($messageData['errs'][0] ?? '')) { ?>
+		    fcom.error('<?php echo $messageData['errs'][0]; ?>');
+	    <?php } ?>
+	    });
+	</script>
+</head>
+<?php $isPreviewOn = MyUtility::isDemoUrl() ? 'is-preview-on' : ''; ?>
+<body class="dashboard-<?php echo (($siteUserType == User::TEACHER) ? 'teacher' : 'learner') . ' ' . strtolower($controllerName) . ' ' . strtolower($actionName) . ' ' . $mainDashboardClass . ' ' . $isPreviewOn; ?>">
+<?php
+	if (MyUtility::isDemoUrl()) {
+	    include(CONF_INSTALLATION_PATH . 'public/demo-header.php');
+	}
+	if (isset($_SESSION['preview_theme'])) {
+	    $this->includeTemplate('header/preview.php', array(), false);
+	}
+?>
         <div class="site">
             <!-- [ SIDE BAR ========= -->
             <aside class="sidebar">

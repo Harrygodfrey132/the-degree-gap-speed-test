@@ -1,39 +1,17 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+
 <?php
 if ($lecture) {
-    if (!empty($video['lecsrc_link'])) { ?>
+    if (!empty($videoUrl)) { ?>
         <div class="course-video ratio ratio--2by1 ">
-            <div id="YTPlayerJs"></div>
-            <?php
-            $videoId = YouTube::getVideoId($video['lecsrc_link']);
-            ?>
+            <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
             <script>
-                var player;
-
-                function onYouTubePlayerAPIReady() {
-                    player = new YT.Player('YTPlayerJs', {
-                        width: '100%',
-                        height: '100%',
-                        videoId: "<?php echo $videoId ?>",
-                        events: {
-                            onReady: onPlayerReady,
-                            onStateChange: onPlayerStateChange
-                        }
-                    });
-                }
-
-                function onPlayerReady(event) {
-                    event.target.playVideo();
-                }
-
-                function onPlayerStateChange(event) {
-                    if (event.data === 0) {
-                        getLecture(1);
-                    }
-                }
-                $(document).ready(function() {
-                    onYouTubePlayerAPIReady();
-                });
+                const iframe = document.querySelector("iframe");
+                const player = VdoPlayer.getInstance(iframe);
+                const endedHandler = () => {
+                    getLecture(1, 1);
+                };
+                player.video.addEventListener("ended", endedHandler);
             </script>
         </div>
         <div class="directions">
@@ -54,7 +32,7 @@ if ($lecture) {
                 </a>
             <?php } ?>
         </div>
-        <?php
+    <?php
     }
     ?>
     <script>
