@@ -1191,11 +1191,6 @@ class Lesson extends MyAppModel
             }
             $txn->sendEmail();
         }
-        $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
-        if (!$txn->logEarningTxn($earnings)) {
-            $this->error = $txn->getError();
-            return false;
-        }
         if ($refund > 0) {
             $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
             $notifi = new Notification($lesson['order_user_id'], Notification::TYPE_WALLET_CREDIT);
@@ -1436,6 +1431,8 @@ class Lesson extends MyAppModel
             }
             $txn->sendEmail();
         }
+        $refundAmt  = Lesson::getAttributesById($lesson['ordles_id'], 'ordles_refund');
+        $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $refundAmt + $teacherAmount + $lesson['ordles_reward_discount']);
         $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
         if (!$txn->logEarningTxn($earnings)) {
             $this->error = $txn->getError();

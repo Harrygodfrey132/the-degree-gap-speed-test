@@ -192,6 +192,8 @@ ALTER TABLE `tbl_pages_language_data`
   MODIFY `plang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES
 (1, 'page-lang-data', 1, 'Page lang data', 'Page lang data', 'Page lang data', 'Page lang data', '', 'Page lang data');
+
+
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_API_KEY', '', '0');
 INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_API_KEY_MESSAGE', 'VdoCipher Api key for uploading videos on third party.');
 
@@ -209,3 +211,6 @@ INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `la
 INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER', 'VdoCipher');
 UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Api Key' WHERE `label_key` = 'LBL_VIDEO_CIPHER_API_KEY';
 UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Live' WHERE `label_key` = 'LBL_Video_Cipher_Live';
+
+
+UPDATE `tbl_language_labels` SET `label_caption` = 'Earnings On {RECORDTYPE} Id : {RECORDID}.' WHERE `label_key` = 'LBL_EARNINGS_ON_{RECORDTYPE}_ID_:_{RECORDID}';

@@ -73,7 +73,7 @@ class ForumController extends AccountController
         $srch->setPageNumber($page);
         $srch->addMultipleFields(ForumQuestionCommentSearch::getListingFields());
         $srch->addOrder('fquecom_id', 'DESC');
-        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $records = $srch->fetchAndFormat();
         $rectObj = new ForumReaction($this->siteUserId, 0, ForumReaction::REACT_TYPE_COMMENT);
         $loggedUserReactions = $rectObj->getLoggedUserReactions((array) $queId);
         $this->sets([

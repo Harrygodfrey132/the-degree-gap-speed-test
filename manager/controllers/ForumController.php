@@ -70,7 +70,7 @@ class ForumController extends AdminBaseController
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
         }
-        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $records = $srch->fetchAndFormat();
         $languages = Language::getAllNames();
         $this->sets([
             "arrListing" => $records,
@@ -98,7 +98,7 @@ class ForumController extends AdminBaseController
         ]);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
-        $records = FatApp::getDb()->fetch($srch->getResultSet());
+        $records = current($srch->fetchAndFormat());
         $que = new ForumQuestion($quesId, 0);
         $queTags = $que->getTags(0, true);
         $this->set('queTags', $queTags);
@@ -129,7 +129,7 @@ class ForumController extends AdminBaseController
             'user_first_name', 'user_last_name'
         ]);
         $srch->addOrder('fquecom_id', 'DESC');
-        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $records = $srch->fetchAndFormat();
         $this->set("records", $records);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());

@@ -50,7 +50,7 @@ foreach ($orders as $row) {
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'ordles_net_amount':
-                $netAmount = $row['ordles_amount'] - $row['ordles_discount'];
+                $netAmount = $row['ordles_amount'] - $row['ordles_discount'] - $row['ordles_reward_discount'];
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($netAmount), true);
                 break;
             case 'order_payment_status':

@@ -64,6 +64,7 @@ class ExportWithdrawRequests extends Export
                 'withdrawal_transaction_fee' => MyUtility::formatMoney($row['withdrawal_transaction_fee']),
                 'account_details' => $txt,
                 'withdrawal_amount' => MyUtility::formatMoney($row['withdrawal_amount']),
+                'account_details' => $txt,
                 'withdrawal_request_date' => MyDate::formatDate($row['withdrawal_request_date']),
                 'withdrawal_status' => WithdrawRequest::getStatuses($row['withdrawal_status']),
                 'withdrawal_comments' => $row['withdrawal_comments'],

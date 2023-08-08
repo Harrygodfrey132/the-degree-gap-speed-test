@@ -78,5 +78,18 @@ class ForumQuestionCommentSearch extends SearchBase
         return $result['total_comments'];
     }
 
+    public function fetchAndFormat()
+    {
+        $records = FatApp::getDb()->fetchAll($this->getResultSet());
+        if (count($records) == 0) {
+            return [];
+        }
+
+        foreach ($records as $key => $record) {
+            $record['fquecom_added_on'] = MyDate::formatDate($record['fquecom_added_on']);
+            $records[$key] = $record;
+        }
+        return $records;
+    }
 
 }
