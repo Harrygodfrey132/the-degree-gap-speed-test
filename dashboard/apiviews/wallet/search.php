@@ -5,7 +5,7 @@ foreach ($txns as &$txn) {
     $txn['usrtxn_transaction_id'] = Transaction::formatTxnId($txn['usrtxn_id']);
     $txn['usrtxn_datetime'] = MyDate::showDate($txn['usrtxn_datetime'], true);
     $txn['usrtxn_type'] = Transaction::getTypes($txn['usrtxn_type']);
-    $txn['usrtxn_amount'] = $txn['usrtxn_amount'];
+    $txn['usrtxn_amount'] = floatval($txn['usrtxn_amount']);
     $txn['usrtxn_comment'] = strval($txn['usrtxn_comment'] . ' ');
     $txn['usrtxn_format_amount'] = MyUtility::formatMoney($txn['usrtxn_amount']);
 }
