@@ -520,6 +520,7 @@ class TeachersController extends MyAppController
             'startTime' => $startdate,
             'endTime' => $enddate,
             'duration' => $duration,
+            'timezone' => User::getAttributesById($userId, 'user_timezone'),
             'calendarDays' => $calendarDays,
             'bookingBefore' => $user['user_book_before'] ?? 0,
             'scheduledData' => $this->getSchedules($userId, $startdate, $enddate),

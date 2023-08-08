@@ -1,21 +1,24 @@
 <?php
 
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-// $minutes = ceil(date('i', strtotime(date('Y-m-d H:i:s'))) / 15) * 15;
-// $currentDateTime = strtotime(MyDate::formatDate(date('Y-m-d H:' . $minutes . ':s')));
-$currentDateTime = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
-$bookingBefore = 2;
+
+/* rounding off the minutes to 00, 15, 30, 45 */
+$minutes = date('i', ceil(time() / (15 * 60)) * (15 * 60));
+$currentDateTime = strtotime(MyDate::formatDate(date('Y-m-d H:' . $minutes . ':00')));
+
+/* get slots starting date according to book before setting */
 $bookingBeforeDate = strtotime('+ ' . $bookingBefore . ' Hours', $currentDateTime);
 
+/* default slots difference */
+$slotsDuration = 15;
 
+/* converting scheduled dates to strtotime to avoid multiple time conversion in loops */
 foreach ($scheduledData as $key => $scheduled) {
     $scheduledData[$key]['start'] = strtotime($scheduled['start']);
     $scheduledData[$key]['end'] = strtotime($scheduled['end']);
 }
-echo 'Book Before:' . date('Y-m-d H:i:s', $bookingBeforeDate);
-$availability = [];
+$slots = [];
 foreach ($userAvailability as $avail) {
-    $slots = [];
     $startDateTime = $slotStartDate = strtotime($avail['start']);
     $endDateTime = strtotime($avail['end']);
     if ($bookingBeforeDate  < $endDateTime) {
@@ -23,118 +26,65 @@ foreach ($userAvailability as $avail) {
             $startDateTime = $bookingBeforeDate;
         }
         while ($startDateTime <= $endDateTime) {
-            /* prepare start and end date */
             $end = strtotime('+ ' . $duration . ' minutes', $startDateTime);
-
-            /* remove already booked slots */
+            
+            /* check if slot is already booked */
             $isScheduled = false;
             foreach ($scheduledData as $scheduled) {
-                if (($startDateTime >= $scheduled['start'] && $startDateTime <= $scheduled['end']) || ($end >= $scheduled['start'] && $end <= $scheduled['end'])) {
+                if (($startDateTime >= $scheduled['start'] && $startDateTime < $scheduled['end']) || ($end > $scheduled['start'] && $end <= $scheduled['end'])) {
                     $isScheduled = true;
                     break;
                 }
             }
+            /* skip if already booked */
             if ($isScheduled) {
-                $startDateTime = $end;
+                /* set next slot start date */
+                $startDateTime = strtotime('+ ' . $slotsDuration . ' minutes', $startDateTime);
                 continue;
             }
+            
+            /* skip if slot end time is greater than the availbility end time. For eg, slot is of 30 mins but left 15 mins till end time */
+            if ($end > $endDateTime) {
+                /* set next slot start date */
+                $startDateTime = strtotime('+ ' . $slotsDuration . ' minutes', $startDateTime);
+                break;
+            }
+            
+            /* Convert slots to user timezone */
+            $formattedStart = MyDate::formatDate(date('Y-m-d H:i:s', $startDateTime), 'Y-m-d H:i:s', $timezone);
+            $formattedEnd = MyDate::formatDate(date('Y-m-d H:i:s', $end), 'Y-m-d H:i:s', $timezone);
 
+            /* skip if the slots are of next day */
+            if ((strtotime($formattedStart) < strtotime($startTime) || strtotime($formattedStart) > strtotime($endTime)) || strtotime($formattedEnd) < strtotime($startTime) || strtotime($formattedEnd) > strtotime('+ 1 minutes', strtotime($endTime))) {
+                /* set next slot start date */
+                $startDateTime = strtotime('+ ' . $slotsDuration . ' minutes', $startDateTime);
+                break;
+            }
+            
             /* add to slots array */
             $slots[] = [
-                'start' => date('Y-m-d H:i:s', $startDateTime),
-                'end' => date('Y-m-d H:i:s', $end),
+                'start' => MyDate::showDate($formattedStart, true),
+                'end' => MyDate::showDate($formattedEnd, true),
             ];
             /* set next slot start date */
-            $startDateTime = $end;
+            $startDateTime = strtotime('+ ' . $slotsDuration . ' minutes', $startDateTime);
         }
     }
-    $availability[] = [
-        'date' => date('Y-m-d', $slotStartDate),
-        'slots' => $slots
-    ];
 }
 
-/**
- * Create all the date array from start date to end date
- */
-// while (strtotime($endTime) > $startDateTime) {
-//     $slots[date('Y-m-d', $startDateTime)] = [
-//         'date' => date('Y-m-d', $startDateTime),
-//         'slots' => []
-//     ];
-//     $startDateTime = strtotime('+1 day', $startDateTime);
-// }
-// $counter = 0;
-// foreach ($userAvailability as $availability) {
-//     $startUnix = strtotime($availability['start']);
-//     $endUnix = strtotime($availability['end']);
-//     echo $bookingBeforeDate. ' > ' . $startUnix;
-//     echo '<br>';
-//     if ($bookingBeforeDate > $startUnix) {
-//         $startUnix = $bookingBeforeDate;
-//     }
-//     if ($endUnix > strtotime($endTime)) {
-//         $endUnix = strtotime($endTime);
-//     }
-//     $minutes = date('i', $startUnix);
-//     if (!array_key_exists($minutes, $slotsStartArray)) {
-//         foreach ($slotsStartArray as $slot) {
-//             if ($counter == 0) {
-//                 if(date('Y-m-d', $startUnix) != date('Y-m-d')){
-//                     $startUnix = $startUnix;
-//                 } else {
-//                     $startUnix = strtotime('+ ' . ($slot - $minutes) . ' minutes', $startUnix);
-//                 }
-//                 $startUnix = strtotime(date('Y-m-d H:i:00', $startUnix));
-//                 break;
-//             }
-//         }
-//         $counter++;
-//     }
-    
-//     $slotStartTime = $startUnix;
-//     while ($endUnix > $slotStartTime) {
-//         $slotEndTime = strtotime('+ ' . $duration . ' minutes', $slotStartTime);
-//         if ($slotEndTime > $endUnix) {
-//             $slotStartTime = $slotEndTime;
-//             continue;
-//         }
-//         $isScheduled = false;
-//         foreach ($scheduledData as $scheduled) {
-//             if (strtotime($scheduled['start']) < $slotEndTime && strtotime($scheduled['end']) > $slotStartTime) {
-//                 $slotStartTime = max(strtotime($scheduled['end']), $slotEndTime);
-//                 $isScheduled = true;
-//                 break;
-//             }
-//         }
-//         if ($isScheduled) {
-//             continue;
-//         }
-//         if ($slotStartTime < strtotime($startTime) || $slotStartTime > strtotime($endTime)) {
-//             $slotStartTime = strtotime('+ 15 minutes', $slotStartTime);
-//             continue;
-//         }
-//         if (!array_key_exists(date('Y-m-d', $slotStartTime), $slots)) {
-//             $slots[date('Y-m-d', $slotStartTime)] = [
-//                 'date' => date('Y-m-d', $slotStartTime),
-//                 'slots' => []
-//             ];
-//         }
-//         $slots[date('Y-m-d', $slotStartTime)]['slots'][] = [
-//             'start' => date('Y-m-d H:i:s', $slotStartTime),
-//             'end' => date('Y-m-d H:i:s', $slotEndTime)
-//         ];
-//         $slotStartTime = strtotime('+ 15 minutes', $slotStartTime);
-//     }
-// }
-
-// $availability = [];
-// foreach ($slots as $key => $value) {
-//     if (!empty($value['slots'])) {
-//         array_push($availability, $value);
-//     }
-// }
+$availability = [];
+foreach ($slots as $k => $slot) {
+    $key = date('Y-m-d', strtotime($slot['start']));
+    $availability[$key]['date'] = $key;
+    $availability[$key]['slots'][] =  $slot;
+}
+if (empty($availability)) {
+    $availability[] = [
+        'date' => MyDate::formatDate($startTime, 'Y-m-d', $timezone),
+        'slots' => []
+    ];
+}
 $data['calendarDays'] = $calendarDays;
-$data['availability'] = $availability;
+$data['availability'] = array_values($availability);
 $data['msg'] = Label::getLabel('API_TEACHER_AVAILABILITY');
 MyUtility::dieJsonSuccess($data);
