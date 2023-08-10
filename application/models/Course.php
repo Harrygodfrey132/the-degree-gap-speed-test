@@ -111,10 +111,7 @@ class Course extends MyAppModel
     public function canEditCourse()
     {
         if ($this->getMainTableRecordId() > 0) {
-            $course = static::getAttributesById(
-                $this->getMainTableRecordId(),
-                ['course_status', 'course_active', 'course_user_id']
-            );
+            $course = static::getAttributesById($this->getMainTableRecordId(), ['course_status', 'course_active', 'course_user_id']);
             if (!$course) {
                 $this->error = Label::getLabel('LBL_COURSE_NOT_FOUND');
                 return false;
@@ -686,7 +683,8 @@ class Course extends MyAppModel
             'IF(cate.cate_deleted IS NULL AND cate.cate_status = ' . AppConstant::ACTIVE . ', 1, 0) course_cate',
             'IF(course.course_subcate_id > 0 AND (subcate.cate_deleted IS NOT NULL OR subcate.cate_status = ' . AppConstant::INACTIVE . '), 0, 1) course_subcate',
             'IF(clang.clang_deleted IS NULL AND clang.clang_active = ' . AppConstant::ACTIVE . ', 1, 0) course_clang',
-            "IF(course_preview_video != '', 1, 0) course_preview_video"
+            "IF(course_video_ready = '1', 1, 0) course_preview_video",
+
         ]);
         $srch->addCondition('course.course_id', '=', $courseId);
         $srch->setPageSize(1);
@@ -695,6 +693,22 @@ class Course extends MyAppModel
         if ($courseData) {
             $criteria = array_merge($criteria, $courseData);
         }
+
+
+        /* check lecture resource with video link */
+        $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $srch->addCondition('lecsrc_course_id', '=', $courseId);
+        $srch->addCondition('lecsrc_type', '=', Lecture::TYPE_RESOURCE_EXTERNAL_URL);
+        $srch->addCondition('lecsrc_duration', '=', 0);
+        $srch->addDirectCondition('lecsrc_deleted IS NULL');
+        $lectureResource = FatApp::getDb()->fetch($srch->getResultSet());
+        if (($courseData && $courseData['course_sections'] > 0) && ($lectureResource && $lectureResource['lecsrc_duration'] == 0)) {
+
+            $criteria['course_lectures'] = 0;
+        }
+        /*  check lecture resource with video link*/
 
         /* check sections without lectures */
         $srch = new SearchBase(Section::DB_TBL);

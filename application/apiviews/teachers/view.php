@@ -71,7 +71,7 @@ foreach ($userLangData as $tlang) {
 $durationLabel = Label::getLabel('LBL_({n}_MINS)');
 $seatsLabel = Label::getLabel('LBL_{n}_SEATS');
 $classesLabel = Label::getLabel('LBL_{n}_CLASSES');
-$bookingGap = FatApp::getConfig('CONF_CLASS_BOOKING_GAP');
+$bookingGap = intval(FatApp::getConfig('CONF_CLASS_BOOKING_GAP'));
 foreach ($classes as &$class) {
     $class = [
         'grpcls_id' => $class['grpcls_id'],
@@ -92,7 +92,7 @@ foreach ($classes as &$class) {
         'start_time' => MyDate::showTime($class['grpcls_start_datetime']),
         'grpcls_start_datetime' => $class['grpcls_start_datetime'],
         'user_photo' => User::getPhoto($class['grpcls_teacher_id']),
-        'bookBeforeTime' => FatApp::getConfig('CONF_CLASS_BOOKING_GAP'),
+        'bookBeforeTime' => $bookingGap,
         'grpcls_already_booked' => $class['grpcls_already_booked'],
         'canBookClass' => $class['canBookClass'],
         'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingGap . ' minute')),

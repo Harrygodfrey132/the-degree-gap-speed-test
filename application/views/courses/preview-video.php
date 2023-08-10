@@ -5,18 +5,7 @@
     </div>
     <div class="facebox-panel__body padding-0">
         <div class="preview-video ratio ratio--16by9">
-            <div id="YTPlayerJs"></div>
+            <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
         </div>
     </div>
 </div>
-<?php $videoId = YouTube::getVideoId($course['course_preview_video']); ?>
-<script>
-    $(document).ready(function() {
-        new YT.Player('YTPlayerJs', {
-            width: '100%',
-            height: '100%',
-            videoId: "<?php echo $videoId ?>",
-            playerVars: {'autoplay': 1}
-        });
-    });
-</script>

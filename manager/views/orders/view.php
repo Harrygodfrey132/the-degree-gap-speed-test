@@ -67,6 +67,10 @@ $payins[0] = Label::getLabel('LBL_NA');
                         <tr>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_AMOUNT_PENDING'); ?>: </strong><?php echo MyUtility::formatMoney($pendingAmount); ?></td>
                             <td><strong><?php echo Label::getLabel('LBL_ORDER_STATUS'); ?>: </strong><?php echo Order::getStatusArr($order["order_status"]); ?></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
                         </tr>
                     </table>
                 </div>

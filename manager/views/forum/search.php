@@ -38,6 +38,9 @@ foreach ($arrListing as $sn => $row) {
             case 'fque_title':
                 $td->appendElement('div', [], $row['fque_title'], true);
                 break;
+            case 'fque_added_on':
+                $td->appendElement('div', [], MyDate::showDate($row['fque_added_on'], true), true);
+                break;
             case 'fque_user':
                 $td->appendElement('div', [], $row['user_name'], true);
             case 'fque_lang_id':

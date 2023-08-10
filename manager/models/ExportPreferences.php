@@ -5,7 +5,7 @@ class ExportPreferences extends Export
 
     public function __construct(int $langId, int $exportId = 0)
     {
-        $this->type = static::USERS;
+        $this->type = static::PREFERENCES;
         parent::__construct($langId, $exportId);
     }
 

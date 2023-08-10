@@ -51,7 +51,7 @@ foreach ($arrListing as $row) {
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'ordcrs_net_amount':
-                $netAmount = $row['ordcrs_amount'] - $row['ordcrs_discount'];
+                $netAmount = $row['ordcrs_amount'] - $row['ordcrs_discount'] - $row['order_reward_value'];
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($netAmount), true);
                 break;
             case 'order_payment_status':

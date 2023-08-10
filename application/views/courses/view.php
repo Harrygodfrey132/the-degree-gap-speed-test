@@ -130,7 +130,7 @@ $levels = Course::getCourseLevels();
                                                         </svg>
                                                     </span>
                                                     <span class="course-options__item-label">
-                                                        <strong><?php echo YouTube::convertDuration($course['course_duration']); ?></strong>
+                                                        <strong><?php echo Video::convertDuration($course['course_duration']); ?></strong>
                                                     </span>
                                                 </li>
                                             <?php } ?>
@@ -398,7 +398,7 @@ $levels = Course::getCourseLevels();
                                             <?php if ($course['course_duration'] > 0) { ?>
                                                 <li>
                                                     <?php
-                                                    echo YouTube::convertDuration($course['course_duration']) . ' ' . Label::getLabel("LBL_TOTAL_LENGTH");
+                                                    echo Video::convertDuration($course['course_duration']) . ' ' . Label::getLabel("LBL_TOTAL_LENGTH");
                                                     ?>
                                                 </li>
                                             <?php } ?>
@@ -441,7 +441,7 @@ $levels = Course::getCourseLevels();
                                                                                     <div class="course-info__title">
                                                                                         <?php echo Label::getLabel('LBL_TIME'); ?>
                                                                                         <strong>
-                                                                                            <?php echo YouTube::convertDuration($section['section_duration']); ?>
+                                                                                            <?php echo Video::convertDuration($section['section_duration']); ?>
                                                                                         </strong>
                                                                                     </div>
                                                                                 </div>
@@ -481,6 +481,8 @@ $levels = Course::getCourseLevels();
                                                                     <?php
                                                                     foreach ($section['lectures'] as $lesson) {
                                                                         $showPreview = false;
+
+                                                                        $courseId = $lesson['lecture_course_id'];
                                                                         $rsrcId = array_search($lesson['lecture_id'], $videos);
                                                                         if ($rsrcId && $lesson['lecture_is_trial']) {
                                                                             $showPreview = true;
@@ -488,7 +490,7 @@ $levels = Course::getCourseLevels();
                                                                     ?>
                                                                         <div class="course-topic">
                                                                             <?php if ($showPreview) { ?>
-                                                                                <a href="javascript:void(0);" onclick="openMedia('<?php echo $rsrcId ?>');" class="course-topic__action">
+                                                                                <a href="javascript:void(0);" onclick="openMedia('<?php echo $rsrcId; ?>');" class="course-topic__action">
                                                                                 <?php } ?>
                                                                                 <div class="course-topic__title">
                                                                                     <svg class="icon icon--play icon--xsmall margin-right-3 color-gray-800">
@@ -507,7 +509,7 @@ $levels = Course::getCourseLevels();
                                                                                     <?php } ?>
                                                                                     <span class="course-topic__time">
                                                                                         <?php
-                                                                                        echo $duration = YouTube::convertDuration($lesson['lecture_duration'], true, true, true, false);
+                                                                                        echo $duration = Video::convertDuration($lesson['lecture_duration'], true, true, true, false);
                                                                                         ?>
                                                                                     </span>
                                                                                 </div>
@@ -710,4 +712,3 @@ $levels = Course::getCourseLevels();
     </section>
 <?php } ?>
 <?php echo $this->includeTemplate('_partial/shareThisScript.php'); ?>
-<script src="//www.youtube.com/player_api"></script>

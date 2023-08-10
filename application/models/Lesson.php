@@ -1445,6 +1445,8 @@ class Lesson extends MyAppModel
             }
             $txn->sendEmail();
         }
+        $refundAmt  = Lesson::getAttributesById($lesson['ordles_id'], 'ordles_refund');
+        $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $refundAmt + $teacherAmount + $lesson['ordles_reward_discount']);
         $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
         if (!$txn->logEarningTxn($earnings)) {
             $this->error = $txn->getError();

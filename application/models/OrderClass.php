@@ -852,6 +852,9 @@ class OrderClass extends MyAppModel
             }
             $txn->sendEmail();
         }
+        
+        $refundAmt  = OrderClass::getAttributesById($class['ordcls_id'], 'ordcls_refund');
+        $earnings = $class['ordcls_amount'] - ($class['ordcls_discount'] + $refundAmt + $teacherAmount + $class['ordcls_reward_discount']);
         $txn = new AdminTransaction($class['ordcls_id'], AppConstant::GCLASS);
         if (!$txn->logEarningTxn($earnings)) {
             $this->error = $txn->getError();

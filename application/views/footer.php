@@ -227,8 +227,10 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                 <div class="row justify-content-between align-items-center">
                     <div class="col-md-5">
                         <p>
-                            Copyright &copy; <?php echo date("Y"); ?> <a target="_blank"  class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit Technologies</a> |
-                            Powered by  <a target="_blank"  class="underline bold-600" href="https://www.yo-coach.com/?demo_form">Yo!Coach</a>
+                            Copyright &copy; <?php echo date("Y"); ?>
+                            <span class="bold-600"><?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?></span>
+                            Powered by  <a target="_blank"  class="bold-600" href="https://www.yo-coach.com/?demo_form">Yo!Coach</a>
+                            developed by <a target="_blank"  class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit</a>
                         </p>
                     </div>
                     <div class="col-md-auto">

@@ -1,22 +1,5 @@
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.3.2.20230501' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
-
-UPDATE `tbl_certificate_templates` SET `certpl_body` = '{\"heading\":\"Certificate Of Completion\",\"content_part_1\":\"This is to certify that\",\"learner\":\"{learner_name}\",\"content_part_2\":\"has successfully completed \\\"{course_name}\\\" \\\"{course_language}\\\" online course on {course_completed_date} in duration {course_duration}.\",\"trainer\":\"Tutor: {teacher_name}\",\"certificate_number\":\"Certificate No.: {certificate_number}\"}', `certpl_vars` = '{learner_name} Learner name <br>\r\n{teacher_name} Teacher name <br>\r\n{course_name} Course Title <br>\r\n{course_language} Course Language<br>\r\n{course_completed_date} Course Completed On <br>\r\n{certificate_number} Certificate Number<br>\r\n{course_duration} Course Duration<br><br>' WHERE `tbl_certificate_templates`.`certpl_code` = 'course_completion_certificate';
-UPDATE `tbl_certificate_templates` SET `certpl_body` = '{\r\n    \"heading\": \"Certificate Of Completion\",\r\n    \"learner\": \"{learner_name}\",\r\n    \"trainer\": \"{teacher_name}\",\r\n    \"content_part_1\": \"This is to certify that\",\r\n    \"content_part_2\": \"has successfully completed \\\"{course_name}\\\" online course on {course_completed_date}.\",\r\n    \"certificate_number\": \"{certificate_number}\"\r\n}', `certpl_vars` = '{learner_name} Learner name<br>\r\n{teacher_name} Teacher name <br>\r\n{course_name} Course Title<br>\r\n{course_grades} Course Grades <br>\r\n{course_language} Language Course <br>\r\n{course_completed_date} Course Completed On<br><br>' WHERE `tbl_certificate_templates`.`certpl_code` = 'course_evaluation_certificate';
-
-INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `applbl_value`) VALUES 
-(NULL, '1', 'appPaymentMethods', 'Payment Methods'), 
-(NULL, '1', 'appEnterCouponCode', 'Enter coupon code'), 
-(NULL, '1', 'appRemove', 'Remove'), 
-(NULL, '1', 'appAvailableCoupons', 'Available Coupons'), 
-(NULL, '1', 'appApply', 'Apply');
-INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `applbl_value`) VALUES 
-(NULL, '2', 'appPaymentMethods', 'Payment Methods'), 
-(NULL, '2', 'appEnterCouponCode', 'Enter coupon code'), 
-(NULL, '2', 'appRemove', 'Remove'), 
-(NULL, '2', 'appAvailableCoupons', 'Available Coupons'), 
-(NULL, '2', 'appApply', 'Apply');
-
 UPDATE `tbl_meeting_tools` SET `metool_info` = 'The higher-level component that represents the simplest way of getting started with the Lessonspace API is Launch API. It provides a series of convenience endpoints that allow you to create Spaces with various configuration options. It is for users looking for a way to quickly integrate Spaces into their platform.\r\nNote: Recording will work when enabled from both, LessonSpace API settings on LessonSpace and Admin panel on the meeting tool LessonSpace settings.' WHERE `tbl_meeting_tools`.`metool_id` = 2;
 ALTER TABLE `tbl_order_payments` CHANGE `ordpay_amount` `ordpay_amount` DECIMAL(20,8) NOT NULL;
 UPDATE `tbl_cron_schedules` SET `cron_command` = 'revokeLicenses' WHERE `cron_command` = 'shuffleZoomLicense';
@@ -209,3 +192,25 @@ ALTER TABLE `tbl_pages_language_data`
   MODIFY `plang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES
 (1, 'page-lang-data', 1, 'Page lang data', 'Page lang data', 'Page lang data', 'Page lang data', '', 'Page lang data');
+
+
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_API_KEY', '', '0');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_API_KEY_MESSAGE', 'VdoCipher Api key for uploading videos on third party.');
+
+
+ALTER TABLE `tbl_courses` ADD `course_video_ready` TINYINT NOT NULL AFTER `course_preview_video`; 
+
+ALTER TABLE `tbl_lectures_resources` ADD `lecsrc_link_name` VARCHAR(150) NOT NULL AFTER `lecsrc_link`; 
+
+UPDATE `tbl_language_labels` SET `label_caption` = 'Students who watch a well-made promo video are 5X more likely to enroll in your course. We\'ve seen that statistic go up to 10X for exceptionally awesome videos. Important guidelines: {filesizeVideo}MB size; {extensionsVideo}.' WHERE `tbl_language_labels`.`label_id` = 1129; 
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_LIVE_VIDEO_CIPHER', '0', '0');
+
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_FOLDER_ID', '', '0');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_FOLDER_ID_MESSAGE', 'Unique folder id to be retrieved from VdoCipher account where videos will be uploaded. Leave blank for root folder.');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_FOLDER_ID', 'VdoCipher Folder Id');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER', 'VdoCipher');
+UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Api Key' WHERE `label_key` = 'LBL_VIDEO_CIPHER_API_KEY';
+UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Live' WHERE `label_key` = 'LBL_Video_Cipher_Live';
+
+
+UPDATE `tbl_language_labels` SET `label_caption` = 'Earnings On {RECORDTYPE} Id : {RECORDID}.' WHERE `label_key` = 'LBL_EARNINGS_ON_{RECORDTYPE}_ID_:_{RECORDID}';

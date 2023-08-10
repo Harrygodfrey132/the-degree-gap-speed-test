@@ -493,23 +493,26 @@ class TeachersController extends MyAppController
 
     public function getCalendarAvailability(int $userId)
     {
+        if (empty($userId) || empty(FatApp::getPostedData('start', FatUtility::VAR_STRING, '')) || empty(FatApp::getPostedData('end', FatUtility::VAR_STRING, ''))) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        
         $time = MyDate::formatDate(date('Y-m-d H:i:s'), ' H:i:s');
-        if (strtotime(FatApp::getPostedData('start')) >
-                strtotime(MyDate::formatDate(date('Y-m-d H:i:s'), ' Y-m-d'))) {
+        if (strtotime(FatApp::getPostedData('start')) > strtotime(MyDate::formatDate(date('Y-m-d H:i:s'), ' Y-m-d'))) {
             $time = '00:00:00';
         }
         $startdate = FatApp::getPostedData('start', FatUtility::VAR_STRING, '') . $time;
         $enddate = FatApp::getPostedData('end', FatUtility::VAR_STRING, '') . ' 23:59:59';
-        if (empty($userId) || empty($startdate) || empty($enddate)) {
-            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
+        
         $duration = FatApp::getPostedData('duration', FatUtility::VAR_INT);
         $user = UserSetting::getSettings($userId, ['user_book_before', 'IFNULL(user_slots, "") as user_slots']);
         $duration = empty($duration) ? current(json_decode($user['user_slots'])) : $duration;
+
         $calendarDays = FatApp::getConfig('CONF_AVAILABILITY_UPDATE_WEEK_NO') * 7;
         if (FatApp::getPostedData('ordles_type', FatUtility::VAR_INT, 0) == Lesson::TYPE_SUBCRIP) {
             $calendarDays = FatApp::getConfig('CONF_RECURRING_SUBSCRIPTION_WEEKS') * 7;
         }
+
         $startdateUtc = MyDate::formatToSystemTimezone($startdate);
         $enddateUtc = MyDate::formatToSystemTimezone($enddate);
         $avail = new Availability($userId);
@@ -517,6 +520,7 @@ class TeachersController extends MyAppController
             'startTime' => $startdate,
             'endTime' => $enddate,
             'duration' => $duration,
+            'timezone' => User::getAttributesById($userId, 'user_timezone'),
             'calendarDays' => $calendarDays,
             'bookingBefore' => $user['user_book_before'] ?? 0,
             'scheduledData' => $this->getSchedules($userId, $startdate, $enddate),

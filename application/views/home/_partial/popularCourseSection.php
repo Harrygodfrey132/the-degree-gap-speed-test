@@ -63,7 +63,7 @@
 
                                                         <div class="card-element">
                                                             <small class="card-element__item">
-                                                                <?php echo YouTube::convertDuration($course['course_duration']); ?>
+                                                                <?php echo Video::convertDuration($course['course_duration']); ?>
                                                             </small>
                                                             <small class="card-element__item">
                                                                 <?php echo $course['course_lectures'] . ' ' . Label::getLabel('LBL_LECTURES'); ?>

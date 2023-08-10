@@ -67,7 +67,7 @@
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_DURATION'); ?></th>
-                    <td><?php echo YouTube::convertDuration($requestData['coapre_duration']); ?></td>
+                    <td><?php echo Video::convertDuration($requestData['coapre_duration']); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_LEVEL'); ?></th>
@@ -99,18 +99,6 @@
                             }
                             ?>
                         </div>
-                    </td>
-                </tr>
-                <tr>
-                    <th width="40%"><?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?></th>
-                    <td>
-                        <?php if (!empty($requestData['coapre_preview_video'])) { ?>
-                            <a href="<?php echo $requestData['coapre_preview_video']; ?>" target="_blank">
-                                <?php echo $requestData['coapre_preview_video']; ?>
-                            </a>
-                        <?php } else { ?>
-                            <?php echo Label::getLabel('LBL_NA'); ?>
-                        <?php } ?>
                     </td>
                 </tr>
                 <tr>

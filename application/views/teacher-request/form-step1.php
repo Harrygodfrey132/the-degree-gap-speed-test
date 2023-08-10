@@ -132,7 +132,7 @@ if (MyUtility::getLayoutDirection() == 'rtl') {
                                 <div class="field-set">
                                     <div class="caption-wraper">
                                         <label class="field_label">
-                                            <?php echo $usrPhotoId->getCaption(); ?> 
+                                            <?php echo $usrPhotoId->getCaption(); ?>
                                             <?php if ($usrPhotoId->requirement->isRequired()) { ?><span class="spn_must_field">*</span><?php } ?>
                                             <?php if (!empty($photoId)) { ?> &nbsp; &nbsp; <a class="color-secondary" href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_TEACHER_APPROVAL_PROOF, $photoId['file_record_id']]) . '?t=' . time(); ?>"><?php echo Label::getLabel('LBL_DOWNLOAD'); ?></a><?php } ?>
                                         </label>
@@ -141,10 +141,10 @@ if (MyUtility::getLayoutDirection() == 'rtl') {
                                         <div class="field_cover">
                                             <?php echo $usrPhotoId->getHtml(); ?>
                                             <small>(<?php
-                                                $exts = implode(", ", Afile::getAllowedExts(Afile::TYPE_TEACHER_APPROVAL_PROOF));
-                                                $fileSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_TEACHER_APPROVAL_PROOF)) . ' ' . Label::getLabel('LBL_MB');
-                                                echo str_replace(['{size}', '{ext}'], [$fileSize, $exts], Label::getLabel('LBL_FILE_MAX_SIZE_{size}_AND_ALLOWED_EXT_{ext}'));
-                                                ?>)</small>
+                                                    $exts = implode(", ", Afile::getAllowedExts(Afile::TYPE_TEACHER_APPROVAL_PROOF));
+                                                    $fileSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_TEACHER_APPROVAL_PROOF)) . ' ' . Label::getLabel('LBL_MB');
+                                                    echo str_replace(['{size}', '{ext}'], [$fileSize, $exts], Label::getLabel('LBL_FILE_MAX_SIZE_{size}_AND_ALLOWED_EXT_{ext}'));
+                                                    ?>)</small>
                                         </div>
                                     </div>
                                 </div>
