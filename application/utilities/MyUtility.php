@@ -567,7 +567,7 @@ class MyUtility extends FatUtility
      * @param type $url_rewriting
      * @return string
      */
-    public static function generateFullUrl(string $controller = '', string $action = '', array $queryData = array(), string $use_root_url = '', $url_rewriting = null)
+    public static function generateFullUrl($controller = '', $action = '', $queryData = [], $use_root_url = '', $url_rewriting = null)
     {
         $url = FatUtility::generateFullUrl($controller, $action, $queryData, $use_root_url, $url_rewriting);
         if (FatApp::getConfig('CONF_USE_SSL') == AppConstant::YES && strpos($url, "http://") === 0) {

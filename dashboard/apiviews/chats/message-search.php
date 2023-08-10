@@ -7,7 +7,7 @@ foreach ($records as $key => $record) {
         $minutes = (time() - strtotime($record['msg_created_utc'])) / 60;
         $record['canDeleteAttachment'] = ($fromMe && $minutes <= $deleteDuration);
     }
-    $record['user_photo'] = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $record['user_id'], Afile::SIZE_LARGE], CONF_WEBROOT_FRONT_URL);
+    $record['user_photo'] = User::getPhoto($record['user_id']);
     $record['msg_created'] = MyDate::showDate($record['msg_created'], true);
     $records[$key] = $record;
 }
