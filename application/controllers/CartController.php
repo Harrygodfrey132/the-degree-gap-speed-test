@@ -392,7 +392,7 @@ class CartController extends LoggedUserController
             if (!$payment->paymentSettlements('NA', 0, [])) {
                 MyUtility::dieJsonError($payment->getError());
             }
-            $redirectUrl = MyUtility::makeFullUrl('Payment', 'success', [$orderId]);
+            $redirectUrl = MyUtility::makeFullUrl('Payment', 'success', [$orderId], $rootUrl);
         }
         $viewOrderId = $orderId;
         $relatedOrderId = Order::getAttributesById($orderId, 'order_related_order_id');
