@@ -111,8 +111,10 @@ class Course extends MyAppModel
     public function canEditCourse()
     {
         if ($this->getMainTableRecordId() > 0) {
-            $course = static::getAttributesById($this->getMainTableRecordId(),
-                            ['course_status', 'course_active', 'course_user_id']);
+            $course = static::getAttributesById(
+                $this->getMainTableRecordId(),
+                ['course_status', 'course_active', 'course_user_id']
+            );
             if (!$course) {
                 $this->error = Label::getLabel('LBL_COURSE_NOT_FOUND');
                 return false;
@@ -380,10 +382,11 @@ class Course extends MyAppModel
                 return false;
             }
             /* update course progress status */
-            if (!FatApp::getDb()->updateFromArray(CourseProgress::DB_TBL,
-                            ['crspro_status' => CourseProgress::CANCELLED],
-                            ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$request['ordcrs_id']]]
-                    )) {
+            if (!FatApp::getDb()->updateFromArray(
+                CourseProgress::DB_TBL,
+                ['crspro_status' => CourseProgress::CANCELLED],
+                ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$request['ordcrs_id']]]
+            )) {
                 $this->error = Label::getLabel('LBL_AN_ERROR_HAS_OCCURRED');
                 $db->rollbackTransaction();
                 return false;
@@ -1074,7 +1077,8 @@ class Course extends MyAppModel
         $srch->addMultipleFields([
             'ordcrs_commission', 'ordcrs_amount', 'ordcrs_discount', 'ordcrs_id', 'order_id',
             'teacher.user_id as teacher_id', 'teacher.user_email as teacher_email', 'teacher.user_first_name',
-            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id']);
+            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id'
+        ]);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
@@ -1096,7 +1100,7 @@ class Course extends MyAppModel
                 $this->sendPaymentMailToTeacher($course);
             }
             $orderCourse = new OrderCourse($course['ordcrs_id']);
-            $earnings = $course['ordcrs_amount'] - ($course['ordcrs_discount'] + $teacherAmount);
+            $earnings = $course['ordcrs_amount'] - ($course['ordcrs_discount'] + $teacherAmount + $course['order_reward_value']);
             $orderCourse->assignValues([
                 'ordcrs_teacher_paid' => $teacherAmount,
                 'ordcrs_earnings' => FatUtility::float($earnings),
@@ -1175,5 +1179,4 @@ class Course extends MyAppModel
         }
         return true;
     }
-
 }

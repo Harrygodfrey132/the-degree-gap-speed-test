@@ -327,7 +327,7 @@ class GroupClass extends MyAppModel
     {
         $time = date('Y-m-d H:i:s');
         $query = " UPDATE " . OrderClass::DB_TBL . " SET ordcls_ended_by = '" . User::TEACHER . "', "
-                . " ordcls_updated = '" . $time . "', ordcls_status = '" . OrderClass::COMPLETED . "' WHERE
+            . " ordcls_updated = '" . $time . "', ordcls_status = '" . OrderClass::COMPLETED . "' WHERE
                     ordcls_status = " . OrderClass::SCHEDULED . " AND ordcls_grpcls_id = " . $this->mainTableRecordId . ";";
         if (!FatApp::getDb()->query($query)) {
             $this->error = FatApp::getDb()->getError();
@@ -378,6 +378,14 @@ class GroupClass extends MyAppModel
         if (!$this->updateBookedSeatsCount($count)) {
             $db->rollbackTransaction();
             return false;
+        }
+        // mark class thread as deleted
+        $threadId = Thread::getIdByGroupId($this->mainTableRecordId);
+        if ($threadId) {
+            $thread = new Thread($threadId);
+            if (!$thread->markDelete()) {
+                $db->rollbackTransaction();
+            }
         }
         $db->commitTransaction();
         $class['comment'] = $comment;
@@ -874,5 +882,4 @@ class GroupClass extends MyAppModel
         $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
-
 }

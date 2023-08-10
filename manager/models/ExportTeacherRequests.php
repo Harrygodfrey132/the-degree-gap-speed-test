@@ -16,8 +16,8 @@ class ExportTeacherRequests extends Export
             'tereq_full_name' => Label::getLabel('LBL_USER'),
             'user_email' => Label::getLabel('LBL_EMAIL'),
             'tereq_comments' => Label::getLabel('LBL_COMMENTS'),
-            'tereq_date' => Label::getLabel('LBL_DATETIME'),
-            'tereq_status' => Label::getLabel('LBL_STATUS'),
+            'tereq_date' => Label::getLabel('LBL_REQUESTED_ON'),
+            'tereq_status' => Label::getLabel('LBL_STATUS'), 
         ];
         return [
             'CONCAT(tereq_first_name, " ", tereq_last_name) as tereq_full_name',

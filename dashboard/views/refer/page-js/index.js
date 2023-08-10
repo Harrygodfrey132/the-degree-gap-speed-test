@@ -49,9 +49,6 @@ $(document).ready(function () {
     $(".tagit").tagit({
         fieldName: "mails[]",
         beforeTagAdded: function (event, ui) {
-            console.log(ui.tagLabel);
-            console.log(event);
-            console.log(isEmail(ui.tagLabel));
             return isEmail(ui.tagLabel);
         }
     });

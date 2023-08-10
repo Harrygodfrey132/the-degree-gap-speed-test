@@ -38,6 +38,9 @@ class Cart extends FatModel
         $row = $this->getData();
         $this->coupon = $row['cart_coupon'] ?? [];
         $this->reward = $row['cart_reward'] ?? 0;
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $this->reward = 0;
+        }
         $this->items = [
             static::LESSON => $row['cart_items'][static::LESSON] ?? [],
             static::SUBSCR => $row['cart_items'][static::SUBSCR] ?? [],
@@ -716,7 +719,8 @@ class Cart extends FatModel
         $srch->addMultipleFields(['pmethod_id', 'pmethod_code']);
         $srch->addCondition('pmethod_active', '=', AppConstant::YES);
         $srch->addCondition('pmethod_type', '=', PaymentMethod::TYPE_PAYIN);
-        if (User::getWalletBalance($this->userId) < $this->getNetAmount()) {
+        $balance = User::getWalletBalance($this->userId);
+        if ($balance <= 0 || $balance < $this->getNetAmount()) {
             $srch->addCondition('pmethod_code', '!=', WalletPay::KEY);
         }
         if (!$this->allowBankTransferPayment()) {
@@ -773,5 +777,4 @@ class Cart extends FatModel
             4 => Label::getLabel('LBL_4')
         ];
     }
-
 }

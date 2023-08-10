@@ -12,8 +12,8 @@ class ExportSpeakLanguage extends Export
     public function getFields(): array
     {
         $this->headers = [
-            'slang_identifier' => Label::getLabel('LBL_IDENTIFIER'),
-            'slang_name' => Label::getLabel('LBL_SPEAK_LANGUAGE'),
+            'slang_identifier' => Label::getLabel('LBL_LANGUAGE_IDENTIFIER'),
+            'slang_name' => Label::getLabel('LBL_LANGUAGE_NAME'),
             'slang_active' => Label::getLabel('LBL_STATUS'),
         ];
         return ['slang_identifier', 'slang_name', 'slang_active'];

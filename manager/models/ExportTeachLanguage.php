@@ -12,14 +12,14 @@ class ExportTeachLanguage extends Export
     public function getFields(): array
     {
         $this->headers = [
-            'tlang_identifier' => Label::getLabel('LBL_IDENTIFIER'),
-            'tlang_name' => Label::getLabel('LBL_TEACH_LANGUAGE')
+            'tlang_identifier' => Label::getLabel('LBL_LANGUAGE_IDENTIFIER'),
+            'tlang_name' => Label::getLabel('LBL_LANGUAGE_NAME')
         ];
         if (FatApp::getConfig('CONF_MANAGE_PRICES')) {
-            $this->headers['tlang_hourly_price'] = Label::getLabel('LBL_HOURLY_PRICE');
+            $this->headers['tlang_hourly_price'] = Label::getLabel('LBL_PRICE/HOUR');
         } else {
-            $this->headers['tlang_min_price'] = Label::getLabel('LBL_MIN_PRICE');
-            $this->headers['tlang_max_price'] = Label::getLabel('LBL_MAX_PRICE');
+            $this->headers['tlang_min_price'] = Label::getLabel('LBL_MIN_PRICE/HOUR');
+            $this->headers['tlang_max_price'] = Label::getLabel('LBL_MAX_PRICE/HOUR');
         }
         $this->headers['tlang_active'] = Label::getLabel('LBL_STATUS');
         return ['tlang_identifier', 'tlang_name', 'tlang_min_price', 'tlang_max_price', 'tlang_hourly_price', 'tlang_active'];

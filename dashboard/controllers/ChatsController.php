@@ -48,7 +48,7 @@ class ChatsController extends DashboardController
     {
         $post = FatApp::getPostedData();
         $threadId = FatUtility::int($post['thread_id']);
-        if (empty($threadId)) {
+        if (empty($threadId) || !Thread::validateById($threadId)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $frm = $this->getMessageForm();
