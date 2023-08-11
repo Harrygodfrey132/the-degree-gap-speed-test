@@ -18,7 +18,11 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
             <div class="col-sm-6">
                 <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1>
             </div>
-            <div class="col-sm-auto"> </div>
+            <div class="col-sm-auto">
+                <a onclick="redeemPoints(<?php echo $siteUserId; ?>,<?php echo $creditBalance; ?>)" href="javascript:void(0)" class="btn btn--secondary">
+                    <?php echo Label::getLabel('LBL_REDEEM_TO_WALLET'); ?>
+                </a>
+            </div>
         </div>
         <!-- ] ========= -->
     </div>
@@ -27,6 +31,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
             <!-- [ PAGE PANEL ========= -->
             <div class="page-view margin-bottom-16">
                 <div class="white-box">
+
                     <div class="field-group margin-bottom-16">
                         <div class="field-group__head">
                             <h5><?php echo Label::getLabel('LBL_Invite_Via_Emails'); ?></h5>
@@ -53,7 +58,8 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                                 <div class="flex-elements__large">
                                     <div class="field-copy">
                                         <input id="referral_code" type="text" readonly value="<?php echo $referralUrl ?>">
-                                        <a onclick="copyCode();" href="javascript:void(0)" class="btn btn--equal btn--transparent color-primary is-hover">
+                                        <small>(<?php echo Label::getLabel('ASR_HELPTEXT_WHATSAPP') ?>)</small>
+                                        <a onclick="copyCode(event);" href="javascript:void(0)" class="btn btn--equal btn--transparent color-primary is-hover">
                                             <svg class="icon icon--copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                                 <path d="M7,6V3A1,1,0,0,1,8,2H20a1,1,0,0,1,1,1V17a1,1,0,0,1-1,1H17v3a1,1,0,0,1-1.007,1H4.007A1,1,0,0,1,3,21L3,7A1,1,0,0,1,4.01,6ZM5,8,5,20H15V8ZM9,6h8V16h2V4H9Z" />
                                             </svg>

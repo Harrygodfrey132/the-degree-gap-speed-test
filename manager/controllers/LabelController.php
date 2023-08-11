@@ -155,13 +155,15 @@ class LabelController extends AdminBaseController
         }
         $srch = new SearchBase(Label::DB_TBL, 'lbl');
         $srch->joinTable(Language::DB_TBL, 'INNER JOIN', 'label_lang_id = language_id AND language_active = ' . AppConstant::ACTIVE);
-        $srch->addOrder('label_key', 'DESC');
+        // $srch->addOrder('label_key', 'DESC');
         $srch->addOrder('label_lang_id', 'ASC');
+        $srch->addGroupBy('label_key');
         $srch->addMultipleFields(['label_id', 'label_key', 'label_lang_id', 'label_caption', 'language_code']);
         if (!empty($post['keyword'])) {
             $cond = $srch->addCondition('lbl.label_key', 'like', '%' . $post['keyword'] . '%', 'AND');
             $cond->attachCondition('lbl.label_caption', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        $srch->addOrder('lbl.label_id', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $rs = $srch->getResultSet();

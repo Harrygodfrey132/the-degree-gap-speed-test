@@ -12,11 +12,11 @@ class ExportRatingReviews extends Export
     public function getFields(): array
     {
         $this->headers = [
-            'ratrev_overall' => Label::getLabel('LBL_RATING'),
-            'ratrev_title' => Label::getLabel('LBL_REVIEW_TITLE'),
-            'ratrev_detail' => Label::getLabel('LBL_REVIEW_DETAIL'),
             'learner_name' => Label::getLabel('LBL_REVIEW_BY'),
             'teacher_name' => Label::getLabel('LBL_REVIEW_TO'),
+            'ratrev_title' => Label::getLabel('LBL_REVIEW_TITLE'),
+            'ratrev_detail' => Label::getLabel('LBL_REVIEW_DETAILS'),
+            'ratrev_overall' => Label::getLabel('LBL_RATING'),
             'ratrev_status' => Label::getLabel('LBL_STATUS'),
             'ratrev_created' => Label::getLabel('LBL_POSTED'),
         ];
@@ -33,11 +33,11 @@ class ExportRatingReviews extends Export
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
-                'ratrev_overall' => $row['ratrev_overall'],
-                'ratrev_title' => $row['ratrev_title'],
-                'ratrev_detail' => $row['ratrev_detail'],
                 'learner_name' => $row['learner_name'],
                 'teacher_name' => $row['teacher_name'],
+                'ratrev_title' => $row['ratrev_title'],
+                'ratrev_detail' => $row['ratrev_detail'],
+                'ratrev_overall' => $row['ratrev_overall'],
                 'ratrev_status' => RatingReview::getStatues($row['ratrev_status']),
                 'ratrev_created' => MyDate::formatDate($row['ratrev_created'])
             ]);

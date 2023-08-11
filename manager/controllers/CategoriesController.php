@@ -61,7 +61,7 @@ class CategoriesController extends AdminBaseController
         $srch->addMultipleFields([
             'catg.cate_id', 'catg.cate_type', 'catg.cate_parent', 'catg.cate_status',
             'catg.cate_subcategories', 'catg.cate_records', 'catg.cate_featured', 'catg.cate_created', 'catg.cate_updated',
-            'IFNULL(catg_l.cate_name, catg.cate_identifier) AS cate_name', 'catg.cate_identifier', 'catg_l.catelang_lang_id'
+            'catg_l.cate_name AS cate_name', 'catg.cate_identifier', 'catg_l.catelang_lang_id'
         ]);
         $srch->doNotCalculateRecords();
         $srch->addOrder('cate_status', 'DESC');

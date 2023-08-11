@@ -1,7 +1,8 @@
 /* global langLbl, fcom */
 
 $(function () {
-    copyCode = () => {
+    copyCode = function (e) {
+        e.preventDefault();
         try {
             let text = document.getElementById('referral_code').value;
             const textArea = document.createElement("textarea");
@@ -42,6 +43,18 @@ $(function () {
 
         });
     };
+    redeemPoints = function (userID, creditBalance) {
+        if (!confirm('Are you sure you want to redeem these points to wallet?')) {
+            return false;
+        }
+        var data = "user_id=" + userID + "&reward_points=" + creditBalance;
+        fcom.updateWithAjax(fcom.makeUrl('Refer', 'redeemPoints'), data, function (response) {
+            if (response.status) {
+               location.reload();
+            }
+
+        });
+    };
     search();
 });
 
@@ -49,9 +62,6 @@ $(document).ready(function () {
     $(".tagit").tagit({
         fieldName: "mails[]",
         beforeTagAdded: function (event, ui) {
-            console.log(ui.tagLabel);
-            console.log(event);
-            console.log(isEmail(ui.tagLabel));
             return isEmail(ui.tagLabel);
         }
     });
