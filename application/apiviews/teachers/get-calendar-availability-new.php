@@ -4,14 +4,13 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 /* rounding off the minutes to 00, 15, 30, 45 */
 $minutes = date('i', ceil(time() / (15 * 60)) * (15 * 60));
-$currentDateTime = strtotime(MyDate::formatDate(date('Y-m-d H:' . $minutes . ':00')));
+$currentDateTime = strtotime(date('Y-m-d H:' . $minutes . ':00'));
 
 /* get slots starting date according to book before setting */
 $bookingBeforeDate = strtotime('+ ' . $bookingBefore . ' Hours', $currentDateTime);
 
 /* default slots difference */
 $slotsDuration = 15;
-
 /* converting scheduled dates to strtotime to avoid multiple time conversion in loops */
 foreach ($scheduledData as $key => $scheduled) {
     $scheduledData[$key]['start'] = strtotime($scheduled['start']);
@@ -63,8 +62,8 @@ foreach ($userAvailability as $avail) {
 
             /* add to slots array */
             $slots[] = [
-                'start' => MyDate::showDate($formattedStart, true),
-                'end' => MyDate::showDate($formattedEnd, true),
+                'start' => $formattedStart,
+                'end' => $formattedEnd,
             ];
             /* set next slot start date */
             $startDateTime = strtotime('+ ' . $slotsDuration . ' minutes', $startDateTime);
