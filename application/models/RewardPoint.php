@@ -318,4 +318,51 @@ class RewardPoint extends MyAppModel
         $record->update(['smt' => 'user_id = ?', 'vals' => [$userId]]);
         return $code;
     }
+
+    /**
+     * Redeem Point To Wallet
+     * 
+     * @param int $userId
+     */
+    public function redeemPointsToWallet($points)
+    {
+        if ($points <= 0) {
+            $this->error = Label::getLabel('LBL_NOTHING_TO_REDEEMED');
+            return false;
+        }
+        $minimumPoints =  FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
+        if ($points <= $minimumPoints) {
+            $lbl = Label::getLabel('LBL_REWARD_POINTS_LESS_THAN_{points}_CANNOT_BE_REDEEMED');
+            $label = str_replace('{points}', $minimumPoints,  $lbl);
+            $this->error = $label;
+            return false;
+        }
+        $db = FatApp::getDb();
+        $db->startTransaction();
+        $amount =  self::convertToValue($points);
+        $comment = Label::getLabel('LBL_REDEEMED_TO_WALLET');
+        if (!$this->debit($this->userId, static::TYPE_POINTS_USED, $points, $comment)) {
+            $this->error = $this->getError();
+            $db->rollbackTransaction();
+            return false;
+        }
+        $txn = new Transaction($this->userId, Transaction::TYPE_REWARD_POINTS_REDEEMED);
+        if (!$txn->credit($amount, Label::getLabel('LBL_REWARD_POINTS_REDEEMED_TO_WALLET'))) {
+            $db->rollbackTransaction();
+            $this->error = $txn->getError();
+            return false;
+        }
+        $notifi = new Notification($this->userId, Notification::TYPE_WALLET_CREDIT);
+        $notifiVar = [
+            '{amount}' => MyUtility::formatMoney($points),
+            '{reason}' => strip_tags(Label::getLabel('LBL_REWARD_POINTS_REDEEMED_TO_WALLET'))
+        ];
+        if (!$notifi->sendNotification($notifiVar)) {
+            $db->rollbackTransaction();
+            $this->error = $notifi->getError();
+            return false;
+        }
+        $db->commitTransaction();
+        return true;
+    }
 }

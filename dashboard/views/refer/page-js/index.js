@@ -1,7 +1,8 @@
 /* global langLbl, fcom */
 
 $(function () {
-    copyCode = () => {
+    copyCode = function (e) {
+        e.preventDefault();
         try {
             let text = document.getElementById('referral_code').value;
             const textArea = document.createElement("textarea");
@@ -38,6 +39,18 @@ $(function () {
         fcom.updateWithAjax(fcom.makeUrl('Refer', 'sendMails'), fcom.frmData(frm), function (response) {
             if (response.status) {
                 $(".tagit").tagit('removeAll');
+            }
+
+        });
+    };
+    redeemPoints = function (userID, creditBalance) {
+        if (!confirm('Are you sure you want to redeem these points to wallet?')) {
+            return false;
+        }
+        var data = "user_id=" + userID + "&reward_points=" + creditBalance;
+        fcom.updateWithAjax(fcom.makeUrl('Refer', 'redeemPoints'), data, function (response) {
+            if (response.status) {
+               location.reload();
             }
 
         });
