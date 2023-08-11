@@ -31,7 +31,7 @@ $submitFld->setWrapperAttribute('class', 'col-md-12');
                         <div class="window__search">
                             <a href="javascript:void(0)" class="window__search-field window__search-field-js">
                                 <svg class="icon icon--search icon--small margin-right-4">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
                                 </svg><?php echo Label::getLabel('LBL_Search'); ?>
                             </a>
                             <div class="window__search-form window__search-form-js padding-top-5">
@@ -41,8 +41,7 @@ $submitFld->setWrapperAttribute('class', 'col-md-12');
                             </div>
                         </div>
                         <div class="scrollbar">
-                            <div class="msg-list-container" id="threadListing">
-                            </div>
+                            <div class="msg-list-container" id="threadListing"></div>
                         </div>
                     </div>
                     <div class="window__right">
@@ -52,23 +51,17 @@ $submitFld->setWrapperAttribute('class', 'col-md-12');
                             </div>
                             <p class="-color-light"><?php echo Label::getLabel('LBL_Click_on_message_to_see_details'); ?></p>
                         </div>
-                        <div class="message-details message-details-js" style="display: none;">
-                        </div>
+                        <div class="message-details message-details-js" style="display: none;"></div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-<script>
-    $(document).ready(function () {
-        threadId = "<?php echo $threadId ?>";
-        if(threadId>0){
-          getThread(threadId);
-        }
-        // if (threadId > 0) {
-        //     window.history.pushState('page2', document.title, fcom.makeUrl('Messages'));
-        //     getThread(threadId);
-        // }
-    });
-</script> 
+    <script>
+        $(document).ready(function () {
+            threadId = "<?php echo $threadId ?>";
+            if (threadId > 0) {
+                getThread(threadId);
+            }
+        });
+    </script> 

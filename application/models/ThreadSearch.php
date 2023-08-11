@@ -86,6 +86,8 @@ class ThreadSearch extends SearchBase
      */
     public function fetchAndFormat(): array
     {
+        $this->setPageNumber(1);
+        $this->setPageSize(10000);
         $records = FatApp::getDb()->fetchAll($this->getResultSet());
         if (empty($records)) {
             return [];
@@ -146,9 +148,11 @@ class ThreadSearch extends SearchBase
             'msg.msg_text', 'msg.msg_user_id', 'msg.msg_created']);
         $srch->addDirectCondition('msg_temp.msg_id IS NULL');
         $srch->addDirectCondition('msg.msg_deleted IS NULL');
-        $srch->addCondition('msg.msg_thread_id', 'IN', $threadIds);
+        $threadIds = implode(",", FatUtility::int($threadIds));
+        $srch->addDirectCondition('msg.msg_thread_id IN (' . $threadIds . ')');
         $srch->addGroupBy('msg.msg_thread_id');
         $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
         $rows = FatApp::getDb()->fetchAll($srch->getResultSet(), 'thread_id');
         if (!empty($rows)) {
             $files = MessageSearch::getAttachments(array_column($rows, 'msg_id'));
@@ -177,6 +181,7 @@ class ThreadSearch extends SearchBase
         $srch->addCondition('msg.msg_user_id', '!=', $this->userId);
         $srch->addGroupBy('msg.msg_thread_id');
         $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 

@@ -80,11 +80,10 @@ function getThread(id, page) {
             $('.load-more-js').remove();
             $('.chat-list').prepend(res);
         }
+        $("#unread-thread-" + id).remove();
         getMessageCount();
     });
     $('html').addClass('show-message-details');
-    document.frmThreadSearch.thread_id.value = id;
-    threadListing(document.frmThreadSearch);
 }
 
 function sendThreadMessage(frm) {

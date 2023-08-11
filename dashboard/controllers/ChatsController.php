@@ -158,7 +158,14 @@ class ChatsController extends DashboardController
             MyUtility::dieJsonError($message->getError());
         }
         $db->commitTransaction();
-        MyUtility::dieJsonSuccess(['threadId' => $threadId, 'msg' => Label::getLabel('MSG_MESSAGE_SENT!')]);
+        $srch = new MessageSearch($this->siteUserId, $threadId);
+        $srch->applyPrimaryConditions();
+        $srch->addSearchListingFields();
+        $srch->addOrder('msg_id', 'DESC');
+        $srch->setPageSize(1);
+        $msg = current($srch->fetchAndFormat());
+        $msg['user_photo'] = User::getPhoto($msg['user_id']);
+        MyUtility::dieJsonSuccess(['message' => $msg, 'threadId' => $threadId, 'msg' => Label::getLabel('MSG_MESSAGE_SENT!')]);
     }
 
     /**
