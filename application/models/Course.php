@@ -1091,7 +1091,8 @@ class Course extends MyAppModel
         $srch->addMultipleFields([
             'ordcrs_commission', 'ordcrs_amount', 'ordcrs_discount', 'ordcrs_id', 'order_id',
             'teacher.user_id as teacher_id', 'teacher.user_email as teacher_email', 'teacher.user_first_name',
-            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id']);
+            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id'
+        ]);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
@@ -1113,7 +1114,7 @@ class Course extends MyAppModel
                 $this->sendPaymentMailToTeacher($course);
             }
             $orderCourse = new OrderCourse($course['ordcrs_id']);
-            $earnings = $course['ordcrs_amount'] - ($course['ordcrs_discount'] + $teacherAmount);
+            $earnings = $course['ordcrs_amount'] - ($course['ordcrs_discount'] + $teacherAmount + $course['order_reward_value']);
             $orderCourse->assignValues([
                 'ordcrs_teacher_paid' => $teacherAmount,
                 'ordcrs_earnings' => FatUtility::float($earnings),

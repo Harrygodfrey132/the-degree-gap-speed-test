@@ -5,7 +5,7 @@ class ExportCourseLanguages extends Export
 
     public function __construct(int $langId, int $exportId = 0)
     {
-        $this->type = static::ADMIN_EARNINGS;
+        $this->type = static::COURSE_LANGUAGES;
         parent::__construct($langId, $exportId);
     }
 

@@ -40,6 +40,10 @@ class ExportSubscriptions extends Export
         $count = 0;
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
+            $status = Subscription::getStatuses($row['ordsub_status']);
+            if ($row['ordsub_status'] == Subscription::ACTIVE && strtotime($row['ordsub_enddate']) < strtotime(MyDate::formatDate(date('Y-m-d H:i:s')))) {
+                $status = Label::getLabel('LBL_EXPIRED');
+            }
             fputcsv($fh, [
                 'ordsub_id' => $row['ordsub_id'],
                 'order_id' => Order::formatOrderId($row['order_id']),
@@ -53,11 +57,10 @@ class ExportSubscriptions extends Export
                 'order_net_amount' => MyUtility::formatMoney($row['order_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_addedon' => MyDate::formatDate($row['order_addedon']),
-                'ordsub_status' => Subscription::getStatuses($row['ordsub_status']),
+                'ordsub_status' => $status,
             ]);
             $count++;
         }
         return $count;
     }
-
 }

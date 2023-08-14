@@ -107,6 +107,18 @@ class ReferController extends DashboardController
         $this->_template->render(false, false);
     }
 
+   
+    public function redeemPoints()
+    {
+        $userID = FatApp::getPostedData('user_id');
+        $points = FatApp::getPostedData('reward_points');
+        $rewardPoints = new RewardPoint($userID);
+        if (!$rewardPoints->redeemPointsToWallet($points)) {
+            MyUtility::dieJsonError($rewardPoints->getError());
+        }
+        MyUtility::dieJsonSuccess(Label::getLabel('LBL_REWARD_POINTS_REEDEMED'));
+    }
+
     /**
      * Get Search Form
      * 
@@ -135,5 +147,4 @@ class ReferController extends DashboardController
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Send'));
         return $frm;
     }
-
 }

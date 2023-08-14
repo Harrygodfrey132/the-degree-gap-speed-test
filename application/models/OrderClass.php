@@ -310,6 +310,19 @@ class OrderClass extends MyAppModel
                 $notifi = new Notification($value['order_user_id'], Notification::TYPE_WALLET_CREDIT);
                 $notifi->sendNotification($notifiVar);
             }
+            if ($value['ordcls_reward_discount'] > 0) {
+                $record = new RewardPoint($value['order_user_id']);
+                $rewardPoints = RewardPoint::convertToPoints($value['ordcls_reward_discount']);
+                if (!$record->refundRewards($value['order_id'], $rewardPoints)) {
+                    $this->error = $record->getError();
+                    return false;
+                }
+            }
+            $txn = new AdminTransaction($value['ordcls_id'], AppConstant::GCLASS);
+            if (!$txn->logEarningTxn($earnings)) {
+                $this->error = $txn->getError();
+                return false;
+            }
         }
         return true;
     }

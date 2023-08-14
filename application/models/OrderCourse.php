@@ -130,7 +130,9 @@ class OrderCourse extends MyAppModel
             'teacher.user_first_name as teacher_first_name',
             'teacher.user_last_name as teacher_last_name',
             'crspro_progress',
-            'crspro_status'
+            'crspro_status',
+            'orders.order_reward_value',
+            'orders.order_user_id'
         ]);
         if (!$course = FatApp::getDb()->fetch($srch->getResultSet())) {
             $this->error = Label::getLabel('LBL_COURSE_NOT_FOUND');
@@ -262,7 +264,7 @@ class OrderCourse extends MyAppModel
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
-        $refundAmt = $course['ordcrs_amount'] - $course['ordcrs_discount'];
+        $refundAmt = $course['ordcrs_amount'] - ($course['ordcrs_discount'] + $course['order_reward_value']);
         $this->assignValues([
             'ordcrs_refund' => $refundAmt,
             'ordcrs_teacher_paid' => 0,
@@ -271,6 +273,14 @@ class OrderCourse extends MyAppModel
         if (!$this->save()) {
             $this->error = $this->getError();
             return false;
+        }
+        if ($course['order_reward_value'] > 0) {
+            $record = new RewardPoint($course['order_user_id']);
+            $rewardPoints = RewardPoint::convertToPoints($course['order_reward_value']);
+            if (!$record->refundRewards($course['order_id'], $rewardPoints)) {
+                $this->error = $record->getError();
+                return false;
+            }
         }
         if ($refundAmt > 0) {
             $txn = new Transaction($this->userId, Transaction::TYPE_LEARNER_REFUND);
@@ -348,9 +358,9 @@ class OrderCourse extends MyAppModel
         $srch->addCondition('ordcrs.ordcrs_course_id', '=', $courseId);
         $srch->addCondition('orders.order_payment_status', '=', Order::UNPAID);
         $srch->addCondition('orders.order_type', '=', Order::TYPE_COURSE);
+        $srch->addCondition('orders.order_status', '=', Order::STATUS_INPROCESS);
         $srch->addOrder('order_id', 'DESC');
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
-
 }

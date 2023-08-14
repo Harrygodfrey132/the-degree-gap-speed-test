@@ -110,18 +110,18 @@ class TeacherSearch extends YocoachSearch
             $pricesql = [];
             foreach ($post['price'] as $price) {
                 $range = AppConstant::getPriceRange(FatUtility::int($price));
-                array_push($pricesql, '(testat.testat_maxprice >= ' . MyUtility::convertToSystemCurrency($range[0]) .
-                        ' AND testat.testat_minprice <= ' . MyUtility::convertToSystemCurrency($range[1]) . ')');
+                array_push($pricesql, '(testat.testat_maxprice >= ' . floatval($range[0]??0) .
+                        ' AND testat.testat_minprice <= ' . floatval($range[1]??0) . ')');
             }
             $this->addDirectCondition(' ( ' . implode(' OR ', $pricesql) . ' ) ');
         }
         if (!empty($post['price_from']) & !empty($post['price_till'])) {
-            $this->addCondition('testat.testat_maxprice', '>=', $post['price_from']);
-            $this->addCondition('testat.testat_minprice', '<=', $post['price_till']);
+            $this->addCondition('testat.testat_maxprice', '>=', MyUtility::convertToSystemCurrency($post['price_from']));
+            $this->addCondition('testat.testat_minprice', '<=', MyUtility::convertToSystemCurrency($post['price_till']));
         } elseif (!empty($post['price_from'])) {
-            $this->addCondition('testat.testat_minprice', '>=', $post['price_from']);
+            $this->addCondition('testat.testat_minprice', '>=', MyUtility::convertToSystemCurrency($post['price_from']));
         } elseif (!empty($post['price_till'])) {
-            $this->addCondition('testat.testat_maxprice', '<=', $post['price_till']);
+            $this->addCondition('testat.testat_maxprice', '<=', MyUtility::convertToSystemCurrency($post['price_till']));
         }
         /* Week Day and Time Slot */
         $weekDays = (array) ($post['days'] ?? []);

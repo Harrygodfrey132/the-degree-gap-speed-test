@@ -466,4 +466,30 @@ class Thread extends MyAppModel
         }
         return $table->getHtml();
     }
+
+    /**
+     * Delete Threads
+     * 
+     * @return bool
+     */
+    public function markDelete(): bool
+    {
+        $record = new TableRecord(static::DB_TBL);
+        $record->assignValues(['thread_deleted' => date('Y-m-d H:i:s')]);
+        if (!$record->update(['smt' => 'thread_id = ?', 'vals' => [$this->getMainTableRecordId()]])) {
+            $this->error = $record->getError();
+            return false;
+        }
+        return true;
+    }
+
+    public static function validateById($id)
+    {
+        $srch = new SearchBase(static::DB_TBL, 'threads');
+        $srch->addCondition('threads.thread_id', '=', $id);
+        $srch->addDirectCondition('threads.thread_deleted IS NULL');
+        $srch->setPageSize(1);
+        $srch->getResultSet();
+        return $srch->recordCount() > 0 ? true : false;
+    }
 }

@@ -44,6 +44,7 @@ class ThreadSearch extends SearchBase
     {
         $this->addDirectCondition('thusr.thusr_deleted IS NULL');
         $this->addCondition('thusr.thusr_user_id', '=', $this->userId);
+        $this->addDirectCondition('thread.thread_deleted IS NULL');
     }
 
     /**
