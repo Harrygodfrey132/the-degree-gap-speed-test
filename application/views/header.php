@@ -150,7 +150,7 @@
                                         </a>
                                     </div>
                                     <div class="header-controls__item header-dropdown header-dropdown--arrow">
-                                        <?php if (count($siteLanguages) > 1 || count($siteCurrencies) > 1) { ?>
+                                        <?php if (count($siteLanguages) > 0 || count($siteCurrencies) > 0) { ?>
                                             <a class="header-controls__action header-dropdown__trigger trigger-js mobile-action" href="#languages-nav">
                                                 <svg class="icon icon--globe">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#globe-icon'; ?>"></use>
@@ -163,7 +163,7 @@
                                             <div id="languages-nav" class="header-dropdown__target">
                                                 <div class="dropdown__cover">
                                                     <div class="settings-group">
-                                                        <?php if (count($siteLanguages) > 1) { ?>
+                                                        <?php if (count($siteLanguages) > 0) { ?>
                                                             <div class="settings toggle-group">
                                                                 <div class="dropdaown__title"><?php echo Label::getLabel('LBL_SITE_LANGUAGE') ?></div>
                                                                 <a class="btn btn--bordered color-black btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteLanguage['language_name']; ?></a>
@@ -178,7 +178,7 @@
                                                                 </div>
                                                             </div>
                                                         <?php } ?>
-                                                        <?php if (count($siteCurrencies) > 1) { ?>
+                                                        <?php if (count($siteCurrencies) > 0) { ?>
                                                             <div class="settings toggle-group">
                                                                 <div class="dropdaown__title"><?php echo Label::getLabel('LBL_SITE_CURRENCY'); ?></div>
                                                                 <a class="btn btn--bordered color-black btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteCurrency['currency_name']; ?></a>
