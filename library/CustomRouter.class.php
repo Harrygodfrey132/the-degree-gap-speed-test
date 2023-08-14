@@ -127,6 +127,7 @@ class CustomRouter
                 $action = $uriPath[1] ?? 'index';
             }
         } else {
+            define('CONF_SITE_LANGUAGE', $langId);
             $controller = empty($controller) ? 'Home' : $controller;
             $action = empty($action) ? 'index' : $action;
             if (strtolower($controller) == 'dashboard') {

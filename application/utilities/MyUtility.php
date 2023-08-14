@@ -558,6 +558,25 @@ class MyUtility extends FatUtility
     }
 
     /**
+     * Generate Full Url
+     * 
+     * @param string $controller
+     * @param string $action
+     * @param array $queryData
+     * @param string $use_root_url
+     * @param type $url_rewriting
+     * @return string
+     */
+    public static function generateFullUrl($controller = '', $action = '', $queryData = [], $use_root_url = '', $url_rewriting = null)
+    {
+        $url = FatUtility::generateFullUrl($controller, $action, $queryData, $use_root_url, $url_rewriting);
+        if (FatApp::getConfig('CONF_USE_SSL') == AppConstant::YES && strpos($url, "http://") === 0) {
+            $url = "https://" . substr($url, strlen("http://"));
+        }
+        return $url;
+    }
+
+    /**
      * Format money
      * 
      * @param float $value
