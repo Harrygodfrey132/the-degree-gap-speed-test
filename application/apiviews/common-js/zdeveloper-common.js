@@ -166,7 +166,7 @@ $(document).ready(function () {
             frm.reset();
             setTimeout(function () {
                 window.location.reload();
-            }, 1000);
+            }, ALERT_CLOSE_TIME * 1000);
         });
     };
     toggleHeaderCurrencyLanguageForDevices = function () {

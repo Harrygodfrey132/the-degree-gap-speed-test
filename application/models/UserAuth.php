@@ -840,6 +840,7 @@ class UserAuth extends FatModel
      */
     public function sendSignupEmails(array $user): array
     {
+        $msg = [];
         $response = [];
         if (!empty(FatApp::getConfig('CONF_WELCOME_EMAIL_REGISTRATION'))) {
             $this->sendSignupWelcomeEmail($user);
@@ -849,9 +850,16 @@ class UserAuth extends FatModel
         }
         if (!empty(FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION'))) {
             $this->sendVerifyEmail($user);
+            $msg[] = Label::getLabel('MSG_VERIFICATION_EMAIL_SENT');
+        }
+        if (!empty(FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION'))) {
+            $msg[] = Label::getLabel('MSG_ADMIN_WILL_APPROVE_ACCOUNT');
+        }
+        if (!empty($msg)) {
+            $msg[] = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL');
             $response = [
-                'url' => MyUtility::makeFullUrl(),
-                'msg' => Label::getLabel('MSG_VERIFICATION_EMAIL_SENT')
+                'msg' => implode(", ", $msg),
+                'url' => MyUtility::makeFullUrl()
             ];
         }
         return $response;

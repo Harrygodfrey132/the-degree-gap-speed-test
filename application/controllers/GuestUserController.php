@@ -149,6 +149,7 @@ class GuestUserController extends MyAppController
             ]);
         }
         $redirectUrl = MyUtility::makeFullUrl();
+        $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_YOU_CAN_LOGIN!');
         if (
                 FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
                 FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO &&
@@ -160,12 +161,9 @@ class GuestUserController extends MyAppController
             }
             $redirectUrl = MyUtility::makeFullUrl('Account', '', [], CONF_WEBROOT_DASHBOARD);
             $autoLogin = true;
+            $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_PLEASE_WAIT!..');
         }
-        $response = [
-            'msg' => Label::getLabel('LBL_REGISTERATION_SUCCESSFULL'),
-            'redirectUrl' => $redirectUrl,
-            'autoLogin' => $autoLogin
-        ];
+        $response = ['msg' => $msg, 'redirectUrl' => $redirectUrl, 'autoLogin' => $autoLogin];
         if (API_CALL && $autoLogin) {
             $response['token'] = $auth->getToken();
             $response['user'] = User::getDetail(UserAuth::getLoggedUserId());
