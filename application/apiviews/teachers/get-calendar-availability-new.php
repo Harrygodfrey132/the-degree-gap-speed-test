@@ -4,7 +4,8 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 /* rounding off the minutes to 00, 15, 30, 45 */
 $minutes = date('i', ceil(time() / (15 * 60)) * (15 * 60));
-$currentDateTime = strtotime(date('Y-m-d H:' . $minutes . ':00'));
+$currentDateTime = strtotime(MyDate::formatDate(date('Y-m-d H:' . $minutes . ':00'), 'Y-m-d H:i:s', $timezone));
+
 /* get slots starting date according to book before setting */
 $bookingBeforeDate = strtotime('+ ' . $bookingBefore . ' Hours', $currentDateTime);
 
@@ -49,12 +50,8 @@ foreach ($userAvailability as $avail) {
                 break;
             }
 
-            /* Convert slots to user timezone */
-            $formattedStart = MyDate::formatDate(date('Y-m-d H:i:s', $startDateTime), 'Y-m-d H:i:s', $timezone);
-            $formattedEnd = MyDate::formatDate(date('Y-m-d H:i:s', $end), 'Y-m-d H:i:s', $timezone);
-
             /* skip if the slots are of next day */
-            if ((strtotime($formattedStart) < strtotime($startTime) || strtotime($formattedStart) > strtotime($endTime)) || strtotime($formattedEnd) < strtotime($startTime) || strtotime($formattedEnd) > strtotime('+ 1 minutes', strtotime($endTime))) {
+            if (($startDateTime < strtotime($startTime) || $startDateTime > strtotime($endTime)) || $end < strtotime($startTime) || $end > strtotime('+ 1 minutes', strtotime($endTime))) {
                 /* set next slot start date */
                 $startDateTime = strtotime('+ ' . $slotsDuration . ' minutes', $startDateTime);
                 continue;
@@ -62,8 +59,8 @@ foreach ($userAvailability as $avail) {
 
             /* add to slots array */
             $slots[] = [
-                'start' => $formattedStart,
-                'end' => $formattedEnd,
+                'start' => date('Y-m-d H:i:s', $startDateTime),
+                'end' => date('Y-m-d H:i:s', $end),
             ];
             /* set next slot start date */
             $startDateTime = strtotime('+ ' . $slotsDuration . ' minutes', $startDateTime);
