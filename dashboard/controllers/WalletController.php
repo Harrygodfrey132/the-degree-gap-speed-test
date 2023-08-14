@@ -422,9 +422,18 @@ class WalletController extends DashboardController
             'recordCount' => $srch->recordCount()
         ]);
         if (API_CALL) {
+            $canWithdraw = false;
+            if (User::getWalletBalance($this->siteUserId) >= FatApp::getConfig("CONF_MIN_WITHDRAW_LIMIT")) {
+                $lastWithdraw = User::getLastWithdrawal($this->siteUserId);
+                $minInterval = FatApp::getConfig("CONF_MIN_INTERVAL_WITHDRAW_REQUESTS", FatUtility::VAR_INT, 0);
+                $withdrawTime = strtotime($lastWithdraw["withdrawal_request_date"] . "+" . $minInterval . " days");
+                if (empty($lastWithdraw) || (time() - $withdrawTime) > 0) {
+                    $canWithdraw = true;
+                }
+            }
             $balance = User::getWalletBalance($this->siteUserId);
             $this->set('balance', $balance);
-            $this->set('canWithdraw', $balance >= FatApp::getConfig("CONF_MIN_WITHDRAW_LIMIT"));
+            $this->set('canWithdraw', $canWithdraw);
         }
         $this->_template->render(false, false);
     }

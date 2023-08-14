@@ -205,7 +205,7 @@ $(document).ready(function () {
             frm.reset();
             setTimeout(function () {
                 window.location.reload();
-            }, 1000);
+            }, ALERT_CLOSE_TIME * 1000);
         });
     };
     toggleHeaderCurrencyLanguageForDevices = function () {
@@ -423,11 +423,11 @@ $(document).ready(function () {
     callAnalyticsEvent = function (event_name, event_data = {}) {
         if (parseInt(GA4) === 1) {
             gtag('event', event_name, event_data);
-        }
+    }
     };
 
-     /* Bind bootstrap tooltip with ajax elements. */
-     $('[data-bs-toggle="tooltip"]').tooltip({
+    /* Bind bootstrap tooltip with ajax elements. */
+    $('[data-bs-toggle="tooltip"]').tooltip({
         trigger: 'hover'
     }).on('click', function () {
         setTimeout(() => {

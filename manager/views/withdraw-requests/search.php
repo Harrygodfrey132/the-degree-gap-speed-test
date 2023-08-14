@@ -77,10 +77,10 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $statusArr[$row['withdrawal_status']], true);
                 break;
             case 'action':
+                $action = new Action($row['withdrawal_id']);
                 if ($canEdit && empty($row['user_deleted']) && $row['withdrawal_status'] == WithdrawRequest::STATUS_PENDING) {
-                    $action = new Action($row['withdrawal_id']);
-                    $action->addOtherBtn(Label::getLabel('LBL_APPROVE'),  'updateStatus(' . $row['withdrawal_id'] . ',"' . WithdrawRequest::STATUS_COMPLETED . '","' . Label::getLabel('LBL_APPROVE') . '")', 'icon-completed');
-                    $action->addOtherBtn(Label::getLabel('LBL_DECLINE'),  'updateStatus(' . $row['withdrawal_id'] . ',"' . WithdrawRequest::STATUS_DECLINED . '","' . Label::getLabel('LBL_DECLINE') . '")', 'close');
+                    $action->addOtherBtn(Label::getLabel('LBL_APPROVE'), 'updateStatus(' . $row['withdrawal_id'] . ',"' . WithdrawRequest::STATUS_COMPLETED . '","' . Label::getLabel('LBL_APPROVE') . '")', 'icon-completed');
+                    $action->addOtherBtn(Label::getLabel('LBL_DECLINE'), 'updateStatus(' . $row['withdrawal_id'] . ',"' . WithdrawRequest::STATUS_DECLINED . '","' . Label::getLabel('LBL_DECLINE') . '")', 'close');
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
