@@ -9,7 +9,6 @@ class VideoCipher extends FatModel
 {
     private $apiKey;
     private $endpoint = '';
-    private $method = 'POST';
     private $folderId = '';
     public $params = [];
     private $hostUrl = "";
@@ -21,11 +20,6 @@ class VideoCipher extends FatModel
     public function __construct()
     {
         parent::__construct();
-    }
-
-    public function setEndpoint(string $endpoint)
-    {
-        $this->endpoint = $endpoint;
     }
 
     /**
@@ -49,23 +43,28 @@ class VideoCipher extends FatModel
 
     public function getOtp(string $id)
     {
+        if (!$this->init()) {
+            return false;
+        }
         if (empty($id)) {
             $this->error = Label::getLabel("LBL_INVALID_ID");
             return false;
         }
-        $this->setEndpoint($this->hostUrl . "videos/" . $id . "/otp");
+        $this->endpoint = $this->hostUrl . "videos/" . $id . "/otp";
         return $this->exeCurlRequest();
     }
 
     public function getCredentials()
     {
-        $this->method = 'PUT';
+        if (!$this->init()) {
+            return false;
+        }
         $this->endpoint = $this->hostUrl . 'videos?title=CourseVideo';
         if (!empty($this->folderId)) {
             $this->endpoint .= '&folderId=' . $this->folderId;
         }
 
-        if (!$response = $this->exeCurlRequest()) {
+        if (!$response = $this->exeCurlRequest('PUT')) {
             return false;
         }
         return $response;
@@ -73,10 +72,12 @@ class VideoCipher extends FatModel
 
     public function get(string $id)
     {
-        $this->method = 'GET';
+        if (!$this->init()) {
+            return false;
+        }
         $this->params = [];
         $this->endpoint = $this->hostUrl . 'videos/' . $id;
-        if (!$response = $this->exeCurlRequest()) {
+        if (!$response = $this->exeCurlRequest('GET')) {
             return false;
         }
         return $response;
@@ -84,10 +85,12 @@ class VideoCipher extends FatModel
 
     public function remove(string $id)
     {
-        $this->method = 'DELETE';
+        if (!$this->init()) {
+            return false;
+        }
         $this->endpoint = $this->hostUrl . 'videos?videos=' . $id;
 
-        if (!$this->exeCurlRequest()) {
+        if (!$this->exeCurlRequest('DELETE')) {
             return false;
         }
         return true;
@@ -95,14 +98,16 @@ class VideoCipher extends FatModel
 
     public function upload($file)
     {
-        $this->method = 'POST';
-        if (!$this->exeCurlRequest($file)) {
+        if (!$this->init()) {
+            return false;
+        }
+        if (!$this->exeCurlRequest('POST', $file)) {
             return false;
         }
         return true;
     }
 
-    private function exeCurlRequest($file = false)
+    private function exeCurlRequest(string $method = 'POST', $file = false)
     {
         $headers = array(
             "Accept: application/json",
@@ -129,7 +134,7 @@ class VideoCipher extends FatModel
             curl_setopt($curl, CURLOPT_MAXREDIRS, 10);
             curl_setopt($curl, CURLOPT_TIMEOUT, 30);
             curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $this->method);
+            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
             curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         }
 

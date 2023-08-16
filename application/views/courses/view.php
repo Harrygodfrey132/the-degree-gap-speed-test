@@ -509,7 +509,7 @@ $levels = Course::getCourseLevels();
                                                                                     <?php } ?>
                                                                                     <span class="course-topic__time">
                                                                                         <?php
-                                                                                        echo $duration = Video::convertDuration($lesson['lecture_duration'], true, true, true, false);
+                                                                                        echo $duration = Video::convertDuration($lesson['lecture_duration'], true, false);
                                                                                         ?>
                                                                                     </span>
                                                                                 </div>

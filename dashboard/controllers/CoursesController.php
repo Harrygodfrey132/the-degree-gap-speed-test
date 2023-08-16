@@ -217,7 +217,7 @@ class CoursesController extends DashboardController
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
         $image = $file->getFile($courseId);
         $dimensions = $file->getImageSizes(Afile::SIZE_LARGE);
-        $video = new Video();
+        $video = new VideoStreamer(VideoStreamer::TYPE_VIDEO_CIPHER);
 
         $this->sets([
             'frm' => $frm,
@@ -276,7 +276,7 @@ class CoursesController extends DashboardController
         if (!$course->canEditCourse()) {
             FatUtility::dieJsonError($course->getError());
         }
-        $video = new Video();
+        $video = new VideoStreamer(VideoStreamer::TYPE_VIDEO_CIPHER);
         if (!$video->upload($_FILES['course_preview_video'])) {
             FatUtility::dieJsonSuccess($video->getError());
         }
@@ -316,7 +316,7 @@ class CoursesController extends DashboardController
             FatUtility::dieJsonSuccess(Label::getLabel('MSG_IMAGE_REMOVED_SUCCESSFULLY'));
         } else {
             $videoId = Course::getAttributesById($courseId, 'course_preview_video');
-            $video = new Video();
+            $video = new VideoStreamer(VideoStreamer::TYPE_VIDEO_CIPHER);
             if (!$video->remove($videoId)) {
                 FatUtility::dieJsonError($video->getError());
             }

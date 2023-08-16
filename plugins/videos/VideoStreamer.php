@@ -1,18 +1,15 @@
 <?php
 
-class Video
+class VideoStreamer extends FatModel
 {
-    private $instance;
-    private $error;
+    private $streamer;
     private $videoId;
 
-    public function __construct()
+    const TYPE_VIDEO_CIPHER = 'VideoCipher';
+
+    public function __construct(string $type)
     {
-        $this->instance = new VideoCipher();
-        if (!$this->instance->init()) {
-            MyUtility::dieJsonError($this->instance->getError());
-            return false;
-        }
+        $this->streamer = new $type();
     }
 
     public function getVideoId()
@@ -20,46 +17,45 @@ class Video
         return $this->videoId;
     }
 
-    public function getError()
-    {
-        return $this->error;
-    }
-
     public function getUrl(string $id, $autoPlay = false)
     {
         if (empty($id)) {
             return false;
         }
-        if (!$result = $this->instance->getOtp($id)) {
+        if (!$result = $this->streamer->getOtp($id)) {
             return false;
         }
         /* returned this key in case of error */
         if (isset($result['message'])) {
             return false;
         }
-        $autoplaystr = ($autoPlay) ? '&autoplay=true' : "";
+        $params = ['otp' => $result['otp'], 'playbackInfo' => $result['playbackInfo'], 'loop' => false];
+        if ($autoPlay) {
+            $params['autoplay'] = true;
+        }
 
-        return VideoCipher::VIDEO_URL . '?otp=' . $result['otp'] . '&playbackInfo=' . $result['playbackInfo'] . '&loop=false' . $autoplaystr;
+        return VideoCipher::VIDEO_URL . '?' . http_build_query($params);
     }
 
-    public static function convertDuration($duration, $hours = true, $minutes = true, $seconds = false, $format = true)
+    public static function convertDuration($duration, $seconds = false, $format = true)
     {
         $formattedTime = [];
         $time = [];
-        if ($hours) {
-            $hrs = floor($duration / 3600);
-            if ($hrs > 0) {
-                $formattedTime[] =  $hrs . strtolower(Label::getLabel('LBL_H'));
-            }
-            $time[] = $hrs;
+
+        /* hours */
+        $hrs = floor($duration / 3600);
+        if ($hrs > 0) {
+            $formattedTime[] =  $hrs . strtolower(Label::getLabel('LBL_H'));
         }
-        if ($minutes) {
-            $min = gmdate("i", $duration);
-            if ($min > 0) {
-                $formattedTime[] = $min . strtolower(Label::getLabel('LBL_M'));
-            }
-            $time[] = $min;
+        $time[] = $hrs;
+    
+        /* minutes */
+        $min = gmdate("i", $duration);
+        if ($min > 0) {
+            $formattedTime[] = $min . strtolower(Label::getLabel('LBL_M'));
         }
+        $time[] = $min;
+
         if ($seconds) {
             $sec = gmdate("s", $duration);
             if ($sec > 0) {
@@ -85,8 +81,8 @@ class Video
             return false;
         }
 
-        if (!$credentials = $this->instance->getCredentials()) {
-            $this->error = $this->instance->getError();
+        if (!$credentials = $this->streamer->getCredentials()) {
+            $this->error = $this->streamer->getError();
             return false;
         }
         if (empty($credentials['videoId'])) {
@@ -96,7 +92,7 @@ class Video
         $this->videoId = $credentials['videoId'];
         $credentials = (array)$credentials['clientPayload'];
 
-        $this->instance->params = [
+        $this->streamer->params = [
             'policy' => $credentials['policy'],
             'key' => $credentials['key'],
             'x-amz-signature' => $credentials['x-amz-signature'],
@@ -107,8 +103,8 @@ class Video
             'success_action_redirect' => "",
             'uploadLink' => $credentials['uploadLink'],
         ];
-        if (!$this->instance->upload($file)) {
-            $this->error = $this->instance->getError();
+        if (!$this->streamer->upload($file)) {
+            $this->error = $this->streamer->getError();
             return false;
         }
         return true;
@@ -119,8 +115,8 @@ class Video
         if (empty($id)) {
             return true;
         }
-        if (!$this->instance->remove($id)) {
-            $this->error = $this->instance->getError();
+        if (!$this->streamer->remove($id)) {
+            $this->error = $this->streamer->getError();
             return false;
         }
         return true;
@@ -131,8 +127,8 @@ class Video
         if (empty($id)) {
             return true;
         }
-        if (!$response = $this->instance->get($id)) {
-            $this->error = $this->instance->getError();
+        if (!$response = $this->streamer->get($id)) {
+            $this->error = $this->streamer->getError();
             return false;
         }
         return $response;
