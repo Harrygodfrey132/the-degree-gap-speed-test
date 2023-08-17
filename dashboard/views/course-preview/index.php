@@ -197,7 +197,7 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
                                                     0
                                                 </span>
                                                 <?php
-                                                echo ' / ' . $section['section_lectures'] . ' | ' . Video::convertDuration($section['section_duration']);
+                                                echo ' / ' . $section['section_lectures'] . ' | ' . CommonHelper::convertDuration($section['section_duration']);
                                                 ?>
                                             </p>
                                         </div>
@@ -227,7 +227,7 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
                                                                             </use>
                                                                         </svg>
                                                                         <span>
-                                                                            <?php echo Video::convertDuration($lesson['lecture_duration']); ?>
+                                                                            <?php echo CommonHelper::convertDuration($lesson['lecture_duration']); ?>
                                                                         </span>
                                                                     </div>
                                                                     <?php

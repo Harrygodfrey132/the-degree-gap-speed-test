@@ -227,7 +227,7 @@ class TutorialsController extends DashboardController
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-        $videoUrl = !empty($video) ? (new Video())->getUrl($video['lecsrc_link'], true) : '';
+        $videoUrl = !empty($video) ? (new VideoStreamer())->getUrl($video['lecsrc_link'], true) : '';
         FatUtility::dieJsonSuccess([
             'videoUrl' => $videoUrl ?? '',
             'previousLecture' => isset($lectures[$lectureIds['previous']]) ? $lectures[$lectureIds['previous']]['lecture_order'] . '. ' . $lectures[$lectureIds['previous']]['lecture_title'] : '',
