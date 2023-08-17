@@ -363,8 +363,8 @@ class Lecture extends MyAppModel
             $this->error = $db->getError();
             return false;
         }
-        $video = new VideoStreamer(VideoStreamer::TYPE_VIDEO_CIPHER);
-        if (!$video->upload($post['lecsrc_link'])) {
+        $video = new VideoStreamer();
+        if (!$video->upload($post['lecsrc_link'], Afile::TYPE_COURSE_LECTURE_VIDEO)) {
             $this->error = $video->getError();
             return false;
         }
@@ -425,7 +425,7 @@ class Lecture extends MyAppModel
         }
 
         /* remove video from VideoCipher */
-        $video = new VideoStreamer(VideoStreamer::TYPE_VIDEO_CIPHER);
+        $video = new VideoStreamer();
         if (!$video->remove($media['lecsrc_link'])) {
             $this->error = $video->getError();
             return false;

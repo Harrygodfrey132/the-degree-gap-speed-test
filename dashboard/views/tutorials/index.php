@@ -122,7 +122,7 @@ echo $this->includeTemplate('tutorials/head-section.php', [
                                                 </span>
                                                 <?php
                                                 echo ' / ' . $section['section_lectures'];
-                                                $duration = Video::convertDuration($section['section_duration']);
+                                                $duration = CommonHelper::convertDuration($section['section_duration']);
                                                 echo !empty($duration) ? ' | ' . $duration : '';
                                                 ?>
                                             </p>
@@ -157,7 +157,7 @@ echo $this->includeTemplate('tutorials/head-section.php', [
                                                                             </use>
                                                                         </svg>
                                                                         <span>
-                                                                            <?php echo Video::convertDuration($lesson['lecture_duration']); ?>
+                                                                            <?php echo CommonHelper::convertDuration($lesson['lecture_duration']); ?>
                                                                         </span>
                                                                     </div>
                                                                     <?php

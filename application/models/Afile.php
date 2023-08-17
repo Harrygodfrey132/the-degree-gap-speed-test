@@ -52,6 +52,7 @@ class Afile extends FatModel
     const TYPE_COURSE_REQUEST_PREVIEW_VIDEO = 63;
     const TYPE_CATEGORY_IMAGE = 64;
     const TYPE_COURSE_PREVIEW_VIDEO = 65;
+    const TYPE_COURSE_LECTURE_VIDEO = 66;
 
     /* Image Sizes */
     const SIZE_SMALL = 'SMALL';
@@ -656,6 +657,7 @@ class Afile extends FatModel
             case static::TYPE_COURSE_IMAGE:
                 return ['png', 'jpeg', 'jpg', 'gif'];
             case static::TYPE_COURSE_PREVIEW_VIDEO:
+            case static::TYPE_COURSE_LECTURE_VIDEO:
                 return ['mp4'];
             default:
                 return [];
@@ -916,6 +918,7 @@ class Afile extends FatModel
         $maxUploadSizeAllowed = CommonHelper::getMaximumFileUploadSize(true);
         switch ($type) {
             case static::TYPE_COURSE_PREVIEW_VIDEO:
+            case static::TYPE_COURSE_LECTURE_VIDEO:
             case static::TYPE_TEACHER_APPROVAL_IMAGE:
             case static::TYPE_PAYIN:
             case static::TYPE_USER_PROFILE_IMAGE:

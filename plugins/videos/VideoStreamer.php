@@ -3,117 +3,88 @@
 class VideoStreamer extends FatModel
 {
     private $streamer;
-    private $videoId;
-
+    
     const TYPE_VIDEO_CIPHER = 'VideoCipher';
 
-    public function __construct(string $type)
+    public function __construct()
     {
-        $this->streamer = new $type();
+        parent::__construct();
+        $this->streamer = new (static::TYPE_VIDEO_CIPHER)();
     }
 
+    /**
+     * Get uploaded video id
+     *
+     * @return string
+     */
     public function getVideoId()
     {
-        return $this->videoId;
+        return $this->streamer->videoId;
     }
 
-    public function getUrl(string $id, $autoPlay = false)
+    /**
+     * Get video url
+     *
+     * @param string $id
+     * @param boolean $autoPlay
+     * @return bool|string
+     */
+    public function getUrl(string $id, bool $autoPlay = false)
     {
         if (empty($id)) {
             return false;
         }
-        if (!$result = $this->streamer->getOtp($id)) {
-            return false;
-        }
-        /* returned this key in case of error */
-        if (isset($result['message'])) {
-            return false;
-        }
-        $params = ['otp' => $result['otp'], 'playbackInfo' => $result['playbackInfo'], 'loop' => false];
-        if ($autoPlay) {
-            $params['autoplay'] = true;
-        }
-
-        return VideoCipher::VIDEO_URL . '?' . http_build_query($params);
+        return $this->streamer->generateUrl($id, $autoPlay);
     }
 
-    public static function convertDuration($duration, $seconds = false, $format = true)
+    /**
+     * Validate video file
+     *
+     * @param array $file
+     * @param int $type
+     * @return bool
+     */
+    private function validate(array $file, int $type)
     {
-        $formattedTime = [];
-        $time = [];
-
-        /* hours */
-        $hrs = floor($duration / 3600);
-        if ($hrs > 0) {
-            $formattedTime[] =  $hrs . strtolower(Label::getLabel('LBL_H'));
-        }
-        $time[] = $hrs;
-    
-        /* minutes */
-        $min = gmdate("i", $duration);
-        if ($min > 0) {
-            $formattedTime[] = $min . strtolower(Label::getLabel('LBL_M'));
-        }
-        $time[] = $min;
-
-        if ($seconds) {
-            $sec = gmdate("s", $duration);
-            if ($sec > 0) {
-                $formattedTime[] = $sec . strtolower(Label::getLabel('LBL_S'));
-            }
-            $time[] = $sec;
-        }
-        if ($format == true) {
-            return (count($formattedTime) > 0) ? implode(' ', $formattedTime) : '';
-        } else {
-            return (count($time) > 0 && array_sum($time) > 0) ? implode(':', $time) : '';
-        }
-    }
-
-    public function upload($file)
-    {
-        $VideoExtentions =  Afile::getAllowedExts(Afile::TYPE_COURSE_PREVIEW_VIDEO);
-
+        $VideoExtentions =  Afile::getAllowedExts($type);
         $fileExtention = pathinfo($file['name'], PATHINFO_EXTENSION);
 
         if (!in_array($fileExtention, $VideoExtentions)) {
             $this->error = Label::getLabel('LBL_VIDEO_EXTENSION_IS_NOT_ALLOWED');
             return false;
         }
+        return true;
+    }
 
-        if (!$credentials = $this->streamer->getCredentials()) {
-            $this->error = $this->streamer->getError();
+    /**
+     * Upload video 
+     *
+     * @param array $file
+     * @param int $type
+     * @return bool
+     */
+    public function upload(array $file, int $type)
+    {
+        if (!$this->validate($file, $type)) {
             return false;
         }
-        if (empty($credentials['videoId'])) {
-            $this->error = Label::getLabel('LBL_UNBALE_TO_UPLOAD_THE_FILE');
-            return false;
-        }
-        $this->videoId = $credentials['videoId'];
-        $credentials = (array)$credentials['clientPayload'];
-
-        $this->streamer->params = [
-            'policy' => $credentials['policy'],
-            'key' => $credentials['key'],
-            'x-amz-signature' => $credentials['x-amz-signature'],
-            'x-amz-credential' => $credentials['x-amz-credential'],
-            'x-amz-algorithm' => $credentials['x-amz-algorithm'],
-            'x-amz-date' => $credentials['x-amz-date'],
-            'success_action_status' => 201,
-            'success_action_redirect' => "",
-            'uploadLink' => $credentials['uploadLink'],
-        ];
-        if (!$this->streamer->upload($file)) {
+        if (!$this->streamer->uploadVideo($file)) {
             $this->error = $this->streamer->getError();
             return false;
         }
         return true;
     }
 
+    /**
+     * Remove video
+     *
+     * @param string $id
+     * @return bool
+     */
     public function remove(string $id)
     {
         if (empty($id)) {
-            return true;
+            return false;
         }
         if (!$this->streamer->remove($id)) {
             $this->error = $this->streamer->getError();
@@ -122,10 +93,16 @@ class VideoStreamer extends FatModel
         return true;
     }
 
+    /**
+     * Get video details
+     *
+     * @param string $id
+     * @return bool|array
+     */
     public function getDetails(string $id)
     {
         if (empty($id)) {
-            return true;
+            return false;
         }
         if (!$response = $this->streamer->get($id)) {
             $this->error = $this->streamer->getError();

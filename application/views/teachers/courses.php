@@ -49,7 +49,7 @@
                     </div>
                     <div class="card-element">
                         <div class="card-element__item">
-                            <span><?php echo Video::convertDuration($crs['course_duration']); ?></span>
+                            <span><?php echo CommonHelper::convertDuration($crs['course_duration']); ?></span>
                         </div>
                         <div class="card-element__item">
                             <span><?php echo $crs['course_lectures'] . ' ' . Label::getLabel('LBL_LECTURES'); ?></span>
