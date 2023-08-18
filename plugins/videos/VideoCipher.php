@@ -5,14 +5,13 @@
  * 
  * @author Fatbit Technologies
  */
-class VideoCipher extends FatModel
+class VideoCipher extends VideoStreamer
 {
     private $apiKey;
-    private $endpoint = '';
-    private $method = 'POST';
-    private $folderId = '';
-    public $params = [];
+    public  $params = [];
     private $hostUrl = "";
+    public  $videoId;
+
 
     const HOST_DEV = 'https://dev.vdocipher.com/api/';
     const HOST_LIVE = 'https://vdocipher.com/api/';
@@ -20,16 +19,10 @@ class VideoCipher extends FatModel
 
     public function __construct()
     {
-        parent::__construct();
-    }
-
-    public function setEndpoint(string $endpoint)
-    {
-        $this->endpoint = $endpoint;
     }
 
     /**
-     * Initialize Translator Method
+     * Initialize Method
      * 
      * @return bool
      */
@@ -40,123 +33,229 @@ class VideoCipher extends FatModel
             $this->error = Label::getLabel("LBL_CIPHER_CONFIGURATION_NOT_SET");
             return false;
         }
-        $this->folderId = FatApp::getConfig('CONF_VIDEO_CIPHER_FOLDER_ID'); 
+        
         $isLive =  FatApp::getConfig('CONF_ENABLE_LIVE_VIDEO_CIPHER');
         $this->hostUrl = ($isLive) ? self::HOST_LIVE : self::HOST_DEV;
 
         return true;
     }
 
-    public function getOtp(string $id)
+    /**
+     * Generate video url
+     *
+     * @param string $id
+     * @param boolean $autoPlay
+     * @return string
+     */
+    public function generateUrl(string $id, bool $autoPlay = false)
     {
-        if (empty($id)) {
-            $this->error = Label::getLabel("LBL_INVALID_ID");
+        if (!$this->init()) {
             return false;
         }
-        $this->setEndpoint($this->hostUrl . "videos/" . $id . "/otp");
-        return $this->exeCurlRequest();
-    }
-
-    public function getCredentials()
-    {
-        $this->method = 'PUT';
-        $this->endpoint = $this->hostUrl . 'videos?title=CourseVideo';
-        if (!empty($this->folderId)) {
-            $this->endpoint .= '&folderId=' . $this->folderId;
-        }
-
-        if (!$response = $this->exeCurlRequest()) {
+        /* get Otp */
+        if (!$result = $this->exeCurlRequest($this->hostUrl . "videos/" . $id . "/otp")) {
             return false;
         }
-        return $response;
+        /* returned this key in case of error */
+        if (isset($result['message'])) {
+            return false;
+        }
+        $params = ['otp' => $result['otp'], 'playbackInfo' => $result['playbackInfo'], 'loop' => false];
+        if ($autoPlay) {
+            $params['autoplay'] = true;
+        }
+        return static::VIDEO_URL . '?' . http_build_query($params);
     }
 
+    /**
+     * Get video details
+     *
+     * @param string $id
+     * @return array|bool
+     */
     public function get(string $id)
     {
-        $this->method = 'GET';
+        if (!$this->init()) {
+            return false;
+        }
         $this->params = [];
-        $this->endpoint = $this->hostUrl . 'videos/' . $id;
-        if (!$response = $this->exeCurlRequest()) {
+        if (!$response = $this->exeCurlRequest($this->hostUrl . 'videos/' . $id, 'GET')) {
             return false;
         }
         return $response;
     }
 
+    /**
+     * Remove video
+     *
+     * @param string $id
+     * @return bool
+     */
     public function remove(string $id)
     {
-        $this->method = 'DELETE';
-        $this->endpoint = $this->hostUrl . 'videos?videos=' . $id;
-
-        if (!$this->exeCurlRequest()) {
+        if (!$this->init()) {
+            return false;
+        }
+        if (!$this->exeCurlRequest($this->hostUrl . 'videos?videos=' . $id, 'DELETE')) {
             return false;
         }
         return true;
     }
 
-    public function upload($file)
+    /**
+     * Upload file
+     *
+     * @param array $file
+     * @return bool
+     */
+    public function uploadVideo(array $file)
     {
-        $this->method = 'POST';
-        if (!$this->exeCurlRequest($file)) {
+        if (!$this->init()) {
+            return false;
+        }
+
+        /* get credentials */
+        $url = $this->hostUrl . 'videos?title=CourseVideo';
+        $folderId = FatApp::getConfig('CONF_VIDEO_CIPHER_FOLDER_ID', FatUtility::VAR_STRING, '');
+        $url .= !empty($folderId) ? '&folderId=' . $folderId : '';
+        if (!$credentials = $this->exeCurlRequest($url, 'PUT')) {
+            return false;
+        }
+        if (empty($credentials['videoId'])) {
+            $this->error = Label::getLabel('LBL_UNBALE_TO_UPLOAD_THE_FILE');
+            return false;
+        }
+
+        /* get video id */
+        $this->videoId = $credentials['videoId'];
+        $credentials = (array)$credentials['clientPayload'];
+
+        $this->params = [
+            'policy' => $credentials['policy'],
+            'key' => $credentials['key'],
+            'x-amz-signature' => $credentials['x-amz-signature'],
+            'x-amz-credential' => $credentials['x-amz-credential'],
+            'x-amz-algorithm' => $credentials['x-amz-algorithm'],
+            'x-amz-date' => $credentials['x-amz-date'],
+            'success_action_status' => 201,
+            'success_action_redirect' => "",
+        ];
+        if (!$this->exeCurlRequest($credentials['uploadLink'], 'POST', $file)) {
             return false;
         }
         return true;
     }
 
-    private function exeCurlRequest($file = false)
+    /**
+     * Set common headers for curl
+     *
+     * @return array
+     */
+    private function getCommonHeaders()
     {
-        $headers = array(
+        return [
             "Accept: application/json",
             "Authorization: Apisecret " . $this->apiKey,
             "Content-Type: application/json"
-        );
-        $params = !empty($this->params) ? json_encode($this->params) : [];
-        if ($file) {
-            $uploadCredentials = $this->params;
-            $filePath = $file['tmp_name'];
-            $filetype = $file['type'];
-            $filename = $file['name'];
-            $curl = curl_init($uploadCredentials['uploadLink']);
-            unset($uploadCredentials['uploadLink']);
-            curl_setopt($curl, CURLOPT_POST, 1);
-            $uploadCredentials['file'] =  new \CurlFile($filePath, $filetype, $filename);
-            curl_setopt($curl, CURLOPT_POSTFIELDS, $uploadCredentials);
-            curl_setopt($curl, CURLOPT_FOLLOWLOCATION, 1);
-        } else {
-            $curl = curl_init();
-            curl_setopt($curl, CURLOPT_POSTFIELDS, $params);
-            curl_setopt($curl, CURLOPT_URL, $this->endpoint);
-            curl_setopt($curl, CURLOPT_ENCODING, "");
-            curl_setopt($curl, CURLOPT_MAXREDIRS, 10);
-            curl_setopt($curl, CURLOPT_TIMEOUT, 30);
-            curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
-            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $this->method);
-            curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
-        }
+        ];
+    }
+    
+    /**
+     * Set common options for curl
+     *
+     */
+    private function setCommonOptions($curl)
+    {
+        curl_setopt_array($curl, [
+            CURLOPT_RETURNTRANSFER => 1,
+            CURLOPT_SSL_VERIFYHOST => 0,
+            CURLOPT_SSL_VERIFYPEER => 0,
+            CURLOPT_ENCODING => "",
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 30,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1
+        ]);
+    }
 
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
-        curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+    /**
+     * Set options for file upload
+     *
+     */
+    private function setUpFileUploadOptions($curl, $file)
+    {
+        curl_setopt_array($curl, [
+            CURLOPT_POST => 1,
+            CURLOPT_POSTFIELDS => array_merge($this->params, ['file' => new \CurlFile($file['tmp_name'], $file['type'], $file['name'])]),
+            CURLOPT_FOLLOWLOCATION => 1
+        ]);
+    }
+
+    /**
+     * Set options for other curl requests
+     *
+     */
+    private function setUpRegularRequestOptions($curl)
+    {
+        $params = !empty($this->params) ? json_encode($this->params) : [];
+
+        curl_setopt_array($curl, [
+            CURLOPT_POSTFIELDS => $params,
+            CURLOPT_HTTPHEADER => $this->getCommonHeaders()
+        ]);
+    }
+
+    /**
+     * Execute curl request
+     *
+     * @param string $url
+     * @param string $method
+     * @param boolean $file
+     * @return bool|array
+     */
+    private function exeCurlRequest(string $url, string $method = 'POST', $file = false)
+    {
+        $curl = curl_init($url);
+
+        if ($file) {
+            $this->setUpFileUploadOptions($curl, $file);
+        } else {
+            $this->setUpRegularRequestOptions($curl);
+            curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
+        }
+        $this->setCommonOptions($curl);
 
         $response = curl_exec($curl);
         $httpcode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-        $err = curl_error($curl);
+        $error = curl_error($curl);
         curl_close($curl);
+
         if ($file) {
-            if (!$err && $httpcode === 201) {
-                return true;
-            } else {
-                $this->error = "cURL Error #:" . (($err) ? $err : $response);
-                return false;
-            }
+            return $this->handleFileResponse($response, $httpcode, $error);
         } else {
-            if ($err) {
-                $this->error = "cURL Error #:" . $err;
-                return false;
-            } elseif (!empty($response['message'])) {
-                $this->error = "Error :" . $response['message'];
-                return false;
-            }
-            return (array)json_decode($response, true);
+            return $this->handleRegularResponse($response, $error);
         }
+    }
+
+    private function handleFileResponse($response, $httpCode, $error)
+    {
+        if (!$error && $httpCode === 201) {
+            return true;
+        } else {
+            $this->error = "cURL Error #:" . (($error) ? $error : $response);
+            return false;
+        }
+        return true;
+    }
+
+    private function handleRegularResponse($response, $error)
+    {
+        if ($error) {
+            $this->error = "cURL Error #:" . $error;
+            return false;
+        } elseif (!empty($response['message'])) {
+            $this->error = "Error :" . $response['message'];
+            return false;
+        }
+        return (array) json_decode($response, true);
     }
 }

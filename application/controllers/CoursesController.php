@@ -188,7 +188,7 @@ class CoursesController extends MyAppController
         $course = FatApp::getDb()->fetch($srch->getResultSet());
         $this->sets([
             'course' => $course,
-            'videoUrl' => (new Video())->getUrl($course['course_preview_video'])
+            'videoUrl' => (new VideoStreamer())->getUrl($course['course_preview_video'])
         ]);
 
         $this->_template->render(false, false);

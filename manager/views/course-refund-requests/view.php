@@ -65,7 +65,7 @@
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_DURATION'); ?></th>
-                    <td><?php echo YouTube::convertDuration($requestData['course_duration']); ?></td>
+                    <td><?php echo CommonHelper::convertDuration($requestData['course_duration']); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_STATUS'); ?></th>
