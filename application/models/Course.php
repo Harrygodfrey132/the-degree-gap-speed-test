@@ -1091,7 +1091,7 @@ class Course extends MyAppModel
         $srch->addMultipleFields([
             'ordcrs_commission', 'ordcrs_amount', 'ordcrs_discount', 'ordcrs_id', 'order_id',
             'teacher.user_id as teacher_id', 'teacher.user_email as teacher_email', 'teacher.user_first_name',
-            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id'
+            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id','orders.order_reward_value'
         ]);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();

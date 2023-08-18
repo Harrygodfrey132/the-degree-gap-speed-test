@@ -128,7 +128,7 @@ class Lesson extends MyAppModel
         }
         /** add the Lesson log */
         $sessionLog = new SessionLog($this->mainTableRecordId, AppConstant::LESSON);
-        if (!$sessionLog->addCompletedLessonLog($this->userId, $this->userType)) {
+        if (!$sessionLog->addCompletedLessonLog($this->userType == User::SYSTEMS ? 0 : $this->userId, $this->userType)) {
             $this->error = $sessionLog->getError();
             $db->rollbackTransaction();
             return false;
@@ -1196,7 +1196,7 @@ class Lesson extends MyAppModel
             $this->error = $txn->getError();
             return false;
         }
-       
+
         if ($lesson['ordles_reward_discount'] > 0) {
             $record = new RewardPoint($lesson['order_user_id']);
             $rewardPoints = RewardPoint::convertToPoints($lesson['ordles_reward_discount']);

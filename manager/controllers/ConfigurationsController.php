@@ -634,6 +634,9 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_APPLY_TO_TEACH_MAX_ATTEMPT"), "CONF_MAX_TEACHER_REQUEST_ATTEMPT");
                 $fld->requirements()->setRange(0, 10);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_APPLY_TO_TEACH_MAX_ATTEMPT") . "</small>";
+                $fld = $frm->addIntegerField(Label::getLabel("LBL_AUTO_COMPLETE_LESSON_AFTER_X_HOURS"), "CONF_AUTOCOMPLETE_LESSON_SESSION");
+                $fld->requirements()->setRange(0, 10);
+                $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_AUTO_COMPLETE_LESSON_AFTER_X_HOURS") . "</small>";
                 break;
             case Configurations::FORM_DASHBOARD_CLASSES:
                 $frm->addHtml('', 'dashboard_classes', '<h3>' . Label::getLabel('LBL_DASHBOARD_CLASSES') . '</h3>');
@@ -663,6 +666,9 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_Class_Max_learners"), "CONF_GROUP_CLASS_MAX_LEARNERS");
                 $fld->requirements()->setRange(1, 99999);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_CLASS_MAX_LEARNERS") . "</small>";
+                $fld = $frm->addIntegerField(Label::getLabel("LBL_AUTO_COMPLETE_CLASSES_AFTER_X_HOURS"), "CONF_AUTOCOMPLETE_CLASSES_SESSION");
+                $fld->requirements()->setRange(0, 10);
+                $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_AUTO_COMPLETE_CLASSES_AFTER_X_HOURS") . "</small>";
                 break;
             case Configurations::FORM_DASHBOARD_COURSES:
                 if (!Course::isEnabled()) {
