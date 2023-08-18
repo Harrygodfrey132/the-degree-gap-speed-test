@@ -5,10 +5,9 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->setFormTagAttribute('id', 'frmLectureMedia' . $time);
 $frm->setFormTagAttribute('onsubmit', 'setupLectureMedia("frmLectureMedia' . $time . '"); return false;');
 $videoFld = $frm->getField('lecsrc_link');
-$videoFld->addFieldTagAttribute('onblur', 'validateVideolink(this);');
-$videoFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_VIDEO_LINK_PLACEHOLDER'));
 $fld = $frm->getField('btn_cancel');
 $fld->setFieldTagAttribute('onclick', 'cancelLecture("' . $lectureId . '");');
+$lecsrcId = $frm->getField('lecsrc_id');
 ?>
 <div class="card-box card-group-js is-active" id="lectureMediaForm<?php echo $time; ?>">
     <!-- [ LECTURE TITLE ========= -->
@@ -72,6 +71,44 @@ $fld->setFieldTagAttribute('onclick', 'cancelLecture("' . $lectureId . '");');
                         </div>
                     </div>
                     <div class="row">
+                        <?php
+                        if ($lectureRes && !empty($lectureRes['lecsrc_link_name'])) {
+                        ?>
+                            <div class="col-md-1">
+                                <div class="page-steps" style="padding:0;">
+                                    <ul>
+                                        <li class="is-active <?php echo ($lectureRes['lecsrc_duration'] > 0) ? 'is-completed' : 'is-progress'; ?>">
+                                            <span class="step-sign">
+                                                <a></a>
+                                            </span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        <?php
+                        }
+                        ?>
+
+
+                        <div class="col-md-11">
+                            <div class="field-set">
+                                <?php if (!empty($videoFld->value)) {
+                                    echo $lectureRes['lecsrc_link_name'];
+                                ?>
+
+                                    <a href="javascript:void(0);" onclick="removeLectureVideo('<?php echo $lecsrcId->value; ?>');" class="btn btn--equal btn--transparent is-hover color-gray-1000">
+                                        <svg class="icon icon--edit icon--small">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#trash"></use>
+                                        </svg>
+                                        <div class="tooltip tooltip--top bg-black">
+                                            <?php echo Label::getLabel('LBL_DELETE'); ?>
+                                        </div>
+                                    </a>
+                                <?php } ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="step-actions">
                                 <?php
@@ -84,7 +121,7 @@ $fld->setFieldTagAttribute('onclick', 'cancelLecture("' . $lectureId . '");');
                     <?php
                     echo $frm->getFieldHtml('lecsrc_lecture_id');
                     echo $frm->getFieldHtml('lecsrc_course_id');
-                    echo $frm->getFieldHtml('lecsrc_id');
+                    echo $lecsrcId->getHtml();
                     ?>
                     </form>
                     <?php echo $frm->getExternalJs(); ?>

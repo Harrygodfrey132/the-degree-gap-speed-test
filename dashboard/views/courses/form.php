@@ -30,4 +30,4 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
         var courseId = "<?php echo $courseId ?>";
         var siteLangId = "<?php echo $siteLangId; ?>";
     </script>
-    <script src="//www.youtube.com/player_api"></script>
+    

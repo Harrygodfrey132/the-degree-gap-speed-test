@@ -16,7 +16,7 @@ class Lecture extends MyAppModel
     const TYPE_RESOURCE_EXTERNAL_URL = 1;
     const TYPE_RESOURCE_UPLOAD_FILE = 2;
     const TYPE_RESOURCE_LIBRARY = 3;
-    
+
     private $userId;
 
     /**
@@ -246,7 +246,9 @@ class Lecture extends MyAppModel
         $srch->addMultipleFields([
             'lecsrc_id',
             'lecsrc_link',
-            'lecsrc_lecture_id'
+            'lecsrc_lecture_id',
+            'lecsrc_link_name',
+            'lecsrc_duration'
         ]);
         $srch->doNotCalculateRecords();
 
@@ -361,15 +363,20 @@ class Lecture extends MyAppModel
             $this->error = $db->getError();
             return false;
         }
-        if (!$duration = YouTube::getYoutubeVideoDuration($post['lecsrc_link'])) {
-            $this->error = Label::getLabel('LBL_UNABLE_TO_GET_VIDEO_DETAILS');
+        $video = new VideoStreamer();
+        if (!$video->upload($post['lecsrc_link'], Afile::TYPE_COURSE_LECTURE_VIDEO)) {
+            $this->error = $video->getError();
             return false;
+        }
+        if ($post['lecsrc_id'] > 0) {
+            if (!$this->removeMedia($post['lecsrc_id'])) {
+                return false;
+            }
         }
         $data = [
             'lecsrc_id' => $post['lecsrc_id'],
             'lecsrc_type' => static::TYPE_RESOURCE_EXTERNAL_URL,
-            'lecsrc_duration' => $duration,
-            'lecsrc_link' => $post['lecsrc_link'],
+            'lecsrc_link' => $video->getVideoId(),
             'lecsrc_lecture_id' => $this->getMainTableRecordId(),
             'lecsrc_course_id' => $post['lecsrc_course_id'],
         ];
@@ -378,30 +385,49 @@ class Lecture extends MyAppModel
         } else {
             $data['lecsrc_updated'] = date('Y-m-d H:i:s');
         }
+
+        $fileName = $post['lecsrc_link']['name'];
+        if ($fileName) {
+            $data['lecsrc_link_name'] = $fileName;
+        }
         /* save external url media */
         if (!$db->insertFromArray(static::DB_TBL_LECTURE_RESOURCE, $data, true, [], $data)) {
             $this->error = $db->getError();
             return false;
         }
-        /* update lecture duration */
-        if (!$this->setDuration()) {
-            return false;
-        }
-        /* update section duration */
-        $sectionId = Lecture::getAttributesById($this->getMainTableRecordId(), 'lecture_section_id');
-        $section = new Section($sectionId);
-        if (!$section->setDuration()) {
-            $this->error = $section->getError();
-            return false;
-        }
-        /* update course duration */
-        $course = new Course($post['lecsrc_course_id']);
-        if (!$course->setDuration()) {
-            $this->error = $course->getError();
-            return false;
-        }
+
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Remove lecture video
+     *
+     * @param int $lecResourceId
+     * @param string $videoId
+     * @return bool
+     */
+    public function removeMedia(int $lecResourceId)
+    {
+        $media = $this->getMediaById($lecResourceId);
+        if (empty($media)) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST') . '1';
+            return false;
+        }
+
+        $db = FatApp::getDb();
+        if (!$db->deleteRecords(Lecture::DB_TBL_LECTURE_RESOURCE, ['smt' => 'lecsrc_id = ?', 'vals' => [$lecResourceId]])) {
+            $this->error = $db->getError();
+            return false;
+        }
+
+        /* remove video from VideoCipher */
+        $video = new VideoStreamer();
+        if (!$video->remove($media['lecsrc_link'])) {
+            $this->error = $video->getError();
             return false;
         }
         return true;
@@ -426,11 +452,14 @@ class Lecture extends MyAppModel
         if ($row) {
             $duration = $row['lecture_duration'];
         }
+
         /* get lecture content duration */
         $content = static::getAttributesById($this->getMainTableRecordId(), 'lecture_details');
         $content = strip_tags($content);
         $content = count(explode(' ', $content));
         $row['lecture_duration'] = (ceil($content / 100) * 60) + $duration;
+
+
         /* update lecture duration */
         $this->assignValues($row);
         if (!$this->save()) {
@@ -501,7 +530,18 @@ class Lecture extends MyAppModel
             'lecture.lecture_id',
             'lecture.lecture_course_id',
             'lecture.lecture_section_id',
-        ]); 
+        ]);
+        return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
+    public function getMediaById(int $id)
+    {
+        $srch = new SearchBase(static::DB_TBL_LECTURE_RESOURCE);
+        $srch->addCondition('lecsrc_id', '=', $id);
+        $srch->addDirectCondition('lecsrc_deleted IS NULL');
+        $srch->addMultipleFields(['lecsrc_id', 'lecsrc_link', 'lecsrc_lecture_id']);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 }

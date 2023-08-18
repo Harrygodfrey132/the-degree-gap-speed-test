@@ -2,18 +2,35 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 $frm->setFormTagAttribute('class', 'form');
-$frm->setFormTagAttribute('onsubmit', 'setupPreviewVideo(this); return(false);');
+$frm->setFormTagAttribute('onsubmit', 'intendedLearnersForm(this); return(false);');
 $frm->setFormTagAttribute('id', 'frmCourses');
 $crsFld = $frm->getField('course_image');
 $crsFld->setFieldTagAttribute('onchange', 'setupMedia()');
 $videoFld = $frm->getField('course_preview_video');
-$videoFld->addFieldTagAttribute('onblur', 'validateVideolink(this);');
-$videoFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_VIDEO_LINK_PLACEHOLDER'));
+$videoFld->addFieldTagAttribute('onchange', 'uploadVideo(this);');
 $fld = $frm->getField('btn_submit');
 $fld->setFieldTagAttribute('class', 'btn btn--primary -no-border');
-$videoId = YouTube::getVideoId($videoFld->value);
-echo $frm->getFormTag();
+$fld = $frm->getField('btn_submit');
 ?>
+<style>
+    .media-placeholder__reload {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        cursor: pointer;
+    }
+
+    .media-placeholder__reload svg {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        display: block;
+        fill: var(--color-primary);
+    }
+</style>
+<?php echo $frm->getFormTag(); ?>
 <div class="page-layout">
     <div class="page-layout__small">
         <?php echo $this->includeTemplate('courses/sidebar.php', ['frm' => $frm, 'active' => 1, 'courseId' => $courseId]) ?>
@@ -51,7 +68,7 @@ echo $frm->getFormTag();
                                     <?php if ($image) { ?>
                                         <div class="media-placeholder__preview">
                                             <img src="<?php echo MyUtility::makeUrl('Image', 'show', [Afile::TYPE_COURSE_IMAGE, $courseId, 'LARGE'], CONF_WEBROOT_FRONT_URL) . '?=' . time(); ?> alt="">
-                                            <a href=" javascript:void(0)" class="close" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
+                                                <a href=" javascript:void(0)" class="close" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
                                         </div>
                                     <?php } else { ?>
                                         <svg class="media-placeholder__default">
@@ -87,32 +104,50 @@ echo $frm->getFormTag();
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
                                 <div class="media-placeholder ratio ratio--16by9">
-                                    <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo!empty($videoId) ? 'block' : 'none'; ?>">
-                                        <div id="YTPlayerJs"></div>
+                                    <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>">
+                                        <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
                                         <!-- [ DEFAULT ICON ========= -->
-                                        <a href=" javascript:void(0)" class="close" onclick="removeMedia();"></a>
+                                        <a href="javascript:void(0)" class="close" onclick="removeMedia();"></a>
                                     </div>
-                                    <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo empty($videoId) ? 'block' : 'none'; ?>">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
+                                    <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo empty($videoUrl) ? 'block' : 'none'; ?>">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
                                     </svg>
+                                    <span class="media-placeholder__reload" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
+                                        <a href=" javascript:void(0)" onclick="mediaForm();"> <svg width="100%" height="100%">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
+                                            </svg>
+                                            <span class="underline color-primary margin-top-2">Click to Reload</span></a>
+                                    </span>
                                     <!-- ] -->
                                 </div>
                             </div>
                             <div class="media-uploader__content">
                                 <h6 class="margin-bottom-4">
-                                    <?php echo $videoFld->getCaption(); ?>
+                                    <?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?>
                                     <span class="spn_must_field">*</span>
                                 </h6>
                                 <p class="style-italic margin-bottom-8">
                                     <?php
-                                    echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO_INFO');
+                                    $lblVideo = Label::getLabel('LBL_COURSE_PREVIEW_VIDEO_INFO');
+                                    echo str_replace(
+                                        ['{extensionsVideo}', '{filesizeVideo}'],
+                                        [implode(', ', $videoExtensions), $filesize],
+                                        $lblVideo
+                                    );
+                                    ?>
+
+                                    <?php
+
                                     echo Label::getLabel('LBL_LEARN_HOW_TO_MAKE_YOURS_AWESOME!');
                                     ?>
                                 </p>
-                                <?php echo $videoFld->getHtml(); ?>
-                                <p class="margin-top-2 link-color underline">
-                                    <a href="javascript:void(0);" class="btn color-primary btn--bordered" onclick="previewVideo();"><?php echo Label::getLabel('LBL_PREVIEW'); ?></a>
-                                </p>
+                                <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
+                                    <svg class="icon icon--back margin-right-3">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#video-camera"></use>
+                                    </svg>
+                                    <?php echo Label::getLabel('LBL_UPLOAD_VIDEO'); ?>
+                                    <?php echo $frm->getFieldHtml('course_preview_video'); ?>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -124,26 +159,3 @@ echo $frm->getFormTag();
 <?php echo $frm->getFieldHtml('course_id'); ?>
 </form>
 <?php echo $frm->getExternalJS(); ?>
-<script>
-    var player;
-    $(document).ready(function () {
-        player = new YT.Player('YTPlayerJs', {
-            width: '100%',
-            height: '100%',
-            videoId: '<?php echo $videoId ?>',
-            playerVars: {
-                'autoplay': 0
-            },
-        });
-    });
-    previewVideo = function () {
-        let regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=|\?v=)([^#\&\?]*).*/;
-        let url = $.trim($('input[name="course_preview_video"]').val());
-        let matches = url.match(regExp);
-        if (matches && matches[2].length == 11) {
-            player.loadVideoById(matches[2]);
-            $('.videoDefaultJs').hide();
-            $('.videoPreviewJs').show();
-        }
-    }
-</script>

@@ -54,7 +54,7 @@ class TutorialsController extends DashboardController
             if (!$progress->save()) {
                 FatUtility::exitWithErrorCode(404);
             }
-            
+
             $ordcrs = new OrderCourse($data['crspro_ordcrs_id']);
             $ordcrs->setFldValue('ordcrs_status', OrderCourse::IN_PROGRESS);
             if (!$ordcrs->save()) {
@@ -101,7 +101,7 @@ class TutorialsController extends DashboardController
         /* format lectures stats */
         $progress = new CourseProgress($progressId);
         $lectureStats = $progress->getLectureStats($sections);
-        
+
         $this->sets([
             'course' => $course,
             'sections' => $sections,
@@ -223,15 +223,16 @@ class TutorialsController extends DashboardController
         ]);
         $srch->addCondition('lecture.lecture_id', 'IN', [$lectureId, $lectureIds['next'], $lectureIds['previous']]);
         $lectures = $srch->fetchAndFormat();
-        $this->sets([
-            'lecture' => isset($lectures[$lectureId]) ? $lectures[$lectureId]: [],
-            'previousLecture' => isset($lectures[$lectureIds['previous']]) ? $lectures[$lectureIds['previous']] : [],
-            'nextLecture' => isset($lectures[$lectureIds['next']]) ? $lectures[$lectureIds['next']] : [],
-        ]);
+
         /* get lecture video */
         $resource = new Lecture($lectureId);
-        $this->set('video', $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL));
-        $this->_template->render(false, false, 'tutorials/get-video.php');
+        $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
+        $videoUrl = !empty($video) ? (new VideoStreamer())->getUrl($video['lecsrc_link'], true) : '';
+        FatUtility::dieJsonSuccess([
+            'videoUrl' => $videoUrl ?? '',
+            'previousLecture' => isset($lectures[$lectureIds['previous']]) ? $lectures[$lectureIds['previous']]['lecture_order'] . '. ' . $lectures[$lectureIds['previous']]['lecture_title'] : '',
+            'nextLecture' => isset($lectures[$lectureIds['next']]) ? $lectures[$lectureIds['next']]['lecture_order'] . '. ' . $lectures[$lectureIds['next']]['lecture_title'] : '',
+        ]);
     }
 
     /**
@@ -315,7 +316,7 @@ class TutorialsController extends DashboardController
         $progress = CourseProgress::getAttributesById($progressId, ['crspro_progress', 'crspro_completed']);
         $response = ['progress' => $progress['crspro_progress']];
         if (
-            $progressData['crspro_progress'] != $progress['crspro_progress'] && 
+            $progressData['crspro_progress'] != $progress['crspro_progress'] &&
             (int)$progress['crspro_progress'] == 100
         ) {
             $response['is_completed'] = ($progress['crspro_completed']) ? true : false;
