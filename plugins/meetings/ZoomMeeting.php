@@ -1,5 +1,7 @@
 <?php
 
+use Firebase\JWT\JWT;
+
 class ZoomMeeting extends AbstractMeeting
 {
 
@@ -11,6 +13,7 @@ class ZoomMeeting extends AbstractMeeting
     public const ROLE_LEARNER = 0;
     public const DB_TBL_USERS = 'tbl_zoom_users';
     public const BASE_URL = 'https://api.zoom.us/v2';
+    public const OAUTH_URL = 'https://zoom.us/oauth/token';
     public const USER_TYPE_BASIC = 1;
     public const USER_TYPE_LICENSED = 2;
 
@@ -45,9 +48,11 @@ class ZoomMeeting extends AbstractMeeting
         }
         /* Validate Meeting Tool Settings */
         if (
-                empty($this->settings['api_key']) ||
-                empty($this->settings['api_secret']) ||
-                empty($this->settings['jwt_token'])
+                empty($this->settings['oauth_account_id']) ||
+                empty($this->settings['oauth_client_id']) ||
+                empty($this->settings['oauth_client_secret']) ||
+                empty($this->settings['sdk_client_id']) ||
+                empty($this->settings['sdk_client_secret'])
         ) {
             $this->error = Label::getLabel("MSG_ZOOM_MEETING_NOT_CONFIGURED");
             return false;
@@ -97,7 +102,7 @@ class ZoomMeeting extends AbstractMeeting
             return false;
         }
         $meeting['appUrl'] = $this->getAppUrl();
-        $meeting['joinUrl'] = $this->getJoinUrl($meet['recordId'], $meet['recordType']);
+        $meeting['joinUrl'] = $this->getJoinUrl($meet['recordId'], $meet['recordType'], $userId);
         return $meeting;
     }
 
@@ -126,6 +131,8 @@ class ZoomMeeting extends AbstractMeeting
             'agenda' => $meeting['title'],
             'duration' => $meeting['duration'],
             'timezone' => $meeting['timezone'],
+            'recordId' => $meeting['recordId'],
+            'recordType' => $meeting['recordType'],
             'start_time' => date('c', strtotime($meeting['starttime'])),
             'type' => 2
         ];
@@ -178,17 +185,20 @@ class ZoomMeeting extends AbstractMeeting
      * @param int $recordType
      * @return string
      */
-    public function getJoinUrl(int $recordId, int $recordType): string
+    public function getJoinUrl(int $recordId, int $recordType, int $userId): string
     {
+        $apptoken = (new AppToken())->getToken($userId);
+        $token = $apptoken['apptkn_token'] ?? '';
         $meetingConfig = [
             "mn" => $this->meeting['id'], "name" => $this->meeting['user_first_name'] . ' ' . $this->meeting['user_last_name'],
             "pwd" => '', "role" => $this->meeting['user_role'],
             "email" => $this->meeting['user_email'],
             "lang" => "en-US",
             "signature" => $this->meeting['user_signature'],
-            "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType]),
+            "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType]) . '?token=' . $token,
             "china" => 0,
-            'apiKey' => $this->settings['api_key']
+            'sdkKey' => $this->settings['sdk_client_id'],
+            'token' => $token
         ];
         $configs = [];
         foreach ($meetingConfig as $key => $value) {
@@ -336,11 +346,19 @@ class ZoomMeeting extends AbstractMeeting
      */
     private function generateSignature(int $meetingId, int $role): string
     {
-        $time = time() * 1000 - 30000;
-        $data = base64_encode($this->settings['api_key'] . $meetingId . $time . $role);
-        $hash = hash_hmac('sha256', $data, $this->settings['api_secret'], true);
-        $_sig = $this->settings['api_key'] . "." . $meetingId . "." . $time . "." . $role . "." . base64_encode($hash);
-        return rtrim(strtr(base64_encode($_sig), '+/', '-_'), '=');
+
+        $iat = time();
+        $exp = $iat + 1800;
+        $token = array(
+            "sdkKey" => $this->settings['sdk_client_id'],
+            "mn" => $meetingId,
+            "role" => $role,
+            "iat" => $iat,
+            "exp" => $exp,
+            "appKey" => $this->settings['sdk_client_id'],
+            "tokenExp" => $exp
+        );
+        return JWT::encode($token, $this->settings['sdk_client_secret'], "HS256");
     }
 
     /**
@@ -368,7 +386,7 @@ class ZoomMeeting extends AbstractMeeting
         $headers = [
             'Content-type: application/json',
             'Content-length: ' . strlen($postfields),
-            'Authorization: Bearer ' . $this->settings['jwt_token']
+            'Authorization: Bearer ' . $this->getAccessToken()
         ];
         $curl = curl_init($url);
         curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
@@ -539,6 +557,27 @@ class ZoomMeeting extends AbstractMeeting
     public function fetchPlaybackUrl(): string
     {
         return '';
+    }
+
+    public function getAccessToken()
+    {
+        try {
+            $data = ['grant_type' => 'account_credentials', 'account_id' => $this->settings['oauth_account_id']];
+            $clientIdSecret = $this->settings['oauth_client_id'] . ':' . $this->settings['oauth_client_secret'];
+            $headers = ['Authorization: Basic ' . base64_encode($clientIdSecret)];
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, static::OAUTH_URL);
+            curl_setopt($ch, CURLOPT_POST, 1);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            $response = curl_exec($ch);
+            curl_close($ch);
+            $result = json_decode($response, true);
+            return $result['access_token'] ?? '';
+        } catch (Exception $error) {
+            return $error->getMessage();
+        }
     }
 
 }

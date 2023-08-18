@@ -94,7 +94,7 @@
         $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '');
         if (!isset($exculdeMainHeaderDiv)) {
             ?>
-            <script> var googleAnalyticsEnabled = <?php echo $googleAnalyticsEnabled; ?>;</script>
+            <script> var googleAnalyticsEnabled = '<?php echo $googleAnalyticsEnabled; ?>';</script>
             <header class="header">
                 <div class="header-primary">
                     <div class="container">
@@ -201,87 +201,87 @@
                                             </div>
                                         <?php } ?>
                                     </div>
-                                    <?php if ($siteUserId > 0) { ?>
-                                        <div class="header-controls__item header--notification">
-                                            <a href="<?php echo MyUtility::makeUrl('Notifications', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?>">
-                                                <span class="notification-count-js"></span>
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
-                                                <path d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z" />
-                                                </svg>
-                                                <span class="mobile-action-label d-sm-none d-block"><?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?></span>
-                                            </a>
-                                        </div>
-                                        <div class="header-controls__item header--message">
-                                            <a href="<?php echo MyUtility::makeUrl('Messages', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_MESSAGES'); ?>">
-                                                <span class="message-count-js"></span>
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
-                                                <path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm17 4.238l-7.928 7.1L4 7.216V19h16V7.238zM4.511 5l7.55 6.662L19.502 5H4.511z" />
-                                                </svg>
-                                                <span class="mobile-action-label d-sm-none d-block"><?php echo Label::getLabel('LBL_MESSAGES'); ?></span>
-                                            </a>
-                                        </div>
-                                        <div class="header-dropdown header-dropwown--profile">
-                                            <a class="header-dropdown__trigger trigger-js mobile-action" href="#profile-nav">
-                                                <div class="teacher-profile">
-                                                    <div class="teacher__media">
-                                                        <div class="avtar avtar--small avtar--round" data-title="<?php echo CommonHelper::getFirstChar($siteUser['user_first_name']); ?>">
-                                                            <?php echo '<img src="' . MyUtility::makeUrl('Image', 'show', array(Afile::TYPE_USER_PROFILE_IMAGE, $siteUserId, Afile::SIZE_SMALL)) . '?' . time() . '" alt="" />'; ?>
-                                                        </div>
-                                                    </div>
-                                                    <div class="teacher__name mobile-action-label"><?php echo $siteUser['user_first_name']; ?></div>
-                                                    <svg class="icon icon--arrow">
-                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#arrow-black' ?>"></use>
-                                                    </svg>
-                                                </div>
-                                            </a>
-                                            <div id="profile-nav" class="header-dropdown__target">
-                                                <div class="dropdown__cover">
-                                                    <nav class="menu--inline">
-                                                        <ul>
-                                                            <?php if ($siteUserType == User::TEACHER) { ?>
-                                                                <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Teacher', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Dashboard'); ?></a></li>
-                                                                <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Students', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_My_Students'); ?></a></li>
-                                                                <?php
-                                                            }
-                                                            if ($siteUserType == User::LEARNER) {
-                                                                ?>
-                                                                <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Learner', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Dashboard'); ?></a></li>
-                                                                <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Teachers', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_My_Teachers'); ?></a></li>
-                                                            <?php }
-                                                            ?>
-                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Lessons', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Lessons'); ?></a></li>
-                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Classes', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Classes'); ?></a></li>
-                                                            <?php if (Course::isEnabled()) { ?>
-                                                                <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Courses', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Courses'); ?></a></li>
-                                                            <?php } ?>
-                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Settings'); ?></a></li>
-                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Account', 'logout', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Logout'); ?></a></li>
-                                                        </ul>
-                                                    </nav>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    <?php } else { ?>
-                                        <div class="header-controls__item header-action">
-                                            <div class="header__action">
-                                                <a href="javascript:void(0)" onClick="signinForm();" class="header-controls__action btn btn--bordered color-primary user-click mobile-action">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                                                    <path d="M10 11V8l5 4-5 4v-3H1v-2h9zm-7.542 4h2.124A8.003 8.003 0 0 0 20 12 8 8 0 0 0 4.582 9H2.458C3.732 4.943 7.522 2 12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10c-4.478 0-8.268-2.943-9.542-7z" />
-                                                    </svg>
-                                                    <span class="mobile-action-label">
-                                                        <?php echo Label::getLabel('LBL_Login'); ?>
-                                                    </span>
-                                                </a>
-                                                <a href="javascript:void(0)" onClick="signupForm();" class="btn btn--primary user-click mobile-action">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                                                    <path d="M14 14.252v2.09A6 6 0 0 0 6 22l-2-.001a8 8 0 0 1 10-7.748zM12 13c-3.315 0-6-2.685-6-6s2.685-6 6-6 6 2.685 6 6-2.685 6-6 6zm0-2c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm6 6v-3h2v3h3v2h-3v3h-2v-3h-3v-2h3z" />
-                                                    </svg>
-                                                    <span class="mobile-action-label"><?php echo Label::getLabel('LBL_SIGN_UP'); ?></span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    <?php } ?>
                                 </div>
+                                <?php if ($siteUserId > 0) { ?>
+                                    <div class="header-controls__item header--notification">
+                                        <a href="<?php echo MyUtility::makeUrl('Notifications', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?>">
+                                            <span class="notification-count-js"></span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+                                            <path d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z" />
+                                            </svg>
+                                            <span class="mobile-action-label d-sm-none d-block"><?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?></span>
+                                        </a>
+                                    </div>
+                                    <div class="header-controls__item header--message">
+                                        <a href="<?php echo MyUtility::makeUrl('Messages', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_MESSAGES'); ?>">
+                                            <span class="message-count-js"></span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+                                            <path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm17 4.238l-7.928 7.1L4 7.216V19h16V7.238zM4.511 5l7.55 6.662L19.502 5H4.511z" />
+                                            </svg>
+                                            <span class="mobile-action-label d-sm-none d-block"><?php echo Label::getLabel('LBL_MESSAGES'); ?></span>
+                                        </a>
+                                    </div>
+                                    <div class="header-dropdown header-dropwown--profile">
+                                        <a class="header-dropdown__trigger trigger-js mobile-action" href="#profile-nav">
+                                            <div class="teacher-profile">
+                                                <div class="teacher__media">
+                                                    <div class="avtar avtar--small avtar--round" data-title="<?php echo CommonHelper::getFirstChar($siteUser['user_first_name']); ?>">
+                                                        <?php echo '<img src="' . MyUtility::makeUrl('Image', 'show', array(Afile::TYPE_USER_PROFILE_IMAGE, $siteUserId, Afile::SIZE_SMALL)) . '?' . time() . '" alt="" />'; ?>
+                                                    </div>
+                                                </div>
+                                                <div class="teacher__name mobile-action-label"><?php echo $siteUser['user_first_name']; ?></div>
+                                                <svg class="icon icon--arrow">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#arrow-black' ?>"></use>
+                                                </svg>
+                                            </div>
+                                        </a>
+                                        <div id="profile-nav" class="header-dropdown__target">
+                                            <div class="dropdown__cover">
+                                                <nav class="menu--inline">
+                                                    <ul>
+                                                        <?php if ($siteUserType == User::TEACHER) { ?>
+                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Teacher', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Dashboard'); ?></a></li>
+                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Students', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_My_Students'); ?></a></li>
+                                                            <?php
+                                                        }
+                                                        if ($siteUserType == User::LEARNER) {
+                                                            ?>
+                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Learner', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Dashboard'); ?></a></li>
+                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Teachers', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_My_Teachers'); ?></a></li>
+                                                        <?php }
+                                                        ?>
+                                                        <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Lessons', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Lessons'); ?></a></li>
+                                                        <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Classes', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Classes'); ?></a></li>
+                                                        <?php if (Course::isEnabled()) { ?>
+                                                            <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Courses', '', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Courses'); ?></a></li>
+                                                        <?php } ?>
+                                                        <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Settings'); ?></a></li>
+                                                        <li class="menu__item"><a href="<?php echo MyUtility::makeUrl('Account', 'logout', [], CONF_WEBROOT_DASHBOARD); ?>"><?php echo Label::getLabel('LBL_Logout'); ?></a></li>
+                                                    </ul>
+                                                </nav>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } else { ?>
+                                    <div class="header-controls__item header-action">
+                                        <div class="header__action">
+                                            <a href="javascript:void(0)" onClick="signinForm();" class="header-controls__action btn btn--bordered color-primary user-click mobile-action">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                                <path d="M10 11V8l5 4-5 4v-3H1v-2h9zm-7.542 4h2.124A8.003 8.003 0 0 0 20 12 8 8 0 0 0 4.582 9H2.458C3.732 4.943 7.522 2 12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10c-4.478 0-8.268-2.943-9.542-7z" />
+                                                </svg>
+                                                <span class="mobile-action-label">
+                                                    <?php echo Label::getLabel('LBL_Login'); ?>
+                                                </span>
+                                            </a>
+                                            <a href="javascript:void(0)" onClick="signupForm();" class="btn btn--primary user-click mobile-action">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                                <path d="M14 14.252v2.09A6 6 0 0 0 6 22l-2-.001a8 8 0 0 1 10-7.748zM12 13c-3.315 0-6-2.685-6-6s2.685-6 6-6 6 2.685 6 6-2.685 6-6 6zm0-2c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm6 6v-3h2v3h3v2h-3v3h-2v-3h-3v-2h3z" />
+                                                </svg>
+                                                <span class="mobile-action-label"><?php echo Label::getLabel('LBL_SIGN_UP'); ?></span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                <?php } ?>
                             </div>
                         </div>
                     </div>
