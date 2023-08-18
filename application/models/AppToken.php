@@ -13,7 +13,7 @@ class AppToken extends FatModel
         parent::__construct();
     }
 
-    public function getToken(int $userId): array
+    public function getToken(int $userId)
     {
         $srch = new SearchBase(static::DB_TBL);
         $srch->addCondition('apptkn_user_id', '=', $userId);
