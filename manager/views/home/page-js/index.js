@@ -1,27 +1,72 @@
 /* global fcom, dv, google, google, layoutDirection, ans */
 var chartData = {};
 var position = (layoutDirection != 'rtl') ? 'start' : 'end';
+var chartEventData = null;
+var chartTrafficData = null;
+var eventChart = null;
+var trafficChart = null;
 (function () {
     getTopClassLanguage = function (interval, intervalText) {
         $('.topClassLanguage').html('<li>' + fcom.getLoader() + '</li>');
-        fcom.ajax(fcom.makeUrl('Home', 'topClassLanguages'), {interval: interval}, function (response) {
+        fcom.ajax(fcom.makeUrl('Home', 'topClassLanguages'), { interval: interval }, function (response) {
             $('.topClassLanguage').html(response);
             $('.languageDurationType-js').text(intervalText);
-        }, {process: false});
+        }, { process: false });
     };
     getTopLessonLanguage = function (interval, intervalText) {
         $('.topLessonLanguage').html('<li>' + fcom.getLoader() + '</li>');
-        fcom.ajax(fcom.makeUrl('Home', 'topLessonLanguages'), {interval: interval}, function (response) {
+        fcom.ajax(fcom.makeUrl('Home', 'topLessonLanguages'), { interval: interval }, function (response) {
             $('.topLessonLanguage').html(response);
             $('.languageDurationType-js2').text(intervalText);
-        }, {process: false});
+        }, { process: false });
     };
     getTopCourseCategories = function (interval, intervalText) {
         $('.topCourseCategories').html('<li>' + fcom.getLoader() + '</li>');
-        fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), {interval: interval}, function (response) {
+        fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), { interval: interval }, function (response) {
             $('.topCourseCategories').html(response);
             $('.crsCatgDurationType-js2').text(intervalText);
-        }, {process: false});
+        }, { process: false });
+    };
+    getEventMeasurements = function (interval, intervalText) {
+        $('.analytics-event-measurements').html('');
+        $('.analytic-event-chart').html(fcom.getLoader());
+        chartEventData = null;
+        if (eventChart) {
+            eventChart.off();
+            eventChart.detach();
+            eventChart = null;
+        }
+        $('.eventDurationType-js').text(intervalText);
+        fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsEvents'), { interval: interval }, function (response) {
+            $('.analytics-event-measurements').html(response);
+            $('.analytic-event-chart').html('');
+            if (chartEventData) {
+                var dataTraficSrc = google.visualization.arrayToDataTable(chartEventData);
+                var optionsTraficSrc = { title: '', width: $('#analytic-event-chart').width(), height: 360, pieHole: 0.4, pieStartAngle: 100, legend: { position: 'bottom', textStyle: { fontSize: 12, alignment: 'center' } } };
+                var trafic = new google.visualization.PieChart(document.getElementById('analytic-event-chart'));
+                trafic.draw(dataTraficSrc, optionsTraficSrc);
+            }
+        }, { process: false });
+    };
+    getTrafficAcquitions = function (interval, intervalText) {
+        $('.analytics-traffic--acquitions').html('');
+        $('.analytic-traffic-chart').html(fcom.getLoader());
+        chartTrafficData = null;
+        if (trafficChart) {
+            trafficChart.detach();
+            trafficChart = null;
+        }
+        $('.trafficDurationType-js').text(intervalText);
+        fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsTrafficAcquitions'), { interval: interval }, function (response) {
+            $('.analytics-traffic--acquitions').html(response);
+            $('.analytic-traffic-chart').html('');
+            if (chartTrafficData) {
+                var dataTraficSrc = google.visualization.arrayToDataTable(chartTrafficData);
+                var optionsTraficSrc = { title: '', width: $('#analytic-traffic-chart').width(), height: 360, pieHole: 0.4, pieStartAngle: 100, legend: { position: 'bottom', textStyle: { fontSize: 12, alignment: 'center' } } };
+                var trafic = new google.visualization.PieChart(document.getElementById('analytic-traffic-chart'));
+                trafic.draw(dataTraficSrc, optionsTraficSrc);
+            }
+        }, { process: false });
     };
     getStatisticsData = function () {
         $("#lessonEarning--js").html(fcom.getLoader());
@@ -29,40 +74,7 @@ var position = (layoutDirection != 'rtl') ? 'start' : 'end';
             chartData = response;
             $("#lessonEarning--js").html('');
             callChart('lessonEarning--js', Object.keys(chartData.lessonData), Object.values(chartData.lessonData), position);
-        }, {process: false});
-    };
-    getGoogleAnalytics = function () {
-        $("#visitsGraph").html(fcom.getLoader());
-        $("#piechart").html(fcom.getLoader());
-        fcom.updateWithAjax(fcom.makeUrl('Home', 'getGoogleAnalytics'), '', function (response) {
-            if (response.sessionErrorMsg != '') {
-                $("#visitsGraph").html(response.sessionErrorMsg);
-            } else {
-                var dataVisits = google.visualization.arrayToDataTable(response.session);
-                var optionVisits = {
-                    title: '', width: $('#visitsGraph').width(),
-                    height: 240,
-                    curveType: 'function',
-                    legend: {position: 'bottom'},
-                };
-                var visits = new google.visualization.LineChart(document.getElementById('visitsGraph'));
-                visits.draw(dataVisits, optionVisits);
-            }
-            if (response.organicSearchesErrorMsg != '') {
-                $("#piechart").html(response.organicSearchesErrorMsg);
-                return;
-            }
-            var dataVisits = google.visualization.arrayToDataTable(response.organicSearches);
-            var optionVisits = {
-                title: '', width: $('#piechart').width(),
-                height: 360,
-                pieHole: 0.4,
-                pieStartAngle: 100,
-                legend: {position: 'bottom', textStyle: {fontSize: 12, alignment: 'center'}}
-            };
-            var trafic = new google.visualization.PieChart(document.getElementById('piechart'));
-            trafic.draw(dataVisits, optionVisits);
-        }, {process: false});
+        }, { process: false });
     };
     regenerateStat = function () {
         fcom.updateWithAjax(fcom.makeUrl('salesReport', 'regenerate'), '', function (t) {
@@ -79,8 +91,9 @@ $(document).ready(function () {
     getStatisticsData();
     getTopClassLanguage();
     getTopLessonLanguage();
+    getEventMeasurements();
+    getTrafficAcquitions();
     getTopCourseCategories();
-    getGoogleAnalytics();
     $('.carousel--oneforth-js').slick(getSlickSliderSettings(4));
     $('.statistics-nav-js li a').click(function () {
         $('.statistics-tab-js .tabs_panel').hide();
