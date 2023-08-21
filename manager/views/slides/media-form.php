@@ -75,7 +75,7 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
             </div>
             <div class="col-md-12">
                 <div class="form-group">
-                    <div class="separator separator-dashed my-5">
+                    <div class="separator  my-3">
 
                     </div>
                 </div>

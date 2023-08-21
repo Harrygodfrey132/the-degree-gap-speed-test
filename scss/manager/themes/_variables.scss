@@ -1,14 +1,14 @@
 :root {
-  --brand-color: rgba(0, 115, 207);
-  --brand-color-alpha: 0, 115, 207;
+  --brand-color: rgba(0, 55, 180);
+  --brand-color-alpha: 0, 55, 180;
   --brand-color-inverse: #ffffff;
 
-  --primary-color: rgba(7, 19, 59);
-  --primary-color-alpha: 7, 19, 59;
+  --primary-color: rgba(255, 82, 0);
+  --primary-color-alpha: 255, 82, 0;
   --primary-color-inverse: #ffffff;
 
-  --secondary-color: rgba(16, 44, 45);
-  --secondary-color-alpha: 16, 44, 45;
+  --secondary-color: rgba(21, 35, 82);
+  --secondary-color-alpha: 21, 35, 82;
   --secondary-color-inverse: #ffffff;
 
   --third-color: #0073cf;
@@ -36,10 +36,15 @@ $base-font: "Poppins", sans-serif;
 //default colors
 $dark-color: #888;
 //dynamic theme colors
-$brand-color: #0073cf;
+$brand-color: #0037B4;
 $brand-color-inverse: #ffffff;
+
 $primary-color: var(--primary-color);
 $primary-color-inverse: var(--primary-color-inverse);
+
+$secondary-color: var(--secondary-color);
+$secondary-color-inverse: var(--secondary-color-inverse);
+
 //$secondary-color: #6DCDEF;
 // $secondary-color-inverse: #FFFFFF;
 $third-color: var(--third-color);

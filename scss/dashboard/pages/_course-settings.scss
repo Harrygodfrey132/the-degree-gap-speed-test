@@ -144,7 +144,7 @@ $page-layout: "page-layout";
     }
 
     @media(min-width:theme('breakpoints.lg','value')){
-        &__sticky{position: sticky;top: 1.6rem;}
+        &__sticky{position: sticky;top:0;}
     }
 
     @media(max-width:theme('breakpoints.lg','value')){

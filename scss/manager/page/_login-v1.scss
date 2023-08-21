@@ -1,11 +1,10 @@
 .login-page {
-    height: 100%;
+    height: 100vh;
     display: flex;
     align-items: center;
     @include media-breakpoint-down(md) {
         align-items: inherit;
     }
-    /* Maximum height */
     @media (max-height: 40rem) {
         align-items: inherit;
     }
@@ -22,7 +21,7 @@
         margin: 0 auto;
         margin-bottom: 2rem;
         img {
-            max-width: 120px;
+            max-width: 160px;
             margin: 0 auto;
         }
     }

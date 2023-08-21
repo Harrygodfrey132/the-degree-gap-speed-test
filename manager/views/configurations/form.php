@@ -142,7 +142,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-12">
                 <div class="form-group">
-                    <div class="separator separator-dashed my-5">
+                    <div class="separator  my-3">
 
                     </div>
                 </div>
@@ -188,7 +188,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-12">
                 <div class="form-group">
-                    <div class="separator separator-dashed my-5">
+                    <div class="separator  my-3">
 
                     </div>
                 </div>
@@ -234,7 +234,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-12">
                 <div class="form-group">
-                    <div class="separator separator-dashed my-5">
+                    <div class="separator  my-3">
 
                     </div>
                 </div>
@@ -280,7 +280,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
             </div>
             <div class="col-md-12">
                 <div class="form-group">
-                    <div class="separator separator-dashed my-5">
+                    <div class="separator  my-3">
 
                     </div>
                 </div>
@@ -327,7 +327,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
 
             <div class="col-md-12">
                 <div class="form-group">
-                    <div class="separator separator-dashed my-5">
+                    <div class="separator  my-3">
 
                     </div>
                 </div>
@@ -377,7 +377,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 </div>
                 <div class="col-md-12">
                     <div class="form-group">
-                        <div class="separator separator-dashed my-5">
+                        <div class="separator  my-3">
 
                         </div>
                     </div>

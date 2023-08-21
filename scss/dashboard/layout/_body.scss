@@ -230,3 +230,10 @@ $page-container: "page-container";
  
 }
 
+.courses.form{
+  .page-layout{overflow-x: hidden;}
+}
+
+.forum.form{
+  .page-panel{overflow-x:hidden;}
+}

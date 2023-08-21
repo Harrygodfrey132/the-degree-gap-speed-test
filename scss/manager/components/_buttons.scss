@@ -32,6 +32,17 @@ $btn-padding: 0 1.25rem;
       color: lighten($brand-color, 55%) !important;
     }
   }
+
+  &-primary {
+    background-color: $primary-color;
+    color:$primary-color-inverse; border-color: $primary-color;
+
+    &:hover {
+      background-color:$brand-color;
+      color:$brand-color-inverse; border-color: $brand-color;
+    }
+  }
+
   &-outline-brand {
     background: none;
     border-color: $brand-color;
