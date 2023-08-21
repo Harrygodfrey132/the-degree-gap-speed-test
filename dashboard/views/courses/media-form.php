@@ -6,6 +6,7 @@ $frm->setFormTagAttribute('onsubmit', 'intendedLearnersForm(this); return(false)
 $frm->setFormTagAttribute('id', 'frmCourses');
 $crsFld = $frm->getField('course_image');
 $crsFld->setFieldTagAttribute('onchange', 'setupMedia()');
+$crsFld->setFieldTagAttribute('style', 'opacity: 0; visibility:hidden;');
 $videoFld = $frm->getField('course_preview_video');
 $videoFld->addFieldTagAttribute('onchange', 'uploadVideo(this);');
 $fld = $frm->getField('btn_submit');
@@ -98,7 +99,9 @@ $fld = $frm->getField('btn_submit');
                                     </svg>
                                     <?php echo Label::getLabel('LBL_UPLOAD_FILE'); ?>
                                 </button>
+                                
                                 <?php echo $crsFld->getHtml(); ?>
+                                
                             </div>
                         </div>
                         <div class="media-uploader">
