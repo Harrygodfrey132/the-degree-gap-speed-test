@@ -220,3 +220,4 @@ ALTER TABLE `tbl_threads` ADD `thread_deleted` DATETIME NULL AFTER `thre
 INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES 
 (NULL, 'auto complete class session', 'autoCompleteClassSession', '2', '1') , 
 (NULL, 'auto complete lesson session', 'autoCompleteLessonSession', '2','1');
+ALTER TABLE `tbl_sales_stats` ADD `slstat_crs_credit_discount` DECIMAL(10,2) NULL DEFAULT NULL AFTER `slstat_crs_earnings`;
