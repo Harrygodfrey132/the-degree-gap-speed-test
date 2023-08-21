@@ -214,3 +214,9 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Live' WHERE `label
 
 
 UPDATE `tbl_language_labels` SET `label_caption` = 'Earnings On {RECORDTYPE} Id : {RECORDID}.' WHERE `label_key` = 'LBL_EARNINGS_ON_{RECORDTYPE}_ID_:_{RECORDID}';
+
+ALTER TABLE `tbl_threads` ADD `thread_deleted` DATETIME NULL AFTER `thread_updated`;
+
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES 
+(NULL, 'auto complete class session', 'autoCompleteClassSession', '2', '1') , 
+(NULL, 'auto complete lesson session', 'autoCompleteLessonSession', '2','1');

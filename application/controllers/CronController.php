@@ -47,5 +47,4 @@ class CronController extends MyAppController
         }
         exit("End");
     }
-
 }

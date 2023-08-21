@@ -152,7 +152,7 @@ $priceSorting = AppConstant::getSortbyArr();
                                 <div class="course-stats__item">
                                     <span>
                                         <?php echo Label::getLabel('LBL_TIME') ?>:
-                                        <strong><?php echo Video::convertDuration($course['course_duration']); ?></strong>
+                                        <strong><?php echo CommonHelper::convertDuration($course['course_duration']); ?></strong>
                                     </span>
                                 </div>
                                 <div class="course-stats__item">

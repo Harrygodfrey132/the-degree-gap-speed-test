@@ -427,7 +427,7 @@ class Cronjob
         $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = grpcls.grpcls_teacher_id', 'teacher');
         $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'gclang.gclang_grpcls_id = '
-                . 'grpcls.grpcls_id and gclang.gclang_lang_id = teacher.user_lang_id', 'gclang');
+            . 'grpcls.grpcls_id and gclang.gclang_lang_id = teacher.user_lang_id', 'gclang');
         $srch->addMultipleFields([
             'user_first_name', 'user_last_name',
             'user_lang_id', 'grpcls_id', 'user_email',
@@ -509,4 +509,61 @@ class Cronjob
         return 'Email log deleted Successfully!';
     }
 
+    public function autoCompleteLessonSession()
+    {
+        if (empty($hours = FatApp::getConfig('CONF_AUTOCOMPLETE_LESSON_SESSION', FatUtility::VAR_INT, 0))) {
+            return 'Autocomplete lesson session not configured';
+        }
+
+        $startTime = date("Y-m-d H:i:s");
+        $convertedTime = date('Y-m-d H:i:s', strtotime('-' . $hours . ' hour', strtotime($startTime)));
+        $srch = new SearchBase(Lesson::DB_TBL, 'ordles');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
+        $srch->addMultipleFields([
+            'orders.order_user_id', 'ordles_teacher_id', 'ordles_id', 'ordles_status'
+        ]);
+        $srch->addCondition('ordles.ordles_status', '=', Lesson::SCHEDULED);
+        $srch->addCondition('ordles.ordles_lesson_starttime', '<', $convertedTime);
+        $srch->setPageSize(10);
+        $srch->doNotCalculateRecords();
+        $resultSet = $srch->getResultSet();
+        $db = FatApp::getDb();
+        while ($row = $db->fetch($resultSet)) {
+            $lesson = new Lesson($row['ordles_id'], $row['order_user_id'], User::SYSTEMS);
+            if (!$lesson->complete($row)) {
+                return $lesson->getError();
+            }
+        }
+        return 'Lessons Marked Completed Successfully!';
+    }
+
+    public function autoCompleteClassSession()
+    {
+        if (!$hours = FatApp::getConfig('CONF_AUTOCOMPLETE_CLASSES_SESSION', FatUtility::VAR_INT, 0)) {
+            return 'Autocomplete class session not configured';
+        }
+        $startTime = date("Y-m-d H:i:s");
+        $convertedTime = date('Y-m-d H:i:s', strtotime('-' . $hours . ' hour', strtotime($startTime)));
+        $srch = new SearchBase(OrderClass::DB_TBL, 'ordcls');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
+        $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
+        $srch->addCondition('ordcls.ordcls_starttime', '<', $convertedTime);
+        $srch->addDirectCondition('ordcls.ordcls_endtime IS NULL');
+        $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::SCHEDULED);
+        $srch->setPageSize(10);
+        $srch->doNotCalculateRecords();
+        $srch->addMultipleFields([
+            'grpcls_parent', 'ordcls_status', 'ordcls_order_id', 'ordcls_id', 'orders.order_user_id'
+        ]);
+        $resultSet = $srch->getResultSet();
+        $db = FatApp::getDb();
+        while ($row = $db->fetch($resultSet)) {
+            $class = ['grpcls_parent' => $row['grpcls_parent'], 'order_id' => $row['ordcls_order_id']];
+            $ordClass = new OrderClass($row['ordcls_id'], $row['order_user_id']);
+            if (!$ordClass->completeByCron($class)) {
+                return $ordClass->getError();
+            }
+        }
+        return 'Classes Marked Completed Successfully!';
+    }
 }

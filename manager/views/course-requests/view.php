@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-
 <div class="card-head">
     <div class="card-head-label">
         <h3 class="card-head-title">
@@ -67,7 +66,7 @@
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_DURATION'); ?></th>
-                    <td><?php echo Video::convertDuration($requestData['coapre_duration']); ?></td>
+                    <td><?php echo CommonHelper::convertDuration($requestData['coapre_duration']); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_LEVEL'); ?></th>

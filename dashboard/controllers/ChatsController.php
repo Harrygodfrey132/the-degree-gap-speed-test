@@ -198,7 +198,11 @@ class ChatsController extends DashboardController
             FatUtility::dieJsonError($message->getError());
         }
         $db->commitTransaction();
+        $recordId = $message->getMainTableRecordId();
+        $msg = ThreadMessage::getAttributesById($recordId);
+        $msg['user_photo'] = User::getPhoto($msg['msg_user_id']);
         MyUtility::dieJsonSuccess([
+            'message' => $msg,
             'threadId' => $threadId,
             'msg' => Label::getLabel('MSG_MESSAGE_SENT!')
         ]);
