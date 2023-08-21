@@ -127,6 +127,9 @@ $(function() {
             getCourseEligibility();
         });
     };
+    triggerMediaClick = function(){
+       $('input[name="course_image"]').trigger("click");
+    };
     setupMedia = function() {
         var frm = $('#frmCourses')[0];
         var data = new FormData(frm);

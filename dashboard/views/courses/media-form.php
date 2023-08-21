@@ -92,13 +92,13 @@ $fld = $frm->getField('btn_submit');
                                     );
                                     ?>
                                 </p>
-                                <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
+                                <button type="button" onclick="triggerMediaClick()" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
                                     <svg class="icon icon--back margin-right-3">
                                     <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
                                     </svg>
                                     <?php echo Label::getLabel('LBL_UPLOAD_FILE'); ?>
-                                    <?php echo $crsFld->getHtml(); ?>
                                 </button>
+                                <?php echo $crsFld->getHtml(); ?>
                             </div>
                         </div>
                         <div class="media-uploader">
