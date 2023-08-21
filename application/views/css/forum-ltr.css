@@ -355,6 +355,7 @@
   border-radius: var(--radius-1);
   margin-top: var(--margin-6);
   -webkit-transition: all 0.4s;
+  -o-transition: all 0.4s;
   transition: all 0.4s;
   border: 1px solid transparent;
   position: relative; }
@@ -622,6 +623,7 @@
   border-radius: var(--radius-1);
   margin-bottom: var(--margin-8);
   -webkit-transition: all 0.4s;
+  -o-transition: all 0.4s;
   transition: all 0.4s;
   border: 1px solid transparent; }
   @media (min-width: 576px) {
@@ -729,6 +731,7 @@
 .article-card {
   padding: var(--padding-4);
   -webkit-transition: all 0.4s;
+  -o-transition: all 0.4s;
   transition: all 0.4s;
   border: 1px solid transparent;
   position: relative; }
@@ -992,6 +995,7 @@
     /* FF3.6-15 */
     /* Chrome10-25,Safari5.1-6 */
     background: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 255, 255, 0)), to(white));
+    background: -o-linear-gradient(top, rgba(255, 255, 255, 0) 0%, white 100%);
     background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, white 100%);
     /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */ }
 
@@ -1031,6 +1035,7 @@
       /* FF3.6-15 */
       /* Chrome10-25,Safari5.1-6 */
       background: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 255, 255, 0)), color-stop(50%, rgba(255, 255, 255, 0.62)), color-stop(81%, white), color-stop(86%, white));
+      background: -o-linear-gradient(top, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.62) 50%, white 81%, white 86%);
       background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.62) 50%, white 81%, white 86%);
       /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */ }
     .article-more__action a.adjust {
