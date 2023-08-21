@@ -6,7 +6,7 @@ $space: 25px;
   // background-color: $brand-color;
   // color:  lighten($brand-color, 55%);
   // @include bg-brand();
-  background-color: #152352;
+  background-color:$secondary-color;
   color: #fff;
   position: fixed;
   top: 0;
@@ -35,7 +35,7 @@ $space: 25px;
     .logo {
       align-self: center;
       flex: 1;
-      max-width: 120px;
+      max-width: 140px;
     }
   }
   &-toggle {
@@ -53,7 +53,7 @@ $space: 25px;
     }
     &-icon {
       position: relative;
-      height: 0.125rem;
+      height:2px;
       width: 1.25rem;
       transition: $transition-base;
       display: block;
@@ -71,7 +71,7 @@ $space: 25px;
       &:before {
         content: "";
         position: absolute;
-        height: 0.125rem;
+        height: 2px;
         background-color: $black;
         left: 0;
         transition: $transition-base;
@@ -79,12 +79,12 @@ $space: 25px;
       }
 
       &:before {
-        top: 0.3125rem;
+        top: 6px;
         width: 50%;
       }
 
       &:after {
-        top: 0.625rem;
+        top:12px;
         width: 100%;
       }
     }
@@ -192,6 +192,7 @@ $space: 25px;
       border: none;
       outline: none;
     }
+    &.active{background-color: rgba(255, 255, 255, 0.08);}
   }
   &-link {
     background: transparent;
@@ -217,7 +218,7 @@ $space: 25px;
     width: 16px;
     height: 16px;
     color: currentColor;
-    margin-#{$end-direction}: 0.5rem;
+    margin-#{$end-direction}: 1rem;
     .svg {
       width: 100%;
       height: 100%;
@@ -266,7 +267,7 @@ $space: 25px;
         align-items: center;
         border: none;
         text-decoration: none;
-        &::before {
+        &:before {
           background: rgba(255, 255, 255, 0.08);
           content: "";
           height: 100%;
@@ -281,7 +282,7 @@ $space: 25px;
         }
         &:hover,
         &.active {
-          &::before {
+          &:before {
             opacity: 1;
             transform: scale(1);
           }
@@ -334,8 +335,8 @@ $space: 25px;
       &-level {
         .nav_link {
           position: relative;
-          padding-#{$start-direction}: 49px;
-          &::after {
+          padding-#{$start-direction}: 55px;
+          &:after {
             content: "";
             width: 5px;
             height: 5px;
@@ -365,7 +366,7 @@ $space: 25px;
   }
 }
 .sidebar--on {
-  &::after {
+  &:after {
     @include media-breakpoint-down(md) {
       content: "";
       position: fixed;

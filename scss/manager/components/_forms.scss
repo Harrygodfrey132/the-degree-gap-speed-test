@@ -8,7 +8,7 @@ $input-border-color: transparent;
 $input-border: $border;
 $input-border-radius: 4px;
 $input-bg: #fff;
-$input-color: #333;
+$input-color: #666;
 @mixin input {
   border: $input-border;
   background-color: $input-bg;
@@ -114,7 +114,7 @@ select {
   &-label,
   .field_label,
   .label {
-    font-size: 0.875rem;
+    font-size: 13px;
     color: $txt-body;
     margin: 0;
     margin-bottom: 5px;
@@ -478,7 +478,7 @@ form.custom-form {
 }
 
 .form-text {
-  font-size: 0.7rem;
+  font-size: 12px;
 }
 
 .form-floating {

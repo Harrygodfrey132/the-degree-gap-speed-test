@@ -284,17 +284,19 @@
                                 <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs eventDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
 
                                 <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
-                                    <ul>
-                                        <?php
-                                        foreach ($durationType as $key => $value) {
-                                            $datetime = MyDate::getStartEndDate($key);
-                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                        ?>
-                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                        <?php } ?>
-                                    </ul>
+                                    <div class="dropdown-menu-scroll">
+                                        <ul>
+                                            <?php
+                                            foreach ($durationType as $key => $value) {
+                                                $datetime = MyDate::getStartEndDate($key);
+                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                            ?>
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -317,17 +319,19 @@
                             <div class="dropdown">
                                 <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs trafficDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
                                 <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
-                                    <ul>
-                                        <?php
-                                        foreach ($durationType as $key => $value) {
-                                            $datetime = MyDate::getStartEndDate($key);
-                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                        ?>
-                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                        <?php } ?>
-                                    </ul>
+                                    <div class="dropdown-menu-scroll">
+                                        <ul>
+                                            <?php
+                                            foreach ($durationType as $key => $value) {
+                                                $datetime = MyDate::getStartEndDate($key);
+                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                            ?>
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -351,17 +355,19 @@
                         <div class="dropdown">
                             <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs languageDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
                             <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
-                                <ul>
-                                    <?php
-                                    foreach ($durationType as $key => $value) {
-                                        $datetime = MyDate::getStartEndDate($key);
-                                        $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                        $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                        $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                    ?>
-                                        <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                    <?php } ?>
-                                </ul>
+                                <div class="dropdown-menu-scroll">    
+                                    <ul>
+                                            <?php
+                                            foreach ($durationType as $key => $value) {
+                                                $datetime = MyDate::getStartEndDate($key);
+                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                            ?>
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <?php } ?>
+                                        </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -381,17 +387,19 @@
                         <div class="dropdown">
                             <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs languageDurationType-js2" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
                             <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
-                                <ul>
-                                    <?php
-                                    foreach ($durationType as $key => $value) {
-                                        $datetime = MyDate::getStartEndDate($key);
-                                        $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                        $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                        $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                    ?>
-                                        <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                    <?php } ?>
-                                </ul>
+                                <div class="dropdown-menu-scroll">    
+                                    <ul>
+                                        <?php
+                                        foreach ($durationType as $key => $value) {
+                                            $datetime = MyDate::getStartEndDate($key);
+                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                        ?>
+                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                        <?php } ?>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -412,17 +420,19 @@
                             <div class="dropdown">
                                 <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs crsCatgDurationType-js2" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
                                 <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                    <div class="dropdown-menu-scroll">    
                                     <ul>
-                                        <?php
-                                        foreach ($durationType as $key => $value) {
-                                            $datetime = MyDate::getStartEndDate($key);
-                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                        ?>
-                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                        <?php } ?>
-                                    </ul>
+                                            <?php
+                                            foreach ($durationType as $key => $value) {
+                                                $datetime = MyDate::getStartEndDate($key);
+                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                            ?>
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>

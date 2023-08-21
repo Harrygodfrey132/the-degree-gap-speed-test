@@ -99,7 +99,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#group-classes" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-group-class"> </use>
+                            <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-group-class"> </use>
                             </svg>
                         </span>
                         <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_GROUP_CLASSES'); ?></span>
