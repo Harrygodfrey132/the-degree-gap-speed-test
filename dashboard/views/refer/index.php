@@ -2,8 +2,10 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->setFormTagAttribute('class', 'form form--small');
 $frm->setFormTagAttribute('onsubmit', 'search(this); return(false);');
+$frm->developerTags['colClassPrefix'] = 'col-sm-';
 $rewardPointType = $frm->getField('repnt_type');
 $submitBtn = $frm->getField('btn_submit');
+$submitBtn->developerTags['col'] = 6;
 $btnReset = $frm->getField('btn_reset');
 $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
 $mailFrm->setFormTagAttribute('class', 'form');
