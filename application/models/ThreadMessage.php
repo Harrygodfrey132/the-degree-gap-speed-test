@@ -59,6 +59,13 @@ class ThreadMessage extends MyAppModel
         if (!$thread->setUsersReadStatus($sender)) {
             $this->error = $thread->getError();
         }
+        foreach ($userIds as $id) {
+            if (in_array($sender, $userIds)) {
+                continue;
+            }
+            $notif = new Notification($id, Notification::TYPE_NEW_MSG_RECEIVED);
+            $notif->sendMessageNotification($sender, $msg);
+        }
         return true;
     }
 
