@@ -201,6 +201,10 @@ class ChatsController extends DashboardController
         $recordId = $message->getMainTableRecordId();
         $msg = ThreadMessage::getAttributesById($recordId);
         $msg['user_photo'] = User::getPhoto($msg['msg_user_id']);
+        $nameFld = 'CONCAT(user_first_name, " ", user_last_name)';
+        $msg['user_name'] = User::getAttributesById($this->siteUserId, $nameFld);
+        $colors = MessageSearch::getUserColors([$this->siteUserId], $threadId);
+        $msg['user_color'] = $colors[$this->siteUserId]??'';
         MyUtility::dieJsonSuccess([
             'message' => $msg,
             'threadId' => $threadId,
