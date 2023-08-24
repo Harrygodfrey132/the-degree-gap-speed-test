@@ -1,3 +1,11 @@
+## TV-4.6.0.20230824
+
+Features:
+
+    - Zoom meeting tool version upgrade
+    - Google Analytics 4 version upgrade
+
+
 ## RV-4.1.0 (12-06-2022)
 
 Features:

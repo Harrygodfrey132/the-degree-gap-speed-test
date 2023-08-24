@@ -4,7 +4,7 @@
     var testTool = window.testTool;
     var tmpArgs = testTool.parseQuery();
     var meetingConfig = {
-        apiKey: tmpArgs.apiKey,
+        sdkKey: tmpArgs.sdkKey,
         meetingNumber: tmpArgs.mn,
         userName: (function () {
             if (tmpArgs.name) {
@@ -31,11 +31,11 @@
         china: tmpArgs.china === "1",
     };
     if (testTool.isMobileDevice()) {
-        vConsole = new VConsole();
+        /* vConsole = new VConsole(); */
     }
     ZoomMtg.setZoomJSLib('https://source.zoom.us/' + ZOOM_VERSION + '/lib', '/av');
     ZoomMtg.preLoadWasm();
-    ZoomMtg.prepareJssdk();
+    ZoomMtg.prepareWebSDK();
     ZoomMtg.i18n.load(meetingConfig.lang);
     function beginJoin(signature) {
         ZoomMtg.init({
@@ -47,7 +47,7 @@
                     meetingNumber: meetingConfig.meetingNumber,
                     userName: meetingConfig.userName,
                     signature: signature,
-                    apiKey: meetingConfig.apiKey,
+                    sdkKey: meetingConfig.sdkKey,
                     userEmail: meetingConfig.userEmail,
                     passWord: meetingConfig.passWord,
                     success: function (res) { },
