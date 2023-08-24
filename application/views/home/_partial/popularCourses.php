@@ -47,7 +47,7 @@
                         <div class="card-element">
                             <div class="card-element__item">
                                 <span class="icon-element__label">
-                                    <?php echo YouTube::convertDuration($crs['course_duration']); ?>
+                                    <?php echo CommonHelper::convertDuration($crs['course_duration']); ?>
                                 </span>
                             </div>
                             <div class="card-element__item">

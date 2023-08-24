@@ -1,3 +1,11 @@
+## TV-4.7.0.20230824
+
+Features:
+
+    - Jitsi(JAAS) a new Meeting Tool
+    - VdoCipher integration for course
+
+
 ## TV-4.6.0.20230824
 
 Features:

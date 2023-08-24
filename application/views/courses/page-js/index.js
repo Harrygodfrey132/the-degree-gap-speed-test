@@ -39,7 +39,7 @@ $(document).ready(function () {
         if (close == 0) {
             search(document.frmSearch);
             closeFilter();
-    }
+        }
     };
 
     /* Category [ */
@@ -51,7 +51,7 @@ $(document).ready(function () {
         });
         if (categories != '') {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + categories +
-                    '</span><span class="selected-filters__action" onclick="clearCategorySearch();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearCategorySearch();"></span></div>';
             $('.catgPlaceholderJs').html(placeholder);
         } else {
             $('.catgPlaceholderJs').html(categoryLbl);
@@ -99,7 +99,7 @@ $(document).ready(function () {
         });
         if (price.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + price.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
             $('.pricePlaceholderJs').html(placeholder);
         } else {
             $('.pricePlaceholderJs').html(priceLbl);
@@ -130,7 +130,7 @@ $(document).ready(function () {
         var rating = $('.ratingSelectJs input[type="radio"]:checked').parent().find('.select-option__item').text();
         if (rating != '') {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + rating +
-                    '</span><span class="selected-filters__action" onclick="clearRating();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearRating();"></span></div>';
             $('.ratingPlaceholderJs').html(placeholder);
         } else {
             $('.ratingPlaceholderJs').html(ratingLbl);
@@ -255,6 +255,9 @@ $(document).ready(function () {
             $.facebox(resp);
         });
     };
+    $(document).bind('close.facebox', function () {
+        $('#facebox .content').empty();
+    });
     let options = [];
     $('select[name="keyword"]').select2({
         placeholder: langLbl.courseSrchPlaceholder,
@@ -296,7 +299,7 @@ $(document).ready(function () {
         $('input[name="search_keyword"]').val(text);
         applyFilters('keyword', reset);
     });
-    
+
     /* filters */
     $('.filter-item__trigger-js').click(function (event) {
         if ($(event.target).hasClass('selected-filters__action')) {
@@ -411,4 +414,3 @@ $(document).ready(function () {
     searchByFilters();
     shrinkFilters();
 });
-

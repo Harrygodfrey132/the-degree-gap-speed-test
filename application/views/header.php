@@ -40,9 +40,9 @@
         <?php if (FatApp::getConfig('CONF_ENABLE_PWA')) { ?>
             <link rel="manifest" href="<?php echo MyUtility::makeUrl('Pwa'); ?>">
             <script>
-            if ("serviceWorker" in navigator) {
-                navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
-            }
+                if ("serviceWorker" in navigator) {
+                    navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
+                }
             </script>
         <?php } ?>
         <?php
@@ -148,59 +148,59 @@
                                         <a href="<?php echo MyUtility::makeUrl('', '', [], CONF_WEBROOT_FRONTEND); ?>" class="header-controls__action mobile-action">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
                                             <path d="M13 19h6V9.978l-7-5.444-7 5.444V19h6v-6h2v6zm8 1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.49a1 1 0 0 1 .386-.79l8-6.222a1 1 0 0 1 1.228 0l8 6.222a1 1 0 0 1 .386.79V20z" />
-                                        </svg>
-                                        <span class="mobile-action-label">Home</span>
-                                    </a>
-                                </div>
-                                <div class="header-controls__item header-dropdown header-dropdown--arrow">
-                                    <?php if (count($siteLanguages) > 0 || count($siteCurrencies) > 0) { ?>
-                                        <a class="header-controls__action header-dropdown__trigger trigger-js mobile-action" href="#languages-nav">
-                                            <svg class="icon icon--globe">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#globe-icon'; ?>"></use>
-                                            </svg>
-                                            <span class="lang mobile-action-label"><?php echo $siteLanguage['language_code'] . ' - ' . $siteCurrency['currency_code']; ?></span>
-                                            <svg class="icon icon--arrow">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#arrow-black' ?>"></use>
                                             </svg>
                                             <span class="mobile-action-label">Home</span>
                                         </a>
-                                        <div id="languages-nav" class="header-dropdown__target">
-                                            <div class="dropdown__cover">
-                                                <div class="settings-group">
-                                                    <?php if (count($siteLanguages) > 0) { ?>
-                                                        <div class="settings toggle-group">
-                                                            <div class="dropdaown__title"><?php echo Label::getLabel('LBL_SITE_LANGUAGE') ?></div>
-                                                            <a class="btn btn--bordered color-black btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteLanguage['language_name']; ?></a>
-                                                            <div class="settings__target settings__target-js" style="display: none;">
-                                                                <ul>
-                                                                    <?php foreach ($siteLanguages as $language) { ?>
-                                                                        <li <?php echo ($siteLangId == $language['language_id']) ? 'class="is--active"' : ''; ?>>
-                                                                            <a <?php echo ($siteLangId != $language['language_id']) ? 'onclick="setSiteLanguage(' . $language['language_id'] . ')"' : ''; ?> href="javascript:void(0)"><?php echo $language['language_name']; ?></a>
-                                                                        </li>
-                                                                    <?php } ?>
-                                                                </ul>
+                                    </div>
+                                    <div class="header-controls__item header-dropdown header-dropdown--arrow">
+                                        <?php if (count($siteLanguages) > 0 || count($siteCurrencies) > 0) { ?>
+                                            <a class="header-controls__action header-dropdown__trigger trigger-js mobile-action" href="#languages-nav">
+                                                <svg class="icon icon--globe">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#globe-icon'; ?>"></use>
+                                                </svg>
+                                                <span class="lang mobile-action-label"><?php echo $siteLanguage['language_code'] . ' - ' . $siteCurrency['currency_code']; ?></span>
+                                                <svg class="icon icon--arrow">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#arrow-black' ?>"></use>
+                                                </svg>
+                                                <span class="mobile-action-label">Home</span>
+                                            </a>
+                                            <div id="languages-nav" class="header-dropdown__target">
+                                                <div class="dropdown__cover">
+                                                    <div class="settings-group">
+                                                        <?php if (count($siteLanguages) > 0) { ?>
+                                                            <div class="settings toggle-group">
+                                                                <div class="dropdaown__title"><?php echo Label::getLabel('LBL_SITE_LANGUAGE') ?></div>
+                                                                <a class="btn btn--bordered color-black btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteLanguage['language_name']; ?></a>
+                                                                <div class="settings__target settings__target-js" style="display: none;">
+                                                                    <ul>
+                                                                        <?php foreach ($siteLanguages as $language) { ?>
+                                                                            <li <?php echo ($siteLangId == $language['language_id']) ? 'class="is--active"' : ''; ?>>
+                                                                                <a <?php echo ($siteLangId != $language['language_id']) ? 'onclick="setSiteLanguage(' . $language['language_id'] . ')"' : ''; ?> href="javascript:void(0)"><?php echo $language['language_name']; ?></a>
+                                                                            </li>
+                                                                        <?php } ?>
+                                                                    </ul>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    <?php } ?>
-                                                    <?php if (count($siteCurrencies) > 0) { ?>
-                                                        <div class="settings toggle-group">
-                                                            <div class="dropdaown__title"><?php echo Label::getLabel('LBL_SITE_CURRENCY'); ?></div>
-                                                            <a class="btn btn--bordered color-black btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteCurrency['currency_name']; ?></a>
-                                                            <div class="settings__target settings__target-js" style="display: none;">
-                                                                <ul>
-                                                                    <?php foreach ($siteCurrencies as $currency) { ?>
-                                                                        <li <?php echo ($siteCurrency['currency_id'] == $currency['currency_id']) ? 'class="is--active"' : ''; ?>>
-                                                                            <a <?php echo ($siteCurrency['currency_id'] != $currency['currency_id']) ? 'onclick="setSiteCurrency(' . $currency['currency_id'] . ')"' : ''; ?> href="javascript:void(0);"><?php echo $currency['currency_code']; ?></a>
-                                                                        </li>
-                                                                    <?php } ?>
-                                                                </ul>
+                                                        <?php } ?>
+                                                        <?php if (count($siteCurrencies) > 0) { ?>
+                                                            <div class="settings toggle-group">
+                                                                <div class="dropdaown__title"><?php echo Label::getLabel('LBL_SITE_CURRENCY'); ?></div>
+                                                                <a class="btn btn--bordered color-black btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteCurrency['currency_name']; ?></a>
+                                                                <div class="settings__target settings__target-js" style="display: none;">
+                                                                    <ul>
+                                                                        <?php foreach ($siteCurrencies as $currency) { ?>
+                                                                            <li <?php echo ($siteCurrency['currency_id'] == $currency['currency_id']) ? 'class="is--active"' : ''; ?>>
+                                                                                <a <?php echo ($siteCurrency['currency_id'] != $currency['currency_id']) ? 'onclick="setSiteCurrency(' . $currency['currency_id'] . ')"' : ''; ?> href="javascript:void(0);"><?php echo $currency['currency_code']; ?></a>
+                                                                            </li>
+                                                                        <?php } ?>
+                                                                    </ul>
+                                                                </div>
+
                                                             </div>
-                                                       
+                                                        <?php } ?>
                                                     </div>
-                                                    <?php } ?>
                                                 </div>
                                             </div>
-                                                                    </div>
                                         <?php } ?>
                                     </div>
                                     <?php if ($siteUserId > 0) { ?>

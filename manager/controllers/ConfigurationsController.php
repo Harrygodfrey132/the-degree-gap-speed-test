@@ -174,10 +174,10 @@ class ConfigurationsController extends AdminBaseController
 
         $record = new Configurations();
         /* if ($frmType == Configurations::FORM_COMMON_SETTINGS) {
-          if ($post['CONF_ENABLE_COURSES'] == AppConstant::NO && !$record->checkCourses()) {
-          FatUtility::dieJsonError($record->getError());
-          }
-          } */
+            if ($post['CONF_ENABLE_COURSES'] == AppConstant::NO && !$record->checkCourses()) {
+                FatUtility::dieJsonError($record->getError());
+            }
+        } */
 
         if ($frmType == Configurations::FORM_PWA_SETTINGS) {
             if (!empty($_FILES['icon']['name'])) {
@@ -195,16 +195,16 @@ class ConfigurationsController extends AdminBaseController
         }
         $msg = '';
         if (
-                isset($post["CONF_SEND_SMTP_EMAIL"]) &&
-                $post["CONF_SEND_EMAIL"] && $post["CONF_SEND_SMTP_EMAIL"] &&
-                (
+            isset($post["CONF_SEND_SMTP_EMAIL"]) &&
+            $post["CONF_SEND_EMAIL"] && $post["CONF_SEND_SMTP_EMAIL"] &&
+            (
                 ($post["CONF_SEND_SMTP_EMAIL"] != FatApp::getConfig("CONF_SEND_SMTP_EMAIL")) ||
                 ($post["CONF_SMTP_HOST"] != FatApp::getConfig("CONF_SMTP_HOST")) ||
                 ($post["CONF_SMTP_PORT"] != FatApp::getConfig("CONF_SMTP_PORT")) ||
                 ($post["CONF_SMTP_USERNAME"] != FatApp::getConfig("CONF_SMTP_USERNAME")) ||
                 ($post["CONF_SMTP_SECURE"] != FatApp::getConfig("CONF_SMTP_SECURE")) ||
                 ($post["CONF_SMTP_PASSWORD"] != FatApp::getConfig("CONF_SMTP_PASSWORD"))
-                )
+            )
         ) {
             $smtp_arr = ["host" => $post["CONF_SMTP_HOST"], "port" => $post["CONF_SMTP_PORT"], "username" => $post["CONF_SMTP_USERNAME"], "password" => $post["CONF_SMTP_PASSWORD"], "secure" => $post["CONF_SMTP_SECURE"]];
             $mail = new FatMailer($this->siteLangId, 'test_email');
@@ -457,7 +457,7 @@ class ConfigurationsController extends AdminBaseController
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_NEWSLETTER_SUBSCRIPTION") . "</small>";
                 $fld = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_FREE_TRIAL"), 'CONF_ENABLE_FREE_TRIAL', AppConstant::YES, [], false, AppConstant::NO);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_FREE_TRIAL") . "</small>";
-                $fld = $frm->addCheckBox(Label::getLabel("LBL_ACTIVATE_COURSES"), 'CONF_ENABLE_COURSES', 1, [], false, 0);
+                $fld = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_COURSES"), 'CONF_ENABLE_COURSES', 1, [], false, 0);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_COURSES") . "</small>";
                 if (MyUtility::isDemoUrl()) {
                     $fld->setFieldTagAttribute('disabled', 'disabled');
@@ -547,9 +547,12 @@ class ConfigurationsController extends AdminBaseController
                 $frm->addHtml('', '', '<h3>' . Label::getLabel("LBL_FIREBASE_SERVER_KEY") . '</h3>');
                 $fld = $frm->addTextBox(Label::getLabel('LBL_FIREBASE_SERVER_KEY'), 'CONF_FIREBASE_SERVER_KEY');
                 if (Course::isEnabled()) {
-                    $frm->addHtml('', '', '<h3>' . Label::getLabel("LBL_YOUTUBE_DATA_API") . '</h3>');
-                    $fld2 = $frm->addTextBox(Label::getLabel('LBL_YOUTUBE_DATA_API_KEY'), 'CONF_YOUTUBE_DATA_API_KEY');
-                    $fld2->htmlAfterField = '<small>' . Label::getLabel("LBL_YOUTUBE_API_KEY_MESSAGE") . '</small>';
+                    $frm->addHtml('', '', '<h3>' . Label::getLabel("LBL_VIDEO_CIPHER") . '</h3>');
+                    $fld2 = $frm->addTextBox(Label::getLabel('LBL_VIDEO_CIPHER_API_KEY'), 'CONF_VIDEO_CIPHER_API_KEY');
+                    $fld2->htmlAfterField = '<small>' . Label::getLabel("LBL_VIDEO_CIPHER_API_KEY_MESSAGE") . '</small>';
+                    $fld2 = $frm->addRadioButtons(Label::getLabel("LBL_Video_Cipher_Live"), 'CONF_ENABLE_LIVE_VIDEO_CIPHER', AppConstant::getYesNoArr(), '', ['class' => 'list-inline']);
+                    $fld2 = $frm->addTextBox(Label::getLabel('LBL_VIDEO_CIPHER_FOLDER_ID'), 'CONF_VIDEO_CIPHER_FOLDER_ID');
+                    $fld2->htmlAfterField = '<small>' . Label::getLabel("LBL_VIDEO_CIPHER_FOLDER_ID_MESSAGE") . '</small>';
                 }
                 break;
             case Configurations::FORM_MAINTAINANCE_AND_SSL:
@@ -853,5 +856,4 @@ class ConfigurationsController extends AdminBaseController
             'browser' => Label::getLabel('LBL_BROWSER')
         ];
     }
-
 }

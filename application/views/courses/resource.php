@@ -6,7 +6,7 @@
     <div class="video-preview__body">
         <div class="video-preview__large">
             <div class="preview-video ratio ratio--16by9">
-                <iframe width="100%" height="100%" src="<?php echo $resource['lecsrc_link'] ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+                <iframe width="100%" height="100%" src="<?php echo (new VideoStreamer())->getUrl($resource['lecsrc_link']) ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
             </div>
         </div>
         <div class="video-preview__small">
@@ -24,8 +24,10 @@
                                         <?php echo $lecture['lecture_title'] ?>
                                     </div>
                                     <div class="video-item__time">
+
                                         <?php
-                                        echo YouTube::convertDuration($lecture['lecture_duration'], true, true, true, false);
+
+                                        echo CommonHelper::convertDuration($lecture['lecture_duration'], true, false);
                                         ?>
                                     </div>
                                 </div>

@@ -1,39 +1,40 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+
 <?php
 if ($lecture) {
-    if (!empty($video['lecsrc_link'])) { ?>
+    if (!empty($videoUrl)) { ?>
         <div class="course-video ratio ratio--2by1 ">
-            <div id="YTPlayerJs"></div>
-            <?php
-            $videoId = YouTube::getVideoId($video['lecsrc_link']);
-            ?>
             <script>
-                var player;
+                // var iframes = document.querySelectorAll('iframe');
+                // if (iframes.length > 0) {
 
-                function onYouTubePlayerAPIReady() {
-                    player = new YT.Player('YTPlayerJs', {
-                        width: '100%',
-                        height: '100%',
-                        videoId: "<?php echo $videoId ?>",
-                        events: {
-                            onReady: onPlayerReady,
-                            onStateChange: onPlayerStateChange
-                        }
-                    });
-                }
+                //     for (var i = 0; i < iframes.length; i++) {
+                //         if (iframes[i].dataset.id == 'vdocipher') {
 
-                function onPlayerReady(event) {
-                    event.target.playVideo();
-                }
+                //             iframes[i].parentNode.removeChild(iframes[i]);
+                //         }
 
-                function onPlayerStateChange(event) {
-                    if (event.data === 0) {
-                        getLecture(1, 1);
-                    }
-                }
-                $(document).ready(function() {
-                    onYouTubePlayerAPIReady();
-                });
+                //     }
+                // }
+            </script>
+            <iframe data-id="vdocipher" src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
+            <script>
+                var iframe = document.querySelector("iframe");
+                var player = VdoPlayer.getInstance(iframe);
+
+                const playvideo = () => {
+                    player.video.play();
+                };
+
+
+
+                var endedHandler = () => {
+                    getLecture(1, 1);
+                    playvideo();
+                };
+                player.video.addEventListener("play", playvideo);
+
+                player.video.addEventListener("ended", endedHandler);
             </script>
         </div>
         <div class="directions">
@@ -54,7 +55,7 @@ if ($lecture) {
                 </a>
             <?php } ?>
         </div>
-        <?php
+    <?php
     }
     ?>
     <script>
@@ -66,10 +67,10 @@ if ($lecture) {
             }
         });
     </script><?php
-} else { ?>
+            } else { ?>
     <script>
         $(document).ready(function() {
             $('.getNextJs').attr('last-record', 1);
         });
     </script> <?php
-}
+            }

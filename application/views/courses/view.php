@@ -130,7 +130,7 @@ $levels = Course::getCourseLevels();
                                                         </svg>
                                                     </span>
                                                     <span class="course-options__item-label">
-                                                        <strong><?php echo YouTube::convertDuration($course['course_duration']); ?></strong>
+                                                        <strong><?php echo CommonHelper::convertDuration($course['course_duration']); ?></strong>
                                                     </span>
                                                 </li>
                                             <?php } ?>
@@ -398,7 +398,7 @@ $levels = Course::getCourseLevels();
                                             <?php if ($course['course_duration'] > 0) { ?>
                                                 <li>
                                                     <?php
-                                                    echo YouTube::convertDuration($course['course_duration']) . ' ' . Label::getLabel("LBL_TOTAL_LENGTH");
+                                                    echo CommonHelper::convertDuration($course['course_duration']) . ' ' . Label::getLabel("LBL_TOTAL_LENGTH");
                                                     ?>
                                                 </li>
                                             <?php } ?>
@@ -441,7 +441,7 @@ $levels = Course::getCourseLevels();
                                                                                     <div class="course-info__title">
                                                                                         <?php echo Label::getLabel('LBL_TIME'); ?>
                                                                                         <strong>
-                                                                                            <?php echo YouTube::convertDuration($section['section_duration']); ?>
+                                                                                            <?php echo CommonHelper::convertDuration($section['section_duration']); ?>
                                                                                         </strong>
                                                                                     </div>
                                                                                 </div>
@@ -507,7 +507,7 @@ $levels = Course::getCourseLevels();
                                                                                     <?php } ?>
                                                                                     <span class="course-topic__time">
                                                                                         <?php
-                                                                                        echo $duration = YouTube::convertDuration($lesson['lecture_duration'], true, true, true, false);
+                                                                                        echo $duration = CommonHelper::convertDuration($lesson['lecture_duration'], true, false);
                                                                                         ?>
                                                                                     </span>
                                                                                 </div>

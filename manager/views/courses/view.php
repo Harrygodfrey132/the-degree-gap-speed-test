@@ -31,7 +31,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                             </dl>
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_DURATION'); ?></dt>
-                                <dd><?php echo YouTube::convertDuration($courseData['course_duration']); ?></dd>
+                                <dd><?php echo CommonHelper::convertDuration($courseData['course_duration']); ?></dd>
                             </dl>
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_CATEGORY'); ?></dt>

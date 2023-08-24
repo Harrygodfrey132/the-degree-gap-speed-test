@@ -197,7 +197,7 @@ class LessonsController extends DashboardController
         }
         /* Update join datetime */
         $lesson['ordles_metool_id'] = $meeting['meet_metool_id'];
-        if (!$lessonObj->start($lesson)) {
+        if (!$lessonObj->start($lesson, AppConstant::LESSON)) {
             FatUtility::dieJsonError($lessonObj->getError());
         }
         FatUtility::dieJsonSuccess(['meeting' => $meeting,

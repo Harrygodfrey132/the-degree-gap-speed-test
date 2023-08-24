@@ -10,7 +10,7 @@ class Section extends MyAppModel
 {
     const DB_TBL = 'tbl_sections';
     const DB_TBL_PREFIX = 'section_';
-    
+
     private $userId;
     /**
      * Initialize Section
@@ -236,6 +236,7 @@ class Section extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
+
         /* update duration */
         $this->assignValues($row);
         if (!$this->save()) {
