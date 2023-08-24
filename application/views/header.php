@@ -94,7 +94,7 @@
         $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '');
         if (!isset($exculdeMainHeaderDiv)) {
             ?>
-            <script> var googleAnalyticsEnabled = <?php echo $googleAnalyticsEnabled; ?>;</script>
+            <script> var googleAnalyticsEnabled = '<?php echo $googleAnalyticsEnabled; ?>';</script>
             <header class="header">
                 <div class="header-primary">
                     <div class="container">
@@ -195,10 +195,12 @@
                                                                     <?php } ?>
                                                                 </ul>
                                                             </div>
-                                                        <?php } ?>
+                                                       
                                                     </div>
+                                                    <?php } ?>
                                                 </div>
                                             </div>
+                                                                    </div>
                                         <?php } ?>
                                     </div>
                                     <?php if ($siteUserId > 0) { ?>
