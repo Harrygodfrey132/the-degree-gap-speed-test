@@ -37,6 +37,7 @@ $frm->developerTags['fld_default_col'] = 12;
             if (!$(frm).validate()) {
                 return;
             }
+            fcom.process();
             var data = new FormData(frm);
             var action = fcom.makeUrl('Payment', 'return', [<?php echo $order['order_id']; ?>]);
             fcom.ajaxMultipart(action, data, function (res) {
