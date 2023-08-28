@@ -358,13 +358,14 @@ $(document).ready(function () {
             return;
         }
     });
-    console.log(isExclude);
     if (!isExclude) {
         uri.replace(/^(\/(?:[^/]+\/){2}).*$/, '$1');
     }
     if (uri.charAt(0) == "/") uri = uri.substring(1);
     if (uri.charAt(uri.length - 1) == "/") uri = uri.substring(0, uri.length - 1);
     uri.replace(/^\/|\/$/g, "");
+    uri = uri.split('/');
+    uri = uri[0] + '/' + uri[1];
     $(".sidebarMenuJs .navLinkJs").each(function () {
         var attr = $(this).attr("href");
         var href = '';
