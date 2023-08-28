@@ -71,7 +71,7 @@ sendMessage = function (frm) {
     var formData = new FormData(frm);
     fcom.ajaxMultipart(fcom.makeUrl('Messages', 'sendMessage', [], confWebRootUrl), formData, function (data) {
         window.location.href = fcom.makeUrl('Messages', '', [], confWebRootUrl);
-    }, {fOutMode: 'json'});
+    }, { fOutMode: 'json' });
     return false;
 };
 
@@ -85,7 +85,7 @@ getBadgeCount = function () {
             let messages = (response.messages > 99) ? '99+' : response.messages;
             $('.message-badge').attr('data-count', messages);
         }
-    }, {process: false});
+    }, { process: false });
 };
 acceptAllCookies = function () {
     fcom.updateWithAjax(fcom.makeUrl('CookieConsent', 'acceptAll', [], confFrontEndUrl), '', function (res) {
@@ -300,7 +300,7 @@ $(document).ready(function () {
         });
     };
     setSiteLanguage = function (langId) {
-        var data = {langId: langId, url: window.location.pathname};
+        var data = { langId: langId, url: window.location.pathname };
         fcom.updateWithAjax(fcom.makeUrl('CookieConsent', 'setSiteLanguage', [], confFrontEndUrl), data, function (res) {
             window.location.href = res.url;
         });
@@ -392,7 +392,7 @@ function bindDatetimePicker(selector) {
     var lastValue = dayNames[6];
     dayNames.pop();
     dayNames.unshift(lastValue);
-    $.fn.datetimepicker.defaults.i18n = {'': {months: monthNames.longName, dayOfWeek: dayNames}};
+    $.fn.datetimepicker.defaults.i18n = { '': { months: monthNames.longName, dayOfWeek: dayNames } };
     $(selector).datetimepicker({
         step: 15, lang: '',
         format: 'Y-m-d H:i:00',
@@ -437,7 +437,7 @@ function formatMoneySystem(price) {
 }
 (function () {
     escapeHtml = function (text) {
-        var map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+        var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
         return text.replace(/[&<>"']/g, function (m) {
             return map[m];
         });
@@ -451,4 +451,12 @@ $(document).ready(function () {
     if (userTimezone == '' || userTimezone == null) {
         setCookie('CONF_SITE_TIMEZONE', timezone);
     }
+
+    callAnalyticsEvent = function (event_name, event_data = {}) {
+        if (!googleAnalyticsEnabled) {
+            return true;
+        }
+        gtag('event', event_name, event_data);
+        return true;
+    };
 });

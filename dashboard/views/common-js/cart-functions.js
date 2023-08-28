@@ -109,18 +109,22 @@ var cart = {
     addClass: function (classId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "addClass"), { grpcls_id: classId }, function (response) {
+            callAnalyticsEvent('book_class', {});
             $.facebox(response, "facebox-large");
         });
     },
     addPackage: function (packageId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "addPackage"), { packageId: packageId }, function (response) {
+            callAnalyticsEvent('book_class', {});
             $.facebox(response, "facebox-large");
         });
     },
     addCourse: function (courseId) {
         fcom.ajax(fcom.makeUrl("Cart", "addCourse", '', confFrontEndUrl), { course_id: courseId }, function (response) {
+            callAnalyticsEvent('book_course', {});
             $.facebox(response, "facebox-large");
+            
         });
     },
     addFreeCourse: function (courseId) {
@@ -147,6 +151,7 @@ var cart = {
         fcom.process();
         form.submit.disabled = true;
         fcom.updateWithAjax(fcom.makeUrl("Cart", "confirmOrder", '', confFrontEndUrl), fcom.frmData(form), function (response) {
+            callAnalyticsEvent('confirm_order', {});
             setTimeout(function () {
                 form.submit.disabled = false;
             }, 1000);
