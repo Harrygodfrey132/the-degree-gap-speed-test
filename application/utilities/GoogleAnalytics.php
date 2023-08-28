@@ -31,6 +31,7 @@ class GoogleAnalytics extends FatModel
     {
         $propertyId = FatApp::getConfig('CONF_ANALYTICS_TABLE_ID', FatUtility::VAR_STRING, '');
         if (empty($propertyId)) {
+            $this->error = Label::getLabel('LBL_PROPERTY_ID_NOT_CONFIGURED');
             return false;
         }
         // Make an API call.
@@ -118,7 +119,12 @@ class GoogleAnalytics extends FatModel
             $this->error = Label::getLabel('LBL_GOOGLE_ANALYTICS_CONFIGURATION_ERROR_MSG');
             return false;
         }
-        $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
+        try {
+            $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
+        } catch (\Throwable $th) {
+            $this->error = Label::getLabel('LBL_COULD_NOT_VERIFY_CREDIENTIALS');
+            return false;
+        }
         return $this->client;
     }
 
