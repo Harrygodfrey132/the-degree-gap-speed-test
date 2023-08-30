@@ -1,3 +1,15 @@
+## TV-4.6.1.20230830
+
+Fixes:
+
+    - bug-075173 - The event is not recorded for booking and confirm order 
+    - bug-075177 - Relevant error messages are not coming if Google Analytics related settings are incorrect
+    - bug-075174 - UI and spelling issues related to Google Analytics blocks
+    - bug-075178 - The data does not match on the admin dashboard and Google Analytics dashboard
+    - bug-075178 - today filter removed from google analytics search filters
+    - bug-075250 - A warning is coming for a teacher record in favorite teacher's listing
+
+
 ## TV-4.6.0.20230824
 
 Features:
