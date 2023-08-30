@@ -150,7 +150,7 @@ class LearnerController extends DashboardController
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $this->sets([
-            'countriesArr' => Country::getNames($this->siteLangId),
+            'countriesArr' => Country::getNames($this->siteLangId,[],false),
             'favouritesData' => (new User($this->siteUserId))->getFavourites($post, $this->siteLangId),
             'postedData' => $post,
         ]);

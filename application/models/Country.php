@@ -50,7 +50,7 @@ class Country extends MyAppModel
      * @param array $countryIds
      * @return array
      */
-    public static function getNames(int $langId, array $countryIds = []): array
+    public static function getNames(int $langId, array $countryIds = [],bool $isActive = true ): array
     {
         $countries = array_filter(array_unique($countryIds));
         $srch = new SearchBase(static::DB_TBL, 'country');
@@ -59,7 +59,9 @@ class Country extends MyAppModel
         if (count($countries) > 0) {
             $srch->addDirectCondition('lang.countrylang_country_id IN (' . implode(',', $countries) . ')');
         }
-        $srch->addCondition('country.country_active', '=', AppConstant::YES);
+        if ($isActive == true) {
+            $srch->addCondition('country.country_active', '=', AppConstant::YES);
+        }
         $srch->addMultipleFields(['country.country_id', 'IFNULL(lang.country_name, country.country_identifier) AS country_name']);
         $srch->addOrder('lang.country_name', 'ASC');
         $srch->doNotCalculateRecords();
