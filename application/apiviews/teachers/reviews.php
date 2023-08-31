@@ -2,7 +2,7 @@
 
 foreach ($reviews as &$review) {
     $review['user_image'] = User::getPhoto($review['ratrev_user_id']);
-    $review['ratrev_created'] = MyDate::formatDate($review['ratrev_created'], 'M d, Y H:i');
+    $review['ratrev_created'] = MyDate::showDate($review['ratrev_created'], true);
 }
 
 MyUtility::dieJsonSuccess([
