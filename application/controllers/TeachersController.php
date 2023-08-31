@@ -197,8 +197,8 @@ class TeachersController extends MyAppController
             'user_first_name', 'user_last_name', 'ratrev_id', 'ratrev_user_id',
             'ratrev_title', 'ratrev_detail', 'ratrev_overall', 'ratrev_created',
         ]);
-        $sorting = FatApp::getPostedData('sorting', FatUtility::VAR_STRING, RatingReview::SORTBY_NEWEST);
-        $sorting = ($sorting == RatingReview::SORTBY_NEWEST) ? RatingReview::SORTBY_NEWEST : RatingReview::SORTBY_OLDEST;
+        $sorting = strtoupper(FatApp::getPostedData('sorting', FatUtility::VAR_STRING, RatingReview::SORTBY_NEWEST));
+        $sorting = ($sorting == RatingReview::SORTBY_OLDEST) ? RatingReview::SORTBY_OLDEST : RatingReview::SORTBY_NEWEST;
         $srch->addOrder('ratrev.ratrev_id', $sorting);
         $srch->setPageSize(AppConstant::PAGESIZE);
         $srch->setPageNumber($post['pageno']);
