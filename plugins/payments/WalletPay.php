@@ -74,7 +74,7 @@ class WalletPay extends Payment implements PaymentInterface
         if (API_CALL) {
             $token = (new AppToken())->getToken($this->order['order_user_id'])['apptkn_token'] ?? '';
             $data['token'] = $token;
-            $data['returnUrl'] = '/api' . $returnUrl . '&token=' . $token;
+            $data['returnUrl'] = $returnUrl . '&token=' . $token;
         }
         return $data;
     }
