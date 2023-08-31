@@ -15,4 +15,6 @@ MyUtility::dieJsonSuccess([
     'wallet_balance_text' => MyUtility::formatMoney($balance),
     'payment_note' => str_replace("{currencycode}", $currency['currency_code'], $labelstr),
     'addAndPayText' => str_replace(['{remaining}'], [MyUtility::formatMoney($balance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')),
+    'min_amount' => FatUtility::int(FatApp::getConfig('MINIMUM_GIFT_CARD_AMOUNT')),
+    'max_amount' => 99999,
 ]);
