@@ -37,9 +37,9 @@
         <?php if (FatApp::getConfig('CONF_ENABLE_PWA')) { ?>
             <link rel="manifest" href="<?php echo MyUtility::makeUrl('Pwa'); ?>">
             <script>
-            if ("serviceWorker" in navigator) {
-                navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
-            }
+                if ("serviceWorker" in navigator) {
+                    navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
+                }
             </script>
         <?php } ?>
         <?php

@@ -575,7 +575,7 @@ class ZoomMeeting extends AbstractMeeting
             $response = curl_exec($ch);
             curl_close($ch);
             $result = json_decode($response, true);
-            return $result['access_token'];
+            return $result['access_token'] ?? '';
         } catch (Exception $error) {
             return $error->getMessage();
         }

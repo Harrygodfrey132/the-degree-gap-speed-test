@@ -20,7 +20,7 @@ class GoogleAnalytics extends FatModel
     protected $dimensions = [];
     protected $metrics = [];
 
-    const Events = ['page_view', 'first_visit', 'book_lesson', 'book_class', 'book_course', 'book_trial_lesson', 'book_trial_course', 'confirm_order'];
+    const Events = ['first_visit', 'book_lesson', 'book_class', 'book_course', 'book_trial_lesson', 'book_trial_course', 'confirm_order'];
 
     /**
      * Returns Generated Report data available from Google Analytic
@@ -31,6 +31,7 @@ class GoogleAnalytics extends FatModel
     {
         $propertyId = FatApp::getConfig('CONF_ANALYTICS_TABLE_ID', FatUtility::VAR_STRING, '');
         if (empty($propertyId)) {
+            $this->error = Label::getLabel('LBL_PROPERTY_ID_NOT_CONFIGURED');
             return false;
         }
         // Make an API call.
@@ -41,7 +42,7 @@ class GoogleAnalytics extends FatModel
                         'dimensions' => $this->dimensions,
                         'metrics' => $this->metrics
             ]);
-        } catch (\Throwable $th) {
+        } catch (\Exception $ex) {
             $this->error = Label::getLabel('LBL_SOMETTHING_WENT_WRONG_TRY_AGAIN');
             return false;
         }
@@ -116,7 +117,12 @@ class GoogleAnalytics extends FatModel
             $this->error = Label::getLabel('LBL_GOOGLE_ANALYTICS_CONFIGURATION_ERROR_MSG');
             return false;
         }
-        $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
+        try {
+            $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
+        } catch (\Exception $ex) {
+            $this->error = Label::getLabel('LBL_COULD_NOT_VERIFY_CREDIENTIALS');
+            return false;
+        }
         return $this->client;
     }
 

@@ -1,5 +1,4 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-
 <div class="card-head">
     <div class="card-head-label">
         <h3 class="card-head-title">
@@ -90,7 +89,7 @@
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_GENDER'); ?></th>
-                    <td><?php echo !empty($requestData['user_gender']) ? User::getGenderTypes()[$requestData['user_gender']] : '-'; ?></td>
+                    <td><?php echo!empty($requestData['user_gender']) ? User::getGenderTypes()[$requestData['user_gender']] : '-'; ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_EMAIL'); ?></th>

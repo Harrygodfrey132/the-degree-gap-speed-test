@@ -108,12 +108,7 @@ class SectionSearch extends YocoachSearch
         /* get lecture resources */
         if (!empty($lectureIds)) {
             $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE, 'lecsrc');
-            $srch->joinTable(
-                    Resource::DB_TBL,
-                    'INNER JOIN',
-                    'resrc.resrc_id = lecsrc.lecsrc_resrc_id',
-                    'resrc'
-            );
+            $srch->joinTable(Resource::DB_TBL, 'INNER JOIN', 'resrc.resrc_id = lecsrc.lecsrc_resrc_id', 'resrc');
             $srch->addMultipleFields(['resrc_name', 'resrc_size', 'lecsrc_id', 'lecsrc_lecture_id']);
             $srch->addCondition('resrc.resrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
             $srch->addCondition('lecsrc.lecsrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
