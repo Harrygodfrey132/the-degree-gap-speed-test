@@ -370,10 +370,11 @@
                         </ul>
                     </div>
                     <div class="box__body">
-                        <div class="scrollbar scrollbar-js">
+                        <div style="display: flex; align-items: center;justify-content: center;min-height: 360px;width: 100%;
+    flex-direction: column;">
+                            <div id="analytic-event-chart" class="analytic-event-chart w-100"></div>
+                            <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
                         </div>
-                        <div id="analytic-event-chart" class="analytic-event-chart"></div>
-                        <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
                     </div>
                 </div>
             </div>
@@ -404,10 +405,12 @@
                         </ul>
                     </div>
                     <div class="box__body">
-                        <div class="scrollbar scrollbar-js">
+
+                        <div style="display: flex; align-items: center;justify-content: center;min-height: 360px;width: 100%;
+    flex-direction: column;">
+                            <div id="analytic-traffic-chart" class="analytic-traffic-chart w-100"></div>
+                            <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
                         </div>
-                        <div id="analytic-traffic-chart" class="analytic-traffic-chart"></div>
-                        <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
                     </div>
                 </div>
             </div>
