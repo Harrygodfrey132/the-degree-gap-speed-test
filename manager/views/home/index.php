@@ -4,8 +4,6 @@
 <?php $durationType = MyDate::getDurationTypesArr(); ?>
 <?php $isCourseEnabled = Course::isEnabled(); ?>
 <?php $class = ($isCourseEnabled) ? 'col-lg-3 col-md-3 col-sm-3' : 'col-lg-4 col-md-4 col-sm-4' ?>
-<style>
-</style>
 <div class="page">
     <div class="container container-fluid">
         <div class="gap"></div>
@@ -262,7 +260,7 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                        ?>
+                                            ?>
                                             <li><a href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
@@ -292,7 +290,7 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                        ?>
+                                            ?>
                                             <li><a href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
@@ -323,7 +321,7 @@
                                                 $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                                 $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                                 $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                                ?>
                                                 <li><a href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                             <?php } ?>
                                         </ul>
@@ -361,7 +359,7 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                        ?>
+                                            ?>
                                             <li><a href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
@@ -370,43 +368,41 @@
                         </ul>
                     </div>
                     <div class="box__body">
-                        <div class="scrollbar scrollbar-js">
-                        </div>
-                        <div id="analytic-event-chart" class="analytic-event-chart"></div>
+                        <div id="analytic-event-chart" class="analytic-event-chart w-100"></div>
                         <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6 col-md-6 col-sm-6">
-                <div class="box--scroll box box--white box--height">
-                    <div class="box__head">
-                        <h4><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUISITIONS') . ' (<span class="trafficDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
-                        <ul class="actions right">
-                            <li class="droplink">
-                                <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                <div class="dropwrap">
-                                    <ul class="linksvertical">
-                                        <?php
-                                        foreach ($durationType as $key => $value) {
-                                            if ($key == MyDate::TYPE_TODAY) {
-                                                continue;
-                                            }
-                                            $datetime = MyDate::getStartEndDate($key);
-                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-6">
+            <div class="box--scroll box box--white box--height">
+                <div class="box__head">
+                    <h4><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUISITIONS') . ' (<span class="trafficDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
+                    <ul class="actions right">
+                        <li class="droplink">
+                            <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
+                            <div class="dropwrap">
+                                <ul class="linksvertical">
+                                    <?php
+                                    foreach ($durationType as $key => $value) {
+                                        if ($key == MyDate::TYPE_TODAY) {
+                                            continue;
+                                        }
+                                        $datetime = MyDate::getStartEndDate($key);
+                                        $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                        $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                        $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
                                         ?>
-                                            <li><a href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                        <?php } ?>
-                                    </ul>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="box__body">
-                        <div class="scrollbar scrollbar-js">
-                        </div>
-                        <div id="analytic-traffic-chart" class="analytic-traffic-chart"></div>
+                                        <li><a href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                    <?php } ?>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="box__body">
+                    <div style="display: flex; align-items: center;justify-content: center;min-height: 360px;width: 100%;     flex-direction: column;">
+                        <div id="analytic-traffic-chart" class="analytic-traffic-chart w-100"></div>
                         <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
                     </div>
                 </div>

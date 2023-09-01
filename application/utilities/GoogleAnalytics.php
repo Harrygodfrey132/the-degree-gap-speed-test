@@ -1,5 +1,10 @@
 <?php
 
+function warning_handler()
+{
+    throw new Exception();
+}
+
 use Google\Analytics\Data\V1beta\BetaAnalyticsDataClient;
 use Google\Analytics\Data\V1beta\DateRange;
 use Google\Analytics\Data\V1beta\Dimension;
@@ -36,16 +41,19 @@ class GoogleAnalytics extends FatModel
         }
         // Make an API call.
         try {
-            return $this->client->runReport([
+            set_error_handler('warning_handler', E_WARNING);
+            $data = $this->client->runReport([
                 'property' => 'properties/' . $propertyId,
                 'dateRanges' => [
-                    new DateRange(['start_date' => $this->startDate, 'end_date' => $this->endDate,]),
+                    new DateRange(['start_date' => $this->startDate, 'end_date' => $this->endDate]),
                 ],
                 'dimensions' => $this->dimensions,
                 'metrics' => $this->metrics
             ]);
-        } catch (\Throwable $th) {
-            $this->error = Label::getLabel('LBL_SOMETTHING_WENT_WRONG_TRY_AGAIN');
+            restore_error_handler();
+            return $data;
+        } catch (\Exception $e) {
+            $this->error = Label::getLabel('LBL_SOMETHING_WENT_WRONG_TRY_AGAIN');
             return false;
         }
     }
@@ -121,8 +129,8 @@ class GoogleAnalytics extends FatModel
         }
         try {
             $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
-        } catch (\Throwable $th) {
-            $this->error = Label::getLabel('LBL_COULD_NOT_VERIFY_CREDIENTIALS');
+        } catch (\Exception $e) {
+            $this->error = Label::getLabel('LBL_COULD_NOT_VERIFY_CREDENTIALS');
             return false;
         }
         return $this->client;
@@ -142,4 +150,5 @@ class GoogleAnalytics extends FatModel
         }
         return $authConfig;
     }
+
 }
