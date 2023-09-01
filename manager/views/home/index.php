@@ -3,7 +3,7 @@
 <!--main panel start here-->
 <?php $durationType = MyDate::getDurationTypesArr(); ?>
 <?php $isCourseEnabled = Course::isEnabled(); ?>
-<?php $class = ($isCourseEnabled) ? '' : '' ?>
+<?php $class = ($isCourseEnabled) ? 'col-lg-3 col-md-3 col-sm-3' : 'col-lg-4 col-md-4 col-sm-4' ?>
 <main class="main is-dashboard">
     <div class="container container-fluid">
         <div class="grid-panel">
@@ -321,7 +321,7 @@
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
                                             ?>
-                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <li><a href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
                                 </div>
@@ -353,7 +353,7 @@
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
                                             ?>
-                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <li><a href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
                                 </div>
