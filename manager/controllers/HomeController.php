@@ -100,7 +100,9 @@ class HomeController extends AdminBaseController
     {
         $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
         $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
-        $datetime = MyDate::getStartEndDate($interval, NULL, true, 'Y-m-d');
+        $datetime = MyDate::getStartEndDate($interval, NULL, false, 'Y-m-d');
+        $days = ($interval == MyDate::TYPE_ALL) ? 0 : 1;
+        $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
         $analytics = new GoogleAnalytics();
         $data = $analytics->getEventMeasurements($datetime['startDate'], $datetime['endDate']);
         if ($data === false) {
@@ -118,7 +120,9 @@ class HomeController extends AdminBaseController
     {
         $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
         $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
-        $datetime = MyDate::getStartEndDate($interval, NULL, true, 'Y-m-d');
+        $datetime = MyDate::getStartEndDate($interval, NULL, false, 'Y-m-d');
+        $days = ($interval == MyDate::TYPE_ALL) ? 0 : 1;
+        $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
         $analytics = new GoogleAnalytics();
         $data = $analytics->getTrafficMeasurements($datetime['startDate'], $datetime['endDate']);
         if ($data === false) {
@@ -157,5 +161,4 @@ class HomeController extends AdminBaseController
         }
         FatUtility::dieJsonError(Label::getLabel('MSG_PLEASE_SELECT_ANY_LANGUAGE'));
     }
-
 }

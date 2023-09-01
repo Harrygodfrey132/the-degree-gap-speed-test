@@ -346,7 +346,7 @@
             <div class="col-lg-6 col-md-6 col-sm-6">
                 <div class="box--scroll box box--white box--height">
                     <div class="box__head">
-                        <h4><?php echo Label::getLabel('LBL_ANALYTICS_EVENT_MEASUREMENTS'). ' (<span class="eventDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
+                        <h4><?php echo Label::getLabel('LBL_ANALYTICS_EVENT_MEASUREMENTS') . ' (<span class="eventDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
                         <ul class="actions right">
                             <li class="droplink">
                                 <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
@@ -354,6 +354,9 @@
                                     <ul class="linksvertical">
                                         <?php
                                         foreach ($durationType as $key => $value) {
+                                            if ($key == MyDate::TYPE_TODAY) {
+                                                continue;
+                                            }
                                             $datetime = MyDate::getStartEndDate($key);
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
@@ -367,9 +370,9 @@
                         </ul>
                     </div>
                     <div class="box__body">
-                        <div class="scrollbar scrollbar-js analytics-event-measurements">
+                        <div class="scrollbar scrollbar-js">
                         </div>
-                        <div id="analytic-event-chart" class="analytic-event-chart" style="width:500px;height:500px;"></div>
+                        <div id="analytic-event-chart" class="analytic-event-chart"></div>
                         <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
                     </div>
                 </div>
@@ -377,7 +380,7 @@
             <div class="col-lg-6 col-md-6 col-sm-6">
                 <div class="box--scroll box box--white box--height">
                     <div class="box__head">
-                        <h4><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUITIONS'). ' (<span class="trafficDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
+                        <h4><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUISITIONS') . ' (<span class="trafficDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
                         <ul class="actions right">
                             <li class="droplink">
                                 <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
@@ -385,6 +388,9 @@
                                     <ul class="linksvertical">
                                         <?php
                                         foreach ($durationType as $key => $value) {
+                                            if ($key == MyDate::TYPE_TODAY) {
+                                                continue;
+                                            }
                                             $datetime = MyDate::getStartEndDate($key);
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
@@ -398,7 +404,7 @@
                         </ul>
                     </div>
                     <div class="box__body">
-                        <div class="scrollbar scrollbar-js analytics-traffic--acquitions">
+                        <div class="scrollbar scrollbar-js">
                         </div>
                         <div id="analytic-traffic-chart" class="analytic-traffic-chart"></div>
                         <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
