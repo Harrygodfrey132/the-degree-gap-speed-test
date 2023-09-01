@@ -1,0 +1,232 @@
+<?php
+
+/**
+ * States Controller is used for States handling
+ *  
+ * @package YoCoach
+ * @author Fatbit Team
+ */
+class StatesController extends AdminBaseController
+{
+
+    /**
+     * Initialize States
+     * 
+     * @param string $action
+     */
+    public function __construct(string $action)
+    {
+        parent::__construct($action);
+        $this->objPrivilege->canViewStates();
+    }
+
+    /**
+     * Render Search Form
+     */
+    public function index()
+    {
+        $this->set("search", $this->getSearchForm($this->siteLangId));
+        $this->_template->render();
+    }
+
+    /**
+     * Search & List States
+     */
+    public function search()
+    {
+        $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
+        $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
+        $searchForm = $this->getSearchForm();
+        $post = $searchForm->getFormDataFromArray(FatApp::getPostedData());
+        $srch = new SearchBased(State::DB_TBL, 'st');
+        $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id and stlang.stlang_lang_id = ' . $this->siteLangId, 'stlang');
+        $srch->joinTable(Country::DB_TBL, 'LEFT JOIN', 'c.country_id = st.state_country_id', 'c');
+        $srch->addMultipleFields(['st.*', 'IFNULL(stlang.state_name, st.state_identifier) as state_name', 'c.country_identifier']);
+        if (!empty($post['keyword'])) {
+            $condition = $srch->addCondition('stlang.state_name', 'like', '%' . $post['keyword']);
+            $condition->attachCondition('st.state_identifier', 'like', '%' . $post['keyword'] . '%', 'OR');
+        }
+        if (!empty($post['state_country_id'])) {
+            $srch->addCondition('st.state_country_id', '=', $post['state_country_id']);
+        }
+        $srch->addOrder('state_name');
+        $srch->setPageNumber($page);
+        $srch->setPageSize($pagesize);
+        if (FatApp::getPostedData('export')) {
+            return ['post' => $post, 'srch' => $srch];
+        }
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $this->set("canEdit", true);
+        $this->set('activeInactiveArr', AppConstant::getActiveArr());
+        $this->set('page', $page);
+        $this->set('pageSize', $pagesize);
+        $this->set('postedData', $post);
+        $this->set("arr_listing", $records);
+        $this->set('pageCount', $srch->pages());
+        $this->set('recordCount', $srch->recordCount());
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Render state Form
+     * 
+     * @param int $stateId
+     */
+    public function form(int $stateId=0)
+    {
+        $this->objPrivilege->canEditStates();
+        $data = State::getAttributesById($stateId);
+        $frm = $this->getForm();
+        $frm->fill($data);
+        $this->sets([
+            'languages' => Language::getAllNames(),
+            'stateId' => $stateId, 'frm' => $frm
+        ]);
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Setup state
+     */
+    public function setup()
+    {
+        $this->objPrivilege->canEditStates();
+        $frm = $this->getForm();
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $stateId = FatUtility::int($post['state_id']);
+
+        $data = State::getAttributesById($stateId);
+        if (empty($data)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $state = new state($stateId);
+        $state->assignValues($post);
+
+        if (!$state->save()) {
+            FatUtility::dieJsonError($state->getError());
+        }
+        $data = [
+            'stateId' => $stateId,
+            'msg' => Label::getLabel('LBL_UPDATED_SUCCESSFULLY')
+        ];
+        FatUtility::dieJsonSuccess($data);
+    }
+
+    /**
+     * Render state Lang Data
+     */
+    public function langForm()
+    {
+        $post = FatApp::getPostedData();
+        $stateId = $post['stlang_state_id'];
+        $langId = $post['stlang_lang_id'];
+        if (!State::getAttributesById($stateId, ['state_id'])) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        /* get lang data */
+        $srch = new SearchBase(State::DB_TBL_LANG);
+        $srch->addCondition('stlang_lang_id', '=', $langId);
+        $srch->addCondition('stlang_state_id', '=', $stateId);
+        $srch->addMultipleFields(['state_name', 'stlang_lang_id']);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $data = FatApp::getDb()->fetch($srch->getResultSet());
+        /* fill form data */
+        $frm = $this->getLangForm($langId, $stateId);
+        $frm->fill($data);
+        $frm->fill(['stlang_lang_id' => $langId, 'stlang_state_id' => $stateId]);
+        $this->sets([
+            'stateId' => $stateId,
+            'langFrm' => $frm,
+            'formLayout' => Language::getLayoutDirection($langId),
+            'languages' => Language::getAllNames(),
+        ]);
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Setup Lang Data
+     */
+    public function langSetup()
+    {
+        $this->objPrivilege->canEditStates();
+        $post = FatApp::getPostedData();
+        $frm = $this->getLangForm($post['stlang_lang_id'] ?? 0);
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        if (!State::getAttributesById($post['stlang_state_id'], 'state_id')) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $state = new State($post['stlang_state_id']);
+        if (!$state->addUpdateLangData($post)) {
+            FatUtility::dieJsonError($state->getError());
+        }
+        $translator = new Translator();
+        if (!$translator->validateAndTranslate(State::DB_TBL_LANG, $post['stlang_state_id'], $post)) {
+            FatUtility::dieJsonError($translator->getError());
+        }
+        FatUtility::dieJsonSuccess([
+            'stateId' => $post['stlang_state_id'],
+            'msg' => Label::getLabel('LBL_SETUP_SUCCESSFUL')
+        ]);
+    }
+
+
+    /**
+     * Get Search Form
+     * 
+     * @return Form
+     */
+    private function getSearchForm(): Form
+    {
+        $frm = new Form('srchForm');
+        $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword');
+        $frm->addSelectBox(Label::getLabel('LBL_Country'), 'state_country_id', Country::getOptions(), '', [], '');
+        $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
+        $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear_Search'));
+        $fld_submit->attachField($fld_cancel);
+        return $frm;
+    }
+
+    /**
+     * Get Form
+     * 
+     * @param int $stateId
+     * @return Form
+     */
+    private function getForm(): Form
+    {
+        $frm = new Form('frmstate');
+        $fld = $frm->addRequiredField(Label::getLabel('LBL_IDENTIFIER'), 'state_identifier');
+        $fld->requirements()->setRequired();
+        $frm->addHiddenField('', 'state_id');
+        $frm->addTextBox(Label::getLabel('LBL_STATE_CODE'), 'state_code', '', []);
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_COuntry'), 'state_country_id', Country::getOptions(), '', [], '');
+        $fld->requirements()->setRequired();
+        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'state_status', AppConstant::getActiveArr(), '', [], '');
+        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
+        return $frm;
+    }
+
+    /**
+     * Get Language Form
+     * 
+     * @param int $stateId
+     * @param int $lang_id
+     * @return Form
+     */
+    private function getLangForm(int $langId = 0, int $stateId = 0): Form
+    {
+        $frm = new Form('frmstlang');
+        $fld = $frm->addHiddenField('', 'stlang_state_id');
+        $fld->requirements()->setRequired();
+        $fld = $frm->addHiddenField('', 'stlang_lang_id');
+        $fld->requirements()->setRequired();
+        $frm->addRequiredField(Label::getLabel('LBL_State_Name'), 'state_name');
+        Translator::addTranslatorActions($frm, $langId, $stateId, State::DB_TBL_LANG);
+        return $frm;
+    }
+}

@@ -414,6 +414,22 @@ class UsersController extends AdminBaseController
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
 
+     /**
+     *  Addresses
+     */
+    public function addresses($userId = 0)
+    {
+        $this->objPrivilege->canEditUsers();
+        $userId = FatUtility::int($userId);
+        if (empty(User::getAttributesById($userId, 'user_id'))) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $addresses =  (new UserAddresses(99))->getAll($this->siteLangId);
+        $this->set('addresses', $addresses);
+        $this->_template->render(false, false);
+    }
+
+
     /**
      * Get User Form
      * 

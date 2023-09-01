@@ -516,10 +516,10 @@ class Translator extends FatModel
     private function getConfigurationText(): array
     {
         return Configurations::getConfigurations([
-                    'CONF_WEBSITE_NAME_' . $this->fromLangId,
-                    'CONF_FROM_NAME_' . $this->fromLangId,
-                    'CONF_ADDRESS_' . $this->fromLangId,
-                    'CONF_COOKIES_TEXT_' . $this->fromLangId
+            'CONF_WEBSITE_NAME_' . $this->fromLangId,
+            'CONF_FROM_NAME_' . $this->fromLangId,
+            'CONF_ADDRESS_' . $this->fromLangId,
+            'CONF_COOKIES_TEXT_' . $this->fromLangId
         ]);
     }
 
@@ -707,6 +707,9 @@ class Translator extends FatModel
             case CourseLanguage::DB_TBL_LANG:
                 $this->textList = ['clang_name' => $post['clang_name'] ?? ''];
                 break;
+            case State::DB_TBL_LANG:
+                $this->textList = ['state_name' => $post['state_name'] ?? ''];
+                break;
             default:
                 $this->error = Label::getLabel('LBL_INVALID_TABLE');
                 return false;
@@ -780,6 +783,8 @@ class Translator extends FatModel
                 return ['clanglang_clang_id' => $recordId, 'clanglang_lang_id' => $langId];
             case CertificateTemplate::DB_TBL:
                 return ['certpl_code' => $recordId, 'certpl_lang_id' => $langId];
+            case State::DB_TBL_LANG:
+                return ['stlang_state_id' => $recordId, 'stlang_lang_id' => $langId];
             default:
                 $this->error = Label::getLabel('LBL_INVALID_TABLE');
                 return false;
@@ -913,5 +918,4 @@ class Translator extends FatModel
         $this->formatTranslatedFields($data);
         return true;
     }
-
 }

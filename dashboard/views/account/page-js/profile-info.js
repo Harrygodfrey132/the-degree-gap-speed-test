@@ -463,4 +463,9 @@ $(document).ready(function () {
             $(e).html($(e).attr("data-hide-caption"));
         }
     };
+    addressForm = function () {
+        fcom.ajax(fcom.makeUrl('Account', 'addressForm'), '', function (response) {
+            $(dv).html(response);
+        });
+    };
 })();

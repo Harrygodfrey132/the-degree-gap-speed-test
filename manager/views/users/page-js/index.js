@@ -51,6 +51,11 @@ $(document).ready(function () {
           $.yocoachmodal(response, false,'modal-dialog-vertical-md');
         });
     };
+    addresses = function (userId) {
+        fcom.ajax(fcom.makeUrl('Users', 'addresses', [userId]), '', function (response) {
+          $.yocoachmodal(response, false,'modal-dialog-vertical-md');
+        });
+    };
     userForm = function (id) {
         fcom.ajax(fcom.makeUrl('Users', 'form', [id]), '', function (response) {
             $.yocoachmodal(response, false,'modal-dialog-vertical-sm');

@@ -96,6 +96,12 @@
                                     <span class="menu__icon"></span>
                                 </a>
                             </li>
+                            <li class="menu__item profile--progress--menu">
+                                <a href="javascript:void(0);" class="address-form-js" onClick="addressForm();">
+                                    <?php echo Label::getLabel('LBL_ADDRESSES'); ?>
+                                    <span class="menu__icon"></span>
+                                </a>
+                            </li>
                         <?php } ?>
                         <?php if (count($payoutMethods)) { ?>
                             <?php $paymentFormAction = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : 'paypalEmailAddressForm();'; ?>

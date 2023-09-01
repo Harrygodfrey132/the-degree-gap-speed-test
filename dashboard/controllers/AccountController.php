@@ -314,8 +314,8 @@ class AccountController extends DashboardController
             MyUtility::dieJsonError($user->getError());
         }
         if (
-                $this->siteUser['user_is_teacher'] == AppConstant::YES &&
-                $this->siteUser['user_timezone'] != $post['user_timezone']
+            $this->siteUser['user_is_teacher'] == AppConstant::YES &&
+            $this->siteUser['user_timezone'] != $post['user_timezone']
         ) {
             $availability = new Availability($this->siteUserId);
             if (!$availability->removeAvailability()) {
@@ -329,7 +329,7 @@ class AccountController extends DashboardController
             MyUtility::dieJsonError($userSetting->getError());
         }
         $updateKeyWords = ($isTeacher && !$this->siteUser['profile_progress']['generalProfile'] &&
-                $this->siteUser['profile_progress']['priceCount']);
+            $this->siteUser['profile_progress']['priceCount']);
         if ($isTeacher && !$user->updateTeacherMeta($post, $updateKeyWords)) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError($user->getError());
@@ -723,4 +723,49 @@ class AccountController extends DashboardController
         FatApp::redirectUser(MyUtility::makeUrl('GuestUser', 'loginForm', [], CONF_WEBROOT_FRONT_URL));
     }
 
+    /**
+     * User Logout
+     */
+    public function addressForm()
+    {
+        $addressId = FatApp::getPostedData('address_id');
+        $frm = $this->getAddressesForm();
+        $address = new UserAddresses($this->siteUserId);
+        $data = $address->getAll($this->siteLangId, [1]);
+        $frm->fill($data);
+        $this->set('frm', $frm);
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Get Profile Info Form
+     * @return Form
+     */
+    private function getAddressesForm(): Form
+    {
+        $data = State::getNames($this->siteLangId, $this->siteUser['user_country_id']);
+        if (empty($data)) {
+            MyUtility::dieJsonError(Label::getLabel('MSG_COMPLETE_YOUR_PROFILE_FIRST'));
+        }
+        $frm = new Form('frmAddressInfo');
+        $frm->addHiddenField('', 'usradd_id', 'usradd_id');
+        $frm->addHiddenField('', 'usradd_country_id', 'usradd_country_id');
+        $frm->addHiddenField('', 'usradd_place_name', 'usradd_place_name');
+        $frm->addHiddenField('', 'usradd_place_id', 'usradd_place_id');
+        $frm->addHiddenField('', 'usradd_country_id', 'usradd_country_id');
+        $frm->addRequiredField(Label::getLabel('LBL_Addresses'), 'usradd_address');
+        $frm->addRequiredField(Label::getLabel('LBL_Phone'), 'usradd_phone');
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_State'), 'usradd_state_id', $data, 0, [], Label::getLabel('LBL_SELECT'));
+        $fld->requirements()->setRequired(true);
+        $frm->addRequiredField(Label::getLabel('LBL_City'), 'usradd_city');
+        $frm->addRequiredField(Label::getLabel('LBL_Zipcode'), 'usradd_zipcode');
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_Type'), 'usradd_type', MyDate::timeZoneListing(), CONF_SERVER_TIMEZONE, [], Label::getLabel('LBL_SELECT'));
+        $fld->requirements()->setRequired(true);
+        $frm->addRequiredField(Label::getLabel('LBL_Latitude'), 'usradd_latitude');
+        $frm->addRequiredField(Label::getLabel('LBL_Longitude'), 'usradd_longitude');
+        $frm->addCheckBox(Label::getLabel('LBL_Default'), 'usradd_default', AppConstant::YES, [], true, AppConstant::NO);
+        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE'));
+        $frm->addButton('', 'btn_next', Label::getLabel('LBL_NEXT'));
+        return $frm;
+    }
 }

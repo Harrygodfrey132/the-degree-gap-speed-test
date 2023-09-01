@@ -66,6 +66,22 @@ class Country extends MyAppModel
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
+     /**
+     * Get Countries Options
+     * 
+     * @return array
+     */
+    public static function getOptions(): array
+    {
+        $srch = new SearchBase(static::DB_TBL, 'country');
+        $srch->addCondition('country.country_active', '=', AppConstant::YES);
+        $srch->addMultipleFields(['country.country_id', 'country.country_identifier AS country_identifier']);
+        $srch->addOrder('country.country_identifier', 'ASC');
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+    }
+
+
     /**
      * Get Countries Dial Codes
      * 
