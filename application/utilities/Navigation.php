@@ -103,13 +103,6 @@ class Navigation
             'nlink_cpage_id', 'IFNULL( cpage_deleted, ' . AppConstant::NO . ' ) as filtered_cpage_deleted',
             'nlink_target', 'nlink_url', 'nlink_login_protected'
         ]);
-        if (UserAuth::isUserLogged()) {
-            $cnd = $srch->addCondition('nlink_login_protected', '=', NavigationLinks::NAVLINK_LOGIN_BOTH);
-            $cnd->attachCondition('nlink_login_protected', '=', NavigationLinks::NAVLINK_LOGIN_YES, 'OR');
-        } else {
-            $cnd = $srch->addCondition('nlink_login_protected', '=', NavigationLinks::NAVLINK_LOGIN_BOTH);
-            $cnd->attachCondition('nlink_login_protected', '=', NavigationLinks::NAVLINK_LOGIN_NO, 'OR');
-        }
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addOrder('nlink_order', 'ASC');
