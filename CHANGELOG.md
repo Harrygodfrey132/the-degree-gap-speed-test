@@ -1,3 +1,16 @@
+## TV-4.7.1.20230904
+
+Features:
+
+    - Jitsi(JAAS) a new Meeting Tool
+    - VdoCipher integration for course
+
+Fixes:
+
+    bug-075264 - User is not able to book lessons with a Wallet payment
+    bug-075177 - Relevant error messages are not coming if Google Analytics related settings are incorrect
+    bug-075280 - Login Protected functionality issue on the header pages
+
 ## TV-4.7.0.20230824
 
 Features:
