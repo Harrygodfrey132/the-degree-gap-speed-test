@@ -45,7 +45,7 @@ $frm->setFormTagAttribute('onsubmit', 'setupStep4(this, true); return(false);');
                                                     <i class="input-helper"></i>
                                                 </span>
                                                 <?php echo Label::getLabel('LBL_ACCEPT_TUTOR_APPROVAL'); ?>
-                                                <a target="_blank" href="<?php echo MyUtility::makeUrl('cms', 'view', [2]) ?>"><?php echo Label::getLabel('LBL_TERMS_&_CONDITIONS'); ?></a>
+                                                <a target="_blank" href="<?php echo MyUtility::makeUrl('cms', 'view', [FatApp::getConfig('CONF_TERMS_AND_CONDITIONS_PAGE')]) ?>"><?php echo Label::getLabel('LBL_TERMS_&_CONDITIONS'); ?></a>
                                             </label>
                                         </div>
                                     </div>
