@@ -423,7 +423,7 @@ $(document).ready(function () {
     callAnalyticsEvent = function (event_name, event_data = {}) {
         if (parseInt(GA4) === 1) {
             gtag('event', event_name, event_data);
-    }
+        }
     };
 
     /* Bind bootstrap tooltip with ajax elements. */

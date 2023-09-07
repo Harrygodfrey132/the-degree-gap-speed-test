@@ -163,13 +163,6 @@ ALTER TABLE tbl_export_logs  ADD PRIMARY KEY (export_id);
 ALTER TABLE tbl_export_logs  MODIFY export_id int NOT NULL AUTO_INCREMENT;
 
 -- ----------------------------------------
--- Task-106735 Zoom JWT to OAuth App
--- ----------------------------------------
-DELETE FROM `tbl_meeting_tools` WHERE `tbl_meeting_tools`.`metool_code` = 'ZoomMeeting';
-INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `metool_iframe`, `metool_settings`, `metool_info`) VALUES
-(3, 'ZoomMeeting', 1, 1, '[{\"oauth_account_id\":{\"type\":\"text\",\"label\":\"LBL_oauth_account_id\",\"value\":\"Oauth Account Id\",\"options\":[],\"helptext\":\"account id\",\"placeholder\":\"account id\"}},{\"oauth_client_id\":{\"type\":\"text\",\"label\":\"LBL_oauth_client_id\",\"value\":\"Oauth Client Id\",\"options\":[],\"helptext\":\"client id\",\"placeholder\":\"client id\"}},{\"oauth_client_secret\":{\"type\":\"text\",\"label\":\"LBL_oauth_client_secret\",\"value\":\"Oauth Client Secret\",\"options\":[],\"helptext\":\"client secret\",\"placeholder\":\"client secret\"}},{\"sdk_client_id\":{\"type\":\"text\",\"label\":\"LBL_sdk_client_id\",\"value\":\"Sdk Client Id\",\"options\":[],\"helptext\":\"Meeting SDK client id\",\"placeholder\":\"Meeting SDK client id\"}},{\"sdk_client_secret\":{\"type\":\"text\",\"label\":\"LBL_sdk_client_secret\",\"value\":\"Sdk Client Secret\",\"options\":[],\"helptext\":\"Meeting SDK client secret\",\"placeholder\":\"Meeting SDK client secret\"}},{\"license_count\":{\"type\":\"text\",\"label\":\"LBL_LICENSE_COUNT\",\"value\":\"10\",\"options\":[],\"helptext\":\"License Count\",\"placeholder\":\"License Count\"}},{\"free_meeting_duration\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"45\",\"options\":[],\"helptext\":\"Free Meeting Duration\",\"placeholder\":\"Free Meeting Duration\"}},{\"join_from_app\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"1\",\"options\":[],\"helptext\":\"Join From App\",\"placeholder\":\"Join From App\"}},{\"version\":{\"type\":\"text\",\"label\":\"LBL_ZOOM_VERSION\",\"value\":\"2.13.0\",\"options\":[],\"helptext\":\"Zoom Version\",\"placeholder\":\"Zoom Version\"}}]', 'The Zoom Developer Platform is an open platform that allows third-party developers to build applications and integrations upon Zoom’s video-first unified communications platform. Leverage APIs, Webhooks and SDKs to build custom applications and super-power your business with a powerful collaboration suite.');
-
--- ----------------------------------------
 -- task-110120-admin-theme-intigration
 -- ----------------------------------------
 CREATE TABLE `tbl_pages_language_data` (
@@ -205,6 +198,23 @@ ALTER TABLE `tbl_lectures_resources` ADD `lecsrc_link_name` VARCHAR(150) NOT NUL
 UPDATE `tbl_language_labels` SET `label_caption` = 'Students who watch a well-made promo video are 5X more likely to enroll in your course. We\'ve seen that statistic go up to 10X for exceptionally awesome videos. Important guidelines: {filesizeVideo}MB size; {extensionsVideo}.' WHERE `tbl_language_labels`.`label_id` = 1129; 
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_LIVE_VIDEO_CIPHER', '0', '0');
 
+-- ---------------------------------
+-- task-112122-ga4-and-zoom-updates
+-- ---------------------------------
+DELETE FROM `tbl_meeting_tools` WHERE `metool_code` = 'ZoomMeeting';
+INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `metool_iframe`, `metool_settings`, `metool_info`) VALUES
+(null, 'ZoomMeeting', 1, 1, '[{\"oauth_account_id\":{\"type\":\"text\",\"label\":\"LBL_oauth_account_id\",\"value\":\"account id\",\"options\":[],\"helptext\":\"account id\",\"placeholder\":\"account id\"}},{\"oauth_client_id\":{\"type\":\"text\",\"label\":\"LBL_oauth_client_id\",\"value\":\"client id\",\"options\":[],\"helptext\":\"client id\",\"placeholder\":\"client id\"}},{\"oauth_client_secret\":{\"type\":\"text\",\"label\":\"LBL_oauth_client_secret\",\"value\":\"client secret\",\"options\":[],\"helptext\":\"client secret\",\"placeholder\":\"client secret\"}},{\"sdk_client_id\":{\"type\":\"text\",\"label\":\"LBL_sdk_client_id\",\"value\":\"Meeting SDK client id\",\"options\":[],\"helptext\":\"Meeting SDK client id\",\"placeholder\":\"Meeting SDK client id\"}},{\"sdk_client_secret\":{\"type\":\"text\",\"label\":\"LBL_sdk_client_secret\",\"value\":\"Meeting SDK client secret\",\"options\":[],\"helptext\":\"Meeting SDK client secret\",\"placeholder\":\"Meeting SDK client secret\"}},{\"license_count\":{\"type\":\"text\",\"label\":\"LBL_LICENSE_COUNT\",\"value\":\"10\",\"options\":[],\"helptext\":\"License Count\",\"placeholder\":\"License Count\"}},{\"free_meeting_duration\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"45\",\"options\":[],\"helptext\":\"Free Meeting Duration\",\"placeholder\":\"Free Meeting Duration\"}},{\"join_from_app\":{\"type\":\"hidden\",\"label\":\"\",\"value\":\"1\",\"options\":[],\"helptext\":\"Join From App\",\"placeholder\":\"Join From App\"}},{\"version\":{\"type\":\"text\",\"label\":\"LBL_ZOOM_VERSION\",\"value\":\"2.13.0\",\"options\":[],\"helptext\":\"Zoom Version\",\"placeholder\":\"Zoom Version\"}}]', 'The Zoom Developer Platform is an open platform that allows third-party developers to build applications and integrations upon Zoom’s video-first unified communications platform. Leverage APIs, Webhooks and SDKs to build custom applications and super-power your business with a powerful collaboration suite.');
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.6.0.20230824' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+-- ---------------------------------
+-- task-112329-video-cipher-and-jisti-meeting
+-- ---------------------------------
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_API_KEY', '', '0');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_API_KEY_MESSAGE', 'VdoCipher Api key for uploading videos on third party.');
+ALTER TABLE `tbl_courses` ADD `course_video_ready` TINYINT NOT NULL AFTER `course_preview_video`; 
+ALTER TABLE `tbl_lectures_resources` ADD `lecsrc_link_name` VARCHAR(150) NOT NULL AFTER `lecsrc_link`; 
+UPDATE `tbl_language_labels` SET `label_caption` = 'Students who watch a well-made promo video are 5X more likely to enroll in your course. We\'ve seen that statistic go up to 10X for exceptionally awesome videos. Important guidelines: {filesizeVideo}MB size; {extensionsVideo}.' WHERE `tbl_language_labels`.`label_id` = 1129; 
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_LIVE_VIDEO_CIPHER', '0', '0');
+
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_FOLDER_ID', '', '0');
 INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_FOLDER_ID_MESSAGE', 'Unique folder id to be retrieved from VdoCipher account where videos will be uploaded. Leave blank for root folder.');
 INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_FOLDER_ID', 'VdoCipher Folder Id');
@@ -214,10 +224,13 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Live' WHERE `label
 
 
 UPDATE `tbl_language_labels` SET `label_caption` = 'Earnings On {RECORDTYPE} Id : {RECORDID}.' WHERE `label_key` = 'LBL_EARNINGS_ON_{RECORDTYPE}_ID_:_{RECORDID}';
-
 ALTER TABLE `tbl_threads` ADD `thread_deleted` DATETIME NULL AFTER `thread_updated`;
-
 INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES 
 (NULL, 'auto complete class session', 'autoCompleteClassSession', '2', '1') , 
 (NULL, 'auto complete lesson session', 'autoCompleteLessonSession', '2','1');
 ALTER TABLE `tbl_sales_stats` ADD `slstat_crs_credit_discount` DECIMAL(10,2) NULL DEFAULT NULL AFTER `slstat_crs_earnings`;
+
+ALTER TABLE `tbl_rating_reviews` CHANGE `ratrev_overall` `ratrev_overall` FLOAT(4,1) NULL DEFAULT NULL;
+INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `metool_iframe`, `metool_settings`, `metool_info`) VALUES
+(null, 'JitsiMeeting', 0, 1, '[{\"app_id\":{\"type\":\"text\",\"label\":\"LBL_APP/Tenant_ID\",\"value\":\"app id\",\"options\":[],\"helptext\":\"APP/Tenant ID\",\"placeholder\":\"APP/Tenant ID\"}},{\"api_key\":{\"type\":\"text\",\"label\":\"LBL_API_KEY\",\"value\":\"app key\",\"options\":[],\"helptext\":\"API Key\",\"placeholder\":\"API Key\"}},{\"private_key\":{\"type\":\"textarea\",\"label\":\"LBL_Private_Key\",\"value\":\"private key\",\"options\":[],\"helptext\":\"Private Key\",\"placeholder\":\"Private Key\"}}]', 'Jitsi as a Service (JaaS) enables you to develop and integrate Jitsi Meetings functionality into your web applications. The JaaS integration incorporates the extensive functionality of the 8x8 Jitsi Platform so you can host meetings that leverage the distributed Meetings infrastructure from datacenters around the world.');
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.0.20230824' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

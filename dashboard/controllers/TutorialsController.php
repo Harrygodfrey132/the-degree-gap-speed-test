@@ -54,7 +54,7 @@ class TutorialsController extends DashboardController
             if (!$progress->save()) {
                 FatUtility::exitWithErrorCode(404);
             }
-            
+
             $ordcrs = new OrderCourse($data['crspro_ordcrs_id']);
             $ordcrs->setFldValue('ordcrs_status', OrderCourse::IN_PROGRESS);
             if (!$ordcrs->save()) {
@@ -74,10 +74,10 @@ class TutorialsController extends DashboardController
     public function index(int $progressId)
     {
         $progressData = CourseProgress::getAttributesById($progressId, [
-            'crspro_ordcrs_id',
-            'crspro_lecture_id',
-            'crspro_progress',
-            'crspro_completed',
+                    'crspro_ordcrs_id',
+                    'crspro_lecture_id',
+                    'crspro_progress',
+                    'crspro_completed',
         ]);
         $order = new OrderCourse($progressData['crspro_ordcrs_id'], $this->siteUserId);
         if (!$data = $order->getOrderCourseById()) {
@@ -101,7 +101,7 @@ class TutorialsController extends DashboardController
         /* format lectures stats */
         $progress = new CourseProgress($progressId);
         $lectureStats = $progress->getLectureStats($sections);
-        
+
         $this->sets([
             'course' => $course,
             'sections' => $sections,
@@ -123,9 +123,9 @@ class TutorialsController extends DashboardController
     {
         $progressId = FatApp::getPostedData('progress_id', FAtUtility::VAR_INT, 0);
         $data = CourseProgress::getAttributesById($progressId, [
-            'crspro_lecture_id',
-            'crspro_ordcrs_id',
-            'crspro_progress'
+                    'crspro_lecture_id',
+                    'crspro_ordcrs_id',
+                    'crspro_progress'
         ]);
         $ordcrs = new OrderCourse($data['crspro_ordcrs_id'], $this->siteUserId);
         if (!$order = $ordcrs->getOrderCourseById()) {
@@ -276,7 +276,7 @@ class TutorialsController extends DashboardController
     public function markComplete()
     {
         $lectureId = FatApp::getPostedData('lecture_id', FAtUtility::VAR_INT, 0);
-        $status = (int)FatApp::getPostedData('status');
+        $status = FatApp::getPostedData('status', FAtUtility::VAR_INT, 0);
         $progressId = FatApp::getPostedData('progress_id', FAtUtility::VAR_INT, 0);
         if ($lectureId < 1 || $progressId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
@@ -316,8 +316,8 @@ class TutorialsController extends DashboardController
         $progress = CourseProgress::getAttributesById($progressId, ['crspro_progress', 'crspro_completed']);
         $response = ['progress' => $progress['crspro_progress']];
         if (
-            $progressData['crspro_progress'] != $progress['crspro_progress'] && 
-            (int)$progress['crspro_progress'] == 100
+                $progressData['crspro_progress'] != $progress['crspro_progress'] &&
+                (int) $progress['crspro_progress'] == 100
         ) {
             $response['is_completed'] = ($progress['crspro_completed']) ? true : false;
         }
@@ -335,9 +335,9 @@ class TutorialsController extends DashboardController
             FatUtility::exitWithErrorCode(404);
         }
         $data = CourseProgress::getAttributesById($progressId, [
-            'crspro_completed',
-            'crspro_ordcrs_id',
-            'crspro_progress'
+                    'crspro_completed',
+                    'crspro_ordcrs_id',
+                    'crspro_progress'
         ]);
         if (!$data['crspro_completed']) {
             FatUtility::exitWithErrorCode(404);
@@ -574,4 +574,5 @@ class TutorialsController extends DashboardController
         $frm->addHiddenField('', 'pageno', 1);
         return $frm;
     }
+
 }

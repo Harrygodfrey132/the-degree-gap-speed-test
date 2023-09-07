@@ -3,7 +3,7 @@
 <!--main panel start here-->
 <?php $durationType = MyDate::getDurationTypesArr(); ?>
 <?php $isCourseEnabled = Course::isEnabled(); ?>
-<?php $class = ($isCourseEnabled) ? '' : '' ?>
+<?php $class = ($isCourseEnabled) ? 'col-lg-3 col-md-3 col-sm-3' : 'col-lg-4 col-md-4 col-sm-4' ?>
 <main class="main is-dashboard">
     <div class="container container-fluid">
         <div class="grid-panel">
@@ -223,55 +223,6 @@
                 </div>
             </div>
         </div>
-
-
-        <!-- <div class="row">
-            <div class="<?php echo $class; ?>">
-                <div class="stats">
-                    <span class="stats__icon">
-                        <img src="<?php echo CONF_WEBROOT_URL ?>images/cancelled.svg" alt="">
-                    </span>
-                    <div class="stats__content">
-                        <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_CANCELLED_LESSONS'); ?></h6>
-                        <h3 class="counter" data-currency="0"><?php echo $stats['ALL_CANCELLED_LESSONS'] ?? 0; ?></h3>
-                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_CANCELLED_LESSONS'] ?? 0; ?></strong></p>
-                        <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('Lessons') . '?order_payment_status=' . Order::ISPAID . '&ordles_status=' . Lesson::CANCELLED; ?>" class="stats__link"></a>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
-            <div class="<?php echo $class; ?>">
-                <div class="stats">
-                    <span class="stats__icon">
-                        <img src="<?php echo CONF_WEBROOT_URL ?>images/cancelled.svg" alt="">
-                    </span>
-                    <div class="stats__content">
-                        <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_CANCELLED_CLASSES'); ?></h6>
-                        <h3 class="counter" data-currency="0"><?php echo $stats['ALL_CANCELLED_CLASSES'] ?? 0; ?></h3>
-                        <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_CANCELLED_CLASSES'] ?? 0; ?></strong></p>
-                        <?php if ($objPrivilege->canViewGroupClasses(true)) { ?>
-                            <a href="<?php echo MyUtility::makeUrl('GroupClasses') . '?grpcls_status=' . GroupClass::CANCELLED; ?>" class="stats__link"></a>
-                        <?php } ?>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-        <!-- <div class="stats">
-            <span class="stats__icon">
-                <img src="<?php echo CONF_WEBROOT_URL ?>images/un-scheduled.svg" alt="">
-            </span>
-            <div class="stats__content">
-                <h6 class="text-uppercase"><?php echo Label::getLabel('LBL_UNSCHEDULED_LESSONS'); ?></h6>
-                <h3 class="counter" data-currency="0"><?php echo $stats['ALL_UNSCHEDULE_LESSONS'] ?? 0; ?></h3>
-                <p class="pb-0"><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_UNSCHEDULE_LESSONS'] ?? 0; ?></strong></p>
-                <?php if ($objPrivilege->canViewLessonsOrders(true)) { ?>
-                    <a href="<?php echo MyUtility::makeUrl('Lessons') . '?order_payment_status=' . Order::ISPAID . '&ordles_status=' . Lesson::UNSCHEDULED; ?>" class="stats__link"></a>
-                <?php } ?>
-            </div>
-        </div> -->
-
-
         <div class="d-grid" data-view="2">
             <div class="d-grid__item">
                 <div class="card card-height">
@@ -288,11 +239,14 @@
                                         <ul>
                                             <?php
                                             foreach ($durationType as $key => $value) {
+                                                if ($key == MyDate::TYPE_TODAY) {
+                                                    continue;
+                                                }
                                                 $datetime = MyDate::getStartEndDate($key);
                                                 $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                                 $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                                 $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                                ?>
                                                 <li><a class="dropdown-item" href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                             <?php } ?>
                                         </ul>
@@ -323,11 +277,14 @@
                                         <ul>
                                             <?php
                                             foreach ($durationType as $key => $value) {
+                                                if ($key == MyDate::TYPE_TODAY) {
+                                                    continue;
+                                                }
                                                 $datetime = MyDate::getStartEndDate($key);
                                                 $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                                 $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                                 $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                                ?>
                                                 <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                             <?php } ?>
                                         </ul>
@@ -357,16 +314,16 @@
                             <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
                                 <div class="dropdown-menu-scroll">    
                                     <ul>
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                        <?php
+                                        foreach ($durationType as $key => $value) {
+                                            $datetime = MyDate::getStartEndDate($key);
+                                            $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                            $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                            $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
                                             ?>
-                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
+                                            <li><a href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                        <?php } ?>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -395,8 +352,8 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                        ?>
-                                            <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            ?>
+                                            <li><a href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
                                 </div>
@@ -421,14 +378,14 @@
                                 <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs crsCatgDurationType-js2" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
                                 <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
                                     <div class="dropdown-menu-scroll">    
-                                    <ul>
+                                        <ul>
                                             <?php
                                             foreach ($durationType as $key => $value) {
                                                 $datetime = MyDate::getStartEndDate($key);
                                                 $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                                 $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                                 $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                                ?>
                                                 <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                             <?php } ?>
                                         </ul>

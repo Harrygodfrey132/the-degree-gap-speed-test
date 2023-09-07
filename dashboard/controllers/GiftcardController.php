@@ -164,7 +164,7 @@ class GiftcardController extends DashboardController
     {
         $amount = FatApp::getPostedData('amount', FatUtility::VAR_FLOAT, 0);
         $minAmount = max(FatApp::getConfig('MINIMUM_GIFT_CARD_AMOUNT'), $amount);
-        $wallet = ($this->siteUser['user_wallet_balance'] > $minAmount);
+        $wallet = ($this->siteUser['user_wallet_balance'] >= $minAmount);
         $this->sets([
             'currency' => MyUtility::getSystemCurrency(),
             'methods' => PaymentMethod::getPayins($wallet),

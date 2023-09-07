@@ -426,7 +426,7 @@ class WalletController extends DashboardController
             if (User::getWalletBalance($this->siteUserId) >= FatApp::getConfig("CONF_MIN_WITHDRAW_LIMIT")) {
                 $lastWithdraw = User::getLastWithdrawal($this->siteUserId);
                 $minInterval = FatApp::getConfig("CONF_MIN_INTERVAL_WITHDRAW_REQUESTS", FatUtility::VAR_INT, 0);
-                $withdrawTime = strtotime($lastWithdraw["withdrawal_request_date"] . "+" . $minInterval . " days");
+                $withdrawTime = strtotime($lastWithdraw["withdrawal_request_date"] ?? '' . "+" . $minInterval . " days");
                 if (empty($lastWithdraw) || (time() - $withdrawTime) > 0) {
                     $canWithdraw = true;
                 }

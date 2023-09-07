@@ -485,9 +485,9 @@ class CoursesController extends DashboardController
             if ($price > $maxPrice) {
                 $label = Label::getLabel('LBL_COURSE_PRICE_CANNOT_BE_GREATER_THAN_{max-price}_{currency}');
                 $label = str_replace(
-                    ['{currency}', '{max-price}'],
-                    [MyUtility::getSystemCurrency()['currency_code'], $maxPrice],
-                    $label
+                        ['{currency}', '{max-price}'],
+                        [MyUtility::getSystemCurrency()['currency_code'], $maxPrice],
+                        $label
                 );
                 FatUtility::dieJsonError($label);
             }
@@ -860,12 +860,12 @@ class CoursesController extends DashboardController
         $fld = $frm->addRadioButtons(Label::getLabel('LBL_TYPE'), 'course_type', Course::getTypes());
         $fld->requirements()->setRequired();
         $frm->addSelectBox(
-            Label::getLabel('LBL_CURRENCY'),
-            'course_currency_id',
-            Currency::getCurrencyNameWithCode($this->siteLangId),
-            '',
-            [],
-            Label::getLabel('LBL_SELECT')
+                Label::getLabel('LBL_CURRENCY'),
+                'course_currency_id',
+                Currency::getCurrencyNameWithCode($this->siteLangId),
+                '',
+                [],
+                Label::getLabel('LBL_SELECT')
         );
         $frm->addTextBox(Label::getLabel('LBL_PRICE'), 'course_price')->requirements()->setFloat();
         $frm->addHiddenField('', 'course_id')->requirements()->setInt();

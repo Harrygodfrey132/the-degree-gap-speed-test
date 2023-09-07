@@ -73,38 +73,6 @@ $(document).ready(function () {
             $(this).siblings('.leftmenu > li ul').slideDown();
         }
     });
-    (function () {
-        var full_uri = window.location.pathname;
-        uri = full_uri.split('/');
-        uri = uri[0] + '/' + uri[1] + '/' + uri[2];
-        var parentCat = null;
-        var obj = parentObj = '';
-        $('aside.leftside ul.leftmenu > li').each(function () {
-            alert('test data');
-            var menuFound = false;
-            if ($(this).hasClass('haschild')) {
-                parentCat = $(this);
-                $(this).find('ul li').each(function () {
-                    if (menuFound == true) { return; }
-                    if ($(this).find('a').attr('href') == full_uri) {
-                        obj = $(this);
-                        parentObj = parentCat;
-                        menuFound = true;
-                    } else if ($(this).find('a').attr('href') == uri) {
-                        obj = $(this);
-                        parentObj = parentCat;
-                    }
-                });
-            } else {
-                if ($(this).find('a').attr('href') == uri) {
-                    obj = $(this);
-                    parentObj = parentCat;
-                }
-            }
-        });
-        $(obj).addClass('active');
-        $(parentObj).children('a').trigger('click');
-    })();
     /* for profile links */
     $('.profileinfo').click(function () {
         $(this).toggleClass("active");

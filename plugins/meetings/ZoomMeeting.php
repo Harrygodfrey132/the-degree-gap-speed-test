@@ -189,13 +189,14 @@ class ZoomMeeting extends AbstractMeeting
     {
         $apptoken = (new AppToken())->getToken($userId);
         $token = $apptoken['apptkn_token'] ?? '';
+        $rootUrl = API_CALL ? '/api' . CONF_WEBROOT_DASHBOARD : CONF_WEBROOT_DASHBOARD;
         $meetingConfig = [
             "mn" => $this->meeting['id'], "name" => $this->meeting['user_first_name'] . ' ' . $this->meeting['user_last_name'],
             "pwd" => '', "role" => $this->meeting['user_role'],
             "email" => $this->meeting['user_email'],
             "lang" => "en-US",
             "signature" => $this->meeting['user_signature'],
-            "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType]) . '?token=' . $token,
+            "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType], $rootUrl) . '?token=' . $token,
             "china" => 0,
             'sdkKey' => $this->settings['sdk_client_id'],
             'token' => $token
@@ -574,7 +575,7 @@ class ZoomMeeting extends AbstractMeeting
             $response = curl_exec($ch);
             curl_close($ch);
             $result = json_decode($response, true);
-            return $result['access_token'];
+            return $result['access_token'] ?? '';
         } catch (Exception $error) {
             return $error->getMessage();
         }

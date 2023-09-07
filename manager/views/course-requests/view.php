@@ -89,11 +89,11 @@
                                 echo Label::getLabel('LBL_NA');
                             } else {
                                 foreach ($requestData['coapre_srchtags'] as $key => $tag) {
-                            ?>
+                                    ?>
                                     <span class="tag">
                                         <?php echo $tag ?>
                                     </span>
-                            <?php
+                                    <?php
                                 }
                             }
                             ?>
@@ -109,7 +109,7 @@
                                     <li><?php echo $content['coinle_response']; ?></li>
                                 <?php } ?>
                             </ul>
-                        <?php
+                            <?php
                         } else {
                             echo Label::getLabel('LBL_NA');
                         }
@@ -125,7 +125,7 @@
                                     <li><?php echo $content['coinle_response']; ?></li>
                                 <?php } ?>
                             </ul>
-                        <?php
+                            <?php
                         } else {
                             echo Label::getLabel('LBL_NA');
                         }
@@ -141,7 +141,7 @@
                                     <li><?php echo $content['coinle_response']; ?></li>
                                 <?php } ?>
                             </ul>
-                        <?php
+                            <?php
                         } else {
                             echo Label::getLabel('LBL_NA');
                         }

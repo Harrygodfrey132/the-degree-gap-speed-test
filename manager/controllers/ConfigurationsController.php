@@ -473,7 +473,7 @@ class ConfigurationsController extends AdminBaseController
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_NEWSLETTER_SUBSCRIPTION") . "</small>";
                 $fld = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_FREE_TRIAL"), 'CONF_ENABLE_FREE_TRIAL', AppConstant::YES, [], false, AppConstant::NO);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_FREE_TRIAL") . "</small>";
-                $fld = $frm->addCheckBox(Label::getLabel("LBL_ACTIVATE_COURSES"), 'CONF_ENABLE_COURSES', 1, [], false, 0);
+                $fld = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_COURSES"), 'CONF_ENABLE_COURSES', 1, [], false, 0);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ENABLE_COURSES") . "</small>";
                 if (MyUtility::isDemoUrl()) {
                     $fld->setFieldTagAttribute('disabled', 'disabled');

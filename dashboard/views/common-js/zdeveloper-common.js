@@ -340,7 +340,7 @@ $(document).ready(function () {
     };
     resetIframe = function (frame) {
         var height = $(frame).contents().height();
-        $(frame).css({ height: height + 'px' });
+        $(frame).css({height: height + 'px'});
         $(frame).parent('.iframe-content').css('height', height + 'px');
     };
 })(jQuery);
@@ -439,4 +439,12 @@ $(document).ready(function () {
     if (userTimezone == '' || userTimezone == null) {
         setCookie('CONF_SITE_TIMEZONE', timezone);
     }
+
+    callAnalyticsEvent = function (event_name, event_data = {}) {
+        if (!googleAnalyticsEnabled) {
+            return true;
+        }
+        gtag('event', event_name, event_data);
+        return true;
+    };
 });

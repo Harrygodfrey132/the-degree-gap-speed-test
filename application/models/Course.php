@@ -380,10 +380,10 @@ class Course extends MyAppModel
             }
             /* update course progress status */
             if (!FatApp::getDb()->updateFromArray(
-                CourseProgress::DB_TBL,
-                ['crspro_status' => CourseProgress::CANCELLED],
-                ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$request['ordcrs_id']]]
-            )) {
+                            CourseProgress::DB_TBL,
+                            ['crspro_status' => CourseProgress::CANCELLED],
+                            ['smt' => 'crspro_ordcrs_id = ?', 'vals' => [$request['ordcrs_id']]]
+                    )) {
                 $this->error = Label::getLabel('LBL_AN_ERROR_HAS_OCCURRED');
                 $db->rollbackTransaction();
                 return false;
@@ -684,7 +684,6 @@ class Course extends MyAppModel
             'IF(course.course_subcate_id > 0 AND (subcate.cate_deleted IS NOT NULL OR subcate.cate_status = ' . AppConstant::INACTIVE . '), 0, 1) course_subcate',
             'IF(clang.clang_deleted IS NULL AND clang.clang_active = ' . AppConstant::ACTIVE . ', 1, 0) course_clang',
             "IF(course_video_ready = '1', 1, 0) course_preview_video",
-
         ]);
         $srch->addCondition('course.course_id', '=', $courseId);
         $srch->setPageSize(1);
@@ -708,7 +707,7 @@ class Course extends MyAppModel
 
             $criteria['course_lectures'] = 0;
         }
-        /*  check lecture resource with video link*/
+        /*  check lecture resource with video link */
 
         /* check sections without lectures */
         $srch = new SearchBase(Section::DB_TBL);
@@ -1091,7 +1090,7 @@ class Course extends MyAppModel
         $srch->addMultipleFields([
             'ordcrs_commission', 'ordcrs_amount', 'ordcrs_discount', 'ordcrs_id', 'order_id',
             'teacher.user_id as teacher_id', 'teacher.user_email as teacher_email', 'teacher.user_first_name',
-            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id','orders.order_reward_value'
+            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id', 'orders.order_reward_value'
         ]);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
@@ -1193,4 +1192,5 @@ class Course extends MyAppModel
         }
         return true;
     }
+
 }
