@@ -164,11 +164,11 @@ class CoursePreviewController extends DashboardController
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-        $videoUrl = !empty($video) ? (new VideoStreamer())->getUrl($video['lecsrc_link'], true): '';
+        $videoUrl = !empty($video) ? (new VideoStreamer())->getUrl($video['lecsrc_link'], true) : '';
         FatUtility::dieJsonSuccess([
             'videoUrl' => $videoUrl ?? '',
-            'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture]['lecture_order'].'. '. $lectures[$prevLecture]['lecture_title']: '',
-            'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture]['lecture_order'].'. '. $lectures[$nextLecture]['lecture_title'] : '',
+            'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture]['lecture_order'] . '. ' . $lectures[$prevLecture]['lecture_title'] : '',
+            'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture]['lecture_order'] . '. ' . $lectures[$nextLecture]['lecture_title'] : '',
         ]);
     }
 
@@ -330,4 +330,5 @@ class CoursePreviewController extends DashboardController
         $frm->addHiddenField('', 'pageno', 1);
         return $frm;
     }
+
 }

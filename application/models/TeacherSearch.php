@@ -110,8 +110,8 @@ class TeacherSearch extends YocoachSearch
             $pricesql = [];
             foreach ($post['price'] as $price) {
                 $range = AppConstant::getPriceRange(FatUtility::int($price));
-                array_push($pricesql, '(testat.testat_maxprice >= ' . floatval($range[0]??0) .
-                        ' AND testat.testat_minprice <= ' . floatval($range[1]??0) . ')');
+                array_push($pricesql, '(testat.testat_maxprice >= ' . floatval($range[0] ?? 0) .
+                    ' AND testat.testat_minprice <= ' . floatval($range[1] ?? 0) . ')');
             }
             $this->addDirectCondition(' ( ' . implode(' OR ', $pricesql) . ' ) ');
         }
@@ -244,6 +244,7 @@ class TeacherSearch extends YocoachSearch
             $record['user_photo_id'] = $userProfileImages[$record['user_id']]['file_id'] ?? 0;
             $record['user_online'] = MyUtility::getOnlineStatus($record['user_lastseen']);
             $record['canBookLesson'] = $this->userId != $record['user_id'];
+            $record['testat_ratings'] = round($record['testat_ratings'], 1);
             $records[$key] = $record;
         }
         return $records;
@@ -277,8 +278,12 @@ class TeacherSearch extends YocoachSearch
             return [];
         }
         $srch = new SearchBase(Thread::DB_TBL_USERS, 't1');
-        $srch->joinTable(Thread::DB_TBL_USERS, 'INNER JOIN',
-                't1.thusr_thread_id=t2.thusr_thread_id', 't2');
+        $srch->joinTable(
+            Thread::DB_TBL_USERS,
+            'INNER JOIN',
+            't1.thusr_thread_id=t2.thusr_thread_id',
+            't2'
+        );
         $srch->addMultipleFields(['t2.thusr_user_id', 't2.thusr_thread_id']);
         $srch->addCondition('t1.thusr_user_id', '=', $userId);
         $srch->addCondition('t2.thusr_user_id', 'IN', $teacherIds);
@@ -628,10 +633,12 @@ class TeacherSearch extends YocoachSearch
     public static function getTopRatedTeachers(int $langId, int $userId = 0, int $limit = 8): array
     {
         $srch = new TeacherSearch($langId, $userId, User::LEARNER);
-        $srch->addMultipleFields(['teacher.user_id',
+        $srch->addMultipleFields([
+            'teacher.user_id',
             'user_username', 'user_first_name', 'user_last_name',
             'user_country_id', 'testat_ratings', 'testat_reviewes',
-            'testat_lessons', 'testat_classes', 'testat_students']);
+            'testat_lessons', 'testat_classes', 'testat_students'
+        ]);
         $srch->applyPrimaryConditions();
         $srch->addCondition('testat_ratings', '>', 0);
         $srch->addOrder('testat_ratings', 'DESC');
@@ -650,5 +657,4 @@ class TeacherSearch extends YocoachSearch
         }
         return $records;
     }
-
 }

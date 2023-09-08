@@ -7,6 +7,7 @@ foreach ($orders as $key => $order) {
     $order['order_addedon'] = MyDate::showDate($order['order_addedon'], true);
     $order['ordgift_expiry'] = MyDate::showDate($order['ordgift_expiry'], true);
     $order['order_total_amount'] = MyUtility::formatMoney($order['order_total_amount']);
+    $order['ordgift_status_value'] = FatUtility::int($order['ordgift_status']);
     $order['ordgift_status'] = Giftcard::getStatuses($order['ordgift_status']);
     $orders[$key] = $order;
 }

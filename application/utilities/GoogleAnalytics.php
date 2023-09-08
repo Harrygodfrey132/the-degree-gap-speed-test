@@ -1,5 +1,10 @@
 <?php
 
+function warning_handler()
+{
+    throw new Exception();
+}
+
 use Google\Analytics\Data\V1beta\BetaAnalyticsDataClient;
 use Google\Analytics\Data\V1beta\DateRange;
 use Google\Analytics\Data\V1beta\Dimension;
@@ -20,7 +25,7 @@ class GoogleAnalytics extends FatModel
     protected $dimensions = [];
     protected $metrics = [];
 
-    const Events = ['page_view', 'first_visit', 'book_lesson', 'book_class', 'book_course', 'book_trial_lesson', 'book_trial_course', 'confirm_order'];
+    const Events = ['first_visit', 'book_lesson', 'book_class', 'book_course', 'book_trial_lesson', 'book_trial_course', 'confirm_order'];
 
     /**
      * Returns Generated Report data available from Google Analytic
@@ -31,18 +36,24 @@ class GoogleAnalytics extends FatModel
     {
         $propertyId = FatApp::getConfig('CONF_ANALYTICS_TABLE_ID', FatUtility::VAR_STRING, '');
         if (empty($propertyId)) {
+            $this->error = Label::getLabel('LBL_PROPERTY_ID_NOT_CONFIGURED');
             return false;
         }
         // Make an API call.
         try {
-            return $this->client->runReport([
-                        'property' => 'properties/' . $propertyId,
-                        'dateRanges' => [new DateRange(['start_date' => $this->startDate, 'end_date' => $this->endDate,]),],
-                        'dimensions' => $this->dimensions,
-                        'metrics' => $this->metrics
+            set_error_handler('warning_handler', E_WARNING);
+            $data = $this->client->runReport([
+                'property' => 'properties/' . $propertyId,
+                'dateRanges' => [
+                    new DateRange(['start_date' => $this->startDate, 'end_date' => $this->endDate]),
+                ],
+                'dimensions' => $this->dimensions,
+                'metrics' => $this->metrics
             ]);
-        } catch (\Throwable $th) {
-            $this->error = Label::getLabel('LBL_SOMETTHING_WENT_WRONG_TRY_AGAIN');
+            restore_error_handler();
+            return $data;
+        } catch (\Exception $e) {
+            $this->error = Label::getLabel('LBL_SOMETHING_WENT_WRONG_TRY_AGAIN');
             return false;
         }
     }
@@ -116,7 +127,12 @@ class GoogleAnalytics extends FatModel
             $this->error = Label::getLabel('LBL_GOOGLE_ANALYTICS_CONFIGURATION_ERROR_MSG');
             return false;
         }
-        $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
+        try {
+            $this->client = new BetaAnalyticsDataClient(['credentials' => $authConfig]);
+        } catch (\Exception $e) {
+            $this->error = Label::getLabel('LBL_COULD_NOT_VERIFY_CREDENTIALS');
+            return false;
+        }
         return $this->client;
     }
 

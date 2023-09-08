@@ -14,6 +14,7 @@ if (!empty($upComingLessons)) {
         array_push($lessons, [
             'ordles_id' => $lesson['ordles_id'],
             'user_id' => $lesson['user_id'],
+            'plan' => $lesson['plan'],
             'ordles_title' => $lesson['lessonTitle'],
             'ordles_teacher_id' => $lesson['ordles_teacher_id'],
             'ordles_tlang_name' => $lesson['ordles_tlang_name'],
@@ -73,6 +74,7 @@ if (!empty($upComingClasses)) {
     foreach ($upComingClasses as $class) {
         array_push($classes, [
             'id' => $class['ordcls_id'],
+            'plan' => $class['plan'],
             'title' => $class['grpcls_title'],
             'order_type' => $class['order_type'],
             'canEdit' => $class['canEdit'],

@@ -35,7 +35,7 @@ class CommonHelper
 
     public static function verifyCaptcha(string $value)
     {
-        if(API_CALL){
+        if (API_CALL) {
             return true;
         }
         $siteKey = FatApp::getConfig('CONF_RECAPTCHA_SITEKEY');
@@ -412,7 +412,7 @@ class CommonHelper
         /* hours */
         $hrs = floor($duration / 3600);
         if ($hrs > 0) {
-            $formattedTime[] =  $hrs . strtolower(Label::getLabel('LBL_H'));
+            $formattedTime[] = $hrs . strtolower(Label::getLabel('LBL_H'));
         }
         $time[] = $hrs;
 

@@ -31,7 +31,7 @@
         china: tmpArgs.china === "1",
     };
     if (testTool.isMobileDevice()) {
-        //vConsole = new VConsole();
+        /* vConsole = new VConsole(); */
     }
     ZoomMtg.setZoomJSLib('https://source.zoom.us/' + ZOOM_VERSION + '/lib', '/av');
     ZoomMtg.preLoadWasm();

@@ -68,12 +68,13 @@ class WalletPay extends Payment implements PaymentInterface
             return false;
         }
         $txnId = $txn->getMainTableRecordId();
-        $returnUrl = MyUtility::makeUrl('Payment', 'return', [$order['order_id']]) . '?txnId=' . $txnId;
+        $rootUrl = (API_CALL) ? CONF_WEBROOT_FRONTEND . 'api/' : CONF_WEBROOT_FRONTEND;
+        $returnUrl = MyUtility::makeUrl('Payment', 'return', [$order['order_id'], $rootUrl]) . '?txnId=' . $txnId;
         $data = ['order' => $order, 'txnId' => $txnId, 'returnUrl' => $returnUrl];
         if (API_CALL) {
             $token = (new AppToken())->getToken($this->order['order_user_id'])['apptkn_token'] ?? '';
             $data['token'] = $token;
-            $data['returnUrl'] = '/api' . $returnUrl . '&token=' . $token;
+            $data['returnUrl'] = $returnUrl . '&token=' . $token;
         }
         return $data;
     }

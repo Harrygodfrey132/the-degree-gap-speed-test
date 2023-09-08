@@ -100,7 +100,7 @@ foreach ($classes as &$class) {
 }
 foreach ($reviews as &$review) {
     $review['user_image'] = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $review['ratrev_user_id'], Afile::SIZE_SMALL]);
-    $review['ratrev_created'] = MyDate::formatDate($review['ratrev_created'], 'M d, Y');
+    $review['ratrev_created'] = MyDate::formatDate($review['ratrev_created'], 'M d, Y H:i');
 }
 $teacher['detail_list'] = [
     [

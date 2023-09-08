@@ -1,14 +1,8 @@
 <?php
 if (isset($error)) {
-    echo "<li>" . $errorMsg . "</li>";
-    exit;
+    echo "<p class='text-center'>" . $errorMsg . "</p>";
+    die;
 }
-if (empty($statsInfo)) {
-    echo "<div class='no-record-found text-center'>" . Label::getLabel('LBL_NO_RECORD_FOUND') . "</div>";
-    exit;
-}
-
-$eventCountLbl = ['Direct' => ['txt' => 'Direct', 'cls' => 'color-4'], 'Referral' => ['txt' => 'Referral', 'cls' => 'color-5'], 'Unassigned' => ['txt' => 'Unassigned', 'cls' => 'color-6']];
 $chartTrafficData = [];
 array_push($chartTrafficData, ['Task', 'Traffic Data']);
 foreach ($statsInfo as $key => $row) {
@@ -17,8 +11,8 @@ foreach ($statsInfo as $key => $row) {
         continue;
     }
     $series[] = ucwords(str_replace('_', ' ', $key));
-    $series[] = (int)$row;
-    $chartTrafficData[] = $series;  
+    $series[] = FatUtility::int($row);
+    $chartTrafficData[] = $series;
 }
 ?>
 <script>

@@ -379,7 +379,7 @@ class Lecture extends MyAppModel
             $this->error = $db->getError();
             return false;
         }
-        
+
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
             return false;
@@ -442,7 +442,6 @@ class Lecture extends MyAppModel
         $content = strip_tags($content);
         $content = count(explode(' ', $content));
         $row['lecture_duration'] = (ceil($content / 100) * 60) + $duration;
-
 
         /* update lecture duration */
         $this->assignValues($row);

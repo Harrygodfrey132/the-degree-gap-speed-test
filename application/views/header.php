@@ -37,9 +37,9 @@
         <?php if (FatApp::getConfig('CONF_ENABLE_PWA')) { ?>
             <link rel="manifest" href="<?php echo MyUtility::makeUrl('Pwa'); ?>">
             <script>
-            if ("serviceWorker" in navigator) {
-                navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
-            }
+                if ("serviceWorker" in navigator) {
+                    navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
+                }
             </script>
         <?php } ?>
         <?php
@@ -123,14 +123,20 @@
                                                 <?php
                                                 if ($nav['pages']) {
                                                     foreach ($nav['pages'] as $link) {
-                                                        $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']);
-                                                        ?>
-                                                        <li class="menu__item">
-                                                            <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>">
-                                                                <?php echo CommonHelper::renderHtml($link['nlink_caption']); ?>
-                                                            </a>
-                                                        </li>
-                                                        <?php
+                                                        $display = true;
+                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                            $display = false;
+                                                        }
+                                                        if ($display == true) {
+                                                            $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']);
+                                                            ?>
+                                                            <li class="menu__item">
+                                                                <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>">
+                                                                    <?php echo CommonHelper::renderHtml($link['nlink_caption']); ?>
+                                                                </a>
+                                                            </li>
+                                                            <?php
+                                                        }
                                                     }
                                                 }
                                             }

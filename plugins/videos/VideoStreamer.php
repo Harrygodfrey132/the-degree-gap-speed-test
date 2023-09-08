@@ -2,14 +2,16 @@
 
 class VideoStreamer extends FatModel
 {
+
     private $streamer;
-    
+
     const TYPE_VIDEO_CIPHER = 'VideoCipher';
 
     public function __construct()
     {
         parent::__construct();
-        $this->streamer = new (static::TYPE_VIDEO_CIPHER)();
+        $streamer = static::TYPE_VIDEO_CIPHER;
+        $this->streamer = new $streamer();
     }
 
     /**
@@ -46,7 +48,7 @@ class VideoStreamer extends FatModel
      */
     private function validate(array $file, int $type)
     {
-        $VideoExtentions =  Afile::getAllowedExts($type);
+        $VideoExtentions = Afile::getAllowedExts($type);
         $fileExtention = pathinfo($file['name'], PATHINFO_EXTENSION);
 
         if (!in_array($fileExtention, $VideoExtentions)) {
@@ -110,4 +112,5 @@ class VideoStreamer extends FatModel
         }
         return $response;
     }
+
 }

@@ -3,7 +3,8 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 foreach ($requests as &$request) {
     $request['formattedWithdrawalId'] = WithdrawRequest::formatRequestNumber($request['withdrawal_id']);
-    $request['withdrawal_request_date'] = MyDate::showTime($request['withdrawal_request_date'], true);
+    $request['withdrawal_request_date'] = MyDate::showDate($request['withdrawal_request_date'], true);
+    $request['withdrawal_status_value'] = FatUtility::int($request['withdrawal_status']);
     $request['withdrawal_status'] = WithdrawRequest::getStatuses($request['withdrawal_status']);
     $request['withdrawal_amount'] = MyUtility::formatMoney($request['withdrawal_amount']);
     $request['withdrawal_transaction_fee'] = MyUtility::formatMoney($request['withdrawal_transaction_fee']);
