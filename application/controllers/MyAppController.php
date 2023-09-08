@@ -65,7 +65,6 @@ class MyAppController extends FatController
                     'socialPlatforms' => SocialPlatform::getAll(),
                 ]);
             }
-
             if (!API_CALL || (API_CALL && in_array($this->_controllerName, ['PaymentController', 'LessonsController', 'ClassesController']))) {
                 $this->set('jsVariables', MyUtility::getCommonLabels($siteLanguages));
 

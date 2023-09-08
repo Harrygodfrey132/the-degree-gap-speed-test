@@ -13,9 +13,9 @@ class UserAddresses extends MyAppModel
 
     const DB_TBL = 'tbl_user_addresses';
     const DB_TBL_PREFIX = 'usradd_';
-    const EXPERIENCE_EDUCATION = 1;
-    const EXPERIENCE_CERTIFICATION = 2;
-    const EXPERIENCE_WORK = 3;
+    const TYPE_WORK = 1;
+    const TYPE_OFFICE = 2;
+    const TYPE_OTHER = 3;
 
     private $userId = 0;
 
@@ -29,6 +29,16 @@ class UserAddresses extends MyAppModel
     {
         parent::__construct(static::DB_TBL, 'usradd_id', $id);
         $this->userId = $userId;
+    }
+
+
+    public static function getAddressTypes()
+    {
+        return [
+            static::TYPE_WORK => Label::getLabel('LBL_WORK'),
+            static::TYPE_OFFICE => Label::getLabel('LBL_OFFICE'),
+            static::TYPE_OTHER => Label::getLabel('LBL_OTHER'),
+        ];
     }
 
 

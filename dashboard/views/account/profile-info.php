@@ -97,7 +97,7 @@
                                 </a>
                             </li>
                             <li class="menu__item profile--progress--menu">
-                                <a href="javascript:void(0);" class="address-form-js" onClick="addressForm();">
+                                <a href="javascript:void(0);" class="address-form-js" onClick="addresses();">
                                     <?php echo Label::getLabel('LBL_ADDRESSES'); ?>
                                     <span class="menu__icon"></span>
                                 </a>
@@ -144,3 +144,4 @@
     <!-- ] -->
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
     <script src="//cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDObia-s_Klv6C0n1VzecXZ2k4jxfZsD7w&types=establishment&libraries=places&v=weekly" defer></script>
