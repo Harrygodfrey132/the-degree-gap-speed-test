@@ -626,7 +626,7 @@ class Lesson extends MyAppModel
             'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
             'learner.user_lang_id as learner_lang_id',
             'learner.user_timezone as learner_timezone', 'learner.user_email as learner_email', 'ordles_status',
-            'order_user_id', 'order_user_id as learner_id'
+            'order_user_id', 'order_user_id as learner_id','ordles_type'
         ]);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {
