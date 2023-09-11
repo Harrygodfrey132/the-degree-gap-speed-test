@@ -691,7 +691,7 @@ class Course extends MyAppModel
             'IF(cate.cate_deleted IS NULL AND cate.cate_status = ' . AppConstant::ACTIVE . ', 1, 0) course_cate',
             'IF(course.course_subcate_id > 0 AND (subcate.cate_deleted IS NOT NULL OR subcate.cate_status = ' . AppConstant::INACTIVE . '), 0, 1) course_subcate',
             'IF(clang.clang_deleted IS NULL AND clang.clang_active = ' . AppConstant::ACTIVE . ', 1, 0) course_clang',
-            "IF(course_video_ready = '1', 1, 0) course_preview_video",
+            "course_video_ready as course_preview_video",
 
         ]);
         $srch->addCondition('course.course_id', '=', $courseId);

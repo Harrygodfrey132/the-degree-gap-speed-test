@@ -320,6 +320,7 @@ class CoursesController extends DashboardController
                 FatUtility::dieJsonError($video->getError());
             }
             $course->setFldValue('course_preview_video', '');
+            $course->setFldValue('course_video_ready', 0);
             if (!$course->save()) {
                 FatUtility::dieJsonError($course->getError());
             }
