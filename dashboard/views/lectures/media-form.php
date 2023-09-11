@@ -63,8 +63,18 @@ $lecsrcId = $frm->getField('lecsrc_id');
                                     </label>
                                 </div>
                                 <div class="field-wraper">
-                                    <div class="field_cover">
+                                    <div class="field_cover media-uploader">
                                         <?php echo $videoFld->getHtml(); ?>
+                                        <small class="style-italic margin-bottom-8">
+                                            <?php
+                                            $lblVideo = Label::getLabel('LBL_COURSE_LECTURE_VIDEO_INFO');
+                                            echo str_replace(
+                                                ['{extensionsVideo}', '{filesizeVideo}'],
+                                                [implode(', ', $videoExtensions), $filesize],
+                                                $lblVideo
+                                            );
+                                            ?>
+                                        </small>
                                     </div>
                                 </div>
                             </div>
