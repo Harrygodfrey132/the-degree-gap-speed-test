@@ -278,7 +278,7 @@ class CoursesController extends DashboardController
         }
         $video = new VideoStreamer();
         if (!$video->upload($_FILES['course_preview_video'], Afile::TYPE_COURSE_PREVIEW_VIDEO)) {
-            FatUtility::dieJsonSuccess($video->getError());
+            FatUtility::dieJsonError($video->getError());
         }
 
         /* remove previous video if exists */
