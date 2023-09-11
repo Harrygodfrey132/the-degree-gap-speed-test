@@ -2,7 +2,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 
 $frm->setFormTagAttribute('class', 'form');
-$frm->setFormTagAttribute('onsubmit', 'intendedLearnersForm(this); return(false);');
+$frm->setFormTagAttribute('onsubmit', 'submitMedia(); return(false);');
 $frm->setFormTagAttribute('id', 'frmCourses');
 $crsFld = $frm->getField('course_image');
 $crsFld->setFieldTagAttribute('onchange', 'setupMedia()');
@@ -68,11 +68,11 @@ $fld = $frm->getField('btn_submit');
                                     <?php if ($image) { ?>
                                         <div class="media-placeholder__preview">
                                             <img src="<?php echo MyUtility::makeUrl('Image', 'show', [Afile::TYPE_COURSE_IMAGE, $courseId, 'LARGE'], CONF_WEBROOT_FRONT_URL) . '?=' . time(); ?> alt="">
-                                                <a href=" javascript:void(0)" class="close" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
+                                                <a href=" javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
                                         </div>
                                     <?php } else { ?>
                                         <svg class="media-placeholder__default">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
+                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
                                         </svg>
                                     <?php } ?>
                                     <!-- ] -->
@@ -86,15 +86,15 @@ $fld = $frm->getField('btn_submit');
                                     <?php
                                     $lbl = Label::getLabel('LBL_COURSE_IMAGE_INFO');
                                     echo str_replace(
-                                            ['{extensions}', '{dimensions}', '{filesize}'],
-                                            [implode(', ', $extensions), implode('x', $dimensions), $filesize],
-                                            $lbl
+                                        ['{extensions}', '{dimensions}', '{filesize}'],
+                                        [implode(', ', $extensions), implode('x', $dimensions), $filesize],
+                                        $lbl
                                     );
                                     ?>
                                 </p>
                                 <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
                                     <svg class="icon icon--back margin-right-3">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
                                     </svg>
                                     <?php echo Label::getLabel('LBL_UPLOAD_FILE'); ?>
                                     <?php echo $crsFld->getHtml(); ?>
@@ -107,7 +107,7 @@ $fld = $frm->getField('btn_submit');
                                     <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>">
                                         <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
                                         <!-- [ DEFAULT ICON ========= -->
-                                        <a href="javascript:void(0)" class="close" onclick="removeMedia();"></a>
+                                        <a href="javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia();"></a>
                                     </div>
                                     <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo empty($videoUrl) ? 'block' : 'none'; ?>">
                                         <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
@@ -116,7 +116,10 @@ $fld = $frm->getField('btn_submit');
                                         <a href=" javascript:void(0)" onclick="mediaForm();"> <svg width="100%" height="100%">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
                                             </svg>
-                                            <span class="underline color-primary margin-top-2">Click to Reload</span></a>
+                                            <span class="underline color-primary margin-top-2">
+                                                <?php echo Label::getLabel('LBL_CLICK_TO_RELOAD'); ?>
+                                            </span>
+                                        </a>
                                     </span>
                                     <!-- ] -->
                                 </div>
@@ -159,3 +162,6 @@ $fld = $frm->getField('btn_submit');
 <?php echo $frm->getFieldHtml('course_id'); ?>
 </form>
 <?php echo $frm->getExternalJS(); ?>
+<script>
+    errorMsg = "<?php echo Label::getLabel('LBL_PLEASE_UPLOAD_BOTH_FILES.') ?>";
+</script>

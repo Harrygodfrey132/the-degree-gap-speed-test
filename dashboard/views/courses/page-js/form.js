@@ -1,4 +1,5 @@
 var lectureId;
+var errorMsg = '';
 $(function() {
     generalForm = function() {
         fcom.ajax(fcom.makeUrl('Courses', 'generalForm', [courseId]), '', function(res) {
@@ -16,6 +17,14 @@ $(function() {
             $('#pageContentJs').html(res);
             getCourseEligibility();
         }, { process: process });
+    };
+    submitMedia = function () {
+        if ($('.mediaCloseJs:visible').length < 2) {
+            fcom.error(errorMsg);
+            return false;
+        }
+        
+        intendedLearnersForm();
     };
     intendedLearnersForm = function() {
         fcom.ajax(fcom.makeUrl('Courses', 'intendedLearnersForm', [courseId]), '', function(res) {
