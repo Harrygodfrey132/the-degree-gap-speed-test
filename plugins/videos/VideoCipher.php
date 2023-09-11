@@ -122,7 +122,7 @@ class VideoCipher extends VideoStreamer
             return false;
         }
         if (empty($credentials['videoId'])) {
-            $this->error = Label::getLabel('LBL_UNBALE_TO_UPLOAD_THE_FILE');
+            $this->error = Label::getLabel('LBL_UNABLE_TO_UPLOAD_THE_FILE');
             return false;
         }
 
