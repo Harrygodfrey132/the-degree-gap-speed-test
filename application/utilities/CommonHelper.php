@@ -404,24 +404,23 @@ class CommonHelper
         return FatUtility::int($size);
     }
     
-    public static function convertDuration($duration, $hours = true, $minutes = true, $seconds = false, $format = true)
+    public static function convertDuration($duration, $seconds = false, $format = true)
     {
         $formattedTime = [];
         $time = [];
-        if ($hours) {
-            $hrs = floor($duration / 3600);
-            if ($hrs > 0) {
-                $formattedTime[] =  $hrs . strtolower(Label::getLabel('LBL_H'));
-            }
-            $time[] = $hrs;
+
+        $hrs = floor($duration / 3600);
+        if ($hrs > 0) {
+            $formattedTime[] =  $hrs . strtolower(Label::getLabel('LBL_H'));
         }
-        if ($minutes) {
-            $min = gmdate("i", $duration);
-            if ($min > 0) {
-                $formattedTime[] = $min . strtolower(Label::getLabel('LBL_M'));
-            }
-            $time[] = $min;
+        $time[] = $hrs;
+
+        $min = gmdate("i", $duration);
+        if ($min > 0) {
+            $formattedTime[] = $min . strtolower(Label::getLabel('LBL_M'));
         }
+        $time[] = $min;
+
         if ($seconds) {
             $sec = gmdate("s", $duration);
             if ($sec > 0) {
