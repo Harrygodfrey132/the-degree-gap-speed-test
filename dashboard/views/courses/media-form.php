@@ -112,7 +112,7 @@ $fld = $frm->getField('btn_submit');
                                     <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo empty($videoUrl) ? 'block' : 'none'; ?>">
                                         <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
                                     </svg>
-                                    <span class="media-placeholder__reload" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
+                                    <span class="media-placeholder__reload mediaCloseJs" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
                                         <a href=" javascript:void(0)" onclick="mediaForm();"> <svg width="100%" height="100%">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
                                             </svg>
