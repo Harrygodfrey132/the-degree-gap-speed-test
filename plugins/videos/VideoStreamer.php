@@ -52,6 +52,10 @@ class VideoStreamer extends FatModel
      */
     private function validate(array $file, int $type)
     {
+        if ($file['error'] > 0) {
+            $this->error = Label::getLabel('LBL_CANNOT_UPLOAD_FILE._PLEASE_CHECK_YOUR_SERVER_CONFIGURATIION.');
+            return false;
+        }
         $VideoExtentions = Afile::getAllowedExts($type);
         $fileExtention = pathinfo($file['name'], PATHINFO_EXTENSION);
 
