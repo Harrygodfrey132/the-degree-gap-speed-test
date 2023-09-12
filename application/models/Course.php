@@ -626,6 +626,14 @@ class Course extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        if (!$this->deleteSections()) {
+            $db->rollbackTransaction();
+            return false;
+        }
+        if (!$this->deleteLectures()) {
+            $db->rollbackTransaction();
+            return false;
+        }
         $db->commitTransaction();
         return true;
     }
@@ -665,6 +673,54 @@ class Course extends MyAppModel
                     return false;
                 }
             }
+        }
+        return true;
+    }
+
+    private function deleteSections()
+    {
+        $db = FatApp::getDb();
+        $where = ['smt' => 'section_course_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+        if (!$db->updateFromArray(Section::DB_TBL, ['section_deleted' => date('Y-m-d H:i:s')], $where)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        return true;
+    }
+
+    private function deleteLectures()
+    {
+        $db = FatApp::getDb();
+        $where = ['smt' => 'lecture_course_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+        if (!$db->updateFromArray(Lecture::DB_TBL, ['lecture_deleted' => date('Y-m-d H:i:s')], $where)) {
+            $this->error = $db->getError();
+            return false;
+        }
+
+        /* get lecture resources */
+        $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE, 'lecsrc');
+        $srch->addMultipleFields(['lecsrc_id', 'lecsrc_link']);
+        $srch->addCondition('lecsrc.lecsrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('lecsrc.lecsrc_course_id', '=', $this->getMainTableRecordId());
+        $resources = FatApp::getDb()->fetchAll($srch->getResultSet());
+        if (empty($resources)) {
+            return true;
+        }
+        $where = ['smt' => 'lecsrc_course_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+        if (!$db->updateFromArray(Lecture::DB_TBL_LECTURE_RESOURCE, ['lecsrc_deleted' => date('Y-m-d H:i:s')], $where)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        $data = [];
+        foreach ($resources as $resource) {
+            if (!empty($resource['lecsrc_link'])) {
+                $data[] = $resource['lecsrc_link'];
+            }
+        }
+        if (empty($data)) {
+            return true;
         }
         return true;
     }
