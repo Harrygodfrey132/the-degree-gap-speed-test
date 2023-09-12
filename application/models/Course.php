@@ -690,8 +690,9 @@ class Course extends MyAppModel
 
     private function deleteLectures()
     {
+        $courseId = $this->getMainTableRecordId();
         $db = FatApp::getDb();
-        $where = ['smt' => 'lecture_course_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+        $where = ['smt' => 'lecture_course_id = ?', 'vals' => [$courseId]];
         if (!$db->updateFromArray(Lecture::DB_TBL, ['lecture_deleted' => date('Y-m-d H:i:s')], $where)) {
             $this->error = $db->getError();
             return false;
@@ -703,12 +704,12 @@ class Course extends MyAppModel
         $srch->addCondition('lecsrc.lecsrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addCondition('lecsrc.lecsrc_course_id', '=', $this->getMainTableRecordId());
+        $srch->addCondition('lecsrc.lecsrc_course_id', '=', $courseId);
         $resources = FatApp::getDb()->fetchAll($srch->getResultSet());
         if (empty($resources)) {
             return true;
         }
-        $where = ['smt' => 'lecsrc_course_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+        $where = ['smt' => 'lecsrc_course_id = ?', 'vals' => [$courseId]];
         if (!$db->updateFromArray(Lecture::DB_TBL_LECTURE_RESOURCE, ['lecsrc_deleted' => date('Y-m-d H:i:s')], $where)) {
             $this->error = $db->getError();
             return false;
@@ -721,6 +722,14 @@ class Course extends MyAppModel
         }
         if (empty($data)) {
             return true;
+        }
+        $data = array_chunk($data, 10);
+        foreach ($data as $ids) {
+            $video = new VideoStreamer();
+            if (!$video->remove(implode(',', $ids))) {
+                $this->error = $video->getError();
+                return false;
+            }
         }
         return true;
     }
