@@ -140,6 +140,9 @@ class GuestUserController extends MyAppController
         }
         $autoLogin = false;
         $user = User::getByEmail($post['user_email']);
+        if (API_CALL) {
+            User::setDevice(FatUtility::int($user['user_id']));
+        }
         $response = $auth->sendSignupEmails($user);
         if (!empty($response)) {
             MyUtility::dieJsonSuccess([
