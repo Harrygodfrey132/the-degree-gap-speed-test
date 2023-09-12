@@ -5,7 +5,7 @@
             <div class="card-class">
                 <div class="card-class__head">
                     <div class="card-class__media ratio ratio--16by9">
-                        <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [$crs['course_slug']]); ?>">
+                        <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [CommonHelper::htmlEntitiesDecode($crs['course_slug'])]); ?>">
                             <img src="<?php echo FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_COURSE_IMAGE, $crs['course_id'], 'MEDIUM', $siteLangId], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME); ?>" alt="<?php echo $crs['course_title']; ?>">
                         </a>
                     </div>
@@ -42,7 +42,7 @@
                         <?php } ?>
                     </span>
                     <div class="card-class__title">
-                        <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [$crs['course_slug']]); ?>" class="snakeline-hover">
+                        <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [CommonHelper::htmlEntitiesDecode($crs['course_slug'])]); ?>" class="snakeline-hover">
                             <?php
                             echo (strlen($crs['course_title']) > 70) ? CommonHelper::renderHtml(substr($crs['course_title'], 0, 70)) . '...' : CommonHelper::renderHtml($crs['course_title']); ?>
                         </a>

@@ -139,13 +139,19 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                                 <?php if ($nav['pages']) { ?>
                                                     <?php foreach ($nav['pages'] as $link) { ?>
                                                         <?php
-                                                        $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']);
-                                                        ?>
-                                                        <li>
-                                                            <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>">
-                                                                <?php echo $link['nlink_caption']; ?>
-                                                            </a>
-                                                        </li>
+                                                        $display = true;
+                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                            $display = false;
+                                                        }
+                                                        if ($display == true) {
+                                                            $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']);
+                                                            ?>
+                                                            <li>
+                                                                <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>">
+                                                                    <?php echo $link['nlink_caption']; ?>
+                                                                </a>
+                                                            </li>
+                                                        <?php } ?>
                                                     <?php } ?>
                                                 <?php } ?>
                                             <?php } ?>
@@ -167,10 +173,17 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                             <?php foreach ($footerTwoNav as $nav) { ?>
                                                 <?php if ($nav['pages']) { ?>
                                                     <?php foreach ($nav['pages'] as $link) { ?>
-                                                        <?php $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']); ?>
-                                                        <li>
-                                                            <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>" class="bullet-list__action"><?php echo $link['nlink_caption']; ?></a>
-                                                        </li>
+                                                        <?php
+                                                        $display = true;
+                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                            $display = false;
+                                                        }
+                                                        if ($display == true) {
+                                                            $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']); ?>
+                                                            <li>
+                                                                <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>" class="bullet-list__action"><?php echo $link['nlink_caption']; ?></a>
+                                                            </li>
+                                                        <?php } ?>
                                                     <?php } ?>
                                                 <?php } ?>
                                             <?php } ?>
@@ -229,8 +242,8 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                         <p>
                             Copyright &copy; <?php echo date("Y"); ?>
                             <span class="bold-600"><?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?></span>
-                            Powered by  <a target="_blank"  class="bold-600" href="https://www.yo-coach.com/?demo_form">Yo!Coach</a>
-                            developed by <a target="_blank"  class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit</a>
+                            Powered by <a target="_blank" class="bold-600" href="https://www.yo-coach.com/?demo_form">Yo!Coach</a>
+                            developed by <a target="_blank" class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit</a>
                         </p>
                     </div>
                     <div class="col-md-auto">
@@ -254,12 +267,12 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                     <?php
                     $readMorePage = FatApp::getConfig('CONF_COOKIES_BUTTON_LINK', FatUtility::VAR_INT, 0);
                     if ($readMorePage) {
-                        ?>
+                    ?>
                         <a href="<?php echo MyUtility::makeUrl('cms', 'view', [$readMorePage]); ?>"><?php echo Label::getLabel('LBL_READ_MORE'); ?></a></span>
-                <?php } ?>
-                </span>
-                <a href="javascript:void(0)" class="cc-close" onClick="acceptAllCookies();"><?php echo Label::getLabel('LBL_ACCEPT_COOKIES'); ?></a>
-                <a href="javascript:void(0)" class="cc-close" onClick="cookieConsentForm();"><?php echo Label::getLabel('LBL_CHOOSE_COOKIES'); ?></a>
+            <?php } ?>
+            </span>
+            <a href="javascript:void(0)" class="cc-close" onClick="acceptAllCookies();"><?php echo Label::getLabel('LBL_ACCEPT_COOKIES'); ?></a>
+            <a href="javascript:void(0)" class="cc-close" onClick="cookieConsentForm();"><?php echo Label::getLabel('LBL_CHOOSE_COOKIES'); ?></a>
             </div>
         <?php } ?>
     </div>
@@ -273,4 +286,5 @@ if (!empty(FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '
 }
 ?>
 </body>
+
 </html>
