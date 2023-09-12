@@ -36,7 +36,11 @@ class VideoStreamer extends FatModel
         if (empty($id)) {
             return false;
         }
-        return $this->streamer->generateUrl($id, $autoPlay);
+        if (!$url = $this->streamer->generateUrl($id, $autoPlay)) {
+            $this->error = $this->streamer->getError();
+            return false;
+        }
+        return $url;
     }
 
     /**

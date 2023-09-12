@@ -101,13 +101,9 @@ $yesNoArr = AppConstant::getYesNoArr();
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_PREVIEW_VIDEO'); ?></dt>
                                 <dd>
-                                    <?php if (!empty($courseData['course_preview_video'])) { ?>
-                                        <a href="<?php echo $courseData['course_preview_video']; ?>" target="_blank">
-                                            <?php echo $courseData['course_preview_video']; ?>
-                                        </a>
-                                    <?php } else { ?>
-                                        <?php echo Label::getLabel('LBL_NA'); ?>
-                                    <?php } ?>
+                                    <a href="<?php echo MyUtility::makeUrl('Courses', 'video', [$courseData['course_preview_video']]); ?>" target="_blank">
+                                        <?php echo Label::getLabel('LBL_VIEW'); ?>
+                                    </a>
                                 </dd>
                             </dl>
                             <dl class="list">

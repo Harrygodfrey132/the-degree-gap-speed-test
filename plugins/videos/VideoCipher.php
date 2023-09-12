@@ -58,6 +58,7 @@ class VideoCipher extends VideoStreamer
         }
         /* returned this key in case of error */
         if (isset($result['message'])) {
+            $this->error = $result['message'];
             return false;
         }
         $params = ['otp' => $result['otp'], 'playbackInfo' => $result['playbackInfo'], 'loop' => false];

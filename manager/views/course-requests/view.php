@@ -104,19 +104,14 @@
                                     </div>
                                 </dd>
                             </dl>
-                            <?php /*dl class="list">
+                            <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?></dt>
                                 <dd>
-                                    <?php if (!empty($requestData['coapre_preview_video'])) { ?>
-                                        <a href="<?php echo $requestData['coapre_preview_video']; ?>" target="_blank">
-                                            <?php echo $requestData['coapre_preview_video']; ?>
-                                        </a>
-                                    <?php } else { ?>
-                                        <?php echo Label::getLabel('LBL_NA'); ?>
-                                    <?php } ?>
+                                    <a href="<?php echo MyUtility::makeUrl('Courses', 'video', [$requestData['coapre_preview_video']]); ?>" target="_blank">
+                                        <?php echo Label::getLabel('LBL_VIEW'); ?>
+                                    </a>
                                 </dd>
-                            </dl */ ?>
-
+                            </dl>
                             <dl class="list">
                                 <dt><?php echo Label::getLabel('LBL_COURSE_CONTENT'); ?></dt>
                                 <dd>
