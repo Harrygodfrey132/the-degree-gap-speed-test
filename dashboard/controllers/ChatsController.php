@@ -58,17 +58,18 @@ class ChatsController extends DashboardController
         $srch = new MessageSearch($this->siteUserId, $threadId);
         $srch->applyPrimaryConditions();
         $srch->addSearchListingFields();
-        if (API_CALL) {
-            $srch->addOrder('msg_id', 'ASC');
-        } else {
-            $srch->addOrder('msg_id', 'DESC');
-        }
+        $srch->addOrder('msg_id', 'DESC');
         $srch->setPageNumber($post['page']);
         $srch->setPageSize(AppConstant::PAGESIZE);
+        if (API_CALL) {
+            $records = $srch->fetchAndFormat();
+        } else {
+            $records = array_reverse($srch->fetchAndFormat());
+        }
         $this->sets([
             'frm' => $frm,
             'page' => $post['page'],
-            'records' => array_reverse($srch->fetchAndFormat()),
+            'records' => $records,
             'recordCount' => $srch->recordCount(),
             'heading' => $this->getThreadHeading($threadId),
             'deleteDuration' => FatApp::getConfig('CONF_DELETE_ATTACHMENT_ALLOWED_DURATION')
@@ -204,7 +205,7 @@ class ChatsController extends DashboardController
         $nameFld = 'CONCAT(user_first_name, " ", user_last_name)';
         $msg['user_name'] = User::getAttributesById($this->siteUserId, $nameFld);
         $colors = MessageSearch::getUserColors([$this->siteUserId], $threadId);
-        $msg['user_color'] = $colors[$this->siteUserId]??'';
+        $msg['user_color'] = $colors[$this->siteUserId] ?? '';
         MyUtility::dieJsonSuccess([
             'message' => $msg,
             'threadId' => $threadId,
@@ -319,5 +320,4 @@ class ChatsController extends DashboardController
     {
         return;
     }
-
 }
