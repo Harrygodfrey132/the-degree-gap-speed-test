@@ -49,7 +49,7 @@ class FlashcardsController extends DashboardController
             FatUtility::dieWithError(current($frm->getValidationErrors()));
         }
         $srch = new SearchBase(Flashcard::DB_TBL, 'flashcard');
-        $srch->joinTable(TeachLanguage::DB_TBL, 'INNER JOIN', 'tlang.tlang_id = flashcard.flashcard_tlang_id', 'tlang');
+        $srch->joinTable(TeachLanguage::DB_TBL, 'LEFT JOIN', 'tlang.tlang_id = flashcard.flashcard_tlang_id', 'tlang');
         $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id AND tlanglang.tlanglang_lang_id = ' . $this->siteLangId, 'tlanglang');
         $srch->addMultipleFields(['flashcard_id', 'flashcard_tlang_id', 'flashcard_title', 'flashcard_detail', 'flashcard_addedon', 'IFNULL(tlang_name, tlang_identifier) as tlang_name']);
         $srch->addCondition('flashcard_user_id', '=', $this->siteUserId);
@@ -125,7 +125,7 @@ class FlashcardsController extends DashboardController
     public function setup($type = Flashcard::TYPE_OTHER)
     {
         $frm = Flashcard::getForm($this->siteLangId);
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData(), ['flashcard_tlang_id'])) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $cardId = FatUtility::int($post['flashcard_id']);
