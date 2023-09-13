@@ -245,7 +245,7 @@ class OrdersController extends AdminBaseController
         $form->addRequiredField(Label::getLabel('LBL_TXN_ID'), 'ordpay_txn_id');
         $amountFld = $form->addRequiredField(Label::getLabel('LBL_AMOUNT'), 'ordpay_amount');
         $amountFld->requirements()->setFloatPositive(true);
-        $amountFld->requirements()->setRange($netAmount, $netAmount);
+        $amountFld->requirements()->setRange(round($netAmount, 2), round($netAmount, 2));
         $form->addTextArea(Label::getLabel('LBL_COMMENTS'), 'ordpay_response', '')->requirements()->setRequired();
         $form->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_CHANGES'));
         return $form;
