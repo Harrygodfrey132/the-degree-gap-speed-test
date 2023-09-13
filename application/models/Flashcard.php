@@ -73,7 +73,8 @@ class Flashcard extends MyAppModel
     {
         $frm = new Form('searchFlashcardFrm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Keyword')]);
-        $frm->addSelectBox(Label::getLabel('LBL_TEACH_LANGUAGE'), 'flashcard_tlang_id', TeachLanguage::getAllLangs($langId), '', [], Label::getLabel('LBL_SELECT'));
+        $teachLangs = array(-1 => Label::getLabel('LBL_FREE_TRIAL')) + TeachLanguage::getAllLangs($langId);
+        $frm->addSelectBox(Label::getLabel('LBL_TEACH_LANGUAGE'), 'flashcard_tlang_id', $teachLangs, '', [], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', 10)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_PAGENO'), 'pageno', 1)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_VIEW'), 'view', static::VIEW_FULL)->requirements()->setInt();
