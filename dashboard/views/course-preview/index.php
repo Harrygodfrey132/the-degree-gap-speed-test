@@ -101,7 +101,6 @@ $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility:
                     };
                     var endedHandler = () => {
                         getLecture(1, 1);
-                        playvideo();
                     };
                     player.video.addEventListener("play", playvideo);
 
