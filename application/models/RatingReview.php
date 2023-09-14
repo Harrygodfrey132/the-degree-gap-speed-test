@@ -181,7 +181,7 @@ class RatingReview extends MyAppModel
             'user_first_name', 'user_last_name', 'ratrev_id', 'ratrev_user_id',
             'ratrev_title', 'ratrev_detail', 'ratrev_overall', 'ratrev_created'
         ]);
-        $srch->addOrder('ratrev.ratrev_id', $sorting);
+        $srch->addOrder('ratrev.ratrev_created', $sorting);
         $srch->setPageSize($pageSize);
         $srch->setPageNumber($pageno);
         return FatApp::getDb()->fetchAll($srch->getResultSet());
