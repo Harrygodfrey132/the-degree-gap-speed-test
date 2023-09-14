@@ -104,6 +104,27 @@ class VideoStreamer extends FatModel
     }
 
     /**
+     * Removing videos in batches
+     *
+     * @param array $data
+     * @return bool
+     */
+    public function bulkRemove(array $data)
+    {
+        if (empty($data)) {
+            return true;
+        }
+        $data = array_chunk($data, 2);
+        foreach ($data as $ids) {
+            if (!$this->streamer->remove(implode(',', $ids))) {
+                $this->error = $this->streamer->getError();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Get video details
      *
      * @param string $id

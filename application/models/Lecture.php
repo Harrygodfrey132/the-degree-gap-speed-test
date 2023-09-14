@@ -160,6 +160,10 @@ class Lecture extends MyAppModel
             $this->error = $this->getError();
             return false;
         }
+        if (!$this->bulkRemoveResources([$lectureId])) {
+            $db->rollbackTransaction();
+            return false;
+        }
         /* update lecture duration */
         if (!$this->setDuration()) {
             $db->rollbackTransaction();
@@ -190,6 +194,39 @@ class Lecture extends MyAppModel
         }
         if (!$db->commitTransaction()) {
             $this->error = $db->getError();
+            return false;
+        }
+        return true;
+    }
+
+    public function bulkRemoveResources(array $lectureIds)
+    {
+        $db = FatApp::getDb();
+        $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE, 'lecsrc');
+        $srch->addMultipleFields(['lecsrc_id', 'lecsrc_link']);
+        $srch->addCondition('lecsrc.lecsrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('lecsrc.lecsrc_lecture_id', 'IN', $lectureIds);
+        $resources = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+        if (empty($resources)) {
+            return true;
+        }
+        /* delete binded resources */
+        $smt = trim(str_repeat('?,', count($lectureIds)), ',');
+        if (
+            !$db->updateFromArray(
+                Lecture::DB_TBL_LECTURE_RESOURCE,
+                ['lecsrc_deleted' => date('Y-m-d H:i:s')],
+                ['smt' => 'lecsrc_lecture_id IN (' . $smt . ')', 'vals' => $lectureIds]
+            )
+        ) {
+            $this->error = $db->getError();
+            return false;
+        }
+        $video = new VideoStreamer();
+        if (!$video->bulkRemove($resources)) {
+            $this->error = $video->getError();
             return false;
         }
         return true;
@@ -414,10 +451,9 @@ class Lecture extends MyAppModel
     {
         $media = $this->getMediaById($lecResourceId);
         if (empty($media)) {
-            $this->error = Label::getLabel('LBL_INVALID_REQUEST') . '1';
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
-
         $db = FatApp::getDb();
         if (!$db->deleteRecords(Lecture::DB_TBL_LECTURE_RESOURCE, ['smt' => 'lecsrc_id = ?', 'vals' => [$lecResourceId]])) {
             $this->error = $db->getError();

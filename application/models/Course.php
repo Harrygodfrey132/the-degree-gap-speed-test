@@ -720,16 +720,10 @@ class Course extends MyAppModel
                 $data[] = $resource['lecsrc_link'];
             }
         }
-        if (empty($data)) {
-            return true;
-        }
-        $data = array_chunk($data, 10);
-        foreach ($data as $ids) {
-            $video = new VideoStreamer();
-            if (!$video->remove(implode(',', $ids))) {
-                $this->error = $video->getError();
-                return false;
-            }
+        $video = new VideoStreamer();
+        if (!$video->bulkRemove($data)) {
+            $this->error = $video->getError();
+            return false;
         }
         return true;
     }
