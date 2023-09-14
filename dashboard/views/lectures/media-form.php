@@ -87,19 +87,25 @@ $lecsrcId = $frm->getField('lecsrc_id');
                             <div class="col-md-1">
                                 <div class="page-steps" style="padding:0;">
                                     <ul>
-                                        <li class="is-active <?php echo ($lectureRes['lecsrc_duration'] > 0) ? 'is-completed' : 'is-progress'; ?>">
-                                            <span class="step-sign">
-                                                <a></a>
-                                            </span>
+                                        <?php
+                                        $class = "is-progress";
+                                        $tooltip = Label::getLabel('LBL_VIDEO_IS_NOT_READY_YET');
+                                        if (!empty($error)) {
+                                            $class = 'is-error';
+                                            $tooltip = $error;
+                                        } elseif ($lectureRes['lecsrc_duration'] > 0) {
+                                            $class = 'is-completed';
+                                            $tooltip = $lectureRes['lecsrc_link_name'];
+                                        }
+                                        ?>
+                                        <li title="<?php echo $tooltip; ?>" class="is-active <?php echo $class; ?>">
+                                            <span class="step-sign"><a></a></span>
                                         </li>
                                     </ul>
                                 </div>
-                            </div>
-                        <?php
+                            </div> <?php
                         }
                         ?>
-
-
                         <div class="col-md-11">
                             <div class="field-set">
                                 <?php if (!empty($videoFld->value)) {

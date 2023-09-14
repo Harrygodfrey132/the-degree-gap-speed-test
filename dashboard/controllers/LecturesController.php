@@ -199,11 +199,19 @@ class LecturesController extends DashboardController
         $frm = $this->getMediaForm();
         $frm->fill($data);
 
+        $video = new VideoStreamer();
+        $error = '';
+        if (!$videoUrl = $video->getUrl($data['lecsrc_link'])) {
+            $error = $video->getError();
+        }
+
         $this->sets([
             'frm' => $frm,
             'lecture' => $lecture,
             'lectureId' => $lectureId,
             'lectureRes' => $data,
+            'videoUrl' => $videoUrl,
+            'error' => $error,
             'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
             'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_LECTURE_VIDEO),
         ]);

@@ -218,11 +218,16 @@ class CoursesController extends DashboardController
         $image = $file->getFile($courseId);
         $dimensions = $file->getImageSizes(Afile::SIZE_LARGE);
         $video = new VideoStreamer();
-
+        $error = '';
+        if (!$videoUrl = $video->getUrl($course['course_preview_video'])) {
+            $error = $video->getError();
+        }
+        
         $this->sets([
             'frm' => $frm,
             'courseId' => $courseId,
-            'videoUrl' => $video->getUrl($course['course_preview_video']),
+            'videoUrl' => $videoUrl,
+            'error' => $error,
             'videoReady' => $course['course_video_ready'],
             'extensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
             'dimensions' => $dimensions,
