@@ -260,7 +260,7 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                        ?>
                                             <li><a href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
@@ -290,7 +290,7 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                        ?>
                                             <li><a href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
@@ -321,7 +321,7 @@
                                                 $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                                 $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                                 $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                                ?>
+                                            ?>
                                                 <li><a href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                             <?php } ?>
                                         </ul>
@@ -359,7 +359,7 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                        ?>
                                             <li><a href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
@@ -368,8 +368,10 @@
                         </ul>
                     </div>
                     <div class="box__body">
-                        <div id="analytic-event-chart" class="analytic-event-chart w-100"></div>
-                        <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
+                        <div class="analytics-box">
+                            <div id="analytic-event-chart" class="analytic-event-chart w-100"></div>
+                            <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -391,7 +393,7 @@
                                             $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
                                             $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                             $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
+                                        ?>
                                             <li><a href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                         <?php } ?>
                                     </ul>
@@ -400,7 +402,7 @@
                         </ul>
                     </div>
                     <div class="box__body">
-                        <div style="display: flex; align-items: center;justify-content: center;min-height: 360px;width: 100%;     flex-direction: column;">
+                        <div class="analytics-box">
                             <div id="analytic-traffic-chart" class="analytic-traffic-chart w-100"></div>
                             <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
                         </div>
@@ -416,3 +418,13 @@
         'packages': ['corechart', 'bar']
     });
 </script>
+<style>
+    .analytics-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+        width: 100%;
+        flex-direction: column;
+    }
+</style>
