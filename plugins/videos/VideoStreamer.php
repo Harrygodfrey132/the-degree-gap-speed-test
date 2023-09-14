@@ -114,7 +114,7 @@ class VideoStreamer extends FatModel
         if (empty($data)) {
             return true;
         }
-        $data = array_chunk($data, 2);
+        $data = array_chunk($data, 10);
         foreach ($data as $ids) {
             if (!$this->streamer->remove(implode(',', $ids))) {
                 $this->error = $this->streamer->getError();
