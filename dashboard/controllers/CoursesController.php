@@ -294,6 +294,7 @@ class CoursesController extends DashboardController
             }
         }
         $course->setFldValue('course_preview_video', $video->getVideoId());
+        $course->setFldValue('course_video_ready', 0);
         if (!$course->save()) {
             FatUtility::dieJsonError($course->getError());
         }
