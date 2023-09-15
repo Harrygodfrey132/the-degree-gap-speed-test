@@ -1,3 +1,38 @@
+## TV-4.7.2.20230915
+
+Fixes:
+
+    bug-075738 - A fatal error occurs when booking a lesson and the Jitsi meeting tool is selected for the session
+    bug-075593 - Videos are not deleted from vdocipher panel if the teacher deletes the course
+    bug-075280 - Login Protected functionality issue on the header pages
+    bug-075711 - A warning is coming instead of a valid error message if upload lecture video and the course module is disabled
+    bug-075177 - Relevant error messages are not coming if Google Analytics related settings are incorrect
+    bug-075578 - Mention the video upload file size and allowed extension for better clarity - remove the last line mentioned in the screenshot
+    bug-075482 - The order amount is not coming round off when admin doing the unpaid order payment 
+    bug-075590 - Course preview video and lecture video are uploaded on vdocipher but not coming on the teacher course setup
+    bug-075521 - Warnings are coming if upload a bigger size file for course preview video and lecture video
+    bug-075301 - Notes take a random language When the user adds on a free trial lesson from the video call page
+    bug-075706 - The Lecture Video plays again automatically after the end time of the video on the course preview page
+    bug-075718 - The course preview video is not coming and the lecture video is coming after deleting video from vdocipher panel
+    bug-075581 - Page not found is coming in the admin panel when clicking on the course preview video link
+    bug-075522 - A fatal error occurs sometimes when uploading more than 2MB of video
+    bug-075591 - The Google Analytics section design is not correct on the admin dashboard page
+    bug-075484 - Validation is not working when clicking on the "save & next" button
+    bug-075520 - The error message format is incorrect when uploading an invalid extension file for the course preview video
+    bug-075585 - The teacher is able to submit the course for approval after deleting the course preview video 
+    bug-075588 - The Lectures duration is not coming on the course detail page
+    bug-075715 - Error is coming on video preview after uploading the video to the folder
+    bug-075480 - Vdocipher spelling is incorrect in the admin panel settings
+    bug-075467 - Terms and condition link is not updating.
+    bug-075488 - Courses on Teacher Details Page Generate Invalid URL in case of Special Characters
+    bug-075065 - Admin sub menus are not highlighting on a few internal pages. 
+    bug-074995 - ERROR WHILE REPORT REGENERATION
+    bug-074450 - Course image mandatory validation message should come below the field
+    bug-074854 - More Courses on Course Detail Page Generate Invalid URL in case of Special Characters
+    bug-075738 - A fatal error occurs when booking a lesson and the Jitsi meeting tool is selected for the session
+    bug-074702 - No error or warning on joining lesson when Jitsi Private Key is Invalid
+    bug-074096 - A warning in response is coming but it does not display on the screen when a user joins jitsi meet tool with an invalid credential
+
 ## TV-4.7.1.20230904
 
 Features:
