@@ -12,17 +12,26 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
             <tr>
                 <th><?php echo Label::getLabel('LBL_Addresses'); ?></th>
             </tr>
-            <tr>
-                <?php foreach ($addresses as $key => $value) { ?>
+
+            <?php foreach ($addresses as $key => $value) { ?>
+                <tr>
                     <td>
-                        <?php echo $value['usradd_adress']; ?>,
+                        <?php echo $value['usradd_address']; ?>,
                         <?php echo $value['usradd_phone']; ?>,
                         <?php echo $value['usradd_city']; ?>,
                         <?php echo $value['state_name']; ?>,
                         <?php echo $value['country_name']; ?>
                     </td>
-                <?php } ?>
-            </tr>
+                </tr>
+            <?php } ?>
+            <?php if (count($addresses) == 0) { ?>
+                <tr>
+                    <td>
+                        <?php echo Label::getLabel('LBL_NO_RECORDS_FOUND'); ?>
+                    </td>
+                </tr>
+            <?php  } ?>
+
         </tbody>
     </table>
 </div>

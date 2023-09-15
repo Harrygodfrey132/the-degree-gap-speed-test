@@ -59,9 +59,63 @@ class UserAddresses extends MyAppModel
         if (count($addresses) > 0) {
             $srch->addDirectCondition('usradd.usradd_id IN (' . implode(',', $addresses) . ')');
         }
-        $srch->addMultipleFields(['usradd.*','IFNULL(stlang.state_name, st.state_identifier) AS state_name','IFNULL(clang.country_name, c.country_identifier) AS country_name']);
+        $srch->addMultipleFields(['usradd.*', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name', 'IFNULL(clang.country_name, c.country_identifier) AS country_name']);
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
 
+    /**
+     * Get addresses
+     * @return array
+     */
+    public function getOptions(int $langId): array
+    {
+        $srch = new SearchBase(UserAddresses::DB_TBL, 'usradd');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_id', 'usr');
+        $srch->joinTable(Country::DB_TBL, 'INNER JOIN', 'c.country_id = usradd.usradd_country_id', 'c');
+        $on = 'clang.countrylang_country_id = c.country_id AND clang.countrylang_lang_id = ' . $langId;
+        $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', $on, 'clang');
+        $srch->joinTable(State::DB_TBL, 'INNER JOIN', 'st.state_id = usradd.usradd_state_id', 'st');
+        $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id AND stlang.stlang_lang_id = ' . $langId, 'stlang');
+        $srch->addCondition('usradd_user_id', '=', $this->userId);
+        $srch->addMultipleFields(['usradd.usradd_id', 'CONCAT_WS(",",usradd.usradd_address, usradd.usradd_city, usradd.usradd_zipcode, IFNULL(stlang.state_name, st.state_identifier)) AS address']);
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+    }
+
+    public  function clearDefault()
+    {
+        $record = new TableRecord(static::DB_TBL);
+        $record->setFldValue('usradd_default', 0);
+        $where = ['smt' => 'usradd_user_id = ?', 'vals' => [$this->userId]];
+        if (!$record->update($where)) {
+            $this->error = $record->getError();
+            return false;
+        }
+        return true;
+    }
+
+    public function validateDefault()
+    {
+        $srch = new SearchBase(static::DB_TBL, 'usradd');
+        $srch->addCondition('usradd_user_id', '=', $this->userId);
+        $srch->addCondition('usradd_default', '=', 1);
+        return $srch->recordCount() > 0 ? 1 : 0;
+    }
+
+    public static function getDefault($userId, $langId)
+    {
+        $srch = new SearchBase(static::DB_TBL, 'usradd');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_id', 'usr');
+        $srch->joinTable(Country::DB_TBL, 'INNER JOIN', 'c.country_id = usradd.usradd_country_id', 'c');
+        $on = 'clang.countrylang_country_id = c.country_id AND clang.countrylang_lang_id = ' . $langId;
+        $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', $on, 'clang');
+        $srch->joinTable(State::DB_TBL, 'INNER JOIN', 'st.state_id = usradd.usradd_state_id', 'st');
+        $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id AND stlang.stlang_lang_id = ' . $langId, 'stlang');
+        $srch->addCondition('usradd_user_id', '=', $userId);
+        $srch->addCondition('usradd_default', '=', AppConstant::YES);
+        $srch->addMultipleFields(['usradd.*', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name', 'IFNULL(clang.country_name, c.country_identifier) AS country_name']);
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetch($srch->getResultSet());
+    }
 }

@@ -29,6 +29,18 @@ $isCourseEnabled = Course::isEnabled();
                     <div class="switch-options__item">
                         <label class="switch-action is-hover">
                             <span class="switch switch--small">
+                                <input class="switch__label" type="checkbox" onclick="searchOfflineSessions(this.checked);" <?php echo empty($post['user_offline_sessions'] ?? '') ? '' : 'checked'; ?> />
+                                <i class="switch__handle bg-green"></i>
+                            </span>
+                            <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
+                            <span class="tooltip tooltip--top bg-black">
+                                <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="switch-options__item">
+                        <label class="switch-action is-hover">
+                            <span class="switch switch--small">
                                 <input class="switch__label" type="checkbox" onclick="searchFeatured(this.checked);" <?php echo empty($post['user_featured'] ?? '') ? '' : 'checked'; ?> />
                                 <i class="switch__handle bg-green"></i>
                             </span>

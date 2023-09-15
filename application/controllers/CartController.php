@@ -60,6 +60,8 @@ class CartController extends LoggedUserController
         $quantity = FatApp::getPostedData('ordles_quantity', FatUtility::VAR_INT, 0);
         $ordlesType = FatApp::getPostedData('ordles_type', FatUtility::VAR_INT, 0);
         $ordlesType = ($ordlesType < 1) ? Lesson::TYPE_REGULAR : $ordlesType;
+        $ordlesOffline = FatApp::getPostedData('ordles_offline', FatUtility::VAR_INT, 0);
+        $address = UserAddresses::getDefault($teacherId, $this->siteLangId);
         if ($teacherId < 1 || $tlangId < 1 || $duration < 1 || $teacherId == $this->siteUserId) {
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
@@ -84,8 +86,9 @@ class CartController extends LoggedUserController
             'subWeek' => FatApp::getConfig('CONF_RECURRING_SUBSCRIPTION_WEEKS'),
             'teacher' => $teacher, 'tlangId' => $tlangId, 'duration' => $duration,
             'quantity' => $quantity, 'discount' => $discount, 'offer' => $offer, 'ordlesType' => $ordlesType,
-            'tlangName' => $userLangData['tlang_name'], 'price' => $price, 'totalPrice' => $price * $quantity,
+            'ordlesOffline' => $ordlesOffline, 'tlangName' => $userLangData['tlang_name'], 'price' => $price, 'totalPrice' => $price * $quantity,
             'postedData' => FatApp::getPostedData(), 'stepCompleted' => [1],
+            'address' => $address,
             'stepProcessing' => [2],
         ]);
         $this->_template->render(false, false);
@@ -102,8 +105,8 @@ class CartController extends LoggedUserController
         $quantity = FatApp::getPostedData('ordles_quantity', FatUtility::VAR_INT, 0);
         $ordlesType = FatApp::getPostedData('ordles_type', FatUtility::VAR_INT, 0);
         if (
-                $teacherId < 1 || $tlangId < 1 || $duration < 1 || $quantity < 1 ||
-                $ordlesType < 1 || $teacherId == $this->siteUserId
+            $teacherId < 1 || $tlangId < 1 || $duration < 1 || $quantity < 1 ||
+            $ordlesType < 1 || $teacherId == $this->siteUserId
         ) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
@@ -151,8 +154,8 @@ class CartController extends LoggedUserController
             unset($post['startTime'], $post['endTime']);
         }
         if (
-                $post['ordles_type'] == Lesson::TYPE_FTRAIL &&
-                Lesson::isTrailAvailed($this->siteUserId, $post['ordles_teacher_id'])
+            $post['ordles_type'] == Lesson::TYPE_FTRAIL &&
+            Lesson::isTrailAvailed($this->siteUserId, $post['ordles_teacher_id'])
         ) {
             FatUtility::dieJsonError(Label::getLabel('LBL_YOU_ALLREADY_AVAILED_FREE_TRIAL_LESSON'));
         }
@@ -455,5 +458,4 @@ class CartController extends LoggedUserController
         }
         return $lessonData;
     }
-
 }

@@ -18,6 +18,7 @@ $pageno = $srchFrm->getField('pageno');
 $priceFrom = $srchFrm->getField('price_from');
 $priceTill = $srchFrm->getField('price_till');
 $lastseen = $srchFrm->getField('user_lastseen');
+$offlineSessions = $srchFrm->getField('user_offline_sessions');
 $featured = $srchFrm->getField('user_featured');
 $jslabels = json_encode([
     'allLanguages' => Label::getLabel('LBL_ALL_TEACH_LANGUAGES'),
@@ -571,6 +572,7 @@ $jslabels = json_encode([
             </div>
         </div>
         <input type="hidden" name="user_lastseen" value="<?php echo $lastseen->value; ?>" />
+        <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />
         <input type="hidden" name="sorting" value="<?php echo $sorting->value; ?>" />
         <input type="hidden" name="pageno" value="<?php echo $pageno->value; ?>" />

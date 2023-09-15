@@ -144,4 +144,4 @@
     <!-- ] -->
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" />
     <script src="//cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDObia-s_Klv6C0n1VzecXZ2k4jxfZsD7w&types=establishment&libraries=places&v=weekly" defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDObia-s_Klv6C0n1VzecXZ2k4jxfZsD7w&libraries=places&v=weekly" defer></script>

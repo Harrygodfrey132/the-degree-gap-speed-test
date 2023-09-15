@@ -473,4 +473,14 @@ $(document).ready(function () {
             $.facebox(response, 'facebox-medium');
         });
     };
+    setupAddress = function (frm) {
+        if (!$(frm).validate()) {
+            return;
+        }
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl('Addresses', 'setup'), data, function (res) {
+            addresses();
+            $(document).trigger('close.facebox');
+        });
+    };
 })();

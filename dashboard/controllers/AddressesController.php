@@ -21,7 +21,7 @@ class AddressesController extends DashboardController
 
 
     /**
-     * Render Referral earned list
+     * Render address search list
      */
     public function search()
     {
@@ -31,7 +31,7 @@ class AddressesController extends DashboardController
         $this->_template->render(false, false);
     }
 
-   /**
+    /**
      * Render Address Form
      */
     public function form()
@@ -44,6 +44,41 @@ class AddressesController extends DashboardController
         $this->set('frm', $frm);
         $this->_template->render(false, false);
     }
+
+    /**
+     * Setup data
+     */
+    public function setup()
+    {
+        $frm = $this->getForm();
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $usrAdrsId = FatUtility::int($post['usradd_id']);
+        $usrAdd = new UserAddresses($this->siteUserId, $usrAdrsId);
+        if ($usrAdrsId) {
+            $post['usradd_updated'] = date('Y-m-d H:i:s');
+        } else {
+            $post['usradd_created'] = date('Y-m-d H:i:s');
+        }
+        if ($post['usradd_default']) {
+            $usrAdd->clearDefault();
+        }
+        if (!$post['usradd_default'] && !$usrAdd->validateDefault()) {
+            $post['usradd_default'] = 1;
+        }
+        $post['usradd_country_id'] = $this->siteUser['user_country_id'];
+        $post['usradd_user_id'] = $this->siteUserId;
+        $usrAdd->assignValues($post);
+        if (!$usrAdd->save()) {
+            FatUtility::dieJsonError($usrAdd->getError());
+        }
+        $data = [
+            'msg' => Label::getLabel('LBL_UPDATED_SUCCESSFULLY')
+        ];
+        FatUtility::dieJsonSuccess($data);
+    }
+
 
     /**
      * Get Address Form
@@ -60,8 +95,7 @@ class AddressesController extends DashboardController
         $frm->addHiddenField('', 'usradd_country_id', 'usradd_country_id');
         $frm->addHiddenField('', 'usradd_place_name', 'usradd_place_name');
         $frm->addHiddenField('', 'usradd_place_id', 'usradd_place_id');
-        $frm->addHiddenField('', 'usradd_country_id', 'usradd_country_id');
-        $frm->addRequiredField(Label::getLabel('LBL_Addresses'), 'usradd_address', '',['id'=>'google-autocomplete']);
+        $frm->addRequiredField(Label::getLabel('LBL_Addresses'), 'usradd_address', '');
         $frm->addRequiredField(Label::getLabel('LBL_Phone'), 'usradd_phone');
         $fld = $frm->addSelectBox(Label::getLabel('LBL_State'), 'usradd_state_id', $data, 0, [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired(true);
@@ -69,8 +103,10 @@ class AddressesController extends DashboardController
         $frm->addRequiredField(Label::getLabel('LBL_Zipcode'), 'usradd_zipcode');
         $fld = $frm->addSelectBox(Label::getLabel('LBL_Type'), 'usradd_type', UserAddresses::getAddressTypes(), 0, [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired(true);
-        $frm->addRequiredField(Label::getLabel('LBL_Latitude'), 'usradd_latitude');
-        $frm->addRequiredField(Label::getLabel('LBL_Longitude'), 'usradd_longitude');
+        $fld = $frm->addHiddenField('', 'usradd_latitude', 40.7259931);
+        $fld->requirements()->setRequired(true);
+        $fld = $frm->addHiddenField('', 'usradd_longitude', -74.0019471);
+        $fld->requirements()->setRequired(true);
         $frm->addCheckBox(Label::getLabel('LBL_Default'), 'usradd_default', AppConstant::YES, [], true, AppConstant::NO);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE'));
         $frm->addButton('', 'btn_next', Label::getLabel('LBL_NEXT'));

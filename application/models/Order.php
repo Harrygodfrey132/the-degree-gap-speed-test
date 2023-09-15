@@ -86,6 +86,8 @@ class Order extends MyAppModel
                 'ordles_lesson_starttime' => null,
                 'ordles_lesson_endtime' => null,
                 'ordles_duration' => $lesson['ordles_duration'],
+                'ordles_offline' => $lesson['ordles_offline']??0,
+                'ordles_address_id' => $lesson['ordles_address_id']??Null,
                 'ordles_status' => Lesson::UNSCHEDULED,
             ];
             foreach ($lesson['lessons'] as $value) {

@@ -330,6 +330,10 @@ $(document).ready(function () {
         document.frmSearch.user_lastseen.value = online ? 1 : 0;
         search(document.frmSearch);
     };
+    searchOfflineSessions = function (offline) {
+        document.frmSearch.user_offline_sessions.value = offline ? 1 : 0;
+        search(document.frmSearch);
+    };
 
     searchFeatured = function (featured) {
         document.frmSearch.user_featured.value = featured ? 1 : 0;
