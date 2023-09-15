@@ -200,9 +200,11 @@ class LecturesController extends DashboardController
         $frm->fill($data);
 
         $video = new VideoStreamer();
-        $error = '';
-        if (!$videoUrl = $video->getUrl($data['lecsrc_link'])) {
-            $error = $video->getError();
+        $error = $videoUrl = '';
+        if ($data['lecsrc_link'] ?? '') {
+            if (!$videoUrl = $video->getUrl($data['lecsrc_link'])) {
+                $error = $video->getError();
+            }
         }
 
         $this->sets([
