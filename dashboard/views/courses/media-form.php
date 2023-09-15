@@ -153,10 +153,6 @@ $fld = $frm->getField('btn_submit');
                                     );
                                     ?>
 
-                                    <?php
-
-                                    echo Label::getLabel('LBL_LEARN_HOW_TO_MAKE_YOURS_AWESOME!');
-                                    ?>
                                 </p>
                                 <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
                                     <svg class="icon icon--back margin-right-3">
