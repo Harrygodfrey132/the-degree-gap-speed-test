@@ -26,9 +26,15 @@ $(function () {
             $('iframe[data-id="vdocipher"]').attr('src', '');
             $('.directions-next.getNextJs').hide();
             $('.directions-prev.getPrevJs').hide();
-            if (res.videoUrl) {
-                $('.videoContentJs div.course-video').show();
-                $('iframe[data-id="vdocipher"]').attr('src', res.videoUrl);
+            $('.videoContentJs div.course-video, .videoContentJs div.course-video-error').hide();
+            if (res.videoUrl || res.error != '') {
+                if (res.error) {
+                    $('.videoContentJs div.course-video-error span').html(res.error);
+                    $('.videoContentJs div.course-video-error').css({'display':'flex'});
+                } else {
+                    $('.videoContentJs div.course-video').show();
+                    $('iframe[data-id="vdocipher"]').attr('src', res.videoUrl);
+                }
                 if (res.nextLecture) {
                     $('.directions-next.getNextJs .directionTitleJs').html(res.nextLecture);
                     $('.directions-next.getNextJs').show();
@@ -37,8 +43,6 @@ $(function () {
                     $('.directions-prev.getPrevJs .directionTitleJs').html(res.previousLecture);
                     $('.directions-prev.getPrevJs').show();
                 }
-            } else {
-                $('.videoContentJs div.course-video').hide();
             }
         });
     };

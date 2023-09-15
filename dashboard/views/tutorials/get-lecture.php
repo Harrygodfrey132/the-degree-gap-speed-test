@@ -43,7 +43,7 @@ if ($lecture) {
     <div class="page-directions border-top">
         <div class="row justify-content-between">
             <div class="col-sm-6">
-                <?php if (empty($video['lecsrc_link'])) { ?>
+                <?php if (empty($videoUrl)) { ?>
                     <a href="javascript:void(0);" id="btnComplete<?php echo $lecture['lecture_id']; ?>" onclick="markComplete('<?php echo $lecture['lecture_id']; ?>', '<?php echo AppConstant::YES; ?>')" class="btn btn--primary btn--sm-block  <?php echo (!in_array($lecture['lecture_id'], $lectures)) ? '' : 'btn--disabled' ?>">
                         <?php echo Label::getLabel('LBL_MARK_LECTURE_COMPLETE'); ?>
                     </a>

@@ -134,12 +134,13 @@ class CoursePreviewController extends DashboardController
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
+        
         $this->sets([
             'lecture' => $lecture,
             'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture] : [],
             'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture] : [],
             'resources' => $resources,
-            'video' => $video,
+            'videoUrl' => !empty($video['lecsrc_link']) ? (new VideoStreamer())->getUrl($video['lecsrc_link']) : ''
         ]);
         $this->_template->render(false, false);
     }
@@ -164,9 +165,17 @@ class CoursePreviewController extends DashboardController
         /* get lecture video */
         $resource = new Lecture($lectureId);
         $video = $resource->getMedia(Lecture::TYPE_RESOURCE_EXTERNAL_URL);
-        $videoUrl = !empty($video) ? (new VideoStreamer())->getUrl($video['lecsrc_link'], true) : '';
+
+        $videoUrl = $error = '';
+        if (!empty($video)) {
+            $streamer = new VideoStreamer();
+            if (!$videoUrl = $streamer->getUrl($video['lecsrc_link'], true)) {
+                $error = ucwords($streamer->getError());
+            }
+        }
         FatUtility::dieJsonSuccess([
-            'videoUrl' => $videoUrl ?? '',
+            'videoUrl' => $videoUrl,
+            'error' => $error,
             'previousLecture' => isset($lectures[$prevLecture]) ? $lectures[$prevLecture]['lecture_order'] . '. ' . $lectures[$prevLecture]['lecture_title'] : '',
             'nextLecture' => isset($lectures[$nextLecture]) ? $lectures[$nextLecture]['lecture_order'] . '. ' . $lectures[$nextLecture]['lecture_title'] : '',
         ]);
