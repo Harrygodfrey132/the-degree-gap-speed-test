@@ -531,7 +531,7 @@ class MyUtility extends FatUtility
             return $url;
         }
         $langCode = '';
-        if (CONF_LANGCODE_URL && CONF_DEFAULT_LANG != self::$siteLangId) {
+        if (!API_CALL && CONF_LANGCODE_URL && CONF_DEFAULT_LANG != self::$siteLangId) {
             $langCode = '/' . Language::getCodes(self::$siteLangId);
         }
         $row = SeoUrl::getCustomUrl(self::$siteLangId, trim($url, "/"));
