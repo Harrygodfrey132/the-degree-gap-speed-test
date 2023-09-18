@@ -674,6 +674,15 @@ class Course extends MyAppModel
                 }
             }
         }
+        /* delete course preview video */
+        $videoId = $this->getAttributesById($courseId, 'course_preview_video');
+        if (!empty($videoId)) {
+            $video = new VideoStreamer();
+            if (!$video->remove($videoId)) {
+                $this->error = $video->getError();
+                return false;
+            }
+        }
         return true;
     }
 
