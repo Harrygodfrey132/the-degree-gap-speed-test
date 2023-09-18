@@ -32,7 +32,6 @@ $(function() {
                 $('.lectureDetailJs').html(res);
                 getVideo(lectureId);
                 if ($('.lecturesListJs input[type="checkbox"][value="' + lectureId + '"]').is(':checked') == true) {
-                    console.log('in');
                     $('#btnComplete' + lectureId).addClass('btn--disabled');
                 }
             });
@@ -52,7 +51,7 @@ $(function() {
     };
     getVideo = function(lectureId) {
         fcom.updateWithAjax(fcom.makeUrl('CoursePreview', 'getVideo', [courseId, lectureId]), '', function(res) {      
-            $('iframe[data-id="vdocipher"]').attr('src', '');
+            // $('iframe[data-id="vdocipher"]').attr('src', '');
             $('.directions-next.getNextJs').hide();
             $('.directions-prev.getPrevJs').hide();
             $('.videoContentJs div.course-video, .videoContentJs div.course-video-error').hide();
