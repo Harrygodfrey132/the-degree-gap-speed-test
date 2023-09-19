@@ -196,7 +196,7 @@ class ZoomMeeting extends AbstractMeeting
             "email" => $this->meeting['user_email'],
             "lang" => "en-US",
             "signature" => $this->meeting['user_signature'],
-            "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType, $rootUrl]) . '?token=' . $token,
+            "leaveUrl" => MyUtility::makeUrl('Meeting', 'leave', [$recordId, $recordType], $rootUrl) . '?token=' . $token,
             "china" => 0,
             'sdkKey' => $this->settings['sdk_client_id'],
             'token' => $token
@@ -206,7 +206,7 @@ class ZoomMeeting extends AbstractMeeting
             $string = $this->encodeURIComponent($key) . '=' . $this->encodeURIComponent($value);
             array_push($configs, $string);
         }
-        return MyUtility::makeUrl('Meeting', 'start', [$recordId, $recordType, $rootUrl]) . '?' . implode("&", $configs);
+        return MyUtility::makeUrl('Meeting', 'start', [$recordId, $recordType], $rootUrl) . '?' . implode("&", $configs);
     }
 
     public function getAppUrl()
