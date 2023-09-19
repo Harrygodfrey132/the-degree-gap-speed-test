@@ -129,7 +129,7 @@
                                             if ($nav['pages']) {
                                                 foreach ($nav['pages'] as $link) {
                                                     $display = true;
-                                                    if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                    if ($siteUserId < 1 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
                                                         $display = false;
                                                     }
                                                     if ($display == true) {

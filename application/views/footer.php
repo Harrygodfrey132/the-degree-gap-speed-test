@@ -140,7 +140,7 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                                     <?php foreach ($nav['pages'] as $link) { ?>
                                                         <?php
                                                         $display = true;
-                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                        if ($siteUserId < 1 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
                                                             $display = false;
                                                         }
                                                         if ($display == true) {
@@ -175,7 +175,7 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                                     <?php foreach ($nav['pages'] as $link) { ?>
                                                         <?php
                                                         $display = true;
-                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                        if ($siteUserId < 1 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
                                                             $display = false;
                                                         }
                                                         if ($display == true) {
