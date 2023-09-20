@@ -206,7 +206,7 @@ class ZoomMeeting extends AbstractMeeting
             $string = $this->encodeURIComponent($key) . '=' . $this->encodeURIComponent($value);
             array_push($configs, $string);
         }
-        return MyUtility::makeUrl('Meeting', 'start', [$recordId, $recordType]) . '?' . implode("&", $configs);
+        return MyUtility::makeUrl('Meeting', 'start', [$recordId, $recordType], $rootUrl) . '?' . implode("&", $configs);
     }
 
     public function getAppUrl()
