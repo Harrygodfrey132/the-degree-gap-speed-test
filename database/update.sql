@@ -28,3 +28,5 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Students who watch a well-ma
 
 INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_COURSE_LECTURE_VIDEO_INFO', 'Important guidelines: filesize should be {filesizeVideo}MB or less; Allowed extensions: {extensionsVideo}.');
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.2.20230915' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_CANNOT_UPLOAD_FILE._PLEASE_CHECK_YOUR_SERVER_CONFIGURATIION.';
