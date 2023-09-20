@@ -232,6 +232,7 @@ class CoursesController extends DashboardController
             'extensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
             'dimensions' => $dimensions,
             'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
+            'vdoFilesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_COURSE_PREVIEW_VIDEO)),
             'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_PREVIEW_VIDEO),
             'image' => $image
         ]);
