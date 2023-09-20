@@ -214,7 +214,7 @@ class LecturesController extends DashboardController
             'lectureRes' => $data,
             'videoUrl' => $videoUrl,
             'error' => $error,
-            'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
+            'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_COURSE_PREVIEW_VIDEO)),
             'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_LECTURE_VIDEO),
         ]);
 
