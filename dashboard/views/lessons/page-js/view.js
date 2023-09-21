@@ -1,15 +1,14 @@
 /* global fcom, langLbl, COMPLETED,  endLessonConfirmMsg, TOKEN */
 (function () {
 
-    loadIframe = function (meeting, joinFromApp, api) {
-        var apiCall = api ? '/api' : '';
+    loadIframe = function (meeting, joinFromApp) {
         if (joinFromApp) {
             window.open(meeting.meet_app_url, "_blank");
         } else if (parseInt(meeting.metool_iframe) != 1) {
-            window.open(apiCall + meeting.meet_join_url, "_blank");
+            window.open(meeting.meet_join_url, "_blank");
         } else {
             let html = '<div id="chat_box_div" style="width:100%;height:100%;max-width:100%;border:1px solid #CCCCCC;border-radius:5px;overflow:hidden;">';
-            html += '<iframe  style="width:100%;height:100%;" src="' + apiCall + meeting.meet_join_url + '" allow="camera; microphone; fullscreen;display-capture" frameborder="0"></iframe>';
+            html += '<iframe  style="width:100%;height:100%;" src="' + meeting.meet_join_url + '" allow="camera; microphone; fullscreen;display-capture" frameborder="0"></iframe>';
             html += '</div>';
             $("#lessonBox").html(html);
         }
@@ -18,7 +17,7 @@
     joinLessonApp = function (lessonId, joinFromApp) {
         var action = fcom.makeUrl('Lessons', 'joinMeeting') + "?token=" + TOKEN;
         fcom.updateWithAjax(action, {lessonId: lessonId, joinFromApp: joinFromApp}, function (res) {
-            loadIframe(res.meeting, joinFromApp, true);
+            loadIframe(res.meeting, joinFromApp);
             $('#endLesson').removeClass('d-none');
             $('#lessonBox').css('height', '100%');
         });
@@ -48,7 +47,7 @@
                 $('#lessonBox').addClass('session-window__frame').show();
             }
             $('#endLesson').removeClass('d-none');
-            loadIframe(res.meeting, joinFromApp, false);
+            loadIframe(res.meeting, joinFromApp);
         });
     };
 
