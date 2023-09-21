@@ -27,7 +27,7 @@ $fld = $frm->getField('btn_submit');
         height: 60px;
         margin: 0 auto;
         display: block;
-        fill: var(--color-primary);
+        fill: currentColor;
     }
 </style>
 <?php echo $frm->getFormTag(); ?>
@@ -112,7 +112,7 @@ $fld = $frm->getField('btn_submit');
                                                     <svg>
                                                         <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
                                                     </svg>
-                                                    <span class="underline color-primary margin-top-2">
+                                                    <span class="underline margin-top-2">
                                                         <?php echo ucwords($error); ?>
                                                     </span>
                                                 </a>
@@ -131,7 +131,7 @@ $fld = $frm->getField('btn_submit');
                                                     <svg width="100%" height="100%">
                                                         <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
                                                     </svg>
-                                                    <span class="underline color-primary margin-top-2">
+                                                    <span class="underline margin-top-2">
                                                         <?php echo Label::getLabel('LBL_CLICK_TO_RELOAD'); ?>
                                                     </span>
                                                 </a>
