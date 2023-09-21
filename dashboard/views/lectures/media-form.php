@@ -80,13 +80,11 @@ $lecsrcId = $frm->getField('lecsrc_id');
                             </div>
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="attachmentFile">
                         <?php
-                        if ($lectureRes && !empty($lectureRes['lecsrc_link_name'])) {
-                        ?>
-                            <div class="col-md-1">
-                                <div class="page-steps" style="padding:0;">
-                                    <ul>
+                        if ($lectureRes && !empty($lectureRes['lecsrc_link_name'])) {                      ?>
+                          
+                               
                                         <?php
                                         $class = "is-progress";
                                         $tooltip = Label::getLabel('LBL_VIDEO_IS_NOT_READY_YET');
@@ -98,19 +96,18 @@ $lecsrcId = $frm->getField('lecsrc_id');
                                             $tooltip = $lectureRes['lecsrc_link_name'];
                                         }
                                         ?>
-                                        <li title="<?php echo $tooltip; ?>" class="is-active <?php echo $class; ?>">
-                                            <span class="step-sign"><a></a></span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div> <?php
+                                        <div title="<?php echo $tooltip; ?>" class="attachmentFile-status <?php echo $class; ?>">                                           
+                                        </div>                                  
+                             <?php
                         }
                         ?>
-                        <div class="col-md-11">
-                            <div class="field-set">
-                                <?php if (!empty($videoFld->value)) {
+                       
+                            
+                                <span >
+                                    <?php if (!empty($videoFld->value)) {
                                     echo $lectureRes['lecsrc_link_name'];
-                                ?>
+                                    ?>
+                                </span>
 
                                     <a href="javascript:void(0);" onclick="removeLectureVideo('<?php echo $lecsrcId->value; ?>');" class="btn btn--equal btn--transparent is-hover color-gray-1000">
                                         <svg class="icon icon--edit icon--small">
@@ -121,8 +118,8 @@ $lecsrcId = $frm->getField('lecsrc_id');
                                         </div>
                                     </a>
                                 <?php } ?>
-                            </div>
-                        </div>
+                         
+                       
                     </div>
                     <div class="row">
                         <div class="col-md-12">

@@ -103,39 +103,42 @@ $fld = $frm->getField('btn_submit');
                         </div>
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
-                                <div class="media-placeholder ratio ratio--16by9">
-                                    <?php if (!empty($error)) { ?>
-                                        <span class="media-placeholder__reload" style="">
-                                            <a href=" javascript:void(0)">
-                                                <svg>
-                                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
-                                                </svg>
-                                                <span class="underline color-primary margin-top-2">
-                                                    <?php echo ucwords($error); ?>
-                                                </span>
-                                            </a>
-                                        </span>
-                                    <?php } else { ?>
-                                        <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>">
-                                            <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
-                                            <!-- [ DEFAULT ICON ========= -->
-                                            <a href="javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia();"></a>
-                                        </div>
-                                        <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo (empty($videoUrl) && !$videoReady) ? 'block' : 'none'; ?>">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
-                                        </svg>
-                                        <span class="media-placeholder__reload mediaCloseJs" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
-                                            <a href=" javascript:void(0)" onclick="mediaForm();">
-                                                <svg width="100%" height="100%">
-                                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
-                                                </svg>
-                                                <span class="underline color-primary margin-top-2">
-                                                    <?php echo Label::getLabel('LBL_CLICK_TO_RELOAD'); ?>
-                                                </span>
-                                            </a>
-                                        </span>
-                                    <?php } ?>
-                                    <!-- ] -->
+                                <div class="media-uploader__video">
+                                    <a href="javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia();"></a>
+                                    <div class="media-placeholder ratio ratio--16by9">
+                                        <?php if (!empty($error)) { ?>
+                                            <span class="media-placeholder__reload" style="">
+                                                <a href=" javascript:void(0)">
+                                                    <svg>
+                                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
+                                                    </svg>
+                                                    <span class="underline color-primary margin-top-2">
+                                                        <?php echo ucwords($error); ?>
+                                                    </span>
+                                                </a>
+                                            </span>
+                                        <?php } else { ?>
+                                            <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>">
+                                                <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
+                                                <!-- [ DEFAULT ICON ========= -->
+                                                <a href="javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia();"></a>
+                                            </div>
+                                            <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo (empty($videoUrl) && !$videoReady) ? 'block' : 'none'; ?>">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
+                                            </svg>
+                                            <span class="media-placeholder__reload mediaCloseJs" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
+                                                <a href=" javascript:void(0)" onclick="mediaForm();">
+                                                    <svg width="100%" height="100%">
+                                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
+                                                    </svg>
+                                                    <span class="underline color-primary margin-top-2">
+                                                        <?php echo Label::getLabel('LBL_CLICK_TO_RELOAD'); ?>
+                                                    </span>
+                                                </a>
+                                            </span>
+                                        <?php } ?>
+                                        <!-- ] -->
+                                    </div>
                                 </div>
                             </div>
                             <div class="media-uploader__content">

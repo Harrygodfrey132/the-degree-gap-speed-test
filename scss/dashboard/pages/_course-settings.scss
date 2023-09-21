@@ -231,7 +231,16 @@ $media-uploader: "media-uploader";
 
 .#{$media-uploader}{
     &{
-        
+        &__video{position: relative;
+            .close{
+                position: absolute;
+                #{theme('direction.right','value')}:-10px;
+                background-color: #fff;
+                z-index: 1;
+                border-radius: 50%;
+                top: -25px;
+            }
+        }
        p.style-italic{font-size: 0.95rem;}
     
         @media(min-width:theme('breakpoints.md','value')){
@@ -239,6 +248,7 @@ $media-uploader: "media-uploader";
                 &:first-child{margin-top: theme('margin.10');}
                 &__content{flex: 0 0 42%; order: 1;}
                 &__asset{flex: 0 0 46%; order: 2;}
+                
             }
         }
 
