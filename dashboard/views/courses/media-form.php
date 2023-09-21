@@ -63,19 +63,22 @@ $fld = $frm->getField('btn_submit');
                     <div class="box-panel__container">
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
-                                <div class="media-placeholder ratio ratio--16by9">
-                                    <!-- [ UPLOADED MEDIA ========= -->
-                                    <?php if ($image) { ?>
-                                        <div class="media-placeholder__preview">
-                                            <img src="<?php echo MyUtility::makeUrl('Image', 'show', [Afile::TYPE_COURSE_IMAGE, $courseId, 'LARGE'], CONF_WEBROOT_FRONT_URL) . '?=' . time(); ?> alt="">
-                                                <a href=" javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
-                                        </div>
-                                    <?php } else { ?>
-                                        <svg class="media-placeholder__default">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
-                                        </svg>
-                                    <?php } ?>
-                                    <!-- ] -->
+                                <div class="media-uploader__wrap">
+                                      <a href=" javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
+                                    <div class="media-placeholder ratio ratio--16by9">
+                                        <!-- [ UPLOADED MEDIA ========= -->
+                                        <?php if ($image) { ?>
+                                            <div class="media-placeholder__preview">
+                                                <img src="<?php echo MyUtility::makeUrl('Image', 'show', [Afile::TYPE_COURSE_IMAGE, $courseId, 'LARGE'], CONF_WEBROOT_FRONT_URL) . '?=' . time(); ?> alt="">
+                                                
+                                            </div>
+                                        <?php } else { ?>
+                                            <svg class="media-placeholder__default">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
+                                            </svg>
+                                        <?php } ?>
+                                        <!-- ] -->
+                                    </div>
                                 </div>
                             </div>
                             <div class="media-uploader__content">
@@ -103,7 +106,7 @@ $fld = $frm->getField('btn_submit');
                         </div>
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
-                                <div class="media-uploader__video">
+                                <div class="media-uploader__wrap">
                                     <a href="javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia();"></a>
                                     <div class="media-placeholder ratio ratio--16by9">
                                         <?php if (!empty($error)) { ?>

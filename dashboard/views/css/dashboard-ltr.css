@@ -5136,9 +5136,9 @@ div.tagsinput div {
   .field-count__wrap, .field-count input[type="text"] {
     padding-right: var(--padding-12) !important; }
 
-.media-uploader__video {
+.media-uploader__wrap {
   position: relative; }
-  .media-uploader__video .close {
+  .media-uploader__wrap .close {
     position: absolute;
     right: -10px;
     background-color: #fff;
