@@ -63,7 +63,7 @@ $lecsrcId = $frm->getField('lecsrc_id');
                                     </label>
                                 </div>
                                 <div class="field-wraper">
-                                    <div class="field_cover media-uploader margin-0">
+                                    <div class="field_cover margin-0">
                                         <?php echo $videoFld->getHtml(); ?>
                                         <small class="style-italic margin-bottom-8">
                                             <?php
