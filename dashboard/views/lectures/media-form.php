@@ -86,7 +86,7 @@ $lecsrcId = $frm->getField('lecsrc_id');
                             $class = "is-progress";
                             $tooltip = Label::getLabel('LBL_VIDEO_IS_NOT_READY_YET');
                             if (!empty($error)) {
-                                $class = 'is-error';
+                                $class = 'is-deleted';
                                 $tooltip = $error;
                             } elseif ($lectureRes['lecsrc_duration'] > 0) {
                                 $class = 'is-completed';
