@@ -1157,7 +1157,7 @@ class Order extends MyAppModel
                 $srch->addMultipleFields([
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
-                    'ordles_status', 'ordles_duration', 'ordles_commission', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon'
+                    'ordles_status', 'ordles_duration', 'ordles_commission', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon','ordles_offline'
                 ]);
                 break;
             case Order::TYPE_SUBSCR:
@@ -1170,7 +1170,7 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
                     'ordles_status', 'ordles_duration', 'ordles_commission', 'teacher.user_timezone', 'ordsub_startdate', 'ordsub_enddate', 'ordsub_status', 'ordsub_created',
-                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon'
+                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon','ordles_offline'
                 ]);
                 break;
             case Order::TYPE_GCLASS:
@@ -1186,7 +1186,7 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordcls_id', 'ordcls_status', 'ordcls_order_id', 'grpcls_teacher_id', 'ordcls_amount', 'grpcls_tlang_id', 'grpcls_total_seats',
                     'grpcls_start_datetime', 'grpcls_end_datetime', 'ordcls_commission', 'grpcls_duration', 'ordcls_amount',
-                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon'
+                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon', 'grpcls_offline'
                 ]);
                 break;
             case Order::TYPE_PACKGE:
@@ -1208,7 +1208,7 @@ class Order extends MyAppModel
                     'ordpkg_discount', 'IFNULL(packlang.grpcls_title, package.grpcls_title) as package_title', 'package.grpcls_start_datetime as package_start',
                     'package.grpcls_end_datetime as package_end',
                     'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name',
-                    'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon'
+                    'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon','grpcls.grpcls_offline'
                 ]);
                 break;
             case Order::TYPE_COURSE:

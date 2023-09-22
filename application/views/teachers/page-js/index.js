@@ -41,7 +41,7 @@ $(document).ready(function () {
         });
         if (language.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + language.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearLanguage();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearLanguage();"></span></div>';
             $('input[name="teach_language"]').val('').trigger('keyup');
             $('.teachlang-placeholder-js').html(placeholder);
         } else {
@@ -75,7 +75,7 @@ $(document).ready(function () {
         });
         if (price.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + price.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
             $('.price-placeholder-js').html(placeholder);
         } else {
             $('.price-placeholder-js').html(LABELS.allPrices);
@@ -103,7 +103,7 @@ $(document).ready(function () {
         });
         if (avaialbility.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + avaialbility.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearAvailbility();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearAvailbility();"></span></div>';
             $('.availbility-placeholder-js').html(placeholder);
         } else {
             $('.availbility-placeholder-js').html(LABELS.selectTiming);
@@ -321,7 +321,7 @@ $(document).ready(function () {
     };
 
     viewCalendar = function (teacherId) {
-        fcom.ajax(fcom.makeUrl('Teachers', 'viewCalendar'), {teacherId: teacherId}, function (response) {
+        fcom.ajax(fcom.makeUrl('Teachers', 'viewCalendar'), { teacherId: teacherId }, function (response) {
             $.facebox(response, 'facebox-large');
         });
     };
@@ -339,6 +339,62 @@ $(document).ready(function () {
         document.frmSearch.user_featured.value = featured ? 1 : 0;
         search(document.frmSearch);
     };
+
+    searchRadius = function (featured) {
+        document.frmSearch.user_featured.value = featured ? 1 : 0;
+        search(document.frmSearch);
+    };
+
+    setGeoLocation = function (pos) {
+        var latlng = new google.maps.LatLng(lat, lng);
+        const input = document.getElementById("google-autocomplete");
+        const options = {
+            fields: ["formatted_address", "geometry", "name", "place_id", "address_components"],
+            strictBounds: false,
+        };
+    }
+
+    autoCompleteGoogle = function () {
+        const input = document.getElementById("google-autocomplete");
+        const options = {
+            fields: ["formatted_address", "geometry", "name", "place_id", "address_components"],
+            strictBounds: false,
+        };
+        const autocomplete = new google.maps.places.Autocomplete(input, options);
+        autocomplete.setTypes(['establishment']);
+        // Bind the map's bounds (viewport) property to the autocomplete object,
+        // so that the autocomplete requests use the current map bounds for the
+        // bounds option in the request.
+        autocomplete.bindTo("bounds", map);
+        autocomplete.addListener("place_changed", () => {
+            const place = autocomplete.getPlace();
+            setLatLng(place);
+        });
+    }
+
+    getBrowserLocation = function () {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(geocodePosition);
+        } else {
+            alert('location not detected');
+        }
+    }
+
+    geocodePosition = function (pos) {
+        console.log(pos);
+        var latlng = new google.maps.LatLng(lat, lng);
+        geocoder = new google.maps.Geocoder();
+        geocoder.geocode({
+            latLng: pos
+        }, function (responses) {
+            if (responses && responses.length > 0) {
+                setLatLng(responses[0]);
+            } else {
+                console.log('Cannot determine address at this location.');
+            }
+        });
+    }
+
     shrinkFilters();
     searchLanguage(true);
     searchPrice(true);
@@ -347,8 +403,8 @@ $(document).ready(function () {
     search(document.frmSearch);
     document.frmSearch.pageno.value = 1;
 });
- /* Search Fileter Sticky */
- shrinkFilters = function () {
+/* Search Fileter Sticky */
+shrinkFilters = function () {
     var shrink = 40;
     $(window).scroll(function () {
         var scroll = window.pageYOffset || document.documentElement.scrollTop;

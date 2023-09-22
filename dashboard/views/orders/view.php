@@ -48,11 +48,12 @@ $subOrder = current($subOrders);
                         switch ($order['order_type']) {
                             case Order::TYPE_LESSON:
                             case Order::TYPE_SUBSCR:
-                                ?>
+                        ?>
                                 <div class="detail-info__row">
                                     <?php echo is_null($subOrder['tlang_name']) ? Label::getLabel('LBL_FREE_TRIAL') : $subOrder['tlang_name']; ?>,
-                                    <?php echo $subOrder['ordles_duration']; ?>
+                                    <?php echo $subOrder['ordles_duration']; ?>,
                                     <?php echo Label::getLabel('LBL_MINUTES'); ?>
+                                    <?php echo $subOrder['ordles_offline'] ? ', '.Label::getLabel('LBL_OFFLINE') : ''; ?>
                                 </div>
                                 <div class="detail-info__row">
                                     <?php echo Label::getLabel('LBL_QUANTITY'); ?>:
@@ -63,26 +64,27 @@ $subOrder = current($subOrders);
                                     <?php echo MyUtility::formatMoney($subOrder['ordles_amount']); ?>/
                                     <?php echo Label::getLabel('LBL_Lesson'); ?>
                                 </div>
-                                <?php
+                            <?php
                                 break;
                             case Order::TYPE_GCLASS:
                             case Order::TYPE_PACKGE:
-                                ?>
+                            ?>
                                 <div class="detail-info__row"><?php echo ($order['order_type'] == Order::TYPE_GCLASS) ? $subOrder['grpcls_title'] : $subOrder['package_title']; ?></div>
                                 <div class="detail-info__row">
                                     <?php echo $subOrder['tlang_name']; ?>,
                                     <?php echo $subOrder['grpcls_duration']; ?>
                                     <?php echo Label::getLabel('LBL_MINUTES'); ?>
+                                    <?php echo $subOrder['grpcls_offline'] ? ', '.Label::getLabel('LBL_OFFLINE') : ''; ?>
                                 </div>
                                 <div class="detail-info__row">
                                     <?php echo Label::getLabel('LBL_PRICE'); ?>:
                                     <?php echo MyUtility::formatMoney($subOrder['ordcls_amount']); ?>/
                                     <?php echo Label::getLabel('LBL_CLASS'); ?>
                                 </div>
-                                <?php
+                            <?php
                                 break;
                             case Order::TYPE_COURSE:
-                                ?>
+                            ?>
                                 <div class="detail-info__row"><?php echo $subOrder['course_title']; ?></div>
                                 <div class="detail-info__row">
                                     <?php echo $subOrder['clang_name']; ?>,
@@ -96,19 +98,19 @@ $subOrder = current($subOrders);
                                     <?php echo Label::getLabel('LBL_STATUS'); ?>:
                                     <?php echo OrderCourse::getStatuses($subOrder['ordcrs_status']); ?>
                                 </div>
-                                <?php
+                            <?php
                                 break;
                             case Order::TYPE_WALLET:
-                                ?>
+                            ?>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_AMOUNT_ADDED'); ?>: <?php echo MyUtility::formatMoney($order['order_net_amount']); ?></div>
-                                <?php
+                            <?php
                                 break;
                             case Order::TYPE_GFTCRD:
-                                ?>
+                            ?>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_RECIPIENT_NAME'); ?>: <?php echo $subOrder['ordgift_receiver_name']; ?></div>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_RECIPIENT_EMAIL'); ?>: <?php echo $subOrder['ordgift_receiver_email']; ?></div>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_GIFTCARD_STATUS'); ?>: <?php echo Giftcard::getStatuses($subOrder['ordgift_status']); ?></div>
-                                <?php
+                        <?php
                                 break;
                         }
                         ?>
@@ -182,10 +184,10 @@ $subOrder = current($subOrders);
                                             </div>
                                         </td>
                                     </tr>
-                                    <?php
+                                <?php
                                 }
                                 if (in_array($order['order_type'], [Order::TYPE_GCLASS, Order::TYPE_PACKGE])) {
-                                    ?>
+                                ?>
                                     <tr>
                                         <td>
                                             <div class="flex-cell">
@@ -294,10 +296,10 @@ $subOrder = current($subOrders);
 </td>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         /* FUNCTION FOR LEFT COLLAPSEABLE LINKS */
         if ($(window).width() < 767) {
-            $('.panel__head-trigger-js').click(function () {
+            $('.panel__head-trigger-js').click(function() {
                 if ($(this).hasClass('is-active')) {
                     $(this).removeClass('is-active');
                     $(this).siblings('.panel__body-target-js').slideUp();

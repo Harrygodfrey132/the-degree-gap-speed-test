@@ -237,3 +237,5 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.0.20230824' WHERE `tbl_conf
 
 ALTER TABLE `tbl_users` ADD `user_offline_sessions` TINYINT(4) NOT NULL DEFAULT '0' AFTER `user_featured`;
 ALTER TABLE `tbl_order_lessons` ADD `ordles_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordles_type`;
+ALTER TABLE `tbl_group_classes` ADD `grpcls_address_id` INT(11) NULL DEFAULT NULL AFTER `grpcls_added_on`;
+ALTER TABLE `tbl_group_classes` ADD `grpcls_offline` TINYINT(4) NULL DEFAULT '0' AFTER `grpcls_address_id`;

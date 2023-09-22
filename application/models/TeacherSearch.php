@@ -170,9 +170,21 @@ class TeacherSearch extends YocoachSearch
             $this->addDirectCondition('TIMESTAMPDIFF(SECOND, teacher.user_lastseen, "' . date('Y-m-d H:i:s') . '") <= 60 ');
         }
         if (!empty($post['user_offline_sessions'])) {
-            $this->addCondition('teacher.user_offline_sessions','=',AppConstant::YES);
+            $this->addCondition('teacher.user_offline_sessions', '=', AppConstant::YES);
+        }
+        if (!empty($post['lat']) && !empty($post['lng'])) {
+            $this->addDistanceQuery($post['lat'], $post['lng'], $post['radius']);
         }
     }
+
+
+    private function addDistanceQuery($latitude, $longitude, $radius = 50)
+    {
+        $sqlDistance = "(((acos(sin((" . $latitude . "*pi()/180)) * sin((`p`.`latitude`*pi()/180))+cos((" . $latitude . "*pi()/180)) * cos((`p`.`latitude`*pi()/180)) * cos(((" . $longitude . "-`p`.`longitude`)*pi()/180))))*180/pi())*60*1.1515*1.609344) as distance ";
+        $this->addFld($sqlDistance . ' AS distance');
+        $this->addDirectCondition('HAVING (distance <= ' . $radius . ') ');
+    }
+
 
     /**
      * Apply Order By
@@ -624,6 +636,9 @@ class TeacherSearch extends YocoachSearch
         $frm->addHiddenField(Label::getLabel('LBL_ONLINE'), 'user_lastseen', '0');
         $frm->addHiddenField(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'user_offline_sessions', '0');
         $frm->addHiddenField(Label::getLabel('LBL_FEATURED'), 'user_featured', '0');
+        $frm->addHiddenField(Label::getLabel('LBL_LANG_SLUG'), 'user_lat', '0');
+        $frm->addHiddenField(Label::getLabel('LBL_ONLINE'), 'user_lng', '0');
+        $frm->addTextBox(Label::getLabel('LBL_Radius'), 'user_radius', 50, ['placeholder' => Label::getLabel('LBL_RADIUS')]);
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $btnSubmit->attachField($frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear')));
         return $frm;

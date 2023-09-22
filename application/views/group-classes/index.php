@@ -5,6 +5,7 @@ $language = $srchFrm->getField('language');
 $classtype = $srchFrm->getField('classtype');
 $duration = $srchFrm->getField('duration');
 $pageno = $srchFrm->getField('pageno');
+$grpclsOffline = $srchFrm->getField('grpcls_offline');
 $jslabels = json_encode([
     'allLanguages' => Label::getLabel('LBL_ALL_TEACH_LANGUAGES'),
     'allClassTypes' => Label::getLabel('LBL_All_CLASS_TYPES'),
@@ -204,6 +205,7 @@ $jslabels = json_encode([
             </div>
         </div>
         <input type="text" name="pageno" value="<?php echo $pageno->value; ?>" style="display: none;" />
+        <input type="hidden" name="grpcls_offline" value="<?php echo $grpclsOffline->value; ?>" />
         </form>
     </div>
     <div class="container container--narrow">

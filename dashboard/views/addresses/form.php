@@ -198,14 +198,13 @@ $submitBtn = $frm->getField('btn_submit');
         
 
         function initMap() {
-            console.log(lat);
-            console.log(lng);
             var latlng = new google.maps.LatLng(lat, lng);
             const input = document.getElementById("google-autocomplete");
             const options = {
                 fields: ["formatted_address", "geometry", "name", "place_id", "address_components"],
                 strictBounds: false,
             };
+
             $('#map').html('');
             const map = new google.maps.Map(document.getElementById("map"), {
                 center: {
@@ -216,12 +215,14 @@ $submitBtn = $frm->getField('btn_submit');
                 mapTypeControl: true,
 
             });
+
             marker = new google.maps.Marker({
                 map: map,
                 draggable: true,
                 position: latlng,
                 anchorPoint: new google.maps.Point(0, -29)
             });
+
             infowindow = new google.maps.InfoWindow({
                 content: address,
                 ariaLabel: name,
@@ -237,7 +238,6 @@ $submitBtn = $frm->getField('btn_submit');
             autocomplete.addListener("place_changed", () => {
                 const place = autocomplete.getPlace();
                 setMarker(place.geometry.location, place.name, place.formatted_address, map);
-                console.log(place.address_components);
                 if (place.geometry.viewport) {
                     map.fitBounds(place.geometry.viewport);
                 } else {

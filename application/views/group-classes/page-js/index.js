@@ -42,7 +42,7 @@ $(document).ready(function () {
         });
         if (language.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + language.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearLanguage();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearLanguage();"></span></div>';
             $('input[name="teach_language"]').val('').trigger('keyup');
             $('.teachlang-placeholder-js').html(placeholder);
         } else {
@@ -70,7 +70,7 @@ $(document).ready(function () {
         });
         if (classtype.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + classtype.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearClasstype();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearClasstype();"></span></div>';
             $('.classtype-placeholder-js').html(placeholder);
         } else {
             $('.classtype-placeholder-js').html(LABELS.allClassTypes);
@@ -80,6 +80,11 @@ $(document).ready(function () {
         }
         search(document.frmSearch);
         $("body").trigger('click');
+    };
+
+    searchOfflineClasses = function (offline) {
+        document.frmSearch.grpcls_offline.value = offline ? 1 : 0;
+        search(document.frmSearch);
     };
 
     clearClasstype = function () {
@@ -97,7 +102,7 @@ $(document).ready(function () {
         });
         if (duration.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + duration.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearDuration();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearDuration();"></span></div>';
             $('.duration-placeholder-js').html(placeholder);
         } else {
             $('.duration-placeholder-js').html(LABELS.allDurations);

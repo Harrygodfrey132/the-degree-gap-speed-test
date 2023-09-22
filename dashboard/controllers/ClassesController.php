@@ -540,10 +540,12 @@ class ClassesController extends DashboardController
         if (!empty($addresses)) {
             $fld = $form->addCheckBox(Label::getLabel('LBL_OFFLINE'), 'grpcls_offline', AppConstant::YES, [], true, AppConstant::NO);
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
-            $addressField->requirements()->setRequired();
-            $fld->requirements()->addOnChangerequirementUpdate(0, 'eq', $addressField->getName(), $addressField->requirements());
-            $addressField->requirements()->setRequired(false);
-            $fld->requirements()->addOnChangerequirementUpdate(1, 'eq', $addressField->getName(), $addressField->requirements());
+            $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
+            $addressFieldOptional->setRequired(false);
+            $addressFieldRequire = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
+            $addressFieldRequire->setRequired(true);
+            $fld->requirements()->addOnChangerequirementUpdate(0, 'eq', $addressField->getName(), $addressFieldOptional);
+            $fld->requirements()->addOnChangerequirementUpdate(1, 'eq', $addressField->getName(), $addressFieldRequire);
         }
         
         $currencyCode = MyUtility::getSystemCurrency()['currency_code'];

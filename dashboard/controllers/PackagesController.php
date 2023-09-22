@@ -134,6 +134,8 @@ class PackagesController extends DashboardController
             'grpcls_type' => GroupClass::TYPE_PACKAGE,
             'grpcls_status' => GroupClass::SCHEDULED,
             'grpcls_teacher_id' => $this->siteUserId,
+            'grpcls_address_id' => $post['grpcls_address_id'],
+            'grpcls_offline' => $post['grpcls_offline']
         ]);
         /* Insert|Updated Package Data */
         $db = FatApp::getDb();
@@ -357,6 +359,18 @@ class PackagesController extends DashboardController
         $fld->requirements()->setPositive(true);
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, 9999);
+        $usrAddress = new UserAddresses($this->siteUserId);
+        $addresses = $usrAddress->getoptions($this->siteLangId);
+        if (!empty($addresses)) {
+            $fld = $form->addCheckBox(Label::getLabel('LBL_OFFLINE'), 'grpcls_offline', AppConstant::YES, [], true, AppConstant::NO);
+            $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
+            $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
+            $addressFieldOptional->setRequired(false);
+            $addressFieldRequire = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
+            $addressFieldRequire->setRequired(true);
+            $fld->requirements()->addOnChangerequirementUpdate(0, 'eq', $addressField->getName(), $addressFieldOptional);
+            $fld->requirements()->addOnChangerequirementUpdate(1, 'eq', $addressField->getName(), $addressFieldRequire);
+        }
         $fld = $form->addSelectBox(Label::getLabel('LBL_EACH_CLASS_(MINUTES)'), 'grpcls_duration', AppConstant::fromatClassSlots(), '', [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired(true);
         $form->addRequiredField(Label::getLabel('LBL_CLASS_TITLE'), 'title[]')->requirements()->setLength(10, 100);

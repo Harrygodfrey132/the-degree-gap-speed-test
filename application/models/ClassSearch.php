@@ -111,7 +111,7 @@ class ClassSearch extends YocoachSearch
             $this->addCondition('grpcls.grpcls_tlang_id', '=', $post['ordcls_tlang_id']);
         } elseif (!empty($post['ordcls_tlang'])) {
             $this->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = '
-                    . ' grpcls.grpcls_tlang_id AND tlanglang.tlanglang_lang_id = ' . $this->langId, 'tlanglang');
+                . ' grpcls.grpcls_tlang_id AND tlanglang.tlanglang_lang_id = ' . $this->langId, 'tlanglang');
             $this->addCondition('tlanglang.tlang_name', 'LIKE', '%' . trim($post['ordcls_tlang']) . '%');
         }
         if (!empty($post['grpcls_tlang_id'])) {
@@ -206,6 +206,9 @@ class ClassSearch extends YocoachSearch
                 $row['canJoin'] = $this->canJoin($row);
                 $row['statusInfoLabel'] = $this->statusInfoLabel($row);
             }
+            if($row['grpcls_offline']){
+                $row['grpcls_address'] = $this->getClassAddress($row);
+            }
             $rows[$key] = $row;
         }
         return $rows;
@@ -241,7 +244,7 @@ class ClassSearch extends YocoachSearch
     private function isClassCanceled(array $class): bool
     {
         return ($class['grpcls_status'] == GroupClass::CANCELLED ||
-                ($this->userType == User::LEARNER &&
+            ($this->userType == User::LEARNER &&
                 $class['ordcls_status'] == OrderClass::CANCELLED));
     }
 
@@ -254,8 +257,8 @@ class ClassSearch extends YocoachSearch
     private function canRateClass(array $class): bool
     {
         return ($this->userType == User::LEARNER &&
-                OrderClass::COMPLETED == $class['ordcls_status'] &&
-                $class['ordcls_reviewed'] == AppConstant::NO && FatApp::getConfig('CONF_ALLOW_REVIEWS'));
+            OrderClass::COMPLETED == $class['ordcls_status'] &&
+            $class['ordcls_reviewed'] == AppConstant::NO && FatApp::getConfig('CONF_ALLOW_REVIEWS'));
     }
 
     /**
@@ -267,8 +270,8 @@ class ClassSearch extends YocoachSearch
     private function canMessage(array $class): bool
     {
         if (
-                !(new Thread(0))->groupThreadExist($class['grpcls_id']) ||
-                ($this->userType == User::LEARNER && ($class['ordcls_status'] == OrderClass::CANCELLED))
+            !(new Thread(0))->groupThreadExist($class['grpcls_id']) ||
+            ($this->userType == User::LEARNER && ($class['ordcls_status'] == OrderClass::CANCELLED))
         ) {
             return false;
         }
@@ -289,10 +292,10 @@ class ClassSearch extends YocoachSearch
         }
         $reportTime = strtotime(" +" . $reportHours . " hour", $class['grpcls_endtime_unix']);
         return (
-                ($class['ordcls_status'] == OrderClass::COMPLETED ||
+            ($class['ordcls_status'] == OrderClass::COMPLETED ||
                 ($class['ordcls_status'] == OrderClass::SCHEDULED &&
-                empty($class['grpcls_teacher_starttime']) && $class['grpcls_currenttime_unix'] > $class['grpcls_endtime_unix'])) &&
-                $reportTime > $class['grpcls_currenttime_unix']);
+                    empty($class['grpcls_teacher_starttime']) && $class['grpcls_currenttime_unix'] > $class['grpcls_endtime_unix'])) &&
+            $reportTime > $class['grpcls_currenttime_unix']);
     }
 
     /**
@@ -304,9 +307,9 @@ class ClassSearch extends YocoachSearch
     private function canCancelClass(array $class): bool
     {
         return ((($this->userType == User::TEACHER && $class['grpcls_status'] == GroupClass::SCHEDULED) ||
-                ($this->userType == User::LEARNER && $class['ordcls_status'] == OrderClass::SCHEDULED)) &&
-                $class['canCancelTill'] > $class['grpcls_currenttime_unix'] && $class['grpcls_parent'] == 0 &&
-                $class['grpcls_type'] == GroupClass::TYPE_REGULAR);
+            ($this->userType == User::LEARNER && $class['ordcls_status'] == OrderClass::SCHEDULED)) &&
+            $class['canCancelTill'] > $class['grpcls_currenttime_unix'] && $class['grpcls_parent'] == 0 &&
+            $class['grpcls_type'] == GroupClass::TYPE_REGULAR);
     }
 
     /**
@@ -318,8 +321,8 @@ class ClassSearch extends YocoachSearch
     private function canPlayback(array $class): bool
     {
         return (!empty($class['playback_url']) &&
-                $class['grpcls_status'] == GroupClass::COMPLETED &&
-                $class['grpcls_end_datetime_utc'] < strtotime(date('Y-m-d H:i:s')));
+            $class['grpcls_status'] == GroupClass::COMPLETED &&
+            $class['grpcls_end_datetime_utc'] < strtotime(date('Y-m-d H:i:s')));
     }
 
     /**
@@ -331,8 +334,8 @@ class ClassSearch extends YocoachSearch
     private function canEdit(array $class): bool
     {
         return ($class['grpcls_status'] == GroupClass::SCHEDULED && $class['grpcls_booked_seats'] == 0 &&
-                $class['grpcls_parent'] == 0 && $this->userType == User::TEACHER &&
-                $class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix']);
+            $class['grpcls_parent'] == 0 && $this->userType == User::TEACHER &&
+            $class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix']);
     }
 
     /**
@@ -344,8 +347,8 @@ class ClassSearch extends YocoachSearch
     private function showStartTimer(array $class): bool
     {
         return ((($this->userType == User::TEACHER && $class['grpcls_status'] == GroupClass::SCHEDULED) ||
-                ($this->userType == User::LEARNER && $class['ordcls_status'] == OrderClass::SCHEDULED)) &&
-                $class['grpcls_starttime_unix'] >= $class['grpcls_currenttime_unix']);
+            ($this->userType == User::LEARNER && $class['ordcls_status'] == OrderClass::SCHEDULED)) &&
+            $class['grpcls_starttime_unix'] >= $class['grpcls_currenttime_unix']);
     }
 
     /**
@@ -357,9 +360,9 @@ class ClassSearch extends YocoachSearch
     private function showEndTimer(array $class): bool
     {
         return ((($this->userType == User::TEACHER && $class['grpcls_status'] == GroupClass::SCHEDULED) ||
-                ($this->userType == User::LEARNER && $class['ordcls_status'] == OrderClass::SCHEDULED)) &&
-                $class['grpcls_starttime_unix'] <= $class['grpcls_currenttime_unix'] &&
-                $class['grpcls_endtime_unix'] >= $class['grpcls_currenttime_unix']);
+            ($this->userType == User::LEARNER && $class['ordcls_status'] == OrderClass::SCHEDULED)) &&
+            $class['grpcls_starttime_unix'] <= $class['grpcls_currenttime_unix'] &&
+            $class['grpcls_endtime_unix'] >= $class['grpcls_currenttime_unix']);
     }
 
     /**
@@ -371,8 +374,8 @@ class ClassSearch extends YocoachSearch
     private function canEnd(array $class): bool
     {
         if (
-                ($class['grpcls_status'] != GroupClass::SCHEDULED) ||
-                ($this->userType == User::LEARNER && $class['ordcls_status'] != OrderClass::SCHEDULED)
+            ($class['grpcls_status'] != GroupClass::SCHEDULED) ||
+            ($this->userType == User::LEARNER && $class['ordcls_status'] != OrderClass::SCHEDULED)
         ) {
             return false;
         }
@@ -391,13 +394,13 @@ class ClassSearch extends YocoachSearch
     private function canJoin(array $class): bool
     {
         if (
-                ($class['grpcls_status'] != GroupClass::SCHEDULED) ||
-                ($this->userType == User::LEARNER && $class['ordcls_status'] != OrderClass::SCHEDULED)
+            ($class['grpcls_status'] != GroupClass::SCHEDULED) ||
+            ($this->userType == User::LEARNER && $class['ordcls_status'] != OrderClass::SCHEDULED)
         ) {
             return false;
         }
         return ($class['grpcls_starttime_unix'] <= $class['grpcls_currenttime_unix'] &&
-                $class['grpcls_currenttime_unix'] < $class['grpcls_endtime_unix']);
+            $class['grpcls_currenttime_unix'] < $class['grpcls_endtime_unix']);
     }
 
     /**
@@ -446,6 +449,22 @@ class ClassSearch extends YocoachSearch
         }
         return empty($label) ? '' : Label::getLabel($label);
     }
+
+    /**
+     * Get package Addresses
+     * 
+     * @param array $class
+     * @return array
+     */
+    public function getClassAddress(array $package): array
+    {
+        if ($package['grpcls_address_id'] == NULL && $package['	grpcls_offline'] == 0) {
+            return [];
+        }
+        $address = new UserAddresses($package['grpcls_teacher_id']);
+        return $address->getAll($this->langId, [$package['grpcls_address_id']])[0];
+    }
+
 
     /**
      * Get Search Form
@@ -557,6 +576,8 @@ class ClassSearch extends YocoachSearch
             'teacher.user_deleted' => 'teacher_deleted',
             'IFNULL(gclang.grpcls_title, grpcls.grpcls_title)' => 'grpcls_title',
             'IFNULL(gclang.grpcls_description, grpcls.grpcls_description)' => 'grpcls_description',
+            'grpcls.grpcls_address_id' => 'grpcls_address_id',
+            'grpcls.grpcls_offline' => 'grpcls_offline',
         ];
     }
 
@@ -597,5 +618,4 @@ class ClassSearch extends YocoachSearch
         }
         return $classes;
     }
-
 }

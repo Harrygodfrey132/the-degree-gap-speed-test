@@ -619,6 +619,15 @@ class GroupClass extends MyAppModel
         return $row;
     }
 
+    private function getClassAddress($class, $langId)
+    {
+        if ($class['grpcls_address_id'] == NULL && $class['grpcls_offline'] == 0) {
+            return [];
+        }
+        $address = new UserAddresses($class['grpcls_teacher_id']);
+        return $address->getAll($langId, [$class['grpcls_address_id']])[0];
+    }
+
     /**
      * Get Class to Book
      *
@@ -644,7 +653,7 @@ class GroupClass extends MyAppModel
         $srch->addCondition('mysql_func_DATE_SUB(grpcls.grpcls_start_datetime, INTERVAL ' . $timeToBook . ' MINUTE)', '>=', date('Y-m-d H:i:s'), 'AND', true);
         $srch->addMultipleFields([
             'grpcls.grpcls_id', 'grpcls.grpcls_title', 'grpcls.grpcls_teacher_id', 'grpcls.grpcls_entry_fee as ordcls_amount',
-            'grpcls.grpcls_duration', 'grpcls_total_seats', 'grpcls.grpcls_start_datetime', 'grpcls.grpcls_end_datetime', 'grpcls_booked_seats'
+            'grpcls.grpcls_duration', 'grpcls_total_seats', 'grpcls.grpcls_start_datetime', 'grpcls.grpcls_end_datetime', 'grpcls_booked_seats', 'grpcls_offline','grpcls_address_id'
         ]);
         if ($langId > 0) {
             $srch->joinTable(static::DB_TBL_LANG, 'LEFT JOIN', 'gclang.gclang_grpcls_id = grpcls.grpcls_id and gclang.gclang_lang_id = ' . $langId, 'gclang');
@@ -652,6 +661,9 @@ class GroupClass extends MyAppModel
         }
         $srch->doNotCalculateRecords();
         $class = FatApp::getDb()->fetch($srch->getResultSet(), 'grpcls_id');
+        if ($class['grpcls_offline']) {
+            $class['address'] = $this->getClassAddress($class, $langId);
+        }
         if (empty($class)) {
             $this->error = Label::getLabel('LBL_CLASS_NOT_FOUND');
             return false;
@@ -678,7 +690,8 @@ class GroupClass extends MyAppModel
         $srch->addCondition('mysql_func_DATE_SUB(grpcls.grpcls_start_datetime, INTERVAL ' . $timeToBook . ' MINUTE)', '>=', date('Y-m-d H:i:s'), 'AND', true);
         $srch->addMultipleFields([
             'grpcls.grpcls_id', 'grpcls.grpcls_title', 'grpcls.grpcls_teacher_id', 'grpcls.grpcls_entry_fee as grpcls_amount',
-            'grpcls.grpcls_duration', 'grpcls_total_seats', 'grpcls.grpcls_start_datetime', 'grpcls.grpcls_end_datetime', 'grpcls_booked_seats'
+            'grpcls.grpcls_duration', 'grpcls_total_seats', 'grpcls.grpcls_start_datetime', 'grpcls.grpcls_end_datetime', 'grpcls_booked_seats',
+            'grpcls_offline','grpcls_address_id'
         ]);
         if ($langId > 0) {
             $srch->joinTable(static::DB_TBL_LANG, 'LEFT JOIN', 'gclang.gclang_grpcls_id = grpcls.grpcls_id and gclang.gclang_lang_id = ' . $langId, 'gclang');
@@ -686,6 +699,9 @@ class GroupClass extends MyAppModel
         }
         $srch->doNotCalculateRecords();
         $package = FatApp::getDb()->fetch($srch->getResultSet(), 'grpcls_id');
+        if ($package['grpcls_offline']) {
+            $package['address'] = $this->getClassAddress($package, $langId);
+        }
         if (empty($package)) {
             $this->error = Label::getLabel('LBL_CLASS_PACKAGE_NOT_FOUND');
             return false;

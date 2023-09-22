@@ -105,6 +105,9 @@ class GroupClassSearch extends YocoachSearch
                 $this->addCondition('grpcls.grpcls_end_datetime', '<=', $post['grpcls_end_datetime']);
             }
         }
+        if (!empty($post['grpcls_offline'])) {
+            $this->addCondition('grpcls.grpcls_offline','=',AppConstant::YES);
+        }
     }
 
     /**
@@ -153,6 +156,9 @@ class GroupClassSearch extends YocoachSearch
             $row['class_offer'] = $offers[$row['grpcls_teacher_id']]['class'][$row['grpcls_duration']] ?? 0;
             $row['canBookTill'] = date('Y-m-d H:i:s', strtotime('+' . FatApp::getConfig('CONF_CLASS_BOOKING_GAP') . ' minutes', $currentTimeUnix));
             $row['canBookClass'] = $this->canBookClass($row);
+            if($row['grpcls_offline']){
+                $row['grpcls_address'] = $this->getClassAddress($row);
+            }
             $rows[$key] = $row;
         }
         return $rows;
@@ -244,6 +250,22 @@ class GroupClassSearch extends YocoachSearch
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
+
+    /**
+     * Get Class Addresses
+     * 
+     * @param array $class
+     * @return array
+     */
+    public function getClassAddress(array $class): array
+    {
+        if ($class['grpcls_address_id'] == NULL && $class['	grpcls_offline'] == 0) {
+            return [];
+        }
+        $address = new UserAddresses($class['grpcls_teacher_id']);
+        return $address->getAll($this->langId , [$class['grpcls_address_id']])[0];
+    }
+
     /**
      * Get Profile Photos
      * 
@@ -301,6 +323,7 @@ class GroupClassSearch extends YocoachSearch
         $frm->addCheckBoxes(Label::getLabel('LBL_TEACH_LANGUAGES'), 'language', TeachLanguage::getAllLangs($langId, true));
         $frm->addCheckBoxes(Label::getLabel('LBL_CLASS_TYPE'), 'classtype', GroupClass::getClassTypes());
         $frm->addCheckBoxes(Label::getLabel('LBL_DURATION'), 'duration', AppConstant::fromatClassSlots(AppConstant::getGroupClassSlots()));
+        $frm->addHiddenField(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'grpcls_offline', '0');
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
@@ -348,7 +371,9 @@ class GroupClassSearch extends YocoachSearch
             'grpcls.grpcls_status' => 'grpcls_status',
             'grpcls.grpcls_duration' => 'grpcls_duration',
             'IFNULL(gclang.grpcls_title, grpcls.grpcls_title)' => 'grpcls_title',
-            'IFNULL(gclang.grpcls_description, grpcls.grpcls_description)' => 'grpcls_description'
+            'IFNULL(gclang.grpcls_description, grpcls.grpcls_description)' => 'grpcls_description',
+            'grpcls.grpcls_address_id' => 'grpcls_address_id',
+            'grpcls.grpcls_offline' => 'grpcls_offline',
         ];
     }
 
