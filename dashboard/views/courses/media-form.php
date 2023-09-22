@@ -64,109 +64,114 @@ $fld = $frm->getField('btn_submit');
                         <div class="media-uploader">
                             <div class="media-uploader__asset">
                                 <div class="media-uploader__wrap">
-                                      <a href=" javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
-                                    <div class="media-placeholder ratio ratio--16by9">
-                                        <!-- [ UPLOADED MEDIA ========= -->
-                                        <?php if ($image) { ?>
+
+                                    <!-- [ UPLOADED MEDIA ========= -->
+                                    <?php if ($image) { ?>
+                                        <a href=" javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia('<?php echo Afile::TYPE_COURSE_IMAGE ?>');"></a>
+                                        <div class="media-placeholder ratio ratio--16by9">
                                             <div class="media-placeholder__preview">
                                                 <img src="<?php echo MyUtility::makeUrl('Image', 'show', [Afile::TYPE_COURSE_IMAGE, $courseId, 'LARGE'], CONF_WEBROOT_FRONT_URL) . '?=' . time(); ?> alt="">
-                                                
                                             </div>
+                                        </div>
                                         <?php } else { ?>
-                                            <svg class="media-placeholder__default">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
-                                            </svg>
+                                            <div class="media-placeholder ratio ratio--16by9">
+                                                <svg class=" media-placeholder__default">
+                                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#placeholder-image"></use>
+                                                </svg>
+                                            </div>
                                         <?php } ?>
                                         <!-- ] -->
                                     </div>
                                 </div>
+                                <div class="media-uploader__content">
+                                    <h6 class="margin-bottom-4"><?php echo $crsFld->getCaption(); ?>
+                                        <span class="spn_must_field">*</span>
+                                    </h6>
+                                    <p class="style-italic margin-bottom-8">
+                                        <?php
+                                        $lbl = Label::getLabel('LBL_COURSE_IMAGE_INFO');
+                                        echo str_replace(
+                                            ['{extensions}', '{dimensions}', '{filesize}'],
+                                            [implode(', ', $extensions), implode('x', $dimensions), $filesize],
+                                            $lbl
+                                        );
+                                        ?>
+                                    </p>
+                                    <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
+                                        <svg class="icon icon--back margin-right-3">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
+                                        </svg>
+                                        <?php echo Label::getLabel('LBL_UPLOAD_FILE'); ?>
+                                        <?php echo $crsFld->getHtml(); ?>
+                                    </button>
+                                </div>
                             </div>
-                            <div class="media-uploader__content">
-                                <h6 class="margin-bottom-4"><?php echo $crsFld->getCaption(); ?>
-                                    <span class="spn_must_field">*</span>
-                                </h6>
-                                <p class="style-italic margin-bottom-8">
-                                    <?php
-                                    $lbl = Label::getLabel('LBL_COURSE_IMAGE_INFO');
-                                    echo str_replace(
-                                        ['{extensions}', '{dimensions}', '{filesize}'],
-                                        [implode(', ', $extensions), implode('x', $dimensions), $filesize],
-                                        $lbl
-                                    );
-                                    ?>
-                                </p>
-                                <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
-                                    <svg class="icon icon--back margin-right-3">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#photo-icon"></use>
-                                    </svg>
-                                    <?php echo Label::getLabel('LBL_UPLOAD_FILE'); ?>
-                                    <?php echo $crsFld->getHtml(); ?>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="media-uploader">
-                            <div class="media-uploader__asset">
-                                <div class="media-uploader__wrap">
-                                    <a href="javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia();"></a>
-                                    <div class="media-placeholder ratio ratio--16by9">
+                            <div class="media-uploader">
+                                <div class="media-uploader__asset">
+                                    <div class="media-uploader__wrap">
                                         <?php if (!empty($error)) { ?>
-                                            <span class="media-placeholder__reload" style="">
-                                                <a href=" javascript:void(0)">
-                                                    <svg>
-                                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
-                                                    </svg>
-                                                    <span class="underline margin-top-2">
-                                                        <?php echo ucwords($error); ?>
-                                                    </span>
-                                                </a>
-                                            </span>
-                                        <?php } else { ?>
-                                            <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>">
-                                                <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
-                                                <!-- [ DEFAULT ICON ========= -->
-                                                <a href="javascript:void(0)" class="close mediaCloseJs" onclick="removeMedia();"></a>
+                                            <div class="media-placeholder ratio ratio--16by9">
+                                                <span class="media-placeholder__reload color-red" style="">
+                                                    <a href=" javascript:void(0)">
+                                                        <svg>
+                                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
+                                                        </svg>
+                                                        <span class="underline margin-top-2">
+                                                            <?php echo ucwords($error); ?>
+                                                        </span>
+                                                    </a>
+                                                </span>
                                             </div>
-                                            <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo (empty($videoUrl) && !$videoReady) ? 'block' : 'none'; ?>">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
-                                            </svg>
-                                            <span class="media-placeholder__reload mediaCloseJs" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
-                                                <a href=" javascript:void(0)" onclick="mediaForm();">
-                                                    <svg width="100%" height="100%">
-                                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
-                                                    </svg>
-                                                    <span class="underline margin-top-2">
-                                                        <?php echo Label::getLabel('LBL_CLICK_TO_RELOAD'); ?>
-                                                    </span>
-                                                </a>
-                                            </span>
+                                        <?php } else { ?>
+                                            <a href="javascript:void(0)" class="close mediaCloseJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>" onclick="removeMedia();"></a>
+                                            <div class="media-placeholder ratio ratio--16by9">
+                                                <div class="media-placeholder__preview videoPreviewJs" style="display:<?php echo (!empty($videoUrl) && $videoReady) ? 'block' : 'none'; ?>">
+                                                    <iframe src="<?php echo $videoUrl; ?>" style="border:0;width:100%;height:100%" allow="encrypted-media" allowfullscreen></iframe>
+                                                    <!-- [ DEFAULT ICON ========= -->
+                                                </div>
+                                                <svg class="media-placeholder__default videoDefaultJs" style="display:<?php echo (empty($videoUrl) && !$videoReady) ? 'block' : 'none'; ?>">
+                                                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#placeholder-video"></use>
+                                                </svg>
+                                                <span class="media-placeholder__reload mediaCloseJs" style="display:<?php echo (!empty($videoUrl) && !$videoReady) ? 'flex' : 'none'; ?>">
+                                                    <a href=" javascript:void(0)" onclick="mediaForm();">
+                                                        <svg width="100%" height="100%">
+                                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#reload-icon"></use>
+                                                        </svg>
+                                                        <span class="underline margin-top-2">
+                                                            <?php echo Label::getLabel('LBL_CLICK_TO_RELOAD'); ?>
+                                                        </span>
+                                                    </a>
+                                                </span>
+                                            </div>
                                         <?php } ?>
                                         <!-- ] -->
+
                                     </div>
                                 </div>
-                            </div>
-                            <div class="media-uploader__content">
-                                <h6 class="margin-bottom-4">
-                                    <?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?>
-                                    <span class="spn_must_field">*</span>
-                                </h6>
-                                <p class="style-italic margin-bottom-8">
-                                    <?php
-                                    $lblVideo = Label::getLabel('LBL_COURSE_PREVIEW_VIDEO_INFO');
-                                    echo str_replace(
-                                        ['{extensionsVideo}', '{filesizeVideo}'],
-                                        [implode(', ', $videoExtensions), $vdoFilesize],
-                                        $lblVideo
-                                    );
-                                    ?>
+                                <div class="media-uploader__content">
+                                    <h6 class="margin-bottom-4">
+                                        <?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?>
+                                        <span class="spn_must_field">*</span>
+                                    </h6>
+                                    <p class="style-italic margin-bottom-8">
+                                        <?php
+                                        $lblVideo = Label::getLabel('LBL_COURSE_PREVIEW_VIDEO_INFO');
+                                        echo str_replace(
+                                            ['{extensionsVideo}', '{filesizeVideo}'],
+                                            [implode(', ', $videoExtensions), $vdoFilesize],
+                                            $lblVideo
+                                        );
+                                        ?>
 
-                                </p>
-                                <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
-                                    <svg class="icon icon--back margin-right-3">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#video-camera"></use>
-                                    </svg>
-                                    <?php echo Label::getLabel('LBL_UPLOAD_VIDEO'); ?>
-                                    <?php echo $frm->getFieldHtml('course_preview_video'); ?>
-                                </button>
+                                    </p>
+                                    <button type="button" class="btn btn--primary-bordered btn--fileupload cursor-pointer">
+                                        <svg class="icon icon--back margin-right-3">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD; ?>images/sprite.svg#video-camera"></use>
+                                        </svg>
+                                        <?php echo Label::getLabel('LBL_UPLOAD_VIDEO'); ?>
+                                        <?php echo $frm->getFieldHtml('course_preview_video'); ?>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -174,10 +179,9 @@ $fld = $frm->getField('btn_submit');
             </div>
         </div>
     </div>
-</div>
-<?php echo $frm->getFieldHtml('course_id'); ?>
-</form>
-<?php echo $frm->getExternalJS(); ?>
-<script>
-    errorMsg = "<?php echo Label::getLabel('LBL_PLEASE_UPLOAD_BOTH_FILES.') ?>";
-</script>
+    <?php echo $frm->getFieldHtml('course_id'); ?>
+    </form>
+    <?php echo $frm->getExternalJS(); ?>
+    <script>
+        errorMsg = "<?php echo Label::getLabel('LBL_PLEASE_UPLOAD_BOTH_FILES.') ?>";
+    </script>
