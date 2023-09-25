@@ -108,11 +108,11 @@ $isCourseEnabled = Course::isEnabled();
                         </div>
                     </div>
                 </div>
-                <div class="geo-location_body">
+                <div class="geo-location_body" style="display:none;">
                     <div class="geo-location-top">
                         <label for="location_fld" class="visually-hidden">
                             <?php echo Label::getLabel('LBL_BANNER_NAME'); ?></label>
-                        <input class="geo-location_input pac-target-input gloc_autocomplete" id="location_fld" size="50" placeholder="Address" type="search" name="address" value="Los Angeles">
+                        <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address']?>">
                         <div class="or">
                             <span>
                                 <?php echo Label::getLabel('LBL_OR'); ?></label>
@@ -131,7 +131,7 @@ $isCourseEnabled = Course::isEnabled();
                         <label class="radius" for="radius">
                             <?php echo Label::getLabel('LBL_Radius') ?>:
                         </label>
-                        <input class="geo-location_input pac-target-input gloc_autocomplete" id="radius"  onkeyup="searchRadius()" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address"  type="search" name="address">
+                        <input class="geo-location_input pac-target-input gloc_autocomplete" id="radius" onkeyup="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="search" name="user_radius" value="<?php echo $post['user_radius']?>">
                     </div>
                 </div>
             </div>
@@ -379,17 +379,6 @@ $isCourseEnabled = Course::isEnabled();
     </div>
 <?php } ?>
 <script>
-    function getLocation() {
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(showPosition);
-    } else {
-        x.innerHTML = "Geolocation is not supported by this browser.";
-    }
-    }
-
-
-    function showPosition(position) {
-       alert(position.coords.latitude +
-            "<br>Longitude: " + position.coords.longitude);
-    }
+     autoCompleteGoogle();
+     toggleAdressSrch(<?php echo $post['user_offline_sessions']?>);
 </script>

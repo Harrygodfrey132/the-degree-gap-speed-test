@@ -99,7 +99,6 @@
                             <li class="menu__item profile--progress--menu">
                                 <a href="javascript:void(0);" class="address-form-js" onClick="addresses();">
                                     <?php echo Label::getLabel('LBL_ADDRESSES'); ?>
-                                    <span class="menu__icon"></span>
                                 </a>
                             </li>
                         <?php } ?>

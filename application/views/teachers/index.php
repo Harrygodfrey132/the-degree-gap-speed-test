@@ -610,6 +610,7 @@ $jslabels = json_encode([
         <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
         <input type="hidden" name="user_radius" value="<?php echo $radius->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />
+        <input type="hidden" name="formatted_address" value="" />
         <input type="hidden" name="sorting" value="<?php echo $sorting->value; ?>" />
         <input type="hidden" name="pageno" value="<?php echo $pageno->value; ?>" />
         </form>
@@ -618,3 +619,4 @@ $jslabels = json_encode([
         <div class="page-listing" id="listing"></div>
     </div>
 </section>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDObia-s_Klv6C0n1VzecXZ2k4jxfZsD7w&libraries=places&v=weekly" defer></script>

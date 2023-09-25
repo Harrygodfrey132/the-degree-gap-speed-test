@@ -83,9 +83,71 @@ $(document).ready(function () {
     };
 
     searchOfflineClasses = function (offline) {
+        if(!offline){
+            document.frmSearch.user_lat.value = 0;
+            document.frmSearch.user_lng.value = 0;
+            document.frmSearch.formatted_address.value = '';
+        }
         document.frmSearch.grpcls_offline.value = offline ? 1 : 0;
         search(document.frmSearch);
     };
+
+    toggleAdressSrch = function (offline) {
+        if (offline) {
+            $('.geo-location_body').show();
+        } else {
+            $('.geo-location_body').hide();
+        }
+    }
+
+    searchRadius = function (val) {
+        document.frmSearch.user_radius.value = val;
+        search(document.frmSearch);
+    };
+    autoCompleteGoogle = function () {
+        const input = document.getElementById("google-autocomplete");
+        const options = {
+            fields: ["formatted_address", "geometry", "name", "place_id", "address_components"],
+            strictBounds: false,
+        };
+        const autocomplete = new google.maps.places.Autocomplete(input, options);
+        autocomplete.setTypes(['establishment']);
+        autocomplete.addListener("place_changed", () => {
+            const place = autocomplete.getPlace();
+            setLatLng(place);
+        });
+    }
+
+    setLatLng = function (place) {
+        document.frmSearch.user_lat.value = place.geometry.location.lat();
+        document.frmSearch.user_lng.value = place.geometry.location.lng();
+        document.frmSearch.formatted_address.value = place.formatted_address;
+        search(document.frmSearch);
+        document.getElementById("google-autocomplete").value = place.formatted_address;
+    }
+
+    getLocation = function () {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(geocodePosition);
+        } else {
+            alert('location not detected');
+        }
+    }
+
+    geocodePosition = function (pos) {
+        console.log(pos);
+        var latlng = new google.maps.LatLng(pos.coords.latitude, pos.coords.longitude);
+        geocoder = new google.maps.Geocoder();
+        geocoder.geocode({
+            latLng: latlng
+        }, function (responses) {
+            if (responses && responses.length > 0) {
+                setLatLng(responses[0]);
+            } else {
+                console.log('Cannot determine address at this location.');
+            }
+        });
+    }
 
     clearClasstype = function () {
         $('.classtype-placeholder-js').html(LABELS.allClassTypes);
@@ -227,6 +289,7 @@ $(document).ready(function () {
     toggleShare = function (element) {
         $(element).parent('.toggle-dropdown').toggleClass("is-active");
     };
+
 
     /* Search Fileter Sticky */
     shrinkFilters = function () {

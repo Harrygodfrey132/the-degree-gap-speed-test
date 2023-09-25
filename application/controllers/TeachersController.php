@@ -73,6 +73,13 @@ class TeachersController extends MyAppController
         if (!$post = $frm->getFormDataFromArray($posts)) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+        if ($post['user_offline_sessions'] && $post['user_lat'] == 0) {
+            $userAddress = UserAddresses::getDefault($userId, $langId);
+            if ($userAddress && $userAddress['usradd_latitude']) {
+                $post['user_lat'] = $userAddress['usradd_latitude'];
+                $post['user_lng']  = $userAddress['usradd_longitude'];
+            }
+        }
         $srch = new TeacherSearch($langId, $userId, $userType);
         $srch->addSearchListingFields();
         $srch->applyPrimaryConditions();
@@ -549,5 +556,4 @@ class TeachersController extends MyAppController
         $endFld->requirements()->setCompareWith('start', 'gt', Label::getLabel('LBL_START_TIME'));
         return $frm;
     }
-
 }

@@ -51,6 +51,32 @@
                 </div>
             </div>
         </div>
+        <div class="geo-location_body" style="display:none;">
+            <div class="geo-location-top">
+                <label for="location_fld" class="visually-hidden">
+                    <?php echo Label::getLabel('LBL_BANNER_NAME'); ?></label>
+                <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
+                <div class="or">
+                    <span>
+                        <?php echo Label::getLabel('LBL_OR'); ?></label>
+                    </span>
+                </div>
+                <button class="btn btn-brand btn-block btn-detect" type="button" onclick="getLocation();">
+                    <svg class="svg" width="18" height="18">
+                        <use xlink:href="/images/retina/sprite-header.svg#gps">
+                        </use>
+                    </svg>
+                    <span class="txt">
+                        <?php echo Label::getLabel('LBL_DETECT_MY_LOCATION'); ?></label> </span>
+                </button>
+            </div>
+            <div class="div">
+                <label class="radius" for="radius">
+                    <?php echo Label::getLabel('LBL_Radius') ?>:
+                </label>
+                <input class="geo-location_input pac-target-input gloc_autocomplete" id="radius" onkeyup="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="search" name="user_radius" value="<?php echo $post['user_radius'] ?>">
+            </div>
+        </div>
     </div>
     <?php if (count($classes)) { ?>
         <div class="page-listing__body">
@@ -91,3 +117,7 @@
             </div>
         </div>
     <?php } ?>
+    <script>
+        autoCompleteGoogle();
+        toggleAdressSrch(<?php echo $post['grpcls_offline'] ?>);
+    </script>

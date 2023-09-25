@@ -6,6 +6,9 @@ $classtype = $srchFrm->getField('classtype');
 $duration = $srchFrm->getField('duration');
 $pageno = $srchFrm->getField('pageno');
 $grpclsOffline = $srchFrm->getField('grpcls_offline');
+$lat = $srchFrm->getField('user_lat');
+$lng = $srchFrm->getField('user_lng');
+$radius = $srchFrm->getField('user_radius');
 $jslabels = json_encode([
     'allLanguages' => Label::getLabel('LBL_ALL_TEACH_LANGUAGES'),
     'allClassTypes' => Label::getLabel('LBL_All_CLASS_TYPES'),
@@ -206,6 +209,10 @@ $jslabels = json_encode([
         </div>
         <input type="text" name="pageno" value="<?php echo $pageno->value; ?>" style="display: none;" />
         <input type="hidden" name="grpcls_offline" value="<?php echo $grpclsOffline->value; ?>" />
+        <input type="hidden" name="user_lat" value="<?php echo $lat->value; ?>" />
+        <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
+        <input type="hidden" name="user_radius" value="<?php echo $radius->value; ?>" />
+        <input type="hidden" name="formatted_address" value="" />
         </form>
     </div>
     <div class="container container--narrow">
@@ -213,6 +220,7 @@ $jslabels = json_encode([
     </div>
 </section>
 <!-- ] -->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDObia-s_Klv6C0n1VzecXZ2k4jxfZsD7w&libraries=places&v=weekly" defer></script>
 <script>
     if (window.history.replaceState) {
         window.history.replaceState(null, null, window.location.href);
