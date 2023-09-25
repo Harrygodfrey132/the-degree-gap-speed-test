@@ -23,7 +23,6 @@ $(function () {
     getVideo = function (lectureId) {
         var progressId = $('#progressId').val();
         fcom.updateWithAjax(fcom.makeUrl('Tutorials', 'getVideo', [lectureId, progressId]), '', function (res) {
-            $('iframe[data-id="vdocipher"]').attr('src', '');
             $('.directions-next.getNextJs').hide();
             $('.directions-prev.getPrevJs').hide();
             $('.videoContentJs div.course-video, .videoContentJs div.course-video-error').hide();
