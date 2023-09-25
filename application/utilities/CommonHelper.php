@@ -434,4 +434,9 @@ class CommonHelper
             return (count($time) > 0 && array_sum($time) > 0) ? implode(':', $time) : '';
         }
     }
+    
+    public static function removeSpecialChars($string)
+    {
+        return preg_replace('/[^A-Za-z0-9\-]/', '', $string);
+    }
 }
