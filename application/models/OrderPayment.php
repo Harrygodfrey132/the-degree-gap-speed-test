@@ -312,7 +312,7 @@ class OrderPayment extends FatModel
             'teacher.user_last_name as teacher_last_name',
             'teacher.user_email as teacher_email',
             'ordles_duration', 'ordles_lesson_starttime',
-            'ordles_lesson_endtime'
+            'ordles_lesson_endtime', 'teacher.user_timezone as teacher_timezone'
         ]);
         $subOrderObj->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = ' . $this->order['order_user_id'], 'learner');
         $subOrderObj->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = ordles_teacher_id', 'teacher');
@@ -354,6 +354,13 @@ class OrderPayment extends FatModel
         $mail = new FatMailer($subOrder['learner_lang_id'], 'learner_lesson_book_email');
         $mail->setVariables($vars);
         $mail->sendMail([$subOrder['learner_email']]);
+
+        $lesson = new Lesson($subOrder['ordles_id'], User::LEARNER, $subOrder['learner_lang_id']);
+        foreach ($subOrders as $key=>$subOrder) {
+            $subOrders[$key]['tlang_name'] = $tlangName;
+        }
+        $lesson->sendScheduledMail($subOrders);
+
         $this->addLessonEvent($subOrders, $tlangName);
         $this->checkMeetingLicense($subOrders);
         return true;
