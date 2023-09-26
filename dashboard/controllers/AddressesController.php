@@ -16,7 +16,11 @@ class AddressesController extends DashboardController
      */
     public function __construct(string $action)
     {
+        if(!CommonHelper::checkOfflineSessionsEnabled()){
+            FatUtility::dieJsonError(Label::getLabel('MSG_MAINTENANCE_MODE_TEXT'));
+        }
         parent::__construct($action);
+
     }
 
 

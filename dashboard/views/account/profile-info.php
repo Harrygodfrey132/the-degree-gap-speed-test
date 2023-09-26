@@ -96,11 +96,13 @@
                                     <span class="menu__icon"></span>
                                 </a>
                             </li>
-                            <li class="menu__item profile--progress--menu">
-                                <a href="javascript:void(0);" class="address-form-js" onClick="addresses();">
-                                    <?php echo Label::getLabel('LBL_ADDRESSES'); ?>
-                                </a>
-                            </li>
+                            <?php if (CommonHelper::checkOfflineSessionsEnabled()) { ?>
+                                <li class="menu__item profile--progress--menu">
+                                    <a href="javascript:void(0);" class="address-form-js" onClick="addresses();">
+                                        <?php echo Label::getLabel('LBL_ADDRESSES'); ?>
+                                    </a>
+                                </li>
+                            <?php } ?>
                         <?php } ?>
                         <?php if (count($payoutMethods)) { ?>
                             <?php $paymentFormAction = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : 'paypalEmailAddressForm();'; ?>

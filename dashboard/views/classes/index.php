@@ -18,6 +18,7 @@ $startdateFld->addFieldtagAttribute('placeholder', Label::getLabel('LBL_START_DA
 $enddateFld = $frm->getField('grpcls_end_datetime');
 $enddateFld->addFieldtagAttribute('id', 'end_datetime');
 $enddateFld->addFieldtagAttribute('placeholder', Label::getLabel('LBL_END_TIME'));
+$offlineClsFld = $frm->getField('grpcls_offline');
 $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
 ?>
 <!-- [ PAGE ========= -->
@@ -172,6 +173,23 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                             <div class="field-wraper">
                                 <div class="field_cover">
                                     <?php echo $langFld->getHtml(); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-4">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo $offlineClsFld->getCaption(); ?>
+                                    <?php if ($offlineClsFld->requirement->isRequired()) { ?>
+                                        <span class="spn_must_field">*</span>
+                                    <?php } ?>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $offlineClsFld->getHtml(); ?>
                                 </div>
                             </div>
                         </div>

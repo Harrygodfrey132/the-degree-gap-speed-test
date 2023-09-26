@@ -72,7 +72,7 @@ class StatesController extends AdminBaseController
      * 
      * @param int $stateId
      */
-    public function form(int $stateId=0)
+    public function form(int $stateId = 0)
     {
         $this->objPrivilege->canEditStates();
         $data = State::getAttributesById($stateId);
@@ -96,19 +96,14 @@ class StatesController extends AdminBaseController
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $stateId = FatUtility::int($post['state_id']);
-
         $data = State::getAttributesById($stateId);
-        if (empty($data)) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
         $state = new state($stateId);
         $state->assignValues($post);
-
         if (!$state->save()) {
             FatUtility::dieJsonError($state->getError());
         }
         $data = [
-            'stateId' => $stateId,
+            'stateId' => $state->getMainTableRecordId(),
             'msg' => Label::getLabel('LBL_UPDATED_SUCCESSFULLY')
         ];
         FatUtility::dieJsonSuccess($data);
@@ -184,7 +179,7 @@ class StatesController extends AdminBaseController
     {
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword');
-        $frm->addSelectBox(Label::getLabel('LBL_Country'), 'state_country_id', Country::getOptions(), '', [], '');
+        $frm->addSelectBox(Label::getLabel('LBL_Country'), 'state_country_id', Country::getOptions(), '', [], Label::getLabel('LBL_SELECT'));
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear_Search'));
         $fld_submit->attachField($fld_cancel);

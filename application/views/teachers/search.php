@@ -26,18 +26,20 @@ $isCourseEnabled = Course::isEnabled();
                             </span>
                         </label>
                     </div>
-                    <div class="switch-options__item">
-                        <label class="switch-action is-hover">
-                            <span class="switch switch--small">
-                                <input class="switch__label" type="checkbox" onclick="searchOfflineSessions(this.checked);" <?php echo empty($post['user_offline_sessions'] ?? '') ? '' : 'checked'; ?> />
-                                <i class="switch__handle bg-green"></i>
-                            </span>
-                            <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
-                            <span class="tooltip tooltip--top bg-black">
-                                <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
-                            </span>
-                        </label>
-                    </div>
+                    <?php if (CommonHelper::checkOfflineSessionsEnabled()) { ?>
+                        <div class="switch-options__item">
+                            <label class="switch-action is-hover">
+                                <span class="switch switch--small">
+                                    <input class="switch__label" type="checkbox" onclick="searchOfflineSessions(this.checked);" <?php echo empty($post['user_offline_sessions'] ?? '') ? '' : 'checked'; ?> />
+                                    <i class="switch__handle bg-green"></i>
+                                </span>
+                                <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
+                                <span class="tooltip tooltip--top bg-black">
+                                    <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
+                                </span>
+                            </label>
+                        </div>
+                    <?php } ?>
                     <div class="switch-options__item">
                         <label class="switch-action is-hover">
                             <span class="switch switch--small">
@@ -112,7 +114,7 @@ $isCourseEnabled = Course::isEnabled();
                     <div class="geo-location-top">
                         <label for="location_fld" class="visually-hidden">
                             <?php echo Label::getLabel('LBL_BANNER_NAME'); ?></label>
-                        <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address']?>">
+                        <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
                         <div class="or">
                             <span>
                                 <?php echo Label::getLabel('LBL_OR'); ?></label>
@@ -131,7 +133,7 @@ $isCourseEnabled = Course::isEnabled();
                         <label class="radius" for="radius">
                             <?php echo Label::getLabel('LBL_Radius') ?>:
                         </label>
-                        <input class="geo-location_input pac-target-input gloc_autocomplete" id="radius" onkeyup="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="search" name="user_radius" value="<?php echo $post['user_radius']?>">
+                        <input class="geo-location_input pac-target-input gloc_autocomplete" id="radius" onkeyup="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="search" name="user_radius" value="<?php echo $post['user_radius'] ?>">
                     </div>
                 </div>
             </div>
@@ -379,6 +381,6 @@ $isCourseEnabled = Course::isEnabled();
     </div>
 <?php } ?>
 <script>
-     autoCompleteGoogle();
-     toggleAdressSrch(<?php echo $post['user_offline_sessions']?>);
+    autoCompleteGoogle();
+    toggleAdressSrch(<?php echo $post['user_offline_sessions'] ?>);
 </script>

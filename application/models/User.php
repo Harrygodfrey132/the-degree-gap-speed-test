@@ -637,7 +637,7 @@ class User extends MyAppModel
         $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'us.user_id = teacher.user_id', 'us');
         $srch->addMultipleFields([
             'teacher.user_id', 'teacher.user_first_name', 'teacher.user_country_id',
-            'teacher.user_last_name', 'us.user_trial_enabled', 'us.user_book_before'
+            'teacher.user_last_name', 'us.user_trial_enabled', 'us.user_book_before','us.user_offline_sessions'
         ]);
         $srch->addCondition('teacher.user_id', '=', $this->getMainTableRecordId());
         $srch->applyPrimaryConditions();

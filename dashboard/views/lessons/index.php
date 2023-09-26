@@ -15,6 +15,7 @@ $startdateFld->addFieldtagAttribute('placeholder', Label::getLabel('LBL_START_DA
 $enddateFld = $frm->getField('ordles_lesson_endtime');
 $enddateFld->addFieldtagAttribute('id', 'ordles_lesson_endtime');
 $enddateFld->addFieldtagAttribute('placeholder', Label::getLabel('LBL_END_TIME'));
+$offlineLesFld = $frm->getField('ordles_offline');
 $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
 ?>
 <!-- [ PAGE ========= -->
@@ -28,7 +29,9 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
             <div class="col-sm-auto">
                 <div class="buttons-group d-flex align-items-center">
                     <a href="javascript:void(0)" class="btn btn--secondary slide-toggle-js  d-flex d-sm-none">
-                        <svg class="icon icon--search icon--small margin-right-2"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use></svg>
+                        <svg class="icon icon--search icon--small margin-right-2">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                        </svg>
                         <?php echo Label::getLabel('LBL_SEARCH'); ?>
                     </a>
                 </div>
@@ -42,7 +45,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
         <!-- [ FILTERS ========= -->
         <div class="page-filter">
             <?php echo $frm->getFormTag(); ?>
-            <div class="switch-controls">
+            <div class="switch-controls test">
                 <div class="switch-controls__colum-left">
                     <div class="switch-ui">
                         <ul>
@@ -64,7 +67,9 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                                 <label class="switch-ui__item">
                                     <input type="radio" class="switch-ui__input" onchange="search(this.form);" name="<?php echo $viewFld->getName(); ?>" value="<?php echo AppConstant::VIEW_LISTING; ?>" <?php echo ($viewFld->value == AppConstant::VIEW_LISTING) ? 'checked' : ''; ?> />
                                     <span class="switch-ui__label">
-                                        <svg class="icon icon--view icon--small margin-right-2"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#lesson-view'; ?>"></use></svg>
+                                        <svg class="icon icon--view icon--small margin-right-2">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#lesson-view'; ?>"></use>
+                                        </svg>
                                         <?php echo $viewFld->options[AppConstant::VIEW_LISTING]; ?>
                                     </span>
                                 </label>
@@ -73,7 +78,9 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                                 <label class="switch-ui__item">
                                     <input type="radio" class="switch-ui__input" onchange="search(this.form);" name="<?php echo $viewFld->getName(); ?>" value="<?php echo AppConstant::VIEW_CALENDAR; ?>" <?php echo ($viewFld->value == AppConstant::VIEW_CALENDAR) ? 'checked' : ''; ?> />
                                     <span class="switch-ui__label">
-                                        <svg class="icon icon--calendar margin-right-1"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#calendar'; ?>"></use></svg>
+                                        <svg class="icon icon--calendar margin-right-1">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#calendar'; ?>"></use>
+                                        </svg>
                                         <?php echo $viewFld->options[AppConstant::VIEW_CALENDAR]; ?>
                                     </span>
                                 </label>
@@ -118,7 +125,24 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-4">
+                    <div class="col-lg-2 col-sm-3">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo $offlineLesFld->getCaption(); ?>
+                                    <?php if ($offlineLesFld->requirement->isRequired()) { ?>
+                                        <span class="spn_must_field">*</span>
+                                    <?php } ?>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $offlineLesFld->getHtml(); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-3">
                         <div class="field-set">
                             <div class="caption-wraper">
                                 <label class="field_label">
@@ -135,7 +159,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-4">
+                    <div class="col-lg-2 col-sm-3">
                         <div class="field-set">
                             <div class="caption-wraper">
                                 <label class="field_label">
@@ -179,7 +203,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
     <script>
         const VIEW_CALENDAR = <?php echo AppConstant::VIEW_CALENDAR ?>;
         const VIEW_LISTING = <?php echo AppConstant::VIEW_LISTING ?>;
-        $(document).ready(function () {
+        $(document).ready(function() {
             search(document.frmLessonSearch);
             upcoming();
         });

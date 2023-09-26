@@ -36,20 +36,22 @@
     </div>
     <div class="col-lg-auto">
         <div class="d-sm-flex align-items-center justify-content-between">
-            <div class="switch-options">
-                <div class="switch-options__item">
-                    <label class="switch-action is-hover">
-                        <span class="switch switch--small">
-                            <input class="switch__label" type="checkbox" onclick="searchOfflineClasses(this.checked);" <?php echo empty($post['grpcls_offline'] ?? '') ? '' : 'checked'; ?> />
-                            <i class="switch__handle bg-green"></i>
-                        </span>
-                        <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
-                        <span class="tooltip tooltip--top bg-black">
-                            <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
-                        </span>
-                    </label>
+            <?php if (CommonHelper::checkOfflineSessionsEnabled()) { ?>
+                <div class="switch-options">
+                    <div class="switch-options__item">
+                        <label class="switch-action is-hover">
+                            <span class="switch switch--small">
+                                <input class="switch__label" type="checkbox" onclick="searchOfflineClasses(this.checked);" <?php echo empty($post['grpcls_offline'] ?? '') ? '' : 'checked'; ?> />
+                                <i class="switch__handle bg-green"></i>
+                            </span>
+                            <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
+                            <span class="tooltip tooltip--top bg-black">
+                                <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
+                            </span>
+                        </label>
+                    </div>
                 </div>
-            </div>
+            <?php } ?>
         </div>
         <div class="geo-location_body" style="display:none;">
             <div class="geo-location-top">

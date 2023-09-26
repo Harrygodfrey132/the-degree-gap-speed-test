@@ -11,7 +11,7 @@ $accountNumber = $frm->getField('ub_account_number');
 $ifscCodeField = $frm->getField('ub_ifsc_swift_code');
 $ubBankAddress = $frm->getField('ub_bank_address');
 $btnBack = $frm->getField('btn_back');
-$btnBack->addFieldTagAttribute('onclick', '$(".teacher-preferences-js").trigger("click");');
+$btnBack->addFieldTagAttribute('onclick', '$(".address-form-js").trigger("click");');
 ?>
 <div class="content-panel__head">
     <div class="d-flex align-items-center justify-content-between">

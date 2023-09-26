@@ -231,10 +231,6 @@ $submitBtn = $frm->getField('btn_submit');
             setMarker(latlng, name, address, map);
             const autocomplete = new google.maps.places.Autocomplete(input, options);
             autocomplete.setTypes(['establishment']);
-            // Bind the map's bounds (viewport) property to the autocomplete object,
-            // so that the autocomplete requests use the current map bounds for the
-            // bounds option in the request.
-            //autocomplete.bindTo("bounds", map);
             autocomplete.addListener("place_changed", () => {
                 const place = autocomplete.getPlace();
                 setMarker(place.geometry.location, place.name, place.formatted_address, map);

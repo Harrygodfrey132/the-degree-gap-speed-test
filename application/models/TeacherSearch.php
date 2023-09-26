@@ -637,7 +637,9 @@ class TeacherSearch extends YocoachSearch
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $frm->addHiddenField(Label::getLabel('LBL_LANG_SLUG'), 'langslug', '');
         $frm->addHiddenField(Label::getLabel('LBL_ONLINE'), 'user_lastseen', '0');
-        $frm->addHiddenField(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'user_offline_sessions', '0');
+        if (CommonHelper::checkOfflineSessionsEnabled()) {
+            $frm->addHiddenField(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'user_offline_sessions', '0');
+        }
         $frm->addHiddenField(Label::getLabel('LBL_FEATURED'), 'user_featured', '0');
         $frm->addHiddenField(Label::getLabel('LBL_LANG_SLUG'), 'user_lat', '0');
         $frm->addHiddenField(Label::getLabel('LBL_ONLINE'), 'user_lng', '0');
