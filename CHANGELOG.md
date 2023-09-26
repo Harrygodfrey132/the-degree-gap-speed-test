@@ -1,3 +1,29 @@
+## TV-4.7.3.20230926
+
+Fixes:
+
+    bug-076098 - The teacher should receive a system notification if the student is scheduling the lesson at the time of chekout
+    bug-075585 - The teacher is able to submit the course for approval after deleting the course preview video
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+    bug-076113 - Remove the view details anchor tag from the code level
+    bug-076114 - The notification and message icon and count design stand incorrect in the header
+    bug-075576 - Some of the buttons are not fully visible in the course video preview
+    bug-075587 - Improve the UI of uploaded video in the lecture setup
+    bug-076068 - The info message position changes after the validation message
+    bug-075984 - Special characters are not rendering properly in meta listing headings
+    bug-075522 - applied 100mb condition for videos only
+    bug-075488 - Courses on Teacher Details Page Generate Invalid URL in case of Special Characters
+    bug-075467 - Terms and condition link is not updating
+    bug-075894 - Warnings are coming when joining a session using the Jitsi meeting tool
+    bug-075907 - Showing errors in headers and footers on 404 pages
+    bug-075737 - Sometimes lecture video is not showing on the course preview and completion pages
+    bug-075593 - removed course preview video
+
+Enhancements:
+
+    task-113103 updated policies for FB app updates
+    task-99646 Mobile API zoom showing web login when joining meeting
+
 ## TV-4.7.2.20230915
 
 Fixes:

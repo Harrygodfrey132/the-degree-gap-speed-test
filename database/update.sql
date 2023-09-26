@@ -47,3 +47,5 @@ UPDATE `tbl_email_templates` SET `etpl_body` = '<table width=\"600\" cellspacing
 UPDATE `tbl_language_labels` SET `label_caption` = 'Lesson Scheduled' WHERE `label_key` = 'NOTIFI_TITLE_TYPE_LESSON_SCHEDULED';
 
 UPDATE `tbl_language_labels` SET `label_caption` = '{learner_name} has scheduled {lesson_count} lesson(s).' WHERE  `label_key` = 'NOTIFI_DESC_TYPE_LESSON_SCHEDULED';
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.3.20230926' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
