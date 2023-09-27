@@ -239,3 +239,52 @@ ALTER TABLE `tbl_users` ADD `user_offline_sessions` TINYINT(4) NOT NULL DEFAULT 
 ALTER TABLE `tbl_order_lessons` ADD `ordles_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordles_type`;
 ALTER TABLE `tbl_group_classes` ADD `grpcls_address_id` INT(11) NULL DEFAULT NULL AFTER `grpcls_added_on`;
 ALTER TABLE `tbl_group_classes` ADD `grpcls_offline` TINYINT(4) NULL DEFAULT '0' AFTER `grpcls_address_id`;
+
+CREATE TABLE `tbl_user_addresses` (
+  `usradd_id` int NOT NULL,
+  `usradd_user_id` int NOT NULL,
+  `usradd_phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_city` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_state_id` int NOT NULL,
+  `usradd_country_id` int NOT NULL,
+  `usradd_zipcode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_place_id` int NOT NULL,
+  `usradd_place_name` int NOT NULL,
+  `usradd_latitude` decimal(12,8) DEFAULT NULL,
+  `usradd_longitude` decimal(12,8) DEFAULT NULL,
+  `usradd_default` tinyint DEFAULT '0',
+  `usradd_created` datetime DEFAULT NULL,
+  `usradd_updated` datetime DEFAULT NULL,
+  `usradd_type` tinyint NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `tbl_user_addresses`
+  ADD PRIMARY KEY (`usradd_id`);
+ALTER TABLE `tbl_user_addresses`
+  MODIFY `usradd_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+
+  CREATE TABLE `tbl_states` (
+  `state_id` int NOT NULL,
+  `state_country_id` int NOT NULL,
+  `state_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `state_code` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `state_status` int NOT NULL,
+  `state_created` datetime NOT NULL,
+  `state_updated` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `tbl_states`
+  ADD PRIMARY KEY (`state_id`);
+ALTER TABLE `tbl_states`
+  MODIFY `state_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+COMMIT;
+
+CREATE TABLE `tbl_states_lang` (
+  `stlang_state_id` int NOT NULL,
+  `stlang_lang_id` int NOT NULL,
+  `state_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+ALTER TABLE `tbl_states_lang`
+  ADD PRIMARY KEY (`stlang_state_id`,`stlang_lang_id`);
+COMMIT;
