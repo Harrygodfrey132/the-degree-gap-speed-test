@@ -331,6 +331,7 @@ $(function() {
         var data = new FormData($("#" + frm)[0]);
         fcom.ajaxMultipart(fcom.makeUrl('Lectures', 'setupMedia'), data, function(res) {
             lectureResourceForm(res.lectureId);
+            getCourseEligibility();
         }, { fOutMode: 'json' });
     };
     removeLectureVideo = function(id) {
