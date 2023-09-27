@@ -179,7 +179,7 @@ $submitBtn = $frm->getField('btn_submit');
                     <div class="field-set">
                         <div class="field-wraper">
                             <div class="field_cover">
-                                <input id="google-autocomplete" type="text"  value=""  placeholder="Enter a location" autocomplete="off">
+                                <input id="google-autocomplete" type="text" value="" placeholder="Enter a location" autocomplete="off">
                             </div>
                         </div>
                     </div>
@@ -195,7 +195,6 @@ $submitBtn = $frm->getField('btn_submit');
         var address = '<?php echo $usrAddresses->value; ?>';
         var marker = null;
         var infowindow = null;
-        
 
         function initMap() {
             var latlng = new google.maps.LatLng(lat, lng);
@@ -228,12 +227,12 @@ $submitBtn = $frm->getField('btn_submit');
                 ariaLabel: name,
             });
 
-            setMarker(latlng, name, address, map);
+            setMarker(latlng);
             const autocomplete = new google.maps.places.Autocomplete(input, options);
             autocomplete.setTypes(['establishment']);
             autocomplete.addListener("place_changed", () => {
                 const place = autocomplete.getPlace();
-                setMarker(place.geometry.location, place.name, place.formatted_address, map);
+                setMarker(place.geometry.location);
                 if (place.geometry.viewport) {
                     map.fitBounds(place.geometry.viewport);
                 } else {
@@ -249,8 +248,6 @@ $submitBtn = $frm->getField('btn_submit');
             var buildingNo = place.address_components[0].long_name;
             var street = place.address_components[1].long_name + ',' + place.address_components[2].long_name;
             var pin = place.address_components[place.address_components.length - 1].long_name;
-            var country = place.address_components[place.address_components.length - 2].long_name;
-            var state = place.address_components[place.address_components.length - 3].long_name;
             var city = place.address_components[place.address_components.length - 4].long_name;
 
             document.frmAddressInfo.usradd_place_id.value = place.place_id;
@@ -264,18 +261,17 @@ $submitBtn = $frm->getField('btn_submit');
             setInfoWindow(buildingNo + ',' + street, place.name);
         }
 
-        function setMarker(latlng, name, address, map) {
-            //marker.setVisible(false);
+        function setMarker(latlng) {
             marker.setPosition(latlng);
             marker.setVisible(true);
             marker.addListener('dragend', function() {
                 geocodePosition(marker.getPosition());
             });
-           
+
         }
 
         function setInfoWindow(address, name) {
-            if(address == ''){
+            if (address == '') {
                 return true;
             }
             infowindow.setContent(address);
@@ -285,16 +281,14 @@ $submitBtn = $frm->getField('btn_submit');
         }
 
         function geocodePosition(pos) {
-            console.log(pos);
             geocoder = new google.maps.Geocoder();
             geocoder.geocode({
                 latLng: pos
             }, function(responses) {
                 if (responses && responses.length > 0) {
-                    console.log(responses[0].geometry.location.lng());
                     setFormValues(responses[0]);
                 } else {
-                    console.log('Cannot determine address at this location.');
+                    alert('Cannot determine address at this location.');
                 }
             });
         }

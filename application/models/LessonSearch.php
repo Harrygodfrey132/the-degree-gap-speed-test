@@ -195,9 +195,9 @@ class LessonSearch extends YocoachSearch
             $row['ordles_currenttime_unix'] = $currentTimeUnix;
             if (!is_null($row['ordles_lesson_starttime'])) {
                 $row['ordles_lesson_starttime_utc'] = strtotime($row['ordles_lesson_starttime']);
-                $row['ordles_lesson_endtime_utc'] = strtotime($row['ordles_lesson_endtime']);
+                $row['ordles_lesson_endtime_utc'] = strtotime($row['ordles_lesson_endtime']??"");
                 $row['ordles_lesson_starttime'] = MyDate::formatDate($row['ordles_lesson_starttime']);
-                $row['ordles_lesson_endtime'] = MyDate::formatDate($row['ordles_lesson_endtime']);
+                $row['ordles_lesson_endtime'] = MyDate::formatDate($row['ordles_lesson_endtime']??'');
                 $row['ordles_starttime_unix'] = strtotime($row['ordles_lesson_starttime']);
                 $row['ordles_endtime_unix'] = strtotime($row['ordles_lesson_endtime']);
                 $row['ordles_remaining_unix'] = $row['ordles_starttime_unix'] - $currentTimeUnix;
