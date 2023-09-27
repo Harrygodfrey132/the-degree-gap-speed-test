@@ -20,11 +20,6 @@ $(document).ready(function () {
         $("html").removeClass("show-message-details");
         return false;
     });
-    $(document).on('keyup', 'textarea[name="message_text"]', function (e) {
-        if (e.keyCode == 13) {
-            sendMessage(document.frmSendMessage);
-        }
-    })
 });
 var messageThreadPage = 1;
 var messageThreadAjax = false;
