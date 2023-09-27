@@ -437,6 +437,7 @@ class CommonHelper
     
     public static function removeSpecialChars($string)
     {
-        return preg_replace('/[^A-Za-z0-9\-]/', '', $string);
+        $string = preg_replace('/[.`~!@#$%^&*{}\-_<>|\/\\?;:"\'=+\[\]]/', '', $string);
+        return CommonHelper::htmlEntitiesDecode($string);
     }
 }
