@@ -63,50 +63,58 @@ $lecsrcId = $frm->getField('lecsrc_id');
                                     </label>
                                 </div>
                                 <div class="field-wraper">
-                                    <div class="field_cover">
+                                    <div class="field_cover margin-0">
                                         <?php echo $videoFld->getHtml(); ?>
+                                        <small class="style-italic margin-bottom-8">
+                                            <?php
+                                            $lblVideo = Label::getLabel('LBL_COURSE_LECTURE_VIDEO_INFO');
+                                            echo str_replace(
+                                                ['{extensionsVideo}', '{filesizeVideo}'],
+                                                [implode(', ', $videoExtensions), $filesize],
+                                                $lblVideo
+                                            );
+                                            ?>
+                                        </small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <?php
-                        if ($lectureRes && !empty($lectureRes['lecsrc_link_name'])) {
-                        ?>
-                            <div class="col-md-1">
-                                <div class="page-steps" style="padding:0;">
-                                    <ul>
-                                        <li class="is-active <?php echo ($lectureRes['lecsrc_duration'] > 0) ? 'is-completed' : 'is-progress'; ?>">
-                                            <span class="step-sign">
-                                                <a></a>
-                                            </span>
-                                        </li>
-                                    </ul>
-                                </div>
+                    <div class="attachmentFile">
+                        <?php if ($lectureRes && !empty($lectureRes['lecsrc_link_name'])) { ?>
+                            <?php
+                            $class = "is-progress";
+                            $tooltip = Label::getLabel('LBL_VIDEO_IS_NOT_READY_YET');
+                            if (!empty($error)) {
+                                $class = 'is-deleted';
+                                $tooltip = $error;
+                            } elseif ($lectureRes['lecsrc_duration'] > 0) {
+                                $class = 'is-completed';
+                                $tooltip = $lectureRes['lecsrc_link_name'];
+                            }
+                            ?>
+                            <div title="<?php echo $tooltip; ?>" class="attachmentFile-status <?php echo $class; ?>">
                             </div>
                         <?php
                         }
                         ?>
+                        <span>
+                            <?php if (!empty($videoFld->value)) {
+                                echo $lectureRes['lecsrc_link_name'];
+                            ?>
+                        </span>
 
-
-                        <div class="col-md-11">
-                            <div class="field-set">
-                                <?php if (!empty($videoFld->value)) {
-                                    echo $lectureRes['lecsrc_link_name'];
-                                ?>
-
-                                    <a href="javascript:void(0);" onclick="removeLectureVideo('<?php echo $lecsrcId->value; ?>');" class="btn btn--equal btn--transparent is-hover color-gray-1000">
-                                        <svg class="icon icon--edit icon--small">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#trash"></use>
-                                        </svg>
-                                        <div class="tooltip tooltip--top bg-black">
-                                            <?php echo Label::getLabel('LBL_DELETE'); ?>
-                                        </div>
-                                    </a>
-                                <?php } ?>
+                        <a href="javascript:void(0);" onclick="removeLectureVideo('<?php echo $lecsrcId->value; ?>');" class="btn btn--equal btn--transparent is-hover color-gray-1000">
+                            <svg class="icon icon--edit icon--small">
+                                <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#trash"></use>
+                            </svg>
+                            <div class="tooltip tooltip--top bg-black">
+                                <?php echo Label::getLabel('LBL_DELETE'); ?>
                             </div>
-                        </div>
+                        </a>
+                    <?php } ?>
+
+
                     </div>
                     <div class="row">
                         <div class="col-md-12">

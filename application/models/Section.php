@@ -128,26 +128,25 @@ class Section extends MyAppModel
     {
         /* get lectures */
         $srch = new LectureSearch(0);
-        $srch->addFld('lecture_id');
+        $srch->addMultipleFields(['lecture_course_id', 'lecture_id']);
         $srch->applySearchConditions(['section_id' => $sectionId]);
         $srch->applyPrimaryConditions();
         $lectures = $srch->fetchAndFormat();
-        $lectureIds = array_column($lectures, 'lecture_id');
+
         /* return if no lecture avaiable */
-        if (count($lectureIds) < 1) {
+        if (empty($lectures)) {
             return true;
         }
         $db = FatApp::getDb();
-        if (!$db->updateFromArray(Lecture::DB_TBL, ['lecture_deleted' => date('Y-m-d H:i:s')],
-                        ['smt' => 'lecture_section_id = ?', 'vals' => [$sectionId]])) {
+        if (!$db->updateFromArray(Lecture::DB_TBL, ['lecture_deleted' => date('Y-m-d H:i:s')], ['smt' => 'lecture_section_id = ?', 'vals' => [$sectionId]])) {
             $this->error = $db->getError();
             return false;
         }
-        /* delete binded resources */
-        $smt = trim(str_repeat('?,', count($lectureIds)), ',');
-        if (!$db->updateFromArray(Lecture::DB_TBL_LECTURE_RESOURCE, ['lecsrc_deleted' => date('Y-m-d H:i:s')],
-                        ['smt' => 'lecsrc_lecture_id IN (' . $smt . ')', 'vals' => $lectureIds])) {
-            $this->error = $db->getError();
+
+        $lectureIds = array_keys($lectures);
+        $lecture = new Lecture();
+        if (!$lecture->bulkRemoveResources($lectureIds)) {
+            $this->error = $lecture->getError();
             return false;
         }
         return true;

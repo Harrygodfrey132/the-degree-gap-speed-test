@@ -37,9 +37,9 @@
         <?php if (FatApp::getConfig('CONF_ENABLE_PWA')) { ?>
             <link rel="manifest" href="<?php echo MyUtility::makeUrl('Pwa'); ?>">
             <script>
-                if ("serviceWorker" in navigator) {
-                    navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
-                }
+            if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register("<?php echo CONF_WEBROOT_FRONTEND; ?>sw.js");
+            }
             </script>
         <?php } ?>
         <?php
@@ -124,7 +124,8 @@
                                                 if ($nav['pages']) {
                                                     foreach ($nav['pages'] as $link) {
                                                         $display = true;
-                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                        if (($siteUserId < 1 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) ||
+                                                                ($siteUserId > 0 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_NO)) {
                                                             $display = false;
                                                         }
                                                         if ($display == true) {
@@ -134,8 +135,7 @@
                                                                 <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>">
                                                                     <?php echo CommonHelper::renderHtml($link['nlink_caption']); ?>
                                                                 </a>
-                                                            </li>
-                                                            <?php
+                                                            </li> <?php
                                                         }
                                                     }
                                                 }
@@ -165,6 +165,7 @@
                                                 <svg class="icon icon--arrow">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#arrow-black' ?>"></use>
                                                 </svg>
+                                                <span class="mobile-action-label">Home</span>
                                             </a>
                                             <div id="languages-nav" class="header-dropdown__target">
                                                 <div class="dropdown__cover">
@@ -215,7 +216,7 @@
                                             </a>
                                         </div>
                                         <div class="header-controls__item header--message">
-                                            <a href="<?php echo MyUtility::makeUrl('chats', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_MESSAGES'); ?>">
+                                            <a href="<?php echo MyUtility::makeUrl('Messages', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_MESSAGES'); ?>">
                                                 <span class="message-count-js"></span>
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
                                                 <path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm17 4.238l-7.928 7.1L4 7.216V19h16V7.238zM4.511 5l7.55 6.662L19.502 5H4.511z" />
@@ -288,6 +289,7 @@
                             </div>
                         </div>
                     </div>
+                </div>
             </header>
             <div id="body" class="body">
             <?php } ?>

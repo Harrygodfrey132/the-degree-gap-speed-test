@@ -919,6 +919,9 @@ class Afile extends FatModel
         switch ($type) {
             case static::TYPE_COURSE_PREVIEW_VIDEO:
             case static::TYPE_COURSE_LECTURE_VIDEO:
+                /* 52428800 -- 50 mb  */
+                return min($maxUploadSizeAllowed, 52428800);
+                break;
             case static::TYPE_TEACHER_APPROVAL_IMAGE:
             case static::TYPE_PAYIN:
             case static::TYPE_USER_PROFILE_IMAGE:

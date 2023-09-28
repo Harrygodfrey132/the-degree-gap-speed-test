@@ -98,6 +98,16 @@ class CoursesController extends AdminBaseController
         $this->_template->render(false, false);
     }
 
+    public function video(string $id)
+    {
+        $video = new VideoStreamer();
+        if (!$url = $video->getUrl($id)) {
+            FatUtility::dieWithError($video->getError());
+        }
+        $this->set('url', $url);
+        $this->_template->render(false, false);
+    }
+
     /**
      * Fetch sub categories for selected category
      *

@@ -84,10 +84,9 @@
                         </div>
                         <div class="col-sm-5">
                             <div class="btn-group d-flex d-sm-block">
-                                <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [$crs['course_slug']]); ?>" class="btn btn--primary-bordered btn--block d-block d-sm-none margin-right-1">
+                                <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [CommonHelper::htmlEntitiesDecode($crs['course_slug'])]); ?>" class="btn btn--primary-bordered btn--block d-block d-sm-none margin-right-1">
                                     <?php echo Label::getLabel('LBL_VIEW_DETAILS') ?>
                                 </a>
-
                                 <?php if (!$crs['is_purchased']) { ?>
                                     <?php if ($crs['course_type'] != Course::TYPE_FREE) { ?>
                                         <a href="javascript:void(0);" onclick="cart.addCourse(<?php echo $crs['course_id']; ?>)" class="btn btn--primary btn--block margin-left-1">

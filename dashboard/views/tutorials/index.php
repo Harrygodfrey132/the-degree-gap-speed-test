@@ -32,6 +32,14 @@ echo $this->includeTemplate('tutorials/head-section.php', [
                     player.video.addEventListener("ended", endedHandler);
                 </script>
             </div>
+            <div class="course-video-error ratio ratio--2by1 heading-4 color-danger" style="display: none;">
+                <div class="d-flex justify-content-center align-items-center direction-column">
+                    <svg fill="var(--color-danger)">
+                        <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
+                    </svg>
+                    <span></span>
+                </div>
+            </div>
             <div class="directions">
                 <a href="javascript:void(0)" class="directions-prev getPrevJs" style="display:none;">
                     <span class="directions-title directionTitleJs"></span>

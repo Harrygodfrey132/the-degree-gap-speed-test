@@ -8,7 +8,7 @@ if (!$canEdit) {
     unset($columnsArr['action']);
 }
 foreach ($columnsArr as $val) {
-    $e = $th->appendElement('th', [], $val);
+    $e = $th->appendElement('th', [], CommonHelper::renderHtml($val));
 }
 $sr_no = $page == 1 ? 0 : $pageSize * ($page - 1);
 foreach ($arr_listing as $sn => $row) {

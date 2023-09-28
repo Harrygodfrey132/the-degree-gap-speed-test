@@ -18,6 +18,9 @@ class LecturesController extends DashboardController
     {
         parent::__construct($action);
         if (!Course::isEnabled()) {
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
+            }
             FatUtility::exitWithErrorCode(404);
         }
     }
@@ -196,11 +199,23 @@ class LecturesController extends DashboardController
         $frm = $this->getMediaForm();
         $frm->fill($data);
 
+        $video = new VideoStreamer();
+        $error = $videoUrl = '';
+        if ($data['lecsrc_link'] ?? '') {
+            if (!$videoUrl = $video->getUrl($data['lecsrc_link'])) {
+                $error = $video->getError();
+            }
+        }
+
         $this->sets([
             'frm' => $frm,
             'lecture' => $lecture,
             'lectureId' => $lectureId,
             'lectureRes' => $data,
+            'videoUrl' => $videoUrl,
+            'error' => $error,
+            'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_COURSE_PREVIEW_VIDEO)),
+            'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_LECTURE_VIDEO),
         ]);
 
 

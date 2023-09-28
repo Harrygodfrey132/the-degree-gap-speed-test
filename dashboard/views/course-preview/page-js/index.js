@@ -32,7 +32,6 @@ $(function() {
                 $('.lectureDetailJs').html(res);
                 getVideo(lectureId);
                 if ($('.lecturesListJs input[type="checkbox"][value="' + lectureId + '"]').is(':checked') == true) {
-                    console.log('in');
                     $('#btnComplete' + lectureId).addClass('btn--disabled');
                 }
             });
@@ -52,22 +51,26 @@ $(function() {
     };
     getVideo = function(lectureId) {
         fcom.updateWithAjax(fcom.makeUrl('CoursePreview', 'getVideo', [courseId, lectureId]), '', function(res) {      
-            $('iframe[data-id="vdocipher"]').attr('src', '');
+            // $('iframe[data-id="vdocipher"]').attr('src', '');
             $('.directions-next.getNextJs').hide();
             $('.directions-prev.getPrevJs').hide();
-            if (res.videoUrl) {
-                $('.videoContentJs div.course-video').show();
-                $('iframe[data-id="vdocipher"]').attr('src', res.videoUrl);
+            $('.videoContentJs div.course-video, .videoContentJs div.course-video-error').hide();
+            if (res.videoUrl || res.error != '') {
+                if (res.error) {
+                    $('.videoContentJs div.course-video-error span').html(res.error);
+                    $('.videoContentJs div.course-video-error').css({ 'display': 'flex' });
+                } else {
+                    $('.videoContentJs div.course-video').show();
+                    $('iframe[data-id="vdocipher"]').attr('src', res.videoUrl);
+                }
                 if (res.nextLecture) {
                     $('.directions-next.getNextJs .directionTitleJs').html(res.nextLecture);
                     $('.directions-next.getNextJs').show();
                 }
                 if (res.previousLecture) {
-                   $('.directions-prev.getPrevJs .directionTitleJs').html(res.previousLecture);
-                   $('.directions-prev.getPrevJs').show();
+                    $('.directions-prev.getPrevJs .directionTitleJs').html(res.previousLecture);
+                    $('.directions-prev.getPrevJs').show();
                 }
-            } else {
-                $('.videoContentJs div.course-video').hide();
             }
         });
     };

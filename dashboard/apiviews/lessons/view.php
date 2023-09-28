@@ -79,7 +79,7 @@ if (
                             <?php if ($joinFromApp) { ?>
                                 <a href="javascript:void(0);" class="btn btn--primary btn--large" onclick="joinLessonApp('<?php echo $lesson['ordles_id']; ?>', false);"><?php echo Label::getLabel('LBL_JOIN_LESSON'); ?></a>
                                 <div class="-gap-10"></div>
-                                <a href="javascript:void(0);" class="btn btn--secondary btn--large" onclick="joinLessonApp('<?php echo $lesson['ordles_id']; ?>', true);"><?php echo Label::getLabel('LBL_JOIN_FROM_APP'); ?></a>
+                                <!-- <a href="javascript:void(0);" class="btn btn--secondary btn--large" onclick="joinLessonApp('<?php echo $lesson['ordles_id']; ?>', true);"><?php echo Label::getLabel('LBL_JOIN_FROM_APP'); ?></a>-->
                             <?php } else { ?>
                                 <a href="javascript:void(0);" class="btn btn--secondary btn--large" onclick="joinLessonApp('<?php echo $lesson['ordles_id']; ?>', false);"><?php echo Label::getLabel('LBL_JOIN_LESSON'); ?></a>
                             <?php } ?>
