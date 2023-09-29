@@ -271,6 +271,13 @@ $(document).ready(function () {
             type: 'post',
             dataType: 'json',
             delay: 1000,
+            data: function (params) {
+                var query = {
+                  term: params.term,
+                  fIsAjax:1
+                }
+                return query;
+            },
             processResults: function (data) {
                 if (data.length > 0) {
                     $.each(data, function (key, value) {
