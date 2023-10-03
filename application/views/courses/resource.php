@@ -6,7 +6,21 @@
     <div class="video-preview__body">
         <div class="video-preview__large">
             <div class="preview-video ratio ratio--16by9">
-                <iframe width="100%" height="100%" src="<?php echo (new VideoStreamer())->getUrl($resource['lecsrc_link']) ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+                <?php $url = (new VideoStreamer())->getUrl($resource['lecsrc_link']);
+                $style = 'block;';
+                if ($url) {
+                    $style = 'none;';
+                }
+                ?>
+                <iframe width="100%" height="100%" src="<?php echo $url ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+                <div class="course-video-error ratio ratio--2by1 heading-4 color-danger" style="display:<?php echo $style; ?>">
+                    <div class="d-flex justify-content-center align-items-center direction-column">
+                        <svg fill="var(--color-danger)">
+                            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
+                        </svg>
+                        <span></span>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="video-preview__small">
