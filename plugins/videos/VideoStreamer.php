@@ -36,7 +36,11 @@ class VideoStreamer extends FatModel
         if (empty($id)) {
             return false;
         }
-        return $this->streamer->generateUrl($id, $autoPlay);
+        if (!$url = $this->streamer->generateUrl($id, $autoPlay)) {
+            $this->error = $this->streamer->getError();
+            return false;
+        }
+        return $url;
     }
 
     /**
@@ -48,6 +52,10 @@ class VideoStreamer extends FatModel
      */
     private function validate(array $file, int $type)
     {
+        if ($file['error'] > 0) {
+            $this->error = Label::getLabel('LBL_CANNOT_UPLOAD_FILE._PLEASE_CONTACT_YOUR_ADMIN.');
+            return false;
+        }
         $VideoExtentions = Afile::getAllowedExts($type);
         $fileExtention = pathinfo($file['name'], PATHINFO_EXTENSION);
 
@@ -91,6 +99,27 @@ class VideoStreamer extends FatModel
         if (!$this->streamer->remove($id)) {
             $this->error = $this->streamer->getError();
             return false;
+        }
+        return true;
+    }
+
+    /**
+     * Removing videos in batches
+     *
+     * @param array $data
+     * @return bool
+     */
+    public function bulkRemove(array $data)
+    {
+        if (empty($data)) {
+            return true;
+        }
+        $data = array_chunk($data, 10);
+        foreach ($data as $ids) {
+            if (!$this->streamer->remove(implode(',', $ids))) {
+                $this->error = $this->streamer->getError();
+                return false;
+            }
         }
         return true;
     }

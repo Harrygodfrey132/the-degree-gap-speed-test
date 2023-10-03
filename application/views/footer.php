@@ -140,7 +140,8 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                                     <?php foreach ($nav['pages'] as $link) { ?>
                                                         <?php
                                                         $display = true;
-                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                        if (($siteUserId < 1 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) ||
+                                                                ($siteUserId > 0 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_NO)) {
                                                             $display = false;
                                                         }
                                                         if ($display == true) {
@@ -175,24 +176,26 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                                     <?php foreach ($nav['pages'] as $link) { ?>
                                                         <?php
                                                         $display = true;
-                                                        if (!UserAuth::isUserLogged() && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) {
+                                                        if (($siteUserId < 1 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_YES) ||
+                                                                ($siteUserId > 0 && $link['nlink_login_protected'] == NavigationLinks::NAVLINK_LOGIN_NO)) {
                                                             $display = false;
                                                         }
                                                         if ($display == true) {
-                                                            $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']); ?>
+                                                            $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']);
+                                                            ?>
                                                             <li>
                                                                 <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>" class="bullet-list__action"><?php echo $link['nlink_caption']; ?></a>
                                                             </li>
                                                         <?php } ?>
                                                     <?php } ?>
                                                 <?php } ?>
-                                            <?php } ?>
+    <?php } ?>
                                         </ul>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    <?php } ?>
+<?php } ?>
                     <div class="col-md-6 col-lg-2">
                         <div class="footer-colum toggle-group">
                             <div class="footer-colum__trigger toggle-trigger-js">
@@ -202,31 +205,31 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                 <div class="settings-group margin-top-6">
                                     <div class="settings toggle-group">
                                         <a class="btn btn--bordered btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteLanguage['language_name']; ?></a>
-                                        <?php if (count($siteLanguages) > 1) { ?>
+<?php if (count($siteLanguages) > 1) { ?>
                                             <div class="settings__target settings__target-js" style="display: none;">
                                                 <ul>
-                                                    <?php foreach ($siteLanguages as $language) { ?>
+    <?php foreach ($siteLanguages as $language) { ?>
                                                         <li <?php echo ($siteLangId == $language['language_id']) ? 'class="is--active"' : ''; ?>>
                                                             <a <?php echo ($siteLangId != $language['language_id']) ? 'onclick="setSiteLanguage(' . $language['language_id'] . ')"' : ''; ?> href="javascript:void(0)"><?php echo $language['language_name'] ?></a>
                                                         </li>
-                                                    <?php } ?>
+    <?php } ?>
                                                 </ul>
                                             </div>
-                                        <?php } ?>
+<?php } ?>
                                     </div>
                                     <div class="settings toggle-group">
                                         <a class="btn btn--bordered btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteCurrency['currency_code']; ?></a>
-                                        <?php if (count($siteCurrencies) > 1) { ?>
+<?php if (count($siteCurrencies) > 1) { ?>
                                             <div class="settings__target settings__target-js" style="display: none;">
                                                 <ul>
-                                                    <?php foreach ($siteCurrencies as $currency) { ?>
+    <?php foreach ($siteCurrencies as $currency) { ?>
                                                         <li <?php echo ($siteCurrency['currency_id'] == $currency['currency_id']) ? 'class="is--active"' : ''; ?>>
                                                             <a <?php echo ($siteCurrency['currency_id'] != $currency['currency_id']) ? 'onclick="setSiteCurrency(' . $currency['currency_id'] . ')"' : ''; ?> href="javascript:void(0);"><?php echo $currency['currency_code']; ?></a>
                                                         </li>
-                                                    <?php } ?>
+    <?php } ?>
                                                 </ul>
                                             </div>
-                                        <?php } ?>
+<?php } ?>
                                     </div>
                                 </div>
                             </div>
@@ -258,23 +261,23 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
 </footer>
 
 <a href="#top" class="gototop" title="Back to Top"></a>
-<?php if (FatApp::getConfig('CONF_ENABLE_COOKIES', FatUtility::VAR_INT, 1) && empty($cookieConsent)) { ?>
+    <?php if (FatApp::getConfig('CONF_ENABLE_COOKIES', FatUtility::VAR_INT, 1) && empty($cookieConsent)) { ?>
     <div class="cc-window cc-banner cc-type-info cc-theme-block cc-bottom cookie-alert no-print">
-        <?php if (FatApp::getConfig('CONF_COOKIES_TEXT_' . $siteLangId, FatUtility::VAR_STRING, '')) { ?>
+    <?php if (FatApp::getConfig('CONF_COOKIES_TEXT_' . $siteLangId, FatUtility::VAR_STRING, '')) { ?>
             <div class="box-cookies">
                 <span id="cookieconsent:desc" class="cc-message">
                     <?php echo FatUtility::decodeHtmlEntities(FatApp::getConfig('CONF_COOKIES_TEXT_' . $siteLangId, FatUtility::VAR_STRING, '')); ?>
                     <?php
                     $readMorePage = FatApp::getConfig('CONF_COOKIES_BUTTON_LINK', FatUtility::VAR_INT, 0);
                     if ($readMorePage) {
-                    ?>
+                        ?>
                         <a href="<?php echo MyUtility::makeUrl('cms', 'view', [$readMorePage]); ?>"><?php echo Label::getLabel('LBL_READ_MORE'); ?></a></span>
-            <?php } ?>
-            </span>
-            <a href="javascript:void(0)" class="cc-close" onClick="acceptAllCookies();"><?php echo Label::getLabel('LBL_ACCEPT_COOKIES'); ?></a>
-            <a href="javascript:void(0)" class="cc-close" onClick="cookieConsentForm();"><?php echo Label::getLabel('LBL_CHOOSE_COOKIES'); ?></a>
-            </div>
         <?php } ?>
+                </span>
+                <a href="javascript:void(0)" class="cc-close" onClick="acceptAllCookies();"><?php echo Label::getLabel('LBL_ACCEPT_COOKIES'); ?></a>
+                <a href="javascript:void(0)" class="cc-close" onClick="cookieConsentForm();"><?php echo Label::getLabel('LBL_CHOOSE_COOKIES'); ?></a>
+            </div>
+    <?php } ?>
     </div>
 <?php } ?>
 <?php

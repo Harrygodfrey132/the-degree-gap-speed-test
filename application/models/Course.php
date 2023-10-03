@@ -620,6 +620,14 @@ class Course extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        if (!$this->deleteSections()) {
+            $db->rollbackTransaction();
+            return false;
+        }
+        if (!$this->deleteLectures()) {
+            $db->rollbackTransaction();
+            return false;
+        }
         $db->commitTransaction();
         return true;
     }
@@ -658,6 +666,66 @@ class Course extends MyAppModel
                 return false;
             }
         }
+        /* delete course preview video */
+        $videoId = $this->getAttributesById($courseId, 'course_preview_video');
+        if (!empty($videoId)) {
+            $video = new VideoStreamer();
+            if (!$video->remove($videoId)) {
+                $this->error = $video->getError();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private function deleteSections()
+    {
+        $db = FatApp::getDb();
+        $where = ['smt' => 'section_course_id = ?', 'vals' => [$this->getMainTableRecordId()]];
+        if (!$db->updateFromArray(Section::DB_TBL, ['section_deleted' => date('Y-m-d H:i:s')], $where)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        return true;
+    }
+
+    private function deleteLectures()
+    {
+        $courseId = $this->getMainTableRecordId();
+        $db = FatApp::getDb();
+        $where = ['smt' => 'lecture_course_id = ?', 'vals' => [$courseId]];
+        if (!$db->updateFromArray(Lecture::DB_TBL, ['lecture_deleted' => date('Y-m-d H:i:s')], $where)) {
+            $this->error = $db->getError();
+            return false;
+        }
+
+        /* get lecture resources */
+        $srch = new SearchBase(Lecture::DB_TBL_LECTURE_RESOURCE, 'lecsrc');
+        $srch->addMultipleFields(['lecsrc_id', 'lecsrc_link']);
+        $srch->addCondition('lecsrc.lecsrc_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('lecsrc.lecsrc_course_id', '=', $courseId);
+        $resources = FatApp::getDb()->fetchAll($srch->getResultSet());
+        if (empty($resources)) {
+            return true;
+        }
+        $where = ['smt' => 'lecsrc_course_id = ?', 'vals' => [$courseId]];
+        if (!$db->updateFromArray(Lecture::DB_TBL_LECTURE_RESOURCE, ['lecsrc_deleted' => date('Y-m-d H:i:s')], $where)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        $data = [];
+        foreach ($resources as $resource) {
+            if (!empty($resource['lecsrc_link'])) {
+                $data[] = $resource['lecsrc_link'];
+            }
+        }
+        $video = new VideoStreamer();
+        if (!$video->bulkRemove($data)) {
+            $this->error = $video->getError();
+            return false;
+        }
         return true;
     }
 
@@ -683,7 +751,7 @@ class Course extends MyAppModel
             'IF(cate.cate_deleted IS NULL AND cate.cate_status = ' . AppConstant::ACTIVE . ', 1, 0) course_cate',
             'IF(course.course_subcate_id > 0 AND (subcate.cate_deleted IS NOT NULL OR subcate.cate_status = ' . AppConstant::INACTIVE . '), 0, 1) course_subcate',
             'IF(clang.clang_deleted IS NULL AND clang.clang_active = ' . AppConstant::ACTIVE . ', 1, 0) course_clang',
-            "IF(course_video_ready = '1', 1, 0) course_preview_video",
+            "course_video_ready as course_preview_video",
         ]);
         $srch->addCondition('course.course_id', '=', $courseId);
         $srch->setPageSize(1);

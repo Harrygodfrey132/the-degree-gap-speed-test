@@ -58,6 +58,7 @@ class VideoCipher extends VideoStreamer
         }
         /* returned this key in case of error */
         if (isset($result['message'])) {
+            $this->error = $result['message'];
             return false;
         }
         $params = ['otp' => $result['otp'], 'playbackInfo' => $result['playbackInfo'], 'loop' => false];
@@ -122,7 +123,7 @@ class VideoCipher extends VideoStreamer
             return false;
         }
         if (empty($credentials['videoId'])) {
-            $this->error = Label::getLabel('LBL_UNBALE_TO_UPLOAD_THE_FILE');
+            $this->error = Label::getLabel('LBL_UNABLE_TO_UPLOAD_THE_FILE');
             return false;
         }
 

@@ -90,9 +90,7 @@
                             } else {
                                 foreach ($requestData['coapre_srchtags'] as $key => $tag) {
                                     ?>
-                                    <span class="tag">
-                                        <?php echo $tag ?>
-                                    </span>
+                                    <span class="tag"><?php echo $tag ?></span>
                                     <?php
                                 }
                             }

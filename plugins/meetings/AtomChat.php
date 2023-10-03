@@ -102,6 +102,9 @@ class AtomChat extends AbstractMeeting
         if (!empty($users[$otherUserType])) {
             $chatFriend = FatUtility::int($users[$otherUserType]['user_id']);
         }
+        $apptoken = (new AppToken())->getToken($user['user_id']);
+        $token = $apptoken['apptkn_token'] ?? '';
+        $rootUrl = API_CALL ? '/api' . CONF_WEBROOT_DASHBOARD : CONF_WEBROOT_DASHBOARD;
         return [
             "chat_appid" => $this->settings['api_id'],
             "chat_auth" => $this->settings['chat_auth'],
@@ -110,7 +113,7 @@ class AtomChat extends AbstractMeeting
             "chat_name" => $user['user_first_name'] . ' ' . $user['user_last_name'],
             "chat_role" => ($userType == User::TEACHER) ? static::ROLE_TEACHER : static::ROLE_LEARNER,
             "chat_friends" => $chatFriend,
-            'joinUrl' => MyUtility::makeFullUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
+            'joinUrl' => MyUtility::makeUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']], $rootUrl) . '?token=' . $token,
             'chat_url' => "https://" . $this->settings['api_id'] . ".cometondemand.net/cometchat_embedded.php",
             'chat_js' => "https://fast.cometondemand.net/" . $this->settings['api_id'] . "x_xchatx_xcorex_xembedcode.js",
             "chat_signature" => $this->generateSignature($user['user_id'], $user['user_first_name'] . ' ' . $user['user_last_name'])

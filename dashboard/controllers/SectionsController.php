@@ -18,6 +18,9 @@ class SectionsController extends DashboardController
     {
         parent::__construct($action);
         if (!Course::isEnabled()) {
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
+            }
             FatUtility::exitWithErrorCode(404);
         }
     }

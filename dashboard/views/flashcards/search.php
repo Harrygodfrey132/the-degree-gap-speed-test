@@ -20,7 +20,7 @@ if (empty($cards)) {
                     <div class="flex-cell">
                         <div class="flex-cell__label"><?php echo $teachlangLabel; ?></div>
                         <div class="flex-cell__content">
-                            <?php echo $card['tlang_name']; ?>
+                            <?php echo $card['tlang_name'] ?? Label::getLabel('LBL_FREE_TRIAL'); ?>
                         </div>
                     </div>
                 </td>

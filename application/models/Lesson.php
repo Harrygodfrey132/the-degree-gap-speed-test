@@ -213,7 +213,7 @@ class Lesson extends MyAppModel
          * Add the Event for learner and teacher
          */
         $this->addGoogleEvent($lesson);
-        $this->sendScheduledMail($lesson, User::LEARNER, $langId);
+        $this->sendScheduledMail([$lesson], User::LEARNER, $langId);
         Meeting::checkLicense($post['ordles_lesson_starttime'], $post['ordles_lesson_endtime']);
         return true;
     }
@@ -905,27 +905,51 @@ class Lesson extends MyAppModel
      * 
      * @param array $lesson
      */
-    private function sendScheduledMail(array $lesson)
+    public function sendScheduledMail(array $lessons)
     {
-        $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        if (empty($lessons)) {
+            return true;
+        }
+        
+        $count = 0;
+        $list = '';
+        $lesson = current($lessons);
+        foreach ($lessons as $record) {
+            if (empty($record['ordles_lesson_starttime'])) {
+                continue;
+            }
+            $date = MyDate::convert($record['ordles_lesson_starttime'], $record['teacher_timezone']);
+            $endTime = MyDate::convert($record['ordles_lesson_endtime'], $record['teacher_timezone']);
+            $time = MyDate::showTime($date) . ' - ' . MyDate::showTime($endTime);
+            $list .= '<tr>                                                                                        
+                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . $record['tlang_name'] . '</td>
+                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . MyDate::showDate($date) . '</td>
+                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . $time . '</td>
+                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . Label::getLabel('LBL_N/A') . '</td>
+            </tr>';
+            $count++;
+        }
+        if (empty($list)) {
+            return true;
+        }
+        $list = '<tr>                                                                                        
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Lesson Name</td>
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Scheduled On</td>
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Time Slot</td>
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Comment</td>
+            </tr>' . $list;
+        $link = MyUtility::makeUrl('lessons', '', [], CONF_WEBROOT_DASHBOARD);
         $vars = [
-            '{lesson-id}' => $lesson['ordles_id'],
-            '{user-name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
+            '{lesson_count}' => $count,
+            '{learner_name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
             '{link}' => $link
         ];
         $notifi = new Notification($lesson['ordles_teacher_id'], Notification::TYPE_LESSON_SCHEDULED);
         $notifi->sendNotification($vars, User::TEACHER);
-        $lesson['ordles_lesson_starttime'] = MyDate::convert($lesson['ordles_lesson_starttime'], $lesson['teacher_timezone']);
-        $lesson['ordles_lesson_endtime'] = MyDate::convert($lesson['ordles_lesson_endtime'], $lesson['teacher_timezone']);
         $vars = [
             '{learner_name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
             '{teacher_name}' => $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'],
-            '{lesson_name}' => $lesson['tlang_name'],
-            '{lesson_date}' => MyDate::showDate($lesson['ordles_lesson_starttime']),
-            '{lesson_start_time}' => MyDate::showTime($lesson['ordles_lesson_starttime']),
-            '{lesson_end_time}' => MyDate::showTime($lesson['ordles_lesson_endtime']),
-            '{action}' => Label::getLabel('LBL_SCHEDULED'),
-            '{learner_comment}' => Label::getLabel('LBL_NA'),
+            '{lessons_list}' => ($list)
         ];
         $mail = new FatMailer($lesson['teacher_lang_id'], 'learner_schedule_email');
         $mail->setVariables($vars);
@@ -964,7 +988,7 @@ class Lesson extends MyAppModel
             '{lesson_url}' => $link,
             '{learner_comment}' => nl2br($lesson['comment'])
         ];
-        $mail = new FatMailer($lesson['teacher_lang_id'], 'learner_schedule_email');
+        $mail = new FatMailer($lesson['teacher_lang_id'], 'learner_reschedule_email');
         $mail->setVariables($vars);
         if (!$mail->sendMail([$lesson['teacher_email']])) {
             $this->error = $mail->getError();

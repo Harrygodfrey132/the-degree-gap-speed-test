@@ -218,16 +218,22 @@ class CoursesController extends DashboardController
         $image = $file->getFile($courseId);
         $dimensions = $file->getImageSizes(Afile::SIZE_LARGE);
         $video = new VideoStreamer();
-
+        $error = '';
+        if (!$videoUrl = $video->getUrl($course['course_preview_video'])) {
+            $error = $video->getError();
+        }
+        
         $this->sets([
             'frm' => $frm,
             'courseId' => $courseId,
-            'videoUrl' => $video->getUrl($course['course_preview_video']),
+            'videoUrl' => $videoUrl,
+            'error' => $error,
             'videoReady' => $course['course_video_ready'],
             'extensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
             'dimensions' => $dimensions,
             'filesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize()),
-            'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_IMAGE),
+            'vdoFilesize' => MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_COURSE_PREVIEW_VIDEO)),
+            'videoExtensions' => Afile::getAllowedExts(Afile::TYPE_COURSE_PREVIEW_VIDEO),
             'image' => $image
         ]);
         $this->_template->render(false, false);
@@ -278,7 +284,7 @@ class CoursesController extends DashboardController
         }
         $video = new VideoStreamer();
         if (!$video->upload($_FILES['course_preview_video'], Afile::TYPE_COURSE_PREVIEW_VIDEO)) {
-            FatUtility::dieJsonSuccess($video->getError());
+            FatUtility::dieJsonError($video->getError());
         }
 
         /* remove previous video if exists */
@@ -289,6 +295,7 @@ class CoursesController extends DashboardController
             }
         }
         $course->setFldValue('course_preview_video', $video->getVideoId());
+        $course->setFldValue('course_video_ready', 0);
         if (!$course->save()) {
             FatUtility::dieJsonError($course->getError());
         }
@@ -320,6 +327,7 @@ class CoursesController extends DashboardController
                 FatUtility::dieJsonError($video->getError());
             }
             $course->setFldValue('course_preview_video', '');
+            $course->setFldValue('course_video_ready', 0);
             if (!$course->save()) {
                 FatUtility::dieJsonError($course->getError());
             }

@@ -408,15 +408,12 @@ class CommonHelper
     {
         $formattedTime = [];
         $time = [];
-
-        /* hours */
         $hrs = floor($duration / 3600);
         if ($hrs > 0) {
             $formattedTime[] = $hrs . strtolower(Label::getLabel('LBL_H'));
         }
         $time[] = $hrs;
 
-        /* minutes */
         $min = gmdate("i", $duration);
         if ($min > 0) {
             $formattedTime[] = $min . strtolower(Label::getLabel('LBL_M'));
@@ -435,6 +432,12 @@ class CommonHelper
         } else {
             return (count($time) > 0 && array_sum($time) > 0) ? implode(':', $time) : '';
         }
+    }
+
+    public static function removeSpecialChars($string)
+    {
+        $string = preg_replace('/[.`~!@#$%^&*{}\-_<>|\/\\?;:"\'=+\[\]]/', '', $string);
+        return CommonHelper::htmlEntitiesDecode($string);
     }
 
 }

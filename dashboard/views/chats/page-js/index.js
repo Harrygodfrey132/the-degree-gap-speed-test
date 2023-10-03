@@ -16,7 +16,6 @@ $(document).ready(function () {
         $("html").removeClass("show-message-details");
         return false;
     });
-
 });
 var messageThreadPage = 1;
 var messageThreadAjax = false;
