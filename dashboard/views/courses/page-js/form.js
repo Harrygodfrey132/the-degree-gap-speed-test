@@ -273,6 +273,7 @@ $(function() {
             window["oEdit_" + id].disableFocusOnLoad = true;
             fcom.setEditorLayout(siteLangId);
         });
+        getCourseEligibility();
     };
     $(document).on('submit', 'form[name=frmLecture]', function(event) {
         var frm = $(this);
@@ -322,6 +323,7 @@ $(function() {
         fcom.ajax(fcom.makeUrl('Lectures', 'mediaForm', [lectureId]), '', function(res) {
             $('#sectionLectures' + lectureId).html(res);
         });
+        getCourseEligibility();
     };
 
     setupLectureMedia = function(frm) {
@@ -331,7 +333,6 @@ $(function() {
         var data = new FormData($("#" + frm)[0]);
         fcom.ajaxMultipart(fcom.makeUrl('Lectures', 'setupMedia'), data, function(res) {
             lectureResourceForm(res.lectureId);
-            getCourseEligibility();
         }, { fOutMode: 'json' });
     };
     removeLectureVideo = function(id) {
@@ -339,7 +340,6 @@ $(function() {
             var lecture_id = $('input[name="lecsrc_lecture_id"]').val();
             fcom.updateWithAjax(fcom.makeUrl('Lectures', 'removeMedia'), { id, lecture_id, courseId }, function(res) {
                 lectureMediaForm(lecture_id);
-                getCourseEligibility();
             });
         }
     };
@@ -347,6 +347,7 @@ $(function() {
         fcom.ajax(fcom.makeUrl('LectureResources', 'index', [lectureId]), '', function(res) {
             $('#sectionLectures' + lectureId).html(res);
         }, { process: process });
+        getCourseEligibility();
     };
     setupLectureResrc = function(frm) {
         if (!$(frm).validate()) {
