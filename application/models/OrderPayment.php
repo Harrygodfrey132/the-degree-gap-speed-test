@@ -406,6 +406,12 @@ class OrderPayment extends FatModel
             return false;
         }
         $subOrder = current($subOrders);
+        $tlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['learner_lang_id']);
+        $lesson = new Lesson($subOrder['ordles_id'], User::LEARNER, $subOrder['learner_lang_id']);
+        foreach ($subOrders as $key=>$subOrder) {
+            $subOrders[$key]['tlang_name'] = $tlangName;
+        }
+        $lesson->sendScheduledMail($subOrders);
         $teacherId = FatUtility::int($subOrder['ordles_teacher_id']);
         $lessons = FatUtility::int($this->order['order_item_count']);
         $offerPrice = new OfferPrice($this->order['order_user_id']);
