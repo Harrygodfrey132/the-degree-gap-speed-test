@@ -752,7 +752,7 @@ class Issue extends MyAppModel
         $hours = FatApp::getConfig('CONF_REPORT_ISSUE_HOURS_AFTER_COMPLETION');
         $srch = new SearchBase(Lesson::DB_TBL, 'ordles');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
-        $srch->joinTable(Issue::DB_TBL, 'LEFT JOIN', 'repiss.repiss_record_id = ordles.ordles_id', 'repiss');
+        $srch->joinTable(Issue::DB_TBL, 'LEFT JOIN', 'repiss.repiss_record_id = ordles.ordles_id AND repiss.repiss_reported_by = orders.order_user_id and repiss_record_type = ' . AppConstant::LESSON, 'repiss');
         $srch->addMultipleFields([
             'ordles.ordles_id', 'ordles.ordles_teacher_paid', 'ordles.ordles_order_id',
             'ordles.ordles_teacher_id', 'ordles.ordles_amount', 'ordles.ordles_discount', 'ordles.ordles_commission'
@@ -820,7 +820,7 @@ class Issue extends MyAppModel
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(Issue::DB_TBL, 'LEFT JOIN', 'repiss.repiss_record_id = ordcls.ordcls_id and '
-                . ' repiss.repiss_reported_by = orders.order_user_id', 'repiss');
+                . ' repiss.repiss_reported_by = orders.order_user_id and repiss_record_type = ' . AppConstant::GCLASS, 'repiss');
         $srch->addMultipleFields([
             'ordcls.ordcls_order_id', 'ordcls.ordcls_grpcls_id', 'ordcls.ordcls_id', 'ordcls.ordcls_discount',
             'ordcls.ordcls_commission', 'grpcls.grpcls_teacher_id', 'ordcls.ordcls_amount', 'ordcls.ordcls_teacher_paid'
