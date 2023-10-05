@@ -60,7 +60,7 @@ class ThreadMessage extends MyAppModel
             $this->error = $thread->getError();
         }
         foreach ($userIds as $id) {
-            if (in_array($sender, $userIds)) {
+            if ($sender == $id) {
                 continue;
             }
             $notif = new Notification($id, Notification::TYPE_NEW_MSG_RECEIVED);
