@@ -175,16 +175,19 @@ $submitBtn = $frm->getField('btn_submit');
                 <?php echo $frm->getExternalJS(); ?>
             </div>
             <div class="col-md-6">
-                <div class="col-md-12">
-                    <div class="field-set">
-                        <div class="field-wraper">
-                            <div class="field_cover">
-                                <input id="google-autocomplete" type="text" value="" placeholder="Enter a location" autocomplete="off">
-                            </div>
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            Enter a location
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <input id="google-autocomplete" type="text" value="" placeholder="Enter a location" autocomplete="off">
                         </div>
                     </div>
                 </div>
-                <div id="map" style="width: 100%;height:100%;"></div>
+                <div id="map" style="aspect-ratio:1/1"></div>
             </div>
         </div>
     </div>
