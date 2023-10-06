@@ -35,10 +35,10 @@
         </div>
         <div class="col-lg-12">
             <div class="d-sm-flex align-items-center justify-content-between mt-3">
-                <?php if (CommonHelper::checkOfflineSessionsEnabled()) { ?>
+                <?php if (GroupClass::offlineEnabled()) { ?>
                     <label class="switch-action is-hover">
                         <span class="switch switch--small">
-                            <input class="switch__label" type="checkbox" onclick="searchOfflineClasses(this.checked);" <?php echo empty($post['grpcls_offline'] ?? '') ? '' : 'checked'; ?> />
+                            <input class="switch__label" type="checkbox"  onclick="searchOfflineClasses(this.checked);" <?php echo empty($post['grpcls_offline'] ?? '') ? '' : 'checked'; ?> />
                             <i class="switch__handle bg-green"></i>
                         </span>
                         <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
@@ -66,10 +66,10 @@
                     <div class="geo-location-bottom d-flex align-items-center">
                         <label class="radius" for="radius">
                             <?php echo Label::getLabel('LBL_Radius') ?>:
-                            <strong><span class="range-js">21</span> Kms </strong>
+                            <strong><span class="range-js"><?php echo $post['user_radius'] ?></span> <?php echo Label::getLabel('LBL_Kms'); ?> </strong>
                         </label>
                         <div class="geo-location-radius ml-5">
-                            <input class="geo-location_range pac-target-input gloc_autocomplete" id="radius" onkeyup="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="range" name="user_radius" value="<?php echo $post['user_radius'] ?>">
+                            <input min=50 max=50 class="geo-location_range pac-target-input gloc_autocomplete" id="radius" onchange="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="range" name="user_radius" value="<?php echo $post['user_radius'] ?>">
                         </div>
                     </div>
                 </div>

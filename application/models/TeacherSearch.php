@@ -172,18 +172,18 @@ class TeacherSearch extends YocoachSearch
         if (!empty($post['user_offline_sessions'])) {
             $this->addCondition('teacher.user_offline_sessions', '=', AppConstant::YES);
         }
-        if (!empty($post['user_lat']) && !empty($post['user_lng'])) {
+        if (!empty($post['user_lat']) && !empty($post['user_lng']) && !empty($post['user_radius'])) {
             $this->addDistanceQuery($post['user_lat'], $post['user_lng'], $post['user_radius']);
         }
     }
 
 
-    private function addDistanceQuery($latitude, $longitude, $radius = 50)
+    private function addDistanceQuery($latitude, $longitude, $radius)
     {
         $this->joinTable(UserAddresses::DB_TBL, 'INNER JOIN', 'usradd.usradd_user_id = teacher.user_id AND 	usradd.usradd_default = 1', 'usradd');
         $sqlDistance = "(((acos(sin((" . $latitude . "*pi()/180)) * sin((`usradd`.`usradd_latitude`*pi()/180))+cos((" . $latitude . "*pi()/180)) * cos((`usradd`.`usradd_latitude`*pi()/180)) * cos(((" . $longitude . "-`usradd`.`usradd_longitude`)*pi()/180))))*180/pi())*60*1.1515*1.609344)";
         $this->addFld($sqlDistance . ' AS distance');
-        $this->addHaving('distance','<',$radius );
+        $this->addHaving('distance', '<=', $radius);
     }
 
 
@@ -637,7 +637,7 @@ class TeacherSearch extends YocoachSearch
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $frm->addHiddenField(Label::getLabel('LBL_LANG_SLUG'), 'langslug', '');
         $frm->addHiddenField(Label::getLabel('LBL_ONLINE'), 'user_lastseen', '0');
-        if (CommonHelper::checkOfflineSessionsEnabled()) {
+        if (Lesson::offlineEnabled()) {
             $frm->addHiddenField(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'user_offline_sessions', '0');
         }
         $frm->addHiddenField(Label::getLabel('LBL_FEATURED'), 'user_featured', '0');

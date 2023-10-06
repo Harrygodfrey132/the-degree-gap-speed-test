@@ -41,6 +41,28 @@ class UserAddresses extends MyAppModel
         ];
     }
 
+    public function saveRecord($post)
+    {
+        if ($this->getMainTableRecordId()) {
+            $post['usradd_updated'] = date('Y-m-d H:i:s');
+        } else {
+            $post['usradd_created'] = date('Y-m-d H:i:s');
+        }
+        if ($post['usradd_default']) {
+            $this->clearDefault();
+        }
+        if (!$post['usradd_default'] && !$this->validateDefault()) {
+            $post['usradd_default'] = 1;
+        }
+        $post['usradd_user_id'] = $this->userId;
+        $this->assignValues($post);
+        if (!$this->save()) {
+            $this->getError();
+            return false;
+        }
+        return true;
+    }
+
 
     /**
      * Get addresses

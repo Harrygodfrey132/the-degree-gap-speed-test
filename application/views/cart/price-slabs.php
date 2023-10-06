@@ -32,9 +32,10 @@ $max = 99;
         <div class="d-flex justify-content-center">
             <div class="col-lg-4 col-sm-6">
                 <div class="total-price">
-                    <?php if (CommonHelper::checkOfflineSessionsEnabled($teacher['user_offline_sessions'], AppConstant::OFFLINE_LESSON)) { ?>
+                    <?php if (Lesson::offlineEnabled($teacher['user_offline_sessions'])) { ?>
                         <div class="selector-switch  margin-bottom-12">
                             <label class="selector-switch__control">
+                                <span class="selector-switch__label"><?php echo Label::getLabel('LBL_OFFLINE_LESSON'); ?></span>
                                 <span class="selector-switch__action">
                                     <span class="switch switch--small">
                                         <input class="switch__label" type="checkbox" name="ordles_offline" onclick="cart.selectOfflineSession('<?php echo $address['usradd_id']; ?>');" value="1" <?php echo ($ordlesOffline) ? 'checked' : ''; ?> />
@@ -43,6 +44,7 @@ $max = 99;
                                 </span>
                             </label>
                             <span class="selector-switch__info">
+                                <?php echo Label::getLabel('LBL_SEE_ADDRESS_INFO'); ?>
                                 <span class="selector-switch__info-media is-hover">
                                     <svg class="icon icon--info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
                                         <g transform="translate(0.143)">

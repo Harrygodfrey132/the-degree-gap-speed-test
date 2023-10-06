@@ -108,12 +108,12 @@ class GroupClassSearch extends YocoachSearch
         if (!empty($post['grpcls_offline'])) {
             $this->addCondition('grpcls.grpcls_offline','=',AppConstant::YES);
         }
-        if (!empty($post['user_lat']) && !empty($post['user_lng'])) {
+        if (!empty($post['user_lat']) && !empty($post['user_lng']) && !empty($post['user_radius'])) {
             $this->addDistanceQuery($post['user_lat'], $post['user_lng'], $post['user_radius']);
         }
     }
 
-    private function addDistanceQuery($latitude, $longitude, $radius = 50)
+    private function addDistanceQuery($latitude, $longitude, $radius)
     {
         $this->joinTable(UserAddresses::DB_TBL, 'INNER JOIN', 'usradd.usradd_id = grpcls.grpcls_address_id', 'usradd');
         $sqlDistance = "(((acos(sin((" . $latitude . "*pi()/180)) * sin((`usradd`.`usradd_latitude`*pi()/180))+cos((" . $latitude . "*pi()/180)) * cos((`usradd`.`usradd_latitude`*pi()/180)) * cos(((" . $longitude . "-`usradd`.`usradd_longitude`)*pi()/180))))*180/pi())*60*1.1515*1.609344)";

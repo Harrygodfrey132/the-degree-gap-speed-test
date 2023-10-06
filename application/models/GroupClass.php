@@ -898,4 +898,9 @@ class GroupClass extends MyAppModel
         $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
+
+    public static function offlineEnabled($teacherEnabled = true): bool
+    {
+        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $teacherEnabled);
+    }
 }

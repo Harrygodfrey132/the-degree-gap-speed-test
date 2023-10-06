@@ -146,7 +146,9 @@ $submitBtn = $frm->getField('btn_submit');
                         <div class="field-set">
                             <div class="caption-wraper">
                                 <label class="field_label">
-                                    <?php echo $usrAddDefault->getCaption(); ?>
+                                    <?php $usrAddDefault->developerTags['cbHtmlBeforeCheckbox'] = '<span class="checkbox">';
+                                    $usrAddDefault->developerTags['cbHtmlAfterCheckbox'] = '<i class="input-helper"></i></span>';
+                                    echo $usrAddDefault->getCaption(); ?>
                                     <?php if ($usrAddDefault->requirement->isRequired()) { ?>
                                         <span class="spn_must_field">*</span>
                                     <?php } ?>

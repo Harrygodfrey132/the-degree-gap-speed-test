@@ -16,6 +16,8 @@ $enddateFld = $frm->getField('ordles_lesson_endtime');
 $enddateFld->addFieldtagAttribute('id', 'ordles_lesson_endtime');
 $enddateFld->addFieldtagAttribute('placeholder', Label::getLabel('LBL_END_TIME'));
 $offlineLesFld = $frm->getField('ordles_offline');
+$offlineLesFld->developerTags['cbHtmlBeforeCheckbox'] = '<span class="checkbox">';
+$offlineLesFld->developerTags['cbHtmlAfterCheckbox'] = '<i class="input-helper"></i></span>';
 $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
 ?>
 <!-- [ PAGE ========= -->

@@ -1,5 +1,7 @@
 <?php
 
+use Mpdf\Tag\Em;
+
 /**
  * Address Controller is used for handling addresses
  *  
@@ -16,11 +18,10 @@ class AddressesController extends DashboardController
      */
     public function __construct(string $action)
     {
-        if(!CommonHelper::checkOfflineSessionsEnabled()){
-            FatUtility::dieJsonError(Label::getLabel('MSG_MAINTENANCE_MODE_TEXT'));
+        if (!Lesson::offlineEnabled() && !GroupClass::offlineEnabled()) {
+            FatUtility::dieJsonError(Label::getLabel('MSG_MODULE_NOT_ENABLED'));
         }
         parent::__construct($action);
-
     }
 
 
@@ -44,7 +45,9 @@ class AddressesController extends DashboardController
         $frm = $this->getForm();
         $address = new UserAddresses($this->siteUserId);
         $data = $address->getAll($this->siteLangId, [$addressId]);
-        $frm->fill($data[0]);
+        if(!empty($data)){
+            $frm->fill($data[0]);
+        }
         $this->set('frm', $frm);
         $this->_template->render(false, false);
     }
@@ -60,21 +63,8 @@ class AddressesController extends DashboardController
         }
         $usrAdrsId = FatUtility::int($post['usradd_id']);
         $usrAdd = new UserAddresses($this->siteUserId, $usrAdrsId);
-        if ($usrAdrsId) {
-            $post['usradd_updated'] = date('Y-m-d H:i:s');
-        } else {
-            $post['usradd_created'] = date('Y-m-d H:i:s');
-        }
-        if ($post['usradd_default']) {
-            $usrAdd->clearDefault();
-        }
-        if (!$post['usradd_default'] && !$usrAdd->validateDefault()) {
-            $post['usradd_default'] = 1;
-        }
         $post['usradd_country_id'] = $this->siteUser['user_country_id'];
-        $post['usradd_user_id'] = $this->siteUserId;
-        $usrAdd->assignValues($post);
-        if (!$usrAdd->save()) {
+        if (!$usrAdd->saveRecord($post)) {
             FatUtility::dieJsonError($usrAdd->getError());
         }
         $data = [
@@ -92,7 +82,7 @@ class AddressesController extends DashboardController
     {
         $data = State::getNames($this->siteLangId, $this->siteUser['user_country_id']);
         if (empty($data)) {
-            MyUtility::dieJsonError(Label::getLabel('MSG_COMPLETE_YOUR_PROFILE_FIRST'));
+            MyUtility::dieJsonError(Label::getLabel('MSG_NO_STATES_FOUND_FOR_YOUR_COUNTRY'));
         }
         $frm = new Form('frmAddressInfo');
         $frm->addHiddenField('', 'usradd_id', 'usradd_id');

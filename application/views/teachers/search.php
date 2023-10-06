@@ -26,7 +26,7 @@ $isCourseEnabled = Course::isEnabled();
                             </span>
                         </label>
                     </div>
-                    <?php if (CommonHelper::checkOfflineSessionsEnabled()) { ?>
+                    <?php if (Lesson::offlineEnabled()) { ?>
                         <div class="switch-options__item">
                             <label class="switch-action is-hover">
                                 <span class="switch switch--small">
@@ -129,10 +129,10 @@ $isCourseEnabled = Course::isEnabled();
                     <div class="geo-location-bottom d-flex align-items-center">
                         <label class="radius" for="radius">
                             <?php echo Label::getLabel('LBL_Radius') ?>:
-                            <strong><span class="range-js">21</span> Kms </strong>
+                            <strong><span class="range-js"><?php echo $post['user_radius'] ?></span> <?php echo Label::getLabel('LBL_Kms'); ?> </strong>
                         </label>
                         <div class="geo-location-radius ml-5">
-                            <input class="geo-location_range geo-location_input pac-target-input gloc_autocomplete" id="radius" onkeyup="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="range" name="user_radius" value="<?php echo $post['user_radius'] ?>">
+                            <input min=10 max=100 class="geo-location_range geo-location_input pac-target-input gloc_autocomplete" id="radius" onchange="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="range" name="user_radius" value="<?php echo $post['user_radius'] ?>">
                         </div>
                     </div>
                 </div>

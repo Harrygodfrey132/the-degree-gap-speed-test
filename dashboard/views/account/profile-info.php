@@ -96,7 +96,7 @@
                                     <span class="menu__icon"></span>
                                 </a>
                             </li>
-                            <?php if (CommonHelper::checkOfflineSessionsEnabled()) { ?>
+                            <?php if (Lesson::offlineEnabled() || GroupClass::offlineEnabled()) { ?>
                                 <li class="menu__item profile--progress--menu">
                                     <a href="javascript:void(0);" class="address-form-js" onClick="addresses();">
                                         <?php echo Label::getLabel('LBL_ADDRESSES'); ?>

@@ -19,6 +19,8 @@ $enddateFld = $frm->getField('grpcls_end_datetime');
 $enddateFld->addFieldtagAttribute('id', 'end_datetime');
 $enddateFld->addFieldtagAttribute('placeholder', Label::getLabel('LBL_END_TIME'));
 $offlineClsFld = $frm->getField('grpcls_offline');
+$offlineClsFld->developerTags['cbHtmlBeforeCheckbox'] = '<span class="checkbox">';
+$offlineClsFld->developerTags['cbHtmlAfterCheckbox'] = '<i class="input-helper"></i></span>';
 $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
 ?>
 <!-- [ PAGE ========= -->
