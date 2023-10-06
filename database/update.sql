@@ -49,3 +49,4 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Lesson Scheduled' WHERE `lab
 UPDATE `tbl_language_labels` SET `label_caption` = '{learner_name} has scheduled {lesson_count} lesson(s).' WHERE  `label_key` = 'NOTIFI_DESC_TYPE_LESSON_SCHEDULED';
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.3.20230926' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.4.20231006' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

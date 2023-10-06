@@ -1,3 +1,16 @@
+## TV-4.7.4.20231006
+
+Fixes:
+
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+    bug-076248 - The teacher is able to upload 50 MB above video file for preview and lecture video
+    bug-076284 - Class settlement is not getting done if report an issue on the lesson with the same ID
+    bug-075718 - The course preview video is not coming and the lecture video is coming after deleting video from vdocipher panel 
+    bug-075585 - The teacher is able to submit the course for approval after deleting the course preview video 
+    bug-076098 - The teacher should receive a system notification if the student is scheduling the lesson at the time of chekout. 
+    bug-076205 - Course search is not working when language code is coming in the URL 
+    bug-075521 - Warnings are coming if upload a bigger size file for course preview video and lecture video
+
 ## TV-4.7.3.20230926
 
 Fixes:
