@@ -11,11 +11,11 @@ foreach ($threads as $sn => $row) {
         'thread_title' => $row['thread_title'],
         'thread_id' => $row['thread_id'],
         'thread_type' => $row['thread_type'],
-        'message_text' => $row['msg_text'],
+        'message_text' => $row['msg_text'] ?? '',
         'thusr_color' => $row['thusr_color'],
         'thread_read' => $row['thread_read'],
         'unread_count' => $row['thread_unread'],
-        'message_date' => MyDate::showDate(MyDate::convert($row['msg_created'],$siteTimezone), true),
+        'message_date' => MyDate::showDate(MyDate::convert($row['msg_created'] ?? '', $siteTimezone), true),
         'thread_image' => $image
     ]);
 }
