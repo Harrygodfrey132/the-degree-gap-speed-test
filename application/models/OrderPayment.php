@@ -406,10 +406,11 @@ class OrderPayment extends FatModel
             return false;
         }
         $subOrder = current($subOrders);
+        $tlanguageNames = TeachLanguage::getNames($subOrder['learner_lang_id'], [$subOrder['ordles_tlang_id']]);
         $tlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['learner_lang_id']);
         $lesson = new Lesson($subOrder['ordles_id'], User::LEARNER, $subOrder['learner_lang_id']);
         foreach ($subOrders as $key=>$subOrder) {
-            $subOrders[$key]['tlang_name'] = $tlangName;
+            $subOrders[$key]['tlang_name'] = $tlanguageNames[$subOrder['ordles_tlang_id']] ?? $tlangName;
         }
         $lesson->sendScheduledMail($subOrders);
         $teacherId = FatUtility::int($subOrder['ordles_teacher_id']);

@@ -49,3 +49,6 @@ UPDATE `tbl_language_labels` SET `label_caption` = '{learner_name} has scheduled
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.3.20230926' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.4.20231006' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+UPDATE `tbl_email_templates` SET `etpl_subject` = 'Lesson(s) Scheduled at {website_name}' WHERE `etpl_code` = 'learner_schedule_email' AND `etpl_lang_id` != 2;
+UPDATE `tbl_email_templates` SET `etpl_subject` = 'الدرس (الدروس) المقرر في {website_name}' WHERE `etpl_code` = 'learner_schedule_email' AND `etpl_lang_id` = 2;
