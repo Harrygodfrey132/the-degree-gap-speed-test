@@ -59,12 +59,12 @@ class ThreadMessage extends MyAppModel
         if (!$thread->setUsersReadStatus($sender)) {
             $this->error = $thread->getError();
         }
+        if (empty($msg) && !empty($upload)) {
+            $msg = Label::getLabel('LBL_ATTACHMENT_RECEIVED');
+        }
         foreach ($userIds as $id) {
             if ($sender == $id) {
                 continue;
-            }
-            if (empty($msg) && !empty($upload)) {
-                $msg = Label::getLabel('LBL_ATTACHMENT_RECEIVED');
             }
             $notif = new Notification($id, Notification::TYPE_NEW_MSG_RECEIVED);
             $notif->sendMessageNotification($sender, $msg);
