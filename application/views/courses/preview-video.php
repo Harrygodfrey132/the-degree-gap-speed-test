@@ -16,7 +16,7 @@
                     <svg fill="var(--color-danger)">
                         <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#issue"></use>
                     </svg>
-                    <span></span>
+                    <span><?php echo Label::getLabel("LBL_VIDEO_NOT_FOUND"); ?></span>
                 </div>
             </div>
         </div>
