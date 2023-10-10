@@ -65,7 +65,6 @@ class PageLangDataController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
 
-
         $pageKey = PageLangData::getAttributesById($plang_id, 'plang_key');
         if (empty($pageKey)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
@@ -93,11 +92,14 @@ class PageLangDataController extends AdminBaseController
         $this->objPrivilege->canEditPageLangData();
         $post = FatApp::getPostedData();
         $plang_key = FatApp::getPostedData('plang_key', FatUtility::VAR_STRING, '');
+        $plang_old_key = FatApp::getPostedData('plang_old_key', FatUtility::VAR_STRING, '');
         $lang_id = FatApp::getPostedData('plang_lang_id', FatUtility::VAR_INT, FatApp::getConfig('CONF_DEFAULT_LANG'));
         if (empty($plang_key) || $lang_id == 0) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-
+        if($plang_key != $plang_old_key ){
+            PageLangData::updateKeys($plang_key,$plang_old_key);
+        }
         $langData = PageLangData::getAttributesByKey($plang_key, FatApp::getConfig('CONF_DEFAULT_LANG'));
         if (empty($langData)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
@@ -114,7 +116,7 @@ class PageLangDataController extends AdminBaseController
         }
         $data = [
             'plang_lang_id' => $lang_id,
-            'plang_key' => $plang_key,
+            'plang_key' => $post['plang_key'],
             'plang_title' => $post['plang_title'],
             'plang_summary' => $post['plang_summary'],
             'plang_summary' => $post['plang_summary'],
@@ -187,7 +189,8 @@ class PageLangDataController extends AdminBaseController
     {
         $frm = new Form('frmPageLang');
         $frm->addHiddenField('', 'plang_lang_id', $langId);
-        $frm->addRequiredField(Label::getLabel('LBL_Page_Identifier'), 'plang_key', $plang_key, ['readonly' => 'readonly']);
+        $frm->addHiddenField('', 'plang_old_key', $plang_key);
+        $frm->addRequiredField(Label::getLabel('LBL_Page_Identifier'), 'plang_key', $plang_key);
         $frm->addRequiredField(Label::getLabel('LBL_Page_Title', $langId), 'plang_title');
         $frm->addTextBox(Label::getLabel('LBL_Page_Summary', $langId), 'plang_summary');
         $frm->addTextBox(Label::getLabel('LBL_Page_Warning', $langId), 'plang_warring_msg');
