@@ -15,7 +15,7 @@ foreach ($threads as $sn => $row) {
         'thusr_color' => $row['thusr_color'],
         'thread_read' => $row['thread_read'],
         'unread_count' => $row['thread_unread'],
-        'message_date' => MyDate::showDate(MyDate::convert($row['msg_created'] ?? '', $siteTimezone), true),
+        'message_date' => MyDate::showDate(MyDate::convert($row['thread_updated'] ?? '', $siteTimezone), true),
         'thread_image' => $image
     ]);
 }
