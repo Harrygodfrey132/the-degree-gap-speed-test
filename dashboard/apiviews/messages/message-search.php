@@ -14,7 +14,7 @@ foreach ($arrListing as $row) {
         'message_text' => $row['message_text'],
         'user_id' => $row['message_from_user_id'],
         'canDeleteAttachment' => ($fromMe && $minutes <= $deleteDuration),
-        'message_date' => MyDate::showTime($row['message_date']),
+        'message_date' => MyDate::showDate($row['message_date']),
         'attachment' => (!empty($attachmentsList[$row['message_id']])) ? [$attachmentsList[$row['message_id']]] : []
     ]);
 }

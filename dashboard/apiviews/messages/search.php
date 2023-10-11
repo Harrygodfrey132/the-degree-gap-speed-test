@@ -14,7 +14,7 @@ foreach ($arr_listing as $sn => $row) {
         'thread_id' => $row['thread_id'],
         'message_text' => $row['message_text'],
         'message_is_unread' => $row['message_is_unread'],
-        'message_date' => MyDate::showTime($row['message_date'], 'Y-m-d H:i'),
+        'message_date' => MyDate::showDate($row['message_date'], 'Y-m-d H:i'),
         'user_photo' => FatCache::getCachedUrl(MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $userId, Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '?t=' . time()
     ]);
 }
