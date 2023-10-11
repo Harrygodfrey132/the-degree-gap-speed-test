@@ -55,3 +55,4 @@ UPDATE `tbl_email_templates` SET `etpl_subject` = 'الدرس (الدروس) ا�
 
 DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_LIVE_VIDEO_CIPHER';
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_Video_Cipher_Live';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.5.20231011' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

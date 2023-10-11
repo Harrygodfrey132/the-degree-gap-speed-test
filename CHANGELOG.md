@@ -1,3 +1,16 @@
+## TV-4.7.5.20231011
+
+Fixes:
+
+    bug-076513 - The error message is not coming when vdocipher live setting is yes and teacher uploads the course preview video and lecture video
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+    bug-075521 - Warnings are coming if upload a bigger size file for course preview video and lecture video
+    bug-075718 - The course preview video is not coming and the lecture video is coming after deleting video from vdocipher panel
+    bug-076098 - The teacher should receive a system notification if the student is scheduling the lesson at the time of chekout
+    bug-076461 - Home-> Icon in the footer menu is showing Home text
+    bug-076217 - Need to fix the 'Enter' functionality in the messaging module
+    bug-076229 - Cross icon does not appear to delete the sent attachment to the user in the Chat window
+
 ## TV-4.7.4.20231006
 
 Fixes:
