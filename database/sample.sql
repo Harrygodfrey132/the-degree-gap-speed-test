@@ -58825,8 +58825,8 @@ CREATE TABLE `tbl_offer_prices` (
   `offpri_learner_id` int NOT NULL,
   `offpri_classes` int NOT NULL,
   `offpri_lessons` int NOT NULL,
-  `offpri_class_price` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]',
-  `offpri_lesson_price` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]	',
+  `offpri_class_price` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]' DEFAULT NULL,
+  `offpri_lesson_price` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]' DEFAULT NULL,
   `offpri_package_price` decimal(10,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
