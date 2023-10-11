@@ -1,4 +1,6 @@
 var lectureId;
+var videoSizeLbl;
+var videoSize;
 var errorMsg = '';
 $(function() {
     generalForm = function() {
@@ -147,7 +149,11 @@ $(function() {
             }
         }, { fOutMode: 'json' });
     };
-    uploadVideo = function() {
+    uploadVideo = function(_obj) {
+        if (_obj.files[0] && _obj.files[0].size > videoSize) {
+            fcom.error(videoSizeLbl);
+            return;
+        }
         var data = new FormData($('#frmCourses')[0]);
         fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setupVideo'), data, function(res) {
             if (res.status == 1) {
@@ -328,6 +334,11 @@ $(function() {
 
     setupLectureMedia = function(frm) {
         if (!$("#" + frm).validate()) {
+            return;
+        }
+        var _obj = $('#' + frm).find('input[name="lecsrc_link"]')[0];
+        if (_obj.files[0] && _obj.files[0].size > videoSize) {
+            fcom.error(videoSizeLbl);
             return;
         }
         var data = new FormData($("#" + frm)[0]);

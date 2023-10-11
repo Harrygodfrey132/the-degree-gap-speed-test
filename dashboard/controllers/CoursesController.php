@@ -114,6 +114,7 @@ class CoursesController extends DashboardController
         $this->set('courseId', $courseId);
         $this->set('siteLangId', $this->siteLangId);
         $this->set("includeEditor", true);
+        $this->set("videoSize", Afile::getAllowedUploadSize(Afile::TYPE_COURSE_PREVIEW_VIDEO));
         $this->_template->addJs(['js/jquery.tagit.js', 'js/jquery.ui.touch-punch.min.js']);
         $this->_template->render();
     }

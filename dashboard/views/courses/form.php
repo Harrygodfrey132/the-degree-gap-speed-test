@@ -26,8 +26,12 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
         </div>
     </div>
     <div class="page__body" id="pageContentJs"></div>
+    <?php
+        $label = str_replace('{size}', MyUtility::convertBitesToMb($videoSize), Label::getLabel('LBL_FILE_SIZE_SHOULD_BE_LESS_THEN_{size}_MB'));
+    ?>
     <script>
         var courseId = "<?php echo $courseId ?>";
         var siteLangId = "<?php echo $siteLangId; ?>";
+        videoSize = "<?php echo $videoSize; ?>";
+        videoSizeLbl = "<?php echo $label; ?>";
     </script>
-    
