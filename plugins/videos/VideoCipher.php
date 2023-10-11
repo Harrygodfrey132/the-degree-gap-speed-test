@@ -9,12 +9,9 @@ class VideoCipher extends VideoStreamer
 {
     private $apiKey;
     public  $params = [];
-    private $hostUrl = "";
+    private $hostUrl = 'https://dev.vdocipher.com/api/';
     public  $videoId;
 
-
-    const HOST_DEV = 'https://dev.vdocipher.com/api/';
-    const HOST_LIVE = 'https://vdocipher.com/api/';
     const VIDEO_URL = 'https://player.vdocipher.com/v2/';
 
     public function __construct()
@@ -33,10 +30,6 @@ class VideoCipher extends VideoStreamer
             $this->error = Label::getLabel("LBL_CIPHER_CONFIGURATION_NOT_SET");
             return false;
         }
-        
-        $isLive =  FatApp::getConfig('CONF_ENABLE_LIVE_VIDEO_CIPHER');
-        $this->hostUrl = ($isLive) ? self::HOST_LIVE : self::HOST_DEV;
-
         return true;
     }
 

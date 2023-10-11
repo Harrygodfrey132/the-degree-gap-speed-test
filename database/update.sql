@@ -52,3 +52,6 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.4.20231006' WHERE `tbl_conf
 
 UPDATE `tbl_email_templates` SET `etpl_subject` = 'Lesson(s) Scheduled at {website_name}' WHERE `etpl_code` = 'learner_schedule_email' AND `etpl_lang_id` != 2;
 UPDATE `tbl_email_templates` SET `etpl_subject` = 'الدرس (الدروس) المقرر في {website_name}' WHERE `etpl_code` = 'learner_schedule_email' AND `etpl_lang_id` = 2;
+
+DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_LIVE_VIDEO_CIPHER';
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_Video_Cipher_Live';
