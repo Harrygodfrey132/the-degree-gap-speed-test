@@ -121,7 +121,7 @@ class JitsiMeeting extends AbstractMeeting
         if (!$jwt = $this->getJwtToken($meet, $user)) {
             return false;
         }
-        $roomName = $this->settings['app_id'] . '/' . CommonHelper::removeSpecialChars($meet['title']);
+        $roomName = $this->settings['app_id'] . '/' . CommonHelper::removeSpecialChars($meet['default_title']);
         return [
             'jwt' => $jwt,
             'appID' => $this->settings['app_id'],
