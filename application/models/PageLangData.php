@@ -43,4 +43,15 @@ class PageLangData extends MyAppModel
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
+    public static function updateKeys($key, $oldKey)
+    {
+        $record = new TableRecord(PageLangData::DB_TBL);
+        $record->setFldValue('plang_key', $key);
+        if (!$record->update(['smt' => 'plang_key = ?', 'vals' => [$oldKey]])) {
+            return false;
+        }
+        return true;
+    }
+
+
 }
