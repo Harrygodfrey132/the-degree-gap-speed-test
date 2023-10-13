@@ -108,14 +108,14 @@ class Notification extends FatModel
         $this->title = $user['user_first_name'] . ' ' . $user['user_last_name'];
         $this->desc = $message;
         if (!empty($this->token)) {
-            $this->pushNotification();
+            $this->pushNotification($senderId);
         }
     }
 
-    public function pushNotification()
+    public function pushNotification($senderId = null)
     {
         $payload = json_encode([
-            'to' => $this->token, 'priority' => 'high', 'data' => ['type' => $this->type],
+            'to' => $this->token, 'priority' => 'high', 'data' => ['sender' => $senderId, 'type' => $this->type],
             'notification' => ['title' => substr(trim($this->title), 0, 80), 'body' => $this->desc],
         ]);
         $headers = ['Content-Type: application/json', 'Authorization: key=' . FatApp::getConfig('CONF_FIREBASE_SERVER_KEY')];
@@ -281,7 +281,7 @@ class Notification extends FatModel
     {
         $notifiIds = array_filter(FatUtility::int($notificationIds));
         $query = 'UPDATE ' . static::DB_TBL . ' SET  notifi_read="' . date('Y-m-d H:i:s') .
-            '"  WHERE notifi_id IN (' . implode(",", $notifiIds) . ') and notifi_user_id = ' . $this->userId;
+                '"  WHERE notifi_id IN (' . implode(",", $notifiIds) . ') and notifi_user_id = ' . $this->userId;
         if (!FatApp::getDb()->query($query)) {
             $this->error = FatApp::getDb()->getError();
             return false;
@@ -299,7 +299,7 @@ class Notification extends FatModel
     {
         $notifiIds = array_filter(FatUtility::int($notificationIds));
         $query = 'UPDATE ' . static::DB_TBL . ' SET  notifi_read=null WHERE notifi_id IN (' .
-            implode(",", $notifiIds) . ') and notifi_user_id = ' . $this->userId;
+                implode(",", $notifiIds) . ') and notifi_user_id = ' . $this->userId;
         if (!FatApp::getDb()->query($query)) {
             $this->error = FatApp::getDb()->getError();
             return false;
@@ -317,7 +317,7 @@ class Notification extends FatModel
     {
         $notifiIds = array_unique(array_filter(FatUtility::int($notificationIds)));
         $query = 'DELETE FROM ' . static::DB_TBL . ' WHERE notifi_id IN (' .
-            implode(",", $notifiIds) . ') and notifi_user_id = ' . $this->userId;
+                implode(",", $notifiIds) . ') and notifi_user_id = ' . $this->userId;
         if (!FatApp::getDb()->query($query)) {
             $this->error = FatApp::getDb()->getError();
             return false;
@@ -345,4 +345,5 @@ class Notification extends FatModel
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         return FatUtility::int($row['unread_count'] ?? 0);
     }
+
 }

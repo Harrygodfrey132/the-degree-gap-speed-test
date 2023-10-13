@@ -61,6 +61,7 @@ class Meeting extends FatModel
         $meetData = [
             'id' => $recordId . '_' . $recordType,
             'title' => static::lessonTitle($lesson),
+            'default_title' => static::lessonDefaultTitle($lesson),
             'duration' => $lesson['ordles_duration'],
             'starttime' => $lesson['ordles_lesson_starttime'],
             'endtime' => $lesson['ordles_lesson_endtime'],
@@ -101,6 +102,7 @@ class Meeting extends FatModel
         $meetData = [
             'id' => $recordId . '_' . $recordType,
             'title' => $class['grpcls_title'],
+            'default_title' => $class['grpcls_title_default'],
             'duration' => $class['grpcls_duration'],
             'starttime' => $class['grpcls_start_datetime'],
             'endtime' => $class['grpcls_end_datetime'],
@@ -305,6 +307,21 @@ class Meeting extends FatModel
                 ['{teachlang}', '{duration}'],
                 [$lesson['ordles_tlang_name'], $lesson['ordles_duration']],
                 Label::getLabel('LBL_{teachlang},_{duration}_MINUTES_OF_LESSON')
+        );
+    }
+
+    /**
+     * Lesson Default Title
+     * 
+     * @param array $lesson
+     * @return string
+     */
+    private static function lessonDefaultTitle(array $lesson): string
+    {
+        return str_replace(
+                ['{teachlang}', '{duration}'],
+                [$lesson['ordles_tlang_name_default'], $lesson['ordles_duration']],
+                Label::getLabel('LBL_{teachlang},_{duration}_MINUTES_OF_LESSON', FatApp::getConfig('CONF_DEFAULT_LANG'))
         );
     }
 

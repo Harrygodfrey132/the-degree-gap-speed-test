@@ -201,7 +201,6 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_API_KEY_MESSAGE', 'VdoCipher Api key for uploading videos on third party.');
 ALTER TABLE `tbl_courses` ADD `course_video_ready` TINYINT NOT NULL AFTER `course_preview_video`; 
 ALTER TABLE `tbl_lectures_resources` ADD `lecsrc_link_name` VARCHAR(150) NOT NULL AFTER `lecsrc_link`; 
-UPDATE `tbl_language_labels` SET `label_caption` = 'Students who watch a well-made promo video are 5X more likely to enroll in your course. We\'ve seen that statistic go up to 10X for exceptionally awesome videos. Important guidelines: {filesizeVideo}MB size; {extensionsVideo}.' WHERE `tbl_language_labels`.`label_id` = 1129; 
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_LIVE_VIDEO_CIPHER', '0', '0');
 
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_FOLDER_ID', '', '0');
@@ -246,6 +245,20 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Lesson Scheduled' WHERE `lab
 UPDATE `tbl_language_labels` SET `label_caption` = '{learner_name} has scheduled {lesson_count} lesson(s).' WHERE  `label_key` = 'NOTIFI_DESC_TYPE_LESSON_SCHEDULED';
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.3.20230926' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.4.20231006' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+UPDATE `tbl_email_templates` SET `etpl_subject` = 'Lesson(s) Scheduled at {website_name}' WHERE `etpl_code` = 'learner_schedule_email' AND `etpl_lang_id` != 2;
+UPDATE `tbl_email_templates` SET `etpl_subject` = 'الدرس (الدروس) المقرر في {website_name}' WHERE `etpl_code` = 'learner_schedule_email' AND `etpl_lang_id` = 2;
+
+DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_LIVE_VIDEO_CIPHER';
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_Video_Cipher_Live';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.5.20231011' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.6.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+-- For v4.2 release
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.7.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 --
 -- Dumping data for table `tbl_pages_language_data`
@@ -331,4 +344,3 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 (null, 'page-lang-data', 2, 'لوحه القياده', '', '', '', '', '\r\n'),
 (null, 'configurations', 1, ' General Settings', 'Get started by configuring the platform settings by going through each section and update the settings accordingly.', 'If you are not sure about any specific setting, please go through relevant section in user manual first before making changes.', '', '', '1. Manage the general settings like site language, currency and media etc under this section.\r\n2. Manage the shipping zones, countries, and states where your platform will be active.\r\nYou can always come back and change the settings under this module.\r\nUse the search bar at the top to look for sections faster.\r\nTurn on the maintenance mode toggle switch to notify the users that the site is currently down.'),
 (null, 'bible-content', 1, ' Video Content', 'Add and manage the video content displayed on the system front-end.', '', '', '', 'Add video content to promote the platform, share tutorials and trending topics or any other content you would like for the users to view on the plaform front-end.');
-

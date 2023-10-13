@@ -1,3 +1,169 @@
+## TV-4.7.7.20231013
+
+Fixes:
+
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+    bug-074995 - ERROR WHILE REPORT REGENERATION
+    bug-074773 - Language/Currency Switch Not visible when only 1 Language and Currency is Active
+    bug-074771 - Site stops working when another language is set Default and English is disabled
+    bug-074644 - The user is able to apply reward points if the “Enable Referral Rewards” setting is off
+    bug-074643 - get-badge-counts() function is called twice on user dashboard pages
+    bug-074642 - The learner should get the reward points back if the teacher cancels the lesson or class
+    bug-074641 - Active status is coming instead of Expired status in subscription orders exported file
+    bug-074638 - Price search should work on the currently selected currency if the currency is changed from base currency to another
+    bug-074633 - The course category name is coming in the admin panel but not coming in the exported file
+    bug-074632 - Redirect URL of Apple Login generated with 'http' instead of 'https'
+    bug-074631 - Identifier is coming in the video content listing but the title is coming in the exported file
+    bug-074630 - The category name is coming in the exported file but not coming in the faq category listing
+    bug-074603 - Zoom Update - To mark the session as completed automatically if the user joins the session from the mobile app
+    bug-074597 - Wallet payment method is coming when payment methods are getting disabled
+    bug-074596 - Reward points value is not coming in the order detail in the admin panel
+    bug-074593 - Identifier is coming in the testimonial listing but user name is coming in the exported file
+    bug-074591 - Column names are not coming the same as the admin panel in the exported files
+    bug-074590 - The video content and course languages module name is coming incorrect in the export history
+    bug-074589 - Plus(+) sign is not coming along with the dial code in the countries exported file
+    bug-074586 - The sequence of modules in the type filter should be correct on the export history page
+    bug-074584 - The column sequence is not same as the admin panel in teacher and course reviews files
+    bug-074575 - Records are not coming in the same order as the admin panel in the labels exported file
+    bug-074570 - Subcategories and featured columns are coming in the course sub-category exported file
+    bug-074539 - Module name and filter value are incorrect in the export history when exporting teacher preferences
+    bug-074520 - The column name is coming as “Teacher name” instead of “Learner name” in the course refund exported file
+    bug-074507 - Teacher wallet transaction comments should be relevant in case of lesson/class cancellation
+    bug-074506 - The learner is getting a refund without adjusting reward points on a class cancellation by the teacher
+    bug-074505 - The learner is getting a refund without adjusting reward points on a course cancellation
+    bug-074504 - The order amount is incorrect on subscription renewal if reward points were applied to the subscription order
+    bug-074503 - The user is able to use reward points at checkout with increased “Reward Point Minimum Use” setting
+    bug-074502 - The user is able to share referral link via email with an invalid email address
+    bug-074501 - Help text should be there for WhatsApp and Telegram social share
+    bug-074500 - Issues related to content in refer and earn module
+    bug-074499 - Notification should come to the users when reward points are credited after registration and settlement
+    bug-074488 - The user should be able to add multiple email addresses with the help of a comma
+    bug-074487 - Transaction records should not come if reward points are not used during the purchase
+    bug-074480 - Gross sales and rewards amounts are coming incorrect when reward points applied to course order
+    bug-074479 - Reward points amount is not adjusted in the admin earning after course settlement
+    bug-074478 - Reward points are getting used round off if their value is more than the order amount
+    bug-074477 - Reward points refund is coming multiple times on the course order
+    bug-074474 - A fatal error is coming when the admin adds/edits the course category and subcategory
+    bug-074468 - The net total is coming incorrect in the lessons, classes and courses orders listing
+    bug-074467 - All the orders are coming when viewing package order from the order detail page
+    bug-074464 - Referrer and referee are getting reward points on the first gift card and wallet orders
+    bug-074463 - Teacher-paid and admin earnings are calculated on the discounted amount on lesson/class cancellation
+    bug-074449 - Wallet credit notification is not coming to learner and teacher on cancellation
+    bug-074448 - Column sequence should be the same in the exported file as per the admin panel
+    bug-074443 - Reward points redeem option should be there for teacher and learner
+    bug-074434 - The minimum value should be 0 for reward points on registration and the first purchase
+    bug-074433 - Referrer's own name is coming in the purchase reward points transaction description
+    bug-074414 - The date and time format is not correct in the referrals listing
+    bug-074413 - The referrer and referee are not getting reward points on teacher registration
+    bug-074412 - The gap is not coming below the search button if no record is available
+    bug-074411 - Open the same popup as Facebook, WhatsApp and Twitter when sharing referral link using Telegram
+    bug-074410 - A warning is coming when sharing referral links using email and the “enable referral rewards” setting is turned off
+    bug-074409 - The user is able to change the referral code on refer and earn page
+    bug-074407 - The page is scrolling when clicking on copy url icon on refer and earn page
+    bug-074406 - Tooltips are coming twice when hovering over WhatsApp, Facebook and Twitter icons
+    bug-074405 - Warnings are coming when sending an email without any email address and with an invalid email address
+    bug-074400 - In Export history, filter column display teacher id when admin search data with teacher name
+    bug-074399 - Meta tag export files display all detail that is not in the listing
+    bug-074398 - Delete Record text is not implemented in the Export file from Forum taq
+    bug-074389 - Only the downloaded column should come in the listing and the status filter should not come
+    bug-074388 - The “Updated on” column value is coming incorrect in case the request status is pending
+    bug-074387 - Account details should come in one column in the withdrawn request exported file
+    bug-074385 - The ID column is not there in the withdraw request exported file
+    bug-074383 - The featured column is not there in the users exported file
+    bug-074382 - The verified column value is coming datetime instead of yes and no
+    bug-074381 - The exported file name should be meaningful
+    bug-074376 - In All Questions By default, only Portuguese Questions appear in the listing even if Portuguese data is not filtered
+    bug-074373 - Arabic site page Scrolled horizontally to last position When the user Copy paste content in the description field of Course and Forum Question
+    bug-074370 - Status filter is not available to filter data accordingly on Forum Tag in Admin Panel
+    bug-074367 - On every svg icon change, the platfrom shows broken links
+    bug-074365 - The fixer API after configuration doesnot work.
+    bug-074364 - Course detail is coming wrong when viewing the transaction detail
+    bug-074363 - Admin earnings pagination per page count is not working as per the setting
+    bug-074362 - The listing layout is not correct if no record found after the search
+    bug-074359 - Two transactions are coming in the admin earning report after class cancellation by the learner
+    bug-074358 - The cancellation fee is not going to admin when the learner cancels the lesson
+    bug-074357 - A warning is coming when a learner cancels the lesson or teacher cancel the booked class
+    bug-074356 - The statistics graph is coming empty for course commission and total sign-ups
+    bug-074353 - Rupee, euro etc symbols are not rendering correctly in the exported file
+    bug-074352 - "Teacher request" is coming instead of "all orders" in export history when exporting all orders
+    bug-074351 - In the Export File General title appears for package and group classes
+    bug-074344 - Order id is not coming in the format as coming in the admin panel
+    bug-074320 - Display Language Column in All Question listing or remove the language field from the search filter
+    bug-074317 - Question Added on, Comment added on date-time does not come as per Admin timeZone in All Questions
+    bug-074312 - The export history menu is not coming if only CSV export module permission is given
+    bug-074311 - The end date filter is not working on the admin earning report
+    bug-074309 - Variables are not rendering correctly in the admin earning report
+    bug-074308 - No Records are appearing in Reported Questions in the admin panel
+    bug-074307 - No Records are appearing in Requested Tag in the admin panel
+    bug-074296 - The back button is missing in the Blog Subcategory listing and the user jumps on the Main category when changing the listing order in Subcategory
+    bug-074295 - In Place of the Featured Column Sub Category column appears in the .csv file when downloaded from the Blog Sub-category page
+    bug-074292 - The Featured column is missing in the admin panel in the Blog Subcategory listing
+    bug-074290 - The Featured column is missing in the export file for Blog Category
+    bug-074234 - Some of the records data is not matching in the sales and settlement report exported file
+    bug-074233 - The rewards column is not coming in the sales report exported file
+    bug-074231 - The course column is not coming in the teacher performance exported file
+    bug-074230 - "NA" is coming instead of "Free trial" in lesson orders exported file
+    bug-074223 - Some of the column headings is coming incorrect in the gift card orders exported file
+    bug-074222 - The date time is not coming as per the admin timezone in the gift card orders listing
+    bug-074221 - All the records are getting exported after filtering the record in class orders
+    bug-074220 - The amount column is not coming in the subscription orders listing
+    bug-074219 - The status column is not coming in all orders exported file
+    bug-074208 - No. Of Counts does not decrease on the receiver side when the sender deletes his attachment message
+    bug-074205 - Email Notification functionalty is not working for Unread message
+    bug-074204 - When the sender deletes the attachment then an empty message with the name and date-time is displayed on the chat window
+    bug-074203 - Highlight the listing of a group chat and personal Chat which is currently open in the detail section
+    bug-074201 - Group Chat doesn't remove from the Chat page when the tutor cancels his own Group Class
+    bug-074200 - A Cancel Success toast message does not appear on the screen when a tutor cancels the Group class
+    bug-074198 - No. of message Count appears 2 when the user sends content with an Attachment in a single message
+    bug-074197 - According to the Site language updation, the group class title is not updating in the tutor listing
+    bug-074196 - Message icon redirect Link is wrong on the home page
+    bug-074155 - User is not able to see the full name of the group in a tooltip when the mouse pointer hovers over the chat listing
+    bug-074050 - Teacher is not able to set lesson prices of more than 9999.99
+    bug-074021 - The deprecated error is coming in the latest blog section of the homepage
+    bug-074019 - The teacher is able to attach/change/remove lesson plans with another teacher lesson/class
+    bug-074018 - The teacher is able to download other user experience attachment
+    bug-074017 - Learner/Teacher is able to download other user lesson plan attachment
+    bug-074016 - Learner/Teacher is able to view attached lesson/class plan of other users
+    bug-073982 - The back button is not working correctly in account settings if the bank payout is inactive
+    bug-073919 - Home page top subjects are coming according to the sold count.
+    bug-073918 - Language is changeing to English automatically.
+    bug-073877 - Apply to teach page is not working with Arabic language.
+    bug-073486 - Few Issues related to emails template content
+    bug-073485 - The forum question comment link is not working correctly in the frotend question listing
+    bug-073435 - Blue screen is coming in the mobile browser if admin log in to any user profile 
+
+## TV-4.7.6.20231013
+
+Fixes:
+
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+
+## TV-4.7.5.20231011
+
+Fixes:
+
+    bug-076513 - The error message is not coming when vdocipher live setting is yes and teacher uploads the course preview video and lecture video
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+    bug-075521 - Warnings are coming if upload a bigger size file for course preview video and lecture video
+    bug-075718 - The course preview video is not coming and the lecture video is coming after deleting video from vdocipher panel
+    bug-076098 - The teacher should receive a system notification if the student is scheduling the lesson at the time of chekout
+    bug-076461 - Home-> Icon in the footer menu is showing Home text
+    bug-076217 - Need to fix the 'Enter' functionality in the messaging module
+    bug-076229 - Cross icon does not appear to delete the sent attachment to the user in the Chat window
+
+## TV-4.7.4.20231006
+
+Fixes:
+
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+    bug-076248 - The teacher is able to upload 50 MB above video file for preview and lecture video
+    bug-076284 - Class settlement is not getting done if report an issue on the lesson with the same ID
+    bug-075718 - The course preview video is not coming and the lecture video is coming after deleting video from vdocipher panel 
+    bug-075585 - The teacher is able to submit the course for approval after deleting the course preview video 
+    bug-076098 - The teacher should receive a system notification if the student is scheduling the lesson at the time of chekout. 
+    bug-076205 - Course search is not working when language code is coming in the URL 
+    bug-075521 - Warnings are coming if upload a bigger size file for course preview video and lecture video
+
 ## TV-4.7.3.20230926
 
 Fixes:

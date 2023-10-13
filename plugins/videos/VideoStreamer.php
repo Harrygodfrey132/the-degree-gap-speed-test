@@ -56,6 +56,13 @@ class VideoStreamer extends FatModel
             $this->error = Label::getLabel('LBL_CANNOT_UPLOAD_FILE._PLEASE_CONTACT_YOUR_ADMIN.');
             return false;
         }
+        $allowedSize = Afile::getAllowedUploadSize($type);
+        if ($file["size"] > $allowedSize) {
+            $label = Label::getLabel('LBL_FILE_SIZE_SHOULD_BE_LESS_THEN_{size}_MB');
+            $this->error = str_replace('{size}', MyUtility::convertBitesToMb($allowedSize), $label);
+            return false;
+        }
+
         $VideoExtentions = Afile::getAllowedExts($type);
         $fileExtention = pathinfo($file['name'], PATHINFO_EXTENSION);
 
