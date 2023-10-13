@@ -68,13 +68,12 @@ class JitsiMeeting extends AbstractMeeting
 
     private function getJwtToken(array $meet, array $user)
     {
-        $roomName = CommonHelper::removeSpecialChars($meet['title']);
         $payload = json_encode([
             'iss' => 'chat',
             'aud' => 'jitsi',
             'exp' => time() + 7200,
             'nbf' => time() - 10,
-            'room' => $roomName,
+            'room' => '*',
             'sub' => $this->settings['app_id'],
             'context' => [
                 'user' => [
@@ -122,14 +121,14 @@ class JitsiMeeting extends AbstractMeeting
         if (!$jwt = $this->getJwtToken($meet, $user)) {
             return false;
         }
-        $roomName = $this->settings['app_id'] . '/' . CommonHelper::removeSpecialChars($meet['title']);
+        $roomName = $this->settings['app_id'] . '/' . CommonHelper::removeSpecialChars($meet['default_title']);
         return [
             'jwt' => $jwt,
             'appID' => $this->settings['app_id'],
             'roomName' => $roomName,
             'id' => $meet['id'],
             'title' => MyUtility::createSlug($meet['title']),
-            'joinUrl' => MyUtility::makeFullUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
+            'joinUrl' => MyUtility::makeUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
             'appUrl' => null
         ];
     }

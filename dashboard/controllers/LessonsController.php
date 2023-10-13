@@ -178,6 +178,8 @@ class LessonsController extends DashboardController
         }
         $tlangId = FatUtility::int($lesson['ordles_tlang_id']);
         $lesson['ordles_tlang_name'] = TeachLanguage::getLangById($tlangId, $this->siteLangId);
+        $lesson['ordles_tlang_name_default'] = TeachLanguage::getLangById($tlangId, FatApp::getConfig('CONF_DEFAULT_LANG'));
+        
         /* Initialize Meeting */
         $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
         if (!$meetingObj->initMeeting($lesson['ordles_metool_id'])) {
