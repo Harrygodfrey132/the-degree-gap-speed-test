@@ -217,8 +217,7 @@ class ClassesController extends DashboardController
         if ($this->siteUserType == User::LEARNER && is_null($class['grpcls_teacher_starttime'])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_LET_THE_TEACHER_START_CLASS'));
         }
-        $class['grpcls_title_default'] = GroupClass::getAttributesById($classId, 'grpcls_title');
-
+        $class['grpcls_title_default'] = GroupClass::getAttributesById($class['grpcls_id'], 'grpcls_title');
         /* Initialize Meeting */
         $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
         if (!$meetingObj->initMeeting($class['grpcls_metool_id'])) {
