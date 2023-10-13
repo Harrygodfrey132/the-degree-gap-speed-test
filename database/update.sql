@@ -257,13 +257,11 @@ DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_Video_Cipher_Live';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.5.20231011' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.6.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
--- For v4.2 release
-UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.7.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 --
 -- Dumping data for table `tbl_pages_language_data`
 --
-
+TRUNCATE `tbl_pages_language_data`;
 INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES
 (null, 'home', 1, 'Dashboard', 'Get an overview of sales stats, analytics, recent orders, users\' activities, top-selling languages/subjects, and much more.', 'Configure the Google Analytics keys from the Third Party API settings section to view the website traffic and analytics data on the dashboard.', '', '', ''),
 (null, 'Users', 1, 'Users', 'View and manage all the users that register on the platform, including teachers and learners. ', 'Every teacher is automatically registered as a learner on the platform.', '', '', '\r\n<div>1. Mark the best performing teacher(s) as Featured using the Edit form.</div>\r\n<div>2. Download the users data in a CSV file to keep it backed up, or to use it outside of the platform.</div>\r\n<div>3. Each user\'s details can be edited. If need be, log into any user\'s account and make changes on their panel. Being a system admin, you have the complete authority to access and make edits in any user\'s panel.</div>\r\n<div>4. Manage the users registration-related configuration under Manage Settings > General Settings  > System </div>'),
@@ -344,3 +342,7 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 (null, 'page-lang-data', 2, 'لوحه القياده', '', '', '', '', '\r\n'),
 (null, 'configurations', 1, ' General Settings', 'Get started by configuring the platform settings by going through each section and update the settings accordingly.', 'If you are not sure about any specific setting, please go through relevant section in user manual first before making changes.', '', '', '1. Manage the general settings like site language, currency and media etc under this section.\r\n2. Manage the shipping zones, countries, and states where your platform will be active.\r\nYou can always come back and change the settings under this module.\r\nUse the search bar at the top to look for sections faster.\r\nTurn on the maintenance mode toggle switch to notify the users that the site is currently down.'),
 (null, 'bible-content', 1, ' Video Content', 'Add and manage the video content displayed on the system front-end.', '', '', '', 'Add video content to promote the platform, share tutorials and trending topics or any other content you would like for the users to view on the plaform front-end.');
+
+
+-- For v4.2 release
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.7.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
