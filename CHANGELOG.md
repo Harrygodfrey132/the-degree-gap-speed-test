@@ -1,5 +1,9 @@
 ## TV-4.7.7.20231013
 
+Tasks:
+
+    task-113515 - Admin Help Desk - Labels Data Updates.
+
 Fixes:
 
     bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
