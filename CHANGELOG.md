@@ -1,3 +1,9 @@
+## TV-4.7.6.20231013
+
+Fixes:
+
+    bug-076067 - The meeting name is incorrect on the Jitsi meeting tool
+
 ## TV-4.7.5.20231011
 
 Fixes:
