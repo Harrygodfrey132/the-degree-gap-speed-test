@@ -57,3 +57,4 @@ DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_LIVE_VIDEO_CIP
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_Video_Cipher_Live';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.5.20231011' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.6.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.1.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
