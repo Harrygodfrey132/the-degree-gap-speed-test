@@ -1,7 +1,7 @@
 <p align="center"><a href="https://elearning.yo-coach.com/" target="_blank"><img src="https://elearning.yo-coach.com/images/yocoach-logo.svg" width="400"></a></p>
 
 
-**<p align="center">Version RV-4.1.0</p>**
+**<p align="center">Version RV-4.1.2</p>**
 
 ## About YoCoach
 
