@@ -7,9 +7,7 @@
 
         <ul class="leftmenu">
             <!--Dashboard-->
-            <?php if ($objPrivilege->canViewAdminDashboard(true)) { ?>
-                <li><a href="<?php echo MyUtility::makeUrl(); ?>"><?php echo Label::getLabel('LBL_DASHBOARD'); ?></a></li>
-            <?php } ?>
+            <li><a href="<?php echo MyUtility::makeUrl(); ?>"><?php echo Label::getLabel('LBL_DASHBOARD'); ?></a></li>
             <?php
             if (
                     $objPrivilege->canViewUsers(true) || $objPrivilege->canViewTeacherRequests(true) || $objPrivilege->canViewWithdrawRequests(true) ||

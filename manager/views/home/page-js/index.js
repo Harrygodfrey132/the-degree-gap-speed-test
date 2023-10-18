@@ -5,6 +5,7 @@ var chartEventData = null;
 var chartTrafficData = null;
 var eventChart = null;
 var trafficChart = null;
+var canView = '';
 (function () {
     getTopClassLanguage = function (interval, intervalText) {
         $('.topClassLanguage').html('<li>' + fcom.getLoader() + '</li>');
@@ -88,29 +89,32 @@ $(document).ready(function () {
     $position = (layoutDirection != 'rtl') ? 'start' : 'end';
 });
 $(document).ready(function () {
-    getStatisticsData();
-    getTopClassLanguage();
-    getTopLessonLanguage();
-    getEventMeasurements();
-    getTrafficAcquitions();
-    getTopCourseCategories();
-    $('.carousel--oneforth-js').slick(getSlickSliderSettings(4));
-    $('.statistics-nav-js li a').click(function () {
-        $('.statistics-tab-js .tabs_panel').hide();
-        $('.statistics-nav-js li a').removeClass('active');
-        var activeTab = $(this).attr('rel');
-        $(this).addClass('active');
-        $("#" + activeTab).show();
-        if ($(this).attr('data-chart')) {
-            if (activeTab == 'tabs_1') {
-                callChart('lessonEarning--js', Object.keys(chartData.lessonData), Object.values(chartData.lessonData), position);
-            } else if (activeTab == 'tabs_2') {
-                callChart('classEarning--js', Object.keys(chartData.classData), Object.values(chartData.classData), position);
-            } else if (activeTab == 'tabs_3') {
-                callChart('courseEarning--js', Object.keys(chartData.courseData), Object.values(chartData.courseData), position);
-            } else if (activeTab == 'tabs_4') {
-                callChart('userSignups--js', Object.keys(chartData.userData), Object.values(chartData.userData), position);
+    console.log(canView);
+    if (canView == '1') {
+        getStatisticsData();
+        getTopClassLanguage();
+        getTopLessonLanguage();
+        getEventMeasurements();
+        getTrafficAcquitions();
+        getTopCourseCategories();
+        $('.carousel--oneforth-js').slick(getSlickSliderSettings(4));
+        $('.statistics-nav-js li a').click(function () {
+            $('.statistics-tab-js .tabs_panel').hide();
+            $('.statistics-nav-js li a').removeClass('active');
+            var activeTab = $(this).attr('rel');
+            $(this).addClass('active');
+            $("#" + activeTab).show();
+            if ($(this).attr('data-chart')) {
+                if (activeTab == 'tabs_1') {
+                    callChart('lessonEarning--js', Object.keys(chartData.lessonData), Object.values(chartData.lessonData), position);
+                } else if (activeTab == 'tabs_2') {
+                    callChart('classEarning--js', Object.keys(chartData.classData), Object.values(chartData.classData), position);
+                } else if (activeTab == 'tabs_3') {
+                    callChart('courseEarning--js', Object.keys(chartData.courseData), Object.values(chartData.courseData), position);
+                } else if (activeTab == 'tabs_4') {
+                    callChart('userSignups--js', Object.keys(chartData.userData), Object.values(chartData.userData), position);
+                }
             }
-        }
-    });
+        });
+    }
 });
