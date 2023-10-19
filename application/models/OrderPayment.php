@@ -405,7 +405,7 @@ class OrderPayment extends FatModel
             'teacher.user_lang_id as teacher_lang_id',
             'teacher.user_first_name as teacher_first_name',
             'teacher.user_last_name as teacher_last_name',
-            'teacher.user_email as teacher_email',
+            'teacher.user_email as teacher_email', 'teacher.user_timezone as teacher_timezone',
             'ordles_duration', 'ordles_lesson_starttime', 'ordles_lesson_endtime'
         ]);
         $subOrderObj->doNotCalculateRecords();

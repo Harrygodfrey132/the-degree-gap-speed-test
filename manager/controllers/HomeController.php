@@ -16,7 +16,7 @@ class HomeController extends AdminBaseController
     public function __construct(string $action)
     {
         parent::__construct($action);
-        $this->objPrivilege->canViewAdminDashboard();
+        
     }
 
     /**
@@ -35,6 +35,7 @@ class HomeController extends AdminBaseController
             'objPrivilege' => $this->objPrivilege,
             'stats' => AdminStatistic::getDashboardStats(),
             'regendatedtime' => $regendatedtime,
+            'canView' => $this->objPrivilege->canViewAdminDashboard(true),
         ]);
         $this->_template->render();
     }
@@ -44,6 +45,7 @@ class HomeController extends AdminBaseController
      */
     public function dashboardStatChart()
     {
+        $this->objPrivilege->canViewAdminDashboard();
         $userData = array_column(AdminStatistic::getUsersStat(MyDate::TYPE_LAST_12_MONTH), 'totalUser', 'groupDate');
         $lessonData = array_column(AdminStatistic::getAdminLessonEarningStats(MyDate::TYPE_LAST_12_MONTH), 'les_earnings', 'groupDate');
         $classData = array_column(AdminStatistic::getAdminClassEarningStats(MyDate::TYPE_LAST_12_MONTH), 'cls_earnings', 'groupDate');
@@ -64,6 +66,7 @@ class HomeController extends AdminBaseController
      */
     public function topClassLanguages()
     {
+        $this->objPrivilege->canViewAdminDashboard();
         $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
         $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
         $this->set('statsInfo', AdminStatistic::classTopLanguage($this->siteLangId, $interval, 50));
@@ -75,6 +78,7 @@ class HomeController extends AdminBaseController
      */
     public function topLessonLanguages()
     {
+        $this->objPrivilege->canViewAdminDashboard();
         $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
         $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
         $this->set('statsInfo', AdminStatistic::lessonTopLanguage($this->siteLangId, $interval, 50));
@@ -86,6 +90,7 @@ class HomeController extends AdminBaseController
      */
     public function topCourseCategories()
     {
+        $this->objPrivilege->canViewAdminDashboard();
         $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
         $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
         $stats = (Course::isEnabled()) ? AdminStatistic::courseTopCategories($this->siteLangId, $interval, 50) : [];
@@ -98,6 +103,7 @@ class HomeController extends AdminBaseController
      */
     public function googleAnalyticsEvents()
     {
+        $this->objPrivilege->canViewAdminDashboard();
         $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
         $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
         $datetime = MyDate::getStartEndDate($interval, NULL, false, 'Y-m-d');
@@ -118,6 +124,7 @@ class HomeController extends AdminBaseController
      */
     public function googleAnalyticsTrafficAcquitions()
     {
+        $this->objPrivilege->canViewAdminDashboard();
         $interval = FatApp::getPostedData('interval', FatUtility::VAR_INT, MyDate::TYPE_ALL);
         $interval = (!array_key_exists($interval, MyDate::getDurationTypesArr())) ? MyDate::TYPE_ALL : $interval;
         $datetime = MyDate::getStartEndDate($interval, NULL, false, 'Y-m-d');

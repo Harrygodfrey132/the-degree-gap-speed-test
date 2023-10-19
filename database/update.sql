@@ -346,3 +346,6 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 
 -- For v4.2 release
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.7.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.1.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+

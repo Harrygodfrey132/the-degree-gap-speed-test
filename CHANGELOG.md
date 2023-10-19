@@ -136,6 +136,60 @@ Fixes:
     bug-073485 - The forum question comment link is not working correctly in the frotend question listing
     bug-073435 - Blue screen is coming in the mobile browser if admin log in to any user profile 
 
+## RV-4.1.2 (16-10-2023)
+
+Features:
+
+    - Jitsi(JAAS) a new Meeting Tool
+    - VdoCipher integration for course
+
+Enhancements:
+
+    - Updated policies for FB app updates
+    - Fixes for mobile API zoom showing web login when joining meeting
+    - Updated translator language code to lower case
+    - Browse Tutors Background image can be updated from CMS section
+
+Fixes:
+
+    bug-073919 - Home page top subjects are coming according to the sold count. 
+    bug-073918 - Language is changeing to English automatically. 
+    bug-073486 - Few Issues related to emails template content 
+    bug-073877 - Apply to teach page is not working with Arabic language. 
+    bug-074245 - The icons are blurry once uploaded on the platform
+    bug-074365 - The fixer API after configuration doesnot work. 
+    bug-074367 - On every svg icon change, the platfrom shows broken links
+    bug-074771 - Site stops working when another language is set Default and English is disabled
+    bug-074773 - Language/Currency Switch Not visible when only 1 Language and Currency is Active 
+    bug-074854 - More Courses on Course Detail Page Generate Invalid URL in case of Special Characters 
+    bug-075488 - Courses on Teacher Details Page Generate Invalid URL in case of Special Characters 
+    bug-075467 - Terms and condition link is not updating. 
+    bug-075280 - Login Protected functionality issue on the header pages 
+    bug-076217 - Need to fix the 'Enter' functionality in the messaging module 
+    bug-076273 - My teacher's listing is not coming and a continuous loader is coming query update
+    bug 076271 - Time is not coming as per the learner timezone in the messaging, notification and wallet screen
+    bug-075907 - Showing errors in headers and footers on 404 pages
+    bug-075984 - Special characters are not rendering properly in meta listing headings. 
+    bug-076284 - Class settlement is not getting done if report an issue on the lesson with the same ID 
+    bug-076098 - The teacher should receive a system notification if the student is scheduling the lesson at the time of chekout
+    bug-076461 - Home-> Icon in the footer menu is showing Home text
+    bug-076217 - Need to fix the 'Enter' functionality in the messaging module
+    bug-076229 - Cross icon does not appear to delete the sent attachment to the user in the Chat window
+    bug-076205 - Course search is not working when language code is coming in the URL 
+    bug-075177 - Relevant error messages are not coming if Google Analytics related settings are incorrect
+    bug-075301 - Notes take a random language When the user adds on a free trial lesson from the video call page
+    bug-075591 - The Google Analytics section design is not correct on the admin dashboard page
+    bug-075173 - The event is not recorded for booking and confirm order 
+    bug-075264 - User is not able to book lessons with a Wallet payment
+    bug-075174 - UI and spelling issues related to Google Analytics blocks
+    bug-075178 - The data does not match on the admin dashboard and Google Analytics dashboard
+    bug-075250 - A warning is coming for a teacher record in favorite teacher's listing
+
+## RV-4.1.1 (12-09-2023)
+
+    - Zoom meeting tool version upgrade
+    - Google Analytics 4 version upgrade
+    
 ## TV-4.7.6.20231013
 
 Fixes:

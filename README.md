@@ -1,7 +1,7 @@
 <p align="center"><a href="https://elearning.yo-coach.com/" target="_blank"><img src="https://elearning.yo-coach.com/images/yocoach-logo.svg" width="400"></a></p>
 
 
-**<p align="center">Version RV-4.1.0</p>**
+**<p align="center">Version RV-4.1.2</p>**
 
 ## About YoCoach
 
@@ -65,6 +65,8 @@ The following technical requirements are needed to set up Yo!Coach:
 
 ## Version History
 
+- **Version 4.1.2**: Enhancements in pre-recorded courses module. Integrated VdoCipher for uploading private videos instead of public YouTube urls. Integrated Jitsi meeting tool.
+- **Version 4.1.1**: Enhancements for the deprecated module. Updated Zoom meeting tool SDK and integrated the Google Analytics 4 version.
 - **Version 4.1**: Online Tutor, Featured Tutor, Session Recording, Admin Manageable & Hourly Prices,  Login with Apple, Google Tag Manager, Text Translator API, Currency conversion(Fixer API), Globalisation of Currency formats, Auto Meta tags for Teachers/Classes/Packages, Mobile Applications Supported and  UI/UX improvements and Bug fixes.
 - **Version 4.0**: Pre-recorded courses module with sections and lectures consisting of videos, text, images and additional attached resources. Provides certificates optionally that are issued by the platform on course completion.
 - **Version 3.0**: YoCoach V3’s software architecture is re-designed to handle and manage high user data, While taking care of quality code and system performance
@@ -115,7 +117,14 @@ The following technical requirements are needed to set up Yo!Coach:
 
     Download and unzip user-uploads to root directory and then remove `user-uploads.zip`.
 
-		wget https://download.yo-coach.com/4.1/language/user-uploads.zip
+		URLs:
+		Language        https://download.yo-coach.com/4.1/language/user-uploads.zip
+		Business        https://download.yo-coach.com/4.1/business/user-uploads.zip
+		Elearning       https://download.yo-coach.com/4.1/elearning/user-uploads.zip
+		Online Tutoring https://download.yo-coach.com/4.1/tutoring/user-uploads.zip
+		Wellness        https://download.yo-coach.com/4.1/wellness/user-uploads.zip
+
+		wget <URL>
 		unzip user-uploads.zip -d .
 		rm user-uploads.zip
 
@@ -131,6 +140,18 @@ The following technical requirements are needed to set up Yo!Coach:
 
 		mysql -u mysqlUsername -p mysqlDatabase < database/sample.sql
 		mysqlPassword
+
+    **Note:** For niche specific installations, download the required database from the following links, import and remove the file.
+
+		Business        https://download.yo-coach.com/4.1/business/sample.sql
+		Elearning       https://download.yo-coach.com/4.1/elearning/sample.sql
+		Online Tutoring https://download.yo-coach.com/4.1/tutoring/sample.sql
+		Wellness        https://download.yo-coach.com/4.1/wellness/sample.sql
+
+		wget <URL>
+		mysql -u mysqlUsername -p mysqlDatabase < sample.sql
+		mysqlPassword
+		rm sample.sql
 
 8. **Connect Database**
 

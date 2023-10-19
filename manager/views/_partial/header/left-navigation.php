@@ -10,19 +10,17 @@
     <div class="sidebar-menu sidebarMenuJs" id="sidebar-menu">
         <ul class="menu" id="sidebarNavLinks">
             <!--Dashboard-->
-            <?php if ($objPrivilege->canViewAdminDashboard(true)) { ?>
-                <li class="menu-item">
-                    <a class="menu-section navLinkJs" href="<?php echo MyUtility::makeUrl(); ?>">
-                        <span class="menu-icon">
-                            <svg class="svg " width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-dashboard">
-                            </use>
-                            </svg>
-                        </span>
-                        <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_DASHBOARD'); ?></span>
-                    </a>
-                </li>
-            <?php } ?>
+            <li class="menu-item">
+                <a class="menu-section navLinkJs" href="<?php echo MyUtility::makeUrl(); ?>">
+                    <span class="menu-icon">
+                        <svg class="svg " width="24" height="24">
+                        <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-dashboard">
+                        </use>
+                        </svg>
+                    </span>
+                    <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_DASHBOARD'); ?></span>
+                </a>
+            </li>
             <?php
             if (
                     $objPrivilege->canViewUsers(true) || $objPrivilege->canViewTeacherRequests(true) || $objPrivilege->canViewWithdrawRequests(true) ||
@@ -33,7 +31,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-user" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-users">
+                            <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-users">
                             </use>
                             </svg>
                         </span>
@@ -99,7 +97,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#group-classes" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-group-class"> </use>
+                            <use xlink:href="/admin<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-group-class"> </use>
                             </svg>
                         </span>
                         <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_GROUP_CLASSES'); ?></span>
@@ -141,7 +139,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-courses" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-courses"> </use>
+                            <use xlink:href="/admin<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-courses"> </use>
                             </svg>
                         </span>
                         <span class="menu-title menuTitleJs"><?php echo Label::getLabel('LBL_MANAGE_COURSES'); ?></span>
@@ -222,7 +220,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-orders" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-orders">
+                            <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-orders">
                             </use>
                             </svg>
                         </span>
@@ -304,7 +302,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue-reported" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-bug">
+                            <use xlink:href="/admin<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-bug">
                             </use>
                             </svg>
                         </span>
@@ -341,7 +339,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teacher-preferences" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-teacher">
+                            <use xlink:href="/admin<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-teacher">
                             </use>
                             </svg>
                         </span>
@@ -429,7 +427,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-cms" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-CMS">
+                            <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-CMS">
                             </use>
                             </svg>
                         </span>
@@ -545,7 +543,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-setting" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-system-settings">
+                            <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-system-settings">
                             </use>
                             </svg>
                         </span>
@@ -639,7 +637,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-blogs" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-blog">
+                            <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-blog">
                             </use>
                             </svg>
                         </span>
@@ -695,7 +693,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-seo" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-SEO">
+                            <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-SEO">
                             </use>
                             </svg>
                         </span>
@@ -769,7 +767,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#view-reports" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/images/retina/sprite-aside-menu.svg#icon-reports">
+                            <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-reports">
                             </use>
                             </svg>
                         </span>
@@ -846,7 +844,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#discussion-forum" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-forum">
+                            <use xlink:href="/admin<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-forum">
                             </use>
                             </svg>
                         </span>
@@ -900,7 +898,7 @@
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mobile-applications" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
                             <svg class="svg" width="24" height="24">
-                            <use xlink:href="/admin/images/retina/sprite-aside-menu.svg#icon-mobile-app">
+                            <use xlink:href="/admin<?php echo CONF_WEBROOT_BACKEND ?>retina/sprite-aside-menu.svg#icon-mobile-app">
                             </use>
                             </svg>
                         </span>
