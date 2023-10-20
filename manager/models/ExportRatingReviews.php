@@ -15,10 +15,10 @@ class ExportRatingReviews extends Export
             'learner_name' => Label::getLabel('LBL_REVIEW_BY'),
             'teacher_name' => Label::getLabel('LBL_REVIEW_TO'),
             'ratrev_title' => Label::getLabel('LBL_REVIEW_TITLE'),
-            'ratrev_detail' => Label::getLabel('LBL_REVIEW_DETAILS'),
-            'ratrev_overall' => Label::getLabel('LBL_RATING'),
             'ratrev_status' => Label::getLabel('LBL_STATUS'),
             'ratrev_created' => Label::getLabel('LBL_POSTED'),
+            'ratrev_detail' => Label::getLabel('LBL_REVIEW_DETAILS'),
+            'ratrev_overall' => Label::getLabel('LBL_RATING'),
         ];
         return [
             'CONCAT(learner.user_first_name," ",learner.user_last_name) as learner_name',
@@ -36,10 +36,10 @@ class ExportRatingReviews extends Export
                 'learner_name' => $row['learner_name'],
                 'teacher_name' => $row['teacher_name'],
                 'ratrev_title' => $row['ratrev_title'],
-                'ratrev_detail' => $row['ratrev_detail'],
-                'ratrev_overall' => $row['ratrev_overall'],
                 'ratrev_status' => RatingReview::getStatues($row['ratrev_status']),
-                'ratrev_created' => MyDate::formatDate($row['ratrev_created'])
+                'ratrev_created' => MyDate::formatDate($row['ratrev_created']),
+                'ratrev_detail' => $row['ratrev_detail'],
+                'ratrev_overall' => $row['ratrev_overall']
             ]);
             $count++;
         }
