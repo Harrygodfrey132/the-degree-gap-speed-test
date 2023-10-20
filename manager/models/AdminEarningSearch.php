@@ -31,10 +31,12 @@ class AdminEarningSearch extends SearchBased
             $this->addCondition('admtxn.admtxn_record_type', '=', $post['admtxn_record_type']);
         }
         if (!empty($post['admtxn_date_from'])) {
-            $this->addCondition('admtxn_datetime', '>=', $post['admtxn_date_from'] . ' 00:00');
+            $start = $post['admtxn_date_from'] . ' 00:00:00';
+            $this->addCondition('admtxn_datetime', '>=', MyDate::formatToSystemTimezone($start));
         }
         if (!empty($post['admtxn_date_to'])) {
-            $this->addCondition('admtxn_datetime', '<=', $post['admtxn_date_to'] . ' 23:59');
+            $end = $post['admtxn_date_from'] . ' 23:59:59';
+            $this->addCondition('admtxn_datetime', '<=', MyDate::formatToSystemTimezone($end));
         }
     }
 
