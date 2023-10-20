@@ -43,14 +43,14 @@ if (count($subscriptions) == 0) {
                     <div class="flex-cell">
                         <div class="flex-cell__label"><?php echo $startLabel; ?></div>
                         <div class="flex-cell__content">
-                            <?php echo $subscription['ordsub_startdate']; ?>
+                            <?php echo MyDate::showDate($subscription['ordsub_startdate']); ?>
                     </div>
                 </td>
                 <td>
                     <div class="flex-cell">
                         <div class="flex-cell__label"><?php echo $endLabel; ?></div>
                         <div class="flex-cell__content">
-                            <?php echo $subscription['ordsub_enddate']; ?>
+                            <?php echo MyDate::showDate($subscription['ordsub_enddate']); ?>
                     </div>
                 </td>
                 <td>

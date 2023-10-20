@@ -118,8 +118,8 @@ class SubscriptionSearch extends YocoachSearch
         $teachLangs = static::getTeachLangName($orderIds, $this->langId);
         $currentTimeUnix = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
         foreach ($rows as $key => $row) {
-            $row['ordsub_startdate'] = MyDate::formatDate($row['ordsub_startdate'], 'M d, Y');
-            $row['ordsub_enddate'] = MyDate::formatDate($row['ordsub_enddate'], 'M d, Y');
+            $row['ordsub_startdate'] = MyDate::formatDate($row['ordsub_startdate']);
+            $row['ordsub_enddate'] = MyDate::formatDate($row['ordsub_enddate']);
             $row['ordsub_currenttime_unix'] = $currentTimeUnix;
             $row['lessonCount'] = $lessosCount[$row['order_id']] ?? 0;
             $row['canCancel'] = $this->canCancel($row);
