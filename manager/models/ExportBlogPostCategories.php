@@ -30,11 +30,12 @@ class ExportBlogPostCategories extends Export
     {
         $count = 0;
         fputcsv($fh, array_values($this->headers));
+        $yesNoArray = AppConstant::getYesNoArr();
         while ($row = FatApp::getDb()->fetch($rs)) {
             $data = [
                 'bpcategory_name' => $row['bpcategory_name'],
                 'child_count' => $row['child_count'],
-                'bpcategory_featured' => $row['bpcategory_featured'],
+                'bpcategory_featured' => $yesNoArray[$row['bpcategory_featured']],
                 'bpcategory_active' => AppConstant::getActiveArr($row['bpcategory_active']),
             ];
             if ($this->filters['bpcategory_parent'] > 0) {
