@@ -20,11 +20,11 @@ class ExportSalesReport extends Export
         ];
         return [
             'slstat_date',
-            '(IFNULL(slstat_les_sales,0) + IFNULL(slstat_cls_sales,0) + IFNULL(slstat_les_discount,0) '
-            . ' + IFNULL(slstat_cls_discount,0)) AS slstat_total_sales',
-            '(IFNULL(slstat_les_discount,0) + IFNULL(slstat_cls_discount,0)) AS slstat_discount',
-            '(IFNULL(slstat_les_credit_discount,0) + IFNULL(slstat_cls_credit_discount,0)) AS slstat_credit_discount',
-            '(IFNULL(slstat_les_sales,0) + IFNULL(slstat_cls_sales,0)) AS slstat_net_sales',
+            '(IFNULL(slstat_les_sales,0) + IFNULL(slstat_cls_sales,0) + IFNULL(slstat_crs_sales,0) + IFNULL(slstat_les_discount,0) '
+            . ' + IFNULL(slstat_cls_discount,0) + IFNULL(slstat_les_credit_discount,0) + IFNULL(slstat_cls_credit_discount,0) + IFNULL(slstat_crs_discount,0) + IFNULL(slstat_crs_credit_discount,0)) AS slstat_total_sales',
+            '(IFNULL(slstat_les_discount,0) + IFNULL(slstat_cls_discount,0) + IFNULL(slstat_crs_discount,0)) AS slstat_discount',
+            '(IFNULL(slstat_les_credit_discount,0) + IFNULL(slstat_cls_credit_discount,0) + IFNULL(slstat_crs_credit_discount,0)) AS slstat_credit_discount',
+            '(IFNULL(slstat_les_sales,0) + IFNULL(slstat_cls_sales,0) + IFNULL(slstat_crs_sales,0)) AS slstat_net_sales',
         ];
     }
 
