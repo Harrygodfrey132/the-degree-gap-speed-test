@@ -61,7 +61,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                                     <div class="field-copy">
                                         <input id="referral_code" type="text" readonly value="<?php echo $referralUrl ?>">
                                         <small>(<?php echo Label::getLabel('ASR_HELPTEXT_WHATSAPP') ?>)</small>
-                                        <a onclick="copyCode(event);" href="javascript:void(0)" class="btn btn--equal btn--transparent color-primary is-hover">
+                                        <a onclick="copyCode();" href="javascript:void(0)" class="btn btn--equal btn--transparent color-primary is-hover">
                                             <svg class="icon icon--copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                                                 <path d="M7,6V3A1,1,0,0,1,8,2H20a1,1,0,0,1,1,1V17a1,1,0,0,1-1,1H17v3a1,1,0,0,1-1.007,1H4.007A1,1,0,0,1,3,21L3,7A1,1,0,0,1,4.01,6ZM5,8,5,20H15V8ZM9,6h8V16h2V4H9Z" />
                                             </svg>

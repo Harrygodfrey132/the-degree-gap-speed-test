@@ -1,17 +1,18 @@
 /* global langLbl, fcom */
 
 $(function () {
-    copyCode = function (e) {
-        e.preventDefault();
+    copyCode = function () {
         try {
             let text = document.getElementById('referral_code').value;
             const textArea = document.createElement("textarea");
             textArea.value = text;
-            document.body.appendChild(textArea);
+            textArea.className = "copiedCode";
+            $("#referral_code").after(textArea);
             textArea.focus();
             textArea.select();
             document.execCommand('copy');
-            document.body.removeChild(textArea);
+            textArea.style.display = "none";
+            $('.copiedCode').remove();
             fcom.success('copied!');
         } catch (err) {
             console.error('Failed to copy: ', err);
