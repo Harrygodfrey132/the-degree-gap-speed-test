@@ -6384,6 +6384,14 @@ img {
 .container--cms ol li a {
   color: inherit; }
 
+#facebox iframe {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9; }
+  @media (min-width: 992px) {
+    #facebox iframe {
+      min-width: 800px; } }
+
 /*cookies*/
 .cc-window {
   background-color: rgba(0, 0, 0, 0.75);
