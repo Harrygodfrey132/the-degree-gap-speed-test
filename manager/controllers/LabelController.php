@@ -43,7 +43,7 @@ class LabelController extends AdminBaseController
         }
         $srch = Label::getSearchObject();
         $srch->joinTable('tbl_languages', 'inner join', 'label_lang_id = language_id and language_active = ' . AppConstant::ACTIVE);
-        $srch->addOrder('lbl.label_lang_id', 'ASC');
+        $srch->addOrder('lbl.label_id', 'DESC');
         $srch->addGroupBy('lbl.label_key');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
@@ -155,8 +155,6 @@ class LabelController extends AdminBaseController
         }
         $srch = new SearchBase(Label::DB_TBL, 'lbl');
         $srch->joinTable(Language::DB_TBL, 'INNER JOIN', 'label_lang_id = language_id AND language_active = ' . AppConstant::ACTIVE);
-        // $srch->addOrder('label_key', 'DESC');
-        $srch->addOrder('label_lang_id', 'ASC');
         $srch->addGroupBy('label_key');
         $srch->addMultipleFields(['label_id', 'label_key', 'label_lang_id', 'label_caption', 'language_code']);
         if (!empty($post['keyword'])) {
