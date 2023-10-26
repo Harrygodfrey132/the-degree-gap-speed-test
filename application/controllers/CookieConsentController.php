@@ -88,10 +88,6 @@ class CookieConsentController extends MyAppController
      */
     public function setSiteLanguage()
     {
-        $cookePreferences = $this->cookieConsent[CookieConsent::PREFERENCES] ?? 0;
-        if (!API_CALL && !$cookePreferences) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_PREFRENCES_COOKIES_ARE_DISABLED'));
-        }
         $url = urldecode(FatApp::getPostedData('url', FatUtility::VAR_STRING, ''));
         $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
         MyUtility::setCookie('CONF_SITE_LANGUAGE', $langId);
@@ -138,10 +134,6 @@ class CookieConsentController extends MyAppController
      */
     public function setSiteCurrency($currencyId)
     {
-        $cookePreferences = $this->cookieConsent[CookieConsent::PREFERENCES] ?? 0;
-        if (!API_CALL && !$cookePreferences) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_PREFRENCES_COOKIES_ARE_DISABLED'));
-        }
         User::setCurrency($this->siteUserId, $currencyId);
         MyUtility::setCookie('CONF_SITE_CURRENCY', $currencyId);
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_CURRENCY_UPDATED_SUCCESSFULLY'));
