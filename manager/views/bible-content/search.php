@@ -3,7 +3,8 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'dragdrop' => '',
     'listserial' => Label::getLabel('LBL_SRNO'),
-    'biblecontent_title' => Label::getLabel('LBL_TITLE'),
+    'biblecontent_title' => Label::getLabel('LBL_IDENTIFIER'),
+    'biblecontentlang_biblecontent_title' => Label::getLabel('LBL_TITLE'),
     'biblecontent_url' => Label::getLabel('LBLVIDEO_LINK'),
     'biblecontent_active' => Label::getLabel('LBL_Status'),
     'action' => Label::getLabel('LBL_ACTION'),
@@ -36,6 +37,7 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no);
                 break;
             case 'biblecontent_title':
+            case 'biblecontentlang_biblecontent_title':
                 $heading = CommonHelper::truncateCharacters($row[$key], 30, '', '...', true);
                 $td->appendElement('plaintext', [], $heading, true);
                 break;

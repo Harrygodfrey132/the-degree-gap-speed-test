@@ -76,7 +76,7 @@ class BibleContentController extends AdminBaseController
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
         }
-        $srch->addMultipleFields(['biblecontent_id','IFNULL(biblecontentlang_biblecontent_title, biblecontent_title) as biblecontent_title',
+        $srch->addMultipleFields(['biblecontent_id','biblecontentlang_biblecontent_title', 'biblecontent_title',
         'biblecontent_url', 'biblecontent_active']);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set('postedData', $post);
