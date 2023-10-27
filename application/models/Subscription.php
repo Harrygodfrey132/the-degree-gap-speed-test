@@ -15,6 +15,7 @@ class Subscription extends MyAppModel
     const ACTIVE = 1;
     const COMPLETED = 2;
     const CANCELLED = 3;
+    const EXPIRED = 4;
 
     private $userId;
     private $userType;
@@ -43,6 +44,7 @@ class Subscription extends MyAppModel
     {
         $arr = [
             static::ACTIVE => Label::getLabel('LBL_ACTIVE'),
+            static::EXPIRED => Label::getLabel('LBL_EXPIRED'),
             static::COMPLETED => Label::getLabel('LBL_COMPLETED'),
             static::CANCELLED => Label::getLabel('LBL_CANCELLED')
         ];

@@ -79,7 +79,17 @@ class SubscriptionSearch extends YocoachSearch
             $this->addCondition('orders.order_id', '=', $post['order_id']);
         }
         if (isset($post['ordsub_status']) && $post['ordsub_status'] !== '') {
-            $this->addCondition('ordsub.ordsub_status', '=', $post['ordsub_status']);
+            if ($post['ordsub_status'] == Subscription::EXPIRED) {
+                $currentTimeUnix = (MyDate::formatDate(date('Y-m-d H:i:s')));
+                $this->addCondition('ordsub.ordsub_enddate', '<', $currentTimeUnix);
+                $this->addCondition('ordsub.ordsub_status', 'NOT IN', [Subscription::CANCELLED, Subscription::COMPLETED]);
+            } elseif ($post['ordsub_status'] == Subscription::ACTIVE) {
+                $currentTimeUnix = (MyDate::formatDate(date('Y-m-d H:i:s')));
+                $this->addCondition('ordsub.ordsub_enddate', '>', $currentTimeUnix);
+                $this->addCondition('ordsub.ordsub_status', '=', $post['ordsub_status']);
+            } else {
+                $this->addCondition('ordsub.ordsub_status', '=', $post['ordsub_status']);
+            }
         }
         if (isset($post['order_payment_status']) && $post['order_payment_status'] !== '') {
             $this->addCondition('orders.order_payment_status', '=', $post['order_payment_status']);
