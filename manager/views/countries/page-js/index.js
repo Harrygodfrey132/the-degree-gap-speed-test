@@ -47,7 +47,7 @@ $(document).ready(function () {
                 langForm(t.countryId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (countryId, langId) {
@@ -65,7 +65,7 @@ $(document).ready(function () {
                 langForm(t.countryId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     activeStatus = function (obj) {

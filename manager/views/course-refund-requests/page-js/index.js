@@ -50,7 +50,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('CourseRefundRequests', 'updateStatus'), fcom.frmData(frm), function (res) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             search(document.srchForm);
         });
     };

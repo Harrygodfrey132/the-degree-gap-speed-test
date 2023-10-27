@@ -37,7 +37,7 @@ $(document).ready(function () {
                 langForm(res.tLangId, langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langSetup = function (frm) {
@@ -56,7 +56,7 @@ $(document).ready(function () {
                 }
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

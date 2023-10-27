@@ -40,7 +40,7 @@ $(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('GroupClasses', 'setup'), fcom.frmData(frm), function (t) {
             searchGroupClasses(document.srchForm);
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     clearSearch = function () {

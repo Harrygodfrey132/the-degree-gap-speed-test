@@ -28,7 +28,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('SocialPlatform', 'setup'), fcom.frmData(frm), function (t) {
             reloadList();
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     activeStatus = function (obj) {

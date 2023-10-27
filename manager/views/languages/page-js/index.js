@@ -28,7 +28,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Languages', 'setup'), fcom.frmData(frm), function (t) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             reloadList();
         });
     }

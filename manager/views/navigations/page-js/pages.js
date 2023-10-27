@@ -31,7 +31,7 @@
                 navigationLinkLangForm($(frm.nlink_nav_id).val(), t.nlinkId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     navigationLinkLangForm = function (nav_id, nlink_id, lang_id) {
@@ -51,7 +51,7 @@
                 navigationLinkLangForm($(frm.nav_id).val(), t.nlinkId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     callPageTypePopulate = function (el) {

@@ -39,7 +39,7 @@ $(document).delegate('.language-js', 'change', function () {
                 langForm(res.postId, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     setupPostCategories = function (frm) {
@@ -52,7 +52,7 @@ $(document).delegate('.language-js', 'change', function () {
                 langForm(res.postId, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (postId, langId) {
@@ -78,7 +78,7 @@ $(document).delegate('.language-js', 'change', function () {
                 return;
             }
             reloadList();
-            $(document).trigger('close.facebox');
+            $$.yocoachmodal.close();
         });
     };
     searchBlogPosts = function (form) {

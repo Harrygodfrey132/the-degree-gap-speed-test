@@ -31,7 +31,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('AdminUsers', 'setup'), fcom.frmData(frm), function (response) {
             reloadList();
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     changePasswordForm = function (id) {
@@ -45,7 +45,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('AdminUsers', 'setupChangePassword'), fcom.frmData(frm), function (response) {
             reloadList();
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     activeStatus = function (obj) {

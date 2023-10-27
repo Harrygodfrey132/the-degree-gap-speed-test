@@ -45,7 +45,7 @@ $(document).ready(function () {
                 editFaqLangForm(t.faqId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     editFaqLangForm = function (faqId, langId) {
@@ -64,7 +64,7 @@ $(document).ready(function () {
                 editFaqLangForm(t.faqId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {
