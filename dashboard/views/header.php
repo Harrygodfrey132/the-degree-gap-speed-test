@@ -120,7 +120,7 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                     <span class="sr-only"><?php echo Label::getLabel('LBL_HOME'); ?></span>
                                 </a>
                             </li>
-                            <li class="menu__item menu__item-messaging  <?php echo ($controllerName == 'Messages') ? 'is-active' : ''; ?>">
+                            <li class="menu__item menu__item-messaging  <?php echo ($controllerName == 'Chats') ? 'is-active' : ''; ?>">
                                 <a href="<?php echo MyUtility::makeUrl('Chats'); ?>" class="menu__item-trigger message-badge" title="<?php echo Label::getLabel('LBL_MESSAGING'); ?>">
                                     <!-- add  data-count="{count}" if any unread message -->
                                     <svg class="icon icon--messaging">

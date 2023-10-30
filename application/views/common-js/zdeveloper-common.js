@@ -273,18 +273,6 @@ $(document).ready(function () {
         });
         $(el).blur();
     };
-    sendMessage = function (frm) {
-        if (!$(frm).validate()) {
-            return;
-        }
-        $.loader.show();
-        var formData = new FormData(frm);
-        fcom.ajaxMultipart(fcom.makeUrl('Messages', 'sendMessage', [], confWebDashUrl), formData, function (data) {
-            $.loader.hide();
-            window.location.href = fcom.makeUrl('Messages', '', [], confWebDashUrl);
-        }, {fOutMode: 'json'});
-        return false;
-    };
     closeNavigation = function () {
         $('.subheader .nav__dropdown a').removeClass('is-active');
         $('.subheader .nav__dropdown-target').fadeOut();

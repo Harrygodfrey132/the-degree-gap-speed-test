@@ -52,17 +52,6 @@ function reloadPage(time) {
 cancel = function () {
     $.facebox.close();
 };
-sendMessage = function (frm) {
-    if (!$(frm).validate()) {
-        return;
-    }
-    var formData = new FormData(frm);
-    fcom.ajaxMultipart(fcom.makeUrl('Messages', 'sendMessage', [], confWebRootUrl), formData, function (data) {
-        window.location.href = fcom.makeUrl('Messages', '', [], confWebRootUrl);
-    }, {fOutMode: 'json'});
-    return false;
-};
-
 getBadgeCount = function () {
     fcom.updateWithAjax(fcom.makeUrl('Dashboard', 'getBadgeCounts'), '', function (response) {
         if (response.notifications > 0) {

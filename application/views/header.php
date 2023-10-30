@@ -215,7 +215,7 @@
                                             </a>
                                         </div>
                                         <div class="header-controls__item header--message">
-                                            <a href="<?php echo MyUtility::makeUrl('Messages', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_MESSAGES'); ?>">
+                                            <a href="<?php echo MyUtility::makeUrl('Chats', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_MESSAGES'); ?>">
                                                 <span class="message-count-js"></span>
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
                                                 <path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm17 4.238l-7.928 7.1L4 7.216V19h16V7.238zM4.511 5l7.55 6.662L19.502 5H4.511z" />
