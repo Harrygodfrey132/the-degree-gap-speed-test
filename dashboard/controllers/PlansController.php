@@ -16,7 +16,7 @@ class PlansController extends DashboardController
      */
     public function __construct(string $action)
     {
-        if ($action != 'viewAssignedPlan') {
+        if (!in_array($action, ['viewAssignedPlan', 'download'])) {
             MyUtility::setUserType(User::TEACHER);
         }
         parent::__construct($action);
@@ -373,7 +373,10 @@ class PlansController extends DashboardController
         $plan = new Plan($planId);
         $userId = $this->siteUserId;
         if (!$plan->canDownload($userId, $fileId)) {
-            FatUtility::dieJsonError($plan->getError());
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError($plan->getError());
+            }
+            FatUtility::exitWithErrorCode(404);
         }
         $file = new Afile(Afile::TYPE_LESSON_PLAN_FILE);
         $file->downloadById($fileId);
