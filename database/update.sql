@@ -349,3 +349,5 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.7.20231013' WHERE `tbl_conf
 
 UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.1.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
+
+ALTER TABLE `tbl_user_teach_languages` CHANGE `utlang_price` `utlang_price` DECIMAL(10,2) NULL DEFAULT NULL; 
