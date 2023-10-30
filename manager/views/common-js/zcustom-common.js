@@ -352,7 +352,6 @@ $(document).ready(function () {
     var uri = window.location.pathname;
     var isExclude = false;
     excludeUrls.forEach((url) => {
-        console.log(url);
         if (uri.includes(url)) {
             isExclude = true;
             return;

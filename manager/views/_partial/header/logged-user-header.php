@@ -12,14 +12,14 @@
                         <h1>
                             <?php
                             if (!empty($this->variables['pageText']) && array_key_exists('pageTitle', $this->variables['pageText'])) {
-                                echo $this->variables['pageText']['pageTitle'];
+                                echo CommonHelper::renderHtml($this->variables['pageText']['pageTitle']);
                             } else {
                                 echo Label::getLabel('NAV_DASHBOARD', $siteLangId);
                             }
                             ?>
                         </h1>
                         <?php if (isset($this->variables['pageText']['pageSummary'])) { ?>
-                            <span class="page-title-sub"> <?php echo $this->variables['pageText']['pageSummary']; ?> <a href="javascript:void(0)" class="openAlertJs" data-pageid="<?php echo $this->variables['pageText']['plangId']; ?>" data-name="<?php echo 'alert_' . $this->variables['pageText']['plangId']; ?>">
+                            <span class="page-title-sub"> <?php echo CommonHelper::renderHtml($this->variables['pageText']['pageSummary']); ?> <a href="javascript:void(0)" class="openAlertJs" data-pageid="<?php echo CommonHelper::renderHtml($this->variables['pageText']['plangId']); ?>" data-name="<?php echo 'alert_' . CommonHelper::renderHtml($this->variables['pageText']['plangId']); ?>">
                                     <?php if (!empty($this->variables['pageText']['pageWarringMsg'])) { ?>
                                         <i class="fas fa-exclamation-triangle"></i>
                                     </a>
@@ -119,10 +119,9 @@
             <?php if (isset($this->variables['pageText']['pageWarringMsg']) && !empty($this->variables['pageText']['pageWarringMsg']) && !Common::isSetCookie('alert_' . $this->variables['pageText']['plangId'])) { ?>
                 <div class="alert alert-solid-warning fade alertWarningJs show" role="alert">
                     <div class="alert-icon"><i class="flaticon-warning"></i></div>
-                    <div class="alert-text"><?php echo nl2br($this->variables['pageText']['pageWarringMsg']); ?></div>
+                    <div class="alert-text"><?php echo nl2br(CommonHelper::renderHtml($this->variables['pageText']['pageWarringMsg'])); ?></div>
                     <div class="alert-close">
                         <button type="button" class="btn-close closeAlertJs <?php echo 'alert_' . $this->variables['pageText']['plangId']; ?>" data-bs-dismiss="alert" aria-label="Close" data-name="<?php echo 'alert_' . $this->variables['pageText']['plangId']; ?>">
-
                         </button>
                     </div>
                 </div>
@@ -131,7 +130,7 @@
             <?php if (isset($this->variables['pageText']['pageRecommendations']) && !empty($this->variables['pageText']['pageRecommendations']) && !Common::isSetCookie('alert_' . $this->variables['pageText']['plangId'])) { ?>
                 <div class="alert alert-solid-info fade show" role="alert">
                     <div class="alert-icon"><i class="flaticon-warning"></i></div>
-                    <div class="alert-text"><?php echo nl2br($this->variables['pageText']['pageRecommendations']); ?></div>
+                    <div class="alert-text"><?php echo nl2br(CommonHelper::renderHtml($this->variables['pageText']['pageRecommendations'])); ?></div>
                 </div>
             <?php } ?>
         </header>
