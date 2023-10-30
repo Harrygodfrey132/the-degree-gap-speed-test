@@ -3,7 +3,8 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'dragdrop' => '',
     'listserial' => Label::getLabel('LBL_SRNO'),
-    'bpcategory_identifier' => Label::getLabel('LBL_Category_Name'),
+    'bpcategory_identifier' => Label::getLabel('LBL_CATEGORY_IDENTIFIER'),
+    'bpcategory_name' => Label::getLabel('LBL_Category_Name'),
 ];
 if (empty($parentData)) {
     $arr_flds['child_count'] = Label::getLabel('LBL_Subcategories');
@@ -46,13 +47,8 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no);
                 break;
             case 'bpcategory_identifier':
-                if ($row['bpcategory_name'] != '') {
-                    $td->appendElement('plaintext', [], $row['bpcategory_name'], true);
-                    $td->appendElement('br', []);
-                    $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
-                } else {
-                    $td->appendElement('plaintext', [], $row[$key], true);
-                }
+            case 'bpcategory_name':
+                $td->appendElement('plaintext', [], $row[$key], true);
                 break;
             case 'child_count':
                 if ($row[$key] == 0) {

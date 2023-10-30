@@ -3,6 +3,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
+    'post_identifier' => Label::getLabel('LBL_POST_IDENTIFIER'),
     'post_title' => Label::getLabel('LBL_Post_Title'),
     'categories' => Label::getLabel('LBL_Category'),
     'post_published_on' => Label::getLabel('LBL_Published_Date'),
@@ -36,13 +37,8 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no);
                 break;
             case 'post_title':
-                if ($row['post_title'] != '') {
-                    $td->appendElement('plaintext', [], $row['post_title'], true);
-                    $td->appendElement('br', []);
-                    $td->appendElement('plaintext', [], '(' . $row['post_identifier'] . ')', true);
-                } else {
-                    $td->appendElement('plaintext', [], $row[$key], true);
-                }
+            case 'post_identifier':
+                $td->appendElement('plaintext', [], $row[$key], true);
                 break;
             case 'post_published':
                 $td->appendElement('plaintext', [], BlogPost::getStatuses($row[$key]), true);

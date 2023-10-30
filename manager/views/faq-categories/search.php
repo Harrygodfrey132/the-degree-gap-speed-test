@@ -5,7 +5,8 @@ if ($canEdit) {
     $arr_flds['dragdrop'] = '';
 }
 $arr_flds['listserial'] = Label::getLabel('LBL_SRNO');
-$arr_flds['faqcat_identifier'] = Label::getLabel('LBL_category_Name');
+$arr_flds['faqcat_identifier'] = Label::getLabel('LBL_CATEGORY_IDENTIFIER');
+$arr_flds['faqcat_name'] = Label::getLabel('LBL_category_Name');
 $arr_flds['faqcat_active'] = Label::getLabel('LBL_Status');
 
 if ($canEdit) {
@@ -42,13 +43,8 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no);
                 break;
             case 'faqcat_identifier':
-                if ($row['faqcat_name'] != '') {
-                    $td->appendElement('plaintext', [], $row['faqcat_name'], true);
-                    $td->appendElement('br', []);
-                    $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
-                } else {
+            case 'faqcat_name':
                     $td->appendElement('plaintext', [], $row[$key], true);
-                }
                 break;
             case 'faqcat_active':
                 $active = "";

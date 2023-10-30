@@ -43,7 +43,7 @@ class ForumReportIssueReasonsController extends AdminBaseController
         }
         $srch = new ForumReportIssueReasonSearch($this->siteLangId, false);
         $srch->addMultipleFields(['frireason_id', 'frireason_active', 'frireason_order',
-            'IFNULL(frireason_name, frireason_identifier) as reasonLabel']);
+            'frireason_name as reasonLabel', 'frireason_identifier']);
         $srch->addOrder('frireason_order', 'asc');
         if (!empty($post['keyword'])) {
             $cond = $srch->addCondition('frireason_identifier', 'like', '%' . $post['keyword'] . '%');

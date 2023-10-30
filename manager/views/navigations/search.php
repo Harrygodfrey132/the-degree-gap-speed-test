@@ -4,7 +4,8 @@
         <?php
         $arr_flds = [
             'listserial' => Label::getLabel('LBL_SRNO'),
-            'nav_identifier' => Label::getLabel('LBL_Title'),
+            'nav_identifier' => Label::getLabel('LBL_IDENTIFIER'),
+            'nav_name' => Label::getLabel('LBL_Title'),
             'nav_active' => Label::getLabel('LBL_Status'),
             'action' => Label::getLabel('LBL_Action'),
         ];
@@ -24,13 +25,8 @@
                         $td->appendElement('plaintext', [], $sr_no);
                         break;
                     case 'nav_identifier':
-                        if ($row['nav_name'] != '') {
-                            $td->appendElement('plaintext', [], $row['nav_name'], true);
-                            $td->appendElement('br', []);
-                            $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
-                        } else {
-                            $td->appendElement('plaintext', [], $row[$key], true);
-                        }
+                    case 'nav_name':
+                        $td->appendElement('plaintext', [], $row[$key], true);
                         break;
                     case 'nav_active':
                         $active = "";

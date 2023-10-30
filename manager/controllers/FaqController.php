@@ -41,7 +41,7 @@ class FaqController extends AdminBaseController
         $srch->joinTable(FaqCategory::DB_LANG_TBL, 'LEFT JOIN', 'faqcatlang.faqcatlang_faqcat_id = '
         . ' faqcat.faqcat_id AND faqcatlang.faqcatlang_lang_id = ' . $this->siteLangId, 'faqcatlang');
         $srch->addMultipleFields([
-            'faq_id', 'faq_active', 'IFNULL(faq_title, faq_identifier) as faq_title',
+            'faq_id', 'faq_active', 'faq_identifier', 'faq_title',
             'IFNULL(faqcatlang.faqcat_name, faqcat.faqcat_identifier) as faqcat_name'
         ]);
         $srch->addOrder('faq_active', 'desc');

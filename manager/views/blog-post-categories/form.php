@@ -4,7 +4,6 @@ $frm->setFormTagAttribute('id', 'bpCat');
 $frm->setFormTagAttribute('class', 'form form_horizontal');
 $frm->setFormTagAttribute('onsubmit', 'setupCategory(this); return(false);');
 $identiFierFld = $frm->getField('bpcategory_identifier');
-$identiFierFld->setFieldTagAttribute('onkeyup', "Slugify(this.value,'seourl_custom','bpcategory_id');getSlugUrl($(\"#seourl_custom\"),$(\"#seourl_custom\").val(),'','pre',true)");
 $IDFld = $frm->getField('bpcategory_id');
 $IDFld->setFieldTagAttribute('id', "bpcategory_id");
 $frm->developerTags['colClassPrefix'] = 'col-md-';

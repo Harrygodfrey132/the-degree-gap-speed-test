@@ -3,6 +3,7 @@
 
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
+    'faq_identifier' => Label::getLabel('LBL_FAQ_IDENTIFIER'),
     'faq_title' => Label::getLabel('LBL_Faq_Title'),
     'faqcat_name' => Label::getLabel('LBL_Category'),
     'faq_active' => Label::getLabel('LBL_Status'),

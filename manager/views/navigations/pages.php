@@ -19,7 +19,8 @@
                     $arr_flds = [
                         'dragdrop' => '',
                         'listserial' => Label::getLabel('LBL_Sr._No'),
-                        'nlink_identifier' => Label::getLabel('LBL_caption'),
+                        'nlink_identifier' => Label::getLabel('LBL_IDENTIFIER'),
+                        'nlink_caption' => Label::getLabel('LBL_caption'),
                         'action' => Label::getLabel('LBL_Action'),
                     ];
                     if (!$canEdit) {
@@ -47,13 +48,8 @@
                                     $td->appendElement('plaintext', [], $sr_no);
                                     break;
                                 case 'nlink_identifier':
-                                    if ($row['nlink_caption'] != '') {
-                                        $td->appendElement('plaintext', [], $row['nlink_caption'], true);
-                                        $td->appendElement('br', []);
-                                        $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
-                                    } else {
-                                        $td->appendElement('plaintext', [], $row[$key], true);
-                                    }
+                                case 'nlink_caption':
+                                    $td->appendElement('plaintext', [], $row[$key], true);
                                     break;
                                 case 'action':
                                     if ($canEdit) {

@@ -5,7 +5,8 @@ if ($canEdit) {
     $arrFlds['dragdrop'] = '';
 }
 $arrFlds['listserial'] = Label::getLabel('LBL_srNo');
-$arrFlds['reasonLabel'] = Label::getLabel('LBL_IDENTIFIER');
+$arrFlds['frireason_identifier'] = Label::getLabel('LBL_IDENTIFIER');
+$arrFlds['reasonLabel'] = Label::getLabel('LBL_title');
 $arrFlds['frireason_active'] = Label::getLabel('LBL_STATUS');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');

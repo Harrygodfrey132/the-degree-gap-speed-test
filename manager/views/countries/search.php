@@ -4,6 +4,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'country_flag' => Label::getLabel('LBL_FLAG'),
+    'country_identifier' => Label::getLabel('LBL_IDENTIFIER'),
     'country_name' => Label::getLabel('LBL_Name'),
     'country_code' => Label::getLabel('LBL_Code'),
     'country_dial_code' => Label::getLabel('LBL_DIAL_CODE'),

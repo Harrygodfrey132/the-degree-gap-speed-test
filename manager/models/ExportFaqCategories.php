@@ -12,11 +12,12 @@ class ExportFaqCategories extends Export
     public function getFields(): array
     {
         $this->headers = [
+            'faqcat_identifier' => Label::getLabel('LBL_CATEGORY_IDENTIFIER'),
             'faqcat_name' => Label::getLabel('LBL_Category_name'),
             'faqcat_active' => Label::getLabel('LBL_STATUS'),
         ];
         return [
-            'IFNULL(faqcat_name, faqcat_identifier) as faqcat_name', 'faqcat_active'
+            'faqcat_identifier', 'faqcat_name', 'faqcat_active'
         ];
     }
 
@@ -26,6 +27,7 @@ class ExportFaqCategories extends Export
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
+                'faqcat_identifier' => $row['faqcat_identifier'],
                 'faqcat_name' => $row['faqcat_name'],
                 'faqcat_active' => AppConstant::getActiveArr($row['faqcat_active']),
             ]);
