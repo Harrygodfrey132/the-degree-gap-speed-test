@@ -1215,11 +1215,6 @@ class Lesson extends MyAppModel
             }
             $txn->sendEmail();
         }
-        $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
-        if (!$txn->logEarningTxn($earnings)) {
-            $this->error = $txn->getError();
-            return false;
-        }
 
         if ($lesson['ordles_reward_discount'] > 0) {
             $record = new RewardPoint($lesson['order_user_id']);
