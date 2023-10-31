@@ -1192,7 +1192,7 @@ class Course extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
-            $txn = new AdminTransaction($course['ordcrs_id'], AppConstant::COURSE);
+            $txn = new AdminTransaction($course['order_id'], AppConstant::COURSE);
             if (!$txn->logEarningTxn($earnings)) {
                 $this->error = $txn->getError();
                 return false;
