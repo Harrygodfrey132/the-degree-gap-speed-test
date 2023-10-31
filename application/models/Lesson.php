@@ -1463,6 +1463,10 @@ class Lesson extends MyAppModel
                 return false;
             }
             $txn->sendEmail();
+
+            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($teacherAmount)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+            $notifi = new Notification($lesson['ordles_teacher_id'], Notification::TYPE_WALLET_CREDIT);
+            $notifi->sendNotification($notifiVar);
         }
         $refundAmt  = Lesson::getAttributesById($lesson['ordles_id'], 'ordles_refund');
         $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $refundAmt + $teacherAmount + $lesson['ordles_reward_discount']);
