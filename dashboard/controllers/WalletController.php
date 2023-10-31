@@ -222,22 +222,9 @@ class WalletController extends DashboardController
         $data = (new User($this->siteUserId))->getUserBankInfo();
         $frm->fill($data);
         $this->sets([
-            'frm' => $frm, 'balance' => $balance,
-            'txnFee' => $this->getTxnFee($payoutMethodId)
+            'frm' => $frm, 'balance' => $balance
         ]);
         $this->_template->render(false, false);
-    }
-
-    private function getTxnFee($payoutMethodId)
-    {
-        $paymentMethod = PaymentMethod::getPayouts();
-        $txnFeeArr = array_column($paymentMethod, 'pmethod_fees', 'pmethod_id');
-        $txnFee = json_decode($txnFeeArr[$payoutMethodId] ?? '', true);
-        $payoutFee = MyUtility::formatMoney($txnFee['fee']);
-        if ($txnFee['type'] == AppConstant::PERCENTAGE) {
-            $payoutFee = MyUtility::formatPercent($txnFee['fee']);
-        }
-        return Label::getLabel('LBL_Transaction_Fee') . ' ' . $payoutFee;
     }
 
     /**
