@@ -352,20 +352,21 @@ $(document).ready(function () {
     var uri = window.location.pathname;
     var isExclude = false;
     excludeUrls.forEach((url) => {
-        console.log(url);
         if (uri.includes(url)) {
             isExclude = true;
             return;
         }
     });
-    if (!isExclude) {
+    if (isExclude) {
         uri.replace(/^(\/(?:[^/]+\/){2}).*$/, '$1');
     }
     if (uri.charAt(0) == "/") uri = uri.substring(1);
     if (uri.charAt(uri.length - 1) == "/") uri = uri.substring(0, uri.length - 1);
     uri.replace(/^\/|\/$/g, "");
-    uri = uri.split('/');
-    uri = uri[0] + '/' + uri[1];
+    if(!isExclude) {
+        uri = uri.split('/');
+        uri = uri[0] + '/' + uri[1];
+    }
     $(".sidebarMenuJs .navLinkJs").each(function () {
         var attr = $(this).attr("href");
         var href = '';

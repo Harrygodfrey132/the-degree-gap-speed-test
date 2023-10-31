@@ -37,7 +37,7 @@ $(document).ready(function () {
                 categoryLangForm(res.catId, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     categoryLangForm = function (catId, langId) {
@@ -55,7 +55,7 @@ $(document).ready(function () {
                 categoryLangForm(res.catId, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     searchBlogPostCategories = function (form) {

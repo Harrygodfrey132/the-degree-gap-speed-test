@@ -36,7 +36,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('TeacherRequests', 'updateStatus'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     searchQualifications = function (userId) {

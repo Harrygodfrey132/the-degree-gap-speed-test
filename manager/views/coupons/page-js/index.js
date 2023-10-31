@@ -37,7 +37,7 @@ $(document).delegate('.language-js', 'change', function () {
                 langForm(t.couponId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (couponId, langId) {
@@ -55,7 +55,7 @@ $(document).delegate('.language-js', 'change', function () {
                 langForm(res.couponId, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     remove = function (id) {

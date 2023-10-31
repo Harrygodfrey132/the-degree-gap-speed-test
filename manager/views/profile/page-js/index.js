@@ -32,7 +32,7 @@ $(document).ready(function () {
                 fcom.ajaxMultipart(fcom.makeUrl('Profile', 'uploadProfileImage'), formData, function (res) {
                     $.loader.hide();
                     $image.cropper('destroy');
-                    $(document).trigger('close.facebox');
+                    $.yocoachmodal.close();
                     profileInfoForm();
                 }, {fOutMode: 'json'});
             }, 'image/jpeg', 0.9);

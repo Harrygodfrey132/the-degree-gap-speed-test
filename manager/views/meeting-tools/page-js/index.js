@@ -27,7 +27,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('MeetingTools', 'setup'), fcom.frmData(frm), function (t) {
             reloadList();
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     changeStatus = function (id, status) {

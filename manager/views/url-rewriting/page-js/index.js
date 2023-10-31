@@ -28,7 +28,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('UrlRewriting', 'setup'), fcom.frmData(frm), function (t) {
             reloadList();
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

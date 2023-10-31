@@ -46,7 +46,7 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('Themes', 'setup'), data, function (t) {
             search(document.frmSearch);
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteTheme = function (themeId) {

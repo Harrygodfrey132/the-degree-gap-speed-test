@@ -40,7 +40,7 @@ $(document).ready(function () {
                 langForm(res.cateId, langId, false);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (cateId, langId, process = true) {
@@ -65,8 +65,7 @@ $(document).ready(function () {
                     return;
                 }
             }
-          
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     remove = function (cateId) {

@@ -48,7 +48,7 @@ $(document).ready(function () {
                 editTestimonialLangForm(t.testimonialId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     editTestimonialLangForm = function (testimonialId, langId) {
@@ -70,7 +70,7 @@ $(document).ready(function () {
                 testimonialMediaForm(t.testimonialId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

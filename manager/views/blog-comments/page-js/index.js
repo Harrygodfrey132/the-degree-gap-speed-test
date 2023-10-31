@@ -22,7 +22,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('BlogComments', 'updateStatus'), fcom.frmData(frm), function (res) {
             reloadList();
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     searchBlogComments = function (form) {

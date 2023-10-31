@@ -6,7 +6,7 @@ define('CONF_FORM_REQUIRED_STAR_POSITION', Form::FORM_REQUIRED_STAR_POSITION_AFT
 define('CONF_STATIC_FILE_CONTROLLERS', ['fonts', 'images', 'js', 'img', 'innovas', 'assetmanager', 'cache']);
 FatApplication::getInstance()->setControllersForStaticFileServer(CONF_STATIC_FILE_CONTROLLERS);
 $innova_settings = [
-    'width' => '975', 'height' => '400', 'arrStyle' => '[["body",false,"","min-height:250px;"]]',
+    'width' => '570', 'height' => '400', 'arrStyle' => '[["body",false,"","min-height:250px;"]]',
     'groups' => ' [
         ["group1", "", ["Bold", "Italic", "Underline", "Strikethrough", "ForeColor", "TextDialog", "FontSize","RemoveFormat"]],
         ["group2", "", ["JustifyLeft", "JustifyCenter", "JustifyRight", "Bullets", "Numbering"]],

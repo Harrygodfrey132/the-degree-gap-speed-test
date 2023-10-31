@@ -38,7 +38,7 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('BibleContent', 'setup'), data, function (res) {
             fcom.success(res.msg);
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             reloadList();
         });
         return false;
@@ -62,7 +62,7 @@ $(document).ready(function () {
                         addLangForm(res.biblecontent_id, res.langId);
                         return;
                     }
-                    $(document).trigger('close.facebox');
+                    $.yocoachmodal.close();
                 });
             });
         });
@@ -77,7 +77,7 @@ $(document).ready(function () {
                 addLangForm(res.biblecontent_id, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

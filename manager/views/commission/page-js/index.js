@@ -23,7 +23,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Commission', 'setup'), fcom.frmData(frm), function (res) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             search(document.commSearch);
         });
     };
