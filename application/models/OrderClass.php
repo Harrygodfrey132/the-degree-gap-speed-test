@@ -363,11 +363,6 @@ class OrderClass extends MyAppModel
                     return false;
                 }
             }
-            $txn = new AdminTransaction($value['ordcls_id'], AppConstant::GCLASS);
-            if (!$txn->logEarningTxn($earnings)) {
-                $this->error = $txn->getError();
-                return false;
-            }
         }
         return true;
     }
