@@ -62,7 +62,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Users', 'setup'), fcom.frmData(frm), function (t) {
             searchUsers(document.srchFormPaging);
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     changePassword = function (userId) {

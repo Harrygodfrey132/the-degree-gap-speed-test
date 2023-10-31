@@ -47,7 +47,7 @@ $(document).ready(function () {
                         langForm(t.etplCode, t.lang_id);
                         return;
                     }
-                    $(document).trigger('close.facebox');
+                    $.yocoachmodal.close();
                 });
             });
         });
@@ -61,7 +61,7 @@ $(document).ready(function () {
             if (preview == 1) {
                 $('#previewTpl')[0].click();
             } else {
-                $(document).trigger('close.facebox');
+                $.yocoachmodal.close();
             }
         });
     };

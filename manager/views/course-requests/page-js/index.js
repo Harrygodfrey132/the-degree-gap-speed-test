@@ -51,7 +51,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('CourseRequests', 'updateStatus'), fcom.frmData(frm), function (res) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             search(document.srchForm);
         });
     };

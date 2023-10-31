@@ -32,13 +32,13 @@ $(document).ready(function () {
                 editCurrencyLangForm(t.currencyId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     syncRates = function () {
         fcom.updateWithAjax(fcom.makeUrl('CurrencyManagement', 'syncRates'), '', function (t) {
             $("#last-sync").text(t.lastsync);
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     editCurrencyLangForm = function (currencyId, langId) {
@@ -56,7 +56,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('CurrencyManagement', 'setupConfig'), fcom.frmData(form), function (t) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             if(parseInt(form.status.value) == 1){
                 $("#last-sync").text(t.lastsync);
                 $(".sync-rates-js").removeClass('hide');
@@ -75,7 +75,7 @@ $(document).ready(function () {
                 editCurrencyLangForm(t.currencyId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     activeStatus = function (obj) {

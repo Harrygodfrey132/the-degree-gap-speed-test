@@ -25,13 +25,13 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Preferences', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs-nav a.active').parent().next('li');
+            let element = $('.tab-inline a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.preferenceId, langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     langForm = function (preferenceId, langId) {
@@ -45,13 +45,13 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Preferences', 'langSetup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs-nav a.active').parent().next('li');
+            let element = $('.tab-inline a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.preferenceId, langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

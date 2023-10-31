@@ -56,7 +56,7 @@ $(document).ready(function () {
                     getForm(res.frmType);
                     return;
                 }
-                $(document).trigger('close.facebox');
+                $.yocoachmodal.close();
             });
             return;
         }
@@ -70,7 +70,7 @@ $(document).ready(function () {
                 getForm(res.frmType);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     googleAuthorize = function () {
@@ -93,7 +93,7 @@ $(document).ready(function () {
                 getForm(res.frmType);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     removeMedia = function (type, langId, elementObj) {

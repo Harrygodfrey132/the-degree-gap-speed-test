@@ -21,7 +21,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('BlogContributions', 'updateStatus'), fcom.frmData(frm), function (res) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             reloadList();
         });
     };

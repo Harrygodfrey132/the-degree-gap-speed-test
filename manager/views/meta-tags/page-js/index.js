@@ -66,7 +66,7 @@ $(document).delegate('.language-js', 'change', function () {
                 editMetaTagLangForm(t.metaId, t.langId, t.metaType, false);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     editMetaTagLangForm = function (metaId, langId, metaType, process = true) {
@@ -85,7 +85,7 @@ $(document).delegate('.language-js', 'change', function () {
                 editMetaTagLangForm(t.metaId, t.langId, metaType, false);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

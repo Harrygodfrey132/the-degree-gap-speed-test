@@ -26,5 +26,7 @@ if ($admin_id > 0) {
 </div>
 
 <script>
-    $("[name='admin_timezone']").select2();
+    $("[name='admin_timezone']").select2({
+        dropdownParent: $(".contentBodyJs")
+    });
 </script>

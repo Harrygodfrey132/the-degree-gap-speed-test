@@ -15,7 +15,7 @@ $(function () {
         search(document.srchForm);
     };
     closeForm = function () {
-        $(document).trigger('close.facebox');
+        $.yocoachmodal.close();
     }
     viewLesson = function (ordlesId) {
         fcom.ajax(fcom.makeUrl('Lessons', 'view'), {ordlesId: ordlesId}, function (res) {

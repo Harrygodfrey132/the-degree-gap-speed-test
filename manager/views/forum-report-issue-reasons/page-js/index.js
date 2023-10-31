@@ -37,7 +37,7 @@ $(document).ready(function () {
                 langForm(res.id, langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     langForm = function (id, langId) {
@@ -58,7 +58,7 @@ $(document).ready(function () {
                 langForm(res.id, langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

@@ -33,7 +33,7 @@ $(document).ready(function () {
                 return;
             }
             reloadList($('.blocksTabJs li a.active').data('type'));
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (epageId, langId) {
@@ -57,7 +57,7 @@ $(document).ready(function () {
                         langForm(res.epageId, res.langId);
                         return;
                     }
-                    $(document).trigger('close.facebox');
+                    $.yocoachmodal.close();
                 });
             });
         });
@@ -72,7 +72,7 @@ $(document).ready(function () {
                 langForm(res.epageId, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     resetToDefaultContent = function () {

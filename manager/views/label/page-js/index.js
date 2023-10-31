@@ -28,7 +28,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Label', 'setup'), fcom.frmData(frm), function (t) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             reloadList();
         });
     };
@@ -70,7 +70,7 @@ $(document).ready(function () {
             fcom.ajaxMultipart(fcom.makeUrl('Label', 'uploadLabelsImportedFile'), data, function (res) {
                 $('#fileupload_div').html();
                 reloadList();
-                $(document).trigger('close.facebox');
+                $.yocoachmodal.close();
             }, { fOutMode: 'json' });
         });
     };

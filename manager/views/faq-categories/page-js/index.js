@@ -30,7 +30,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('FaqCategories', 'setupFaqToCms'), fcom.frmData(frm), function (t) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     addFaqCatForm = function (id) {
@@ -51,7 +51,7 @@ $(document).ready(function () {
                 faqCatLangForm(t.catId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     faqCatLangForm = function (faqcatId, langId) {
@@ -69,7 +69,7 @@ $(document).ready(function () {
                 faqCatLangForm(t.catId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

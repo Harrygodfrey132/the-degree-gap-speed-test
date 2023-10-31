@@ -41,7 +41,7 @@ $(document).ready(function () {
                 langForm(res.pageId, res.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (pageId, langId) {
@@ -64,7 +64,7 @@ $(document).ready(function () {
                         langForm(t.pageId, t.langId);
                         return;
                     }
-                    $(document).trigger('close.facebox');
+                    $.yocoachmodal.close();
                 });
             });
         });
@@ -77,7 +77,7 @@ $(document).ready(function () {
                 langForm(t.pageId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

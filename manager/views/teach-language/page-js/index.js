@@ -31,13 +31,13 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'setup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs-nav a.active').parent().next('li');
+            let element = $('.tab-inline a.active').parent().next('li');
             if (element.length > 0) {
                 let langId = element.find('a').attr('data-id');
                 langForm(res.tLangId, langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langSetup = function (frm) {
@@ -46,7 +46,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('TeachLanguage', 'langSetup'), fcom.frmData(frm), function (res) {
             search(document.srchForm);
-            let element = $('.tabs-nav a.active').parent().next('li');
+            let element = $('.tab-inline a.active').parent().next('li');
             if (element.length > 0) {
                 if (!element.find('a').hasClass('media-js')) {
                     let langId = element.find('a').attr('data-id');
@@ -56,7 +56,7 @@ $(document).ready(function () {
                 }
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

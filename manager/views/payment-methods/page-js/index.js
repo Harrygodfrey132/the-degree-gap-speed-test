@@ -43,7 +43,7 @@ $(document).ready(function () {
                 editGatewayLangForm(t.pMethodId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     setupPaymentSettings = function (frm, code) {
@@ -51,7 +51,7 @@ $(document).ready(function () {
             return;
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl(code + '-settings', 'setup'), data, function (t) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     activeStatus = function (obj) {

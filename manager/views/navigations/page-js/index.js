@@ -30,7 +30,7 @@ $(document).ready(function () {
                 langForm(t.navId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (navId, langId) {
@@ -49,7 +49,7 @@ $(document).ready(function () {
                 langForm(t.navId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     pages = function (navId) {
@@ -77,7 +77,7 @@ $(document).ready(function () {
                 navigationLinkLangForm($(frm.nlink_nav_id).val(), t.nlinkId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     navigationLinkLangForm = function (nav_id, nlink_id, lang_id) {
@@ -97,7 +97,7 @@ $(document).ready(function () {
                 navigationLinkLangForm($(frm.nav_id).val(), t.nlinkId, t.langId);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     }
     callPageTypePopulate = function (el) {
