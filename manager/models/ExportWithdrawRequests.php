@@ -18,9 +18,9 @@ class ExportWithdrawRequests extends Export
             'withdrawal_transaction_fee' => Label::getLabel('LBL_TXN_FEE'),
             'withdrawal_amount' => Label::getLabel('LBL_AMOUNT'),
             'account_details' => Label::getLabel('LBL_ACCOUNT_DETAILS'),
+            'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),
             'withdrawal_request_date' => Label::getLabel('LBL_DATE'),
             'withdrawal_status' => Label::getLabel('LBL_STATUS'),
-            'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),
         ];
         return [
             'user_first_name', 'user_last_name', 'user_email', 'withdrawal_id',
@@ -45,16 +45,16 @@ class ExportWithdrawRequests extends Export
             $txt = '';
             switch ($row["pmethod_code"]) {
                 case BankPayout::KEY:
-                    $txt .= $labelBankName . ': ' . $row["withdrawal_bank"] . ' ';
-                    $txt .= $labelAcName . ': ' . $row["withdrawal_account_holder_name"] . ' ';
-                    $txt .= $labelAcNumber . ': ' . $row["withdrawal_account_number"] . ' ';
-                    $txt .= $labelIfsc . ': ' . $row["withdrawal_ifc_swift_code"] . ' ';
+                    $txt .= $labelBankName . ': ' . $row["withdrawal_bank"] . ' | ';
+                    $txt .= $labelAcName . ': ' . $row["withdrawal_account_holder_name"] . ' | ';
+                    $txt .= $labelAcNumber . ': ' . $row["withdrawal_account_number"] . ' | ';
+                    $txt .= $labelIfsc . ': ' . $row["withdrawal_ifc_swift_code"] . ' | ';
                     if (!empty($row["withdrawal_bank_address"])) {
-                        $txt .= $labelBankAddress . ': ' . nl2br($row["withdrawal_bank_address"]) . ' ';
+                        $txt .= $labelBankAddress . ': ' . nl2br($row["withdrawal_bank_address"]);
                     }
                     break;
                 case PaypalPayout::KEY:
-                    $txt .= $labelPaypalEmail . ': ' . $row["withdrawal_paypal_email_id"] . ' ';
+                    $txt .= $labelPaypalEmail . ': ' . $row["withdrawal_paypal_email_id"];
                     break;
             }
             fputcsv($fh, [
@@ -64,9 +64,9 @@ class ExportWithdrawRequests extends Export
                 'withdrawal_transaction_fee' => MyUtility::formatMoney($row['withdrawal_transaction_fee']),
                 'withdrawal_amount' => MyUtility::formatMoney($row['withdrawal_amount']),
                 'account_details' => $txt,
+                'withdrawal_comments' => $row['withdrawal_comments'],
                 'withdrawal_request_date' => MyDate::formatDate($row['withdrawal_request_date']),
                 'withdrawal_status' => WithdrawRequest::getStatuses($row['withdrawal_status']),
-                'withdrawal_comments' => $row['withdrawal_comments'],
             ]);
             $count++;
         }
