@@ -408,4 +408,6 @@ CREATE TABLE `tbl_states_lang` (
 ALTER TABLE `tbl_states_lang`
   ADD PRIMARY KEY (`stlang_state_id`,`stlang_lang_id`);
 
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_OFFLINE_LESSON', '1', '0');
+
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.0.20231101' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
