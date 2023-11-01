@@ -290,3 +290,4 @@ ALTER TABLE `tbl_states_lang`
   ADD PRIMARY KEY (`stlang_state_id`,`stlang_lang_id`);
 COMMIT;
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_OFFLINE_LESSON', '1', '0');
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_OFFLINE_CLASS', '1', '0');
