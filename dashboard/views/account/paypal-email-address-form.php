@@ -11,7 +11,7 @@ $btnBack = $frm->getField('btn_back');
 if ($siteUserType == User::LEARNER) {
     $onClickBack = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : '$(".profile-Info-js").trigger("click");';
 } else {
-    $onClickBack = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : '$(".teacher-preferences-js").trigger("click");';
+    $onClickBack = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : '$(".address-form-js").trigger("click");';
 }
 $btnBack->addFieldTagAttribute('onclick', $onClickBack);
 ?>
