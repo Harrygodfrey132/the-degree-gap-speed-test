@@ -398,7 +398,7 @@ ALTER TABLE `tbl_states`
   ADD PRIMARY KEY (`state_id`);
 ALTER TABLE `tbl_states`
   MODIFY `state_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
-COMMIT;
+
 
 CREATE TABLE `tbl_states_lang` (
   `stlang_state_id` int NOT NULL,
@@ -407,4 +407,5 @@ CREATE TABLE `tbl_states_lang` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ALTER TABLE `tbl_states_lang`
   ADD PRIMARY KEY (`stlang_state_id`,`stlang_lang_id`);
-COMMIT;
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.0.20231101' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

@@ -1,3 +1,51 @@
+## TV-4.8.0.20231101
+
+Tasks:
+
+    task-113827 - Design Integration- Offline Classes
+    task-112289 - Offline Sessions | Address Management - Admin Dashboard
+    task-112378 - Offline Sessions | Address Management - Users Dashboard
+    task-112996 - Offline Sessions | Group classes
+    task-112994 - Offline Sessions | Checkout Management 
+    task-113290 - Radius Search | Offline Sessions
+
+Fixes:
+
+    bug-076847 - Need to correct the redirection of Course's review section
+    bug-076846 - Issues related to Special Characters
+    bug-076845 - New Teacher preferences not getting added
+    bug-076842 - Issue with timezone settings under admin users module
+    bug-076810 - To remove cookies dependency from language change and to fix issue with disabling cookies preferences
+    bug-076806 - To re-direct the learner to the orders sections, specifically, when the payment is made via Bank Transfer.
+    bug-076803 - Warnings are coming when the user tries to create the withdrawal request
+    bug-076783 - The message menu does not become active when its page is open
+    bug-076702 - Lessons Subscription is expired on the bases of Date only
+    bug-076668 - Teacher profile page is loaded partially.
+    bug-076623 - No further action can be performed when Sub Admin logins without Admin Dashboard permission
+    bug-076619 - 404 on wallet payment with subscription.
+    bug-074641 - Active status is coming instead of Expired status in subscription orders exported file
+    bug-074631 - Identifier is coming in the video content listing but the title is coming in the exported file
+    bug-074630 - The category name is coming in the exported file but not coming in the faq category listing
+    bug-074584 - The column sequence is not same as the admin panel in teacher and course reviews files
+    bug-074575 - Records are not coming in the same order as the admin panel in the labels exported file
+    bug-074449 - Wallet credit notification is not coming to learner and teacher on cancellation
+    bug-074407 - The page is scrolling when clicking on copy url icon on refer and earn page
+    bug-074388 - The “Updated on” column value is coming incorrect in case the request status is pending
+    bug-074387 - Account details should come in one column in the withdrawn request exported file
+    bug-074364 - Course detail is coming wrong when viewing the transaction detail
+    bug-074359 - Two transactions are coming in the admin earning report after class cancellation by the learner
+    bug-074358 - The cancellation fee is not going to admin when the learner cancels the lesson
+    bug-074311 - The end date filter is not working on the admin earning report
+    bug-074309 - Variables are not rendering correctly in the admin earning report
+    bug-074290 - The Featured column is missing in the export file for Blog Category
+    bug-074234 - Some of the records data is not matching in the sales and settlement report exported file
+    bug-074233 - The rewards column is not coming in the sales report exported file
+    bug-074230 - "NA" is coming instead of "Free trial" in lesson orders exported file
+    bug-074196 - Message icon redirect Link is wrong on the home page
+    bug-074050 - Teacher is not able to set lesson prices of more than 9999.99
+    bug-074017 - Learner/Teacher is able to download other user lesson plan attachment
+    bug-073982 - The back button is not working correctly in account settings if the bank payout is inactive 
+
 ## TV-4.7.7.20231013
 
 Tasks:
