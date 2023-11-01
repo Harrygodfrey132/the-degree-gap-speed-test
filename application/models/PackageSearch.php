@@ -146,6 +146,9 @@ class PackageSearch extends YocoachSearch
             $row['grpcls_tlang_name'] = $teachLangs[$row['grpcls_tlang_id']] ?? '';
             $row['canCancel'] = $this->canCancel($row, $cancelDuration);
             $row['canEdit'] = $this->canEdit($row);
+            if($row['grpcls_offline']){
+                $row['grpcls_address'] = $this->getClassAddress($row);
+            }
             $rows[$key] = $row;
         }
         return $rows;
@@ -235,6 +238,8 @@ class PackageSearch extends YocoachSearch
             'teacher.user_last_name' => 'teacher_last_name',
             'IFNULL(gclang.grpcls_title, grpcls.grpcls_title)' => 'grpcls_title',
             'IFNULL(gclang.grpcls_description, grpcls.grpcls_description)' => 'grpcls_description',
+            'grpcls.grpcls_address_id' => 'grpcls_address_id',
+            'grpcls.grpcls_offline' => 'grpcls_offline',
         ];
         return $flds;
     }
@@ -268,6 +273,23 @@ class PackageSearch extends YocoachSearch
         }
         return $classes;
     }
+
+
+    /**
+     * Get package Addresses
+     * 
+     * @param array $class
+     * @return array
+     */
+    public function getClassAddress(array $package): array
+    {
+        if ($package['grpcls_address_id'] == NULL && $package['	grpcls_offline'] == 0) {
+            return [];
+        }
+        $address = new UserAddresses($package['grpcls_teacher_id']);
+        return $address->getAll($this->langId , [$package['grpcls_address_id']])[0];
+    }
+
 
     /**
      * Get Package Names

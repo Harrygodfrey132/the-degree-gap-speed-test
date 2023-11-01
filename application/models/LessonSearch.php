@@ -143,6 +143,9 @@ class LessonSearch extends YocoachSearch
         if (!empty($post['ordles_type'])) {
             $this->addCondition('ordles.ordles_type', '=', $post['ordles_type']);
         }
+        if (!empty($post['ordles_offline'])) {
+            $this->addCondition('ordles.ordles_offline', '=', AppConstant::YES);
+        }
     }
 
     /**
@@ -192,9 +195,9 @@ class LessonSearch extends YocoachSearch
             $row['ordles_currenttime_unix'] = $currentTimeUnix;
             if (!is_null($row['ordles_lesson_starttime'])) {
                 $row['ordles_lesson_starttime_utc'] = strtotime($row['ordles_lesson_starttime']);
-                $row['ordles_lesson_endtime_utc'] = strtotime($row['ordles_lesson_endtime']);
+                $row['ordles_lesson_endtime_utc'] = strtotime($row['ordles_lesson_endtime']??"");
                 $row['ordles_lesson_starttime'] = MyDate::formatDate($row['ordles_lesson_starttime']);
-                $row['ordles_lesson_endtime'] = MyDate::formatDate($row['ordles_lesson_endtime']);
+                $row['ordles_lesson_endtime'] = MyDate::formatDate($row['ordles_lesson_endtime']??'');
                 $row['ordles_starttime_unix'] = strtotime($row['ordles_lesson_starttime']);
                 $row['ordles_endtime_unix'] = strtotime($row['ordles_lesson_endtime']);
                 $row['ordles_remaining_unix'] = $row['ordles_starttime_unix'] - $currentTimeUnix;
@@ -223,6 +226,9 @@ class LessonSearch extends YocoachSearch
                 $row['canEnd'] = $this->canEnd($row);
                 $row['canJoin'] = $this->canJoin($row);
                 $row['statusInfoLabel'] = $this->statusInfoLabel($row);
+            }
+            if($row['ordles_offline']){
+                $row['address'] = $this->addAddress($row);
             }
             $rows[$key] = $row;
         }
@@ -477,6 +483,7 @@ class LessonSearch extends YocoachSearch
         $frm->addDateField(Label::getLabel('LBL_LESSON_ENDDATE'), 'ordles_lesson_endtime', '', ['readonly' => 'readonly']);
         $frm->addRadioButtons(Label::getLabel('LBL_VIEW'), 'view', AppConstant::getDisplayViews(), AppConstant::VIEW_LISTING);
         $frm->addRadioButtons(Label::getLabel('LBL_STATUS'), 'ordles_status', $status, '-1');
+        $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_LESSONS'), 'ordles_offline', AppConstant::YES, [], false, 0);
         if ($forCalendar) {
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');
@@ -543,6 +550,8 @@ class LessonSearch extends YocoachSearch
             'ordles.ordles_status' => 'ordles_status',
             'ordles.ordles_reviewed' => 'ordles_reviewed',
             'ordles.ordles_metool_id' => 'ordles_metool_id',
+            'ordles.ordles_offline' => 'ordles_offline',
+            'ordles.ordles_address_id' => 'ordles_address_id',
             'teacher.user_country_id' => 'teacher_country_id',
             'teacher.user_username' => 'teacher_username',
             'teacher.user_first_name' => 'teacher_first_name',
@@ -578,6 +587,12 @@ class LessonSearch extends YocoachSearch
             }
         }
         return $classes;
+    }
+
+    private function addAddress($row)
+    {
+        $address = new UserAddresses($row['ordles_teacher_id']);
+        return $address->getAll($this->langId , [$row['ordles_address_id']])[0];
     }
 
 }

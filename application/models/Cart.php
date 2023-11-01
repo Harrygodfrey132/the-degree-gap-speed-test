@@ -626,6 +626,8 @@ class Cart extends FatModel
             $starttime->requirements()->addOnChangerequirementUpdate('', 'ne', 'endTime[' . $i . ']', $requirement);
             /* ordsub_recurring */
         }
+        $frm->addHiddenField('', 'ordles_offline');
+        $frm->addHiddenField('', 'ordles_address_id');
         /* ordles_starttime */
         $starttime = $frm->addHiddenField(Label::getLabel('LBL_START_TIME'), 'ordles_starttime');
         $starttime->requirements()->setRegularExpressionToValidate(AppConstant::DATE_TIME_REGEX);

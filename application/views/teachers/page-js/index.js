@@ -41,7 +41,7 @@ $(document).ready(function () {
         });
         if (language.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + language.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearLanguage();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearLanguage();"></span></div>';
             $('input[name="teach_language"]').val('').trigger('keyup');
             $('.teachlang-placeholder-js').html(placeholder);
         } else {
@@ -75,7 +75,7 @@ $(document).ready(function () {
         });
         if (price.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + price.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearPrice();"></span></div>';
             $('.price-placeholder-js').html(placeholder);
         } else {
             $('.price-placeholder-js').html(LABELS.allPrices);
@@ -103,7 +103,7 @@ $(document).ready(function () {
         });
         if (avaialbility.length > 0) {
             var placeholder = '<div class="selected-filters"><span class="selected-filters__item">' + avaialbility.join(', ') +
-                    '</span><span class="selected-filters__action" onclick="clearAvailbility();"></span></div>';
+                '</span><span class="selected-filters__action" onclick="clearAvailbility();"></span></div>';
             $('.availbility-placeholder-js').html(placeholder);
         } else {
             $('.availbility-placeholder-js').html(LABELS.selectTiming);
@@ -321,7 +321,7 @@ $(document).ready(function () {
     };
 
     viewCalendar = function (teacherId) {
-        fcom.ajax(fcom.makeUrl('Teachers', 'viewCalendar'), {teacherId: teacherId}, function (response) {
+        fcom.ajax(fcom.makeUrl('Teachers', 'viewCalendar'), { teacherId: teacherId }, function (response) {
             $.facebox(response, 'facebox-large');
         });
     };
@@ -330,11 +330,79 @@ $(document).ready(function () {
         document.frmSearch.user_lastseen.value = online ? 1 : 0;
         search(document.frmSearch);
     };
+    searchOfflineSessions = function (offline) {
+        if(!offline){
+            document.frmSearch.user_lat.value = 0;
+            document.frmSearch.user_lng.value = 0;
+            document.frmSearch.formatted_address.value = '';
+        }
+        document.frmSearch.user_offline_sessions.value = offline ? 1 : 0;
+        search(document.frmSearch);
+    };
+
+    toggleAdressSrch = function (offline) {
+        if (offline) {
+            $('.geo-location_body').show();
+        } else {
+            $('.geo-location_body').hide();
+        }
+    }
 
     searchFeatured = function (featured) {
         document.frmSearch.user_featured.value = featured ? 1 : 0;
         search(document.frmSearch);
     };
+
+    searchRadius = function (val) {
+        document.frmSearch.user_radius.value = val;
+        search(document.frmSearch);
+    };
+    autoCompleteGoogle = function () {
+        const input = document.getElementById("google-autocomplete");
+        const options = {
+            fields: ["formatted_address", "geometry", "name", "place_id", "address_components"],
+            strictBounds: false,
+        };
+        const autocomplete = new google.maps.places.Autocomplete(input, options);
+        autocomplete.setTypes(['establishment']);
+        autocomplete.addListener("place_changed", () => {
+            const place = autocomplete.getPlace();
+            setLatLng(place);
+        });
+    }
+
+    setLatLng = function (place) {
+        document.frmSearch.user_lat.value = place.geometry.location.lat();
+        document.frmSearch.user_lng.value = place.geometry.location.lng();
+        document.frmSearch.formatted_address.value = place.formatted_address;
+        search(document.frmSearch);
+        document.getElementById("google-autocomplete").value = place.formatted_address;
+    }
+
+    getLocation = function () {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(geocodePosition);
+        } else {
+            alert('location not detected');
+        }
+    }
+
+    geocodePosition = function (pos) {
+        console.log(pos);
+        var latlng = new google.maps.LatLng(pos.coords.latitude, pos.coords.longitude);
+        geocoder = new google.maps.Geocoder();
+        geocoder.geocode({
+            latLng: latlng
+        }, function (responses) {
+            if (responses && responses.length > 0) {
+                console.log(responses[0].geometry.location.lng());
+                setLatLng(responses[0]);
+            } else {
+                console.log('Cannot determine address at this location.');
+            }
+        });
+    }
+
     shrinkFilters();
     searchLanguage(true);
     searchPrice(true);
@@ -343,8 +411,8 @@ $(document).ready(function () {
     search(document.frmSearch);
     document.frmSearch.pageno.value = 1;
 });
- /* Search Fileter Sticky */
- shrinkFilters = function () {
+/* Search Fileter Sticky */
+shrinkFilters = function () {
     var shrink = 40;
     $(window).scroll(function () {
         var scroll = window.pageYOffset || document.documentElement.scrollTop;

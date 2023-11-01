@@ -8,7 +8,9 @@ var cart = {
         ordles_type: 0,
         ordles_starttime: "",
         ordles_endtime: "",
+        ordles_offline: 0,
         add_and_pay: 0,
+        ordles_address_id:0,
         slots: []
     },
     updateQuantity: function (operation) {
@@ -66,7 +68,7 @@ var cart = {
     trailCalendar(teacherId) {
         fcom.process();
         cart.prop.ordles_type = FTRAIL_TYPE;
-        fcom.ajax(fcom.makeUrl("Cart", "trailCalendar"), {teacherId: teacherId}, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "trailCalendar"), { teacherId: teacherId }, function (response) {
             $.facebox(response, "facebox-large");
             callAnalyticsEvent('book_trial_lesson', {});
         });
@@ -107,28 +109,28 @@ var cart = {
     },
     addClass: function (classId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addClass"), {grpcls_id: classId}, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addClass"), { grpcls_id: classId }, function (response) {
             $.facebox(response, "facebox-large");
             callAnalyticsEvent('book_class', {});
         });
     },
     addPackage: function (packageId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addPackage"), {packageId: packageId}, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addPackage"), { packageId: packageId }, function (response) {
             $.facebox(response, "facebox-large");
             callAnalyticsEvent('book_class', {});
         });
     },
     addCourse: function (courseId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), {course_id: courseId}, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), { course_id: courseId }, function (response) {
             $.facebox(response, "facebox-large");
             callAnalyticsEvent('book_course', {});
         });
     },
     addFreeCourse: function (courseId) {
         fcom.process();
-        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), {course_id: courseId}, function (response) {
+        fcom.ajax(fcom.makeUrl("Cart", "addCourse"), { course_id: courseId }, function (response) {
             callAnalyticsEvent('book_trial_course', {});
             cart.confirmOrder(document.frmCheckout);
         });
@@ -161,7 +163,7 @@ var cart = {
             if (response.status != 1) {
                 form.submit.disabled = false;
             }
-        }, {failed: true});
+        }, { failed: true });
     },
     applyCoupon: function (code) {
         if (code) {
@@ -212,7 +214,7 @@ var cart = {
         $('.select-tlang-target-js').slideUp();
         $('.select-tlang-trigger-js').removeClass('is-active');
         var selectedLang = $('input[name="ordles_tlang_id"]:checked')
-                .parent().find('.select-option__title span').text();
+            .parent().find('.select-option__title span').text();
         $('.selected-tlang-target-js').text(selectedLang);
         cart.prop.ordles_tlang_id = ordles_tlang_id;
         $('.timeslot-js').removeClass('is-active').hide();
@@ -241,7 +243,7 @@ var cart = {
         $('.select-slot-target-js').slideUp();
         $('.select-slot-trigger-js').removeClass('is-active');
         var selectedSlot = $('input[name="ordles_duration[' + cart.prop.ordles_tlang_id + ']"]:checked')
-                .parent().find('.select-option__title span').text();
+            .parent().find('.select-option__title span').text();
         $('.selected-slot-target-js').text(selectedSlot).show();
         cart.prop.ordles_duration = ordles_duration;
     },
@@ -255,7 +257,16 @@ var cart = {
             cart.prop.ordles_type = LESSON_TYPE_SUBCRIP;
         } else {
             cart.prop.ordles_type = LESSON_TYPE_REGULAR;
-    }
+        }
+    },
+    selectOfflineSession: function (addressId = 0) {
+        if ($('input[name="ordles_offline"]:checked').length > 0) {
+            cart.prop.ordles_offline = 1;
+            cart.prop.ordles_address_id = addressId;
+        } else {
+            cart.prop.ordles_offline = 0;
+            cart.prop.ordles_address_id = 0;
+        }
     },
     disableEnter: function (event) {
         if (event.keyCode == 13) {

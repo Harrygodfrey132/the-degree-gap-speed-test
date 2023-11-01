@@ -32,6 +32,30 @@ $max = 99;
         <div class="d-flex justify-content-center">
             <div class="col-lg-4 col-sm-6">
                 <div class="total-price">
+                    <?php if (Lesson::offlineEnabled($teacher['user_offline_sessions'])) { ?>
+                        <div class="selector-switch  margin-bottom-12">
+                            <label class="selector-switch__control">
+                                <span class="selector-switch__label"><?php echo Label::getLabel('LBL_OFFLINE_LESSON'); ?></span>
+                                <span class="selector-switch__action">
+                                    <span class="switch switch--small">
+                                        <input class="switch__label" type="checkbox" name="ordles_offline" onclick="cart.selectOfflineSession('<?php echo $address['usradd_id']; ?>');" value="1" <?php echo ($ordlesOffline) ? 'checked' : ''; ?> />
+                                        <i class="switch__handle bg-green"></i>
+                                    </span>
+                                </span>
+                            </label>
+                            <span class="selector-switch__info">
+                                <?php echo Label::getLabel('LBL_SEE_ADDRESS_INFO'); ?>
+                                <span class="selector-switch__info-media is-hover">
+                                    <svg class="icon icon--info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                        <g transform="translate(0.143)">
+                                            <path d="M8,14a6,6,0,1,1,6-6A6,6,0,0,1,8,14Zm0-1.2A4.8,4.8,0,1,0,3.2,8,4.8,4.8,0,0,0,8,12.8ZM7.4,5H8.6V6.2H7.4Zm0,2.4H8.6V11H7.4Z" transform="translate(3.857 4)" fill="#0037b4"></path>
+                                        </g>
+                                    </svg>
+                                    <div class="tooltip tooltip--top bg-black"><?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', zipcode - ' . $address['usradd_zipcode']; ?></div>
+                                </span>
+                            </span>
+                        </div>
+                    <?php } ?>
                     <div class="qty-option">
                         <button class="btn btn--count" onclick="cart.updateQuantity('-')"><?php echo Label::getLabel('LBL_-'); ?></button>
                         <input type="text" name="ordles_quantity" onchange="cart.prop.ordles_quantity = parseInt(this.value)" min="<?php echo $min; ?>" max="<?php echo $max; ?>" value="<?php echo $quantity; ?>" readonly="readonly" />

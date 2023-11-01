@@ -368,8 +368,8 @@ class CommonHelper
     {
         if (true === $returnInBytes) {
             return min(
-                    static::convertPHPSizeToBytes(ini_get('post_max_size')),
-                    static::convertPHPSizeToBytes(ini_get('upload_max_filesize'))
+                static::convertPHPSizeToBytes(ini_get('post_max_size')),
+                static::convertPHPSizeToBytes(ini_get('upload_max_filesize'))
             );
         }
 
@@ -440,4 +440,20 @@ class CommonHelper
         return CommonHelper::htmlEntitiesDecode($string);
     }
 
+    public static function checkOfflineSessionsEnabled($offlineSessions = true, $type = null): bool
+    {
+        if (!FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && !FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS')) {
+            return false;
+        }
+        if (!FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && $type == AppConstant::OFFLINE_LESSON) {
+            return false;
+        }
+        if (!FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $type == AppConstant::OFFLINE_CLASS) {
+            return false;
+        }
+        if (!$offlineSessions) {
+            return false;
+        }
+        return true;
+    }
 }

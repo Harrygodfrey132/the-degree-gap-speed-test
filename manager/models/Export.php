@@ -66,6 +66,7 @@ abstract class Export extends MyAppModel
     const COURSE_ORDERS = 'CourseOrders';
     const COURSE_REQUESTS = 'CourseRequests';
     const COURSE_REFUND_REQUESTS = 'CourseRefundRequests';
+    const STATES = 'States';
 
     protected $sql;
     protected $type;

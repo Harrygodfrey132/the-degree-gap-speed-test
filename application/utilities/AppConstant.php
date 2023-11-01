@@ -94,6 +94,11 @@ class AppConstant
     const FILTER_TEACHER = 3;
     const FILTER_LANGUAGE = 4;
 
+
+    /* Offline SESSIONS */
+    const OFFLINE_LESSON = 1;
+    const OFFLINE_CLASS = 2;
+
     /**
      * Return Array Value
      *

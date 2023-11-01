@@ -54,7 +54,7 @@ $steps = Cart::getSteps();
                     <div class="payment-wrapper">
                         <?php foreach ($pmethodField->options as $id => $name) { ?>
                             <label class="selection-tabs__label payment-method-js <?php echo $disabled; ?>">
-                                <input name="order_pmethod_id" type="radio" class="selection-tabs__input" value="<?php echo $id; ?>" <?php echo ($pmethodField->value == $id) ? 'checked' : ''; ?>  <?php echo $disabled; ?> />
+                                <input name="order_pmethod_id" type="radio" class="selection-tabs__input" value="<?php echo $id; ?>" <?php echo ($pmethodField->value == $id) ? 'checked' : ''; ?> <?php echo $disabled; ?> />
                                 <div class="selection-tabs__title">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                                         <g>
@@ -99,13 +99,13 @@ $steps = Cart::getSteps();
                         <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit) { ?>
                             <div class="payment__row">
                                 <label class="checkbox">
-                                    <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?>/>
+                                    <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?> />
                                     <i class="input-helper"></i>
                                     <?php
                                     $rewardBalanceValue = MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance));
                                     $rewardBalanceLabel = Label::getLabel('LBL_REWARD_BALANCE_{rewards}_({balance})');
                                     ?>
-                                    
+
                                     <b><?php echo str_replace(['{rewards}', '{balance}'], [$rewardBalance, $rewardBalanceValue], $rewardBalanceLabel); ?></b>
                                 </label>
                             </div>
@@ -126,6 +126,7 @@ $steps = Cart::getSteps();
                                     <p><?php echo str_replace('{itemprice}', MyUtility::formatMoney($value['ordles_amount']), Label::getLabel('LBL_Item_Price:_{itemprice}/lesson')); ?></p>
                                     <p><?php echo str_replace('{teachlang}', $value['ordles_tlang'], Label::getLabel('LBL_TEACH_LANGUAGE_:_{teachlang}')); ?></p>
                                 </div>
+
                                 <div><b><?php echo MyUtility::formatMoney($value['ordles_quantity'] * $value['ordles_amount']); ?></b></div>
                             </div>
                         <?php } ?>
@@ -140,6 +141,11 @@ $steps = Cart::getSteps();
                             </div>
                         <?php } ?>
                         <?php foreach ($cartItems[Cart::GCLASS] as $key => $class) { ?>
+                            <?php if (!empty($class['address'])) { ?>
+                                <div class="payment__row">
+                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> - <?php echo $class['address']['usradd_address']  ?>, <?php echo $class['address']['usradd_phone']  ?>, <?php echo Label::getLabel('LBL_ZIPCODE') ?> - <?php echo $class['address']['usradd_zipcode'] ?>,<?php echo $class['address']['usradd_city'] ?>, <?php echo $class['address']['state_name'] ?>, <?php echo $class['address']['country_name'] ?> </p>
+                                </div>
+                            <?php } ?>
                             <div class="payment__row">
                                 <div>
                                     <b><?php echo $class['grpcls_title']; ?></b>
@@ -151,6 +157,11 @@ $steps = Cart::getSteps();
                             </div>
                         <?php } ?>
                         <?php foreach ($cartItems[Cart::PACKGE] as $key => $package) { ?>
+                            <?php if (!empty($package['address'])) { ?>
+                                <div class="payment__row">
+                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> - <?php echo $package['address']['usradd_address']  ?>, <?php echo $package['address']['usradd_phone']  ?>, <?php echo Label::getLabel('LBL_ZIPCODE') ?> - <?php echo $package['address']['usradd_zipcode'] ?>,<?php echo $package['address']['usradd_city'] ?>, <?php echo $package['address']['state_name'] ?>, <?php echo $package['address']['country_name'] ?> </p>
+                                </div>
+                            <?php } ?>
                             <div class="payment__row">
                                 <div>
                                     <b><?php echo $package['grpcls_title']; ?></b>
@@ -241,21 +252,21 @@ $steps = Cart::getSteps();
     </div>
 </div>
 <script>
-    $('.slide-toggle-coupon-js').click(function (e) {
+    $('.slide-toggle-coupon-js').click(function(e) {
         e.preventDefault();
         $(this).parent('.toggle-dropdown').toggleClass("is-active");
     });
-    $(".slide-toggle-coupon-js").click(function () {
+    $(".slide-toggle-coupon-js").click(function() {
         $(".slide-target-coupon-js").slideToggle();
     });
-    $('.btn--close').click(function () {
+    $('.btn--close').click(function() {
         $('.slide-target-coupon-js').slideUp("slow");
     });
-    $('.apply-coupon-js').click(function () {
+    $('.apply-coupon-js').click(function() {
         let couponCode = $('#coupon_code').val();
         cart.applyPromoCode(couponCode);
     });
-    $('input[type=radio][name=order_pmethod_id]').on('change', function () {
+    $('input[type=radio][name=order_pmethod_id]').on('change', function() {
         if ($(this).val() == <?php echo $walletPayId; ?>) {
             $('.renew-payment').show();
         } else {

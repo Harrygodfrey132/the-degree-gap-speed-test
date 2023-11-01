@@ -18,14 +18,20 @@ $pageno = $srchFrm->getField('pageno');
 $priceFrom = $srchFrm->getField('price_from');
 $priceTill = $srchFrm->getField('price_till');
 $lastseen = $srchFrm->getField('user_lastseen');
+$offlineSessions = $srchFrm->getField('user_offline_sessions');
 $featured = $srchFrm->getField('user_featured');
+$lat = $srchFrm->getField('user_lat');
+$lng = $srchFrm->getField('user_lng');
+$radius = $srchFrm->getField('user_radius');
 $jslabels = json_encode([
     'allLanguages' => Label::getLabel('LBL_ALL_TEACH_LANGUAGES'),
     'selectTiming' => Label::getLabel('LBL_SELECT_TIMING'),
     'allPrices' => Label::getLabel('LBL_ALL_PRICES'),
-        ]);
+]);
 ?>
-<script> LABELS = <?php echo $jslabels; ?>;</script> 
+<script>
+    LABELS = <?php echo $jslabels; ?>;
+</script>
 <section class="section section--gray section--listing">
     <div class="section-filters">
         <?php echo $srchFrm->getFormTag(); ?>
@@ -46,13 +52,15 @@ $jslabels = json_encode([
                                     <div class="filter-item__field">
                                         <div class="filter-item__search">
                                             <?php echo $keyword->getHtml(); ?>
-                                            <div class="filter-item__search-action" >
+                                            <div class="filter-item__search-action">
                                                 <a class="filter-item__search-submit" onclick="searchKeyword();" title="<?php echo Label::getLabel('LBL_SEARCH'); ?>">
-                                                    <svg class="icon icon--search icon--small"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use></svg>
+                                                    <svg class="icon icon--search icon--small">
+                                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                                                    </svg>
                                                 </a>
                                                 <div class="filter-item__search-reset" onclick="clearKeyword();" style="display: none;" title="<?php echo Label::getLabel('LBL_RESET'); ?>">
                                                     <span class="close"></span>
-                                                </div> 
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -76,7 +84,9 @@ $jslabels = json_encode([
                                     <div class="filter-dropdown">
                                         <div class="filter-dropdown__head d-block d-sm-none">
                                             <div class="d-flex align-items-center justify-content-between">
-                                                <div><h5><?php echo Label::getLabel('LBL_SELECT_LANGUAGE'); ?></h5></div>
+                                                <div>
+                                                    <h5><?php echo Label::getLabel('LBL_SELECT_LANGUAGE'); ?></h5>
+                                                </div>
                                                 <div><a href="javascript:clearMore('teachs[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                             </div>
                                         </div>
@@ -88,7 +98,9 @@ $jslabels = json_encode([
                                                     </div>
                                                     <div class="search-form__action">
                                                         <span class="btn btn--equal btn--transparent color-black">
-                                                            <svg class="icon icon--search icon--small"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use></svg>
+                                                            <svg class="icon icon--search icon--small">
+                                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                                                            </svg>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -133,7 +145,9 @@ $jslabels = json_encode([
                                     <div class="filter-dropdown">
                                         <div class="filter-dropdown__head d-block d-sm-none">
                                             <div class="d-flex align-items-center justify-content-between">
-                                                <div><h5><?php echo Label::getLabel('LBL_SELECT_PRICE'); ?></h5></div>
+                                                <div>
+                                                    <h5><?php echo Label::getLabel('LBL_SELECT_PRICE'); ?></h5>
+                                                </div>
                                                 <div><a href="javascript:clearMore('price[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                             </div>
                                         </div>
@@ -142,7 +156,7 @@ $jslabels = json_encode([
                                                 <div class="d-flex justify-content-between">
                                                     <div class="col-6"><?php echo $priceFrom->getHtml(); ?></div>
                                                     <div class="col-6"><?php echo $priceTill->getHtml(); ?></div>
-                                                </div>    
+                                                </div>
                                             </div>
                                             <div class="select-list select-list--vertical select-list--scroll">
                                                 <ul>
@@ -185,7 +199,9 @@ $jslabels = json_encode([
                                     <div class="filter-dropdown">
                                         <div class="filter-dropdown__head d-block d-sm-none">
                                             <div class="d-flex align-items-center justify-content-between">
-                                                <div><h5><?php echo Label::getLabel('LBL_SELECT_AVAILBILITY'); ?></h5></div>
+                                                <div>
+                                                    <h5><?php echo Label::getLabel('LBL_SELECT_AVAILBILITY'); ?></h5>
+                                                </div>
                                                 <div><a href="javascript:clearMore('slots[]');clearMore('days[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                             </div>
                                         </div>
@@ -239,9 +255,9 @@ $jslabels = json_encode([
                                     <span class="filters-count filters-count--positioned more-count-js" style="display: none;"></span>
                                     <a href="javascript:void(0)" class="btn more-filters-btn color-primary">
                                         <svg class="icon icon--more icon--small margin-right-2" viewBox="0 0 14 14.003">
-                                        <path d="M2.919 11.202a2.1 2.1 0 013.962 0H14v1.4H6.881a2.1 2.1 0 01-3.962 0H0v-1.4zm4.2-4.9a2.1 2.1 0 013.962 0H14v1.4h-2.919a2.1 2.1 0 01-3.962 0H0v-1.4zm-4.2-4.9a2.1 2.1 0 013.962 0H14v1.4H6.881a2.1 2.1 0 01-3.962 0H0v-1.4z"></path>
+                                            <path d="M2.919 11.202a2.1 2.1 0 013.962 0H14v1.4H6.881a2.1 2.1 0 01-3.962 0H0v-1.4zm4.2-4.9a2.1 2.1 0 013.962 0H14v1.4h-2.919a2.1 2.1 0 01-3.962 0H0v-1.4zm-4.2-4.9a2.1 2.1 0 013.962 0H14v1.4H6.881a2.1 2.1 0 01-3.962 0H0v-1.4z"></path>
                                         </svg>
-                                        <?php echo Label::getLabel('LBL_MORE_FILTERS'); ?>                                        
+                                        <?php echo Label::getLabel('LBL_MORE_FILTERS'); ?>
                                     </a>
                                 </div>
                                 <div class="filter-item__target filter-item__target-js more-filters-target" style="display: none;">
@@ -260,7 +276,9 @@ $jslabels = json_encode([
                                                         <div class="filter-dropdown">
                                                             <div class="filter-dropdown__head">
                                                                 <div class="d-flex align-items-center justify-content-between">
-                                                                    <div><h5><?php echo Label::getLabel('LBL_SELECT_LOCATION'); ?></h5></div>
+                                                                    <div>
+                                                                        <h5><?php echo Label::getLabel('LBL_SELECT_LOCATION'); ?></h5>
+                                                                    </div>
                                                                     <div><a href="javascript:clearMore('locations[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                 </div>
 
@@ -271,7 +289,9 @@ $jslabels = json_encode([
                                                                         </div>
                                                                         <div class="search-form__action">
                                                                             <span class="btn btn--equal btn--transparent color-black">
-                                                                                <svg class="icon icon--search icon--small"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use></svg>
+                                                                                <svg class="icon icon--search icon--small">
+                                                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                                                                                </svg>
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -309,7 +329,9 @@ $jslabels = json_encode([
                                                         <div class="filter-dropdown">
                                                             <div class="filter-dropdown__head">
                                                                 <div class="d-flex align-items-center justify-content-between">
-                                                                    <div><h5><?php echo Label::getLabel('LBL_SELECT_GENDER'); ?></h5></div>
+                                                                    <div>
+                                                                        <h5><?php echo Label::getLabel('LBL_SELECT_GENDER'); ?></h5>
+                                                                    </div>
                                                                     <div><a href="javascript:clearMore('gender[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                 </div>
                                                             </div>
@@ -343,7 +365,9 @@ $jslabels = json_encode([
                                                         <div class="filter-dropdown">
                                                             <div class="filter-dropdown__head">
                                                                 <div class="d-flex align-items-center justify-content-between">
-                                                                    <div><h5><?php echo Label::getLabel('LBL_SELECT_SPEAKS'); ?></h5></div>
+                                                                    <div>
+                                                                        <h5><?php echo Label::getLabel('LBL_SELECT_SPEAKS'); ?></h5>
+                                                                    </div>
                                                                     <div><a href="javascript:clearMore('speaks[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                 </div>
                                                             </div>
@@ -378,7 +402,9 @@ $jslabels = json_encode([
                                                             <div class="filter-dropdown">
                                                                 <div class="filter-dropdown__head">
                                                                     <div class="d-flex align-items-center justify-content-between">
-                                                                        <div><h5><?php echo Label::getLabel('LBL_SELECT_ACCENTS'); ?></h5></div>
+                                                                        <div>
+                                                                            <h5><?php echo Label::getLabel('LBL_SELECT_ACCENTS'); ?></h5>
+                                                                        </div>
                                                                         <div><a href="javascript:clearMore('accents[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                     </div>
                                                                 </div>
@@ -414,7 +440,9 @@ $jslabels = json_encode([
                                                             <div class="filter-dropdown">
                                                                 <div class="filter-dropdown__head">
                                                                     <div class="d-flex align-items-center justify-content-between">
-                                                                        <div><h5><?php echo Label::getLabel('LBL_SELECT_LEVELS'); ?></h5></div>
+                                                                        <div>
+                                                                            <h5><?php echo Label::getLabel('LBL_SELECT_LEVELS'); ?></h5>
+                                                                        </div>
                                                                         <div><a href="javascript:clearMore('levels[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                     </div>
                                                                 </div>
@@ -450,7 +478,9 @@ $jslabels = json_encode([
                                                             <div class="filter-dropdown">
                                                                 <div class="filter-dropdown__head">
                                                                     <div class="d-flex align-items-center justify-content-between">
-                                                                        <div><h5><?php echo Label::getLabel('LBL_SELECT_LESSON_INCLUDES'); ?></h5></div>
+                                                                        <div>
+                                                                            <h5><?php echo Label::getLabel('LBL_SELECT_LESSON_INCLUDES'); ?></h5>
+                                                                        </div>
                                                                         <div><a href="javascript:clearMore('lesson_type[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                     </div>
                                                                 </div>
@@ -486,7 +516,9 @@ $jslabels = json_encode([
                                                             <div class="filter-dropdown">
                                                                 <div class="filter-dropdown__head">
                                                                     <div class="d-flex align-items-center justify-content-between">
-                                                                        <div><h5><?php echo Label::getLabel('LBL_SELECT_TEST_PREPARATIONS'); ?></h5></div>
+                                                                        <div>
+                                                                            <h5><?php echo Label::getLabel('LBL_SELECT_TEST_PREPARATIONS'); ?></h5>
+                                                                        </div>
                                                                         <div><a href="javascript:clearMore('tests[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                     </div>
                                                                 </div>
@@ -522,8 +554,10 @@ $jslabels = json_encode([
                                                             <div class="filter-dropdown">
                                                                 <div class="filter-dropdown__head">
                                                                     <div class="d-flex align-items-center justify-content-between">
-                                                                        <div><h5><?php echo Label::getLabel('LBL_SELECT_AGE_GROUP'); ?></h5></div>
-                                                                        <div><a href="javascript:clearMore('age_group[]');"  class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
+                                                                        <div>
+                                                                            <h5><?php echo Label::getLabel('LBL_SELECT_AGE_GROUP'); ?></h5>
+                                                                        </div>
+                                                                        <div><a href="javascript:clearMore('age_group[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="filter-dropdown__body">
@@ -571,7 +605,12 @@ $jslabels = json_encode([
             </div>
         </div>
         <input type="hidden" name="user_lastseen" value="<?php echo $lastseen->value; ?>" />
+        <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value; ?>" />
+        <input type="hidden" name="user_lat" value="<?php echo $lat->value; ?>" />
+        <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
+        <input type="hidden" name="user_radius" value="<?php echo $radius->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />
+        <input type="hidden" name="formatted_address" value="" />
         <input type="hidden" name="sorting" value="<?php echo $sorting->value; ?>" />
         <input type="hidden" name="pageno" value="<?php echo $pageno->value; ?>" />
         </form>
@@ -580,3 +619,4 @@ $jslabels = json_encode([
         <div class="page-listing" id="listing"></div>
     </div>
 </section>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDObia-s_Klv6C0n1VzecXZ2k4jxfZsD7w&libraries=places&v=weekly" defer></script>

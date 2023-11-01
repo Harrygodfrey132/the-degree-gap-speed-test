@@ -26,9 +26,51 @@
                             }
                         }
                         if ($count > 0) {
-                            ?>
+                        ?>
                             <span class="filters-count"><?php echo $count; ?></span>
                         <?php } ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="d-sm-flex align-items-center justify-content-between mt-3">
+                <?php if (GroupClass::offlineEnabled()) { ?>
+                    <label class="switch-action is-hover">
+                        <span class="switch switch--small">
+                            <input class="switch__label" type="checkbox"  onclick="searchOfflineClasses(this.checked);" <?php echo empty($post['grpcls_offline'] ?? '') ? '' : 'checked'; ?> />
+                            <i class="switch__handle bg-green"></i>
+                        </span>
+                        <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
+                        <span class="tooltip tooltip--top bg-black">
+                            <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
+                        </span>
+                    </label>
+                <?php } ?>
+            </div>
+            <div class="geo-location_body mt-4" style="display:none;">
+                <div class="geo-location d-md-flex align-items-center">
+                    <div class="geo-location-top">
+                        <div class="geo-location-wrap">
+                            <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
+                            <button class="btn-detect" type="button" onclick="getLocation();">
+                                <svg class="svg" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3.05492878,13 L1,13 L1,11 L3.05492878,11 C3.5160776,6.82838339 6.82838339,3.5160776 11,3.05492878 L11,1 L13,1 L13,3.05492878 C17.1716166,3.5160776 20.4839224,6.82838339 20.9450712,11 L23,11 L23,13 L20.9450712,13 C20.4839224,17.1716166 17.1716166,20.4839224 13,20.9450712 L13,23 L11,23 L11,20.9450712 C6.82838339,20.4839224 3.5160776,17.1716166 3.05492878,13 Z M12,5 C8.13400675,5 5,8.13400675 5,12 C5,15.8659932 8.13400675,19 12,19 C15.8659932,19 19,15.8659932 19,12 C19,8.13400675 15.8659932,5 12,5 Z M12,8 C14.209139,8 16,9.790861 16,12 C16,14.209139 14.209139,16 12,16 C9.790861,16 8,14.209139 8,12 C8,9.790861 9.790861,8 12,8 Z M12,10 C10.8954305,10 10,10.8954305 10,12 C10,13.1045695 10.8954305,14 12,14 C13.1045695,14 14,13.1045695 14,12 C14,10.8954305 13.1045695,10 12,10 Z" />
+                                </svg>
+                                <span class="btn-detect-txt">
+                                    <?php echo Label::getLabel('LBL_DETECT_MY_LOCATION'); ?>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="geo-location-bottom d-flex align-items-center">
+                        <label class="radius" for="radius">
+                            <?php echo Label::getLabel('LBL_Radius') ?>:
+                            <strong><span class="range-js"><?php echo $post['user_radius'] ?></span> <?php echo Label::getLabel('LBL_Kms'); ?> </strong>
+                        </label>
+                        <div class="geo-location-radius ml-5">
+                            <input min=50 max=50 class="geo-location_range pac-target-input gloc_autocomplete" id="radius" onchange="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="range" name="user_radius" value="<?php echo $post['user_radius'] ?>">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -74,3 +116,7 @@
         </div>
     </div>
 <?php } ?>
+<script>
+    autoCompleteGoogle();
+    toggleAdressSrch(<?php echo $post['grpcls_offline'] ?>);
+</script>

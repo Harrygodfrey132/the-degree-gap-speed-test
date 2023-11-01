@@ -536,6 +536,19 @@ class ClassesController extends DashboardController
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS', FatUtility::VAR_INT, 9999));
         $form->addSelectBox(Label::getLabel('LBL_LANGUAGE'), 'grpcls_tlang_id', $teachLangData, '', [], Label::getLabel('LBL_SELECT'))->requirements()->setRequired(true);
+        $usrAddress = new UserAddresses($this->siteUserId);
+        $addresses = $usrAddress->getoptions($this->siteLangId);
+        if (!empty($addresses)) {
+            $fld = $form->addCheckBox(Label::getLabel('LBL_OFFLINE'), 'grpcls_offline', AppConstant::YES, [], true, AppConstant::NO);
+            $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
+            $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
+            $addressFieldOptional->setRequired(false);
+            $addressFieldRequire = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
+            $addressFieldRequire->setRequired(true);
+            $fld->requirements()->addOnChangerequirementUpdate(0, 'eq', $addressField->getName(), $addressFieldOptional);
+            $fld->requirements()->addOnChangerequirementUpdate(1, 'eq', $addressField->getName(), $addressFieldRequire);
+        }
+        
         $currencyCode = MyUtility::getSystemCurrency()['currency_code'];
         $fld = $form->addFloatField(str_replace('{currency}', $currencyCode, Label::getLabel('LBL_ENTRY_FEE_[{currency}]')), 'grpcls_entry_fee', '', ['id' => 'grpcls_entry_fee']);
         $fld->requirements()->setPositive(true);
@@ -598,8 +611,8 @@ class ClassesController extends DashboardController
             }
         }
         if (
-                User::LEARNER == $this->siteUserType && !empty($class['grpcls_teacher_starttime']) &&
-                GroupClass::SCHEDULED == $class['grpcls_status'] && OrderClass::SCHEDULED == $class['ordcls_status']
+            User::LEARNER == $this->siteUserType && !empty($class['grpcls_teacher_starttime']) &&
+            GroupClass::SCHEDULED == $class['grpcls_status'] && OrderClass::SCHEDULED == $class['ordcls_status']
         ) {
             if (empty($class['ordcls_starttime']) && strtotime($class['grpcls_end_datetime']) > time()) {
                 FatUtility::dieJsonSuccess(['classStatus' => $status, 'msg' => Label::getLabel('LBL_TEACHER_HAS_JOINED_PLEASE_JOIN_CLASS')]);
@@ -607,8 +620,8 @@ class ClassesController extends DashboardController
                 FatUtility::dieJsonError(['classStatus' => $status, 'msg' => Label::getLabel('LBL_TIME_IS_OVER_CLASS_WILL_BE_ENDED_SOON')]);
             }
         } elseif (
-                User::LEARNER == $this->siteUserType && !empty($class['grpcls_teacher_starttime']) &&
-                !empty($class['ordcls_starttime']) && GroupClass::COMPLETED == $status
+            User::LEARNER == $this->siteUserType && !empty($class['grpcls_teacher_starttime']) &&
+            !empty($class['ordcls_starttime']) && GroupClass::COMPLETED == $status
         ) {
             FatUtility::dieJsonError(['classStatus' => $status, 'msg' => Label::getLabel('LBL_TEACHER_HAS_ENDED_THE_CLASS')]);
         }
@@ -641,5 +654,4 @@ class ClassesController extends DashboardController
     {
         MyUtility::dieJsonSuccess(Label::getLabel('LBL_CLASS_HAS_BEEN_ENDED'));
     }
-
 }

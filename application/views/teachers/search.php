@@ -26,6 +26,20 @@ $isCourseEnabled = Course::isEnabled();
                             </span>
                         </label>
                     </div>
+                    <?php if (Lesson::offlineEnabled()) { ?>
+                        <div class="switch-options__item">
+                            <label class="switch-action is-hover">
+                                <span class="switch switch--small">
+                                    <input class="switch__label" type="checkbox" onclick="searchOfflineSessions(this.checked);" <?php echo empty($post['user_offline_sessions'] ?? '') ? '' : 'checked'; ?> />
+                                    <i class="switch__handle bg-green"></i>
+                                </span>
+                                <span class="switch-action-label no-wrap  margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
+                                <span class="tooltip tooltip--top bg-black">
+                                    <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
+                                </span>
+                            </label>
+                        </div>
+                    <?php } ?>
                     <div class="switch-options__item">
                         <label class="switch-action is-hover">
                             <span class="switch switch--small">
@@ -90,9 +104,35 @@ $isCourseEnabled = Course::isEnabled();
                                 }
                             }
                             if ($count > 0) {
-                                ?>
+                            ?>
                                 <span class="filters-count"><?php echo $count; ?></span>
                             <?php } ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="geo-location_body mt-4" style="display: none;">
+                <div class="geo-location d-md-flex align-items-center">
+                    <div class="geo-location-top">
+                        <div class="geo-location-wrap">
+                            <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
+                            <button class="btn-detect" type="button" onclick="getLocation();">
+                                <svg class="svg" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3.05492878,13 L1,13 L1,11 L3.05492878,11 C3.5160776,6.82838339 6.82838339,3.5160776 11,3.05492878 L11,1 L13,1 L13,3.05492878 C17.1716166,3.5160776 20.4839224,6.82838339 20.9450712,11 L23,11 L23,13 L20.9450712,13 C20.4839224,17.1716166 17.1716166,20.4839224 13,20.9450712 L13,23 L11,23 L11,20.9450712 C6.82838339,20.4839224 3.5160776,17.1716166 3.05492878,13 Z M12,5 C8.13400675,5 5,8.13400675 5,12 C5,15.8659932 8.13400675,19 12,19 C15.8659932,19 19,15.8659932 19,12 C19,8.13400675 15.8659932,5 12,5 Z M12,8 C14.209139,8 16,9.790861 16,12 C16,14.209139 14.209139,16 12,16 C9.790861,16 8,14.209139 8,12 C8,9.790861 9.790861,8 12,8 Z M12,10 C10.8954305,10 10,10.8954305 10,12 C10,13.1045695 10.8954305,14 12,14 C13.1045695,14 14,13.1045695 14,12 C14,10.8954305 13.1045695,10 12,10 Z" />
+                                </svg>
+                                <span class="btn-detect-txt"> <?php echo Label::getLabel('LBL_DETECT_MY_LOCATION'); ?></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="geo-location-bottom d-flex align-items-center">
+                        <label class="radius" for="radius">
+                            <?php echo Label::getLabel('LBL_Radius') ?>:
+                            <strong><span class="range-js"><?php echo $post['user_radius'] ?></span> <?php echo Label::getLabel('LBL_Kms'); ?> </strong>
+                        </label>
+                        <div class="geo-location-radius ml-5">
+                            <input min=10 max=100 class="geo-location_range geo-location_input pac-target-input gloc_autocomplete" id="radius" onchange="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="range" name="user_radius" value="<?php echo $post['user_radius'] ?>">
                         </div>
                     </div>
                 </div>
@@ -120,9 +160,9 @@ $isCourseEnabled = Course::isEnabled();
                                                 <div class="badge-secure is-hover">
                                                     <svg class="icon icon--featured" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 384">
                                                         <g>
-                                                            <path d="m202.11,0c7.6,1.24,15.29,2.11,22.79,3.79,56.77,12.76,101.83,60.76,111.26,118.29,11.45,69.9-25.96,137.29-92.18,162.05-55.47,20.74-106.31,9.96-150.42-29.48-25.32-22.64-39.92-51.66-45.46-85.21-9.59-58.06,19.35-119.27,70.33-149.04C137.55,9.24,158.02,2.4,180.13.6c.85-.07,1.68-.39,2.51-.6,6.49,0,12.97,0,19.46,0Zm65.58,128.01c-.13-7.98-4.29-12.25-10.99-13.22-10.85-1.58-21.69-3.17-32.55-4.67-2.95-.41-5.02-1.27-6.46-4.42-4.61-10.09-9.78-19.92-14.6-29.92-2.18-4.52-5.57-6.89-10.57-6.93-5.17-.05-8.64,2.37-10.88,7.04-4.86,10.12-9.99,20.1-14.79,30.25-1.16,2.44-2.64,3.55-5.22,3.9-10.99,1.49-21.94,3.22-32.93,4.66-5.12.67-9.18,2.68-10.92,7.73-1.73,5.02-.02,9.19,3.76,12.82,8.29,7.94,16.5,15.97,24.57,24.13,1.07,1.08,1.8,3.26,1.57,4.76-1.72,11.35-3.59,22.68-5.69,33.96-.96,5.19.04,9.47,4.33,12.61,4.36,3.19,8.81,2.5,13.34.06,9.87-5.31,19.86-10.42,29.71-15.77,2.23-1.21,3.94-1.17,6.14.02,10.3,5.57,20.68,10.99,31.05,16.43,4.13,2.16,8.24,1.99,11.98-.79,3.85-2.85,5.24-6.79,4.42-11.56-2-11.56-3.85-23.14-5.98-34.67-.42-2.29.08-3.66,1.69-5.21,8.19-7.87,16.4-15.72,24.31-23.87,2.37-2.44,3.78-5.83,4.73-7.34Z"/>
-                                                            <path d="m125.75,384c-6.03-1.71-9.2-5.91-11.49-11.64-5.13-12.84-10.83-25.46-16.31-38.17-.49-1.13-1.05-2.23-1.71-3.64-10.34,3.52-20.55,7-30.77,10.46-5.54,1.88-11.08,3.74-16.63,5.59-4.67,1.56-8.91.86-12.33-2.82-3.44-3.68-3.9-8.04-1.93-12.52,10.32-23.38,20.72-46.72,31.09-70.07.18-.41.42-.8.85-1.6,26.69,29.35,59.26,47.51,98.36,54.49-.62,1.54-1.07,2.77-1.6,3.97-8.27,18.69-16.64,37.35-24.79,56.1-1.93,4.43-4.41,8.02-9,9.85h-3.74Z"/>
-                                                            <path d="m255.25,384c-4.6-1.82-7.07-5.43-8.99-9.85-8.15-18.75-16.51-37.41-24.8-56.11-.5-1.13-.97-2.27-1.67-3.89,39-6.97,71.73-25.08,98.53-54.68,3.15,7.1,6.06,13.68,8.98,20.25,7.54,16.98,15.12,33.94,22.6,50.95,3.12,7.08.38,14.29-6.42,16.05-2.7.7-6.01.35-8.71-.53-14.56-4.73-29.01-9.78-43.5-14.72-.82-.28-1.65-.51-2.79-.86-.59,1.27-1.19,2.47-1.72,3.7-5.37,12.48-10.93,24.89-16.02,37.49-2.25,5.57-5.1,10.15-10.99,12.21h-4.49Z"/>
+                                                            <path d="m202.11,0c7.6,1.24,15.29,2.11,22.79,3.79,56.77,12.76,101.83,60.76,111.26,118.29,11.45,69.9-25.96,137.29-92.18,162.05-55.47,20.74-106.31,9.96-150.42-29.48-25.32-22.64-39.92-51.66-45.46-85.21-9.59-58.06,19.35-119.27,70.33-149.04C137.55,9.24,158.02,2.4,180.13.6c.85-.07,1.68-.39,2.51-.6,6.49,0,12.97,0,19.46,0Zm65.58,128.01c-.13-7.98-4.29-12.25-10.99-13.22-10.85-1.58-21.69-3.17-32.55-4.67-2.95-.41-5.02-1.27-6.46-4.42-4.61-10.09-9.78-19.92-14.6-29.92-2.18-4.52-5.57-6.89-10.57-6.93-5.17-.05-8.64,2.37-10.88,7.04-4.86,10.12-9.99,20.1-14.79,30.25-1.16,2.44-2.64,3.55-5.22,3.9-10.99,1.49-21.94,3.22-32.93,4.66-5.12.67-9.18,2.68-10.92,7.73-1.73,5.02-.02,9.19,3.76,12.82,8.29,7.94,16.5,15.97,24.57,24.13,1.07,1.08,1.8,3.26,1.57,4.76-1.72,11.35-3.59,22.68-5.69,33.96-.96,5.19.04,9.47,4.33,12.61,4.36,3.19,8.81,2.5,13.34.06,9.87-5.31,19.86-10.42,29.71-15.77,2.23-1.21,3.94-1.17,6.14.02,10.3,5.57,20.68,10.99,31.05,16.43,4.13,2.16,8.24,1.99,11.98-.79,3.85-2.85,5.24-6.79,4.42-11.56-2-11.56-3.85-23.14-5.98-34.67-.42-2.29.08-3.66,1.69-5.21,8.19-7.87,16.4-15.72,24.31-23.87,2.37-2.44,3.78-5.83,4.73-7.34Z" />
+                                                            <path d="m125.75,384c-6.03-1.71-9.2-5.91-11.49-11.64-5.13-12.84-10.83-25.46-16.31-38.17-.49-1.13-1.05-2.23-1.71-3.64-10.34,3.52-20.55,7-30.77,10.46-5.54,1.88-11.08,3.74-16.63,5.59-4.67,1.56-8.91.86-12.33-2.82-3.44-3.68-3.9-8.04-1.93-12.52,10.32-23.38,20.72-46.72,31.09-70.07.18-.41.42-.8.85-1.6,26.69,29.35,59.26,47.51,98.36,54.49-.62,1.54-1.07,2.77-1.6,3.97-8.27,18.69-16.64,37.35-24.79,56.1-1.93,4.43-4.41,8.02-9,9.85h-3.74Z" />
+                                                            <path d="m255.25,384c-4.6-1.82-7.07-5.43-8.99-9.85-8.15-18.75-16.51-37.41-24.8-56.11-.5-1.13-.97-2.27-1.67-3.89,39-6.97,71.73-25.08,98.53-54.68,3.15,7.1,6.06,13.68,8.98,20.25,7.54,16.98,15.12,33.94,22.6,50.95,3.12,7.08.38,14.29-6.42,16.05-2.7.7-6.01.35-8.71-.53-14.56-4.73-29.01-9.78-43.5-14.72-.82-.28-1.65-.51-2.79-.86-.59,1.27-1.19,2.47-1.72,3.7-5.37,12.48-10.93,24.89-16.02,37.49-2.25,5.57-5.1,10.15-10.99,12.21h-4.49Z" />
                                                         </g>
                                                     </svg>
                                                     <div class="tooltip tooltip--top tooltip--round bg-black no-wrap"><?php echo Label::getLabel('LBL_FEATURED'); ?></div>
@@ -181,7 +221,7 @@ $isCourseEnabled = Course::isEnabled();
                                         <div class="info-tag list-count">
                                             <div class="total-count"><span class="value"><?php echo $teacher['testat_students']; ?></span><?php echo Label::getLabel('LBL_Students'); ?></div>
                                             <div class="total-count"><span class="value"><?php echo $teacher['testat_lessons'] + $teacher['testat_classes']; ?></span><?php echo Label::getLabel('LBL_Sessions'); ?></div>
-                                            <?php if ($isCourseEnabled) { ?> 
+                                            <?php if ($isCourseEnabled) { ?>
                                                 <div class="total-count"><span class="value"><?php echo $teacher['courses']; ?></span><?php echo Label::getLabel('LBL_COURSES'); ?></div>
                                             <?php } ?>
                                         </div>
@@ -281,7 +321,7 @@ $isCourseEnabled = Course::isEnabled();
                                                         </td>
                                                         <?php
                                                         foreach ($timeslots as $day => $hours) {
-                                                            ?>
+                                                        ?>
                                                             <?php
                                                             if (!empty($hours[$index])) {
                                                                 $hourString = MyDate::getHoursMinutes($hours[$index]);
@@ -340,3 +380,7 @@ $isCourseEnabled = Course::isEnabled();
         </div>
     </div>
 <?php } ?>
+<script>
+    autoCompleteGoogle();
+    toggleAdressSrch(<?php echo $post['user_offline_sessions'] ?>);
+</script>

@@ -272,6 +272,11 @@ $(document).ready(function () {
             }
         });
     };
+    addresses = function () {
+        fcom.ajax(fcom.makeUrl('Addresses', 'search'), '', function (response) {
+            $(dv).html(response);
+        });
+    };
     deleteAccount = function () {
         if (!confirm(langLbl.gdprDeleteAccDesc)) {
             return;
@@ -462,5 +467,20 @@ $(document).ready(function () {
             $("input[name='" + field + "']").attr("type", "text");
             $(e).html($(e).attr("data-hide-caption"));
         }
+    };
+    addressForm = function (id) {
+        fcom.ajax(fcom.makeUrl('Addresses', 'form'), { address_id: id }, function (response) {
+            $.facebox(response, 'facebox-medium');
+        });
+    };
+    setupAddress = function (frm) {
+        if (!$(frm).validate()) {
+            return;
+        }
+        var data = fcom.frmData(frm);
+        fcom.updateWithAjax(fcom.makeUrl('Addresses', 'setup'), data, function (res) {
+            addresses();
+            $(document).trigger('close.facebox');
+        });
     };
 })();

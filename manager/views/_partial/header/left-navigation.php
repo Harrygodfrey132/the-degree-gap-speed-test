@@ -23,10 +23,10 @@
             </li>
             <?php
             if (
-                    $objPrivilege->canViewUsers(true) || $objPrivilege->canViewTeacherRequests(true) || $objPrivilege->canViewWithdrawRequests(true) ||
-                    $objPrivilege->canViewTeacherReviews(true) || $objPrivilege->canViewGdprRequests(true) || $objPrivilege->canViewAdminUsers(true)
+                $objPrivilege->canViewUsers(true) || $objPrivilege->canViewTeacherRequests(true) || $objPrivilege->canViewWithdrawRequests(true) ||
+                $objPrivilege->canViewTeacherReviews(true) || $objPrivilege->canViewGdprRequests(true) || $objPrivilege->canViewAdminUsers(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-user" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -48,7 +48,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewTeacherRequests(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewTeacherRequests(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('TeacherRequests'); ?>">
                                         <span class="nav_text navTextJs">
@@ -56,7 +57,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewWithdrawRequests(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewWithdrawRequests(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('WithdrawRequests'); ?>">
                                         <span class="nav_text navTextJs">
@@ -64,7 +66,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewTeacherReviews(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewTeacherReviews(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('RatingReviews'); ?>">
                                         <span class="nav_text navTextJs">
@@ -72,7 +75,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewGdprRequests(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewGdprRequests(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('GdprRequests') ?>">
                                         <span class="nav_text navTextJs">
@@ -80,7 +84,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewAdminUsers(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewAdminUsers(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('AdminUsers') ?>">
                                         <span class="nav_text navTextJs">
@@ -92,7 +97,8 @@
                         </ul>
                     </div>
                 </li>
-            <?php } if ($objPrivilege->canViewGroupClasses(true) || $objPrivilege->canViewPackageClasses(true)) { ?>
+            <?php }
+            if ($objPrivilege->canViewGroupClasses(true) || $objPrivilege->canViewPackageClasses(true)) { ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#group-classes" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -113,7 +119,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewPackageClasses(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewPackageClasses(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('PackageClasses'); ?>">
                                         <span class="nav_text navTextJs">
@@ -128,13 +135,13 @@
             <?php } ?>
             <?php
             if (
-                    $isCourseEnabled && ($objPrivilege->canViewCourses(true) || $objPrivilege->canViewCategories(true) ||
+                $isCourseEnabled && ($objPrivilege->canViewCourses(true) || $objPrivilege->canViewCategories(true) ||
                     $objPrivilege->canViewCourseRequests(true) || $objPrivilege->canViewCertificates(true) ||
                     $objPrivilege->canViewCourseRefundRequests(true) || $objPrivilege->canViewCourseLanguage(true) ||
                     $objPrivilege->canViewCourseReviews(true)
-                    )
+                )
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-courses" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -155,7 +162,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCategories(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCategories(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Categories'); ?>">
                                         <span class="nav_text navTextJs">
@@ -163,7 +171,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCourses(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCourses(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Courses'); ?>">
                                         <span class="nav_text navTextJs">
@@ -171,7 +180,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCourseRequests(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCourseRequests(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('CourseRequests'); ?>">
                                         <span class="nav_text navTextJs">
@@ -179,7 +189,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCertificates(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCertificates(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Certificates'); ?>">
                                         <span class="nav_text navTextJs">
@@ -187,7 +198,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCourseReviews(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCourseReviews(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('RatingReviews', 'index', [AppConstant::COURSE]); ?>">
                                         <span class="nav_text navTextJs">
@@ -195,7 +207,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCourseRefundRequests(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCourseRefundRequests(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('CourseRefundRequests'); ?>">
                                         <span class="nav_text navTextJs">
@@ -207,15 +220,15 @@
                         </ul>
                     </div>
                 </li>
-                <?php
+            <?php
             }
             if (
-                    $objPrivilege->canViewOrders(true) || $objPrivilege->canViewLessonsOrders(true) ||
-                    $objPrivilege->canViewPackagesOrders(true) || $objPrivilege->canViewClassesOrders(true) ||
-                    $objPrivilege->canViewWalletOrders(true) || $objPrivilege->canViewGiftcardOrders(true) ||
-                    $objPrivilege->canViewSubscriptionOrders(true) || $objPrivilege->canViewCoursesOrders(true)
+                $objPrivilege->canViewOrders(true) || $objPrivilege->canViewLessonsOrders(true) ||
+                $objPrivilege->canViewPackagesOrders(true) || $objPrivilege->canViewClassesOrders(true) ||
+                $objPrivilege->canViewWalletOrders(true) || $objPrivilege->canViewGiftcardOrders(true) ||
+                $objPrivilege->canViewSubscriptionOrders(true) || $objPrivilege->canViewCoursesOrders(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-orders" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -237,7 +250,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewLessonsOrders(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewLessonsOrders(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Lessons'); ?>">
                                         <span class="nav_text navTextJs">
@@ -245,7 +259,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewSubscriptionOrders(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewSubscriptionOrders(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Subscriptions'); ?>">
                                         <span class="nav_text navTextJs">
@@ -253,7 +268,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewClassesOrders(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewClassesOrders(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Classes'); ?>">
                                         <span class="nav_text navTextJs">
@@ -261,7 +277,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($isCourseEnabled && $objPrivilege->canViewCoursesOrders(true)) { ?>
+                            <?php }
+                            if ($isCourseEnabled && $objPrivilege->canViewCoursesOrders(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('CourseOrders'); ?>">
                                         <span class="nav_text navTextJs">
@@ -269,7 +286,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewPackagesOrders(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewPackagesOrders(true)) { ?>
                                 <li>
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Packages'); ?>">
                                         <span class="nav_text navTextJs">
@@ -277,7 +295,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewGiftcardOrders(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewGiftcardOrders(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Giftcards'); ?>">
                                         <span class="nav_text navTextJs">
@@ -285,7 +304,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewWalletOrders(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewWalletOrders(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Wallet'); ?>">
                                         <span class="nav_text navTextJs">
@@ -297,7 +317,8 @@
                         </ul>
                     </div>
                 </li>
-            <?php } if ($objPrivilege->canViewIssuesReported(true)) { ?>
+            <?php }
+            if ($objPrivilege->canViewIssuesReported(true)) { ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#issue-reported" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -328,13 +349,13 @@
                         </ul>
                     </div>
                 </li>
-                <?php
+            <?php
             }
             if (
-                    $objPrivilege->canViewPreferences(true) || $objPrivilege->canViewSpeakLanguage(true) ||
-                    $objPrivilege->canViewTeachLanguage(true) || $objPrivilege->canViewIssueReportOptions(true)
+                $objPrivilege->canViewPreferences(true) || $objPrivilege->canViewSpeakLanguage(true) ||
+                $objPrivilege->canViewTeachLanguage(true) || $objPrivilege->canViewIssueReportOptions(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#teacher-preferences" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -384,7 +405,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewSpeakLanguage(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewSpeakLanguage(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('SpeakLanguage'); ?>">
                                         <span class="nav_text navTextJs">
@@ -392,7 +414,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewTeachLanguage(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewTeachLanguage(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('TeachLanguage'); ?>">
                                         <span class="nav_text navTextJs">
@@ -400,7 +423,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewIssueReportOptions(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewIssueReportOptions(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('issueReportOptions'); ?>">
                                         <span class="nav_text navTextJs">
@@ -416,13 +440,13 @@
             <!--CMS[-->
             <?php
             if (
-                    $objPrivilege->canViewSlides(true) || $objPrivilege->canViewContentPages(true) ||
-                    $objPrivilege->canViewContentBlocks(true) || $objPrivilege->canViewNavigationManagement(true) ||
-                    $objPrivilege->canViewCountries(true) || $objPrivilege->canViewBibleContent(true) ||
-                    $objPrivilege->canViewTestimonial(true) || $objPrivilege->canViewLanguageLabel(true) ||
-                    $objPrivilege->canViewFaqCategory(true) || $objPrivilege->canViewFaq(true) || $objPrivilege->canViewEmailTemplates(true)
+                $objPrivilege->canViewSlides(true) || $objPrivilege->canViewContentPages(true) ||
+                $objPrivilege->canViewContentBlocks(true) || $objPrivilege->canViewNavigationManagement(true) ||
+                $objPrivilege->canViewCountries(true) || $objPrivilege->canViewBibleContent(true) ||
+                $objPrivilege->canViewTestimonial(true) || $objPrivilege->canViewLanguageLabel(true) ||
+                $objPrivilege->canViewFaqCategory(true) || $objPrivilege->canViewFaq(true) || $objPrivilege->canViewEmailTemplates(true) ||  $objPrivilege->canViewStates(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-cms" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -444,7 +468,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewContentPages(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewContentPages(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('ContentPages'); ?>">
                                         <span class="nav_text navTextJs">
@@ -452,7 +477,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewContentBlocks(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewContentBlocks(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('ContentBlock'); ?>">
                                         <span class="nav_text navTextJs">
@@ -460,7 +486,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewNavigationManagement(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewNavigationManagement(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Navigations'); ?>">
                                         <span class="nav_text navTextJs">
@@ -468,7 +495,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCountries(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCountries(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Countries'); ?>">
                                         <span class="nav_text navTextJs">
@@ -476,7 +504,17 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewBibleContent(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewStates(true)) { ?>
+                                <li class="nav_item navItemJs">
+                                    <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('States'); ?>">
+                                        <span class="nav_text navTextJs">
+                                            <?php echo Label::getLabel('LBL_States'); ?>
+                                        </span>
+                                    </a>
+                                </li>
+                            <?php }
+                            if ($objPrivilege->canViewBibleContent(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('BibleContent'); ?>">
                                         <span class="nav_text navTextJs">
@@ -484,7 +522,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewTestimonial(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewTestimonial(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Testimonials'); ?>">
                                         <span class="nav_text navTextJs">
@@ -492,7 +531,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewLanguageLabel(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewLanguageLabel(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Label'); ?>">
                                         <span class="nav_text navTextJs">
@@ -500,7 +540,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewFaqCategory(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewFaqCategory(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('FaqCategories'); ?>">
                                         <span class="nav_text navTextJs">
@@ -508,7 +549,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewFaq(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewFaq(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('faq'); ?>">
                                         <span class="nav_text navTextJs">
@@ -516,7 +558,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewEmailTemplates(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewEmailTemplates(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('EmailTemplates'); ?>">
                                         <span class="nav_text navTextJs">
@@ -533,12 +576,12 @@
             <!--Settings-->
             <?php
             if (
-                    $objPrivilege->canViewGeneralSettings(true) || $objPrivilege->canViewPaymentMethods(true) ||
-                    $objPrivilege->canViewSocialPlatforms(true) || $objPrivilege->canViewDiscountCoupons(true) ||
-                    $objPrivilege->canViewCurrencyManagement(true) || $objPrivilege->canViewCommissionSettings(true) ||
-                    $objPrivilege->canViewThemeManagement(true)
+                $objPrivilege->canViewGeneralSettings(true) || $objPrivilege->canViewPaymentMethods(true) ||
+                $objPrivilege->canViewSocialPlatforms(true) || $objPrivilege->canViewDiscountCoupons(true) ||
+                $objPrivilege->canViewCurrencyManagement(true) || $objPrivilege->canViewCommissionSettings(true) ||
+                $objPrivilege->canViewThemeManagement(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-setting" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -560,7 +603,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewMeetingTool(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewMeetingTool(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('MeetingTools'); ?>">
                                         <span class="nav_text navTextJs">
@@ -568,7 +612,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewPaymentMethods(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewPaymentMethods(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('PaymentMethods'); ?>">
                                         <span class="nav_text navTextJs">
@@ -576,7 +621,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewSocialPlatforms(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewSocialPlatforms(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('SocialPlatform'); ?>">
                                         <span class="nav_text navTextJs">
@@ -584,7 +630,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewDiscountCoupons(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewDiscountCoupons(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Coupons'); ?>">
                                         <span class="nav_text navTextJs">
@@ -592,7 +639,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCommissionSettings(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCommissionSettings(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Commission'); ?>">
                                         <span class="nav_text navTextJs">
@@ -600,7 +648,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewCurrencyManagement(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewCurrencyManagement(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('CurrencyManagement'); ?>">
                                         <span class="nav_text navTextJs">
@@ -608,7 +657,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewThemeManagement(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewThemeManagement(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Themes') ?>">
                                         <span class="nav_text navTextJs">
@@ -626,13 +676,13 @@
                         </ul>
                     </div>
                 </li>
-                <?php
+            <?php
             }
             if (
-                    $objPrivilege->canViewBlogPostCategories(true) || $objPrivilege->canViewBlogPosts(true) ||
-                    $objPrivilege->canViewBlogComments(true) || $objPrivilege->canViewBlogContributions(true)
+                $objPrivilege->canViewBlogPostCategories(true) || $objPrivilege->canViewBlogPosts(true) ||
+                $objPrivilege->canViewBlogComments(true) || $objPrivilege->canViewBlogContributions(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-blogs" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -654,7 +704,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewBlogPosts(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewBlogPosts(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('BlogPosts'); ?>">
                                         <span class="nav_text navTextJs">
@@ -662,7 +713,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewBlogComments(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewBlogComments(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('BlogComments'); ?>">
                                         <span class="nav_text navTextJs">
@@ -670,7 +722,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewBlogContributions(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewBlogContributions(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('BlogContributions'); ?>">
                                         <span class="nav_text navTextJs">
@@ -682,13 +735,13 @@
                         </ul>
                     </div>
                 </li>
-                <?php
+            <?php
             }
             if (
-                    $objPrivilege->canViewMetaTags(true) || $objPrivilege->canViewSeoUrl(true) ||
-                    $objPrivilege->canViewSiteMap(true) || $objPrivilege->canEditSiteMap(true)
+                $objPrivilege->canViewMetaTags(true) || $objPrivilege->canViewSeoUrl(true) ||
+                $objPrivilege->canViewSiteMap(true) || $objPrivilege->canEditSiteMap(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#manage-seo" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -710,7 +763,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewSeoUrl(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewSeoUrl(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('UrlRewriting'); ?>">
                                         <span class="nav_text navTextJs">
@@ -718,7 +772,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewRobotsSection(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewRobotsSection(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Bots'); ?>">
                                         <span class="nav_text navTextJs">
@@ -726,7 +781,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canEditSiteMap(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canEditSiteMap(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="javascript:generateSitemap();">
                                         <span class="nav_text navTextJs">
@@ -734,7 +790,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewSiteMap(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewSiteMap(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo CONF_WEBROOT_FRONT_URL ?>sitemap.xml" target="_blank">
                                         <span class="nav_text navTextJs">
@@ -757,12 +814,12 @@
             <!-- Report [ -->
             <?php
             if (
-                    $objPrivilege->canViewLessonLanguages(true) || $objPrivilege->canViewClassLanguages(true) ||
-                    $objPrivilege->canViewTeacherPerformance(true) || $objPrivilege->canViewLessonStatsReport(true) ||
-                    $objPrivilege->canViewSalesReport(true) || $objPrivilege->canViewSettlementsReport(true) ||
-                    $objPrivilege->canViewAdminEarningsReport(true)
+                $objPrivilege->canViewLessonLanguages(true) || $objPrivilege->canViewClassLanguages(true) ||
+                $objPrivilege->canViewTeacherPerformance(true) || $objPrivilege->canViewLessonStatsReport(true) ||
+                $objPrivilege->canViewSalesReport(true) || $objPrivilege->canViewSettlementsReport(true) ||
+                $objPrivilege->canViewAdminEarningsReport(true)
             ) {
-                ?>
+            ?>
                 <li class="menu-item dropdownJs">
                     <button class="menu-section dropdown-toggle-custom menuLinkJs collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#view-reports" aria-expanded="true" aria-controls="collapseOne">
                         <span class="menu-icon">
@@ -784,7 +841,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewClassLanguages(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewClassLanguages(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('ClassLanguages'); ?>">
                                         <span class="nav_text navTextJs">
@@ -792,7 +850,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewTeacherPerformance(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewTeacherPerformance(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('TeacherPerformance'); ?>">
                                         <span class="nav_text navTextJs">
@@ -800,7 +859,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewLessonStatsReport(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewLessonStatsReport(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('LessonStats'); ?>">
                                         <span class="nav_text navTextJs">
@@ -808,7 +868,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewSalesReport(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewSalesReport(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('SalesReport'); ?>">
                                         <span class="nav_text navTextJs">
@@ -816,7 +877,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewSettlementsReport(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewSettlementsReport(true)) { ?>
                                 <li>
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('Settlements'); ?>">
                                         <span class="nav_text navTextJs">
@@ -824,7 +886,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewAdminEarningsReport(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewAdminEarningsReport(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('admin-earnings'); ?>">
                                         <span class="nav_text navTextJs">
@@ -915,7 +978,8 @@
                                         </span>
                                     </a>
                                 </li>
-                            <?php } if ($objPrivilege->canViewAppPackages(true)) { ?>
+                            <?php }
+                            if ($objPrivilege->canViewAppPackages(true)) { ?>
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('AppPackages') ?>">
                                         <span class="nav_text navTextJs">

@@ -27,6 +27,8 @@ $bannerInfo = Label::getLabel('LBL_MAX_SIZE_{size}_&_EXT_ARE_{ext}');
 $bannerExt = implode(", ", Afile::getAllowedExts(Afile::TYPE_GROUP_CLASS_BANNER));
 $bannerSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_GROUP_CLASS_BANNER)) . ' MB';
 $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
+$addressFld = $frm->getField('grpcls_address_id');
+$offlineFld = $frm->getField('grpcls_offline');
 ?>
 <div class="facebox-panel">
     <div class="facebox-panel__head">
@@ -134,6 +136,44 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
                 </div>
             </div>
         </div>
+        <?php if (isset($addressFld)) { ?>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="field-set">
+                        <div class="caption-wraper">
+                            <label class="field_label">
+                                <?php echo $addressFld->getCaption(); ?>
+                                <?php if ($addressFld->requirement->isRequired()) { ?>
+                                    <span class="spn_must_field">*</span>
+                                <?php } ?>
+                            </label>
+                        </div>
+                        <div class="field-wraper">
+                            <div class="field_cover">
+                                <?php echo $addressFld->getHtml(); ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="field-set">
+                        <div class="caption-wraper">
+                            <label class="field_label">
+                                <?php echo $offlineFld->getCaption(); ?>
+                                <?php if ($offlineFld->requirement->isRequired()) { ?>
+                                    <span class="spn_must_field">*</span>
+                                <?php } ?>
+                            </label>
+                        </div>
+                        <div class="field-wraper">
+                            <div class="field_cover">
+                                <?php echo $offlineFld->getHtml(); ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
         <div class="row">
             <div class="col-md-6">
                 <div class="field-set">
@@ -213,7 +253,7 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
                         <div class="field_cover">
                             <?php if ($autoTranslateFld) { ?>
                                 <?php echo $autoTranslateFld->getHtml(); ?>
-                            <?php } ?> 
+                            <?php } ?>
                             <?php echo $nextButton->getHtml(); ?>
                         </div>
                     </div>

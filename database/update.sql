@@ -222,6 +222,7 @@ ALTER TABLE `tbl_rating_reviews` CHANGE `ratrev_overall` `ratrev_overall` FLOAT(
 INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `metool_iframe`, `metool_settings`, `metool_info`) VALUES
 (null, 'JitsiMeeting', 0, 1, '[{\"app_id\":{\"type\":\"text\",\"label\":\"LBL_APP/Tenant_ID\",\"value\":\"app id\",\"options\":[],\"helptext\":\"APP/Tenant ID\",\"placeholder\":\"APP/Tenant ID\"}},{\"api_key\":{\"type\":\"text\",\"label\":\"LBL_API_KEY\",\"value\":\"app key\",\"options\":[],\"helptext\":\"API Key\",\"placeholder\":\"API Key\"}},{\"private_key\":{\"type\":\"textarea\",\"label\":\"LBL_Private_Key\",\"value\":\"private key\",\"options\":[],\"helptext\":\"Private Key\",\"placeholder\":\"Private Key\"}}]', 'Jitsi as a Service (JaaS) enables you to develop and integrate Jitsi Meetings functionality into your web applications. The JaaS integration incorporates the extensive functionality of the 8x8 Jitsi Platform so you can host meetings that leverage the distributed Meetings infrastructure from datacenters around the world.');
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.0.20230824' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.1.20230904' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 UPDATE `tbl_language_labels` SET `label_caption` = 'Students who watch a well-made promo video are 5X more likely to enroll in your course. We\'ve seen that statistic go up to 10X for exceptionally awesome videos. Important guidelines: {filesizeVideo}MB size; {extensionsVideo}.' WHERE `tbl_language_labels`.`label_key` = 'LBL_COURSE_PREVIEW_VIDEO_INFO'; 
 
@@ -351,3 +352,59 @@ UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.1.2' WHERE `tbl_configuration
 
 
 ALTER TABLE `tbl_user_teach_languages` CHANGE `utlang_price` `utlang_price` DECIMAL(10,2) NULL DEFAULT NULL; 
+
+
+ALTER TABLE `tbl_users` ADD `user_offline_sessions` TINYINT(4) NOT NULL DEFAULT '0' AFTER `user_featured`;
+ALTER TABLE `tbl_order_lessons` ADD `ordles_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordles_type`;
+ALTER TABLE `tbl_order_lessons` ADD `ordles_address_id` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordles_offline`;
+ALTER TABLE `tbl_group_classes` ADD `grpcls_address_id` INT(11) NULL DEFAULT NULL AFTER `grpcls_added_on`;
+ALTER TABLE `tbl_group_classes` ADD `grpcls_offline` TINYINT(4) NULL DEFAULT '0' AFTER `grpcls_address_id`;
+
+CREATE TABLE `tbl_user_addresses` (
+  `usradd_id` int NOT NULL,
+  `usradd_user_id` int NOT NULL,
+  `usradd_phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_city` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_state_id` int NOT NULL,
+  `usradd_country_id` int NOT NULL,
+  `usradd_zipcode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_place_id` int NOT NULL,
+  `usradd_place_name` int NOT NULL,
+  `usradd_latitude` decimal(12,8) DEFAULT NULL,
+  `usradd_longitude` decimal(12,8) DEFAULT NULL,
+  `usradd_default` tinyint DEFAULT '0',
+  `usradd_created` datetime DEFAULT NULL,
+  `usradd_updated` datetime DEFAULT NULL,
+  `usradd_type` tinyint NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `tbl_user_addresses`
+  ADD PRIMARY KEY (`usradd_id`);
+ALTER TABLE `tbl_user_addresses`
+  MODIFY `usradd_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+
+  CREATE TABLE `tbl_states` (
+  `state_id` int NOT NULL,
+  `state_country_id` int NOT NULL,
+  `state_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `state_code` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `state_status` int NOT NULL,
+  `state_created` datetime NOT NULL,
+  `state_updated` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `tbl_states`
+  ADD PRIMARY KEY (`state_id`);
+ALTER TABLE `tbl_states`
+  MODIFY `state_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+COMMIT;
+
+CREATE TABLE `tbl_states_lang` (
+  `stlang_state_id` int NOT NULL,
+  `stlang_lang_id` int NOT NULL,
+  `state_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+ALTER TABLE `tbl_states_lang`
+  ADD PRIMARY KEY (`stlang_state_id`,`stlang_lang_id`);
+COMMIT;

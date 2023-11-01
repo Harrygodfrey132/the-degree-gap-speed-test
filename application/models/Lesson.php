@@ -1477,4 +1477,9 @@ class Lesson extends MyAppModel
         }
         return true;
     }
+
+    public static function offlineEnabled($teacherEnabled = true): bool
+    {
+        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && $teacherEnabled);
+    }
 }

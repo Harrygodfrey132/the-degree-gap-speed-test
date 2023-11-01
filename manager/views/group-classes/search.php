@@ -6,11 +6,11 @@ $arr_flds = [
     'grpcls_title' => Label::getLabel('LBL_Class_Title'),
     'grpcls_type' => Label::getLabel('LBL_Type'),
     'teacher_name' => Label::getLabel('LBL_Teacher'),
-    'grpcls_total_seats' => Label::getLabel('LBL_MAX_LEARNERS'),
+    // 'grpcls_total_seats' => Label::getLabel('LBL_MAX_LEARNERS'),
     'grpcls_entry_fee' => Label::getLabel('LBL_Entry_Fee'),
     'grpcls_start_datetime' => Label::getLabel('LBL_START_TIME'),
     'grpcls_end_datetime' => Label::getLabel('LBL_END_TIME'),
-    'grpcls_added_on' => Label::getLabel('LBL_CREATED'),
+    // 'grpcls_added_on' => Label::getLabel('LBL_CREATED'),
     'grpcls_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_Action'),
 ];

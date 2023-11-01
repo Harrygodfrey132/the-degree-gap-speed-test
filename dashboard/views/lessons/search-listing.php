@@ -10,6 +10,7 @@ if (count($allLessons) == 0) {
     return;
 }
 $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
+
 ?>
 <div class="results">
     <?php foreach ($allLessons as $key => $lessons) { ?>
@@ -56,6 +57,11 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                             <?php } if (!empty($lesson['canPlaback'])) { ?>
                                 <a href="<?php echo MyUtility::makeUrl('Lessons', 'view', [$lesson['ordles_id'], 1]); ?>">
                                     <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_PLAYBACK'); ?></span>
+                                </a>
+                            <?php } if (isset($lesson['address']) && !empty($lesson['address'])) { 
+                                $address = $lesson['address'];?>
+                                <a href="#">
+                                    <span title="<?php echo $address['usradd_phone'].', '.$address['usradd_address'].', '.$address['state_name'].', '.$address['country_name'].', Zipcode- '.$address['usradd_zipcode'] ?>" class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                                 </a>
                             <?php } ?>
                         </div>
