@@ -1350,12 +1350,14 @@ class Order extends MyAppModel
             $this->error = $db->getError();
             return false;
         }
-        $record = new RewardPoint($order['order_user_id']);
-        $rewardPoints = RewardPoint::convertToPoints($order['order_reward_value']);
-        if (!$record->refundRewards($order['order_id'], $rewardPoints)) {
-            $db->rollbackTransaction();
-            $this->error = $record->getError();
-            return false;
+        if ($order['order_reward_value'] > 0) {
+            $record = new RewardPoint($order['order_user_id']);
+            $rewardPoints = RewardPoint::convertToPoints($order['order_reward_value']);
+            if (!$record->refundRewards($order['order_id'], $rewardPoints)) {
+                $db->rollbackTransaction();
+                $this->error = $record->getError();
+                return false;
+            }
         }
         if ($notify == false) {
             $db->commitTransaction();
