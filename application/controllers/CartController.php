@@ -375,10 +375,10 @@ class CartController extends LoggedUserController
         if (!$order->addItems($post['order_type'], $cart->getItems())) {
             MyUtility::dieJsonError($order->getError());
         }
-        if(!$rewards = $cart->getRewards()) {
-            MyUtility::dieJsonError($cart->getError());
+        $rewards = $cart->getRewards();
+        if (!$order->applyRewards(...$rewards)) {
+            MyUtility::dieJsonError($order->getError());
         }
-        $order->setRewards(...$rewards);
         if (!$order->applyCoupon($cart->getCoupon())) {
             MyUtility::dieJsonError($order->getError());
         }

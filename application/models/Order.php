@@ -773,6 +773,27 @@ class Order extends MyAppModel
     }
 
     /**
+     * Apply Reward Pints
+     *
+     * @param int $points
+     * @param float $value
+     * @return bool
+     */
+    public function applyRewards(int $points, float $value): bool
+    {
+        if ($points < 1) {
+            return true;
+        }
+        $rewards = new RewardPoint($this->userId);
+        if (!$rewards->validate()) {
+            $this->error = $rewards->getError();
+            return false;
+        }
+        $this->setRewards($points, $value);
+        return true;
+    }
+
+    /**
      * Get Coupon
      * 
      * @return type

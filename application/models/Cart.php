@@ -394,6 +394,11 @@ class Cart extends FatModel
      */
     public function applyReward(int $status): bool
     {
+        $rewards = new RewardPoint($this->userId);
+        if ($status == 1 && !$rewards->validate()) {
+            $this->error = $rewards->getError();
+            return false;
+        }
         $this->reward = $status;
         return $this->refresh();
     }
@@ -446,16 +451,10 @@ class Cart extends FatModel
     /**
      * Get Reward Points & Value
      *
-     * @return array|bool
+     * @return array
      */
-    public function getRewards(): array|bool
+    public function getRewards(): array
     {
-        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            if ($this->reward > 0) {
-                $this->error = Label::getLabel('LBL_REWARDS_NOT_AVAILABLE');
-                return false;
-            }
-        }
         return [$this->getRewardPoints(), $this->getRewardDiscount()];
     }
 

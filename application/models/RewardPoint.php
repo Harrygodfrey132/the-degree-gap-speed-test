@@ -365,4 +365,24 @@ class RewardPoint extends MyAppModel
         $db->commitTransaction();
         return true;
     }
+
+    /**
+     * Validate Reward Points
+     *
+     * @return bool
+     */
+    public function validate(): bool
+    {
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $this->error = Label::getLabel('LBL_REWARDS_NOT_AVAILABLE');
+            return false;
+        }
+        $minPoints = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
+        if (User::getRewardBalance($this->userId) < $minPoints) {
+            $msg = Label::getLabel('LBL_MINIMUM_{rewards}_REWARDS_CAN_BE_APPLIED');
+            $this->error = str_replace('{rewards}', $minPoints, $msg);
+            return false;
+        }
+        return true;
+    }
 }

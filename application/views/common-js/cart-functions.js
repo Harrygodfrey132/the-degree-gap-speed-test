@@ -191,8 +191,16 @@ var cart = {
         }
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "applyRewards"), fcom.frmData(document.checkoutForm), function (response) {
-            $.facebox(response);
-        });
+            if (isJson(response)) {
+                var res = JSON.parse(response);
+                if (res.status == 0) {
+                    $('input[name="apply_reward"]').attr('checked', false);
+                    return;
+                }
+            } else {
+                $.facebox(response);
+            }
+        }, {'failed': true});
     },
     toggleLanguage: function () {
         $('.select-slot-target-js').slideUp();
