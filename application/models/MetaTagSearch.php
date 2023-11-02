@@ -175,7 +175,7 @@ class MetaTagSearch extends SearchBased
                 if (isset($condition) && $condition) {
                     $condition->attachCondition('crsdetail.course_title', 'like', '%' . $criteria['keyword']['val'] . '%', 'OR');
                 }
-                $this->addOrder('course_id', 'DESC');
+                $this->addOrder('crs.course_id', 'DESC');
                 break;
         }
         if (isset($criteria['hasTagsAssociated'])) {

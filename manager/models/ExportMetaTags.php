@@ -61,6 +61,7 @@ class ExportMetaTags extends Export
             MetaTag::META_GROUP_CMS_PAGE => 'IFNULL(cpage_title, cpage_identifier) as title_type',
             MetaTag::META_GROUP_BLOG_CATEGORY => 'IFNULL(bpcategory_name, bpcategory_identifier) as title_type',
             MetaTag::META_GROUP_BLOG_POST => 'IFNULL(post_title, post_identifier) as title_type',
+            MetaTag::META_GROUP_COURSE => 'course_title as title_type',
         ];
         return $arr[$type];
     }
