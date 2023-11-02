@@ -21,7 +21,7 @@
                                         <div class="blog__body">
                                             <div class="blog__detail">
                                                 <div class="tags-inline__item">
-                                                    <?php echo ucfirst($postDetail['bpcategory_name'] ?? ''); ?>
+                                                    <?php echo ucfirst($postDetail['bpcategory_name'] ?? $postDetail['bpcategory_identifier']); ?>
                                                 </div>
                                                 <div class="blog__title">
                                                     <h3><?php echo CommonHelper::renderHtml($postDetail['post_title']) ?></h3>
