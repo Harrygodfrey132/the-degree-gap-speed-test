@@ -875,8 +875,12 @@ class OrderClass extends MyAppModel
     {
         $price = $class['ordcls_amount'];
         $remainingAmount = FatUtility::float(($percentage / 100) * $price);
-        $earnings = FatUtility::float(($class['ordcls_commission'] / 100) * $remainingAmount);
-        $teacherAmount = FatUtility::float($remainingAmount - $earnings);
+        $commission = FatUtility::float(($class['ordcls_commission'] / 100) * $remainingAmount);
+        $teacherAmount = FatUtility::float($remainingAmount - $commission);
+
+        $refundAmt  = OrderClass::getAttributesById($class['ordcls_id'], 'ordcls_refund');
+        $earnings = $class['ordcls_amount'] - ($class['ordcls_discount'] + $refundAmt + $teacherAmount + $class['ordcls_reward_discount']);
+
         if ($teacherAmount > 0) {
             $this->setFldValue('ordcls_teacher_paid', $teacherAmount);
             $this->setFldValue('ordcls_earnings', $earnings);
@@ -896,8 +900,7 @@ class OrderClass extends MyAppModel
             $notifi->sendNotification($notifiVar);
         }
         
-        $refundAmt  = OrderClass::getAttributesById($class['ordcls_id'], 'ordcls_refund');
-        $earnings = $class['ordcls_amount'] - ($class['ordcls_discount'] + $refundAmt + $teacherAmount + $class['ordcls_reward_discount']);
+        
         $txn = new AdminTransaction($class['ordcls_id'], AppConstant::GCLASS);
         if (!$txn->logEarningTxn($earnings)) {
             $this->error = $txn->getError();

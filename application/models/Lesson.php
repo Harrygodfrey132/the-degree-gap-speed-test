@@ -1447,8 +1447,12 @@ class Lesson extends MyAppModel
     {
         $price = $lesson['ordles_amount'];
         $remainingAmount = FatUtility::float(($percentage / 100) * $price);
-        $earnings = FatUtility::float(($lesson['ordles_commission'] / 100) * $remainingAmount);
-        $teacherAmount = FatUtility::float($remainingAmount - $earnings);
+        $commission = FatUtility::float(($lesson['ordles_commission'] / 100) * $remainingAmount);
+        $teacherAmount = FatUtility::float($remainingAmount - $commission);
+
+        $refundAmt  = Lesson::getAttributesById($lesson['ordles_id'], 'ordles_refund');
+        $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $refundAmt + $teacherAmount + $lesson['ordles_reward_discount']);
+
         if ($teacherAmount > 0) {
             $this->setFldValue('ordles_teacher_paid', $teacherAmount);
             $this->setFldValue('ordles_earnings', $earnings);
@@ -1468,8 +1472,6 @@ class Lesson extends MyAppModel
             $notifi = new Notification($lesson['ordles_teacher_id'], Notification::TYPE_WALLET_CREDIT);
             $notifi->sendNotification($notifiVar);
         }
-        $refundAmt  = Lesson::getAttributesById($lesson['ordles_id'], 'ordles_refund');
-        $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $refundAmt + $teacherAmount + $lesson['ordles_reward_discount']);
         $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
         if (!$txn->logEarningTxn($earnings)) {
             $this->error = $txn->getError();
