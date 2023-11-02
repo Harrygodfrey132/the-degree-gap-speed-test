@@ -38,9 +38,6 @@ class Cart extends FatModel
         $row = $this->getData();
         $this->coupon = $row['cart_coupon'] ?? [];
         $this->reward = $row['cart_reward'] ?? 0;
-        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $this->reward = 0;
-        }
         $this->items = [
             static::LESSON => $row['cart_items'][static::LESSON] ?? [],
             static::SUBSCR => $row['cart_items'][static::SUBSCR] ?? [],
@@ -449,10 +446,16 @@ class Cart extends FatModel
     /**
      * Get Reward Points & Value
      *
-     * @return array
+     * @return array|bool
      */
-    public function getRewards(): array
+    public function getRewards(): array|bool
     {
+        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            if ($this->reward > 0) {
+                $this->error = Label::getLabel('LBL_REWARDS_NOT_AVAILABLE');
+                return false;
+            }
+        }
         return [$this->getRewardPoints(), $this->getRewardDiscount()];
     }
 
