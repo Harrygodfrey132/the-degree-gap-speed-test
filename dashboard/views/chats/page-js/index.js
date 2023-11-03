@@ -131,6 +131,8 @@ function deleteAttachment(msgId) {
         if ((msgDiv.find('.chat-text').text()).length < 1) {
             msgDiv.remove();
         }
+        document.frmThreadSearch.thread_id.value = threadId;
+        threadListing(document.frmThreadSearch);
         return;
     });
 }
