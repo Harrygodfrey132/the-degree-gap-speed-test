@@ -117,7 +117,7 @@ if ($page == 1) {
                                 </div>
                             <?php } ?>
                             <div class="chat__meta font-xsmall color-light margin-top-4">
-                                <time class="chat__time"><?php echo date('Y-m-d H:i', $msgDateUnix); ?></time>
+                                <time class="chat__time"><?php echo MyDate::showDate($row['msg_created'], true); ?></time>
                             </div>
                         </div>
                     </div>
