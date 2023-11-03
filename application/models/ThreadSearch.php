@@ -128,8 +128,7 @@ class ThreadSearch extends SearchBase
             'grpcls.grpcls_title' => 'grpcls_title',
             'grpcls.grpcls_parent' => 'grpcls_parent',
             'CONCAT(ouser.user_first_name, " ", ouser.user_last_name)' => 'ouser_name',
-            'ouser.user_id' => 'ouser_id',
-            'msg_text'
+            'ouser.user_id' => 'ouser_id'
         ];
     }
 
