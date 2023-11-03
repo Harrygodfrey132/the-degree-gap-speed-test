@@ -48,6 +48,7 @@ class SubscriptionsController extends DashboardController
         $srch->addSearchListingFields();
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+        $srch->addOrder('ordsub_id', 'DESC');
         $rows = $srch->fetchAndFormat();
         $this->sets([
             'post' => $post,
