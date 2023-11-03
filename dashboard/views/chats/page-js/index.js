@@ -1,4 +1,5 @@
 /* global fcom, langLbl */
+var threadId;
 $(document).ready(function () {
     var frm = document.frmThreadSearch;
     threadListing(frm);
@@ -25,6 +26,9 @@ function threadListing(frm) {
     data = data;
     fcom.ajax(fcom.makeUrl('Chats', 'threadSearch'), data, function (res) {
         $(div).html(res);
+        if (threadId > 0) {
+            getThread(threadId);
+        }
     });
     $(".window__search-form-js").hide();
 }

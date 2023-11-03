@@ -58,10 +58,6 @@ $submitFld->setWrapperAttribute('class', 'col-md-12');
         </div>
     </div>
     <script>
-        $(document).ready(function () {
             threadId = "<?php echo $threadId ?>";
-            if (threadId > 0) {
-                getThread(threadId);
-            }
-        });
+            
     </script> 
