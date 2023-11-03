@@ -32,6 +32,9 @@ foreach ($arrListing as $sn => $row) {
                 $reportStatus = ForumQuestion::getReportStatusArray();
                 $td->appendElement('plaintext', [], $reportStatus[$row['fquerep_status']]);
                 break;
+            case 'fquerep_added_on':
+                $td->appendElement('plaintext', [], MyDate::formatDate($row['fquerep_added_on']));
+                break;
             case 'action':
                 $action = new Action($row['fque_id']);
                 $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['fquerep_id'] . ')');
