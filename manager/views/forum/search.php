@@ -43,6 +43,7 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'fque_user':
                 $td->appendElement('div', [], $row['user_name'], true);
+                break;
             case 'fque_lang_id':
                 $td->appendElement('div', [], $languages[$row['fque_lang_id']] ?? '', true);
                 break;
