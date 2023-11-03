@@ -447,8 +447,12 @@ class Thread extends MyAppModel
             }
             $unread_count = isset($thread['thread_unread']) ? $thread['thread_unread'] : 0;
             $tr = $tbody->appendElement('tr');
-            $td = $tr->appendElement('td', ['style' => "padding:10px; font-size:13px; color:#333; border-bottom:1px solid #ddd; width:50"]);
-            $str = '<img src="' . MyUtility::makeFullUrl('Image', 'show', [static::HEADINGIMAGE[$thread['thread_type']], $thread['thread_record_id'], 'SIZE_SMALL'], CONF_WEBROOT_FRONTEND) . '" style="border-radius: 25px; width:50px;">';
+            $td = $tr->appendElement('td', ['style' => "padding:10px; font-size:13px; color:#333; border-bottom:1px solid #ddd; width:55"]);
+            if ($thread['thread_type'] == Thread::PRIVATE) {
+                $str = '<img src="' . MyUtility::makeFullUrl('Image', 'show', [static::HEADINGIMAGE[$thread['thread_type']], $thread['thread_record_id'], 'SIZE_SMALL'], CONF_WEBROOT_FRONTEND) . '" style="border-radius: 25px; width:50px;height: 47px;">';
+            } else {
+                $str = '<div style="background-color: #333;border-radius: 25px;font-size: 13px;width: 50px;height: 47px;text-align: center;vertical-align: middle;display: inherit;"><img src="' . MyUtility::makeFullUrl('Images', 'group.png', [], CONF_WEBROOT_FRONTEND) . '"></div>';
+            }
             $td->appendElement('plaintext', [], $str, true);
             $td = $tr->appendElement('td', ['style' => "padding:10px; font-size:13px; color:#333; border-bottom:1px solid #ddd; width:153"]);
             $msg = '<b>' . ucfirst($thread['thread_title']) . '</b><br>';
