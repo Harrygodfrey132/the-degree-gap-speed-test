@@ -355,10 +355,18 @@ class BlogPostsController extends AdminBaseController
         if (!$blogPost->canMarkRecordDelete()) {
             FatUtility::dieJsonError(Label::getLabel('MSG_UNAUTHORIZED_ACCESS'));
         }
+        $db = FatApp::getDb();
+        $db->startTransaction();
         $blogPost->assignValues([BlogPost::tblFld('deleted') => 1]);
         if (!$blogPost->save()) {
             FatUtility::dieJsonError($blogPost->getError());
         }
+        $seoUrl = 'blog/post-detail/' . $postId;
+        if (!$db->deleteRecords(SeoUrl::DB_TBL, ['smt' => 'seourl_original = ?', 'vals' => [$seoUrl]])) {
+            $db->rollbackTransaction();
+            FatUtility::dieJsonError($db->getError());
+        }
+        $db->commitTransaction();
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_RECORD_DELETED_SUCCESSFULLY'));
     }
 
