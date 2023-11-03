@@ -6,7 +6,7 @@ $arrFlds['fquerep_title'] = Label::getLabel('LBL_Report_Title');
 $arrFlds['fque_title'] = Label::getLabel('LBL_Question');
 $arrFlds['username'] = Label::getLabel('LBL_Reported_By');
 $arrFlds['fquerep_status'] = Label::getLabel('LBL_Status');
-$arrFlds['fquerep_added_on'] = Label::getLabel('LBL_Added_By');
+$arrFlds['fquerep_added_on'] = Label::getLabel('LBL_ADDED_ON');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
 }
