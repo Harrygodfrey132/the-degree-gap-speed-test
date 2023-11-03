@@ -479,6 +479,9 @@ class ConfigurationsController extends AdminBaseController
                     $fld->setFieldTagAttribute('disabled', 'disabled');
                     $fld->htmlAfterField = "<small>" . Label::getLabel("NOTE_SETTINGS_NOT_ALLOWED_TO_BE_MODIFIED_ON_DEMO_VERSION") . "</small>";
                 }
+                $fld = $frm->addIntegerField(Label::getLabel("LBL_APPLY_TO_TEACH_MAX_ATTEMPT"), "CONF_MAX_TEACHER_REQUEST_ATTEMPT");
+                $fld->requirements()->setRange(0, 10);
+                $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_APPLY_TO_TEACH_MAX_ATTEMPT") . "</small>";
                 $frm->addHtml('', 'Account', '<h3>' . Label::getLabel("LBL_NEW_ACCOUNT_SETTINGS") . '</h3>');
                 $fld5 = $frm->addCheckBox(Label::getLabel("LBL_Activate_Admin_Approval_After_Registration_(Sign_Up)"), 'CONF_ADMIN_APPROVAL_REGISTRATION', 1, [], false, 0);
                 $fld5->htmlAfterField = '<small>' . Label::getLabel("LBL_On_enabling_this_feature,_admin_need_to_approve_each_learner_after_registration_(Learner_cannot_login_until_admin_approves)") . '</small>';
@@ -630,9 +633,6 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addFloatField(Label::getLabel("LBL_UNSCHEDULE_LESSON_CANCEL_REFUND"), "CONF_UNSCHEDULE_LESSON_REFUND_PERCENTAGE");
                 $fld->requirements()->setRange(0, 100);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_UNSCHEDULE_LESSON_CANCEL_REFUND") . "</small>";
-                $fld = $frm->addIntegerField(Label::getLabel("LBL_APPLY_TO_TEACH_MAX_ATTEMPT"), "CONF_MAX_TEACHER_REQUEST_ATTEMPT");
-                $fld->requirements()->setRange(0, 10);
-                $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_APPLY_TO_TEACH_MAX_ATTEMPT") . "</small>";
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_AUTO_COMPLETE_LESSON_AFTER_X_HOURS"), "CONF_AUTOCOMPLETE_LESSON_SESSION");
                 $fld->requirements()->setRange(0, 10);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_AUTO_COMPLETE_LESSON_AFTER_X_HOURS") . "</small>";
