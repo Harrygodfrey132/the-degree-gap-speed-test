@@ -111,9 +111,8 @@ class ReferController extends DashboardController
     public function redeemPoints()
     {
         $userID = FatApp::getPostedData('user_id');
-        $points = FatApp::getPostedData('reward_points');
         $rewardPoints = new RewardPoint($userID);
-        if (!$rewardPoints->redeemPointsToWallet($points)) {
+        if (!$rewardPoints->redeemPointsToWallet()) {
             MyUtility::dieJsonError($rewardPoints->getError());
         }
         MyUtility::dieJsonSuccess(Label::getLabel('LBL_REWARD_POINTS_REEDEMED'));

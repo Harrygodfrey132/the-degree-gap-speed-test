@@ -21,9 +21,11 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                 <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1>
             </div>
             <div class="col-sm-auto">
-                <a onclick="redeemPoints(<?php echo $siteUserId; ?>,<?php echo $creditBalance; ?>)" href="javascript:void(0)" class="btn btn--secondary">
-                    <?php echo Label::getLabel('LBL_REDEEM_TO_WALLET'); ?>
-                </a>
+                <?php if ($creditBalance > 0) { ?>
+                    <a onclick="redeemPoints(<?php echo $siteUserId; ?>)" href="javascript:void(0)" class="btn btn--secondary">
+                        <?php echo Label::getLabel('LBL_REDEEM_TO_WALLET'); ?>
+                    </a>
+                <?php } ?>
             </div>
         </div>
         <!-- ] ========= -->

@@ -44,11 +44,11 @@ $(function () {
 
         });
     };
-    redeemPoints = function (userID, creditBalance) {
+    redeemPoints = function (userID) {
         if (!confirm('Are you sure you want to redeem these points to wallet?')) {
             return false;
         }
-        var data = "user_id=" + userID + "&reward_points=" + creditBalance;
+        var data = "user_id=" + userID;
         fcom.updateWithAjax(fcom.makeUrl('Refer', 'redeemPoints'), data, function (response) {
             if (response.status) {
                location.reload();

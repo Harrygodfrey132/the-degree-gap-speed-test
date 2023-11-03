@@ -322,10 +322,10 @@ class RewardPoint extends MyAppModel
     /**
      * Redeem Point To Wallet
      * 
-     * @param int $userId
      */
-    public function redeemPointsToWallet($points)
+    public function redeemPointsToWallet()
     {
+        $points = User::getRewardBalance($this->userId);
         if ($points <= 0) {
             $this->error = Label::getLabel('LBL_NOTHING_TO_REDEEMED');
             return false;
