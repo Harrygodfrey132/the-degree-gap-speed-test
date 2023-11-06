@@ -238,7 +238,7 @@ class Cronjob
             'learner.user_timezone as learner_timezone', 'ordsub_teacher_id',
             'learner.user_lang_id as learner_lang_id', 'learner.user_first_name as learner_first_name',
             'learner.user_last_name as learner_last_name', 'learner.user_email as learner_email',
-            'DATEDIFF(ordsub_enddate, ordsub_startdate) as subdays'
+            'DATEDIFF(ordsub_enddate, ordsub_startdate) as subdays', 'order_total_amount'
         ]);
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordsub.ordsub_order_id', 'orders');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
