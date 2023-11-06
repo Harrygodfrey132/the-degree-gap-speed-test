@@ -91,6 +91,7 @@
   color: inherit;
 }
 
+
 .geo-location {
   gap: 2rem;
   input[type="search"],
@@ -125,4 +126,13 @@
       background-color: #e9e9eb;
     }
   }
+}
+
+#facebox iframe {
+    @media (min-width:992px){
+     min-width:800px;
+    }
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16/9;
 }

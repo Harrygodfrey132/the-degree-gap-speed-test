@@ -82,20 +82,24 @@
             <?php } ?>
         </div>
         <div class="align--center">
-            <?php if ($order['order_type'] == Order::TYPE_LESSON) { ?>
-                <a href="<?php echo MyUtility::makeUrl('Lessons', '', [], CONF_WEBROOT_DASHBOARD) . '?ordles_status=' . ($subOrder['ordles_status'] ?? '-1'); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_LESSONS'); ?></a>
-            <?php } elseif ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
-                <a href="<?php echo MyUtility::makeUrl('Subscriptions', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_Subscriptions'); ?></a>
-            <?php } elseif ($order['order_type'] == Order::TYPE_GCLASS) { ?>
-                <a href="<?php echo MyUtility::makeUrl('Classes', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_CLASSES'); ?></a>
-            <?php } elseif ($order['order_type'] == Order::TYPE_COURSE) { ?>
-                <a href="<?php echo MyUtility::makeUrl('Courses', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_COURSES'); ?></a>
-            <?php } elseif ($order['order_type'] == Order::TYPE_WALLET) { ?>
-                <a href="<?php echo MyUtility::makeUrl('Wallet', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_WALLET'); ?></a>
-            <?php } elseif ($order['order_type'] == Order::TYPE_GFTCRD) { ?>
-                <a href="<?php echo MyUtility::makeUrl('Giftcard', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_GIFTCARDS'); ?></a>
-            <?php } elseif ($order['order_type'] == Order::TYPE_PACKGE) { ?>
-                <a href="<?php echo MyUtility::makeUrl('Packages', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_PACKAGES'); ?></a>
+            <?php if ($order['pmethod_code'] == PaymentMethod::BANK_TRANSFER) { ?>
+                <a href="<?php echo MyUtility::makeUrl('Orders', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_ORDERS'); ?></a>
+            <?php } else { ?>
+                <?php if ($order['order_type'] == Order::TYPE_LESSON) { ?>
+                    <a href="<?php echo MyUtility::makeUrl('Lessons', '', [], CONF_WEBROOT_DASHBOARD) . '?ordles_status=' . ($subOrder['ordles_status'] ?? '-1'); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_LESSONS'); ?></a>
+                <?php } elseif ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
+                    <a href="<?php echo MyUtility::makeUrl('Subscriptions', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_Subscriptions'); ?></a>
+                <?php } elseif ($order['order_type'] == Order::TYPE_GCLASS) { ?>
+                    <a href="<?php echo MyUtility::makeUrl('Classes', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_CLASSES'); ?></a>
+                <?php } elseif ($order['order_type'] == Order::TYPE_COURSE) { ?>
+                    <a href="<?php echo MyUtility::makeUrl('Courses', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_COURSES'); ?></a>
+                <?php } elseif ($order['order_type'] == Order::TYPE_WALLET) { ?>
+                    <a href="<?php echo MyUtility::makeUrl('Wallet', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_WALLET'); ?></a>
+                <?php } elseif ($order['order_type'] == Order::TYPE_GFTCRD) { ?>
+                    <a href="<?php echo MyUtility::makeUrl('Giftcard', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_GIFTCARDS'); ?></a>
+                <?php } elseif ($order['order_type'] == Order::TYPE_PACKGE) { ?>
+                    <a href="<?php echo MyUtility::makeUrl('Packages', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="btn btn--secondary"><?php echo Label::getLabel('MSG_GO_TO_PACKAGES'); ?></a>
+                <?php } ?>
             <?php } ?>
         </div>
         <span class="-gap"></span>

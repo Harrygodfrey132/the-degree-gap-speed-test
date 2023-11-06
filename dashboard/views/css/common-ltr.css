@@ -6432,6 +6432,14 @@ img {
     .geo-location .btn-detect:hover {
       background-color: #e9e9eb; }
 
+#facebox iframe {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/9; }
+  @media (min-width: 992px) {
+    #facebox iframe {
+      min-width: 800px; } }
+
 /*cookies*/
 .cc-window {
   background-color: rgba(0, 0, 0, 0.75);
