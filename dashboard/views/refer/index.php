@@ -44,10 +44,10 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                         <div class="field-group__body">
                             <div class="field-share">
                                 <?php echo $mailFrm->getFormTag(); ?>
-                                <ul class="tagit ui-widget ui-widget-content ui-corner-all">
-                                </ul>
+                                <?php echo $mailFrm->getFieldHtml('emails'); ?>
                                 <?php echo $mailFrm->getFieldHtml('btn_submit'); ?>
                                 </form>
+                                <?php echo $mailFrm->getExternalJs(); ?>
                             </div>
                         </div>
                     </div>

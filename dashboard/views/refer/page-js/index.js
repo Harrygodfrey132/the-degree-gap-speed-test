@@ -39,7 +39,7 @@ $(function () {
     sendMails = function (frm) {
         fcom.updateWithAjax(fcom.makeUrl('Refer', 'sendMails'), fcom.frmData(frm), function (response) {
             if (response.status) {
-                $(".tagit").tagit('removeAll');
+                $("input[name='emails']").tagit('removeAll');
             }
 
         });
@@ -60,14 +60,18 @@ $(function () {
 });
 
 $(document).ready(function () {
-    $(".tagit").tagit({
-        fieldName: "mails[]",
-        beforeTagAdded: function (event, ui) {
-            return isEmail(ui.tagLabel);
+    $('input[name="emails"]').tagit({
+        caseSensitive: false,
+        allowDuplicates: false,
+        allowSpaces: true,
+        singleFieldDelimiter: '||',
+    });
+    $('.ui-autocomplete-input').attr('name', 'tags');
+    $('form input[name="emails"]').on('keypress', function (e) {
+        var keyCode = e.keyCode || e.which;
+        if (keyCode === 13) {
+            e.preventDefault();
+            return false;
         }
     });
-    function isEmail(email) {
-        var regex = /^([a-zA-Z0-9_.+-])+\@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/;
-        return regex.test(email);
-    }
 });

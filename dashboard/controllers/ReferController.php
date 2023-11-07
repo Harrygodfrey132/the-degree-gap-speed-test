@@ -49,10 +49,11 @@ class ReferController extends DashboardController
         if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
             MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_NOT_ENABLE'));
         }
-        $emails = (array) FatApp::getPostedData('mails');
-        if (empty($emails)) {
-            MyUtility::dieJsonError(Label::getLabel('LBL_EMPTY_OR_INVALID_EMAIL'));
+        $frm = $this->getMailForm(true);
+        if (!$frm->getFormDataFromArray(FatApp::getPostedData())) {
+            MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+        $emails = explode('||', FatApp::getPostedData('emails'));
         foreach ($emails as $email) {
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 MyUtility::dieJsonError(Label::getLabel('LBL_Invalid_Email_Format'));
@@ -110,8 +111,7 @@ class ReferController extends DashboardController
    
     public function redeemPoints()
     {
-        $userID = FatApp::getPostedData('user_id');
-        $rewardPoints = new RewardPoint($userID);
+        $rewardPoints = new RewardPoint($this->siteUserId);
         if (!$rewardPoints->redeemPointsToWallet()) {
             MyUtility::dieJsonError($rewardPoints->getError());
         }
@@ -140,9 +140,10 @@ class ReferController extends DashboardController
      * 
      * @return Form
      */
-    private function getMailForm()
+    private function getMailForm($required = false)
     {
         $frm = new Form('frmRewardMail');
+        $frm->addTextBox('', 'emails')->requirements()->setRequired($required);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Send'));
         return $frm;
     }
