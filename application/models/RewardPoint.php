@@ -47,29 +47,34 @@ class RewardPoint extends MyAppModel
             return true;
         }
         $rewards = FatApp::getConfig('CONF_REFERENT_REGISTER_REWARDS');
-        $comment = Label::getLabel('LBL_REGISTER_REWARD_POINTS');
-        if (!$this->credit($this->userId, static::TYPE_REGISTER, $rewards, $comment)) {
-            return false;
+        if ($rewards > 0) {
+            $comment = Label::getLabel('LBL_REGISTER_REWARD_POINTS');
+            if (!$this->credit($this->userId, static::TYPE_REGISTER, $rewards, $comment)) {
+                return false;
+            }
+            $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
+            $comment = Label::getLabel('LBL_REGISTRATION');
+            $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+            if (!$notifi->sendNotification($vars)) {
+                return false;
+            }
         }
-        $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
-        $comment = Label::getLabel('LBL_REGISTRATION');
-        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
-        if (!$notifi->sendNotification($vars)) {
-            return false;
-        }
-        $user = User::getDetail($this->userId);
-        $refById = FatUtility::int($user['user_referred_by']);
+
         $rewards = FatApp::getConfig('CONF_REFERRER_REGISTER_REWARDS');
-        $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
-        $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
-        if (!$this->credit($refById, static::TYPE_REGISTER, $rewards, $comment)) {
-            return false;
-        }
-        $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
-        $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
-        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
-        if (!$notifi->sendNotification($vars)) {
-            return false;
+        if ($rewards > 0) {
+            $user = User::getDetail($this->userId);
+            $refById = FatUtility::int($user['user_referred_by']);
+            $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
+            if (!$this->credit($refById, static::TYPE_REGISTER, $rewards, $comment)) {
+                return false;
+            }
+            $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
+            $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+            if (!$notifi->sendNotification($vars)) {
+                return false;
+            }
         }
         return true;
     }
