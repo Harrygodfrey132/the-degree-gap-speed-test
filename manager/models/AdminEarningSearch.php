@@ -35,7 +35,7 @@ class AdminEarningSearch extends SearchBased
             $this->addCondition('admtxn_datetime', '>=', MyDate::formatToSystemTimezone($start));
         }
         if (!empty($post['admtxn_date_to'])) {
-            $end = $post['admtxn_date_from'] . ' 23:59:59';
+            $end = $post['admtxn_date_to'] . ' 23:59:59';
             $this->addCondition('admtxn_datetime', '<=', MyDate::formatToSystemTimezone($end));
         }
     }
