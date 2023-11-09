@@ -63,7 +63,7 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
                         <?php } ?>
                         <?php if ($lesson['ordles_status'] != Lesson::CANCELLED && $lesson['plan']['plan_id'] > 0) { ?>
                             <div class="session-resource">
-                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan']['plan_id']; ?>')" class="attachment-file padding-2">
+                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan']['plan_id']; ?>', '<?php echo $lesson['ordles_id']; ?>')" class="attachment-file padding-2">
                                     <svg class="icon icon--issue icon--attachement icon--xsmall color-black"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use></svg>
                                     <?php echo $lesson['plan']['plan_title'] ?>
                                 </a>

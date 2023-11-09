@@ -46,7 +46,7 @@
                             <div class="col-xl-8 col-lg-8 col-sm-8">
                                 <?php foreach ($planFiles as $fileRow) { ?>
                                     <span class="badge color-secondary badge--curve">
-                                        <a target="_blank" href="<?php echo MyUtility::makeFullUrl('Plans', 'download', [$data['plan_id'], $fileRow['file_id']]); ?>">
+                                        <a target="_blank" href="<?php echo MyUtility::makeFullUrl('Plans', 'download', [$data['plan_id'], $data['record_id'], $type, $fileRow['file_id']]); ?>">
                                             <?php echo ucwords($fileRow['file_name']); ?>
                                         </a>
                                     </span>

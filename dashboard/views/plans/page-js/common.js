@@ -31,8 +31,8 @@
             });
         });
     };
-    viewAssignedPlan = function (recordId) {
-        fcom.ajax(fcom.makeUrl('Plans', 'viewAssignedPlan', [recordId]), '', function (t) {
+    viewAssignedPlan = function (planId, recordId, type) {
+        fcom.ajax(fcom.makeUrl('Plans', 'viewAssignedPlan', [planId, recordId, type]), '', function (t) {
             $.facebox(t, 'facebox-medium');
         });
     };

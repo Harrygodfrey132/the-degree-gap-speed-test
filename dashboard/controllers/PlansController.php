@@ -341,38 +341,47 @@ class PlansController extends DashboardController
      * 
      * @param int $planId
      */
-    public function viewAssignedPlan($planId)
+    public function viewAssignedPlan($planId, $recordId, $type)
     {
         $plan = new Plan($planId);
-        $userId = $this->siteUserId;
-        if (!$plan->canViewPlan($userId, $planId)) {
+        if (!$plan->canViewPlan($this->siteUserId, $recordId, $type)) {
             FatUtility::dieJsonError($plan->getError());
         }
         $srch = new SearchBase(Plan::DB_TBL);
         $srch->addMultipleFields(['plan_id', 'plan_title', 'plan_level', 'plan_teacher_id', 'plan_detail']);
-        $srch->addCondition('plan_id', '=', FatUtility::int($planId));
+        if ($type == AppConstant::LESSON) {
+            $srch->joinTable(Plan::DB_TBL_LESSON, 'INNER JOIN', 'planles.planles_plan_id = plan_id', 'planles');
+            $srch->addCondition('planles_id', '=', FatUtility::int($recordId));
+        } else {
+            $srch->joinTable(Plan::DB_TBL_GCLASS, 'INNER JOIN', 'plancls.plancls_plan_id = plan_id', 'plancls');
+            $srch->addCondition('plancls_id', '=', FatUtility::int($recordId));
+        }
         $srch->doNotCalculateRecords();
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
+        $row['record_id'] = $recordId;
         $this->set('data', $row);
         $file = new Afile(Afile::TYPE_LESSON_PLAN_FILE);
-        $this->set('planFiles', $file->getFiles($planId));
+        $this->set('planFiles', $file->getFiles($row['plan_id']));
+        $this->set('type', $type);
         $this->_template->render(false, false);
     }
 
     /**
      * Download Plan File
-     * 
+     *
      * @param int $planId
+     * @param int $recordId
+     * @param int $type
      * @param int $fileId
+     * @return void
      */
-    public function download(int $planId, int $fileId)
+    public function download(int $planId, int $recordId, int $type, int $fileId)
     {
         $plan = new Plan($planId);
-        $userId = $this->siteUserId;
-        if (!$plan->canDownload($userId, $fileId)) {
+        if (!$plan->canDownload($recordId, $type, $this->siteUserId, $fileId)) {
             if (FatUtility::isAjaxCall()) {
                 FatUtility::dieJsonError($plan->getError());
             }

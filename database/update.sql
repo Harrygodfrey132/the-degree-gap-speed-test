@@ -421,4 +421,12 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Auto complete classes after 
 UPDATE `tbl_language_labels` SET `label_caption` = 'Invite your friends to {website_name}, if they sign-up, you and your friend will get earn rewards..!!' WHERE `label_key` = 'ASR_REFER_FRIEND_INVITE_INFO_TEXT' and label_lang_id = 1;
 UPDATE `tbl_language_labels` SET `label_caption` = 'قم بدعوة أصدقائك إلى {website_name}، إذا قاموا بالتسجيل، فستحصل أنت وصديقك على مكافآت..!!' WHERE `label_key` = 'ASR_REFER_FRIEND_INVITE_INFO_TEXT' and label_lang_id = 2;
 
+
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.1.20231109' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+ALTER TABLE `tbl_plan_lessons` DROP PRIMARY KEY;
+ALTER TABLE `tbl_plan_lessons` ADD `planles_id` INT NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`planles_id`); 
+
+ALTER TABLE `tbl_plan_classes` DROP PRIMARY KEY;
+ALTER TABLE `tbl_plan_classes` ADD `plancls_id` INT NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`plancls_id`); 
+
