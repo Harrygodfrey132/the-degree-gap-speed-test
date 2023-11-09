@@ -1,3 +1,46 @@
+## TV-4.8.1.20231109
+
+Tasks:
+
+    task-110120 - 	Admin Theme | V4.2
+
+Fixes:
+
+    bug-076984 - The blog post slug is not deleted from the SEO URL after deleting the blog
+    bug-076969 - Date time is not coming as per the admin timezone in Forum Reported Questions listing
+    bug-076968 - Message listing UI is not proper in the unread message email
+    bug-076966 - Chat is not active in the listing when opening it from the email
+    bug-076951 - The “Maximum Teacher Requests Per User” setting should be shifted to common/system settings
+    bug-076950 - The column name is incorrect in the reported questions listing
+    bug-076949 - Admin is unable to export courses meta tags as syntax error is coming
+    bug-076944 - The learner is able to use the negative reward points in the checkout
+    bug-076943 - The user is able to redeem more than available reward points
+    bug-076833 - Multiple emails with the same content are going to the receiver if unread messages are in personal and group chat
+    bug-076832 - Email notification is also going with 0 unread messages if the sent attachment is deleted by the sender
+    bug-076831 - Warnings are coming on the cron page when the unread message notification setting is on
+    bug-076806 - To re-direct the learner to the orders sections, specifically, when the payment is made via Bank Transfer.
+    bug-076805 - The latest subscriptions should come first on the learner and teacher panel
+    bug-076804 - After deleting the attachment its name still comes in the chat listing
+    bug-076782 - The DateTime format is different in the message thread
+    bug-076734 - The blog category name is not coming in the latest blog section of the homepage if only its identifier is added
+    bug-076669 - The question language name is coming along with the user name in all question listing
+    bug-076640 - Nothing happens when clicking on the upload file button of course image
+    bug-076617 - The datetime format is different in gift card orders listing in the admin panel
+    bug-074644 - The user is able to apply reward points if the “Enable Referral Rewards” setting is off
+    bug-074603 - Zoom Update - To mark the session as completed automatically if the user joins the session from the mobile app
+    bug-074504 - The order amount is incorrect on subscription renewal if reward points were applied to the subscription order
+    bug-074503 - The user is able to use reward points at checkout with increased “Reward Point Minimum Use” setting
+    bug-074502 - The user is able to share referral link via email with an invalid email address
+    bug-074500 - Issues related to content in refer and earn module
+    bug-074499 - Notification should come to the users when reward points are credited after registration and settlement
+    bug-074487 - Transaction records should not come if reward points are not used during the purchase
+    bug-074478 - Reward points are getting used round off if their value is more than the order amount
+    bug-074463 - Teacher-paid and admin earnings are calculated on the discounted amount on lesson/class cancellation
+    bug-074399 - Meta tag export files display all detail that is not in the listing
+    bug-074311 - The end date filter is not working on the admin earning report
+    bug-073982 - The back button is not working correctly in account settings if the bank payout is inactive
+    bug-073486 - Few Issues related to emails template content 
+
 ## TV-4.8.0.20231101
 
 Tasks:
