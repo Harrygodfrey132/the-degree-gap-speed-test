@@ -338,10 +338,13 @@ class PlansController extends DashboardController
 
     /**
      * View Assigned Plan
-     * 
+     *
      * @param int $planId
+     * @param int $recordId
+     * @param int $type
+     * @return void
      */
-    public function viewAssignedPlan($planId, $recordId, $type)
+    public function viewAssignedPlan(int $planId, int $recordId, int $type)
     {
         $plan = new Plan($planId);
         if (!$plan->canViewPlan($this->siteUserId, $recordId, $type)) {
