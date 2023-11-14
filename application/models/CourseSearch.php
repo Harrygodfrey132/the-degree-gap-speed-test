@@ -171,11 +171,11 @@ class CourseSearch extends YocoachSearch
         $customPriceSql = [];
         if (isset($post['price_from']) && $post['price_from'] !== '') {
             $priceFrom = FatUtility::float($post['price_from']);
-            $customPriceSql[] = 'ROUND(course.course_price, 2) >= ' . round(MyUtility::convertToSystemCurrency($priceFrom), 2);
+            $customPriceSql[] = 'ROUND(course.course_price, 2) >= ' . (MyUtility::convertToSystemCurrency($priceFrom));
         }
         if (isset($post['price_till']) && $post['price_till'] !== '') {
             $priceTill = FatUtility::float($post['price_till']);
-            $customPriceSql[] = 'ROUND(course.course_price, 2) <= ' . round(MyUtility::convertToSystemCurrency($priceTill), 2);
+            $customPriceSql[] = 'ROUND(course.course_price, 2) <= ' . (MyUtility::convertToSystemCurrency($priceTill));
         }
         if (count($customPriceSql) > 0) {
             array_push($pricesql, ' ( ' . implode(' AND ', $customPriceSql) . ' ) ');

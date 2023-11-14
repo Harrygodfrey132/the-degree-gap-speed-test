@@ -426,8 +426,14 @@ class AppConstant
     public static function getPriceRangeOptions()
     {
         $arr = static::getPriceRange();
+        $count = 0;
         foreach ($arr as $key => $item) {
-            $arr[$key] = MyUtility::formatMoney($item[0]) . ' - ' . MyUtility::formatMoney($item[1]);
+            if ($count == 0) {
+                $start = MyUtility::formatMoney($item[0]);
+            }
+            $arr[$key] = $start . ' - ' . MyUtility::formatMoney($item[1]);
+            $start = MyUtility::formatMoney($item[1]);
+            $count++;
         }
         return $arr;
     }

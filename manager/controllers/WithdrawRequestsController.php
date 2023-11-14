@@ -59,13 +59,13 @@ class WithdrawRequestsController extends AdminBaseController
             }
         }
         if ($post['minprice'] > 0) {
-            $srch->addCondition('withdrawal.withdrawal_amount', '>=', $post['minprice']);
+            $srch->addCondition('withdrawal.withdrawal_amount', '>=', MyUtility::convertToSystemCurrency($post['minprice']));
         }
         if ($post['withdrawal_id'] > 0) {
             $srch->addCondition('withdrawal.withdrawal_id', '=', $post['withdrawal_id']);
         }
         if ($post['maxprice'] > 0) {
-            $srch->addCondition('withdrawal.withdrawal_amount', '<=', $post['maxprice']);
+            $srch->addCondition('withdrawal.withdrawal_amount', '<=', MyUtility::convertToSystemCurrency($post['maxprice']));
         }
         if ($post['status'] >= 0) {
             $srch->addCondition('withdrawal.withdrawal_status', '=', $post['status']);
