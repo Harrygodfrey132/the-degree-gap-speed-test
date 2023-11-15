@@ -719,7 +719,8 @@ class ConfigurationsController extends AdminBaseController
                 break;
             case Configurations::FORM_REFERRAL_SETTINGS:
                 $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REFERRAL_SETTINGS') . '</h3>');
-                $frm->addCheckBox(Label::getLabel('CONF_ENABLE_REFERRAL_REWARDS'), 'CONF_ENABLE_REFERRAL_REWARDS', 1, [], false, 0);
+                $fld = $frm->addCheckBox(Label::getLabel('CONF_ENABLE_REFERRAL_REWARDS'), 'CONF_ENABLE_REFERRAL_REWARDS', 1, [], false, 0);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_ENABLE/DISABLE_REFERRAL_MODULE') . '</small>';
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REWARD_POINT_MULTIPLIER"), 'CONF_REWARD_POINT_MULTIPLIER');
                 $fld->requirements()->setRange(1, 1000);
                 $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_Rate_Of_Converstion_1_Currency_Unit_=_X_No_Of_Reward_Points') . '</small>';
@@ -729,13 +730,17 @@ class ConfigurationsController extends AdminBaseController
                 $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_REGISTRATION:') . '</h3>');
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_REGISTER_REWARDS"), 'CONF_REFERRER_REGISTER_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_REWARDS_TO_REFERRER_ON_REFEREE_SIGNUP') . '</small>';
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFEREE_REGISTER_REWARDS"), 'CONF_REFERENT_REGISTER_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_REWARDS_TO_REFERREE_ON_REFERAL_SIGNUP') . '</small>';
                 $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_REWARD_POINTS_ON_FIRST_PURCHASE:') . '</h3>');
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFERRER_PURCHASE_REWARDS"), 'CONF_REFERRER_PURCHASE_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_REWARDS_TO_REFERRER_ON_REFEREE_FIRST_PURCHASE') . '</small>';
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFEREE_PURCHASE_REWARDS"), 'CONF_REFERENT_PURCHASE_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_REWARDS_TO_REFERREE_ON_FIRST_PURCHASE') . '</small>';
                 break;
         }
         $frm->addHiddenField('', 'form_type', $type);

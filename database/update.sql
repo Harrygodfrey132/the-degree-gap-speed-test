@@ -430,3 +430,9 @@ ALTER TABLE `tbl_plan_lessons` ADD `planles_id` INT NOT NULL AUTO_INCREMENT FIRS
 ALTER TABLE `tbl_plan_classes` DROP PRIMARY KEY;
 ALTER TABLE `tbl_plan_classes` ADD `plancls_id` INT NOT NULL AUTO_INCREMENT FIRST, ADD PRIMARY KEY (`plancls_id`); 
 
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_REWARDS_TO_REFERRER_ON_REFEREE_SIGNUP', "Number of reward points to be received by the referrer on referee signup");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_REWARDS_TO_REFERREE_ON_REFERAL_SIGNUP', "Number of reward points to be received by the referree on signup through referral link");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_REWARDS_TO_REFERRER_ON_REFEREE_FIRST_PURCHASE', "Number of reward points to be received by the referrer on referee's first purchase");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_REWARDS_TO_REFERREE_ON_FIRST_PURCHASE', "Number of reward points to be received by the referree on first purchase after signup through referral link");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_ENABLE/DISABLE_REFERRAL_MODULE', "Enable/disable refer and earn module.");
