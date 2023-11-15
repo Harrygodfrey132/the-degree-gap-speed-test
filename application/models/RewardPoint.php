@@ -96,26 +96,31 @@ class RewardPoint extends MyAppModel
             return true;
         }
         $rewards = FatApp::getConfig('CONF_REFERENT_PURCHASE_REWARDS');
-        $comment = Label::getLabel('LBL_FIRST_PURCHASE');
-        if (!$this->credit($this->userId, static::TYPE_PURCHASE, $rewards, $comment)) {
-            return false;
+        if ($rewards > 0) {
+            $comment = Label::getLabel('LBL_FIRST_PURCHASE');
+            if (!$this->credit($this->userId, static::TYPE_PURCHASE, $rewards, $comment)) {
+                return false;
+            }
+            $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
+            $comment = Label::getLabel('LBL_FIRST_PURCHASE');
+            $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+            $notifi->sendNotification($vars);
+            $user = User::getDetail($this->userId);
+            $refById = FatUtility::int($user['user_referred_by']);
         }
-        $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
-        $comment = Label::getLabel('LBL_FIRST_PURCHASE');
-        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
-        $notifi->sendNotification($vars);
-        $user = User::getDetail($this->userId);
-        $refById = FatUtility::int($user['user_referred_by']);
+        
         $rewards = FatApp::getConfig('CONF_REFERRER_PURCHASE_REWARDS');
-        $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
-        $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
-        if (!$this->credit($refById, static::TYPE_PURCHASE, $rewards, $comment)) {
-            return false;
+        if ($rewards > 0) {
+            $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
+            if (!$this->credit($refById, static::TYPE_PURCHASE, $rewards, $comment)) {
+                return false;
+            }
+            $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
+            $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+            $notifi->sendNotification($vars);
         }
-        $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
-        $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
-        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
-        $notifi->sendNotification($vars);
         return true;
     }
 
