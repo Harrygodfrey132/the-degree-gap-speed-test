@@ -175,7 +175,7 @@ $(document).ready(function () {
     signinForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'loginForm'), 'isPopUp=' + 1, function (response) {
-            $.facebox(response);
+            $.facebox(response, 'facebox-small');
         });
     };
     signinSetup = function (frm) {
@@ -193,7 +193,7 @@ $(document).ready(function () {
     signupForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'signupForm'), '', function (response) {
-            $.facebox(response);
+            $.facebox(response, 'facebox-small');
         });
     };
     signupSetup = function (frm) {
@@ -395,7 +395,7 @@ $(document).ready(function () {
         });
     });
     $(document).on('click', '.play-video', function () {
-        $.facebox('<iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe>');
+        $.facebox('<div class="facebox-panel"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>', 'facebox-small');
     });
 
     fatDebounce = function (func, delay) {
