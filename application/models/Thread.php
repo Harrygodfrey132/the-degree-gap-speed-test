@@ -446,6 +446,9 @@ class Thread extends MyAppModel
                 continue;
             }
             $unread_count = isset($thread['thread_unread']) ? $thread['thread_unread'] : 0;
+            if ($unread_count < 1) {
+                continue;
+            }
             $tr = $tbody->appendElement('tr');
             $td = $tr->appendElement('td', ['style' => "padding:10px; font-size:13px; color:#333; border-bottom:1px solid #ddd; width:55"]);
             if ($thread['thread_type'] == Thread::PRIVATE) {
