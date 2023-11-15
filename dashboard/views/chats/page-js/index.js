@@ -48,6 +48,7 @@ $(".select-box__value-js").click(function () {
 function closethread() {
     $("body .message-details-js").hide();
     $("html").removeClass("show-message-details");
+    $('#threadListing').find('.is-active').removeClass('is-active');
 }
 
 function getMessageCount() {
