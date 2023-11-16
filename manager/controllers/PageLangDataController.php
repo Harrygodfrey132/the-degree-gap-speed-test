@@ -148,16 +148,17 @@ class PageLangDataController extends AdminBaseController
     {
         $plangId = FatApp::getPostedData('id', FatUtility::VAR_INT, 0);
         if (1 > $plangId) {
-            FatUtility::dieJsonError($this->str_invalid_request, true, false, true);
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
 
         $pageData = PageLangData::getAttributesById($plangId);
         if (false == $pageData) {
-            FatUtility::dieJsonError($this->str_invalid_request, true, false, true);
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
+        MyUtility::setCookie('alert_'. $plangId, true);
         $this->set('pageData', $pageData);
         $jsonData = [
-            'html' => $this->_template->render(false, false, 'page-language-data/display-alert.php', true, true)
+            'html' => $this->_template->render(false, false, 'page-lang-data/display-alert.php', true, true)
         ];
 
         FatUtility::dieJsonSuccess($jsonData);

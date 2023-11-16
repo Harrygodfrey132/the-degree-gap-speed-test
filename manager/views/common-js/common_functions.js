@@ -129,6 +129,29 @@ $(document).ready(function () {
             $('.alert_position').removeClass('animated fadeInDown');
         }
     });
+    $(document).on('click', '.closeAlertJs', function () {
+        $.cookie($(this).attr("data-name"), true, { expires: 30, path: siteConstants.rooturl });
+        console.log($(this).attr("data-name"));
+    });
+    /* alert-text close */
+    $(document).on('click', '.openAlertJs', function () {
+        if ($(".mainHeaderJs").find(".closeAlertJs").length == 0) {
+            $.cookie($(this).attr("data-name"), false, { expires: 30, path: siteConstants.rooturl });
+        console.log($(this).attr("data-name"));
+            data = "id=" + $(this).attr("data-pageid");
+            fcom.updateWithAjax(
+                fcom.makeUrl("PageLangData", "displayAlert"),
+                data,
+                function (t) {
+                    fcom.process();
+                    $(".alertWarningJs").remove();
+                    $(".mainHeaderJs").append(t.html);
+                }
+            );
+        } else {
+            $(".alertWarningJs").remove();
+        }
+    });
     /* for globally actions menus */
     $(document).on('click', '.droplink', function (event) {
         $(this).toggleClass("active");

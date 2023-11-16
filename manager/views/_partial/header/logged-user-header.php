@@ -19,12 +19,16 @@
                             ?>
                         </h1>
                         <?php if (isset($this->variables['pageText']['pageSummary'])) { ?>
-                            <span class="page-title-sub"> <?php echo CommonHelper::renderHtml($this->variables['pageText']['pageSummary']); ?> <a href="javascript:void(0)" class="openAlertJs" data-pageid="<?php echo CommonHelper::renderHtml($this->variables['pageText']['plangId']); ?>" data-name="<?php echo 'alert_' . CommonHelper::renderHtml($this->variables['pageText']['plangId']); ?>">
+                            <span class="page-title-sub"> <?php echo CommonHelper::renderHtml($this->variables['pageText']['pageSummary']); ?> 
+                                <a href="javascript:void(0)" class="openAlertJs" data-pageid="<?php echo CommonHelper::renderHtml($this->variables['pageText']['plangId']); ?>" data-name="<?php echo 'alert_' . CommonHelper::renderHtml($this->variables['pageText']['plangId']); ?>">
                                     <?php if (!empty($this->variables['pageText']['pageWarringMsg'])) { ?>
-                                        <i class="fas fa-exclamation-triangle"></i>
-                                    </a>
+                                        <svg class="svg" width="20" height="20">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg#alert">
+                                            </use>
+                                        </svg>
+                                    <?php } ?>
+                                </a>
                             </span>
-                        <?php } ?>
                     <?php } ?>
                     </div>
                     <div class="main-header-toolbar">
@@ -115,7 +119,6 @@
                     </div>
                 </div>
             </div>
-
             <?php if (isset($this->variables['pageText']['pageWarringMsg']) && !empty($this->variables['pageText']['pageWarringMsg']) && !Common::isSetCookie('alert_' . $this->variables['pageText']['plangId'])) { ?>
                 <div class="alert alert-solid-warning fade alertWarningJs show" role="alert">
                     <div class="alert-icon"><i class="flaticon-warning"></i></div>
