@@ -395,7 +395,7 @@ $(document).ready(function () {
         });
     });
     $(document).on('click', '.play-video', function () {
-        $.facebox('<div class="facebox-panel"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>', 'facebox-small');
+        $.facebox('<div class="facebox-panel"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>');
     });
 
     fatDebounce = function (func, delay) {

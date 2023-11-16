@@ -15,12 +15,14 @@ $fldPassword->captionWrapper = [
         Label::getLabel('LBL_Show_Password') . '" data-hide-caption="' . Label::getLabel('LBL_Hide_Password') . '">' . Label::getLabel('LBL_Show_Password') . '</a>'
 ];
 $frm->setFormTagAttribute('onsubmit', 'signinSetup(this); return(false);');
+$fld = $frm->getField('btn_submit');
+$fld->setFieldTagAttribute('class', 'btn--block');
 ?>
 <div class="facebox-panel">
-    <div class="facebox-panel__head">
+    <div class="facebox-panel__head -align-center">
         <h4><?php echo Label::getLabel('LBL_LOGIN'); ?></h4>
     </div>
-    <div class="facebox-panel__body">
+    <div class="facebox-panel__body pb-3">
         <div>
             <?php $this->includeTemplate('guest-user/_partial/learner-social-media-signup.php'); ?>
             <?php echo $frm->getFormHtml(); ?>

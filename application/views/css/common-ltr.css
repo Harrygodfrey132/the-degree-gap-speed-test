@@ -6435,10 +6435,15 @@ img {
 #facebox iframe {
   width: 100%;
   height: 100%;
-  aspect-ratio: 16/9; }
+  aspect-ratio: 16/9;
+  border: 2px solid #fff;
+  border-radius: 10px; }
   @media (min-width: 992px) {
     #facebox iframe {
       min-width: 800px; } }
+
+input.btn--block {
+  width: 100%; }
 
 /*cookies*/
 .cc-window {
@@ -12117,6 +12122,8 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
       .facebox-panel__body {
         padding: var(--padding-5);
         padding-bottom: var(--padding-20); } }
+    .facebox-panel__body.pb-3 {
+      padding-bottom: 1.75rem; }
 
 .form-action-sticky {
   position: fixed;

@@ -3,7 +3,7 @@
     <div class="facebox-panel__head -align-center">
         <h4><?php echo Label::getLabel('LBL_REGISTER'); ?></h4>
     </div>
-    <div class="facebox-panel__body">
+    <div class="facebox-panel__body pb-3">
         <div>
             <?php $this->includeTemplate('guest-user/_partial/learner-social-media-signup.php'); ?>
             <?php
@@ -26,6 +26,8 @@
             $terms_caption = '<span>' . $termLink . '</span>';
             $frm->getField('agree')->addWrapperAttribute('class', 'terms_wrap');
             $frm->getField('agree')->htmlAfterField = $terms_caption;
+            $fld = $frm->getField('btn_submit');
+            $fld->setFieldTagAttribute('class', 'btn--block');
             echo $frm->getFormHtml();
             ?>
         </div>
