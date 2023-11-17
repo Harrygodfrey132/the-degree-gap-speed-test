@@ -199,10 +199,12 @@ class ThreadMessage extends MyAppModel
         $srch->setPageSize(1);
         $msgData = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($msgData)) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
         $users = Thread::getUserIds($msgData['msg_thread_id']);
         if (!in_array($userId, $users)) {
+            $this->error = Label::getLabel('LBL_UNAUTHORIZED_ACCESS');
             return false;
         }
         return true;
