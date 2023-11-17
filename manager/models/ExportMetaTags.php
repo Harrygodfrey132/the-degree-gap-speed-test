@@ -12,7 +12,7 @@ class ExportMetaTags extends Export
     public function getFields(): array
     {
         $this->headers = [
-            'type_title' => Label::getLabel('LBL_TITLE'),
+            'type_title' => $this->getTitleLabel($this->filters['metaType']),
             'meta_identifier' => Label::getLabel('LBL_META_IDENTIFIER'),
             'meta_title' => Label::getLabel('LBL_META_TITLE'),
             'meta_keywords' => Label::getLabel('LBL_META_KEYWORDS'),
@@ -29,13 +29,8 @@ class ExportMetaTags extends Export
         if ($this->filters['metaType'] == MetaTag::META_GROUP_DEFAULT) {
             unset($this->headers['type_title']);
         } else {
-            if ($this->filters['metaType'] == MetaTag::META_GROUP_OTHER) {
-                $this->headers['type_title'] = Label::getLabel('LBL_SLUG');
-            }
-            
             $titleField = $this->getTitleField($this->filters['metaType']);
             array_unshift($fields, $titleField);
-            
         }
         return $fields;
     }
@@ -49,6 +44,21 @@ class ExportMetaTags extends Export
             $count++;
         }
         return $count;
+    }
+
+    private function getTitleLabel(int $type)
+    {
+        $arr = [
+            MetaTag::META_GROUP_DEFAULT => Label::getLabel('LBL_TITLE'),
+            MetaTag::META_GROUP_OTHER => Label::getLabel('LBL_SLUG'),
+            MetaTag::META_GROUP_TEACHER => Label::getLabel('LBL_Teacher_Name'),
+            MetaTag::META_GROUP_GRP_CLASS => Label::getLabel('LBL_Group_Class'),
+            MetaTag::META_GROUP_CMS_PAGE => Label::getLabel('LBL_CMS_Page'),
+            MetaTag::META_GROUP_BLOG_CATEGORY => Label::getLabel('LBL_Blog_Categories'),
+            MetaTag::META_GROUP_BLOG_POST => Label::getLabel('LBL_Post_Title'),
+            MetaTag::META_GROUP_COURSE => Label::getLabel('LBL_Course_Title'),
+        ];
+        return $arr[$type];
     }
 
     private function getTitleField(int $type)

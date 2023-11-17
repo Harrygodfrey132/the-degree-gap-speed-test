@@ -499,8 +499,8 @@ class MetaTagsController extends AdminBaseController
             case MetaTag::META_GROUP_DEFAULT:
                 $columnsArr = [
                     'listserial' => Label::getLabel('LBL_SRNO'),
-                    'meta_identifier' => Label::getLabel('LBL_Identifier'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_identifier' => Label::getLabel('LBL_META_IDENTIFIER'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
                 break;
@@ -508,8 +508,8 @@ class MetaTagsController extends AdminBaseController
                 $columnsArr = [
                     'listserial' => Label::getLabel('LBL_SRNO'),
                     'url' => Label::getLabel('LBL_Slug'),
-                    'meta_identifier' => Label::getLabel('LBL_Identifier'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_identifier' => Label::getLabel('LBL_META_IDENTIFIER'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
                 break;
@@ -517,7 +517,7 @@ class MetaTagsController extends AdminBaseController
                 $columnsArr = [
                     'listserial' => Label::getLabel('LBL_SRNO'),
                     'cpage_title' => Label::getLabel('LBL_CMS_Page'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'has_tag_associated' => Label::getLabel('LBL_Tags_Associated'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
@@ -526,7 +526,7 @@ class MetaTagsController extends AdminBaseController
                 $columnsArr = [
                     'listserial' => Label::getLabel('LBL_SRNO'),
                     'teacher_name' => Label::getLabel('LBL_Teacher_Name'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'has_tag_associated' => Label::getLabel('LBL_Tags_Associated'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
@@ -536,7 +536,7 @@ class MetaTagsController extends AdminBaseController
                     'listserial' => Label::getLabel('LBL_SRNO'),
                     'grpcls_title' => Label::getLabel('LBL_Group_Class'),
                     'teacher_name' => Label::getLabel('LBL_Teacher_Name'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'has_tag_associated' => Label::getLabel('LBL_Tags_Associated'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
@@ -545,7 +545,7 @@ class MetaTagsController extends AdminBaseController
                 $columnsArr = [
                     'listserial' => Label::getLabel('LBL_SRNO'),
                     'bpcategory_identifier' => Label::getLabel('LBL_Blog_Categories'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'has_tag_associated' => Label::getLabel('LBL_Tags_Associated'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
@@ -554,7 +554,7 @@ class MetaTagsController extends AdminBaseController
                 $columnsArr = [
                     'listserial' => Label::getLabel('LBL_SRNO'),
                     'post_identifier' => Label::getLabel('LBL_Post_Title'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'has_tag_associated' => Label::getLabel('LBL_Tags_Associated'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
@@ -563,7 +563,7 @@ class MetaTagsController extends AdminBaseController
                 $columnsArr = [
                     'listserial' => Label::getLabel('LBL_SRNO'),
                     'course_title' => Label::getLabel('LBL_Course_Title'),
-                    'meta_title' => Label::getLabel('LBL_Meta_Title'),
+                    'meta_title' => Label::getLabel('LBL_META_TITLE'),
                     'has_tag_associated' => Label::getLabel('LBL_Tags_Associated'),
                     'action' => Label::getLabel('LBL_Action'),
                 ];
