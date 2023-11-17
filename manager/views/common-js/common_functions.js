@@ -130,14 +130,12 @@ $(document).ready(function () {
         }
     });
     $(document).on('click', '.closeAlertJs', function () {
-        $.cookie($(this).attr("data-name"), true, { expires: 30, path: siteConstants.rooturl });
-        console.log($(this).attr("data-name"));
+        $.cookie($(this).attr("data-name"), false, { expires: 30, path: siteConstants.rooturl }); 
     });
     /* alert-text close */
     $(document).on('click', '.openAlertJs', function () {
         if ($(".mainHeaderJs").find(".closeAlertJs").length == 0) {
-            $.cookie($(this).attr("data-name"), false, { expires: 30, path: siteConstants.rooturl });
-        console.log($(this).attr("data-name"));
+            $.removeCookie($(this).attr("data-name")); 
             data = "id=" + $(this).attr("data-pageid");
             fcom.updateWithAjax(
                 fcom.makeUrl("PageLangData", "displayAlert"),

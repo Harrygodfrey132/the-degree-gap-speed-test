@@ -155,7 +155,6 @@ class PageLangDataController extends AdminBaseController
         if (false == $pageData) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        MyUtility::setCookie('alert_'. $plangId, true);
         $this->set('pageData', $pageData);
         $jsonData = [
             'html' => $this->_template->render(false, false, 'page-lang-data/display-alert.php', true, true)
