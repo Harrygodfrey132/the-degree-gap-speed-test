@@ -13,13 +13,13 @@ class ExportOrders extends Export
     {
         $this->headers = [
             'order_id' => Label::getLabel('LBL_ORDER_ID'),
-            'user_full_name' => Label::getLabel('LBL_USER'),
-            'order_type' => Label::getLabel('LBL_TYPE'),
+            'user_full_name' => Label::getLabel('LBL_USER_NAME'),
+            'order_type' => Label::getLabel('LBL_ORDER_TYPE'),
             'order_item_count' => Label::getLabel('LBL_ITEMS'),
             'order_total_amount' => Label::getLabel('LBL_TOTAL'),
             'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
             'order_reward_value' => Label::getLabel('LBL_REWARDS'),
-            'order_net_amount' => Label::getLabel('LBL_NET_AMOUNT'),
+            'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
             'order_status' => Label::getLabel('LBL_STATUS'),

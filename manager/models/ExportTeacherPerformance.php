@@ -11,7 +11,7 @@ class ExportTeacherPerformance extends Export
 
     public function getFields(): array
     {
-        $this->headers = [
+        $headers = [
             'teacher_name' => Label::getLabel('LBL_TEACHER'),
             'testat_lessons' => Label::getLabel('LBL_LESSONS'),
             'testat_classes' => Label::getLabel('LBL_CLASSES'),
@@ -20,10 +20,16 @@ class ExportTeacherPerformance extends Export
             'testat_reviewes' => Label::getLabel('LBL_REVIEWES'),
             'testat_ratings' => Label::getLabel('LBL_RATINGS')
         ];
-        return [
+        $fields = [
             'CONCAT(user_first_name, " ", user_last_name) as teacher_name', 'testat_lessons',
             'testat_classes', 'testat_courses', 'testat_students', 'testat_reviewes', 'testat_ratings',
         ];
+        if (!Course::isEnabled()) {
+            unset($headers['testat_courses']);
+            unset($fields[array_search('testat_courses', $fields)]);
+        }
+        $this->headers = $headers;
+        return $fields;
     }
 
     public function writeData($fh, $rs): int

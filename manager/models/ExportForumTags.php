@@ -12,7 +12,7 @@ class ExportForumTags extends Export
     public function getFields(): array
     {
         $this->headers = [
-            'ftag_name' => Label::getLabel('LBL_TAG'),
+            'ftag_name' => Label::getLabel('LBL_Tag_Name'),
             'ftag_language_id' => Label::getLabel('LBL_LANGUAGE'),
             'ftag_active' => Label::getLabel('LBL_STATUS'),
         ];

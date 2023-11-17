@@ -16,8 +16,8 @@ class ExportGdprRequests extends Export
             'user_name' => Label::getLabel('LBL_USER_NAME'),
             'user_email' => Label::getLabel('LBL_USER_EMAIL'),
             'gdpreq_reason' => Label::getLabel('LBL_REASON'),
-            'gdpreq_added_on' => Label::getLabel('LBL_REQUESTED'),
-            'gdpreq_updated_on' => Label::getLabel('LBL_UPDATED'),
+            'gdpreq_added_on' => Label::getLabel('LBL_REQUESTED_ON'),
+            'gdpreq_updated_on' => Label::getLabel('LBL_UPDATED_ON'),
             'gdpreq_status' => Label::getLabel('LBL_STATUS'),
         ];
         return [

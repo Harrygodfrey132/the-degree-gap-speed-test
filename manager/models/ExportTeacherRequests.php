@@ -12,8 +12,8 @@ class ExportTeacherRequests extends Export
     public function getFields(): array
     {
         $this->headers = [
-            'tereq_reference' => Label::getLabel('LBL_REF_NUMBER'),
-            'tereq_full_name' => Label::getLabel('LBL_USER'),
+            'tereq_reference' => Label::getLabel('LBL_REFERENCE_NUMBER'),
+            'tereq_full_name' => Label::getLabel('LBL_NAME'),
             'user_email' => Label::getLabel('LBL_EMAIL'),
             'tereq_comments' => Label::getLabel('LBL_COMMENTS'),
             'tereq_date' => Label::getLabel('LBL_REQUESTED_ON'),

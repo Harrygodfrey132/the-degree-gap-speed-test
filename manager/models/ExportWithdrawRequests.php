@@ -17,7 +17,7 @@ class ExportWithdrawRequests extends Export
             'user_email' => Label::getLabel('LBL_EMAIL'),
             'withdrawal_transaction_fee' => Label::getLabel('LBL_TXN_FEE'),
             'withdrawal_amount' => Label::getLabel('LBL_AMOUNT'),
-            'account_details' => Label::getLabel('LBL_ACCOUNT_DETAILS'),
+            'account_details' => Label::getLabel('LBL_ACCOUNT'),
             'withdrawal_comments' => Label::getLabel('LBL_COMMENTS'),
             'withdrawal_request_date' => Label::getLabel('LBL_DATE'),
             'withdrawal_status' => Label::getLabel('LBL_STATUS'),

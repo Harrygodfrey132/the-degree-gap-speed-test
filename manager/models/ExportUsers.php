@@ -20,7 +20,7 @@ class ExportUsers extends Export
             'user_created' => Label::getLabel('LBL_REGISTERED'),
             'user_featured' => Label::getLabel('LBL_FEATURED'),
             'user_verified' => Label::getLabel('LBL_VERIFIED'),
-            'user_active' => Label::getLabel('LBL_ACTIVE'),
+            'user_active' => Label::getLabel('LBL_STATUS'),
         ];
         return [
             'user.user_id', 'CONCAT(user_first_name, " ", user_last_name) AS user_full_name',
