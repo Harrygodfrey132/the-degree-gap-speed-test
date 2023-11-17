@@ -429,8 +429,11 @@ class Cart extends FatModel
             return 0.00;
         }
         $rewardPoints = User::getRewardBalance($this->userId);
+        $cartNetAmount = ($this->getTotal() - $this->getDiscount());
+        $amtRewards = floor(RewardPoint::convertToPoints($cartNetAmount));
+        $rewardPoints = ($amtRewards < $rewardPoints) ? $amtRewards : $rewardPoints;
         $rewardValue = RewardPoint::convertToValue($rewardPoints);
-        $cartNetAmount = floor($this->getTotal() - $this->getDiscount());
+
         return ($cartNetAmount <= $rewardValue) ? $cartNetAmount : $rewardValue;
     }
 
