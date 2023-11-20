@@ -458,6 +458,7 @@ class MyUtility extends FatUtility
             'confirmUnsubscribeTag' => Label::getLabel('LBL_ARE_YOU_SURE_TO_UNSUBSCRIBE'),
             'confirmUnsubscribeAllTags' => Label::getLabel('LBL_ARE_YOU_SURE_TO_UNSUBSCRIBE_ALL'),
             'invalidExtension' => Label::getLabel('LBL_INVALID_EXTENSION'),
+            'defaultTimeZone' => self::getSystemTimezone()
         ];
         foreach ($siteLanguages as $val) {
             $jsVariables['language' . $val['language_id']] = $val['language_direction'];
