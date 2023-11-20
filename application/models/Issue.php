@@ -760,7 +760,7 @@ class Issue extends MyAppModel
         $srch->joinTable(Issue::DB_TBL, 'LEFT JOIN', 'repiss.repiss_record_id = ordles.ordles_id AND repiss.repiss_reported_by = orders.order_user_id and repiss_record_type = ' . AppConstant::LESSON, 'repiss');
         $srch->addMultipleFields([
             'ordles.ordles_id', 'ordles.ordles_teacher_paid', 'ordles.ordles_order_id',
-            'ordles.ordles_teacher_id', 'ordles.ordles_amount', 'ordles.ordles_discount', 'ordles.ordles_commission', 'ordles.ordles_reward_discount'
+            'ordles.ordles_teacher_id', 'ordles.ordles_amount', 'ordles.ordles_discount', 'ordles.ordles_commission', 'ordles.ordles_reward_discount', 'order_user_id'
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::COMPLETED);
         $srch->addDirectCondition('DATE_ADD(ordles_lesson_endtime, INTERVAL ' . $hours . ' HOUR) < NOW()', 'AND');
@@ -787,6 +787,15 @@ class Issue extends MyAppModel
                     return false;
                 }
             }
+
+            /* Credit reward points */
+            $record = new RewardPoint($lesson['order_user_id']);
+            if (!$record->purchaseRewards()) {
+                $this->error = $record->getError();
+                $db->rollbackTransaction();
+                return false;
+            }
+
             /* Mark lesson detail record as paid */
             $whr = ['smt' => 'ordles_id = ?', 'vals' => [$lesson['ordles_id']]];
             $record = new TableRecord(Lesson::DB_TBL);

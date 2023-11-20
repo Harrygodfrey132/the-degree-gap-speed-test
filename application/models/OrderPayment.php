@@ -115,7 +115,7 @@ class OrderPayment extends FatModel
             $db->rollbackTransaction();
             return false;
         }
-        $userId = $this->order['order_user_id'];
+        /* $userId = $this->order['order_user_id'];
         if($this->order['order_type'] != ORDER::TYPE_WALLET && $this->order['order_type'] != ORDER::TYPE_GFTCRD){
             $record = new RewardPoint($userId);
             if (!$record->purchaseRewards()) {
@@ -123,7 +123,7 @@ class OrderPayment extends FatModel
                 $db->rollbackTransaction();
                 return false;
             }
-        }
+        } */
         $db->commitTransaction();
         return true;
     }
