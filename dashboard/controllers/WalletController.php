@@ -47,10 +47,12 @@ class WalletController extends DashboardController
             $keyword = strtoupper(substr($post['keyword'], 0, 3));
             if ($keyword == 'TXN') {
                 $cond = $srch->addCondition('usrtxn_id', '=', ltrim(str_replace('TXN-', '', $post['keyword']), '0'));
+            } elseif (!empty(FatUtility::int($post['keyword']))) {
+                $cond = $srch->addCondition('usrtxn_id', 'LIKE', '%' . FatUtility::int($post['keyword']) . '%');
+                $cond->attachCondition('usrtxn_comment', 'LIKE', '%' . $post['keyword'] . '%');
             } else {
-                $cond = $srch->addCondition('usrtxn_id', 'LIKE', '%' . FatUtility::int($post['keyword'] . '%'));
+                $srch->addCondition('usrtxn_comment', 'LIKE', '%' . $post['keyword'] . '%');
             }
-            $cond->attachCondition('usrtxn_comment', 'LIKE', '%' . $post['keyword'] . '%');
         }
         if (!empty($post['date_from'])) {
             $srch->addCondition('usrtxn_datetime', '>=', MyDate::formatDate($post['date_from'] . ' 00:00:00'));
