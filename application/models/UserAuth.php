@@ -93,7 +93,7 @@ class UserAuth extends FatModel
                 'href' => "javascript:void(0)",
                 "onclick" => "resendVerificationLink('" . $username . "')"
             ]);
-            $link->appendElement('plaintext', [], Label::getLabel('LBL_CLICK_HERE'));
+            $link->appendElement('plaintext', [], '<b>' . Label::getLabel('LBL_CLICK_HERE') . '</b>', true);
             $this->error = str_replace("{link}", $link->getHtml(), $error);
             return false;
         }
