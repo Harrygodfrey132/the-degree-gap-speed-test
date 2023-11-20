@@ -57,4 +57,16 @@ DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_LIVE_VIDEO_CIP
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_Video_Cipher_Live';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.5.20231011' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.6.20231013' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
 UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.1.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+-- -------- Removed Zoom ----------
+DELETE  FROM tbl_meeting_tools WHERE metool_code = 'ZoomMeeting';
+UPDATE `tbl_cron_schedules` SET cron_active = 0 WHERE cron_command = 'revokeLicenses';
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'MSG_ZOOM_MEETING_NOT_CONFIGURED';
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_ZOOM_VERSION';
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_ZOOM_MEETING';
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_ZOOM_USER_NOT_FOUND';
+DELETE FROM `tbl_configurations`  WHERE `conf_name` = 'CONF_ZOOM_FREE_MEETING_DURATION';
+DELETE FROM `tbl_email_templates` WHERE `etpl_code` = 'license_alert';
+-- -------------------------------
