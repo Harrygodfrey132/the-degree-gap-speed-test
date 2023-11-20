@@ -132,7 +132,7 @@ class ClassSearch extends YocoachSearch
             $start = $post['order_addedon_from'] . ' 00:00:00';
             $this->addCondition('orders.order_addedon', '>=', MyDate::formatToSystemTimezone($start));
         }
-        if (!empty($post['grpcls_offline'])) {
+        if (isset($post['grpcls_offline']) && !empty($post['grpcls_offline'])) {
             $this->addCondition('grpcls.grpcls_offline','=',AppConstant::YES);
         }
         if (!empty($post['order_addedon_till'])) {
@@ -497,7 +497,7 @@ class ClassSearch extends YocoachSearch
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');
         }
-        $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_CLASSES'), 'grpcls_offline', AppConstant::YES, [], false, 0);
+        $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_CLASSES'), 'grpcls_offline', AppConstant::YES, [], false);
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', 10)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_PAGENO'), 'pageno', 1)->requirements()->setInt();
         $frm->addHiddenField('', 'package_id')->requirements()->setInt();
