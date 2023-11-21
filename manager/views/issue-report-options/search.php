@@ -5,8 +5,8 @@ if ($canEdit) {
     $arrFlds['dragdrop'] = '';
 }
 $arrFlds['listserial'] = Label::getLabel('LBL_SRNO');
-$arrFlds['tissueoptlang_title'] = Label::getLabel('LBL_TITLE');
 $arrFlds['tissueopt_identifier'] = Label::getLabel('LBL_IDENTIFIER');
+$arrFlds['tissueoptlang_title'] = Label::getLabel('LBL_TITLE');
 $arrFlds['tissueopt_active'] = Label::getLabel('LBL_STATUS');
 if ($canEdit) {
     $arrFlds['action'] = Label::getLabel('LBL_ACTION');
