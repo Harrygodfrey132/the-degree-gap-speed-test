@@ -27,7 +27,7 @@
                             <div class="card">
                                 <div class="card-head">
                                     <div class="card-head-label">
-                                        <h2 class="card-head-caption large">Lessons Overview</h2>
+                                        <h2 class="card-head-caption large"><?php echo Label::getLabel("LBL_LESSONS_OVERVIEW"); ?></h2>
                                     </div>
                                 </div>
                                 <div class="card-body pt-0">
@@ -71,7 +71,7 @@
                             <div class="card">
                                 <div class="card-head">
                                     <div class="card-head-label">
-                                        <h2 class="card-head-caption large">Classes Overview</h2>
+                                        <h2 class="card-head-caption large"><?php echo Label::getLabel("LBL_CLASSES_OVERVIEW"); ?></h2>
                                     </div>
                                 </div>
                                 <div class="card-body pt-0">
@@ -116,7 +116,7 @@
                                 <div class="card">
                                     <div class="card-head">
                                         <div class="card-head-label">
-                                            <h2 class="card-head-caption large">Courses Overview</h2>
+                                            <h2 class="card-head-caption large"><?php echo Label::getLabel("LBL_COURSES_OVERVIEW"); ?></h2>
                                         </div>
                                     </div>
                                     <div class="card-body pt-0">
@@ -224,85 +224,6 @@
                     </div>
                 </div>
             </div>
-            <div class="d-grid" data-view="2">
-                <div class="d-grid__item">
-                    <div class="card card-height">
-                        <div class="card-head">
-                            <div class="card-head-label">
-                                <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_ANALYTICS_EVENT_MEASUREMENTS'); ?></h3>
-                            </div>
-                            <div class="card-head-toolbar">
-                                <div class="dropdown">
-                                    <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs eventDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
-
-                                    <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
-                                        <div class="dropdown-menu-scroll">
-                                            <ul>
-                                                <?php
-                                                foreach ($durationType as $key => $value) {
-                                                    if ($key == MyDate::TYPE_TODAY) {
-                                                        continue;
-                                                    }
-                                                    $datetime = MyDate::getStartEndDate($key);
-                                                    $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                    $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                    $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                                ?>
-                                                    <li><a class="dropdown-item" href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                                <?php } ?>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="graph-data graph-data-1 d-block position-relative">
-                                <div id="analytic-event-chart" class="analytic-event-chart"></div>
-                                <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="d-grid__item">
-                    <div class="card card-height">
-                        <div class="card-head">
-                            <div class="card-head-label">
-                                <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUITIONS'); ?></h3>
-                            </div>
-                            <div class="card-head-toolbar">
-                                <div class="dropdown">
-                                    <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs trafficDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
-                                    <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
-                                        <div class="dropdown-menu-scroll">
-                                            <ul>
-                                                <?php
-                                                foreach ($durationType as $key => $value) {
-                                                    if ($key == MyDate::TYPE_TODAY) {
-                                                        continue;
-                                                    }
-                                                    $datetime = MyDate::getStartEndDate($key);
-                                                    $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                    $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                    $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                                ?>
-                                                    <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                                <?php } ?>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="graph-data graph-data-2 d-block position-relative">
-                                <div id="analytic-traffic-chart" class="analytic-traffic-chart"></div>
-                                <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
             <div class="d-grid mt-4 pt-1 pt-lg-0 mt-lg-0" data-view="3">
                 <div class="card card-height">
                     <div class="card-head">
@@ -404,34 +325,39 @@
                 <?php } ?>
             </div>
             <div class="gap"></div>
-            <div class="row">
-                <div class="col-lg-6 col-md-6 col-sm-6">
-                    <div class="box--scroll box box--white box--height">
-                        <div class="box__head">
-                            <h4><?php echo Label::getLabel('LBL_ANALYTICS_EVENT_MEASUREMENTS') . ' (<span class="eventDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
-                            <ul class="actions right">
-                                <li class="droplink">
-                                    <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                    <div class="dropwrap">
-                                        <ul class="linksvertical">
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                if ($key == MyDate::TYPE_TODAY) {
-                                                    continue;
-                                                }
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
-                                                <li><a href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
+            <div class="d-grid" data-view="2">
+                <div class="d-grid__item">
+                    <div class="card card-height">
+                        <div class="card-head">
+                            <div class="card-head-label">
+                                <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_ANALYTICS_EVENT_MEASUREMENTS'); ?></h3>
+                            </div>
+                            <div class="card-head-toolbar">
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs eventDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
+
+                                    <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                        <div class="dropdown-menu-scroll">
+                                            <ul>
+                                                <?php
+                                                foreach ($durationType as $key => $value) {
+                                                    if ($key == MyDate::TYPE_TODAY) {
+                                                        continue;
+                                                    }
+                                                    $datetime = MyDate::getStartEndDate($key);
+                                                    $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                    $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                    $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                                ?>
+                                                    <li><a class="dropdown-item" href="javascript:void(0);" onClick="getEventMeasurements('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                                <?php } ?>
+                                            </ul>
+                                        </div>
                                     </div>
-                                </li>
-                            </ul>
+                                </div>
+                            </div>
                         </div>
-                        <div class="box__body">
+                        <div class="card-body">
                             <div class="analytics-box">
                                 <div id="analytic-event-chart" class="analytic-event-chart w-100"></div>
                                 <div class="graph-data-table scrollbar scrollbar-js analytics-event-measurements"></div>
@@ -439,33 +365,37 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-6 col-md-6 col-sm-6">
-                    <div class="box--scroll box box--white box--height">
-                        <div class="box__head">
-                            <h4><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUISITIONS') . ' (<span class="trafficDurationType-js">' . $durationType[MyDate::TYPE_ALL] . '</span>)'; ?></h4>
-                            <ul class="actions right">
-                                <li class="droplink">
-                                    <a href="javascript:void(0)"><i class="ion-android-more-vertical icon"></i></a>
-                                    <div class="dropwrap">
-                                        <ul class="linksvertical">
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                if ($key == MyDate::TYPE_TODAY) {
-                                                    continue;
-                                                }
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
-                                                <li><a href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
+                <div class="d-grid__item">
+                    <div class="card card-height">
+                        <div class="card-head">
+                            <div class="card-head-label">
+                                <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_ANALYTICS_TRAFFIC_ACQUITIONS'); ?></h3>
+                            </div>
+                            <div class="card-head-toolbar">
+                                <div class="dropdown">
+                                    <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs trafficDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
+                                    <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                        <div class="dropdown-menu-scroll">
+                                            <ul>
+                                                <?php
+                                                foreach ($durationType as $key => $value) {
+                                                    if ($key == MyDate::TYPE_TODAY) {
+                                                        continue;
+                                                    }
+                                                    $datetime = MyDate::getStartEndDate($key);
+                                                    $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                    $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                    $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                                ?>
+                                                    <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTrafficAcquitions('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                                <?php } ?>
+                                            </ul>
+                                        </div>
                                     </div>
-                                </li>
-                            </ul>
+                                </div>
+                            </div>
                         </div>
-                        <div class="box__body">
+                        <div class="card-body">
                             <div class="analytics-box">
                                 <div id="analytic-traffic-chart" class="analytic-traffic-chart w-100"></div>
                                 <div class="graph-data-table scrollbar scrollbar-js analytics-traffic--acquitions"></div>
