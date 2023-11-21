@@ -52,7 +52,7 @@ $yesNoArr = AppConstant::getYesNoArr();
         </tr>
         <tr>
             <th><?php echo Label::getLabel('LBL_VIEW_CLASSES'); ?>:</th>
-            <td><a target="_blank" href="<?php echo MyUtility::makeUrl('Classes') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASSES'); ?> </a></td>
+            <td><a class="link-text link-underline" target="_blank" href="<?php echo MyUtility::makeUrl('Classes') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASSES'); ?> </a></td>
         </tr>
     </table>
 </div>

@@ -54,7 +54,7 @@ foreach ($arr_listing as $sn => $row) {
                 if ($row[$key] == 0) {
                     $td->appendElement('plaintext', [], $row[$key], true);
                 } else {
-                    $td->appendElement('a', ['href' => MyUtility::makeUrl('BlogPostCategories', 'index', [$row['bpcategory_id']]), 'title' => Label::getLabel('LBL_View_Categories')], $row[$key]);
+                    $td->appendElement('a', ['href' => MyUtility::makeUrl('BlogPostCategories', 'index', [$row['bpcategory_id']]), 'title' => Label::getLabel('LBL_View_Categories'), 'class' => "link-text link-underline"], $row[$key]);
                 }
                 break;
             case 'bpcategory_featured':

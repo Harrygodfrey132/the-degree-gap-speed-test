@@ -97,7 +97,7 @@ $yesNoArr = AppConstant::getYesNoArr();
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_PREVIEW_VIDEO'); ?></th>
                     <td>
-                        <a href="<?php echo MyUtility::makeUrl('Courses', 'video', [$courseData['course_preview_video']]); ?>" target="_blank">
+                        <a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Courses', 'video', [$courseData['course_preview_video']]); ?>" target="_blank">
                             <?php echo Label::getLabel('LBL_VIEW'); ?>
                         </a>
                     </td>

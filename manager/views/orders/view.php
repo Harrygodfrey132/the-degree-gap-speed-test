@@ -178,12 +178,12 @@ $payins[0] = Label::getLabel('LBL_NA');
                             <strong><?php echo Label::getLabel('LBL_TEACH_LANGUAGE'); ?> : </strong><?php echo $childeOrderDetails['tlang_name']; ?>
                         </p>
                         <p>
-                            <strong><a href="<?php echo MyUtility::makeUrl('Lessons', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_LESSON_ORDER'); ?></a></strong>
+                            <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Lessons', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_LESSON_ORDER'); ?></a></strong>
                         </p>
 
                         <?php if ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
                             <p>
-                                <strong><a href="<?php echo MyUtility::makeUrl('Subscriptions') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_SUBSCRIPTION_ORDER'); ?></a></strong>
+                                <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Subscriptions') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_SUBSCRIPTION_ORDER'); ?></a></strong>
                             <?php } ?>
                         <?php
                                         break;
@@ -221,7 +221,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                 <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%'; ?>
                             </p>
                             <p>
-                                <strong><a href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
+                                <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
                             <?php break;
                                     case Order::TYPE_PACKGE:  ?>
                             </p>
@@ -256,10 +256,10 @@ $payins[0] = Label::getLabel('LBL_NA');
                                 <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%/' . Label::getLabel('LBL_PER_CLASS'); ?>
                             </p>
                             <p>
-                                <strong><a href="<?php echo MyUtility::makeUrl('Packages') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_PACKAGES_ORDER'); ?></a></strong>
+                                <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Packages') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_PACKAGES_ORDER'); ?></a></strong>
                             </p>
                             <p>
-                                <strong><a href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
+                                <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
                             </p>
 
                         <?php break;
@@ -293,7 +293,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['order_net_amount']); ?>
                                 </p>
                                 <p>
-                                    <strong><a href="<?php echo MyUtility::makeUrl('Giftcards', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_GIFTCARD_ORDER'); ?></a></strong>
+                                    <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Giftcards', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_GIFTCARD_ORDER'); ?></a></strong>
                                 <?php
                                         break;
                                     case Order::TYPE_COURSE:
@@ -352,7 +352,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                                 (<?php echo BankTransferPay::getStatuses($row['bnktras_status']); ?>)<br />
                                             <?php } ?>
                                             <?php if (FatUtility::int($row['file_id']) > 0) { ?>
-                                                <a href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_ORDER_PAY_RECEIPT, $row['file_record_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW_PAYMENT_RECEIPT'); ?></a>
+                                                <a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_ORDER_PAY_RECEIPT, $row['file_record_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW_PAYMENT_RECEIPT'); ?></a>
                                             <?php } ?>
                                         </td>
                                         <td><?php echo MyUtility::formatMoney($row['bnktras_amount']); ?></td>
