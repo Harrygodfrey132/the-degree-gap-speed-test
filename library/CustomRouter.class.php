@@ -21,8 +21,14 @@ class CustomRouter
         ) {
             return;
         }
+
         $requestUri = parse_url($_SERVER['REQUEST_URI']);
         $uriQuery = urldecode($requestUri['query'] ?? '');
+        
+        if (static::isCallbackUrl($uriQuery)) {
+            return;
+        }
+
         $uriPath = urldecode($requestUri['path'] ?? '');
         $uriPath = array_values(array_filter(explode("/", $uriPath)));
         $langCodes = Language::getCodes();
@@ -135,6 +141,15 @@ class CustomRouter
                 $action = $params[0] ?? 'index';
             }
         }
+    }
+
+    public static function isCallbackUrl($uriPath): bool
+    {
+        $uriPath = explode("&", $uriPath);
+        if (in_array('callback=yes', $uriPath)) {
+            return true;
+        }
+        return false;
     }
 
 }
