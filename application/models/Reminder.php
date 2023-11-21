@@ -101,7 +101,7 @@ class Reminder extends FatModel
         }
         foreach ($subscriptions as $subscription) {
             $subscription['ordsub_enddate'] = MyDate::convert($subscription['ordsub_enddate'], $subscription['learner_timezone']);
-            $totalAmount = $subscription['order_net_amount'] + $subscription['order_discount_value'];
+            $totalAmount = $subscription['order_total_amount'];
             $vars = [
                 '{learner_name}' => $subscription['learner_first_name'] . ' ' . $subscription['learner_last_name'],
                 '{current_balance}' => MyUtility::formatMoney($subscription['user_wallet_balance']),
@@ -355,7 +355,7 @@ class Reminder extends FatModel
             'order_id', 'learner.user_id as learner_id', 'order_discount_value', 'order_net_amount',
             'learnerSett.user_wallet_balance', 'ordsub_teacher_id', 'ordsub_id', 'ordsub.ordsub_enddate',
             'learner.user_lang_id as learner_lang_id', 'learner.user_first_name as learner_first_name',
-            'learner.user_last_name as learner_last_name', 'learner.user_email as learner_email', 'learner.user_timezone as learner_timezone',
+            'learner.user_last_name as learner_last_name', 'learner.user_email as learner_email', 'learner.user_timezone as learner_timezone', 'order_total_amount'
         ]);
         $srch->joinTable(static::DB_TBL, 'LEFT JOIN', 'rem.rem_record_id = ordsub.ordsub_id and rem.rem_minutes = ' . $duration . ' and rem.rem_record_type = ' . static::TYPE_SUBSCRIPTION, 'rem');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordsub.ordsub_order_id', 'orders');
