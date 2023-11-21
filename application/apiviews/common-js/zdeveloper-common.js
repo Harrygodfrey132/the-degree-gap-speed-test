@@ -321,7 +321,7 @@ function getCookie(key) {
 $(document).ready(function () {
     var userTimezone = getCookie('CONF_SITE_TIMEZONE');
     var tz = jstz.determine();
-    var timezone = tz.name();
+    var timezone = tz.name() || langLbl.defaultTimeZone;
     if (userTimezone == '' || userTimezone == null) {
         setCookie('CONF_SITE_TIMEZONE', timezone);
     }
