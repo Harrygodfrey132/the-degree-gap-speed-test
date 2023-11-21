@@ -842,7 +842,7 @@ class Issue extends MyAppModel
                 . ' repiss.repiss_reported_by = orders.order_user_id and repiss_record_type = ' . AppConstant::GCLASS, 'repiss');
         $srch->addMultipleFields([
             'ordcls.ordcls_order_id', 'ordcls.ordcls_grpcls_id', 'ordcls.ordcls_id', 'ordcls.ordcls_discount',
-            'ordcls.ordcls_commission', 'grpcls.grpcls_teacher_id', 'ordcls.ordcls_amount', 'ordcls.ordcls_teacher_paid', 'ordcls.ordcls_reward_discount'
+            'ordcls.ordcls_commission', 'grpcls.grpcls_teacher_id', 'ordcls.ordcls_amount', 'ordcls.ordcls_teacher_paid', 'ordcls.ordcls_reward_discount', 'order_user_id'
         ]);
         $srch->addDirectCondition('DATE_ADD(grpcls.grpcls_end_datetime, INTERVAL ' . $hours . ' HOUR) < "' . date('Y-m-d H:i:s') . '"', 'AND');
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::COMPLETED);
@@ -870,6 +870,15 @@ class Issue extends MyAppModel
                     return false;
                 }
             }
+
+            /* Credit reward points */
+            $record = new RewardPoint($class['order_user_id']);
+            if (!$record->purchaseRewards()) {
+                $this->error = $record->getError();
+                $db->rollbackTransaction();
+                return false;
+            }
+
             /* Mark class detail record as paid */
             $whr = ['smt' => 'ordcls_id = ?', 'vals' => [$class['ordcls_id']]];
             $record = new TableRecord(OrderClass::DB_TBL);
