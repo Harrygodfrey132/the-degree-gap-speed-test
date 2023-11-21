@@ -64,6 +64,152 @@ class AppLabelsController extends AdminBaseController
     }
 
     /**
+     * Export Labels
+     */
+    public function export()
+    {
+        $searchForm = $this->getSearchForm();
+        $post = $searchForm->getFormDataFromArray(FatApp::getPostedData());
+        $db = FatApp::getDb();
+        $langSrch = Language::getSearchObject();
+        $langSrch->doNotCalculateRecords();
+        $langSrch->addMultipleFields(['language_id', 'language_code', 'language_name']);
+        $langSrch->addOrder('language_id', 'ASC');
+        $langRs = $langSrch->getResultSet();
+        $counter = 1;
+        while ($row = $db->fetch($langRs)) {
+            $langArr[$row['language_code']] = $counter;
+            $counter++;
+        }
+
+        /* add headings row */
+        $sheetRows = [];
+        $headingRow = array_merge([Label::getLabel('LBL_Key')], array_keys($langArr));
+        array_push($sheetRows, $headingRow);
+
+        $srch = new SearchBase(AppLabel::DB_TBL, 'lbl');
+        $srch->joinTable(Language::DB_TBL, 'INNER JOIN', 'lbl.applbl_lang_id = lang.language_id', 'lang');
+        $srch->addMultipleFields(['applbl_id', 'applbl_lang_id', 'applbl_key', 'applbl_value', 'language_code']);
+        $srch->addCondition('lang.language_active', '=', AppConstant::ACTIVE);
+        if (!empty($post['keyword'])) {
+            $cond = $srch->addCondition('lbl.applbl_key', 'like', '%' . $post['keyword'] . '%', 'AND');
+            $cond->attachCondition('lbl.applbl_value', 'like', '%' . $post['keyword'] . '%', 'OR');
+        }
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $rs = $srch->getResultSet();
+
+        $lblArr = [];
+        $sheetRowCounter = 1;
+        while ($row = $db->fetch($rs)) {
+            if (!array_key_exists($row['applbl_key'], $lblArr)) {
+                $lblArr[$row['applbl_key']] = $sheetRowCounter;
+                $sheetRows[$sheetRowCounter] = [$row['applbl_key']];
+                $sheetRows[$sheetRowCounter] = array_pad($sheetRows[$sheetRowCounter], $counter, "");
+                $sheetRowCounter++;
+            }
+            $sheetRowIndex = $lblArr[$row['applbl_key']];
+            $sheetColIndex = $langArr[$row['language_code']];
+            $sheetRows[$sheetRowIndex][$sheetColIndex] = html_entity_decode($row['applbl_value']);
+        }
+        CommonHelper::convertToCsv($sheetRows, 'Labels_' . date("d-M-Y") . '.csv', ',');
+        exit;
+    }
+
+    /**
+     * Render Import Form
+     */
+    public function importForm()
+    {
+        $this->objPrivilege->canEditAppLabels();
+        $this->set('frm', $this->getImportForm());
+        $this->_template->render(false, false);
+    }
+
+    /**
+     * Get Import Form
+     * 
+     * @return Form
+     */
+    private function getImportForm(): Form
+    {
+        $frm = new Form('frmImportLabels', ['id' => 'frmImportLabels']);
+        $fldImg = $frm->addFileUpload(Label::getLabel('LBL_File_to_be_uploaded:'), 'import_file', ['id' => 'import_file']);
+        $fldImg->requirements()->setRequired();
+        $fldImg->setFieldTagAttribute('onChange', '$(\'#importFileName\').html(this.value)');
+        $fldImg->htmlBeforeField = '<div class="filefield"><span class="filename" id="importFileName"></span>';
+        $fldImg->htmlAfterField = '</div><small>' . nl2br(Label::getLabel('LBL_Import_Labels_Instructions')) . '</small>';
+        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_IMPORT'));
+        return $frm;
+    }
+
+    /**
+     * Upload Labels Imported File
+     */
+    public function setupImport()
+    {
+        set_time_limit(0);
+        $this->objPrivilege->canEditAppLabels();
+        if (!is_uploaded_file($_FILES['import_file']['tmp_name'])) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_Please_Select_A_CSV_File'));
+        }
+        if (!in_array($_FILES['import_file']['type'], CommonHelper::isCsvValidMimes())) {
+            FatUtility::dieJsonError(Label::getLabel("LBL_Not_a_Valid_CSV_File"));
+        }
+        $db = FatApp::getDb();
+        
+        /* get system languages */
+        $langSrch = Language::getSearchObject();
+        $langSrch->doNotCalculateRecords();
+        $langSrch->addMultipleFields(['language_id', 'language_code', 'language_name']);
+        $langSrch->addOrder('language_id', 'ASC');
+        $languages = $db->fetchAll($langSrch->getResultSet(), 'language_code');
+
+        /* open uploaded file and get first row */
+        $csvFilePointer = fopen($_FILES['import_file']['tmp_name'], 'r');
+        $firstLine = fgetcsv($csvFilePointer);
+        if (empty($firstLine)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_NOT_A_VALID_CSV_FILE'));
+        }
+        array_shift($firstLine);
+
+        /* validate lang codes */
+        $langIndexLangIds = [];
+        foreach ($firstLine as $key => $langCode) {
+            if (!array_key_exists($langCode, $languages)) {
+                continue;
+            }
+            $langIndexLangIds[$key] = $languages[$langCode]['language_id'];
+        }
+        if (empty($langIndexLangIds)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_PLESAE_ADD_VAILD_LANGUAGE_CODE'));
+        }
+
+        /* import data */
+        while (($line = fgetcsv($csvFilePointer)) !== FALSE) {
+            if ($line[0] != '') {
+                $labelKey = array_shift($line);
+                foreach ($line as $key => $caption) {
+                    if (!array_key_exists($key, $langIndexLangIds)) {
+                        continue;
+                    }
+                    $dataToSaveArr = [
+                        'applbl_key' => $labelKey,
+                        'applbl_lang_id' => $langIndexLangIds[$key],
+                        'applbl_value' => $caption,
+                    ];
+                    $label = new AppLabel(0);
+                    if (!$label->addUpdateData($dataToSaveArr)) {
+                        FatUtility::dieJsonError($label->getError());
+                    }
+                }
+            }
+        }
+
+        FatUtility::dieJsonSuccess(Label::getLabel('LBL_LABELS_DATA_IMPORTED_SUCCESSFULLY'));
+    }
+
+    /**
      * Render Label Form
      * 
      * @param int $labelId

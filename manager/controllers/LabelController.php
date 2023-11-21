@@ -155,7 +155,6 @@ class LabelController extends AdminBaseController
         }
         $srch = new SearchBase(Label::DB_TBL, 'lbl');
         $srch->joinTable(Language::DB_TBL, 'INNER JOIN', 'label_lang_id = language_id AND language_active = ' . AppConstant::ACTIVE);
-        $srch->addGroupBy('label_key');
         $srch->addMultipleFields(['label_id', 'label_key', 'label_lang_id', 'label_caption', 'language_code']);
         if (!empty($post['keyword'])) {
             $cond = $srch->addCondition('lbl.label_key', 'like', '%' . $post['keyword'] . '%', 'AND');
@@ -266,7 +265,7 @@ class LabelController extends AdminBaseController
         $fldImg = $frm->addFileUpload(Label::getLabel('LBL_File_to_be_uploaded:'), 'import_file', ['id' => 'import_file']);
         $fldImg->setFieldTagAttribute('onChange', '$(\'#importFileName\').html(this.value)');
         $fldImg->htmlBeforeField = '<div class="filefield"><span class="filename" id="importFileName"></span>';
-        $fldImg->htmlAfterField = '<label class="filelabel">' . Label::getLabel('LBL_Browse_File') . '</label></div><br/><small>' . nl2br(Label::getLabel('LBL_Import_Labels_Instructions')) . '</small>';
+        $fldImg->htmlAfterField = '</div><small>' . nl2br(Label::getLabel('LBL_Import_Labels_Instructions')) . '</small>';
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_IMPORT'));
         return $frm;
     }

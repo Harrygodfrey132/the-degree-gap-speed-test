@@ -3,11 +3,13 @@
     <div class="container">
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
-            <?php if ($canEdit) { ?>
-                <div class="action-toolbar">
+            <div class="action-toolbar">
+                <?php if ($canEdit) { ?>
                     <a href="javascript:void(0);" onclick="regenerate();" class="btn btn-primary"><?php echo Label::getLabel('LBL_REGENERATE'); ?></a>
-                </div>
-            <?php } ?>
+                    <a href="javascript:void(0);" onclick="importLabels(0);" class="btn btn-primary"><?php echo Label::getLabel('LBL_Import'); ?></a>
+                <?php } ?>
+                <a href="javascript:void(0);" onclick="exportLabels(0);" class="btn btn-primary"><?php echo Label::getLabel('LBL_Export'); ?></a>
+            </div>
         </div>
         <div class="card">
             <div class="card-head js--filter-trigger">

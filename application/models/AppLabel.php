@@ -73,4 +73,25 @@ class AppLabel extends MyAppModel
         return $lang_array[$lblKey][$langId] = $str;
     }
 
+    /**
+     * Add Update Data
+     * 
+     * @param array $data
+     * @return bool
+     */
+    public function addUpdateData(array $data = []): bool
+    {
+        $data['applbl_value'] = str_replace('"', "'", $data['applbl_value']);
+        $assignValues = [
+            'applbl_key' => strtoupper($data['applbl_key']),
+            'applbl_value' => $data['applbl_value'],
+            'applbl_lang_id' => $data['applbl_lang_id']
+        ];
+        $db = FatApp::getDB();
+        if (!$db->insertFromArray(static::DB_TBL, $assignValues, false, [], $assignValues)) {
+            $this->error = $db->getError();
+            return false;
+        }
+        return true;
+    }
 }

@@ -35,6 +35,30 @@ $(document).ready(function () {
     regenerate = function () {
         fcom.updateWithAjax(fcom.makeUrl('AppLabels', 'regenerate'), '', function (t) { });
     };
+    exportLabels = function () {
+        document.frmLabelsSearch.action = fcom.makeUrl('AppLabels', 'export');
+        document.frmLabelsSearch.submit();
+    };
+    importLabels = function () {
+        fcom.ajax(fcom.makeUrl('AppLabels', 'importForm'), '', function (t) {
+            $.yocoachmodal(t);
+        });
+    };
+    setupImport = function () {
+        var data = new FormData();
+        $inputs = $('#frmImportLabels input[type=text],#frmImportLabels select,#frmImportLabels input[type=hidden]');
+        $inputs.each(function () {
+            data.append(this.name, $(this).val());
+        });
+        $.each($('#import_file')[0].files, function (i, file) {
+            data.append('import_file', file);
+            fcom.ajaxMultipart(fcom.makeUrl('AppLabels', 'setupImport'), data, function (res) {
+                $('#fileupload_div').html();
+                reloadList();
+                $.yocoachmodal.close();
+            }, { fOutMode: 'json' });
+        });
+    };
     clearSearch = function () {
         document.frmLabelsSearch.reset();
         searchLabels(document.frmLabelsSearch);
