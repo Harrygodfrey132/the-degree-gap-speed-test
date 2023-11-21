@@ -1158,7 +1158,8 @@ class Course extends MyAppModel
         $srch->addMultipleFields([
             'ordcrs_commission', 'ordcrs_amount', 'ordcrs_discount', 'ordcrs_id', 'order_id',
             'teacher.user_id as teacher_id', 'teacher.user_email as teacher_email', 'teacher.user_first_name',
-            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id', 'orders.order_reward_value'
+            'teacher.user_last_name', 'crsdetail.course_title', 'teacher.user_lang_id', 'orders.order_reward_value',
+            'order_user_id'
         ]);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
@@ -1179,6 +1180,13 @@ class Course extends MyAppModel
                 $txn->sendEmail();
                 $course['amount'] = $teacherAmount;
                 $this->sendPaymentMailToTeacher($course);
+            }
+            /* Credit reward points */
+            $record = new RewardPoint($course['order_user_id']);
+            if (!$record->purchaseRewards()) {
+                $this->error = $record->getError();
+                $db->rollbackTransaction();
+                return false;
             }
             $orderCourse = new OrderCourse($course['ordcrs_id']);
             $earnings = $course['ordcrs_amount'] - ($course['ordcrs_discount'] + $teacherAmount + $course['order_reward_value']);
