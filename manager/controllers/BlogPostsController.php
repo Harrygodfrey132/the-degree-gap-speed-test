@@ -52,7 +52,7 @@ class BlogPostsController extends AdminBaseController
         if (isset($post['post_published']) && $post['post_published'] != '') {
             $srch->addCondition('bp.post_published', '=', $post['post_published']);
         }
-        $srch->addMultipleFields(['*,ifnull(post_title,post_identifier) post_title , group_concat(ifnull(bpcategory_name ,bpcategory_identifier)) categories']);
+        $srch->addMultipleFields(['*','post_title' ,'post_identifier' , 'group_concat(ifnull(bpcategory_name ,bpcategory_identifier)) categories']);
         $srch->addGroupby('post_id');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
