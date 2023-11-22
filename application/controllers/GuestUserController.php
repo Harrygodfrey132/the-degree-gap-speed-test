@@ -367,7 +367,7 @@ class GuestUserController extends MyAppController
             }
             $client->setApplicationName(FatApp::getConfig('CONF_WEBSITE_NAME_' . MyUtility::getSiteLangId()));
             $client->setScopes([Oauth2::USERINFO_EMAIL, Oauth2::USERINFO_PROFILE]);
-            $client->setRedirectUri(MyUtility::makeFullUrl('GuestUser', 'googleLogin'));
+            $client->setRedirectUri(MyUtility::generateFullUrl('GuestUser', 'googleLogin'));
             if (!empty($code)) {
                 if (API_CALL) {
                     $accessToken = $code;
@@ -508,7 +508,7 @@ class GuestUserController extends MyAppController
                 Message::addMessage(Label::getLabel($successLabel));
                 FatApp::redirectUser($redirectUrl);
             }
-            $redirectUrl = MyUtility::makeUrl('GuestUser', 'facebookLogin');
+            $redirectUrl = MyUtility::generateFullUrl('GuestUser', 'facebookLogin');
             $protocol = FatUtility::int(FatApp::getConfig('CONF_USE_SSL')) ? 'https://' : 'http://';
             $redirectUrl = $protocol . $_SERVER['SERVER_NAME'] . urldecode($redirectUrl);
             FatApp::redirectUser($helper->getLoginUrl($redirectUrl, ['email', 'public_profile']));
@@ -765,7 +765,7 @@ class GuestUserController extends MyAppController
             Message::addErrorMessage(Label::getLabel('LBL_APPLE_LOGIN_IS_NOT_AVAILABLE', $this->siteLangId));
             FatApp::redirectUser(MyUtility::makeUrl('GuestUser', 'loginForm'));
         }
-        $redirectUri = MyUtility::generateFullUrl('GuestUser', 'appleLogin', array(), '', false);
+        $redirectUri = MyUtility::generateFullUrl('GuestUser', 'appleLogin');
         $_SESSION['appleSignIn']['state'] = bin2hex(random_bytes(5));
         return 'https://appleid.apple.com/auth/authorize?' . http_build_query([
                     'response_type' => 'code id_token',

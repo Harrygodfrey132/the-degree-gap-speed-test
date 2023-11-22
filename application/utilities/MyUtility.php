@@ -373,7 +373,7 @@ class MyUtility extends FatUtility
         $langId = empty($langId) ? self::$siteLangId : $langId;
         $srch = new SearchBase(Currency::DB_TBL, 'currency');
         $srch->joinTable(Currency::DB_TBL_LANG, 'LEFT JOIN', 'curlang.currencylang_currency_id = '
-                . 'currency.currency_id AND curlang.currencylang_lang_id = ' . $langId, 'curlang');
+            . 'currency.currency_id AND curlang.currencylang_lang_id = ' . $langId, 'curlang');
         $srch->addCondition('currency.currency_active', '=', AppConstant::YES);
         $srch->addMultipleFields(['currency_id', 'currency_code', 'currency_name']);
         $srch->doNotCalculateRecords();
@@ -568,13 +568,11 @@ class MyUtility extends FatUtility
      * @param type $url_rewriting
      * @return string
      */
-    public static function generateFullUrl($controller = '', $action = '', $queryData = [], $use_root_url = '', $url_rewriting = null)
+    public static function generateFullUrl($controller = '', $action = '', $queryData = [], $rootUrl = '', $url_rewriting = CONF_URL_REWRITING_ENABLED)
     {
-        $url = FatUtility::generateFullUrl($controller, $action, $queryData, $use_root_url, $url_rewriting);
-        if (FatApp::getConfig('CONF_USE_SSL') == AppConstant::YES && strpos($url, "http://") === 0) {
-            $url = "https://" . substr($url, strlen("http://"));
-        }
-        return $url;
+        $url = static::makeUrl($controller, $action, $queryData, $rootUrl, $url_rewriting);
+        $protocol = (FatApp::getConfig('CONF_USE_SSL')) ? 'https://' : 'http://';
+        return $protocol . $_SERVER['SERVER_NAME'] . urldecode($url);
     }
 
     /**
@@ -1074,5 +1072,4 @@ class MyUtility extends FatUtility
             return FatApp::getDb()->fetchAll($srch->getResultSet());
         }
     }
-
 }
