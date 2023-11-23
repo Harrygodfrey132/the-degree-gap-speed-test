@@ -205,31 +205,31 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                 <div class="settings-group margin-top-6">
                                     <div class="settings toggle-group">
                                         <a class="btn btn--bordered btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteLanguage['language_name']; ?></a>
-<?php if (count($siteLanguages) > 1) { ?>
+                                        <?php if (count($siteLanguages) > 0) { ?>
                                             <div class="settings__target settings__target-js" style="display: none;">
                                                 <ul>
-    <?php foreach ($siteLanguages as $language) { ?>
+                                                    <?php foreach ($siteLanguages as $language) { ?>
                                                         <li <?php echo ($siteLangId == $language['language_id']) ? 'class="is--active"' : ''; ?>>
                                                             <a <?php echo ($siteLangId != $language['language_id']) ? 'onclick="setSiteLanguage(' . $language['language_id'] . ')"' : ''; ?> href="javascript:void(0)"><?php echo $language['language_name'] ?></a>
                                                         </li>
-    <?php } ?>
+                                                    <?php } ?>
                                                 </ul>
                                             </div>
-<?php } ?>
+                                        <?php } ?>
                                     </div>
                                     <div class="settings toggle-group">
                                         <a class="btn btn--bordered btn--block btn--dropdown settings__trigger settings__trigger-js"><?php echo $siteCurrency['currency_code']; ?></a>
-<?php if (count($siteCurrencies) > 1) { ?>
+                                        <?php if (count($siteCurrencies) > 0) { ?>
                                             <div class="settings__target settings__target-js" style="display: none;">
                                                 <ul>
-    <?php foreach ($siteCurrencies as $currency) { ?>
+                                                    <?php foreach ($siteCurrencies as $currency) { ?>
                                                         <li <?php echo ($siteCurrency['currency_id'] == $currency['currency_id']) ? 'class="is--active"' : ''; ?>>
                                                             <a <?php echo ($siteCurrency['currency_id'] != $currency['currency_id']) ? 'onclick="setSiteCurrency(' . $currency['currency_id'] . ')"' : ''; ?> href="javascript:void(0);"><?php echo $currency['currency_code']; ?></a>
                                                         </li>
-    <?php } ?>
+                                                    <?php } ?>
                                                 </ul>
                                             </div>
-<?php } ?>
+                                        <?php } ?>
                                     </div>
                                 </div>
                             </div>
