@@ -101,8 +101,8 @@ if ($page == 1) {
                                                 </svg>
                                             </a>
                                             <?php
-                                            $msgTime = new DateTime($row['msg_created']);
-                                            $currentTime = new DateTime();
+                                            $msgTime = new DateTime($row['msg_created'], new DateTimeZone($userTimeZone));
+                                            $currentTime = new DateTime('now', new DateTimeZone($userTimeZone));
                                             $difference = $msgTime->diff($currentTime);
                                             $minutes = $difference->format('%i');
                                             if ($fromMe && $minutes <= $deleteDuration) {
