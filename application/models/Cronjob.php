@@ -553,14 +553,14 @@ class Cronjob
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields([
-            'grpcls_parent', 'ordcls_status', 'ordcls_order_id', 'ordcls_id', 'orders.order_user_id'
+            'grpcls_parent', 'ordcls_status', 'ordcls_order_id', 'grpcls_id', 'ordcls_id', 'orders.order_user_id'
         ]);
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
         while ($row = $db->fetch($resultSet)) {
             $class = ['grpcls_parent' => $row['grpcls_parent'], 'order_id' => $row['ordcls_order_id']];
-            $ordClass = new OrderClass($row['ordcls_id'], $row['order_user_id']);
-            if (!$ordClass->completeByCron($class)) {
+            $ordClass = new GroupClass($row['grpcls_id'], $row['order_user_id'], User::SYSTEMS);
+            if (!$ordClass->complete($class)) {
                 return $ordClass->getError();
             }
         }

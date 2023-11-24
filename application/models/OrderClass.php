@@ -175,51 +175,6 @@ class OrderClass extends MyAppModel
     }
 
     /**
-     * Complete Class By Cron
-     * 
-     * @param array $class
-     * @return bool
-     */
-    public function completeByCron(array $class): bool
-    {
-        $db = FatApp::getDb();
-        $db->startTransaction();
-        $this->assignValues([
-            'ordcls_endtime' => date('Y-m-d H:i:s'),
-            'ordcls_updated' => date('Y-m-d H:i:s'),
-            'ordcls_status' => static::COMPLETED,
-            'ordcls_ended_by' => User::SYSTEMS,
-        ]);
-        if (!$this->save()) {
-            $db->rollbackTransaction();
-            return false;
-        }
-        if ($class['grpcls_parent'] > 0) {
-            $packageClsStats = static::getPackageClsStats($class['grpcls_parent'], $this->userId);
-            if (0 >= $packageClsStats['schClassCount']) {
-                $tableRecord = new TableRecord(OrderPackage::DB_TBL);
-                $tableRecord->assignValues(['ordpkg_status' => OrderPackage::COMPLETED]);
-                if (!$tableRecord->update([
-                            'smt' => 'ordpkg_package_id = ? and ordpkg_status = ? and ordpkg_order_id = ?',
-                            'vals' => [$class['grpcls_parent'], OrderPackage::SCHEDULED, $class['order_id']]
-                        ])) {
-                    $this->error = $tableRecord->getError();
-                    $db->rollbackTransaction();
-                    return false;
-                }
-            }
-        }
-        $sessionLog = new SessionLog($this->getMainTableRecordId(), AppConstant::GCLASS);
-        if (!$sessionLog->addCompletedClassLog(0, User::SYSTEMS)) {
-            $db->rollbackTransaction();
-            $this->error = $sessionLog->getError();
-            return false;
-        }
-        $db->commitTransaction();
-        return true;
-    }
-
-    /**
      * Cancel Class
      * 
      * @param string $comment
