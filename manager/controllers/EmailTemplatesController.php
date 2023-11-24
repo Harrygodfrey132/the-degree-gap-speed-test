@@ -186,7 +186,7 @@ class EmailTemplatesController extends AdminBaseController
         $frm->addRequiredField(Label::getLabel('LBL_Subject'), 'etpl_subject');
         $fld = $frm->addHtmlEditor(Label::getLabel('LBL_Body'), 'etpl_body');
         $fld->requirements()->setRequired(true);
-        $frm->addHtml(Label::getLabel('LBL_Replacement_Caption'), 'replacement_caption', '<h3>' . Label::getLabel('LBL_Replacement_Vars') . '</h3>');
+        $frm->addHtml(Label::getLabel('LBL_Replacement_Caption'), 'replacement_caption', '<span class="font-bold">' . Label::getLabel('LBL_Replacement_Vars') . '</span>');
         $frm->addHtml(Label::getLabel('LBL_Replacement_Vars'), 'etpl_vars', '');
         Translator::addTranslatorActions($frm, $langId, $etplCode, EmailTemplates::DB_TBL);
         $fld_button = $frm->addButton('', 'btn_preview', Label::getLabel('LBL_Save_&_Preview'));

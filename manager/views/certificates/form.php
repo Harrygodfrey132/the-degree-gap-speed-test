@@ -141,7 +141,7 @@ $fld->setFieldTagAttribute('onclick', 'resetToDefault()');
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <h3><?php echo $frm->getFieldHtml('replacement_caption'); ?></h3>
+                        <span class="font-bold"><?php echo $frm->getFieldHtml('replacement_caption'); ?></span>
                     </div>
                 </div>
                 <div class="row">
