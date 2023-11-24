@@ -1,7 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 if ($page == 1) {
-    $frm->setFormTagAttribute('onSubmit', 'sendThreadMessage(this); return false;');
     $frm->setFormTagAttribute('class', 'form');
     $frm->developerTags['colClassPrefix'] = 'col-md-';
     $frm->developerTags['fld_default_col'] = 12;
@@ -12,6 +11,8 @@ if ($page == 1) {
     $file = $frm->getField('upload');
     $file->setFieldTagAttribute('id', 'upload');
     $file->setFieldTagAttribute('onchange', 'selectFile(this);');
+    $fld = $frm->getField('btn_submit');
+    $fld->setFieldTagAttribute('onclick', 'sendThreadMessage(document.frmMessage); return false;');
 }
 $threadId = $frm->getField('thread_id')->value;
 $nextPage = $page + 1;

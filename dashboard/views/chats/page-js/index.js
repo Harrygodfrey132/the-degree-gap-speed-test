@@ -107,7 +107,9 @@ function sendThreadMessage(frm) {
     }, {fOutMode: 'json'});
     return false;
 }
-
+$(document).on('submit', 'form[name="frmMessage"]', function(){
+    return false;
+});
 function selectFile(obj) {
     if (!obj.files[0]) {
         return false;
@@ -121,7 +123,8 @@ function selectFile(obj) {
 }
 
 function removeSelectedFile() {
-    $('#upload').val('');
+    $('input[name="upload"]').val('');
+    $('#message').attr('data-fatreq', '{"required":true,"lengthrange":[0,1000]}');
     $('#selectedFilesList').html('');
 }
 
