@@ -523,7 +523,7 @@ class Cronjob
             'orders.order_user_id', 'ordles_teacher_id', 'ordles_id', 'ordles_status'
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::SCHEDULED);
-        $srch->addCondition('ordles.ordles_lesson_starttime', '<', $convertedTime);
+        $srch->addCondition('ordles.ordles_lesson_endtime', '<', $convertedTime);
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
@@ -547,7 +547,7 @@ class Cronjob
         $srch = new SearchBase(OrderClass::DB_TBL, 'ordcls');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
-        $srch->addCondition('ordcls.ordcls_starttime', '<', $convertedTime);
+        $srch->addCondition('grpcls.grpcls_end_datetime', '<', $convertedTime);
         $srch->addDirectCondition('ordcls.ordcls_endtime IS NULL');
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::SCHEDULED);
         $srch->setPageSize(10);
