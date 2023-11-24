@@ -50,7 +50,7 @@ foreach ($arr_listing as $sn => $row) {
                 }
                 $disabledClass = "";
                 if ($canEdit == false || $row['currency_is_default'] == AppConstant::YES) {
-                    $disabledClass = "disabled-switch";
+                    $disabledClass = "disabled-switch opacity-5";
                     $statucAct = "";
                 }
                 $str = '<label id="' . $row['currency_id'] . '" class="statustab ' . $active . ' ' . $disabledClass . '" onclick="' . $statucAct . '">
