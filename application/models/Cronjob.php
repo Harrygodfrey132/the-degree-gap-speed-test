@@ -524,6 +524,7 @@ class Cronjob
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::SCHEDULED);
         $srch->addCondition('ordles.ordles_lesson_endtime', '<', $convertedTime);
+        $srch->addCondition('ordles.ordles_teacher_starttime', 'IS NOT', 'mysql_func_NULL', 'AND', true);
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
@@ -548,6 +549,7 @@ class Cronjob
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
         $srch->addCondition('grpcls.grpcls_end_datetime', '<', $convertedTime);
+        $srch->addCondition('grpcls.grpcls_teacher_starttime', 'IS NOT', 'mysql_func_NULL', 'AND', true);
         $srch->addDirectCondition('ordcls.ordcls_endtime IS NULL');
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::SCHEDULED);
         $srch->setPageSize(10);
