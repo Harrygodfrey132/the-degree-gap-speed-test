@@ -21,9 +21,9 @@ $messageFld = $contactFrm->getField('message');
         <?php echo FatUtility::decodeHtmlEntities($contactBanner); ?>
         <div class="section contact-form">
             <div class="container container--narrow">
-                <div class="row">
+                <div class="row justify-content-around">
                     <?php echo FatUtility::decodeHtmlEntities($contactLeftSection); ?>
-                    <div class="col-md-7 col-lg-6 offset-lg-2">
+                    <div class="col-md-7 col-lg-6 ">
                         <div class="contact-form">
                             <?php echo $contactFrm->getFormTag() ?>
                             <div class="row">
