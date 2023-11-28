@@ -18,7 +18,13 @@
                     if (MyUtility::isDemoUrl()) {
                         echo CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT'), ['{YEAR}' => '&copy; ' . date("Y"), '{PRODUCT}' => '<a target="_blank"  href="https://yo-coach.com">Yo!Coach</a>', '{OWNER}' => '<a target="_blank"  class="underline color-primary" href="https://www.fatbit.com/">FATbit Technologies</a>']);
                     } else {
-                        echo Label::getLabel('LBL_COPYRIGHT') . ' &copy; ' . date("Y ") . FatApp::getConfig("CONF_WEBSITE_NAME_" . $siteLangId, FatUtility::VAR_STRING);
+                        ?>
+                        <p>
+                            Copyright &copy; <?php echo date("Y"); ?>
+                            <span class="bold-600"><?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, ''); ?></span>.
+                            Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit</a>.
+                        </p>
+                        <?php
                     }
                     ?>
                 </p>
