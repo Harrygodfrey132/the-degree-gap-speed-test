@@ -121,8 +121,9 @@ class UserAddresses extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL, 'usradd');
         $srch->addCondition('usradd_user_id', '=', $this->userId);
-        $srch->addCondition('usradd_default', '=', 1);
-        return $srch->recordCount() > 0 ? 1 : 0;
+        $srch->addCondition('usradd_default', '=', AppConstant::YES);
+        $srch->getResultSet();
+        return $srch->recordCount() > 0 ? AppConstant::YES : AppConstant::NO;
     }
 
     public static function getDefault($userId, $langId)
