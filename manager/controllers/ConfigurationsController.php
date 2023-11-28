@@ -563,6 +563,8 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addTextBox(Label::getLabel("LBL_Secret_Key"), 'CONF_RECAPTCHA_SECRETKEY');
                 $frm->addHtml('', '', '<h3>' . Label::getLabel("LBL_Google_Client_Json") . '</h3>');
                 $fld2 = $frm->addTextarea(Label::getLabel('LBL_Google_Client_Json'), 'CONF_GOOGLE_CLIENT_JSON');
+                $frm->addHtml('', '', '<h3>' . Label::getLabel("LBL_Google_Api_Key") . '</h3>');
+                $fld2 = $frm->addTextBox(Label::getLabel('LBL_Google_Api_Key'), 'CONF_GOOGLE_API_KEY');
                 $frm->addHtml('', '', '<h3>' . Label::getLabel("LBL_FIREBASE_SERVER_KEY") . '</h3>');
                 $fld = $frm->addTextBox(Label::getLabel('LBL_FIREBASE_SERVER_KEY'), 'CONF_FIREBASE_SERVER_KEY');
                 if (Course::isEnabled()) {
