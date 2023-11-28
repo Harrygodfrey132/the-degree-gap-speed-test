@@ -10,11 +10,13 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
     <table class="table table-coloum">
         <tbody>
             <tr>
+                <th><?php echo Label::getLabel('LBL_Sr_No.'); ?></th>
                 <th><?php echo Label::getLabel('LBL_Addresses'); ?></th>
             </tr>
-
+            <?php $srn = 1; ?>
             <?php foreach ($addresses as $key => $value) { ?>
                 <tr>
+                    <td><?php echo $srn++; ?></td>
                     <td>
                         <?php echo $value['usradd_address']; ?>,
                         <?php echo $value['usradd_phone']; ?>,

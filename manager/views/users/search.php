@@ -90,7 +90,7 @@ foreach ($arrListing as $sn => $row) {
                 }
                 $action->addOtherBtn(Label::getLabel('LBL_LOGIN_INTO_PROFILE'),  'userLogin(' . $row['user_id'] . ')', 'login');
                 $action->addOtherBtn(Label::getLabel('LBL_TRANSACTIONS'), 'transactions(' . $row['user_id'] . ')', 'sync-currency');
-                $action->addOtherBtn(Label::getLabel('LBL_ADDRESSES'), 'addresses(' . $row['user_id'] . ')', 'sync-currency');
+                $action->addOtherBtn(Label::getLabel('LBL_ADDRESSES'), 'addresses(' . $row['user_id'] . ')', 'pin');
                 if ($canEdit) {
                     $action->addOtherBtn(Label::getLabel('LBL_CHANGE_PASSWORD'), 'changePassword(' . $row['user_id'] . ')', 'password');
                 }
