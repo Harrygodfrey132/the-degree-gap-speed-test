@@ -483,4 +483,12 @@ $(document).ready(function () {
             $(document).trigger('close.facebox');
         });
     };
+    removeAddress = function (id) {
+        if (!confirm(langLbl.confirmRemove)) {
+            return false;
+        }
+        fcom.updateWithAjax(fcom.makeUrl('Addresses', 'remove'), { address_id: id }, function (response) {
+            addresses();
+        });
+    };
 })();

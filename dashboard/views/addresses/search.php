@@ -93,10 +93,21 @@
                                                 </svg>
                                                 <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_EDIT'); ?></div>
                                             </a>
+                                            <a href="javascript:void(0);" onclick="removeAddress('<?php echo $address['usradd_id']; ?>');" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                                <svg class="icon icon--issue icon--small">
+                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#trash'; ?>"></use>
+                                                </svg>
+                                                <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_DELETE'); ?></div>
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
                             </td>
+                        </tr>
+                    <?php } ?>
+                    <?php if (count($records) < 1) { ?>
+                        <tr>
+                            <td colspan="7"><?php echo Label::getLabel('LBL_NO_RECORD_FOUND') ?></td>
                         </tr>
                     <?php } ?>
                 </table>

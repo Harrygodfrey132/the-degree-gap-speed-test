@@ -73,6 +73,29 @@ class AddressesController extends DashboardController
         FatUtility::dieJsonSuccess($data);
     }
 
+    public function remove()
+    {
+        $addressId = FatApp::getPostedData('address_id', FatUtility::VAR_INT, 0);
+        if ($addressId < 1) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        /* validate address */
+        $address = new UserAddresses($this->siteUserId);
+        $address = $address->getAll($this->siteLangId, [$addressId]);
+        $address = current($address);
+        if (empty($address)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+        }
+        /* check default address */
+        if ($address['usradd_default'] == AppConstant::YES) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_CANNOT_DELETE_DEFAULT_ADDRESS'));
+        }
+        $db = FatApp::getDb();
+        if (!$db->deleteRecords(UserAddresses::DB_TBL, ['smt' => 'usradd_id = ?', 'vals' => [$addressId]])) {
+            FatUtility::dieJsonError($db->getError());
+        }
+        FatUtility::dieJsonSuccess(Label::getLabel('LBL_ADDRESS_REMOVED_SUCCESSFULLY'));
+    }
 
     /**
      * Get Address Form
