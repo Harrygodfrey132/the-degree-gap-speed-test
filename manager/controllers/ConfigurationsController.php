@@ -636,8 +636,6 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_AUTO_COMPLETE_LESSON_AFTER_X_HOURS"), "CONF_AUTOCOMPLETE_LESSON_SESSION");
                 $fld->requirements()->setRange(0, 10);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_AUTO_COMPLETE_LESSON_AFTER_X_HOURS") . "</small>";
-                $frm->addHtml('', 'offline_lesson', '<h3>' . Label::getLabel("LBL_ENABLE_OFFLINE_LESSON") . '</h3>');
-                $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_LESSON"), 'CONF_ENABLE_OFFLINE_LESSON', 1, [], false, 0);
                 break;
             case Configurations::FORM_DASHBOARD_CLASSES:
                 $frm->addHtml('', 'dashboard_classes', '<h3>' . Label::getLabel('LBL_DASHBOARD_CLASSES') . '</h3>');
@@ -670,7 +668,6 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_AUTO_COMPLETE_CLASSES_AFTER_X_HOURS"), "CONF_AUTOCOMPLETE_CLASSES_SESSION");
                 $fld->requirements()->setRange(0, 10);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_AUTO_COMPLETE_CLASSES_AFTER_X_HOURS") . "</small>";
-                $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_CLASS"), 'CONF_ENABLE_OFFLINE_CLASS', 1, [], false, 0);
                 break;
             case Configurations::FORM_DASHBOARD_COURSES:
                 if (!Course::isEnabled()) {
@@ -741,6 +738,11 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addIntegerField(Label::getLabel("CONF_REFEREE_PURCHASE_REWARDS"), 'CONF_REFERENT_PURCHASE_REWARDS');
                 $fld->requirements()->setRange(0, 1000);
                 $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_REWARDS_TO_REFERREE_ON_FIRST_PURCHASE') . '</small>';
+                break;
+            case Configurations::FORM_OFFLINE_SESSIONS_SETTINGS:
+                $frm->addHtml('', 'offline_lesson', '<h3>' . Label::getLabel("LBL_ENABLE_OFFLINE_LESSON") . '</h3>');
+                $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_LESSON"), 'CONF_ENABLE_OFFLINE_LESSON', 1, [], false, 0);
+                $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_CLASS"), 'CONF_ENABLE_OFFLINE_CLASS', 1, [], false, 0);
                 break;
         }
         $frm->addHiddenField('', 'form_type', $type);
