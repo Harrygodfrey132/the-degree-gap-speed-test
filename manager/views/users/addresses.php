@@ -15,7 +15,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
             </tr>
             <?php $srn = 1; ?>
             <?php foreach ($addresses as $key => $value) { ?>
-                <tr>
+                <tr class="<?php echo ($value['usradd_default'] == AppConstant::YES) ? 'table-secondary' : ''; ?>">
                     <td><?php echo $srn++; ?></td>
                     <td>
                         <?php echo $value['usradd_address']; ?>,
@@ -28,7 +28,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
             <?php } ?>
             <?php if (count($addresses) == 0) { ?>
                 <tr>
-                    <td>
+                    <td colspan="2">
                         <?php echo Label::getLabel('LBL_NO_RECORDS_FOUND'); ?>
                     </td>
                 </tr>
