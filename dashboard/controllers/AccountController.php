@@ -304,6 +304,13 @@ class AccountController extends DashboardController
         if (!$post = $frm->getFormDataFromArray($post)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+        if ($post['user_offline_sessions'] == AppConstant::YES) {
+            $address = (new UserAddresses($this->siteUserId))->validateDefault();
+            if ($address < 1) {
+                MyUtility::dieJsonError(Label::getLabel('LBL_TO_ENABLE_OFFLINE_SESSIONS,_PLEASE_ADD_ADDRESSES_FIRST'));
+            }
+        }
+
         $db = FatApp::getDb();
         $db->startTransaction();
         unset($post['user_id']);

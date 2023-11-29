@@ -118,7 +118,7 @@
                     <?php } ?>
                     <?php if (count($records) < 1) { ?>
                         <tr>
-                            <td colspan="7"><?php echo Label::getLabel('LBL_NO_RECORD_FOUND') ?></td>
+                            <td colspan="8"><?php echo Label::getLabel('LBL_NO_RECORD_FOUND') ?></td>
                         </tr>
                     <?php } ?>
                 </table>
