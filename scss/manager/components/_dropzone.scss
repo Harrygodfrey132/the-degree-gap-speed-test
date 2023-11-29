@@ -11,6 +11,7 @@ $dropzone-height: 160px;
     align-items: center;
     flex-direction: column;
     min-height: $dropzone-height;
+    cursor: default;
     &[data-ratio="4:1"] {
         &:after {
             padding-bottom: 25%;
@@ -161,7 +162,7 @@ $dropzone-height: 160px;
         }
     }
     &:hover {
-        cursor: pointer;
+       // cursor: pointer;
         border-color: $brand-color;
         .file-upload {
             transition: all 0.4s;
@@ -188,7 +189,8 @@ $dropzone-height: 160px;
         margin-bottom: calc(1rem + 2vw);
         .dropzone-msg {
             i {
-                font-size: 32px;
+                font-size: 32px; 
+                
             }
         }
         .upload__title {
