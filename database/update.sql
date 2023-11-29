@@ -449,3 +449,5 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_REWARDS_TO_REFERREE_ON_FIRST_PURCHASE', "Number of reward points to be received by the referree on first purchase after signup through referral link");
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_ENABLE/DISABLE_REFERRAL_MODULE', "Enable/disable refer and earn module.");
 
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.2.20231129' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
