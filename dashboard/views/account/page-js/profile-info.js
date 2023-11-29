@@ -176,6 +176,8 @@ $(document).ready(function () {
             }
             if (gotoProfileImageForm) {
                 $('.profile-imag-li').click();
+            } else {
+                $('.profile-Info-js').click();
             }
             return true;
         });

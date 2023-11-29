@@ -122,6 +122,9 @@ class UserAddresses extends MyAppModel
         $srch = new SearchBase(static::DB_TBL, 'usradd');
         $srch->addCondition('usradd_user_id', '=', $this->userId);
         $srch->addCondition('usradd_default', '=', AppConstant::YES);
+        if ($this->getMainTableRecordId() > 0) {
+            $srch->addCondition('usradd_id', '!=', $this->getMainTableRecordId());
+        }
         $srch->getResultSet();
         return $srch->recordCount() > 0 ? AppConstant::YES : AppConstant::NO;
     }
