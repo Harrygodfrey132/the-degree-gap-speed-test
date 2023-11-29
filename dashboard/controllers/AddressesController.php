@@ -61,6 +61,9 @@ class AddressesController extends DashboardController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+        if (empty($post['usradd_latitude']) || empty($post['usradd_longitude'])) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_PLEASE_SELECT_LOCATION'));
+        }
         $usrAdrsId = FatUtility::int($post['usradd_id']);
         $usrAdd = new UserAddresses($this->siteUserId, $usrAdrsId);
         $post['usradd_country_id'] = $this->siteUser['user_country_id'];
@@ -120,10 +123,8 @@ class AddressesController extends DashboardController
         $frm->addRequiredField(Label::getLabel('LBL_Zipcode'), 'usradd_zipcode');
         $fld = $frm->addSelectBox(Label::getLabel('LBL_Type'), 'usradd_type', UserAddresses::getAddressTypes(), 0, [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired(true);
-        $fld = $frm->addHiddenField('', 'usradd_latitude', 40.7259931);
-        $fld->requirements()->setRequired(true);
-        $fld = $frm->addHiddenField('', 'usradd_longitude', -74.0019471);
-        $fld->requirements()->setRequired(true);
+        $fld = $frm->addHiddenField(Label::getLabel('LBL_LATITUDE'), 'usradd_latitude');
+        $fld = $frm->addHiddenField(Label::getLabel('LBL_LONGITUDE'), 'usradd_longitude');
         $frm->addCheckBox(Label::getLabel('LBL_Default'), 'usradd_default', AppConstant::YES, [], true, AppConstant::NO);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE'));
         $frm->addButton('', 'btn_next', Label::getLabel('LBL_NEXT'));
