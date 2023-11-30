@@ -86,7 +86,7 @@ class Order extends MyAppModel
                 'ordles_lesson_starttime' => null,
                 'ordles_lesson_endtime' => null,
                 'ordles_duration' => $lesson['ordles_duration'],
-                'ordles_offline' => $lesson['ordles_offline']??0,
+                'ordles_offline' => $lesson['ordles_offline'] ?? 0,
                 'ordles_address_id' => $lesson['ordles_address_id']??Null,
                 'ordles_status' => Lesson::UNSCHEDULED,
             ];
@@ -130,7 +130,8 @@ class Order extends MyAppModel
             'ordles_tlang_id' => $subscription['ordles_tlang_id'],
             'ordles_commission' => $comm['comm_lessons'],
             'ordles_duration' => $subscription['ordles_duration'],
-            'ordles_status' => Lesson::UNSCHEDULED
+            'ordles_status' => Lesson::UNSCHEDULED,
+            'ordles_offline' => $subscription['ordles_offline'] ?? 0,
         ];
         foreach ($subscription['lessons'] as $key => $value) {
             $value = array_merge($value, $lessonData);
@@ -226,6 +227,7 @@ class Order extends MyAppModel
             $comm = Commission::getCommission($package['grpcls_teacher_id']);
             $record = [
                 'classes' => $classes,
+                'ordpkg_offline' => $package['grpcls_offline'],
                 'ordpkg_amount' => $amount,
                 'ordpkg_package_id' => $packageId,
                 'ordpkg_commission' => $comm['comm_classes'],
@@ -621,6 +623,7 @@ class Order extends MyAppModel
             'ordsub_teacher_id' => $this->subscrp['ordsub_teacher_id'],
             'ordsub_startdate' => $this->subscrp['ordsub_startdate'],
             'ordsub_enddate' => $this->subscrp['ordsub_enddate'],
+            'ordsub_offline' => $this->subscrp['ordles_offline'],
             'ordsub_recurring' => AppConstant::YES,
             'ordsub_status' => Subscription::ACTIVE,
             'ordsub_created' => date('Y-m-d H:i:s'),
@@ -1407,5 +1410,5 @@ class Order extends MyAppModel
     {
         $this->rewardPoint = $point;
         $this->rewardValue = $value;
-    }
+    }   
 }

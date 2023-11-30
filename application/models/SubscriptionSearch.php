@@ -212,6 +212,7 @@ class SubscriptionSearch extends YocoachSearch
             'ordsub.ordsub_created' => 'ordsub_created',
             'ordsub.ordsub_updated' => 'ordsub_updated',
             'ordsub.ordsub_status' => 'ordsub_status',
+            'ordsub_offline' => 'ordsub_offline',
             'teacher.user_first_name' => 'teacher_first_name',
             'teacher.user_last_name' => 'teacher_last_name',
             'learner.user_first_name' => 'learner_first_name',

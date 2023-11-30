@@ -66,9 +66,7 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                             <?php }
                             if (isset($lesson['address']) && !empty($lesson['address'])) {
                                 $address = $lesson['address']; ?>
-                                <a href="#">
-                                    <span title="<?php echo $address['usradd_phone'] . ', ' . $address['usradd_address'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', Zipcode- ' . $address['usradd_zipcode'] ?>" class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
-                                </a>
+                                <span title="<?php echo $address['usradd_phone'] . ', ' . $address['usradd_address'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', Zipcode- ' . $address['usradd_zipcode'] ?>" class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>
                         </div>
                         <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) { ?>

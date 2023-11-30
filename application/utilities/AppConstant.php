@@ -477,4 +477,19 @@ class AppConstant
         return static::returArrValue($arr, $key);
     }
 
+    /**
+     * Get Service Type
+     *
+     * @param string $key
+     * @return string|array
+     */
+    public static function getServiceType(string $key = null)
+    {
+        $arr = [
+            static::YES => Label::getLabel('LBL_OFFLINE'),
+            static::NO => Label::getLabel('LBL_ONLINE'),
+        ];
+        return static::returArrValue($arr, $key);
+    }
+
 }

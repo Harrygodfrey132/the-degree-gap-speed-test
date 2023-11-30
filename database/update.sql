@@ -449,3 +449,5 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_REWARDS_TO_REFERREE_ON_FIRST_PURCHASE', "Number of reward points to be received by the referree on first purchase after signup through referral link");
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_ENABLE/DISABLE_REFERRAL_MODULE', "Enable/disable refer and earn module.");
 
+ALTER TABLE `tbl_order_subscriptions` ADD `ordsub_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordsub_id`; 
+ALTER TABLE `tbl_order_packages` ADD `ordpkg_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordpkg_id`; 

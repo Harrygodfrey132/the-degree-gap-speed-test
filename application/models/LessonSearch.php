@@ -592,7 +592,7 @@ class LessonSearch extends YocoachSearch
     private function addAddress($row)
     {
         $address = new UserAddresses($row['ordles_teacher_id']);
-        return $address->getAll($this->langId , [$row['ordles_address_id']])[0];
+        return $address->getAll($this->langId , [$row['ordles_address_id']])[0] ?? [];
     }
 
 }

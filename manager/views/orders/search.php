@@ -5,13 +5,9 @@ $arr_flds = [
     'order_id' => Label::getLabel('LBL_ORDER_ID'),
     'learner_full_name' => Label::getLabel('LBL_USER_NAME'),
     'order_type' => Label::getLabel('LBL_ORDER_TYPE'),
-    'order_item_count' => Label::getLabel('LBL_ITEMS'),
-    'order_total_amount' => Label::getLabel('LBL_TOTAL'),
-    'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
-    'order_reward_value' => Label::getLabel('LBL_REWARDS'),
+    'service_type' => Label::getLabel('LBL_SERVICE_TYPE'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-    'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
     'order_status' => Label::getLabel('LBL_STATUS'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
     'action' => Label::getLabel('LBL_ACTION'),
@@ -21,7 +17,6 @@ $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
 }
-$paymentMethod = OrderPayment::getMethods();
 foreach ($orders as $row) {
     $tr = $tbl->appendElement('tr');
     foreach ($arr_flds as $key => $val) {
@@ -41,9 +36,6 @@ foreach ($orders as $row) {
             case 'order_type':
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
                 break;
-            case 'order_discount_value':
-            case 'order_reward_value':
-            case 'order_total_amount':
             case 'order_net_amount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
@@ -52,9 +44,6 @@ foreach ($orders as $row) {
                 break;
             case 'order_status':
                 $td->appendElement('plaintext', [], Order::getStatusArr($row[$key]), true);
-                break;
-            case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], FatDate::format($row[$key], true), true);

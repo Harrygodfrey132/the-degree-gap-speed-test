@@ -680,6 +680,8 @@ class Cart extends FatModel
             $endtime->requirements()->setRegularExpressionToValidate(AppConstant::DATE_TIME_REGEX);
             $endtime->requirements()->setRange($dateRange['ordsub_startdate'], $dateRange['ordsub_enddate']);
         }
+        $frm->addHiddenField('', 'ordles_offline');
+        $frm->addHiddenField('', 'ordles_address_id');
         return $frm;
     }
 

@@ -7,12 +7,9 @@ $arr_flds = [
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'ordles_tlang_name' => Label::getLabel('LBL_LANGUAGE'),
-    'ordles_amount' => Label::getLabel('LBL_TOTAL'),
-    'ordles_discount' => Label::getLabel('LBL_DISCOUNT'),
-    'ordles_reward_discount' => Label::getLabel('LBL_REWARDS'),
+    'service_type' => Label::getLabel('LBL_SERVICE_TYPE'),
     'ordles_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-    'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
     'ordles_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
@@ -43,6 +40,9 @@ foreach ($orders as $row) {
                 break;
             case 'order_type':
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
+                break;
+            case 'service_type':
+                $td->appendElement('plaintext', [], AppConstant::getServiceType($row['ordles_offline']), true);
                 break;
             case 'ordles_amount':
             case 'ordles_discount':
