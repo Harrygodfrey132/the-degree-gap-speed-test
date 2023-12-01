@@ -71,6 +71,11 @@
         </div>
         <div class="card-class__body">
             <span class="card-class__subtitle"><?php echo $class['grpcls_tlang_name'] ?></span>
+            <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                <a href="javascript:void(0);" class="tags__item badge badge--curve color-primary -float-right ">
+                    <?php echo Label::getLabel('LBL_OFFLINE'); ?>
+                </a>
+            <?php } ?>
             <div class="card-class__title">
                 <a href="<?php echo MyUtility::makeUrl('GroupClasses', 'view', [$class['grpcls_slug']]); ?>"><?php echo $class['grpcls_title']; ?></a>
             </div>

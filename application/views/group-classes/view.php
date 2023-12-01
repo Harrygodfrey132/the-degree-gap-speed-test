@@ -59,6 +59,14 @@ $teacherName = $class['user_full_name'];
                                         </span>
                                         <span class="view-list__item-label"><?php echo Label::getLabel('LBL_SUBJECT'); ?> : <?php echo $class['grpcls_tlang_name']; ?></span>
                                     </li>
+                                    <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                                        <li class="view-list__item">
+                                            <span class="view-list__item-media margin-right-2">
+                                                <svg class="icon icon--language" height="24" id="icon" viewBox="0 0 32 32" width="24" xmlns="http://www.w3.org/2000/svg"><defs><style>.cls-1 {fill: none;}</style></defs><path d="M24.8008,12.1362a8.8694,8.8694,0,0,0-.9795-2.5434L30,3.4142,28.5872,2,2,28.5872,3.4142,30l5-5H23.5a6.4974,6.4974,0,0,0,1.3008-12.8638ZM23.5,23H10.4141L22.3418,11.0723a6.9049,6.9049,0,0,1,.6006,2.0708l.0986.812.8154.0639A4.4975,4.4975,0,0,1,23.5,23Z"/><path d="M4.2964,23.4487l1.4313-1.4311A4.4774,4.4774,0,0,1,8.144,14.019l.8155-.0639.0991-.812a6.9867,6.9867,0,0,1,10.63-5.0865l1.4431-1.4428A8.9859,8.9859,0,0,0,7.2,12.1362,6.4891,6.4891,0,0,0,4.2964,23.4487Z"/><rect class="cls-1" data-name="&lt;Transparent Rectangle&gt;" height="24" id="_Transparent_Rectangle_" width="24"/></svg>
+                                            </span>
+                                            <span class="view-list__item-label"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
+                                        </li>
+                                    <?php } ?>
                                     <li class="view-list__item">
                                         <span class="view-list__item-media margin-right-2">
                                             <svg class="icon icon--calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -121,6 +129,21 @@ $teacherName = $class['user_full_name'];
                                                 </svg>
                                             </span>
                                             <span class="view-list__item-label"><?php echo str_replace('{seats}', $seatleft, Label::getLabel('LBL_HURRY_ONLY_{seats}_SEATS_LEFT')); ?></span>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                                        <li class="view-list__item">
+                                            <span class="view-list__item-media margin-right-2">
+                                                <svg class="icon icon--language" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                                                <path d="M5.388,5.562a6.4,6.4,0,0,0,7.054,10.355,2.765,2.765,0,0,0-.192-1.378,9.843,9.843,0,0,0-1.8-2.275c-.27-.284-.253-.5-.156-1.15l.01-.073c.066-.443.176-.706,1.668-.942a1.024,1.024,0,0,1,1.234.6l.093.138a1.465,1.465,0,0,0,.75.6c.132.06.3.136.516.26.522.3.522.635.522,1.373v.084a4.2,4.2,0,0,1-.078.827,6.4,6.4,0,0,0-2.484-9.873A6.3,6.3,0,0,0,11.26,5.128c-.108.148-.262.906-.76.968a2.934,2.934,0,0,1-.49-.007c-.5-.032-1.178-.076-1.4.515A2.343,2.343,0,0,0,8.9,8.524a.467.467,0,0,1,.037.415.811.811,0,0,1-.234.4,2.307,2.307,0,0,1-.335-.344A2.194,2.194,0,0,0,7.4,8.226c-.147-.041-.309-.074-.466-.108-.439-.092-.936-.2-1.052-.443A1.731,1.731,0,0,1,5.8,6.982a2.547,2.547,0,0,0-.163-1.076,1.021,1.021,0,0,0-.245-.344ZM10,18a8,8,0,1,1,8-8A8,8,0,0,1,10,18Z" transform="translate(2 2)" />
+                                                </svg>
+                                            </span>
+                                            <span class="view-list__item-label">
+                                            <?php
+                                            $address = $class['grpcls_address'];
+                                            echo Label::getLabel('LBL_ADDRESS'); ?> : <?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+                                            ?>
+                                            </span>
                                         </li>
                                     <?php } ?>
                                 </ul>
