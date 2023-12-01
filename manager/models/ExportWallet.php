@@ -16,7 +16,6 @@ class ExportWallet extends Export
             'user_full_name' => Label::getLabel('LBL_user_name'),
             'order_total_amount' => Label::getLabel('LBL_Total'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-            'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
             'order_addedon' => Label::getLabel('LBL_DATETIME'),
         ];
         return [
@@ -28,7 +27,6 @@ class ExportWallet extends Export
     public function writeData($fh, $rs): int
     {
         $count = 0;
-        $payins = PaymentMethod::getPayins();
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
@@ -36,7 +34,6 @@ class ExportWallet extends Export
                 'user_full_name' => $row['user_full_name'],
                 'order_total_amount' => MyUtility::formatMoney($row['order_total_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
-                'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',
                 'order_addedon' => MyDate::formatDate($row['order_addedon']),
             ]);
             $count++;

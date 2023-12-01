@@ -50,7 +50,7 @@ class PackagesController extends AdminBaseController
         $srch->addMultipleFields([
             'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
             'order_id', 'order_net_amount', 'ordpkg_id', 'ordpkg_amount', 'ordpkg_discount',
-            'ordpkg_reward_discount', 'order_payment_status', 'order_pmethod_id', 'order_addedon'
+            'ordpkg_reward_discount', 'order_payment_status', 'ordpkg_offline', 'order_addedon'
         ]);
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
