@@ -120,6 +120,17 @@ class HomeController extends MyAppController
     }
 
     /**
+     * Home languages autocomplete
+     *
+     * @return json
+     */
+    public function langAutoComplete()
+    {
+        $teachLangs = TeachLanguage::getTeachLanguages($this->siteLangId);
+        FatUtility::dieJsonSuccess(['data' => $teachLangs]);
+    }
+
+    /**
      * Auto Complete JSON
      */
     public function autoComplete()
