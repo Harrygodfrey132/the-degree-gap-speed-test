@@ -110,6 +110,7 @@ class PackagesController extends AdminBaseController
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_KEYWORD')]);
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'ordcls_tlang', '', ['id' => 'ordcls_tlang', 'autocomplete' => 'off']);
+        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'ordpkg_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'ordcls_tlang_id', '', ['id' => 'ordcls_tlang_id', 'autocomplete' => 'off']);
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'ordpkg_status', OrderPackage::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));

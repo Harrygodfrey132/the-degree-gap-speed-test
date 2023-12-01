@@ -91,6 +91,9 @@ class SubscriptionSearch extends YocoachSearch
                 $this->addCondition('ordsub.ordsub_status', '=', $post['ordsub_status']);
             }
         }
+        if (isset($post['ordsub_offline']) && $post['ordsub_offline'] !== '') {
+            $this->addCondition('ordsub_offline', '=', $post['ordsub_offline']);
+        }
         if (isset($post['order_payment_status']) && $post['order_payment_status'] !== '') {
             $this->addCondition('orders.order_payment_status', '=', $post['order_payment_status']);
         }

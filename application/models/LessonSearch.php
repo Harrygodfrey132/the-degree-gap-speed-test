@@ -99,8 +99,10 @@ class LessonSearch extends YocoachSearch
             $this->addCondition('ordles.ordles_teacher_id', '=', $post['ordles_teacher_id']);
         }
         if (isset($post['order_payment_status']) && $post['order_payment_status'] !== '') {
-
             $this->addCondition('orders.order_payment_status', '=', $post['order_payment_status']);
+        }
+        if (isset($post['ordles_offline']) && $post['ordles_offline'] !== '') {
+            $this->addCondition('ordles_offline', '=', $post['ordles_offline']);
         }
         if (!empty($post['order_addedon_from'])) {
             $fromDate = MyDate::formatToSystemTimezone($post['order_addedon_from'] . ' 00:00:00');

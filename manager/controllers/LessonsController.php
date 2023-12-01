@@ -101,6 +101,7 @@ class LessonsController extends AdminBaseController
         $frm->addTextBox(Label::getLabel('LBL_LANGUAGE'), 'ordles_tlang', '', ['id' => 'ordles_tlang', 'autocomplete' => 'off']);
         $frm->addHiddenField('', 'ordles_tlang_id', '', ['id' => 'ordles_tlang_id', 'autocomplete' => 'off']);
         $frm->addSelectBox(Label::getLabel('LBL_LESSON_TYPE'), 'ordles_type', Lesson::getTypes(), '', [], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'ordles_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'ordles_status', Lesson::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'order_addedon_from', '', ['readonly' => 'readonly']);

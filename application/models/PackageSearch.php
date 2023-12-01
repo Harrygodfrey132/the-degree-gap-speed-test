@@ -104,6 +104,9 @@ class PackageSearch extends YocoachSearch
         if (!empty($post['ordpkg_status'])) {
             $this->addCondition('ordpkg.ordpkg_status', '=', $post['ordpkg_status']);
         }
+        if (isset($post['ordpkg_offline']) && $post['ordpkg_offline'] != '') {
+            $this->addCondition('ordpkg.ordpkg_offline', '=', $post['ordpkg_offline']);
+        }
         if (!empty($post['grpcls_duration'])) {
             $this->addCondition('grpcls.grpcls_duration', '=', $post['grpcls_duration']);
         }

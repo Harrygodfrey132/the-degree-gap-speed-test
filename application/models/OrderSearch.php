@@ -76,6 +76,16 @@ class OrderSearch extends YocoachSearch
         if (!empty($post['order_type'])) {
             $this->addCondition('orders.order_type', '=', $post['order_type']);
         }
+        if (isset($post['service_type']) && $post['service_type'] != '') {
+            $cnd = $this->addCondition('ordles_offline', '=', $post['service_type']);
+            $cnd->attachCondition('grpcls_offline', '=', $post['service_type'], 'OR');
+
+            $this->joinTable(OrderPackage::DB_TBL, 'LEFT JOIN', 'orders.order_id = ordpkg_order_id');
+            $cnd->attachCondition('ordpkg_offline', '=', $post['service_type'], 'OR');
+
+            $this->joinTable(Subscription::DB_TBL, 'LEFT JOIN', 'orders.order_id = ordsub_order_id');
+            $cnd->attachCondition('ordsub_offline', '=', $post['service_type'], 'OR');
+        }
         if (!empty($post['order_user_id'])) {
             $this->addCondition('orders.order_user_id', '=', $post['order_user_id']);
         } elseif (!empty($post['order_user'])) {

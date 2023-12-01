@@ -132,8 +132,8 @@ class ClassSearch extends YocoachSearch
             $start = $post['order_addedon_from'] . ' 00:00:00';
             $this->addCondition('orders.order_addedon', '>=', MyDate::formatToSystemTimezone($start));
         }
-        if (isset($post['grpcls_offline']) && !empty($post['grpcls_offline'])) {
-            $this->addCondition('grpcls.grpcls_offline','=',AppConstant::YES);
+        if (isset($post['grpcls_offline']) && $post['grpcls_offline'] != '') {
+            $this->addCondition('grpcls.grpcls_offline','=', $post['grpcls_offline']);
         }
         if (!empty($post['order_addedon_till'])) {
             $end = $post['order_addedon_till'] . ' 23:59:59';

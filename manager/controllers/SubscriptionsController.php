@@ -95,6 +95,7 @@ class SubscriptionsController extends AdminBaseController
     {
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_SEARCH_BY_KEYWORD')]);
+        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'ordsub_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'ordsub_status', Subscription::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_START_DATE'), 'ordsub_startdate', '', ['readonly' => 'readonly']);

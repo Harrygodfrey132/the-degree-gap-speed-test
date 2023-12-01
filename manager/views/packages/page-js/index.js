@@ -44,8 +44,8 @@ $(document).ready(function () {
         });
     };
     clearSearch = function () {
-        document.search.reset();
+        document.srchForm.reset();
         $("input[name='ordcls_tlang_id']").val('');
-        searchPackage(document.search);
+        searchPackage(document.srchForm);
     };
 })();

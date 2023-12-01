@@ -221,6 +221,7 @@ class OrdersController extends AdminBaseController
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Search_By_Keyword')]);
         $frm->addTextBox(Label::getLabel('LBL_USER'), 'order_user', '', ['id' => 'order_user', 'autocomplete' => 'off']);
         $frm->addSelectBox(Label::getLabel('LBL_ORDER_TYPE'), 'order_type', $orderType, '', [], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'service_type', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'order_status', Order::getStatusArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly']);
