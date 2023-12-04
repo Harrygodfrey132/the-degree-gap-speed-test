@@ -52,18 +52,6 @@
         });
     };
 
-    endLesson = function (lessonId) {
-        if (confirm(endLessonConfirmMsg)) {
-            if (typeof statusInterval !== 'undefined') {
-                clearInterval(statusInterval);
-            }
-            var action = fcom.makeUrl('Lessons', 'endMeeting');
-            fcom.ajax(action, {lessonId: lessonId}, function (response) {
-                reloadPage(3000);
-            });
-        }
-    };
-
     checkStatus = function (lessonId) {
         statusInterval = setInterval(function () {
             var action = fcom.makeUrl('Lessons', 'checkStatus', [lessonId]);

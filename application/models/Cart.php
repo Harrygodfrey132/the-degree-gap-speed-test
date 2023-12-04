@@ -79,6 +79,13 @@ class Cart extends FatModel
         $lesson['ordles_tlang'] = $langName[$lesson['ordles_tlang_id']] ?? '';
         $lesson['ordles_amount'] = OfferPrice::applyLessonOffer($this->userId, $lesson);
         $lesson['total_amount'] = $lesson['ordles_amount'] * $lesson['ordles_quantity'];
+
+        $address = '';
+        if (!empty($lesson['ordles_address_id'])) {
+            $addrs = (new UserAddresses($lesson['ordles_teacher_id'], $lesson['ordles_address_id']));
+            $address = $addrs->getFormattedAddress($this->langId);
+        }
+        $lesson['ordles_address'] = $address;
         $this->items[static::LESSON][$key] = $lesson;
         return $this->refresh();
     }

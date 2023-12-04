@@ -220,7 +220,7 @@ class LessonsController extends DashboardController
             FatUtility::dieJsonError($meetingObj->getError());
         }
         /* End on Meeting Tool */
-        if (!$meetingObj->endMeeting($lessonId, AppConstant::LESSON)) {
+        if ($lesson['ordles_offline'] == AppConstant::NO && !$meetingObj->endMeeting($lessonId, AppConstant::LESSON)) {
             FatUtility::dieJsonError($meetingObj->getError());
         }
         /* Mark Meeting Complete */

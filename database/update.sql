@@ -451,3 +451,6 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 
 ALTER TABLE `tbl_order_subscriptions` ADD `ordsub_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordsub_id`; 
 ALTER TABLE `tbl_order_packages` ADD `ordpkg_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordpkg_id`; 
+
+ALTER TABLE `tbl_order_lessons` CHANGE `ordles_address_id` `ordles_address` TEXT NOT NULL; 
+UPDATE `tbl_order_lessons` SET `ordles_address` = '' WHERE `tbl_order_lessons`.`ordles_address` = '0';

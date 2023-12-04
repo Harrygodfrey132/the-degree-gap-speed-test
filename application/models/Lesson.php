@@ -121,6 +121,12 @@ class Lesson extends MyAppModel
             'ordles_status' => Lesson::COMPLETED,
             'ordles_ended_by' => $this->userType
         ]);
+        if ($lesson['ordles_offline'] == AppConstant::YES) {
+            $this->assignValues([
+                'ordles_teacher_starttime' => $lesson['ordles_lesson_starttime'],
+                'ordles_student_starttime' => $lesson['ordles_lesson_starttime'],
+            ]);
+        }
         $db->startTransaction();
         if (!$this->save()) {
             $db->rollbackTransaction();
@@ -456,7 +462,7 @@ class Lesson extends MyAppModel
             $srch->addDirectCondition('ordles_student_starttime IS NOT NULL');
         } elseif ($this->userType == User::TEACHER) {
             $srch->addCondition('ordles_teacher_id', '=', $this->userId);
-            $srch->addDirectCondition('ordles_teacher_starttime IS NOT NULL');
+            $srch->addDirectCondition("((ordles_offline = '" . AppConstant::NO . "' AND ordles_teacher_starttime  IS NOT NULL) OR (ordles_offline = '" . AppConstant::YES . "'))");
         }
         $srch->addCondition('ordles_status', 'IN', [static::SCHEDULED, static::COMPLETED]);
         $srch->addCondition('ordles_lesson_starttime', '<', date('Y-m-d H:i:s'));

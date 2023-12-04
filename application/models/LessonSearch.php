@@ -208,7 +208,9 @@ class LessonSearch extends YocoachSearch
             $row['ordles_lesson_time_info'] = '';
             if (Lesson::SCHEDULED == $row['ordles_status']) {
                 if ($row['ordles_currenttime_unix'] > $row['ordles_endtime_unix']) {
-                    $row['ordles_lesson_time_info'] = $passedLabel;
+                    if ($row['ordles_offline'] == AppConstant::NO) {
+                        $row['ordles_lesson_time_info'] = $passedLabel;
+                    }
                 } elseif ($row['ordles_currenttime_unix'] > $row['ordles_starttime_unix']) {
                     $row['ordles_lesson_time_info'] = $ongoingLabel;
                 }
@@ -224,13 +226,10 @@ class LessonSearch extends YocoachSearch
             $row['canCancelLesson'] = $this->canCancelLesson($row);
             $row['canScheduleLesson'] = $this->canScheduleLesson($row);
             $row['canRescheduleLesson'] = $this->canRescheduleLesson($row);
+            $row['canEnd'] = $this->canEnd($row);
             if ($single) {
-                $row['canEnd'] = $this->canEnd($row);
                 $row['canJoin'] = $this->canJoin($row);
                 $row['statusInfoLabel'] = $this->statusInfoLabel($row);
-            }
-            if($row['ordles_offline']){
-                $row['address'] = $this->addAddress($row);
             }
             $rows[$key] = $row;
         }
@@ -407,6 +406,9 @@ class LessonSearch extends YocoachSearch
             return false;
         }
         if ($this->userType == User::LEARNER) {
+            if ($lesson['ordles_offline'] == AppConstant::YES) {
+                return false;
+            }
             return (!empty($lesson['ordles_student_starttime']) && empty($lesson['ordles_student_endtime']));
         }
         return (!empty($lesson['ordles_teacher_starttime']) && empty($lesson['ordles_teacher_endtime']));
@@ -553,7 +555,7 @@ class LessonSearch extends YocoachSearch
             'ordles.ordles_reviewed' => 'ordles_reviewed',
             'ordles.ordles_metool_id' => 'ordles_metool_id',
             'ordles.ordles_offline' => 'ordles_offline',
-            'ordles.ordles_address_id' => 'ordles_address_id',
+            'ordles.ordles_address' => 'ordles_address',
             'teacher.user_country_id' => 'teacher_country_id',
             'teacher.user_username' => 'teacher_username',
             'teacher.user_first_name' => 'teacher_first_name',
@@ -589,12 +591,6 @@ class LessonSearch extends YocoachSearch
             }
         }
         return $classes;
-    }
-
-    private function addAddress($row)
-    {
-        $address = new UserAddresses($row['ordles_teacher_id']);
-        return $address->getAll($this->langId , [$row['ordles_address_id']])[0] ?? [];
     }
 
 }

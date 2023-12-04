@@ -27,6 +27,10 @@ $yesNoArr = AppConstant::getYesNoArr();
             <td><?php echo $order['grpcls_tlang_name']; ?></td>
         </tr>
         <tr>
+            <th><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?>:</th>
+            <td><?php echo AppConstant::getServiceType($order['grpcls_offline']); ?></td>
+        </tr>
+        <tr>
             <th><?php echo Label::getLabel('LBL_PACKAGE_STATUS'); ?>:</th>
             <td><?php echo OrderPackage::getStatuses($order['ordpkg_status']); ?></td>
         </tr>

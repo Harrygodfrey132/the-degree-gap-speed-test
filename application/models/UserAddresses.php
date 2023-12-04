@@ -144,4 +144,20 @@ class UserAddresses extends MyAppModel
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
+
+    /**
+     * Get formatted address
+     *
+     * @param int $langId
+     * @return string
+     */
+    public function getFormattedAddress(int $langId)
+    {
+        $addresses = $this->getAll($langId, [$this->getMainTableRecordId()]);
+        if (empty($addresses)) {
+            return '';
+        }
+        $address = current($addresses);
+        return $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+    }
 }

@@ -1,5 +1,8 @@
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+<script>
+    var endLessonConfirmMsg = "<?php echo CommonHelper::htmlEntitiesDecode(Label::getLabel('LBL_END_LESSON_CONFIRM_MSG')); ?>";
+</script>
 <?php
-defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (count($allLessons) == 0) {
     $link = MyUtility::makeFullUrl('Teachers', '', [], CONF_WEBROOT_FRONTEND);
     $variables = ['msgHeading' => Label::getLabel('LBL_NO_LESSON!')];
@@ -32,19 +35,23 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                             </div>
                             <div class="timer">
                                 <?php if ($lesson['ordles_status'] == Lesson::SCHEDULED || !empty($lesson['ordles_lesson_time_info'])) { ?>
-                                    <div class="timer__media">
-                                        <span><svg class="icon icon--clock icon--small">
-                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#clock'; ?>"></use>
-                                            </svg></span>
-                                    </div>
-                                    <div class="timer__content">
-                                        <?php if ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix']) { ?>
+                                    <?php if ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix']) { ?>
+                                        <div class="timer__media">
+                                            <span>
+                                                <svg class="icon icon--clock icon--small">
+                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#clock'; ?>"></use>
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <div class="timer__content">
                                             <div class="timer__controls yocaoch-timer" id="<?php echo $siteUserType . '_' . $lesson['ordles_id']; ?>" timestamp="<?php echo $lesson['ordles_lesson_starttime_utc']; ?>">00:00:00:00</div>
-                                        <?php }
-                                        if (!empty($lesson['ordles_lesson_time_info'])) { ?>
+                                        </div>
+                                    <?php }
+                                    if (!empty($lesson['ordles_lesson_time_info'])) { ?>
+                                        <div class="timer__content">
                                             <span class="color-red"><?php echo Label::getLabel($lesson['ordles_lesson_time_info']); ?></span>
-                                        <?php } ?>
-                                    </div>
+                                        </div>
+                                    <?php } ?>
                                 <?php } ?>
                             </div>
                         <?php } ?>
@@ -64,9 +71,8 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                                     <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_PLAYBACK'); ?></span>
                                 </a>
                             <?php }
-                            if (isset($lesson['address']) && !empty($lesson['address'])) {
-                                $address = $lesson['address']; ?>
-                                <span title="<?php echo $address['usradd_phone'] . ', ' . $address['usradd_address'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', Zipcode- ' . $address['usradd_zipcode'] ?>" class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
+                            if ($lesson['ordles_offline'] == AppConstant::YES) {; ?>
+                                <span title="<?php echo $lesson['ordles_address'] ?>" class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>
                         </div>
                         <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) { ?>
@@ -111,12 +117,24 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                             </div>
                             <div class="actions-group">
                                 <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) { ?>
-                                    <a href="<?php echo MyUtility::makeUrl('Lessons', 'view', [$lesson['ordles_id']]); ?>" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
-                                        <svg class="icon icon--enter icon--18">
-                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#enter'; ?>"></use>
-                                        </svg>
-                                        <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Enter_Classroom'); ?></div>
-                                    </a>
+                                    <?php if ($lesson['ordles_offline'] != AppConstant::YES) { ?>
+                                        <a href="<?php echo MyUtility::makeUrl('Lessons', 'view', [$lesson['ordles_id']]); ?>" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                            <svg class="icon icon--enter icon--18">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#enter'; ?>"></use>
+                                            </svg>
+                                            <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Enter_Classroom'); ?></div>
+                                        </a>
+                                    <?php } else { ?>
+                                        <?php
+                                        if ($siteUserType == User::TEACHER) { ?>
+                                            <a href="javascript:void(0);" onclick="endLesson(<?php echo $lesson['ordles_id']; ?>);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                                <svg class="icon icon--enter icon--18">
+                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#logout'; ?>"></use>
+                                                </svg>
+                                                <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_MARK_LESSON_COMPLETE'); ?></div>
+                                            </a>
+                                        <?php } ?>
+                                    <?php } ?>
                                 <?php }
                                 if ($lesson['canCancelLesson']) { ?>
                                     <a href="javascript:void(0);" onclick="cancelForm('<?php echo $lesson['ordles_id']; ?>');" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
