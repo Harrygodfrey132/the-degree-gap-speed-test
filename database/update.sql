@@ -454,3 +454,5 @@ ALTER TABLE `tbl_order_packages` ADD `ordpkg_offline` TINYINT(4) NOT NULL DEFAUL
 
 ALTER TABLE `tbl_order_lessons` CHANGE `ordles_address_id` `ordles_address` TEXT NOT NULL; 
 UPDATE `tbl_order_lessons` SET `ordles_address` = '' WHERE `tbl_order_lessons`.`ordles_address` = '0';
+UPDATE tbl_users SET user_offline_sessions = '0' WHERE user_id NOT IN (select usradd_user_id FROM tbl_user_addresses group by usradd_user_id);
+ALTER TABLE `tbl_order_classes` ADD `ordcls_address` TEXT NOT NULL AFTER `ordcls_grpcls_id`; 

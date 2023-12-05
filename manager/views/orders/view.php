@@ -247,6 +247,9 @@ $payins[0] = Label::getLabel('LBL_NA');
                                 <strong><?php echo Label::getLabel('LBL_PACKAGE_NAME'); ?> : </strong><?php echo $childeOrderDetails['package_title']; ?>
                             </p>
                             <p>
+                                <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['grpcls_offline']); ?>
+                            </p>
+                            <p>
                                 <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['package_start']); ?>
                             </p>
                             <p>

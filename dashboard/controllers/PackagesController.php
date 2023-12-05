@@ -191,6 +191,7 @@ class PackagesController extends DashboardController
                 'grpcls_total_seats' => $post['grpcls_total_seats'],
                 'grpcls_entry_fee' => $post['grpcls_entry_fee'] / $classCount,
                 'grpcls_added_on' => date('Y-m-d H:i:s'),
+                'grpcls_offline' => $post['grpcls_offline'],
             ];
             if ($packageId > 0) {
                 $class['grpcls_id'] = $key;

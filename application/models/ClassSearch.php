@@ -202,8 +202,8 @@ class ClassSearch extends YocoachSearch
             $row['canEdit'] = $this->canEdit($row);
             $row['showTimer'] = $this->showStartTimer($row);
             $row['canMessage'] = $this->canMessage($row);
+            $row['canEnd'] = $this->canEnd($row);
             if ($single) {
-                $row['canEnd'] = $this->canEnd($row);
                 $row['grpcls_endtime_remaining_unix'] = $row['grpcls_endtime_unix'] - $currentTimeUnix;
                 $row['showEndTimer'] = $this->showEndTimer($row);
                 $row['canJoin'] = $this->canJoin($row);
@@ -461,7 +461,7 @@ class ClassSearch extends YocoachSearch
      */
     public function getClassAddress(array $package): array
     {
-        if ($package['grpcls_address_id'] == NULL && $package['	grpcls_offline'] == 0) {
+        if (empty($package['grpcls_address_id']) || $package['grpcls_offline'] == 0) {
             return [];
         }
         $address = new UserAddresses($package['grpcls_teacher_id']);

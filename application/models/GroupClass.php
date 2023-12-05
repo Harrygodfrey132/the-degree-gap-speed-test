@@ -652,7 +652,7 @@ class GroupClass extends MyAppModel
         $srch->addCondition('mysql_func_grpcls.grpcls_total_seats', '>', 'mysql_func_grpcls.grpcls_booked_seats', 'AND', true);
         $srch->addCondition('mysql_func_DATE_SUB(grpcls.grpcls_start_datetime, INTERVAL ' . $timeToBook . ' MINUTE)', '>=', date('Y-m-d H:i:s'), 'AND', true);
         $srch->addMultipleFields([
-            'grpcls.grpcls_id', 'grpcls.grpcls_title', 'grpcls.grpcls_teacher_id', 'grpcls.grpcls_entry_fee as ordcls_amount',
+            'grpcls.grpcls_id', 'grpcls.grpcls_title', 'grpcls.grpcls_teacher_id', 'grpcls.grpcls_entry_fee as ordcls_amount', 'grpcls_address_id',
             'grpcls.grpcls_duration', 'grpcls_total_seats', 'grpcls.grpcls_start_datetime', 'grpcls.grpcls_end_datetime', 'grpcls_booked_seats', 'grpcls_offline','grpcls_address_id'
         ]);
         if ($langId > 0) {

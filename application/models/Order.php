@@ -184,6 +184,7 @@ class Order extends MyAppModel
                 'ordcls_status' => OrderClass::SCHEDULED,
                 'ordcls_type' => GroupClass::TYPE_REGULAR,
                 'ordcls_commission' => $comm['comm_classes'],
+                'ordcls_address' => $value['ordcls_address'],
             ]);
         }
         return true;

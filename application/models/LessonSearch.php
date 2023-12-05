@@ -411,7 +411,19 @@ class LessonSearch extends YocoachSearch
             }
             return (!empty($lesson['ordles_student_starttime']) && empty($lesson['ordles_student_endtime']));
         }
-        return (!empty($lesson['ordles_teacher_starttime']) && empty($lesson['ordles_teacher_endtime']));
+        if ($lesson['ordles_offline'] == AppConstant::NO && !empty($lesson['ordles_teacher_starttime']) && empty($lesson['ordles_teacher_endtime'])) {
+            return true;
+        }
+        if ($lesson['ordles_offline'] == AppConstant::YES && empty($lesson['ordles_teacher_endtime'])) {
+            $currentTime = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
+            $startTime = strtotime($lesson['ordles_lesson_starttime']);
+            $duration = FatApp::getConfig('CONF_AUTOCOMPLETE_LESSON_SESSION');
+            $endTime = strtotime('+' . $duration . ' hour', strtotime($lesson['ordles_lesson_endtime']));
+            if ($startTime < $currentTime && $currentTime <= $endTime) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -487,7 +499,7 @@ class LessonSearch extends YocoachSearch
         $frm->addDateField(Label::getLabel('LBL_LESSON_ENDDATE'), 'ordles_lesson_endtime', '', ['readonly' => 'readonly']);
         $frm->addRadioButtons(Label::getLabel('LBL_VIEW'), 'view', AppConstant::getDisplayViews(), AppConstant::VIEW_LISTING);
         $frm->addRadioButtons(Label::getLabel('LBL_STATUS'), 'ordles_status', $status, '-1');
-        $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_LESSONS'), 'ordles_offline', AppConstant::YES, [], false);
+        $frm->addSelectBox(Label::getLabel('LBL_OFFLINE_LESSONS'), 'ordles_offline', AppConstant::getServiceType());
         if ($forCalendar) {
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');

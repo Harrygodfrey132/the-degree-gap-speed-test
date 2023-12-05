@@ -126,7 +126,7 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                                         </a>
                                     <?php } else { ?>
                                         <?php
-                                        if ($siteUserType == User::TEACHER) { ?>
+                                        if ($lesson['canEnd']) { ?>
                                             <a href="javascript:void(0);" onclick="endLesson(<?php echo $lesson['ordles_id']; ?>);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                                 <svg class="icon icon--enter icon--18">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#logout'; ?>"></use>

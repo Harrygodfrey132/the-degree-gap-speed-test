@@ -127,6 +127,9 @@ class LessonsController extends DashboardController
             FatUtility::exitWithErrorCode(404);
         }
         $lesson = current($lessons);
+        if ($lesson['ordles_offline'] == AppConstant::YES) {
+            FatUtility::exitWithErrorCode(404);
+        }
         $this->sets(['lesson' => $lesson, 'play' => $play]);
         $this->set('joinFromApp', MeetingTool::canJoinFromApp($lesson['ordles_metool_id']));
         if (API_CALL) {
@@ -214,14 +217,17 @@ class LessonsController extends DashboardController
         if (!$lesson = $lessonObj->getLessonToComplete()) {
             FatUtility::dieJsonError($lessonObj->getError());
         }
-        /* Initialize Meeting Tool */
-        $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
-        if (!$meetingObj->initMeeting($lesson['ordles_metool_id'])) {
-            FatUtility::dieJsonError($meetingObj->getError());
-        }
-        /* End on Meeting Tool */
-        if ($lesson['ordles_offline'] == AppConstant::NO && !$meetingObj->endMeeting($lessonId, AppConstant::LESSON)) {
-            FatUtility::dieJsonError($meetingObj->getError());
+        if ($lesson['ordles_offline'] == AppConstant::NO) {
+            /* Initialize Meeting Tool */
+            $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
+            if (!$meetingObj->initMeeting($lesson['ordles_metool_id'])) {
+                FatUtility::dieJsonError($meetingObj->getError());
+            }
+
+            /* End on Meeting Tool */
+            if (!$meetingObj->endMeeting($lessonId, AppConstant::LESSON)) {
+                FatUtility::dieJsonError($meetingObj->getError());
+            }
         }
         /* Mark Meeting Complete */
         if (!$lessonObj->complete($lesson)) {

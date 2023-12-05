@@ -160,6 +160,12 @@ class Cart extends FatModel
         /* Apply Offer & Set into Cart */
         $class['ordcls_amount'] = OfferPrice::applyClassOffer($this->userId, $class);
         $class['total_amount'] = $class['ordcls_amount'];
+        $address = '';
+        if (!empty($class['grpcls_address_id'])) {
+            $addrs = (new UserAddresses($class['grpcls_teacher_id'], $class['grpcls_address_id']));
+            $address = $addrs->getFormattedAddress($this->langId);
+        }
+        $class['ordcls_address'] = $address;
         $this->items[static::GCLASS][$class['grpcls_id']] = $class;
         return $this->refresh();
     }
