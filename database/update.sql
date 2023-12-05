@@ -451,3 +451,5 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.2.20231129' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+UPDATE `tbl_language_labels` SET `label_caption`='Course Order' WHERE `label_key` = 'ADMTXN_COURSE';

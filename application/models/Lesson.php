@@ -1473,7 +1473,8 @@ class Lesson extends MyAppModel
             $notifi->sendNotification($notifiVar);
         }
         $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
-        if (!$txn->logEarningTxn($earnings)) {
+        $comment = Label::getLabel('LBL_EARNINGS_ON_CANCELED_LESSON_ID_:_') . $lesson['ordles_id'];
+        if (!$txn->logEarningTxn($earnings, $comment)) {
             $this->error = $txn->getError();
             return false;
         }
