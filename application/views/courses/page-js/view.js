@@ -1,7 +1,7 @@
 $(document).ready(function () {
     showPreviewVideo = function (courseId) {
         fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function (resp) {
-            $.facebox(resp);
+            $.facebox(resp, 'facebox-medium');
         });
     };
     toggleCourseFavorite = function (courseId, el) {
