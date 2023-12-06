@@ -95,6 +95,11 @@ $input-color: #666;
   width: auto;
   @include bg-brand();
   border-color: $brand-color;
+  &:hover{
+    background: $primary-color;
+    border-color: $primary-color;
+    color: $primary-color-inverse;
+  }
 }
 input {
   @include input;
@@ -487,7 +492,7 @@ form.custom-form {
   }
   &__label {
     position: absolute;
-    left: 1rem;
+    #{$start-direction}: 1rem;
     top: 0;
     line-height: 50px;
     margin: 0;

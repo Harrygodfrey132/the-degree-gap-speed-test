@@ -6545,7 +6545,6 @@ textarea {
 
 .form input[type="submit"] {
   position: relative;
-  background: var(--color-primary);
   display: inline-block;
   vertical-align: top;
   padding: 0 var(--padding-8);
@@ -6554,12 +6553,17 @@ textarea {
   cursor: pointer;
   height: 2.8rem;
   line-height: 2.8rem;
+  background: var(--color-primary);
   color: var(--color-primary-inverse);
   font-weight: 600;
   -webkit-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out;
   margin-right: var(--margin-3);
   border-radius: var(--radius-1); }
+  .form input[type="submit"]:hover {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary-inverse); }
 
 .form input[type="button"] {
   position: relative;
@@ -6818,8 +6822,8 @@ input[type=file] {
   background: var(--color-secondary);
   border-radius: 50%;
   -webkit-transform: scale(0);
-  -ms-transform: scale(0);
-      transform: scale(0); }
+      -ms-transform: scale(0);
+          transform: scale(0); }
 
 textarea[disabled] {
   cursor: not-allowed;

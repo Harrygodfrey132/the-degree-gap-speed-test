@@ -60,7 +60,7 @@ if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
                 <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h3>
             </div>
         </div>
-        <div class="card-table">
+        <div class="card-body">
             <?php echo $frm->getFormHtml(); ?>
         </div>
     </div>

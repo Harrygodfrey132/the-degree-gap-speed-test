@@ -13111,6 +13111,10 @@ select {
   background-color: #0037B4;
   color: #ffffff;
   border-color: #0037B4; }
+  .form input[type="submit"]:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color-inverse); }
   .form input[type="submit"]:hover, .form input[type="submit"]:focus {
     -webkit-box-shadow: 0px 1px 2px -1px rgba(0, 0, 0, 0.05), 0px 4px 5px 0px rgba(0, 0, 0, 0.05), 0px 1px 10px 0px rgba(0, 0, 0, 0.05);
             box-shadow: 0px 1px 2px -1px rgba(0, 0, 0, 0.05), 0px 4px 5px 0px rgba(0, 0, 0, 0.05), 0px 1px 10px 0px rgba(0, 0, 0, 0.05); }
@@ -13140,6 +13144,10 @@ select {
   background-color: #666;
   border-color: #666;
   margin-right: 10px; }
+  .form [type="button"]:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color-inverse); }
 
 .form [type="reset"] {
   position: relative;
@@ -13163,6 +13171,10 @@ select {
   background-color: #666;
   border-color: #666;
   margin-right: 10px; }
+  .form [type="reset"]:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color-inverse); }
 
 .form input button {
   position: relative;
@@ -13183,6 +13195,10 @@ select {
   background-color: #0037B4;
   color: #ffffff;
   border-color: #0037B4; }
+  .form input button:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-color-inverse); }
 
 .form button i:before {
   opacity: 1 !important; }
@@ -13451,7 +13467,7 @@ form.custom-form {
 
 .form-floating__label {
   position: absolute;
-  left: 1rem;
+  right: 1rem;
   top: 0;
   line-height: 50px;
   margin: 0;
@@ -19844,7 +19860,8 @@ a.link {
   color: rgba(0, 0, 0, 0.87);
   width: 100%;
   margin: 0;
-  background-color: transparent; }
+  background-color: transparent;
+  font-size: 0.875rem; }
   .table thead th {
     white-space: nowrap;
     color: rgba(0, 0, 0, 0.87);
@@ -20310,8 +20327,8 @@ a.link {
           width: 100%;
           height: 100%; }
       .actions > li > a .svg {
-        width: 24px;
-        height: 24px; }
+        width: 18px;
+        height: 18px; }
         .actions > li > a .svg [fill]:not(.permanent):not(g) {
           -webkit-transition: fill 0.3s ease;
           transition: fill 0.3s ease; }
@@ -28331,6 +28348,23 @@ SWITCH 1 - ROUND
 
 .break-me {
   word-break: break-all; }
+
+.layout--rtl {
+  direction: rtl; }
+
+.ion-arrow-move {
+  cursor: move;
+  width: 30px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  height: 30px;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 .feedback-btn {
   position: fixed;

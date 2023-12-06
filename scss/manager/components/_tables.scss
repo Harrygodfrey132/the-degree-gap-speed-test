@@ -4,7 +4,7 @@
   margin: 0;
   //margin-bottom: 1rem;
   background-color: transparent;
-  // font-size: 0.85rem;
+  font-size: 0.875rem;
   //word-break: break-word;
   thead {
     th {
@@ -834,8 +834,8 @@
         }
       }
       .svg {
-        width: 24px;
-        height: 24px;
+        width: 18px;
+        height: 18px;
         [fill]:not(.permanent):not(g) {
           transition: fill 0.3s ease;
           // fill: $brand-color;
