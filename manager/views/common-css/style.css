@@ -11125,3 +11125,7 @@ form.layout--ltr{text-align: left!important;}
 
 
 .is-preview-on #header{top:30px;}
+#wrapper .footer{padding-left: 280px;padding-right:60px}
+body.toggled-left #wrapper .footer{padding-left: 50px;}
+.footer .row{display: flex;justify-content: space-between;}
+.footer .row:after{display: none;}
