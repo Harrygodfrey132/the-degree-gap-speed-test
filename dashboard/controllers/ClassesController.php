@@ -258,15 +258,21 @@ class ClassesController extends DashboardController
         if (!$class = $classObj->getClassToComplete()) {
             FatUtility::dieJsonError($classObj->getError());
         }
-        /* Initialize Meeting Tool */
-        $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
-        if (!$meetingObj->initMeeting($class['grpcls_metool_id'])) {
-            FatUtility::dieJsonError($meetingObj->getError());
+        if ($this->siteUserType == User::LEARNER && $class['grpcls_offline'] == AppConstant::YES) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_YOU-ARE_NOT_ALLOWED_TO_END_MEETING'));
         }
-        /* End on Meeting Tool */
-        if (!$meetingObj->endMeeting($class['grpcls_id'], AppConstant::GCLASS)) {
-            FatUtility::dieJsonError($meetingObj->getError());
+        if ($class['grpcls_offline'] == AppConstant::NO) {
+            /* Initialize Meeting Tool */
+            $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
+            if (!$meetingObj->initMeeting($class['grpcls_metool_id'])) {
+                FatUtility::dieJsonError($meetingObj->getError());
+            }
+            /* End on Meeting Tool */
+            if (!$meetingObj->endMeeting($class['grpcls_id'], AppConstant::GCLASS)) {
+                FatUtility::dieJsonError($meetingObj->getError());
+            }
         }
+        
         /* Mark Meeting Complete */
         if (!$classObj->complete($class)) {
             FatUtility::dieJsonError($classObj->getError());

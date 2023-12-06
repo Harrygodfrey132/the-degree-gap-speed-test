@@ -23,6 +23,9 @@ $offlineClsFld->developerTags['cbHtmlBeforeCheckbox'] = '<span class="checkbox">
 $offlineClsFld->developerTags['cbHtmlAfterCheckbox'] = '<i class="input-helper"></i></span>';
 $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
 ?>
+<script>
+    var endClassConfirmMsg = "<?php echo CommonHelper::htmlEntitiesDecode(Label::getLabel('LBL_END_CLASS_CONFIRM_MSG')); ?>";
+</script>
 <!-- [ PAGE ========= -->
 <div class="container container--fixed">
     <div class="page__head">
@@ -33,12 +36,16 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
             <div class="col-sm-auto">
                 <div class="buttons-group d-flex align-items-center">
                     <a href="javascript:void(0)" class="btn btn--secondary slide-toggle-js d-flex d-sm-none">
-                        <svg class="icon icon--search icon--small margin-right-2"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use></svg>
+                        <svg class="icon icon--search icon--small margin-right-2">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                        </svg>
                         <?php echo Label::getLabel('LBL_SEARCH'); ?>
                     </a>
                     <?php if ($siteUserType == User::TEACHER) { ?>
                         <a href="javascript:void(0);" onclick="addForm(0);" class="btn color-secondary btn--bordered margin-left-4">
-                            <svg class="icon icon--add icon--small margin-right-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"><path d="M11 11V7h2v4h4v2h-4v4h-2v-4H7v-2h4zm1 11C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path></svg>
+                            <svg class="icon icon--add icon--small margin-right-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                                <path d="M11 11V7h2v4h4v2h-4v4h-2v-4H7v-2h4zm1 11C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path>
+                            </svg>
                             <?php echo Label::getLabel('LBL_ADD_CLASS'); ?>
                         </a>
                     <?php } ?>
@@ -50,7 +57,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
         <?php
         if (!empty($upcomingClass)) {
             $classId = ($siteUserType == User::LEARNER) ? $upcomingClass['ordcls_id'] : $upcomingClass['grpcls_id'];
-            ?>
+        ?>
             <!-- [ INFO BAR ========= -->
             <div class="infobar infobar--primary">
                 <div class="row justify-content-between align-items-center">
@@ -74,7 +81,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                                             </span>
                                             <?php echo $upcomingClass['teacher_first_name'] . ' ' . $upcomingClass['teacher_last_name']; ?>
                                         </div>
-                                        <?php
+                                    <?php
                                     } else {
                                         echo "(" . $upcomingClass['grpcls_title'] . ")";
                                     }
@@ -125,7 +132,9 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                                 <label class="switch-ui__item">
                                     <input type="radio" class="switch-ui__input" onchange="search(this.form);" name="<?php echo $viewFld->getName(); ?>" value="<?php echo AppConstant::VIEW_LISTING; ?>" <?php echo ($viewFld->value == AppConstant::VIEW_LISTING) ? 'checked' : ''; ?> />
                                     <span class="switch-ui__label">
-                                        <svg class="icon icon--view icon--small margin-right-2"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#lesson-view'; ?>"></use></svg>
+                                        <svg class="icon icon--view icon--small margin-right-2">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#lesson-view'; ?>"></use>
+                                        </svg>
                                         <?php echo $viewFld->options[AppConstant::VIEW_LISTING]; ?>
                                     </span>
                                 </label>
@@ -134,7 +143,9 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                                 <label class="switch-ui__item">
                                     <input type="radio" class="switch-ui__input" onchange="search(this.form);" name="<?php echo $viewFld->getName(); ?>" value="<?php echo AppConstant::VIEW_CALENDAR; ?>" <?php echo ($viewFld->value == AppConstant::VIEW_CALENDAR) ? 'checked' : ''; ?> />
                                     <span class="switch-ui__label">
-                                        <svg class="icon icon--calendar margin-right-1"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#calendar'; ?>"></use></svg>
+                                        <svg class="icon icon--calendar margin-right-1">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#calendar'; ?>"></use>
+                                        </svg>
                                         <?php echo $viewFld->options[AppConstant::VIEW_CALENDAR]; ?>
                                     </span>
                                 </label>
@@ -252,7 +263,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
             </form>
             <?php echo $frm->getExternalJS(); ?>
         </div>
-        <!-- ] ========= -->    
+        <!-- ] ========= -->
         <!-- [ PAGE PANEL ========= -->
         <div class="page-content" id="listing"></div>
         <!-- ] -->
@@ -260,10 +271,13 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
     <script>
         const VIEW_CALENDAR = <?php echo AppConstant::VIEW_CALENDAR ?>;
         const VIEW_LISTING = <?php echo AppConstant::VIEW_LISTING ?>;
-        $(document).ready(function () {
+        $(document).ready(function() {
             search(document.frmClassSearch);
-<?php if (!empty($upcomingClass)) { ?>
-                $("#classStartTimer").yocoachTimer({recordId: '<?php echo $classId; ?>', recordType: 'CLASS'});
-<?php } ?>
+            <?php if (!empty($upcomingClass)) { ?>
+                $("#classStartTimer").yocoachTimer({
+                    recordId: '<?php echo $classId; ?>',
+                    recordType: 'CLASS'
+                });
+            <?php } ?>
         });
     </script>

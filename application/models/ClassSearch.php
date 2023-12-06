@@ -190,7 +190,6 @@ class ClassSearch extends YocoachSearch
                 if ($row['grpcls_offline'] == AppConstant::NO) {
                     $row['class_time_info'] = $passedLabel;
                 }
-                $row['class_time_info'] = $passedLabel;
             } elseif ($row['grpcls_currenttime_unix'] > $row['grpcls_starttime_unix']) {
                 $row['class_time_info'] = $ongoingLabel;
             }
