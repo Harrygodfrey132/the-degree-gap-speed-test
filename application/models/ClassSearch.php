@@ -187,6 +187,9 @@ class ClassSearch extends YocoachSearch
             $row['statusText'] = $statuses[$status] ?? Label::getLabel('LBL_NA');
             $row['class_time_info'] = '';
             if ($row['grpcls_currenttime_unix'] > $row['grpcls_endtime_unix']) {
+                if ($row['grpcls_offline'] == AppConstant::NO) {
+                    $row['class_time_info'] = $passedLabel;
+                }
                 $row['class_time_info'] = $passedLabel;
             } elseif ($row['grpcls_currenttime_unix'] > $row['grpcls_starttime_unix']) {
                 $row['class_time_info'] = $ongoingLabel;
@@ -383,9 +386,24 @@ class ClassSearch extends YocoachSearch
             return false;
         }
         if ($this->userType == User::LEARNER) {
+            if ($class['grpcls_offline'] == AppConstant::YES) {
+                return false;
+            }
             return (!empty($class['ordcls_starttime']) && empty($class['ordcls_endtime']));
         }
-        return (!empty($class['grpcls_teacher_starttime']) && empty($class['grpcls_teacher_endtime']));
+        if ($class['grpcls_offline'] == AppConstant::NO && !empty($class['grpcls_teacher_starttime']) && empty($class['grpcls_teacher_endtime'])) {
+            return true;
+        }
+        if ($class['grpcls_offline'] == AppConstant::YES && empty($class['grpcls_teacher_starttime'])) {
+            $currentTime = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
+            $startTime = strtotime($class['grpcls_start_datetime']);
+            $duration = FatApp::getConfig('CONF_AUTOCOMPLETE_CLASSES_SESSION');
+            $endTime = strtotime('+' . $duration . ' hour', strtotime($class['grpcls_end_datetime']));
+            if ($startTime < $currentTime && $currentTime <= $endTime) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

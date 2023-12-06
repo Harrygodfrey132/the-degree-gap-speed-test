@@ -114,6 +114,9 @@ class ClassesController extends DashboardController
             FatUtility::exitWithErrorCode(404);
         }
         $class = current($classes);
+        if ($class['grpcls_offline'] == AppConstant::YES) {
+            FatUtility::exitWithErrorCode(404);
+        }
         $learners = [];
         if ($this->siteUserType == User::TEACHER) {
             if (empty($class['grpcls_booked_seats'])) {
