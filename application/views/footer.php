@@ -228,6 +228,9 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                             </div>
                                         <?php } ?>
                                     </div>
+                                    <div class="settings toggle-group">
+                                        <img src="<?php echo CONF_WEBROOT_FRONTEND . 'images/payment.jpg'; ?>" alt="" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
