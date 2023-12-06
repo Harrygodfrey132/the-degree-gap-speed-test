@@ -514,7 +514,7 @@ class ClassSearch extends YocoachSearch
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');
         }
-        $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_CLASSES'), 'grpcls_offline', AppConstant::YES, [], false);
+        $frm->addSelectBox(Label::getLabel('LBL_OFFLINE_CLASSES'), 'grpcls_offline', AppConstant::getServiceType());
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', 10)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_PAGENO'), 'pageno', 1)->requirements()->setInt();
         $frm->addHiddenField('', 'package_id')->requirements()->setInt();

@@ -259,7 +259,7 @@ class ClassesController extends DashboardController
             FatUtility::dieJsonError($classObj->getError());
         }
         if ($this->siteUserType == User::LEARNER && $class['grpcls_offline'] == AppConstant::YES) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_YOU-ARE_NOT_ALLOWED_TO_END_MEETING'));
+            FatUtility::dieJsonError(Label::getLabel('LBL_YOU_ARE_NOT_ALLOWED_TO_END_MEETING'));
         }
         if ($class['grpcls_offline'] == AppConstant::NO) {
             /* Initialize Meeting Tool */

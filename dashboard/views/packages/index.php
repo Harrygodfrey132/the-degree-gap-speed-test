@@ -4,6 +4,7 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->setFormTagAttribute('onsubmit', 'search(this);return false;');
 $keywordFld = $frm->getField('keyword');
 $keywordFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_KEYWORD'));
+$serviceFld = $frm->getField('service_type');
 $statusFld = $frm->getField('grpcls_status');
 $durationFld = $frm->getField('grpcls_duration');
 $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
@@ -26,7 +27,9 @@ $labels = [
             <div class="col-sm-auto">
                 <div class="buttons-group d-flex align-items-center">
                     <a href="javascript:void(0)" class="btn btn--secondary slide-toggle-js">
-                        <svg class="icon icon--search icon--small margin-right-2"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use></svg>
+                        <svg class="icon icon--search icon--small margin-right-2">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                        </svg>
                         <?php echo Label::getLabel('LBL_SEARCH'); ?>
                     </a>
                     <?php if ($siteUserType == User::TEACHER) { ?>
@@ -47,7 +50,7 @@ $labels = [
             <?php echo $frm->getFormTag(); ?>
             <div class="search-filter slide-target-js" style="display: none;">
                 <div class="row">
-                    <div class="col-lg-6 col-sm-8">
+                    <div class="col-lg-4 col-sm-8">
                         <div class="field-set">
                             <div class="caption-wraper">
                                 <label class="field_label">
@@ -60,6 +63,23 @@ $labels = [
                             <div class="field-wraper">
                                 <div class="field_cover">
                                     <?php echo $keywordFld->getHtml(); ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-8">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo $serviceFld->getCaption(); ?>
+                                    <?php if ($serviceFld->requirement->isRequired()) { ?>
+                                        <span class="spn_must_field">*</span>
+                                    <?php } ?>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <?php echo $serviceFld->getHtml(); ?>
                                 </div>
                             </div>
                         </div>

@@ -429,7 +429,6 @@ class OrderClass extends MyAppModel
         $srch->addCondition('grpcls.grpcls_start_datetime', '<', date('Y-m-d H:i:s'));
         $srch->addDirectCondition('((grpcls_offline = ' . AppConstant::NO . ' && ordcls_starttime IS NOT NULL) || grpcls_offline = ' . AppConstant::YES . ')');
         $srch->addCondition('ordcls_status', 'IN', [static::SCHEDULED, static::COMPLETED]);
-        pr($srch->getQuery());
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {
             $this->error = Label::getLabel('LBL_CLASS_NOT_FOUND');
