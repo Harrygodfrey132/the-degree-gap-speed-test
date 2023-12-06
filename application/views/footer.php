@@ -244,7 +244,7 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
             $replacements = array(
                 '{year}' => '&copy; ' . date("Y"),
                 '{product}' => '<span class="bold-600">' . $url . '</span>',
-                '{owner}' => '<a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>',
+                '{owner}' => '<a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit Technologies</a>',
             );
             ?>
             <div class="footer-lower">

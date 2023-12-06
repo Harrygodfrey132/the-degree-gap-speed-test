@@ -10,7 +10,7 @@
                 $replacements = array(
                     '{year}' => '&copy; ' . date("Y"),
                     '{product}' => '<span class="bold-600">' . $url . '</span>',
-                    '{owner}' => '<a target="_blank" rel="nofollow" class="underline color-primary" href="https://www.fatbit.com">FATbit</a>',
+                    '{owner}' => '<a target="_blank" rel="nofollow" class="underline color-primary" href="https://www.fatbit.com">FATbit Technologies</a>',
                 );
                 ?>
                 <div class="col-md-auto">
