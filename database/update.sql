@@ -70,3 +70,6 @@ DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_ZOOM_USER_NOT_FOUND';
 DELETE FROM `tbl_configurations`  WHERE `conf_name` = 'CONF_ZOOM_FREE_MEETING_DURATION';
 DELETE FROM `tbl_email_templates` WHERE `etpl_code` = 'license_alert';
 -- -------------------------------
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_COPYRIGHT_TEXT', "Copyright {year} {product}");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_DEVELOPED_BY_TEXT', "Developed by {owner}");

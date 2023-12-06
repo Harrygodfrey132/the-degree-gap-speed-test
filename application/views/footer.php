@@ -145,7 +145,7 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                                         }
                                                         if ($display == true) {
                                                             $navUrl = CommonHelper::getnavigationUrl($link['nlink_type'], $link['nlink_url'], $link['nlink_cpage_id']);
-                                                            ?>
+                                                        ?>
                                                             <li>
                                                                 <a target="<?php echo $link['nlink_target']; ?>" href="<?php echo $navUrl; ?>">
                                                                     <?php echo $link['nlink_caption']; ?>
@@ -235,25 +235,60 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                 </div>
             </div>
         </div>
-        <div class="footer-lower">
-            <div class="container container--narrow">
-                <div class="row justify-content-between align-items-center">
-                    <div class="col-md-5">
-                        <p>
-                            Copyright &copy; <?php echo date("Y"); ?>
-                            <span class="bold-600"><?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?></span>
-                            Powered by <a target="_blank" class="bold-600" href="https://www.yo-coach.com/?demo_form">Yo!Coach</a>
-                            developed by <a target="_blank" class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit</a>
-                        </p>
-                    </div>
-                    <div class="col-md-auto">
-                        <div class="footer__logo">
-                            <img src="<?php echo CONF_WEBROOT_FRONTEND . 'images/payment.jpg'; ?>" alt="" />
+        <?php if (MyUtility::isDemoUrl() || true == WHITE_LABELED) { ?>
+            <?php
+            $url = (false == WHITE_LABELED) ? '<a target="_blank"  href="http://yo-coach.com">' . FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach') . '</a>' : FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach');
+            $replacements = array(
+                '{year}' => '&copy; ' . date("Y"),
+                '{product}' => '<span class="bold-600">' . $url . '</span>',
+                '{owner}' => '<a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>',
+            );
+            ?>
+            <div class="footer-lower">
+                <div class="container container--narrow">
+                    <div class="row justify-content-between align-items-center">
+                        <div class="col-md-5">
+                            <p>
+                                <?php echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT', $siteLangId), $replacements); ?>
+                            </p>
+                        </div>
+                        <div class="col-md-auto">
+                            <div class="footer__logo">
+                                <?php
+                                if (false == WHITE_LABELED) {
+                                    echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_DEVELOPED_BY_TEXT', $siteLangId), $replacements);
+                                }
+                                ?>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        <?php } else { ?>
+            <?php if (strtolower($controllerName) == 'home' && strtolower($actionName) == 'index') { ?>
+                <div class="footer-lower">
+                    <div class="container container--narrow">
+                        <div class="row justify-content-between align-items-center">
+                            <div class="col-md-5">
+                                <p>
+                                    Copyright &copy; <?php echo date("Y"); ?>
+                                    <span class="bold-600">
+                                        <a target="_blank" href="https://yo-coach.com">
+                                            <?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?>
+                                        </a>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="col-md-auto">
+                                <div class="footer__logo">
+                                    Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php } ?>
+        <?php } ?>
     </div>
 </footer>
 
