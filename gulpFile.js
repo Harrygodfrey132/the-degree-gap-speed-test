@@ -24,7 +24,7 @@ function css() {
    var manager = src('scss/manager*.scss')
             .pipe(sass())
             .pipe(autoprefixer())
-                .pipe(dest('manager/views/common-css'));
+                .pipe(dest('manager/views/css'));
         
     var course = src('scss/course-personal*.scss')
             .pipe(sass())

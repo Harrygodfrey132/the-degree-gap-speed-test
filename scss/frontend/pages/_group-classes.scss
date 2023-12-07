@@ -539,11 +539,14 @@ $view-box: 'view-box';
 
 $view-list: 'view-list';
 
-.#{$view-list} {
+.#{$view-list} { 
 
-    &__item{padding: theme('padding.2') 0;
+    &__item{padding: theme('padding.2') 0;display:flex;
         &:first-child{padding-top: 0;}
         &.is-hurry{color: theme('color.secondary'); font-weight: theme('font.weight.medium');}
+        &-label{
+            margin-top: .25rem;
+        }
     }
 
 }

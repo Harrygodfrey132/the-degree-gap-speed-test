@@ -1,3 +1,63 @@
+## TV-4.8.2.20231129
+
+Tasks:
+
+    NA
+
+Fixes:
+
+    #077872 - The classes icon is not visible in the group classes listing in the admin panel
+    #077850 - The payment gateway response is not visible properly in the admin side order detail
+    #077841 - The location of the Add New and Export buttons are not placed at the locations as per the mirror image of the same when the language selection of the platform is English.
+    #077839 - The spacing among the editing page labels is improper in the Arabic language selection of the platform.
+    #077837 - The close icon is not placed proportionally in the Arabic language selection for the platform wherever the content editing functionality is present throughout the platform.
+    #077833 - The orientation of the page contents is not the mirror image of the page when the platform selection is English throughout the platform.
+    #077830 - While entering text in the Arabic language, the text is entered at a different location rather than at a pointed one through the mouse
+    #077776 - The mouse pointer is changing the view for the areas where image uploading is not valid.
+    #077772 - When admin disables both the contact banner and the contact left section, the data input section should be displayed more centrally than it is right now.
+    #077768 - The helping text font for formatting the emails is too large
+    #077763 - The status button for default currency is non clickable but it is displayed as clickable similar to clickable icons.
+    #077744 - The alignment of "Preference Title" in the English language when the admin panel language is selected as Arabic is not placed properly
+    #077726 - The scheduled lesson which is not joined by anyone is completed using the auto-complete
+    #077723 - Class is marked completed for the learner but not for the teacher after auto-completion of the class
+    #077710 - Lesson and class are getting auto-completed on the basis of start time instead of end time
+    #077657 - The dropdown arrow should not be visible when only one currency and langauge is enabled
+    #077576 - Apple login callback shows 404 if lang code settings is enabled.
+    #077535 - Timezone undefined
+    #077435 - Kindly remove the Zoom meeting tool and related things from the platform
+    #077419 - The “Click here” link should be highlighted in the error message when user doing login without email verification
+    #077417 - Results are not coming up correctly when searching with the “reward” keyword on wallet page
+    #077416 - Lessons/classes are not coming in the listing after canceling the same
+    #077414 - “View order id” is not coming as the link when viewing the lesson, class, package order detail
+    #077408 - The Google Analytics section is coming twice on the admin dashboard page
+    #077406 - The popup style is different on the admin earnings report page
+    #077395 - The identifier column should come before the title column in the issue report options page
+    #077394 - The blog post title is coming in the listing although it's not been added
+    #077392 - Reward discount is considered in the subscription amount in subscription wallet balance maintain email
+    #077302 - Chat listing remaining selected after closing the thread using cross icon
+    #077300 - Deprecated error messages are coming on the video content page in the admin panel
+    #076846 - Issues related to Special Characters
+    #076832 - Email notification is also going with 0 unread messages if the sent attachment is deleted by the sender
+    #076807 - The youtube video it is not working properly / not optimized for the mobile devices.
+    #076668 - Teacher profile page is loaded partially.
+    #076617 - The datetime format is different in gift card orders listing in the admin panel
+    #076229 - Cross icon does not appear to delete the sent attachment to the user in the Chat window
+    #076217 - Need to fix the 'Enter' functionality in the messaging module
+    #074771 - Site stops working when another language is set Default and English is disabled
+    #074640 - The export option is not coming on the app labels, discount coupon and commission pages
+    #074638 - Price search should work on the currently selected currency if the currency is changed from base currency to another
+    #074591 - Column names are not coming the same as the admin panel in the exported files
+    #074589 - Plus(+) sign is not coming along with the dial code in the countries exported file
+    #074499 - Notification should come to the users when reward points are credited after registration and settlement
+    #074478 - Reward points are getting used round off if their value is more than the order amount
+    #074466 - Reward points should be credited to the referrer and referee on session completion settlement
+    #074465 - Referrer and referee are getting reward points on the first free trial lesson order
+    #074436 - Help text should come with all the fields in the referral settings
+    #074310 - Admin earning report permission is not available for sub admin
+    #074020 - The teacher is able to download other user message attachment
+    #074017 - Learner/Teacher is able to download other user lesson plan attachment
+    #073877 - Apply to teach page is not working with Arabic language. 
+
 ## TV-4.8.1.20231109
 
 Tasks:

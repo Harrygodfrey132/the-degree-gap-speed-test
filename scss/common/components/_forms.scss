@@ -78,22 +78,28 @@ textarea {
 .div-login-form .form input[type="submit"] {
     width: 100%;
 }
-.form input[type="submit"] {position: relative;
-    background: theme('color.primary');
+.form input[type="submit"] {
+    position: relative;   
     display: inline-block;
     vertical-align: top;
     padding: 0 theme('padding.8');
     border:none;
     position: relative;
     cursor: pointer;
-
     height: 2.8rem;
     line-height: 2.8rem;
+    background: theme('color.primary');
     color: theme('color.primary-inverse');
     font-weight: 600;
     -webkit-transition: .3s all ease-in-out;
     transition: .3s all ease-in-out;
-    margin-#{theme('direction.right','value')}: theme('margin.3'); border-radius: theme('radius.1');
+    margin-#{theme('direction.right','value')}: theme('margin.3');
+    border-radius: theme('radius.1');
+    &:hover{
+        background: theme('color.secondary');
+        border-color: theme('color.secondary');
+        color: theme('color.secondary-inverse');
+    }
 }
 
 .form input[type="button"] {position: relative;
@@ -102,16 +108,14 @@ textarea {
     display: inline-block;
     vertical-align: top;
     padding: 0 theme('padding.8');
-
     position: relative;
     cursor: pointer;
-
     height: 2.8rem;
     line-height: 2.6rem;
     color:theme('color.primary');
     font-weight: 600;
     -webkit-transition: .3s all ease-in-out;
-    transition: .3s all ease-in-out; border-radius: theme('radius.1');
+    transition: .3s all ease-in-out; border-radius: theme('radius.1'); 
 }
 
 .form input[type="reset"] {position: relative;
@@ -120,23 +124,20 @@ textarea {
     display: inline-block;
     vertical-align: top;
     padding: 0 theme('padding.8');
-
     position: relative;
     cursor: pointer;
-
     height: 2.8rem;
     line-height: 2.6rem;
     color:theme('color.primary');
      font-weight: 600;
-    -webkit-transition: .3s all ease-in-out;
-    transition: .3s all ease-in-out; border-radius: theme('radius.1');
-
+    transition: .3s all ease-in-out;
+    border-radius: theme('radius.1');
 }
 
 
 
 .form--rtl{direction: rtl;
-    input[type="submit"]{ margin-left: 10px; margin-right: 0;}
+    input[type="submit"]{ margin-#{theme('direction.left','value')}: 10px; margin-#{theme('direction.right','value')}: 0;}
 }
 
 textarea {
@@ -207,7 +208,7 @@ input[type=file] {
 
 .layout--rtl {
     direction: rtl !important;
-    text-align: right
+    text-align: #{theme('direction.right','value')};
 }
 
 .form .form-heading,
@@ -252,7 +253,7 @@ input[type=file] {
 .checkbox input,
 .radio input {
     top: 0;
-    left: 0;
+    #{theme('direction.left','value')}: 0;
     margin: 0 !important;
     z-index: 1;
     cursor: pointer;
@@ -264,7 +265,7 @@ input[type=file] {
 .radio input[type=radio],
 .radio-inline input[type=radio] {
     position: absolute;
-    margin-left: -20px
+    margin-#{theme('direction.left','value')}: -20px
 }
 
 .checkbox.disabled, select:disabled,
@@ -286,7 +287,7 @@ input[type=file] {
 
 .inline.checkbox,
 .inline.radio {
-    padding-right: 20px
+    padding-#{theme('direction.right','value')}: 20px
 }
 
 .checkbox .input-helper:after,
@@ -303,12 +304,6 @@ input[type=file] {
     content: ""
 }
 
-// .checkbox .input-helper:before,
-// .radio .input-helper:before {
-//     left: 0;
-//     border: 1px solid #e5e5e5;
-//     background: #fff
-// }
 
 .checkbox.disabled,
 .radio.disabled {
@@ -338,13 +333,13 @@ input[type=file] {
 .checkbox .input-helper:before, .checkbox .input-helper:after {
     content: "";
     position: absolute;
-    left: 8px;
+    #{theme('direction.left','value')}: 8px;
     bottom: 5px;
     width: 0;
     height: 2px;
     background: var(--color-secondary);
     border-radius: 3px;
-    transform-origin: center left;
+    transform-origin: center #{theme('direction.left','value')};
     transition: width 200ms ease;
 }
 
@@ -356,24 +351,11 @@ input[type=file] {
 
 .checkbox .input-helper:before{
     transform: rotate(42deg);
-    left: 5px;
+    #{theme('direction.left','value')}: 5px;
     bottom: 9.1px;
     transition-delay: 180ms;
     border-radius: 3px 0 0 3px;
 }
-
-// .checkbox .input-helper:after {
-//     opacity: 0;
-//     -webkit-transform: scale(0) rotate(80deg);
-//     transform: scale(0) rotate(80deg);
-//     width: 11px;
-//     height: 6px;
-//     border-bottom: 2px solid theme('color.white');
-//     border-left: 2px solid theme('color.white');
-//     border-bottom-left-radius: 2px;
-//     left: 4px;
-//     top: 7px
-// }
 
 .radio input {
     width: 19px;
@@ -397,10 +379,7 @@ input[type=file] {
     height: 8px;
     background:theme('color.secondary');
     border-radius: 50%;
-    // top: 6px;
-    // left: 6px;
-    -webkit-transform: scale(0);
-    transform: scale(0)
+     transform: scale(0)
 }
 
 
@@ -501,11 +480,11 @@ textarea[disabled] {
 .checkbox{
     .input-helper{
         &::before{
-            left: 3px;
+            #{theme('direction.left','value')}: 3px;
             bottom: 6.1px;
         }
         &::after{
-            left: 6px;
+            #{theme('direction.left','value')}: 6px;
             bottom: 3px;
         }
     }

@@ -62,12 +62,14 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]));
                 break;
             case 'type':
-                $str = $userTypeArray[User::LEARNER];
+                $str = '<ul class="chips">';
+                $str .= '<li class="chip supplier">' . $userTypeArray[User::LEARNER] . '</li>';
                 if ($row['user_is_teacher']) {
-                    $str .= '<br/>' . $userTypeArray[User::TEACHER];
+                    $str .= '<li class="chip advertiser">' . $userTypeArray[User::TEACHER]. '</li>';
                 } elseif ($row['user_registered_as'] == User::TEACHER) {
-                    $str .= '<br/><small class="label-danger">' . $signUpForStr . '</small>';
+                    $str .= '<li><small class="badge badge-danger">' . $signUpForStr . '</small></li>';
                 }
+                $str .= '</ul>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'user_email_phone':
