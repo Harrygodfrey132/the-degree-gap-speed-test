@@ -12098,7 +12098,8 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
   bottom: 0;
   margin: 0;
   padding: var(--padding-4) 5px;
-  background-color: var(--color-white); }
+  background-color: var(--color-white);
+  z-index: 1; }
   .form-action-sticky .caption-wraper {
     display: none; }
   .form-action-sticky .field_cover {
