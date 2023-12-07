@@ -49,9 +49,9 @@ class AdminController extends FatController
         if (!FatUtility::isAjaxCall()) {
             $this->setPageHelpText($this->getControllerName(true));
         }
-        if ($this->layoutDirection == 'rtl') {
-            $this->_template->addCss('css/style--arabic.css');
-        }
+        $this->_template->addCss([
+            'css/manager-' . $this->siteLanguage['language_direction'] . '.css'
+        ]);
     }
 
     public function getControllerName($pagekey = false)

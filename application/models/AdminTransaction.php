@@ -94,14 +94,18 @@ class AdminTransaction extends MyAppModel
         return CommonHelper::htmlEntitiesDecode($comments);
     }
 
-    public function logEarningTxn(float $earnings): bool
+    public function logEarningTxn(float $earnings, string $comment = ''): bool
     {
         if ($earnings == 0) {
             return true;
         }
         $vars = [$this->recordId, static::getTypes($this->recordType)];
         $label = Label::getLabel('LBL_EARNINGS_ON_{RECORDTYPE}_ID_:_{RECORDID}');
-        $comments = str_replace(['{RECORDID}', '{RECORDTYPE}'], $vars, $label);
+        if($comment == '') {
+            $comments = str_replace(['{RECORDID}', '{RECORDTYPE}'], $vars, $label);
+        } else {
+            $comments = $comment;
+        }
         return $this->store($earnings, self::formatComments($comments));
     }
 

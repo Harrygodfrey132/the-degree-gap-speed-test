@@ -4304,3 +4304,17 @@ SWITCH 1 - ROUND
 .link-underline:not(:hover) {
   text-decoration: underline;
 }
+.break-me {
+  word-break: break-all;
+} 
+.layout--rtl{
+  direction: rtl;
+}
+.ion-arrow-move {
+  cursor: move;
+  width: 30px;
+  display: flex;
+  height: 30px;
+  justify-content: center;
+  align-items: center;
+}

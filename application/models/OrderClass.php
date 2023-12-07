@@ -857,7 +857,8 @@ class OrderClass extends MyAppModel
         
         
         $txn = new AdminTransaction($class['ordcls_id'], AppConstant::GCLASS);
-        if (!$txn->logEarningTxn($earnings)) {
+        $comment = Label::getLabel('LBL_EARNINGS_ON_CANCELED_CLASS_ID_:_') . $class['ordcls_id'];
+        if (!$txn->logEarningTxn($earnings, $comment)) {
             $this->error = $txn->getError();
             return false;
         }

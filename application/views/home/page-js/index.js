@@ -11,20 +11,21 @@ $("document").ready(function () {
     $("input[name='language']").autocomplete({
         'autoFocus': true,
         'minLength': 0,
-        'source': $.map(LANGUAGES, function (item) {
-            return {
-                value: item['tlang_name'],
-                id: item['tlang_id'],
-                slug: item['tlang_slug'],
-            };
-        }),
+        'source': function (request, response) {
+            fcom.updateWithAjax(fcom.makeUrl('Home', 'langAutoComplete'),
+                { keyword: request }, function (result) {
+                    response($.map(result.data, function (item) {
+                        return {
+                            label: item['tlang_name'],
+                            value: item['tlang_id'],
+                            slug: item['tlang_name']
+                        };
+                    }));
+                }, { process: false });
+        },
         'select': function (event, ui) {
             event.preventDefault();
-            $('input[name=\'language\']').val(ui.item.label);
-            $('input[name=\'teachLangId\']').val(ui.item.id);
-            $('input[name=\'teachLangSlug\']').val(ui.item.slug);
-            $('#homeSearchForm').attr('action', fcom.makeUrl('Teachers', 'languages', [ui.item.slug]));
-            $('#homeSearchForm').submit();
+            window.location = fcom.makeUrl('Teachers', 'languages', [ui.item.slug]);
         }
     }).bind('focus', function () {
         $(this).autocomplete("search");

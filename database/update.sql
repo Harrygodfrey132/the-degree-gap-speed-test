@@ -458,3 +458,7 @@ UPDATE tbl_users SET user_offline_sessions = '0' WHERE user_id NOT IN (select us
 ALTER TABLE `tbl_order_classes` ADD `ordcls_address` TEXT NOT NULL AFTER `ordcls_grpcls_id`; 
 
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_DEFAULT_RADIUS_SEARCH_INFO', "Default radius for searching with location.");
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.2.20231129' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+UPDATE `tbl_language_labels` SET `label_caption`='Course Order' WHERE `label_key` = 'ADMTXN_COURSE';
