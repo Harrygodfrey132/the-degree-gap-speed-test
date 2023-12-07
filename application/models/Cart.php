@@ -113,6 +113,12 @@ class Cart extends FatModel
         $subscription['ordles_tlang'] = $langName[$subscription['ordles_tlang_id']] ?? '';
         $subscription['ordles_amount'] = OfferPrice::applyLessonOffer($this->userId, $subscription);
         $subscription['total_amount'] = $subscription['ordles_amount'] * $subscription['ordles_quantity'];
+        $address = '';
+        if (!empty($subscription['ordles_address_id'])) {
+            $addrs = (new UserAddresses($subscription['ordles_teacher_id'], $subscription['ordles_address_id']));
+            $address = $addrs->getFormattedAddress($this->langId);
+        }
+        $subscription['ordles_address'] = $address;
         $this->items[static::SUBSCR] = $subscription;
         return $this->refresh();
     }
@@ -219,6 +225,12 @@ class Cart extends FatModel
         $package['classes'] = $classes;
         $package['grpcls_amount'] = OfferPrice::applyPackageOffer($this->userId, $package);
         $package['total_amount'] = $package['grpcls_amount'];
+        $address = '';
+        if (!empty($package['grpcls_address_id'])) {
+            $addrs = (new UserAddresses($package['grpcls_teacher_id'], $package['grpcls_address_id']));
+            $address = $addrs->getFormattedAddress($this->langId);
+        }
+        $package['ordcls_address'] = $address;
         $this->items[static::PACKGE][$package['grpcls_id']] = $package;
         return $this->refresh();
     }
