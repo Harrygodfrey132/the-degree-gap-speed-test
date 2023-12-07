@@ -340,7 +340,7 @@ class GroupClassSearch extends YocoachSearch
         $frm->addHiddenField(Label::getLabel('LBL_LAT'), 'user_lat', '0');
         $frm->addHiddenField(Label::getLabel('LBL_LNG'), 'user_lng', '0');
         $frm->addHiddenField(Label::getLabel('LBL_FORMATTED_ADDRESS'), 'formatted_address', '');
-        $frm->addTextBox(Label::getLabel('LBL_Radius'), 'user_radius', 50, ['placeholder' => Label::getLabel('LBL_RADIUS')]);
+        $frm->addTextBox(Label::getLabel('LBL_Radius'), 'user_radius', FatApp::getConfig('CONF_DEFAULT_RADIUS_FOR_SEARCH', FatUtility::VAR_INT, 50), ['placeholder' => Label::getLabel('LBL_RADIUS')]);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear'));
         return $frm;

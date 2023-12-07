@@ -1211,7 +1211,7 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordcls_id', 'ordcls_status', 'ordcls_order_id', 'grpcls_teacher_id', 'ordcls_amount', 'grpcls_tlang_id', 'grpcls_total_seats',
                     'grpcls_start_datetime', 'grpcls_end_datetime', 'ordcls_commission', 'grpcls_duration', 'ordcls_amount',
-                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon', 'grpcls_offline'
+                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon', 'grpcls_offline', 'ordcls_address'
                 ]);
                 break;
             case Order::TYPE_PACKGE:

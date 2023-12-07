@@ -33,6 +33,9 @@ $subOrder = current($subOrders);
                             <div class="detail-info__row"><?php echo Label::getLabel('LBL_TEACHER'); ?>: <?php echo implode(" ", [$subOrder['user_first_name'], $subOrder['user_last_name']]); ?></div>
                             <div class="detail-info__row"><?php echo Label::getLabel('LBL_FROM'); ?>: <?php echo $countries[$subOrder['user_country_id']] ?? Label::getLabel('LBL_NA'); ?></div>
                             <div class="detail-info__row"><?php echo Label::getLabel('LBL_TIMEZONE'); ?>: <?php echo $subOrder['user_timezone']; ?></div>
+                            <?php if ($subOrder['grpcls_offline'] == AppConstant::YES) { ?>
+                                <div class="detail-info__row"><?php echo Label::getLabel('LBL_ADDRESS'); ?>: <?php echo $subOrder['ordcls_address']; ?></div>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>
@@ -53,7 +56,7 @@ $subOrder = current($subOrders);
                                     <?php echo is_null($subOrder['tlang_name']) ? Label::getLabel('LBL_FREE_TRIAL') : $subOrder['tlang_name']; ?>,
                                     <?php echo $subOrder['ordles_duration']; ?>,
                                     <?php echo Label::getLabel('LBL_MINUTES'); ?>
-                                    <?php echo $subOrder['ordles_offline'] ? ', '.Label::getLabel('LBL_OFFLINE') : ''; ?>
+                                    <?php echo $subOrder['ordles_offline'] ? ', ' . Label::getLabel('LBL_OFFLINE') : ''; ?>
                                 </div>
                                 <div class="detail-info__row">
                                     <?php echo Label::getLabel('LBL_QUANTITY'); ?>:
@@ -69,12 +72,16 @@ $subOrder = current($subOrders);
                             case Order::TYPE_GCLASS:
                             case Order::TYPE_PACKGE:
                             ?>
+                                <?php if ($subOrder['grpcls_offline'] == AppConstant::YES) { ?>
+                                    <div class="detail-info__row">
+                                        <?php echo Label::getLabel('LBL_SERVICE_TYPE') . ': ' . AppConstant::getServiceType($subOrder['grpcls_offline']); ?>
+                                    </div>
+                                <?php } ?>
                                 <div class="detail-info__row"><?php echo ($order['order_type'] == Order::TYPE_GCLASS) ? $subOrder['grpcls_title'] : $subOrder['package_title']; ?></div>
                                 <div class="detail-info__row">
                                     <?php echo $subOrder['tlang_name']; ?>,
                                     <?php echo $subOrder['grpcls_duration']; ?>
                                     <?php echo Label::getLabel('LBL_MINUTES'); ?>
-                                    <?php echo $subOrder['grpcls_offline'] ? ', '.Label::getLabel('LBL_OFFLINE') : ''; ?>
                                 </div>
                                 <div class="detail-info__row">
                                     <?php echo Label::getLabel('LBL_PRICE'); ?>:

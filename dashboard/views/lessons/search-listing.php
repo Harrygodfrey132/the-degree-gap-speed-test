@@ -72,7 +72,7 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                                 </a>
                             <?php }
                             if ($lesson['ordles_offline'] == AppConstant::YES) {; ?>
-                                <span title="<?php echo $lesson['ordles_address'] ?>" class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
+                                <span title="<?php echo $lesson['ordles_address'] ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>
                         </div>
                         <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) { ?>

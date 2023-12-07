@@ -88,9 +88,7 @@ if (count($allClasses) == 0) {
                             <?php } ?>
                             <?php if (isset($class['grpcls_address']) && !empty($class['grpcls_address'])) {
                                 $address = $class['grpcls_address']; ?>
-                                <a href="#">
-                                    <span title="<?php echo $address['usradd_phone'] . ', ' . $address['usradd_address'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', Zipcode- ' . $address['usradd_zipcode'] ?>" class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
-                                </a>
+                                <span title="<?php echo $address['usradd_phone'] . ', ' . $address['usradd_address'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', Zipcode- ' . $address['usradd_zipcode'] ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>
                             <?php if ($siteUserType == User::TEACHER) { ?>
                                 <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_ENTRY_FEE') . ': ' . MyUtility::formatMoney($class['grpcls_entry_fee']); ?></span>
