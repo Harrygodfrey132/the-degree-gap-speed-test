@@ -18,7 +18,7 @@ $("document").ready(function () {
                         return {
                             label: item['tlang_name'],
                             value: item['tlang_id'],
-                            slug: item['tlang_name']
+                            slug: item['tlang_slug']
                         };
                     }));
                 }, { process: false });
