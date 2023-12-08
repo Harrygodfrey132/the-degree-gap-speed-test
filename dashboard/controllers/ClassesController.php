@@ -451,6 +451,7 @@ class ClassesController extends DashboardController
         if (0 >= $post['grpcls_id']) {
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
+        $post['grpcls_address_id'] = ($post['grpcls_offline'] == AppConstant::NO) ? 0 : $post['grpcls_address_id'];
         $class = new GroupClass($post['grpcls_id'], $this->siteUserId, $this->siteUserType);
         if (!$class->saveClass($post)) {
             FatUtility::dieJsonError($class->getError());
@@ -548,14 +549,15 @@ class ClassesController extends DashboardController
         $usrAddress = new UserAddresses($this->siteUserId);
         $addresses = $usrAddress->getoptions($this->siteLangId);
         if (!empty($addresses)) {
-            $fld = $form->addCheckBox(Label::getLabel('LBL_OFFLINE'), 'grpcls_offline', AppConstant::YES, [], true, AppConstant::NO);
+            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
+            $fld->requirements()->setRequired();
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
             $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
             $addressFieldOptional->setRequired(false);
             $addressFieldRequire = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
             $addressFieldRequire->setRequired(true);
-            $fld->requirements()->addOnChangerequirementUpdate(0, 'eq', $addressField->getName(), $addressFieldOptional);
-            $fld->requirements()->addOnChangerequirementUpdate(1, 'eq', $addressField->getName(), $addressFieldRequire);
+            $fld->requirements()->addOnChangerequirementUpdate(AppConstant::NO, 'eq', $addressField->getName(), $addressFieldOptional);
+            $fld->requirements()->addOnChangerequirementUpdate(AppConstant::YES, 'eq', $addressField->getName(), $addressFieldRequire);
         }
         
         $currencyCode = MyUtility::getSystemCurrency()['currency_code'];

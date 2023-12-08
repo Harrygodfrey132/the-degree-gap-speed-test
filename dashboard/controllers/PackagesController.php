@@ -134,7 +134,7 @@ class PackagesController extends DashboardController
             'grpcls_type' => GroupClass::TYPE_PACKAGE,
             'grpcls_status' => GroupClass::SCHEDULED,
             'grpcls_teacher_id' => $this->siteUserId,
-            'grpcls_address_id' => $post['grpcls_address_id'],
+            'grpcls_address_id' => ($post['grpcls_offline'] == AppConstant::NO) ? 0 : $post['grpcls_address_id'],
             'grpcls_offline' => $post['grpcls_offline']
         ]);
         /* Insert|Updated Package Data */
@@ -363,14 +363,15 @@ class PackagesController extends DashboardController
         $usrAddress = new UserAddresses($this->siteUserId);
         $addresses = $usrAddress->getoptions($this->siteLangId);
         if (!empty($addresses)) {
-            $fld = $form->addCheckBox(Label::getLabel('LBL_OFFLINE'), 'grpcls_offline', AppConstant::YES, [], true, AppConstant::NO);
+            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
+            $fld->requirements()->setRequired();
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
             $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
             $addressFieldOptional->setRequired(false);
             $addressFieldRequire = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
             $addressFieldRequire->setRequired(true);
-            $fld->requirements()->addOnChangerequirementUpdate(0, 'eq', $addressField->getName(), $addressFieldOptional);
-            $fld->requirements()->addOnChangerequirementUpdate(1, 'eq', $addressField->getName(), $addressFieldRequire);
+            $fld->requirements()->addOnChangerequirementUpdate(AppConstant::NO, 'eq', $addressField->getName(), $addressFieldOptional);
+            $fld->requirements()->addOnChangerequirementUpdate(AppConstant::YES, 'eq', $addressField->getName(), $addressFieldRequire);
         }
         $fld = $form->addSelectBox(Label::getLabel('LBL_EACH_CLASS_(MINUTES)'), 'grpcls_duration', AppConstant::fromatClassSlots(), '', [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired(true);
