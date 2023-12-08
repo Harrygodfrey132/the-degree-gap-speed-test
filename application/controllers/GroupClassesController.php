@@ -105,4 +105,16 @@ class GroupClassesController extends MyAppController
         $this->_template->render();
     }
 
+    public function viewAddress()
+    {
+        $id = FatApp::getPostedData('id', FatUtility::VAR_INT, 0);
+        if ($id < 1) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $address = UserAddresses::getAttributesById($id, ['usradd_latitude', 'usradd_longitude']);
+        if (empty($address)) {
+            MyUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+        }
+        MyUtility::dieJsonSuccess(['data' => $address]);
+    }
 }

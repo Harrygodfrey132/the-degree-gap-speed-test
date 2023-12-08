@@ -155,10 +155,12 @@ $teacherName = $class['user_full_name'];
                                                 </svg>
                                             </span>
                                             <span class="view-list__item-label">
-                                            <?php
-                                            $address = $class['grpcls_address'];
-                                            echo Label::getLabel('LBL_ADDRESS'); ?> : <?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
-                                            ?>
+                                                <a href="javascript:void(0);" onclick="viewAddress('<?php echo $class['grpcls_address_id']; ?>');">
+                                                    <?php
+                                                        $address = $class['grpcls_address'];
+                                                        echo Label::getLabel('LBL_ADDRESS'); ?> : <?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+                                                    ?>
+                                                </a>
                                             </span>
                                         </li>
                                     <?php } ?>
@@ -280,3 +282,4 @@ $teacherName = $class['user_full_name'];
     </section>
 <?php } ?>
 <?php echo $this->includeTemplate('_partial/shareThisScript.php'); ?>
+<script src="//maps.googleapis.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLE_API_KEY', FatUtility::VAR_STRING, '') ?>&libraries=places&v=weekly" defer></script>
