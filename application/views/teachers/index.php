@@ -22,7 +22,6 @@ $offlineSessions = $srchFrm->getField('user_offline_sessions');
 $featured = $srchFrm->getField('user_featured');
 $lat = $srchFrm->getField('user_lat');
 $lng = $srchFrm->getField('user_lng');
-$radius = $srchFrm->getField('user_radius');
 $jslabels = json_encode([
     'allLanguages' => Label::getLabel('LBL_ALL_TEACH_LANGUAGES'),
     'selectTiming' => Label::getLabel('LBL_SELECT_TIMING'),
@@ -608,7 +607,6 @@ $jslabels = json_encode([
         <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value; ?>" />
         <input type="hidden" name="user_lat" value="<?php echo $lat->value; ?>" />
         <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
-        <input type="hidden" name="user_radius" value="<?php echo $radius->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />
         <input type="hidden" name="formatted_address" value="" />
         <input type="hidden" name="sorting" value="<?php echo $sorting->value; ?>" />

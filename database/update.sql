@@ -462,3 +462,6 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.2.20231129' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 UPDATE `tbl_language_labels` SET `label_caption`='Course Order' WHERE `label_key` = 'ADMTXN_COURSE';
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_TEACHER_SESSION_END_DURATION_INFO', "Duration till the teacher can end session after the meeting");
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_TEACHER_END_SESSION_DURATION', '1', '0');

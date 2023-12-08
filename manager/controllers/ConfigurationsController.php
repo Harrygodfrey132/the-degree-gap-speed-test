@@ -259,6 +259,11 @@ class ConfigurationsController extends AdminBaseController
         if (array_key_exists('CONF_GROUP_CLASS_DURATION', $post)) {
             $post['CONF_GROUP_CLASS_DURATION'] = implode(',', $post['CONF_GROUP_CLASS_DURATION']);
         }
+        if (array_key_exists('CONF_DEFAULT_RADIUS_FOR_SEARCH', $post)) {
+            if ($post['CONF_DEFAULT_RADIUS_FOR_SEARCH'] < 1) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_RADIUS_SHOULD_BE_GREATER_THAN_ZERO'));
+            }
+        }
         if (!$record->update($post)) {
             FatUtility::dieJsonError($record->getError());
         }
@@ -746,8 +751,9 @@ class ConfigurationsController extends AdminBaseController
                 $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_LESSON"), 'CONF_ENABLE_OFFLINE_LESSON', 1, [], false, 0);
                 $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_CLASS"), 'CONF_ENABLE_OFFLINE_CLASS', 1, [], false, 0);
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_DEFAULT_RADIUS_FOR_SEARCH"), "CONF_DEFAULT_RADIUS_FOR_SEARCH");
-                // $fld->requirements()->setRange(0, 100);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_DEFAULT_RADIUS_SEARCH_INFO") . "</small>";
+                $fld = $frm->addIntegerField(Label::getLabel("LBL_END_SESSION_DURATION"), "CONF_TEACHER_END_SESSION_DURATION");
+                $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_TEACHER_SESSION_END_DURATION_INFO") . "</small>";
                 break;
         }
         $frm->addHiddenField('', 'form_type', $type);

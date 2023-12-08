@@ -396,7 +396,7 @@ class ClassSearch extends YocoachSearch
         if ($class['grpcls_offline'] == AppConstant::YES && empty($class['grpcls_teacher_starttime'])) {
             $currentTime = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
             $startTime = strtotime($class['grpcls_start_datetime']);
-            $duration = FatApp::getConfig('CONF_AUTOCOMPLETE_CLASSES_SESSION');
+            $duration = FatApp::getConfig('CONF_TEACHER_END_SESSION_DURATION');
             $endTime = strtotime('+' . $duration . ' hour', strtotime($class['grpcls_end_datetime']));
             if ($startTime < $currentTime && $currentTime <= $endTime) {
                 return true;
