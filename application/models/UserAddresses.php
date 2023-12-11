@@ -153,11 +153,25 @@ class UserAddresses extends MyAppModel
      */
     public function getFormattedAddress(int $langId)
     {
-        $addresses = $this->getAll($langId, [$this->getMainTableRecordId()]);
-        if (empty($addresses)) {
+        $address = $this->getAddressById($langId);
+        if (empty($address)) {
             return '';
         }
-        $address = current($addresses);
         return $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+    }
+
+    public function getAddressById(int $langId)
+    {
+        $srch = new SearchBase(UserAddresses::DB_TBL, 'usradd');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_id', 'usr');
+        $srch->joinTable(Country::DB_TBL, 'INNER JOIN', 'c.country_id = usradd.usradd_country_id', 'c');
+        $on = 'clang.countrylang_country_id = c.country_id AND clang.countrylang_lang_id = ' . $langId;
+        $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', $on, 'clang');
+        $srch->joinTable(State::DB_TBL, 'INNER JOIN', 'st.state_id = usradd.usradd_state_id', 'st');
+        $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id AND stlang.stlang_lang_id = ' . $langId, 'stlang');
+        $srch->addCondition('usradd.usradd_id', '=', $this->getMainTableRecordId());
+        $srch->addMultipleFields(['usradd.*', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name', 'IFNULL(clang.country_name, c.country_identifier) AS country_name']);
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetch($srch->getResultSet());
     }
 }

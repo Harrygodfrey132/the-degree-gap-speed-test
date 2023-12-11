@@ -111,10 +111,12 @@ class GroupClassesController extends MyAppController
         if ($id < 1) {
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        $address = UserAddresses::getAttributesById($id, ['usradd_latitude', 'usradd_longitude']);
+        $userAddr = new UserAddresses(0, $id);
+        $address = $userAddr->getAddressById($this->siteLangId);
         if (empty($address)) {
             MyUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
         }
-        MyUtility::dieJsonSuccess(['data' => $address]);
+        $this->set('address', $address);
+        $this->_template->render(false, false);
     }
 }
