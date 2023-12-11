@@ -907,8 +907,9 @@ class GroupClass extends MyAppModel
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
-    public static function offlineEnabled($teacherEnabled = true): bool
+    public static function offlineEnabled($userId = 0): bool
     {
-        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $teacherEnabled);
+        $userOffline = ($userId > 0) ? User::getAttributesById($userId, 'user_offline_sessions') : 1;
+        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $userOffline);
     }
 }

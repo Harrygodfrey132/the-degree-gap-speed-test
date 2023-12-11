@@ -427,6 +427,7 @@ class ClassesController extends DashboardController
         $this->set('frm', $form);
         $this->set('classId', $classId);
         $this->set('isClassBooked', $isClassBooked);
+        $this->set('isofflineEnabled', GroupClass::offlineEnabled($this->siteUserId));
         $this->set('languages', Language::getAllNames(false));
         $this->_template->render(false, false);
     }
@@ -451,7 +452,7 @@ class ClassesController extends DashboardController
         if (0 >= $post['grpcls_id']) {
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
-        $post['grpcls_address_id'] = ($post['grpcls_offline'] == AppConstant::NO) ? 0 : $post['grpcls_address_id'];
+        $post['grpcls_address_id'] = (($post['grpcls_offline'] ?? 0) == AppConstant::NO) ? 0 : $post['grpcls_address_id'];
         $class = new GroupClass($post['grpcls_id'], $this->siteUserId, $this->siteUserType);
         if (!$class->saveClass($post)) {
             FatUtility::dieJsonError($class->getError());
@@ -546,9 +547,9 @@ class ClassesController extends DashboardController
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS', FatUtility::VAR_INT, 9999));
         $form->addSelectBox(Label::getLabel('LBL_LANGUAGE'), 'grpcls_tlang_id', $teachLangData, '', [], Label::getLabel('LBL_SELECT'))->requirements()->setRequired(true);
-        $usrAddress = new UserAddresses($this->siteUserId);
-        $addresses = $usrAddress->getoptions($this->siteLangId);
-        if (!empty($addresses)) {
+        if (GroupClass::offlineEnabled($this->siteUserId)) {
+            $usrAddress = new UserAddresses($this->siteUserId);
+            $addresses = $usrAddress->getoptions($this->siteLangId);
             $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
             $fld->requirements()->setRequired();
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));

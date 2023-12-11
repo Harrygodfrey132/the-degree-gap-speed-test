@@ -271,11 +271,15 @@ class GroupClassSearch extends YocoachSearch
      */
     public function getClassAddress(array $class): array
     {
-        if ($class['grpcls_address_id'] == NULL && $class['	grpcls_offline'] == 0) {
+        if ($class['grpcls_address_id'] == NULL && $class['grpcls_offline'] == 0) {
             return [];
         }
         $address = new UserAddresses($class['grpcls_teacher_id']);
-        return $address->getAll($this->langId , [$class['grpcls_address_id']])[0];
+        $addresses = $address->getAll($this->langId, [$class['grpcls_address_id']]);
+        if (empty($addresses)) {
+            return [];
+        }
+        return $addresses[0];
     }
 
     /**

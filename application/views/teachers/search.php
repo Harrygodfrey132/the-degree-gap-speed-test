@@ -373,5 +373,5 @@ $isCourseEnabled = Course::isEnabled();
 <?php } ?>
 <script>
     autoCompleteGoogle();
-    toggleAdressSrch(<?php echo $post['user_offline_sessions'] ?>);
+    toggleAdressSrch(<?php echo $post['user_offline_sessions'] ?? 0 ?>);
 </script>

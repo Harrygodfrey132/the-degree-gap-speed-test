@@ -73,7 +73,7 @@ class TeachersController extends MyAppController
         if (!$post = $frm->getFormDataFromArray($posts)) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        if ($post['user_offline_sessions'] && $post['user_lat'] == 0) {
+        if (isset($post['user_offline_sessions']) && $post['user_offline_sessions'] && $post['user_lat'] == 0) {
             $userAddress = UserAddresses::getDefault($userId, $langId);
             if ($userAddress && $userAddress['usradd_latitude']) {
                 $post['user_lat'] = $userAddress['usradd_latitude'];

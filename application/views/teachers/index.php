@@ -604,7 +604,7 @@ $jslabels = json_encode([
             </div>
         </div>
         <input type="hidden" name="user_lastseen" value="<?php echo $lastseen->value; ?>" />
-        <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value; ?>" />
+        <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value ?? 0; ?>" />
         <input type="hidden" name="user_lat" value="<?php echo $lat->value; ?>" />
         <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />

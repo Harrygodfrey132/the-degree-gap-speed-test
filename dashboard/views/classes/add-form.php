@@ -27,9 +27,11 @@ $bannerInfo = Label::getLabel('LBL_MAX_SIZE_{size}_&_EXT_ARE_{ext}');
 $bannerExt = implode(", ", Afile::getAllowedExts(Afile::TYPE_GROUP_CLASS_BANNER));
 $bannerSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_GROUP_CLASS_BANNER)) . ' MB';
 $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
-$addressFld = $frm->getField('grpcls_address_id');
-$offlineFld = $frm->getField('grpcls_offline');
-$offlineFld->setFieldTagAttribute('onchange', 'showAddresses(this.value);');
+if ($isofflineEnabled) {
+    $addressFld = $frm->getField('grpcls_address_id');
+    $offlineFld = $frm->getField('grpcls_offline');
+    $offlineFld->setFieldTagAttribute('onchange', 'showAddresses(this.value);');
+}
 ?>
 <div class="facebox-panel">
     <div class="facebox-panel__head">
@@ -137,7 +139,7 @@ $offlineFld->setFieldTagAttribute('onchange', 'showAddresses(this.value);');
                 </div>
             </div>
         </div>
-        <?php if (isset($addressFld)) { ?>
+        <?php if ($isofflineEnabled) { ?>
             <div class="row">
                 <div class="col-md-6">
                     <div class="field-set">

@@ -101,6 +101,7 @@ class PackagesController extends DashboardController
         }
         $this->set('frm', $frm);
         $this->set('packageId', $packageId);
+        $this->set('isofflineEnabled', GroupClass::offlineEnabled($this->siteUserId));
         $this->set('classes', PackageSearch::getClasses($packageId));
         $this->_template->render(false, false);
     }
@@ -126,6 +127,7 @@ class PackagesController extends DashboardController
         }
         $maxdate = MyDate::formatToSystemTimezone(max($post['starttime']));
         $maxdate = strtotime($maxdate . " +" . $post['grpcls_duration'] . ' minutes');
+        $grpclsOffline = ($post['grpcls_offline'] ?? 0);
         $package = array_merge($post, [
             'grpcls_parent' => 0,
             'grpcls_end_datetime' => date("Y-m-d H:i:s", $maxdate),
@@ -134,8 +136,8 @@ class PackagesController extends DashboardController
             'grpcls_type' => GroupClass::TYPE_PACKAGE,
             'grpcls_status' => GroupClass::SCHEDULED,
             'grpcls_teacher_id' => $this->siteUserId,
-            'grpcls_address_id' => ($post['grpcls_offline'] == AppConstant::NO) ? 0 : $post['grpcls_address_id'],
-            'grpcls_offline' => $post['grpcls_offline']
+            'grpcls_address_id' => ($grpclsOffline == AppConstant::NO) ? 0 : $post['grpcls_address_id'],
+            'grpcls_offline' => $grpclsOffline
         ]);
         /* Insert|Updated Package Data */
         $db = FatApp::getDb();
@@ -191,7 +193,8 @@ class PackagesController extends DashboardController
                 'grpcls_total_seats' => $post['grpcls_total_seats'],
                 'grpcls_entry_fee' => $post['grpcls_entry_fee'] / $classCount,
                 'grpcls_added_on' => date('Y-m-d H:i:s'),
-                'grpcls_offline' => $post['grpcls_offline'],
+                'grpcls_offline' => $grpclsOffline,
+                'grpcls_address_id' => ($grpclsOffline == AppConstant::NO) ? 0 : $post['grpcls_address_id'],
             ];
             if ($packageId > 0) {
                 $class['grpcls_id'] = $key;
@@ -360,11 +363,11 @@ class PackagesController extends DashboardController
         $fld->requirements()->setPositive(true);
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, 9999);
-        $usrAddress = new UserAddresses($this->siteUserId);
-        $addresses = $usrAddress->getoptions($this->siteLangId);
-        if (!empty($addresses)) {
+        if (GroupClass::offlineEnabled($this->siteUserId)) {
             $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
             $fld->requirements()->setRequired();
+            $usrAddress = new UserAddresses($this->siteUserId);
+            $addresses = $usrAddress->getoptions($this->siteLangId);
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
             $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
             $addressFieldOptional->setRequired(false);
