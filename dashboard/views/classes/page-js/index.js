@@ -54,6 +54,13 @@ $.datepicker.setDefaults($.datepicker.regional['']);
             bindDatetimePicker("#grpcls_start_datetime");
         });
     };
+    showAddresses = function (isOffline) {
+        if (isOffline == 1) {
+            $('select[name="grpcls_address_id"]').attr({'disabled': false, 'class': ''});
+        } else {
+            $('select[name="grpcls_address_id"]').val('').attr({'disabled': true, 'class': 'selection-disabled'});
+        }
+    };
     setupClass = function (form, goToLangForm) {
         if (!$(form).validate()) {
             return;

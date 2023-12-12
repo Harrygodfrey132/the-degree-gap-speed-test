@@ -7,7 +7,6 @@ $arr_flds = [
     'order_total_amount' => Label::getLabel('LBL_Total'),
     'ordgift_status' => Label::getLabel('LBL_STATUS'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-    'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
@@ -43,9 +42,6 @@ foreach ($orders as $row) {
                 break;
             case 'order_payment_status':
                 $td->appendElement('span', [], Order::getPaymentArr($row[$key]));
-                break;
-            case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
                 break;
             case 'ordgift_status':
                 $td->appendElement('plaintext', [], Giftcard::getStatuses($row[$key]), true);

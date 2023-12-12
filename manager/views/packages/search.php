@@ -7,12 +7,9 @@ $arr_flds = [
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'grpcls_tlang_name' => Label::getLabel('LBL_LANGUAGE'),
-    'ordpkg_amount' => Label::getLabel('LBL_TOTAL'),
-    'ordpkg_discount' => Label::getLabel('LBL_DISCOUNT'),
-    'ordpkg_reward_discount' => Label::getLabel('LBL_REWARDS'),
+    'service_type' => Label::getLabel('LBL_SERVICE_TYPE'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-    'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
     'ordpkg_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
@@ -22,7 +19,6 @@ $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
 }
-$paymentMethod = OrderPayment::getMethods();
 foreach ($orders as $row) {
     $tr = $tbl->appendElement('tr');
     foreach ($arr_flds as $key => $val) {
@@ -45,19 +41,14 @@ foreach ($orders as $row) {
             case 'order_type':
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
                 break;
-            case 'ordpkg_amount':
-            case 'ordcls_amount':
-            case 'ordcls_discount':
-            case 'ordpkg_discount':
-            case 'ordpkg_reward_discount':
             case 'order_net_amount':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'order_payment_status':
                 $td->appendElement('plaintext', [], Order::getPaymentArr($row[$key]), true);
                 break;
-            case 'order_pmethod_id':
-                $td->appendElement('plaintext', [], $paymentMethod[$row[$key]] ?? Label::getLabel('LBL_NA'), true);
+            case 'service_type':
+                $td->appendElement('plaintext', [], AppConstant::getServiceType($row['ordpkg_offline']), true);
                 break;
             case 'order_addedon':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]), true);

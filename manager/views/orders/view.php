@@ -163,6 +163,9 @@ $payins[0] = Label::getLabel('LBL_NA');
                             <strong><?php echo Label::getLabel('LBL_LESSON_TYPE'); ?> : </strong><?php echo Lesson::getTypes($childeOrderDetails['ordles_type']); ?>
                         </p>
                         <p>
+                            <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
+                        </p>
+                        <p>
                             <strong><?php echo Label::getLabel('LBL_NO._OF_LESSONS'); ?> : </strong><?php echo $childeOrderDetails['order_item_count']; ?>
                         </p>
                         <p>
@@ -206,6 +209,9 @@ $payins[0] = Label::getLabel('LBL_NA');
                                 <strong><?php echo Label::getLabel('LBL_CLASS_NAME'); ?> : </strong><?php echo $childeOrderDetails['grpcls_title']; ?>
                             </p>
                             <p>
+                                <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
+                            </p>
+                            <p>
                                 <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['grpcls_start_datetime']); ?>
                             </p>
                             <p>
@@ -239,6 +245,9 @@ $payins[0] = Label::getLabel('LBL_NA');
                             </p>
                             <p>
                                 <strong><?php echo Label::getLabel('LBL_PACKAGE_NAME'); ?> : </strong><?php echo $childeOrderDetails['package_title']; ?>
+                            </p>
+                            <p>
+                                <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
                             </p>
                             <p>
                                 <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['package_start']); ?>

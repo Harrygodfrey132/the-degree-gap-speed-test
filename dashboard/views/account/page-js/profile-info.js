@@ -176,6 +176,8 @@ $(document).ready(function () {
             }
             if (gotoProfileImageForm) {
                 $('.profile-imag-li').click();
+            } else {
+                $('.profile-Info-js').click();
             }
             return true;
         });
@@ -481,6 +483,14 @@ $(document).ready(function () {
         fcom.updateWithAjax(fcom.makeUrl('Addresses', 'setup'), data, function (res) {
             addresses();
             $(document).trigger('close.facebox');
+        });
+    };
+    removeAddress = function (id) {
+        if (!confirm(langLbl.confirmRemove)) {
+            return false;
+        }
+        fcom.updateWithAjax(fcom.makeUrl('Addresses', 'remove'), { address_id: id }, function (response) {
+            addresses();
         });
     };
 })();

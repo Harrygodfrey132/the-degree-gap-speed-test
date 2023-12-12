@@ -219,7 +219,7 @@ abstract class Export extends MyAppModel
             $this->error = Label::getLabel('LBL_FILE_NOT_FOUND');
             return false;
         }
-        if (!$contentType = mime_content_type($file)) {
+        if (!mime_content_type($file)) {
             $this->error = Label::getLabel('LBL_INVALID_FILE_CONTENT');
             return false;
         }
@@ -236,6 +236,7 @@ abstract class Export extends MyAppModel
         header('Content-Disposition: attachment; filename="' . $export['export_file'] . '"');
         header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
         echo mb_convert_encoding(file_get_contents($file), 'UTF-16LE', 'UTF-8');
+        unlink($file);
     }
 
     public function saveData(): bool

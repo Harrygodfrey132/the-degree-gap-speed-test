@@ -40,3 +40,4 @@ session_start();
 define('SYSTEM_INIT', true);
 define('CONF_DEFAULT_LANG', FatApp::getConfig('CONF_DEFAULT_LANG'));
 define('CONF_LANGCODE_URL', FatApp::getConfig('CONF_LANGCODE_URL'));
+define('WHITE_LABELED', false);

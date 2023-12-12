@@ -23,6 +23,10 @@ $yesNoArr = AppConstant::getYesNoArr();
             <td><?php echo $order['ordles_tlang_name']; ?></td>
         </tr>
         <tr>
+            <th><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?>:</th>
+            <td><?php echo AppConstant::getServiceType($order['ordles_offline']); ?></td>
+        </tr>
+        <tr>
             <th><?php echo Label::getLabel('LBL_STATUS'); ?>:</th>
             <td><?php echo Lesson::getStatuses($order['ordles_status']); ?></td>
         </tr>

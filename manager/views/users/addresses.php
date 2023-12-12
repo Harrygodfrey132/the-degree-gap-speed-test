@@ -10,11 +10,13 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
     <table class="table table-coloum">
         <tbody>
             <tr>
+                <th><?php echo Label::getLabel('LBL_Sr_No.'); ?></th>
                 <th><?php echo Label::getLabel('LBL_Addresses'); ?></th>
             </tr>
-
+            <?php $srn = 1; ?>
             <?php foreach ($addresses as $key => $value) { ?>
-                <tr>
+                <tr class="<?php echo ($value['usradd_default'] == AppConstant::YES) ? 'table-secondary' : ''; ?>">
+                    <td><?php echo $srn++; ?></td>
                     <td>
                         <?php echo $value['usradd_address']; ?>,
                         <?php echo $value['usradd_phone']; ?>,
@@ -26,7 +28,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
             <?php } ?>
             <?php if (count($addresses) == 0) { ?>
                 <tr>
-                    <td>
+                    <td colspan="2">
                         <?php echo Label::getLabel('LBL_NO_RECORDS_FOUND'); ?>
                     </td>
                 </tr>

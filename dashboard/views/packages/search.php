@@ -38,6 +38,9 @@ if (count($packages) == 0) {
                                     <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_ENTRY_FEE') . ' : ' . MyUtility::formatMoney($package['grpcls_entry_fee']); ?></span>
                                     <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_BOOKED_SEATS') . ' : ' . $package['grpcls_booked_seats'] . '/' . $package['grpcls_total_seats']; ?></span>
                                 <?php } ?>
+                                <?php if ($package['grpcls_offline'] == AppConstant::YES) { ?>
+                                    <span class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo AppConstant::getServiceType($package['grpcls_offline']); ?></span>
+                                <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -66,14 +69,14 @@ if (count($packages) == 0) {
                             ?>
                             <a href="<?php echo MyUtility::makeUrl('Classes', 'index') . $queryString; ?>" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                 <svg class="icon icon--enter icon--18">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#view'; ?>"></use>
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#view'; ?>"></use>
                                 </svg>
                                 <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_VIEW_CLASSES'); ?></div>
                             </a>
                             <?php if ($package['canEdit']) { ?>
                                 <a href="javascript:void(0);" onclick="form('<?php echo $package['grpcls_id']; ?>');" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                     <svg class="icon icon--edit icon--small">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#edit'; ?>"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#edit'; ?>"></use>
                                     </svg>
                                     <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_EDIT'); ?></div>
                                 </a>
@@ -81,7 +84,7 @@ if (count($packages) == 0) {
                             <?php if ($package['canCancel']) { ?>
                                 <a href="javascript:void(0);" onclick="cancelSetup('<?php echo $package['grpcls_id']; ?>');" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                     <svg class="icon icon--cancel icon--small">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#cancel'; ?>"></use>
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#cancel'; ?>"></use>
                                     </svg>
                                     <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_CANCEL'); ?></div>
                                 </a>

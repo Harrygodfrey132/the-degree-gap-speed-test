@@ -91,6 +91,9 @@ class SubscriptionSearch extends YocoachSearch
                 $this->addCondition('ordsub.ordsub_status', '=', $post['ordsub_status']);
             }
         }
+        if (isset($post['ordsub_offline']) && $post['ordsub_offline'] !== '') {
+            $this->addCondition('ordsub_offline', '=', $post['ordsub_offline']);
+        }
         if (isset($post['order_payment_status']) && $post['order_payment_status'] !== '') {
             $this->addCondition('orders.order_payment_status', '=', $post['order_payment_status']);
         }
@@ -212,6 +215,7 @@ class SubscriptionSearch extends YocoachSearch
             'ordsub.ordsub_created' => 'ordsub_created',
             'ordsub.ordsub_updated' => 'ordsub_updated',
             'ordsub.ordsub_status' => 'ordsub_status',
+            'ordsub_offline' => 'ordsub_offline',
             'teacher.user_first_name' => 'teacher_first_name',
             'teacher.user_last_name' => 'teacher_last_name',
             'learner.user_first_name' => 'learner_first_name',

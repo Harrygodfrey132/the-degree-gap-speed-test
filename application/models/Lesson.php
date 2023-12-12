@@ -121,6 +121,12 @@ class Lesson extends MyAppModel
             'ordles_status' => Lesson::COMPLETED,
             'ordles_ended_by' => $this->userType
         ]);
+        if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
+            $this->assignValues([
+                'ordles_teacher_starttime' => $lesson['ordles_lesson_starttime'],
+                'ordles_student_starttime' => $lesson['ordles_lesson_starttime'],
+            ]);
+        }
         $db->startTransaction();
         if (!$this->save()) {
             $db->rollbackTransaction();
@@ -456,7 +462,7 @@ class Lesson extends MyAppModel
             $srch->addDirectCondition('ordles_student_starttime IS NOT NULL');
         } elseif ($this->userType == User::TEACHER) {
             $srch->addCondition('ordles_teacher_id', '=', $this->userId);
-            $srch->addDirectCondition('ordles_teacher_starttime IS NOT NULL');
+            $srch->addDirectCondition("((ordles_offline = '" . AppConstant::NO . "' AND ordles_teacher_starttime IS NOT NULL) OR (ordles_offline = '" . AppConstant::YES . "'))");
         }
         $srch->addCondition('ordles_status', 'IN', [static::SCHEDULED, static::COMPLETED]);
         $srch->addCondition('ordles_lesson_starttime', '<', date('Y-m-d H:i:s'));
@@ -465,12 +471,13 @@ class Lesson extends MyAppModel
             $this->error = Label::getLabel('LBL_LESSON_NOT_FOUND');
             return false;
         }
-        if ($this->userType == User::TEACHER && !empty($row['ordles_teacher_starttime'])) {
+        $startTime = ($row['ordles_offline'] == AppConstant::YES) ? $row['ordles_lesson_starttime'] : $row['ordles_teacher_starttime'];
+        if ($this->userType == User::TEACHER && !empty($startTime)) {
             if (!empty($row['ordles_student_endtime'])) {
                 return $row;
             }
             $durtaion = FatApp::getConfig('CONF_ALLOW_TEACHER_END_LESSON');
-            $toTime = strtotime('+' . $durtaion . ' minutes', strtotime($row['ordles_teacher_starttime']));
+            $toTime = strtotime('+' . $durtaion . ' minutes', strtotime($startTime));
             $toTime = min($toTime, strtotime($row['ordles_lesson_endtime']));
             if (time() < $toTime) {
                 $this->error = Label::getLabel('LBL_CANNOT_END_LESSON_SO_EARLY!');
@@ -1481,8 +1488,9 @@ class Lesson extends MyAppModel
         return true;
     }
 
-    public static function offlineEnabled($teacherEnabled = true): bool
+    public static function offlineEnabled($userId = 0): bool
     {
-        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && $teacherEnabled);
+        $userOffline = ($userId > 0) ? User::getAttributesById($userId, 'user_offline_sessions') : 1;
+        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && $userOffline);
     }
 }

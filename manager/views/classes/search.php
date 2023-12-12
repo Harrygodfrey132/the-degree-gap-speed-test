@@ -7,12 +7,9 @@ $arr_flds = [
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'grpcls_tlang_name' => Label::getLabel('LBL_LANGUAGE'),
-    'ordcls_amount' => Label::getLabel('LBL_TOTAL'),
-    'ordcls_discount' => Label::getLabel('LBL_DISCOUNT'),
-    'ordcls_reward_discount' => Label::getLabel('LBL_REWARDS'),
+    'service_type' => Label::getLabel('LBL_SERVICE_TYPE'),
     'ordcls_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-    'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
     'ordcls_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
@@ -45,14 +42,12 @@ foreach ($orders as $row) {
             case 'order_type':
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
                 break;
-            case 'ordcls_amount':
-            case 'ordcls_discount':
-            case 'ordcls_reward_discount':
-                $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
-                break;
             case 'ordcls_net_amount':
                 $netAmount = $row['ordcls_amount'] - $row['ordcls_discount'] - $row['ordcls_reward_discount'];
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($netAmount), true);
+                break;
+            case 'service_type':
+                $td->appendElement('plaintext', [], AppConstant::getServiceType($row['grpcls_offline']), true);
                 break;
             case 'order_payment_status':
                 $td->appendElement('plaintext', [], Order::getPaymentArr($row[$key]), true);

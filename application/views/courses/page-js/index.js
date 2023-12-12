@@ -250,9 +250,9 @@ $(document).ready(function() {
     };
     /* ] */
 
-    showPreviewVideo = function(courseId) {
-        fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function(resp) {
-            $.facebox(resp);
+    showPreviewVideo = function (courseId) {
+        fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function (resp) {
+            $.facebox(resp, 'facebox-medium');
         });
     };
     $(document).bind('close.facebox', function() {

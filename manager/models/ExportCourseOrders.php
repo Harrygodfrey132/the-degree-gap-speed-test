@@ -17,12 +17,8 @@ class ExportCourseOrders extends Export
             'learner_name' => Label::getLabel('LBL_LEARNER'),
             'teacher_name' => Label::getLabel('LBL_TEACHER'),
             'course_title' => Label::getLabel('LBL_TITLE'),
-            'ordcrs_amount' => Label::getLabel('LBL_TOTAL'),
-            'ordcrs_discount' => Label::getLabel('LBL_DISCOUNT'),
-            'order_reward_value' => Label::getLabel('LBL_REWARDS'),
             'ordcrs_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-            'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
             'order_addedon' => Label::getLabel('LBL_DATETIME'),
             'ordcrs_status' => Label::getLabel('LBL_STATUS'),
         ];
@@ -39,7 +35,6 @@ class ExportCourseOrders extends Export
     public function writeData($fh, $rs): int
     {
         $count = 0;
-        $paymentMethod = OrderPayment::getMethods();
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
@@ -48,12 +43,8 @@ class ExportCourseOrders extends Export
                 'learner_name' => $row['learner_name'],
                 'teacher_name' => $row['teacher_name'],
                 'course_title' => $row['course_title'],
-                'ordcrs_amount' => MyUtility::formatMoney($row['ordcrs_amount']),
-                'ordcrs_discount' => MyUtility::formatMoney($row['ordcrs_discount']),
-                'order_reward_value' => MyUtility::formatMoney($row['order_reward_value']),
                 'ordcrs_net_amount' => MyUtility::formatMoney($row['ordcrs_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
-                'order_pmethod_id' => $paymentMethod[$row['order_pmethod_id']] ?? Label::getLabel('LBL_NA'),
                 'order_addedon' => MyDate::formatDate($row['order_addedon']),
                 'ordcrs_status' => OrderCourse::getStatuses($row['ordcrs_status']),
             ]);

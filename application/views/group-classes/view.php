@@ -59,6 +59,16 @@ $teacherName = $class['user_full_name'];
                                         </span>
                                         <span class="view-list__item-label"><?php echo Label::getLabel('LBL_SUBJECT'); ?> : <?php echo $class['grpcls_tlang_name']; ?></span>
                                     </li>
+                                    <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                                        <li class="view-list__item">
+                                            <span class="view-list__item-media margin-right-2">
+                                                <svg class="icon icon--language" height="24" id="icon" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                                <g id="grid_system"/><g id="_icons"><g><circle cx="12" cy="17.5" r="1.5"/><path d="M19.9,18.5l0.8-0.8c0.4-0.4,0.4-1,0-1.4s-1-0.4-1.4,0l-0.8,0.8l-0.8-0.8c-0.4-0.4-1-0.4-1.4,0s-0.4,1,0,1.4l0.8,0.8    l-0.8,0.8c-0.4,0.4-0.4,1,0,1.4c0.2,0.2,0.5,0.3,0.7,0.3s0.5-0.1,0.7-0.3l0.8-0.8l0.8,0.8c0.2,0.2,0.5,0.3,0.7,0.3    s0.5-0.1,0.7-0.3c0.4-0.4,0.4-1,0-1.4L19.9,18.5z"/><path d="M12,12.2c-1.4,0-2.7,0.6-3.6,1.6c-0.4,0.4-0.4,1,0,1.4c0.4,0.4,1,0.4,1.4,0c1.2-1.3,3.2-1.3,4.3,0    c0.2,0.2,0.5,0.3,0.7,0.3c0.2,0,0.5-0.1,0.7-0.3c0.4-0.4,0.4-1,0-1.4C14.7,12.8,13.4,12.2,12,12.2z"/><path d="M16.8,12.2c0.2,0.2,0.4,0.3,0.7,0.3c0.3,0,0.5-0.1,0.7-0.3c0.4-0.4,0.4-1,0-1.4c-1.7-1.6-3.9-2.5-6.1-2.5    s-4.5,0.9-6.1,2.5c-0.4,0.4-0.4,1,0,1.4c0.4,0.4,1,0.4,1.4,0c1.3-1.3,3-2,4.8-2S15.4,10.9,16.8,12.2z"/><path d="M19.3,9.2c0.2,0.2,0.4,0.3,0.7,0.3c0.3,0,0.5-0.1,0.7-0.3c0.4-0.4,0.3-1-0.1-1.4c-2.4-2.2-5.5-3.4-8.7-3.4    S5.8,5.5,3.3,7.7c-0.4,0.4-0.4,1-0.1,1.4c0.4,0.4,1,0.4,1.4,0.1C6.8,7.3,9.3,6.3,12,6.3S17.2,7.3,19.3,9.2z"/></g></g>
+                                                </svg>
+                                            </span>
+                                            <span class="view-list__item-label"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
+                                        </li>
+                                    <?php } ?>
                                     <li class="view-list__item">
                                         <span class="view-list__item-media margin-right-2">
                                             <svg class="icon icon--calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
@@ -121,6 +131,37 @@ $teacherName = $class['user_full_name'];
                                                 </svg>
                                             </span>
                                             <span class="view-list__item-label"><?php echo str_replace('{seats}', $seatleft, Label::getLabel('LBL_HURRY_ONLY_{seats}_SEATS_LEFT')); ?></span>
+                                        </li>
+                                    <?php } ?>
+                                    <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                                        <li class="view-list__item">
+                                            <span class="view-list__item-media margin-right-2">
+                                                <svg class="icon icon--address" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512">
+                                                             <g>
+                                                                     <path d="M341.476,338.285c54.483-85.493,47.634-74.827,49.204-77.056C410.516,233.251,421,200.322,421,166
+                                                                    C421,74.98,347.139,0,256,0C165.158,0,91,74.832,91,166c0,34.3,10.704,68.091,31.19,96.446l48.332,75.84
+                                                                    C118.847,346.227,31,369.892,31,422c0,18.995,12.398,46.065,71.462,67.159C143.704,503.888,198.231,512,256,512
+                                                                    c108.025,0,225-30.472,225-90C481,369.883,393.256,346.243,341.476,338.285z M147.249,245.945
+                                                                    c-0.165-0.258-0.337-0.51-0.517-0.758C129.685,221.735,121,193.941,121,166c0-75.018,60.406-136,135-136
+                                                                    c74.439,0,135,61.009,135,136c0,27.986-8.521,54.837-24.646,77.671c-1.445,1.906,6.094-9.806-110.354,172.918L147.249,245.945z
+                                                                    M256,482c-117.994,0-195-34.683-195-60c0-17.016,39.568-44.995,127.248-55.901l55.102,86.463
+                                                                    c2.754,4.322,7.524,6.938,12.649,6.938s9.896-2.617,12.649-6.938l55.101-86.463C411.431,377.005,451,404.984,451,422
+                                                                    C451,447.102,374.687,482,256,482z"/>
+                                                            </g>
+                                                            <g>
+                                                                <path d="M256,91c-41.355,0-75,33.645-75,75s33.645,75,75,75c41.355,0,75-33.645,75-75S297.355,91,256,91z M256,211
+                                                                    c-24.813,0-45-20.187-45-45s20.187-45,45-45s45,20.187,45,45S280.813,211,256,211z"/>
+                                                            </g>
+                                                </svg>
+                                            </span>
+                                            <span class="view-list__item-label">
+                                                <a href="javascript:void(0);" onclick="viewAddress('<?php echo $class['grpcls_address_id']; ?>');">
+                                                    <?php
+                                                        $address = $class['grpcls_address'];
+                                                        echo Label::getLabel('LBL_ADDRESS'); ?> : <?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+                                                    ?>
+                                                </a>
+                                            </span>
                                         </li>
                                     <?php } ?>
                                 </ul>
@@ -241,3 +282,4 @@ $teacherName = $class['user_full_name'];
     </section>
 <?php } ?>
 <?php echo $this->includeTemplate('_partial/shareThisScript.php'); ?>
+<script src="//maps.googleapis.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLE_API_KEY', FatUtility::VAR_STRING, '') ?>&libraries=places&v=weekly" defer></script>

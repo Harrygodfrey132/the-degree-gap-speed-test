@@ -45,7 +45,7 @@ class OrderPackage extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL, 'ordpkg');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordpkg.ordpkg_package_id', 'grpcls');
-        $srch->addMultipleFields(['ordpkg.ordpkg_package_id', 'grpcls.grpcls_title as package_name']);
+        $srch->addMultipleFields(['ordpkg.ordpkg_package_id', 'grpcls.grpcls_title as package_name', 'ordpkg_offline']);
         if ($langId > 0) {
             $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'grpcls.grpcls_id = gclang.gclang_grpcls_id and gclang_lang_id = ' . $langId, 'gclang');
             $srch->addFld('IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as package_name');

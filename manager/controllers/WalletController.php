@@ -57,7 +57,6 @@ class WalletController extends AdminBaseController
         $this->set('post', $post);
         $this->set('orders', $orders);
         $this->set('recordCount', $srch->recordCount());
-        $this->set('paymentMethod', OrderPayment::getMethods());
         $this->set('canEdit', $this->objPrivilege->canEditWalletOrders(true));
         $this->_template->render(false, false);
     }

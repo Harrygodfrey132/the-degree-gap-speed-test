@@ -524,7 +524,7 @@ class Cronjob
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::SCHEDULED);
         $srch->addCondition('ordles.ordles_lesson_endtime', '<', $convertedTime);
-        $srch->addCondition('ordles.ordles_teacher_starttime', 'IS NOT', 'mysql_func_NULL', 'AND', true);
+        $srch->addDirectCondition("((ordles_offline = '" . AppConstant::NO . "' AND ordles_teacher_starttime IS NOT NULL) OR (ordles_offline = '" . AppConstant::YES . "'))");
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
@@ -549,18 +549,19 @@ class Cronjob
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
         $srch->addCondition('grpcls.grpcls_end_datetime', '<', $convertedTime);
-        $srch->addCondition('grpcls.grpcls_teacher_starttime', 'IS NOT', 'mysql_func_NULL', 'AND', true);
-        $srch->addDirectCondition('ordcls.ordcls_endtime IS NULL');
+        $srch->addDirectCondition('((grpcls.grpcls_offline = ' . AppConstant::NO . ' AND grpcls.grpcls_teacher_starttime IS NOT NULL AND ordcls.ordcls_endtime IS NULL) OR grpcls_offline = ' . AppConstant::YES . ')');
+
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::SCHEDULED);
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields([
-            'grpcls_parent', 'ordcls_status', 'ordcls_order_id', 'grpcls_id', 'ordcls_id', 'orders.order_user_id'
+            'grpcls_parent', 'ordcls_status', 'ordcls_order_id', 'grpcls_id', 'ordcls_id', 'orders.order_user_id',
+            'grpcls_offline'
         ]);
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
         while ($row = $db->fetch($resultSet)) {
-            $class = ['grpcls_parent' => $row['grpcls_parent'], 'order_id' => $row['ordcls_order_id']];
+            $class = ['grpcls_parent' => $row['grpcls_parent'], 'order_id' => $row['ordcls_order_id'], 'grpcls_offline' => $row['grpcls_offline']];
             $ordClass = new GroupClass($row['grpcls_id'], $row['order_user_id'], User::SYSTEMS);
             if (!$ordClass->complete($class)) {
                 return $ordClass->getError();

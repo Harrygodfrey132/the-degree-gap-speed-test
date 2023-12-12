@@ -449,7 +449,29 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_REWARDS_TO_REFERREE_ON_FIRST_PURCHASE', "Number of reward points to be received by the referree on first purchase after signup through referral link");
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_ENABLE/DISABLE_REFERRAL_MODULE', "Enable/disable refer and earn module.");
 
+ALTER TABLE `tbl_order_subscriptions` ADD `ordsub_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordsub_id`; 
+ALTER TABLE `tbl_order_packages` ADD `ordpkg_offline` TINYINT(4) NOT NULL DEFAULT '0' AFTER `ordpkg_id`; 
+
+ALTER TABLE `tbl_order_lessons` CHANGE `ordles_address_id` `ordles_address` TEXT NOT NULL; 
+UPDATE `tbl_order_lessons` SET `ordles_address` = '' WHERE `tbl_order_lessons`.`ordles_address` = '0';
+UPDATE tbl_users SET user_offline_sessions = '0' WHERE user_id NOT IN (select usradd_user_id FROM tbl_user_addresses group by usradd_user_id);
+ALTER TABLE `tbl_order_classes` ADD `ordcls_address` TEXT NOT NULL AFTER `ordcls_grpcls_id`; 
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_DEFAULT_RADIUS_SEARCH_INFO', "Default radius for searching with location.");
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.2.20231129' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 UPDATE `tbl_language_labels` SET `label_caption`='Course Order' WHERE `label_key` = 'ADMTXN_COURSE';
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_TEACHER_SESSION_END_DURATION_INFO', "Duration till the teacher can end session after the meeting");
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_TEACHER_END_SESSION_DURATION', '1', '0');
+
+-- -------------------------------
+
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_COPYRIGHT_TEXT';
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_DEVELOPED_BY_TEXT';
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_COPYRIGHT_TEXT', "Copyright {year} {product}");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_DEVELOPED_BY_TEXT', "Developed by {owner}");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_COPYRIGHT_TEXT', "Copyright {year} {product}");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_DEVELOPED_BY_TEXT', "Developed by {owner}");
+

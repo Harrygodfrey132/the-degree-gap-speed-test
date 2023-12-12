@@ -6387,7 +6387,12 @@ img {
   .geo-location input[type="search"],
   .geo-location input[type="text"] {
     height: 3.5rem;
-    line-height: 3.5rem; }
+    line-height: 3.5rem;
+    padding-right: 12rem; }
+    @media (max-width: 767px) {
+      .geo-location input[type="search"],
+      .geo-location input[type="text"] {
+        padding-right: 5rem; } }
   .geo-location-wrap {
     position: relative; }
   .geo-location .btn-detect {
@@ -6423,10 +6428,28 @@ img {
   border-radius: 10px; }
   @media (min-width: 992px) {
     #facebox iframe {
-      min-width: 800px; } }
+      min-width: 500px; } }
 
 input.btn--block {
   width: 100%; }
+
+.card-flex-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 1rem;
+  min-height: 30px; }
+
+.icon.icon--status {
+  width: 18px;
+  height: 18px; }
+
+.card-badge.badge {
+  margin: 0;
+  padding: 2px 8px; }
 
 /*cookies*/
 .cc-window {
@@ -12098,7 +12121,8 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
   bottom: 0;
   margin: 0;
   padding: var(--padding-4) 5px;
-  background-color: var(--color-white); }
+  background-color: var(--color-white);
+  z-index: 1; }
   .form-action-sticky .caption-wraper {
     display: none; }
   .form-action-sticky .field_cover {
