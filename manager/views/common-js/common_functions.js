@@ -141,7 +141,6 @@ $(document).ready(function () {
                 fcom.makeUrl("PageLangData", "displayAlert"),
                 data,
                 function (t) {
-                    fcom.process();
                     $(".alertWarningJs").remove();
                     $(".mainHeaderJs").append(t.html);
                 }
