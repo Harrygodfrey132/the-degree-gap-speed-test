@@ -466,6 +466,7 @@ UPDATE `tbl_language_labels` SET `label_caption`='Course Order' WHERE `label_key
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'HAF_TEACHER_SESSION_END_DURATION_INFO', "Duration till the teacher can end session after the meeting");
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_TEACHER_END_SESSION_DURATION', '1', '0');
 
+
 -- -------------------------------
 
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_COPYRIGHT_TEXT';
@@ -474,4 +475,7 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_DEVELOPED_BY_TEXT', "Developed by {owner}");
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_COPYRIGHT_TEXT', "Copyright {year} {product}");
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_DEVELOPED_BY_TEXT', "Developed by {owner}");
+
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.3.20231212' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 

@@ -1,3 +1,35 @@
+## TV-4.8.3.20231212
+
+Tasks:
+
+    task-113827 - Design Integration- Offline Classes
+    task-112289 - Offline Sessions | Address Management - Admin Dashboard
+    task-112378 - Offline Sessions | Address Management - Users Dashboard
+    task-112996 - Offline Sessions | Group classes
+    task-112994 - Offline Sessions | Checkout Management 
+    task-113290 - Radius Search | Offline Sessions
+    task-115471 - UAT Pointers - Offline Classes Module
+
+Fixes:
+
+    #078110 - Course videos alignment is not correct.
+    #078096 - The details under the Account column on the Withdraw Requests page are displayed in a continuous manner rather than starting in a new line for a specific data entry on the Admin Panel.
+    #078094 - The info/warning icon present alongside the page description, when clicked displays the processing popup continuously without closing on the Admin Panel.
+    #078092 - If a teacher has not uploaded any certificates while applying as a teacher, then the text "Certificate" is displayed under the Uploaded Certificate column on the Teacher Request Page.
+    #078090 - For a user applying to teach, the label "Signing up for Teacher" is not colored or highlighted as in the previous versions of the platform on the Users page under Manage Users on the Admin panel.
+    #078089 - The location of the Action Form is not displayed at the correct location as in the previous versions of the platform.
+    #078087 - The borders of the select box containing Take Action and text box containing Admin Comments are not visible to the admin while resolving the escalated issue by a learner
+    #078086 - For read-only permission granted to a sub-admin, both Edit and Delete buttons are non-clickable for Media but are still displayed to the sub-admin.
+    #078084 - For read-only permission granted to a sub-admin of Page Language Data, there is an Action column present on the page for read-only permission which is redundant.
+    #078081 - For read-only permission granted to a sub-admin of States, the Add button and Action button are displayed even if they are non-clickable.
+    #077990 - Special character are not rendering properly on home search
+    #077861 - Change the description of course earnings as the order ID is coming
+    #077802 - The style of table is displayed differently on the Content Blocks as compared to the other pages where such functionality is present on the platform
+    #077755 - There is an inconsistency while saving data in the Arabic language as at some locations the data entry follows RTL while at others it follows LTR
+    #077738 - There is no change overview for the mouse when hovered over the movable listing icon
+    #077732 - The alignment of edit, delete, and preview icons is not displaying properly.
+    #077719 - There is no distinction on the basis of colour changes on the save buttons as it is on other buttons throughout the admin panel
+
 ## TV-4.8.2.20231129
 
 Tasks:
