@@ -13,7 +13,9 @@ $search->getField('btn_clear')->addFieldtagAttribute('onclick', 'clearSearch();'
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
+            <?php if($canEdit) { ?>
                 <a href="javascript:void(0);" onclick="form(0);" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD'); ?></a>
+            <?php } ?>
                 <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
