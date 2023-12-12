@@ -35,7 +35,7 @@
                         $td->appendElement('plaintext', [], UserQualification::getExperienceTypeArr()[$row['uqualification_experience_type']] . '<br/>' . $row['uqualification_start_year'] . '-' . $row['uqualification_end_year'], true);
                         break;
                     case 'certificate_file':
-                        $td->appendElement('span', ['class' => 'td__caption -hide-desktop -show-mobile'], Label::getLabel('LBL_CERTIFICATE'));
+                        $td->appendElement('span', ['class' => 'td__caption -hide-desktop -show-mobile'], '');
                         $span = $td->appendElement('span', ['class' => 'td__data'], '');
                         if (!empty($row['file_id'])) {
                             $a = $span->appendElement('a', ["target" => "_blank", 'href' => MyUtility::makeFullUrl('Image', 'download', [Afile::TYPE_USER_QUALIFICATION_FILE, $row['uqualification_id']])], '');
