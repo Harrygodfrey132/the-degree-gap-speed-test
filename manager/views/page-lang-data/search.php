@@ -6,7 +6,7 @@ $arr_flds = [
     'plang_key' => Label::getLabel('LBL_PAGE_KEY'),
     'plang_title' => Label::getLabel('LBL_TITLE'),
 ];
-if ($canEdit || $canViewAdminPermissions) {
+if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
 }
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table-dashed']);
