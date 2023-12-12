@@ -26,6 +26,7 @@ class StatesController extends AdminBaseController
     public function index()
     {
         $this->set("search", $this->getSearchForm($this->siteLangId));
+        $this->set('canEdit', $this->objPrivilege->canEditStates(true));
         $this->_template->render();
     }
 
@@ -56,7 +57,7 @@ class StatesController extends AdminBaseController
             return ['post' => $post, 'srch' => $srch];
         }
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $this->set("canEdit", true);
+        $this->set('canEdit', $this->objPrivilege->canEditStates(true));
         $this->set('activeInactiveArr', AppConstant::getActiveArr());
         $this->set('page', $page);
         $this->set('pageSize', $pagesize);
