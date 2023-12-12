@@ -121,7 +121,7 @@ class Lesson extends MyAppModel
             'ordles_status' => Lesson::COMPLETED,
             'ordles_ended_by' => $this->userType
         ]);
-        if ($lesson['ordles_offline'] == AppConstant::YES) {
+        if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
             $this->assignValues([
                 'ordles_teacher_starttime' => $lesson['ordles_lesson_starttime'],
                 'ordles_student_starttime' => $lesson['ordles_lesson_starttime'],

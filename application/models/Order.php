@@ -76,6 +76,9 @@ class Order extends MyAppModel
                 $this->error = Label::getLabel('LBL_LESSON_NOT_AVAILABLE');
                 return false;
             }
+            if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($lesson['ordles_teacher_id'])) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE._PLEASE_TRY_AGAIN'));
+            }
             $comm = Commission::getCommission($lesson['ordles_teacher_id']);
             $lessonData = [
                 'ordles_type' => $lesson['ordles_type'],
@@ -173,6 +176,9 @@ class Order extends MyAppModel
             if (!empty($unpaidSeatCount) && $class['grpcls_total_seats'] <= ($unpaidSeatCount + $class['grpcls_booked_seats'])) {
                 $this->error = Label::getLabel('LBL_PROCESSING_CLASS_ORDER_TEXT');
                 return false;
+            }
+            if (isset($value['grpcls_offline']) && $value['grpcls_offline'] == AppConstant::YES && $class['grpcls_offline'] == AppConstant::NO) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_CLASS_NOT_AVAILABLE_AS_OFFLINE._PLEASE_TRY_AGAIN'));
             }
             $amount = OfferPrice::applyClassOffer($this->userId, $class);
             $comm = Commission::getCommission($class['grpcls_teacher_id']);

@@ -41,7 +41,7 @@
             }
             var action = fcom.makeUrl('Classes', 'endMeeting');
             fcom.ajax(action, { classId: classId }, function (response) {
-                // reloadPage(3000);
+                reloadPage(3000);
             });
         }
     };

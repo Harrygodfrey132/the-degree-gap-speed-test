@@ -115,6 +115,13 @@
                                                     <?php echo $class['grpcls_total_seats']; ?> <?php echo Label::getLabel('LBL_SEATS'); ?>
                                                 </span>
                                             </div>
+                                            <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                                                <div class="card-element__item">
+                                                    <a href="javascript:void(0);" class="tags__item badge badge--curve color-primary -float-right margin-0 ">
+                                                        <?php echo Label::getLabel('LBL_OFFLINE'); ?>
+                                                    </a>
+                                                </div>
+                                            <?php } ?>
                                         </div>
                                         <h4 class="card-price color-primary margin-top-4 bold-700">
                                             <?php echo MyUtility::formatMoney($class['grpcls_entry_fee']); ?>

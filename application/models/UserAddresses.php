@@ -172,6 +172,7 @@ class UserAddresses extends MyAppModel
         $srch->addCondition('usradd.usradd_id', '=', $this->getMainTableRecordId());
         $srch->addMultipleFields(['usradd.*', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name', 'IFNULL(clang.country_name, c.country_identifier) AS country_name']);
         $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 }

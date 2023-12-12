@@ -93,13 +93,13 @@
                 <div class="card-element__item">
                     <span><?php echo $class['grpcls_total_seats']; ?> <?php echo Label::getLabel('LBL_SEATS'); ?></span>
                 </div>
-                <div class="card-element__item">
-                    <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                    <div class="card-element__item">
                         <a href="javascript:void(0);" class="tags__item badge badge--curve color-primary -float-right margin-0 ">
                             <?php echo Label::getLabel('LBL_OFFLINE'); ?>
                         </a>
-                    <?php } ?>
-                </div>
+                    </div>
+                <?php } ?>
             </div>
 
             <h4 class="card-price color-primary margin-top-5 bold-700"><?php echo MyUtility::formatMoney($class['grpcls_entry_fee']); ?></h4>

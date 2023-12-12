@@ -159,6 +159,9 @@ class CartController extends LoggedUserController
         ) {
             FatUtility::dieJsonError(Label::getLabel('LBL_YOU_ALLREADY_AVAILED_FREE_TRIAL_LESSON'));
         }
+        if (isset($post['ordles_offline']) && $post['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($post['ordles_teacher_id'])) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
+        }
         if (!$cart->addLesson($post)) {
             MyUtility::dieJsonError($cart->getError());
         }
