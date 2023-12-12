@@ -1,34 +1,48 @@
 <div class="page__footer">
     <div class="container container--fluid">
         <div class="row">
-            <div class="col-md-6">
-                <div class="footer-nav">
-                    <ul>
-                        <li><a href="<?php echo MyUtility::makeUrl('', '', [], CONF_WEBROOT_FRONT_URL); ?>"><?php echo Label::getLabel('LBL_HOME'); ?></a></li>
-                        <li><a href="<?php echo MyUtility::makeUrl('Teachers', '', [], CONF_WEBROOT_FRONT_URL); ?>"><?php echo Label::getLabel('LBL_FIND_A_TUTOR'); ?></a></li>
-                        <?php if ($siteUser['user_is_teacher'] == AppConstant::NO) { ?>
-                            <li><a href="<?php echo MyUtility::makeUrl('TeacherRequest', '', [], CONF_WEBROOT_FRONT_URL); ?>"><?php echo Label::getLabel('LBL_APPLY_TO_TEACH'); ?></a></li>
-                        <?php } ?>
-                    </ul>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <p class="small align-right">
-                    <?php
-                    if (MyUtility::isDemoUrl()) {
-                        echo CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT'), ['{YEAR}' => '&copy; ' . date("Y"), '{PRODUCT}' => '<a target="_blank"  href="https://yo-coach.com">Yo!Coach</a>', '{OWNER}' => '<a target="_blank"  class="underline color-primary" href="https://www.fatbit.com/">FATbit Technologies</a>']);
-                    } else {
-                        ?>
-                        <p>
-                            Copyright &copy; <?php echo date("Y"); ?>
-                            <span class="bold-600"><?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, ''); ?></span>.
-                            Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com/online-learning-consultation-marketplace-platform.html">FATbit</a>.
-                        </p>
+            <?php if (MyUtility::isDemoUrl() || true == WHITE_LABELED) { ?>
+                <?php
+                $url = (false == WHITE_LABELED) ? '<a target="_blank"  href="http://yo-coach.com">' . FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach') . '</a>' : FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach');
+                $replacements = array(
+                    '{year}' => '&copy; ' . date("Y"),
+                    '{product}' => '<span class="bold-600">' . $url . '</span>',
+                    '{owner}' => '<a target="_blank" rel="nofollow" class="underline color-primary" href="https://www.fatbit.com">FATbit Technologies</a>',
+                );
+                ?>
+                <div class="col-md-6">
+                    <div class="footer-nav">
                         <?php
-                    }
-                    ?>
-                </p>
-            </div>
+                        echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT', $siteLangId), $replacements);
+                        ?>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <p class="small align-right">
+                        <?php
+                        if (false == WHITE_LABELED) {
+                            echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_DEVELOPED_BY_TEXT', $siteLangId), $replacements);
+                        }
+                        ?>
+                    </p>
+                </div>
+            <?php } else { ?>
+                <div class="col-md-6">
+                    <div class="footer-nav">
+                        Copyright &copy; <?php echo date("Y"); ?>
+                        <span class="bold-600">
+                            <a target="_blank" href="https://yo-coach.com">
+                                <?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?>
+                            </a>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <p class="small align-right">
+                        Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>
+                    </p>
+                </div>
+            <?php } ?>
         </div>
     </div>
 </div>
@@ -84,7 +98,7 @@
         $('.list-inline li').removeClass('is-active');
         $(this).addClass('is-active');
     });
-    $(document).ready(function () {
+    $(document).ready(function() {
         /* COMMON TOGGLES */
         var _body = $('html');
         var _toggle = $('.trigger-js');
