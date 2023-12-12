@@ -53,9 +53,9 @@ foreach ($arrListing as $sn => $row) {
                 $txt = '';
                 switch ($row["pmethod_code"]) {
                     case BankPayout::KEY:
-                        $txt .= '<strong>' . $labelBankName . ': </strong>' . $row["withdrawal_bank"] . ' ';
+                        $txt .= '<strong>' . $labelBankName . ': </strong>' . $row["withdrawal_bank"] . '<br>';
                         $txt .= '<strong>' . $labelAcName . ': </strong>' . $row["withdrawal_account_holder_name"] . '<br>';
-                        $txt .= '<strong>' . $labelAcNumber . ': </strong>' . $row["withdrawal_account_number"] . ' ';
+                        $txt .= '<strong>' . $labelAcNumber . ': </strong>' . $row["withdrawal_account_number"] . '<br>';
                         $txt .= '<strong>' . $labelIfsc . ': </strong>' . $row["withdrawal_ifc_swift_code"] . '<br>';
                         if (!empty($row["withdrawal_bank_address"])) {
                             $txt .= '<strong>' . $labelBankAddress . ': </strong>' . nl2br($row["withdrawal_bank_address"]) . '<br>';
