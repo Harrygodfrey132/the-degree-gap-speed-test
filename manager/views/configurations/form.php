@@ -115,6 +115,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php $logoImg =  MyUtility::getLogo($lang_id); ?>
                             <?php echo $logoImg; ?>
                             <div class="dropzone-uploaded-action">
+                            <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
                                         <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $fronLogo->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
@@ -135,6 +136,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                         </li>
                                     <?php } ?>
                                 </ul>
+                            <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -161,6 +163,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php $img =  MyUtility::getFavicon($lang_id) . '?' . time(); ?>
                             <img src=" <?php echo $img; ?>">
                             <div class="dropzone-uploaded-action">
+                            <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
                                         <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $faviconFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
@@ -181,6 +184,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                         </li>
                                     <?php } ?>
                                 </ul>
+                            <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -207,6 +211,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_BLOG_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                             <img src=" <?php echo $img; ?>">
                             <div class="dropzone-uploaded-action">
+                            <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
                                         <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $blogImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
@@ -227,6 +232,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                         </li>
                                     <?php } ?>
                                 </ul>
+                            <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -253,6 +259,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_LESSON_PAGE_IMAGE, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                             <img src=" <?php echo $img; ?>">
                             <div class="dropzone-uploaded-action">
+                            <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
                                         <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $lessonImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
@@ -273,6 +280,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                         </li>
                                     <?php } ?>
                                 </ul>
+                            <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -299,6 +307,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_APPLY_TO_TEACH_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                             <img src=" <?php echo $img; ?>">
                             <div class="dropzone-uploaded-action">
+                            <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
                                         <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $applyToTeachImage->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
@@ -319,6 +328,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                         </li>
                                     <?php } ?>
                                 </ul>
+                            <?php } ?>
                             </div>
                         </div>
                     </div>
@@ -349,6 +359,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                 <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_CERTIFICATE_LOGO, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
                                 <img src=" <?php echo $img; ?>">
                                 <div class="dropzone-uploaded-action">
+                                <?php if($canEdit) { ?>
                                     <ul class="actions">
                                         <li>
                                             <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $certLogoFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
@@ -369,6 +380,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                             </li>
                                         <?php } ?>
                                     </ul>
+                                <?php } ?>
                                 </div>
                             </div>
                         </div>
