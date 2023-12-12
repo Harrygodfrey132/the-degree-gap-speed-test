@@ -8,9 +8,7 @@ $arr_flds = [
     'ordsub_enddate' => Label::getLabel('LBL_END_DATE'),
     'learner_name' => Label::getLabel('LBL_LEARNER'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
-    'order_total_amount' => Label::getLabel('LBL_AMOUNT'),
-    'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
-    'order_reward_value' => Label::getLabel('LBL_REWARDS'),
+    'service_type' => Label::getLabel('LBL_SERVICE_TYPE'),
     'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
     'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
     'order_addedon' => Label::getLabel('LBL_DATETIME'),
@@ -44,15 +42,14 @@ foreach ($subscriptions as $row) {
             case 'order_type':
                 $td->appendElement('plaintext', [], Order::getTypeArr($row[$key]), true);
                 break;
-            case 'order_total_amount':
             case 'order_net_amount':
-            case 'ordles_discount':
-            case 'order_discount_value':
-            case 'order_reward_value':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
                 break;
             case 'order_payment_status':
                 $td->appendElement('plaintext', [], Order::getPaymentArr($row[$key]), true);
+                break;
+            case 'service_type':
+                $td->appendElement('plaintext', [], AppConstant::getServiceType($row['ordsub_offline']), true);
                 break;
             case 'ordsub_status':
                 $status = $statuses[$row[$key]];

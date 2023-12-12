@@ -114,7 +114,7 @@ $isCourseEnabled = Course::isEnabled();
         </div>
         <div class="col-12">
             <div class="geo-location_body mt-4" style="display: none;">
-                <div class="geo-location d-md-flex align-items-center">
+                <div class="geo-location col-lg-7 -no-padding-left align-items-center">
                     <div class="geo-location-top">
                         <div class="geo-location-wrap">
                             <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
@@ -124,15 +124,6 @@ $isCourseEnabled = Course::isEnabled();
                                 </svg>
                                 <span class="btn-detect-txt"> <?php echo Label::getLabel('LBL_DETECT_MY_LOCATION'); ?></span>
                             </button>
-                        </div>
-                    </div>
-                    <div class="geo-location-bottom d-flex align-items-center">
-                        <label class="radius" for="radius">
-                            <?php echo Label::getLabel('LBL_Radius') ?>:
-                            <strong><span class="range-js"><?php echo $post['user_radius'] ?></span> <?php echo Label::getLabel('LBL_Kms'); ?> </strong>
-                        </label>
-                        <div class="geo-location-radius ml-5">
-                            <input min=10 max=100 class="geo-location_range geo-location_input pac-target-input gloc_autocomplete" id="radius" onchange="searchRadius(this.value)" size="50" placeholder="Enter Radius" autocomplete="off" data-field-caption="Address" type="range" name="user_radius" value="<?php echo $post['user_radius'] ?>">
                         </div>
                     </div>
                 </div>
@@ -382,5 +373,5 @@ $isCourseEnabled = Course::isEnabled();
 <?php } ?>
 <script>
     autoCompleteGoogle();
-    toggleAdressSrch(<?php echo $post['user_offline_sessions'] ?>);
+    toggleAdressSrch(<?php echo $post['user_offline_sessions'] ?? 0 ?>);
 </script>

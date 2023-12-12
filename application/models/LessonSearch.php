@@ -99,8 +99,10 @@ class LessonSearch extends YocoachSearch
             $this->addCondition('ordles.ordles_teacher_id', '=', $post['ordles_teacher_id']);
         }
         if (isset($post['order_payment_status']) && $post['order_payment_status'] !== '') {
-
             $this->addCondition('orders.order_payment_status', '=', $post['order_payment_status']);
+        }
+        if (isset($post['ordles_offline']) && $post['ordles_offline'] !== '') {
+            $this->addCondition('ordles_offline', '=', $post['ordles_offline']);
         }
         if (!empty($post['order_addedon_from'])) {
             $fromDate = MyDate::formatToSystemTimezone($post['order_addedon_from'] . ' 00:00:00');
@@ -206,7 +208,9 @@ class LessonSearch extends YocoachSearch
             $row['ordles_lesson_time_info'] = '';
             if (Lesson::SCHEDULED == $row['ordles_status']) {
                 if ($row['ordles_currenttime_unix'] > $row['ordles_endtime_unix']) {
-                    $row['ordles_lesson_time_info'] = $passedLabel;
+                    if ($row['ordles_offline'] == AppConstant::NO) {
+                        $row['ordles_lesson_time_info'] = $passedLabel;
+                    }
                 } elseif ($row['ordles_currenttime_unix'] > $row['ordles_starttime_unix']) {
                     $row['ordles_lesson_time_info'] = $ongoingLabel;
                 }
@@ -222,13 +226,10 @@ class LessonSearch extends YocoachSearch
             $row['canCancelLesson'] = $this->canCancelLesson($row);
             $row['canScheduleLesson'] = $this->canScheduleLesson($row);
             $row['canRescheduleLesson'] = $this->canRescheduleLesson($row);
+            $row['canEnd'] = $this->canEnd($row);
             if ($single) {
-                $row['canEnd'] = $this->canEnd($row);
                 $row['canJoin'] = $this->canJoin($row);
                 $row['statusInfoLabel'] = $this->statusInfoLabel($row);
-            }
-            if($row['ordles_offline']){
-                $row['address'] = $this->addAddress($row);
             }
             $rows[$key] = $row;
         }
@@ -405,9 +406,24 @@ class LessonSearch extends YocoachSearch
             return false;
         }
         if ($this->userType == User::LEARNER) {
+            if ($lesson['ordles_offline'] == AppConstant::YES) {
+                return false;
+            }
             return (!empty($lesson['ordles_student_starttime']) && empty($lesson['ordles_student_endtime']));
         }
-        return (!empty($lesson['ordles_teacher_starttime']) && empty($lesson['ordles_teacher_endtime']));
+        if ($lesson['ordles_offline'] == AppConstant::NO && !empty($lesson['ordles_teacher_starttime']) && empty($lesson['ordles_teacher_endtime'])) {
+            return true;
+        }
+        if ($lesson['ordles_offline'] == AppConstant::YES && empty($lesson['ordles_teacher_endtime'])) {
+            $currentTime = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
+            $startTime = strtotime($lesson['ordles_lesson_starttime']);
+            $duration = FatApp::getConfig('CONF_TEACHER_END_SESSION_DURATION');
+            $endTime = strtotime('+' . $duration . ' hour', strtotime($lesson['ordles_lesson_endtime']));
+            if ($startTime < $currentTime && $currentTime <= $endTime) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -483,7 +499,7 @@ class LessonSearch extends YocoachSearch
         $frm->addDateField(Label::getLabel('LBL_LESSON_ENDDATE'), 'ordles_lesson_endtime', '', ['readonly' => 'readonly']);
         $frm->addRadioButtons(Label::getLabel('LBL_VIEW'), 'view', AppConstant::getDisplayViews(), AppConstant::VIEW_LISTING);
         $frm->addRadioButtons(Label::getLabel('LBL_STATUS'), 'ordles_status', $status, '-1');
-        $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_LESSONS'), 'ordles_offline', AppConstant::YES, [], false);
+        $frm->addSelectBox(Label::getLabel('LBL_OFFLINE_LESSONS'), 'ordles_offline', AppConstant::getServiceType());
         if ($forCalendar) {
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');
@@ -551,7 +567,7 @@ class LessonSearch extends YocoachSearch
             'ordles.ordles_reviewed' => 'ordles_reviewed',
             'ordles.ordles_metool_id' => 'ordles_metool_id',
             'ordles.ordles_offline' => 'ordles_offline',
-            'ordles.ordles_address_id' => 'ordles_address_id',
+            'ordles.ordles_address' => 'ordles_address',
             'teacher.user_country_id' => 'teacher_country_id',
             'teacher.user_username' => 'teacher_username',
             'teacher.user_first_name' => 'teacher_first_name',
@@ -587,12 +603,6 @@ class LessonSearch extends YocoachSearch
             }
         }
         return $classes;
-    }
-
-    private function addAddress($row)
-    {
-        $address = new UserAddresses($row['ordles_teacher_id']);
-        return $address->getAll($this->langId , [$row['ordles_address_id']])[0];
     }
 
 }

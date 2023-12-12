@@ -51,18 +51,6 @@
         });
     };
 
-    endMeeting = function (classId) {
-        if (confirm(endClassConfirmMsg)) {
-            if (typeof statusInterval !== 'undefined') {
-                clearInterval(statusInterval);
-            }
-            var action = fcom.makeUrl('Classes', 'endMeeting');
-            fcom.ajax(action, {classId: classId}, function (response) {
-                reloadPage(3000);
-            });
-        }
-    };
-
     checkStatus = function (classId) {
         statusInterval = setInterval(function () {
             var action = fcom.makeUrl('Classes', 'checkStatus', [classId]);

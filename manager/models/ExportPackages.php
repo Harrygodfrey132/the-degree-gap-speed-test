@@ -17,12 +17,9 @@ class ExportPackages extends Export
             'learner_name' => Label::getLabel('LBL_LEARNER'),
             'teacher_name' => Label::getLabel('LBL_TEACHER'),
             'grpcls_tlang_id' => Label::getLabel('LBL_LANGUAGE'),
-            'ordpkg_amount' => Label::getLabel('LBL_TOTAL'),
-            'ordpkg_discount' => Label::getLabel('LBL_DISCOUNT'),
-            'ordpkg_reward_discount' => Label::getLabel('LBL_REWARDS'),
+            'service_type' => Label::getLabel('LBL_SERVICE_TYPE'),
             'ordpkg_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
-            'order_pmethod_id' => Label::getLabel('LBL_PAY_METHOD'),
             'order_addedon' => Label::getLabel('LBL_DATETIME'),
             'ordpkg_status' => Label::getLabel('LBL_STATUS'),
         ];
@@ -31,15 +28,15 @@ class ExportPackages extends Export
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
             '(ordpkg_amount - ordpkg_discount - ordpkg_reward_discount) AS ordpkg_net_amount',
             'ordpkg_amount', 'ordpkg_discount', 'order_id', 'ordpkg_id', 'grpcls_tlang_id',
-            'order_payment_status', 'ordpkg_status', 'order_pmethod_id', 'order_addedon', 'ordpkg_reward_discount'
+            'order_payment_status', 'ordpkg_status', 'ordpkg_offline', 'order_addedon'
         ];
     }
 
     public function writeData($fh, $rs): int
     {
         $count = 0;
-        $payins = PaymentMethod::getPayins();
         $tlangs = TeachLanguage::getAllLangs($this->langId);
+        $serviceTypes = AppConstant::getServiceType();
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
             fputcsv($fh, [
@@ -48,12 +45,9 @@ class ExportPackages extends Export
                 'learner_name' => $row['learner_name'],
                 'teacher_name' => $row['teacher_name'],
                 'grpcls_tlang_id' => $tlangs[$row['grpcls_tlang_id']] ?? 'NA',
-                'ordpkg_amount' => MyUtility::formatMoney($row['ordpkg_amount']),
-                'ordpkg_discount' => MyUtility::formatMoney($row['ordpkg_discount']),
-                'ordpkg_reward_discount' => MyUtility::formatMoney($row['ordpkg_reward_discount']),
+                'service_type' => $serviceTypes[$row['ordpkg_offline']],
                 'ordpkg_net_amount' => MyUtility::formatMoney($row['ordpkg_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
-                'order_pmethod_id' => $payins[$row['order_pmethod_id']] ?? 'NA',
                 'order_addedon' => MyDate::formatDate($row['order_addedon']),
                 'ordpkg_status' => OrderClass::getStatuses($row['ordpkg_status']),
             ]);

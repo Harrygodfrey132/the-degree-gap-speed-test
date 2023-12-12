@@ -76,6 +76,9 @@ class Order extends MyAppModel
                 $this->error = Label::getLabel('LBL_LESSON_NOT_AVAILABLE');
                 return false;
             }
+            if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($lesson['ordles_teacher_id'])) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE._PLEASE_TRY_AGAIN'));
+            }
             $comm = Commission::getCommission($lesson['ordles_teacher_id']);
             $lessonData = [
                 'ordles_type' => $lesson['ordles_type'],
@@ -86,8 +89,8 @@ class Order extends MyAppModel
                 'ordles_lesson_starttime' => null,
                 'ordles_lesson_endtime' => null,
                 'ordles_duration' => $lesson['ordles_duration'],
-                'ordles_offline' => $lesson['ordles_offline']??0,
-                'ordles_address_id' => $lesson['ordles_address_id']??Null,
+                'ordles_offline' => $lesson['ordles_offline'] ?? 0,
+                'ordles_address' => $lesson['ordles_address'] ?? Null,
                 'ordles_status' => Lesson::UNSCHEDULED,
             ];
             foreach ($lesson['lessons'] as $value) {
@@ -119,6 +122,9 @@ class Order extends MyAppModel
             $this->error = $lesson->getError();
             return false;
         }
+        if (isset($subscription['ordles_offline']) && $subscription['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($subscription['ordles_teacher_id'])) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
+        }
         $lessonAmount = OfferPrice::applyLessonOffer($this->userId, $subscription);
         $comm = Commission::getCommission($subscription['ordles_teacher_id']);
         $subscription['total_amount'] = $lessonAmount * $subscription['ordles_quantity'];
@@ -130,7 +136,8 @@ class Order extends MyAppModel
             'ordles_tlang_id' => $subscription['ordles_tlang_id'],
             'ordles_commission' => $comm['comm_lessons'],
             'ordles_duration' => $subscription['ordles_duration'],
-            'ordles_status' => Lesson::UNSCHEDULED
+            'ordles_status' => Lesson::UNSCHEDULED,
+            'ordles_offline' => $subscription['ordles_offline'] ?? 0,
         ];
         foreach ($subscription['lessons'] as $key => $value) {
             $value = array_merge($value, $lessonData);
@@ -173,6 +180,9 @@ class Order extends MyAppModel
                 $this->error = Label::getLabel('LBL_PROCESSING_CLASS_ORDER_TEXT');
                 return false;
             }
+            if (isset($value['grpcls_offline']) && $value['grpcls_offline'] == AppConstant::YES && $class['grpcls_offline'] == AppConstant::NO) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_CLASS_NOT_AVAILABLE_AS_OFFLINE._PLEASE_TRY_AGAIN'));
+            }
             $amount = OfferPrice::applyClassOffer($this->userId, $class);
             $comm = Commission::getCommission($class['grpcls_teacher_id']);
             array_push($this->classes, [
@@ -183,6 +193,7 @@ class Order extends MyAppModel
                 'ordcls_status' => OrderClass::SCHEDULED,
                 'ordcls_type' => GroupClass::TYPE_REGULAR,
                 'ordcls_commission' => $comm['comm_classes'],
+                'ordcls_address' => $value['ordcls_address'],
             ]);
         }
         return true;
@@ -211,6 +222,9 @@ class Order extends MyAppModel
                 $this->error = Label::getLabel('LBL_PROCESSING_PACKAGE_ORDER_TEXT');
                 return false;
             }
+            if (isset($value['grpcls_offline']) && $value['grpcls_offline'] == AppConstant::YES && $package['grpcls_offline'] == AppConstant::NO) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_PACKAGE_NOT_AVAILABLE_AS_OFFLINE._PLEASE_TRY_AGAIN'));
+            }
             /* Check Learner Availability */
             $avail = new Availability($this->userId);
             $classes = PackageSearch::getClasses($packageId);
@@ -226,10 +240,12 @@ class Order extends MyAppModel
             $comm = Commission::getCommission($package['grpcls_teacher_id']);
             $record = [
                 'classes' => $classes,
+                'ordpkg_offline' => $package['grpcls_offline'],
                 'ordpkg_amount' => $amount,
                 'ordpkg_package_id' => $packageId,
                 'ordpkg_commission' => $comm['comm_classes'],
                 'ordpkg_status' => OrderPackage::SCHEDULED,
+                'ordpkg_address' => $value['ordcls_address'],
             ];
             array_push($this->packags, $record);
         }
@@ -621,6 +637,7 @@ class Order extends MyAppModel
             'ordsub_teacher_id' => $this->subscrp['ordsub_teacher_id'],
             'ordsub_startdate' => $this->subscrp['ordsub_startdate'],
             'ordsub_enddate' => $this->subscrp['ordsub_enddate'],
+            'ordsub_offline' => $this->subscrp['ordles_offline'],
             'ordsub_recurring' => AppConstant::YES,
             'ordsub_status' => Subscription::ACTIVE,
             'ordsub_created' => date('Y-m-d H:i:s'),
@@ -635,6 +652,7 @@ class Order extends MyAppModel
             'ordles_discount' => $this->getSubscriptionDiscount(),
             'ordles_reward_discount' => $this->getSubRewardDiscount(),
             'ordles_updated' => date('Y-m-d H:i:s'),
+            'ordles_address' => $this->subscrp['ordles_address'],
         ];
         foreach ($this->subscrp['lessons'] as $record) {
             $lesson = new TableRecord(static::DB_TBL_LESSON);
@@ -705,6 +723,7 @@ class Order extends MyAppModel
                     'ordcls_discount' => $data['ordpkg_discount'] / $classCount,
                     'ordcls_reward_discount' => $data['ordpkg_reward_discount'] / $classCount,
                     'ordcls_status' => OrderClass::SCHEDULED,
+                    'ordcls_address' => $record['ordpkg_address'],
                 ];
                 $class = new TableRecord(static::DB_TBL_GCLASS);
                 $class->assignValues(array_merge($row, $classData));
@@ -1178,7 +1197,8 @@ class Order extends MyAppModel
                 $srch->addMultipleFields([
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
-                    'ordles_status', 'ordles_duration', 'ordles_commission', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon','ordles_offline'
+                    'ordles_status', 'ordles_duration', 'ordles_commission', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordles_offline as is_offline', 
+                    'ordles_address as teacher_address'
                 ]);
                 break;
             case Order::TYPE_SUBSCR:
@@ -1191,7 +1211,7 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
                     'ordles_status', 'ordles_duration', 'ordles_commission', 'teacher.user_timezone', 'ordsub_startdate', 'ordsub_enddate', 'ordsub_status', 'ordsub_created',
-                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon','ordles_offline'
+                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordsub_offline as is_offline', 'ordles_address as teacher_address'
                 ]);
                 break;
             case Order::TYPE_GCLASS:
@@ -1207,7 +1227,8 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordcls_id', 'ordcls_status', 'ordcls_order_id', 'grpcls_teacher_id', 'ordcls_amount', 'grpcls_tlang_id', 'grpcls_total_seats',
                     'grpcls_start_datetime', 'grpcls_end_datetime', 'ordcls_commission', 'grpcls_duration', 'ordcls_amount',
-                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon', 'grpcls_offline'
+                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon', 'grpcls_offline as is_offline',
+                    'ordcls_address as teacher_address'
                 ]);
                 break;
             case Order::TYPE_PACKGE:
@@ -1229,7 +1250,8 @@ class Order extends MyAppModel
                     'ordpkg_discount', 'IFNULL(packlang.grpcls_title, package.grpcls_title) as package_title', 'package.grpcls_start_datetime as package_start',
                     'package.grpcls_end_datetime as package_end',
                     'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name',
-                    'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon','grpcls.grpcls_offline'
+                    'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon',
+                    'ordpkg_offline as is_offline', 'ordcls_address as teacher_address'
                 ]);
                 break;
             case Order::TYPE_COURSE:
@@ -1407,5 +1429,5 @@ class Order extends MyAppModel
     {
         $this->rewardPoint = $point;
         $this->rewardValue = $value;
-    }
+    }   
 }

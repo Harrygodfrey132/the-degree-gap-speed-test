@@ -18,6 +18,7 @@
                         <th><?php echo $lblCITY = Label::getLabel('LBL_CITY'); ?></th>
                         <th><?php echo $lblSTATE = Label::getLabel('LBL_STATE'); ?></th>
                         <th><?php echo $lblCOUNTRY = Label::getLabel('LBL_COUNTRY'); ?></th>
+                        <th><?php echo $lblDefault = Label::getLabel('LBL_IS_DEFAULT'); ?></th>
                         <th><?php echo $lblAction = Label::getLabel('LBL_ACTIONS'); ?></th>
                     </tr>
                     <?php foreach ($records as $address) { ?>
@@ -84,6 +85,16 @@
                             </td>
                             <td>
                                 <div class="flex-cell">
+                                    <div class="flex-cell__label"><?php echo $lblDefault; ?></div>
+                                    <div class="flex-cell__content">
+                                        <div class="data-group">
+                                            <?php echo AppConstant::getYesNoArr($address['usradd_default']); ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="flex-cell">
                                     <div class="flex-cell__label"><?php echo $lblAction; ?></div>
                                     <div class="flex-cell__content">
                                         <div class="actions-group">
@@ -93,10 +104,21 @@
                                                 </svg>
                                                 <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_EDIT'); ?></div>
                                             </a>
+                                            <a href="javascript:void(0);" onclick="removeAddress('<?php echo $address['usradd_id']; ?>');" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                                <svg class="icon icon--issue icon--small">
+                                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#trash'; ?>"></use>
+                                                </svg>
+                                                <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_DELETE'); ?></div>
+                                            </a>
                                         </div>
                                     </div>
                                 </div>
                             </td>
+                        </tr>
+                    <?php } ?>
+                    <?php if (count($records) < 1) { ?>
+                        <tr>
+                            <td colspan="8"><?php echo Label::getLabel('LBL_NO_RECORD_FOUND') ?></td>
                         </tr>
                     <?php } ?>
                 </table>

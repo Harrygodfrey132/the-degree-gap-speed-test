@@ -304,6 +304,13 @@ class AccountController extends DashboardController
         if (!$post = $frm->getFormDataFromArray($post)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+        if (isset($post['user_offline_sessions']) && $post['user_offline_sessions'] == AppConstant::YES) {
+            $address = (new UserAddresses($this->siteUserId))->validateDefault();
+            if ($address < 1) {
+                MyUtility::dieJsonError(Label::getLabel('LBL_TO_ENABLE_OFFLINE_SESSIONS,_PLEASE_ADD_ADDRESSES_FIRST'));
+            }
+        }
+
         $db = FatApp::getDb();
         $db->startTransaction();
         unset($post['user_id']);
@@ -462,7 +469,7 @@ class AccountController extends DashboardController
                 $frm->addCheckBox(Label::getLabel('LBL_ENABLE_TRIAL_LESSON'), 'user_trial_enabled', AppConstant::YES, [], true, AppConstant::NO);
             }
         }
-        if (Lesson::offlineEnabled() || GroupClass::offlineEnabled()) {
+        if ($this->siteUserType == User::TEACHER && (Lesson::offlineEnabled() || GroupClass::offlineEnabled())) {
             $fld = $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'user_offline_sessions', AppConstant::YES, [], true, AppConstant::NO);
         }
         $fld = $frm->addSelectBox(Label::getLabel('LBL_NOTIFICATION_LANGUAGE'), 'user_lang_id', Language::getAllNames(), '', [], Label::getLabel('LBL_SELECT'));

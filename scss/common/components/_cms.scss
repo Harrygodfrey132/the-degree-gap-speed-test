@@ -97,7 +97,11 @@
   input[type="search"],
   input[type="text"] {
     height: 3.5rem;
-    line-height: 3.5rem;
+    line-height: 3.5rem;    
+    padding-#{theme('direction.right','value')}:12rem;
+    @media (max-width: theme("breakpoints.md", "value")) {
+        padding-#{theme('direction.right','value')}:5rem;
+    }
   }
   &-wrap {
     position: relative;
@@ -139,3 +143,17 @@
     border-radius: 10px;
 }
 input.btn--block {width: 100%;}
+.card-flex-group{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 30px;
+}
+.icon.icon--status{
+  width: 18px;
+  height: 18px;
+}
+.card-badge.badge {
+  margin: 0;
+  padding: 2px 8px;
+}

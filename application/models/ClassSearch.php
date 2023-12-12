@@ -132,8 +132,8 @@ class ClassSearch extends YocoachSearch
             $start = $post['order_addedon_from'] . ' 00:00:00';
             $this->addCondition('orders.order_addedon', '>=', MyDate::formatToSystemTimezone($start));
         }
-        if (isset($post['grpcls_offline']) && !empty($post['grpcls_offline'])) {
-            $this->addCondition('grpcls.grpcls_offline','=',AppConstant::YES);
+        if (isset($post['grpcls_offline']) && $post['grpcls_offline'] != '') {
+            $this->addCondition('grpcls.grpcls_offline','=', $post['grpcls_offline']);
         }
         if (!empty($post['order_addedon_till'])) {
             $end = $post['order_addedon_till'] . ' 23:59:59';
@@ -187,7 +187,9 @@ class ClassSearch extends YocoachSearch
             $row['statusText'] = $statuses[$status] ?? Label::getLabel('LBL_NA');
             $row['class_time_info'] = '';
             if ($row['grpcls_currenttime_unix'] > $row['grpcls_endtime_unix']) {
-                $row['class_time_info'] = $passedLabel;
+                if ($row['grpcls_offline'] == AppConstant::NO) {
+                    $row['class_time_info'] = $passedLabel;
+                }
             } elseif ($row['grpcls_currenttime_unix'] > $row['grpcls_starttime_unix']) {
                 $row['class_time_info'] = $ongoingLabel;
             }
@@ -202,8 +204,8 @@ class ClassSearch extends YocoachSearch
             $row['canEdit'] = $this->canEdit($row);
             $row['showTimer'] = $this->showStartTimer($row);
             $row['canMessage'] = $this->canMessage($row);
+            $row['canEnd'] = $this->canEnd($row);
             if ($single) {
-                $row['canEnd'] = $this->canEnd($row);
                 $row['grpcls_endtime_remaining_unix'] = $row['grpcls_endtime_unix'] - $currentTimeUnix;
                 $row['showEndTimer'] = $this->showEndTimer($row);
                 $row['canJoin'] = $this->canJoin($row);
@@ -383,9 +385,24 @@ class ClassSearch extends YocoachSearch
             return false;
         }
         if ($this->userType == User::LEARNER) {
+            if ($class['grpcls_offline'] == AppConstant::YES) {
+                return false;
+            }
             return (!empty($class['ordcls_starttime']) && empty($class['ordcls_endtime']));
         }
-        return (!empty($class['grpcls_teacher_starttime']) && empty($class['grpcls_teacher_endtime']));
+        if ($class['grpcls_offline'] == AppConstant::NO && !empty($class['grpcls_teacher_starttime']) && empty($class['grpcls_teacher_endtime'])) {
+            return true;
+        }
+        if ($class['grpcls_offline'] == AppConstant::YES && empty($class['grpcls_teacher_starttime'])) {
+            $currentTime = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
+            $startTime = strtotime($class['grpcls_start_datetime']);
+            $duration = FatApp::getConfig('CONF_TEACHER_END_SESSION_DURATION');
+            $endTime = strtotime('+' . $duration . ' hour', strtotime($class['grpcls_end_datetime']));
+            if ($startTime < $currentTime && $currentTime <= $endTime) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -461,7 +478,7 @@ class ClassSearch extends YocoachSearch
      */
     public function getClassAddress(array $package): array
     {
-        if ($package['grpcls_address_id'] == NULL && $package['	grpcls_offline'] == 0) {
+        if (empty($package['grpcls_address_id']) || $package['grpcls_offline'] == 0) {
             return [];
         }
         $address = new UserAddresses($package['grpcls_teacher_id']);
@@ -497,7 +514,7 @@ class ClassSearch extends YocoachSearch
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');
         }
-        $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_CLASSES'), 'grpcls_offline', AppConstant::YES, [], false);
+        $frm->addSelectBox(Label::getLabel('LBL_OFFLINE_CLASSES'), 'grpcls_offline', AppConstant::getServiceType());
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', 10)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_PAGENO'), 'pageno', 1)->requirements()->setInt();
         $frm->addHiddenField('', 'package_id')->requirements()->setInt();

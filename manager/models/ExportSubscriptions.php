@@ -18,9 +18,7 @@ class ExportSubscriptions extends Export
             'ordsub_enddate' => Label::getLabel('LBL_END_DATE'),
             'learner_name' => Label::getLabel('LBL_LEARNER'),
             'teacher_name' => Label::getLabel('LBL_TEACHER'),
-            'order_total_amount' => Label::getLabel('LBL_AMOUNT'),
-            'order_discount_value' => Label::getLabel('LBL_DISCOUNT'),
-            'order_reward_value' => Label::getLabel('LBL_REWARDS'),
+            'service_type' => Label::getLabel('LBL_SERVICE_TYPE'),
             'order_net_amount' => Label::getLabel('LBL_NET_TOTAL'),
             'order_payment_status' => Label::getLabel('LBL_PAYMENT'),
             'order_addedon' => Label::getLabel('LBL_DATETIME'),
@@ -31,7 +29,7 @@ class ExportSubscriptions extends Export
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
             'ordsub_id', 'ordsub_startdate', 'ordsub_enddate', 'order_discount_value',
             'order_id', 'order_total_amount', 'order_net_amount', 'ordsub_status',
-            'order_reward_value', 'order_payment_status', 'order_addedon'
+            'order_reward_value', 'order_payment_status', 'order_addedon', 'ordsub_offline'
         ];
     }
 
@@ -39,6 +37,7 @@ class ExportSubscriptions extends Export
     {
         $count = 0;
         fputcsv($fh, array_values($this->headers));
+        $serviceTypes = AppConstant::getServiceType();
         while ($row = FatApp::getDb()->fetch($rs)) {
             $status = Subscription::getStatuses($row['ordsub_status']);
             if ($row['ordsub_status'] == Subscription::ACTIVE && strtotime($row['ordsub_enddate']) < strtotime(MyDate::formatDate(date('Y-m-d H:i:s')))) {
@@ -51,9 +50,7 @@ class ExportSubscriptions extends Export
                 'ordsub_enddate' => MyDate::formatDate($row['ordsub_enddate'], 'Y-m-d'),
                 'learner_name' => $row['learner_name'],
                 'teacher_name' => $row['teacher_name'],
-                'order_total_amount' => MyUtility::formatMoney($row['order_total_amount']),
-                'order_discount_value' => MyUtility::formatMoney($row['order_discount_value']),
-                'order_reward_value' => MyUtility::formatMoney($row['order_reward_value']),
+                'service_type' => $serviceTypes[$row['ordsub_offline']],
                 'order_net_amount' => MyUtility::formatMoney($row['order_net_amount']),
                 'order_payment_status' => Order::getPaymentArr($row['order_payment_status']),
                 'order_addedon' => MyDate::formatDate($row['order_addedon']),

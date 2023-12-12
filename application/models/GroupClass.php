@@ -282,10 +282,13 @@ class GroupClass extends MyAppModel
         $db = FatApp::getDb();
         $db->startTransaction();
         $this->assignValues(['grpcls_teacher_endtime' => date('Y-m-d H:i:s'), 'grpcls_status' => static::COMPLETED]);
+        if (isset($class['grpcls_offline']) && $class['grpcls_offline'] == AppConstant::YES) {
+            $this->setFldValue('grpcls_teacher_starttime', $class['grpcls_start_datetime']);
+        }
         if (!$this->save()) {
             return false;
         }
-        if (!$this->markOrderClassCompleted()) {
+        if (!$this->markOrderClassCompleted($class)) {
             $db->rollbackTransaction();
             return false;
         }
@@ -323,11 +326,15 @@ class GroupClass extends MyAppModel
      * 
      * @return bool
      */
-    private function markOrderClassCompleted(): bool
+    private function markOrderClassCompleted($class): bool
     {
         $time = date('Y-m-d H:i:s');
+        $field = "";
+        if (isset($class['grpcls_offline']) && $class['grpcls_offline'] == AppConstant::YES) {
+            $field = ", ordcls_starttime = '" . $class['grpcls_start_datetime'] . "', ordcls_endtime = '" . $time . "'";
+        }
         $query = " UPDATE " . OrderClass::DB_TBL . " SET ordcls_ended_by = '" . User::TEACHER . "', "
-            . " ordcls_updated = '" . $time . "', ordcls_status = '" . OrderClass::COMPLETED . "' WHERE
+            . " ordcls_updated = '" . $time . "', ordcls_status = '" . OrderClass::COMPLETED . "' " . $field . " WHERE
                     ordcls_status = " . OrderClass::SCHEDULED . " AND ordcls_grpcls_id = " . $this->mainTableRecordId . ";";
         if (!FatApp::getDb()->query($query)) {
             $this->error = FatApp::getDb()->getError();
@@ -554,16 +561,17 @@ class GroupClass extends MyAppModel
         $srch = $this->getSearchObject();
         $srch->addCondition('grpcls.grpcls_status', '=', static::SCHEDULED);
         $srch->addCondition('grpcls.grpcls_start_datetime', '<', date('Y-m-d H:i:s'));
-        $srch->addDirectCondition('grpcls_teacher_starttime IS NOT NULL');
+        $srch->addDirectCondition('((grpcls_offline = ' . AppConstant::NO . ' AND grpcls_teacher_starttime IS NOT NULL) OR grpcls_offline = ' . AppConstant::YES . ')');
         $srch->addDirectCondition('grpcls_teacher_endtime IS NULL');
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {
             $this->error = Label::getLabel('LBL_CLASS_NOT_FOUND');
             return false;
         }
-        if (!empty($row['grpcls_teacher_starttime'])) {
+        $startTime = ($row['grpcls_offline'] == AppConstant::YES) ? $row['grpcls_start_datetime'] : $row['grpcls_teacher_starttime'];
+        if (!empty($startTime)) {
             $endLessonWindow = FatApp::getConfig('CONF_ALLOW_TEACHER_END_CLASS', FatUtility::VAR_INT, 10);
-            $toTime = strtotime('+' . $endLessonWindow . ' minutes', strtotime($row['grpcls_teacher_starttime']));
+            $toTime = strtotime('+' . $endLessonWindow . ' minutes', strtotime($startTime));
             $toTime = min($toTime, strtotime($row['grpcls_end_datetime']));
             if (time() < $toTime) {
                 $this->error = Label::getLabel('LBL_CANNOT_END_CLASS_SO_EARLY!');
@@ -624,8 +632,12 @@ class GroupClass extends MyAppModel
         if ($class['grpcls_address_id'] == NULL && $class['grpcls_offline'] == 0) {
             return [];
         }
-        $address = new UserAddresses($class['grpcls_teacher_id']);
-        return $address->getAll($langId, [$class['grpcls_address_id']])[0];
+        $userAddr = new UserAddresses($class['grpcls_teacher_id'], $class['grpcls_address_id']);
+        $address = $userAddr->getAddressById($langId);
+        if (empty($address)) {
+            return [];
+        }
+        return $address;
     }
 
     /**
@@ -652,7 +664,7 @@ class GroupClass extends MyAppModel
         $srch->addCondition('mysql_func_grpcls.grpcls_total_seats', '>', 'mysql_func_grpcls.grpcls_booked_seats', 'AND', true);
         $srch->addCondition('mysql_func_DATE_SUB(grpcls.grpcls_start_datetime, INTERVAL ' . $timeToBook . ' MINUTE)', '>=', date('Y-m-d H:i:s'), 'AND', true);
         $srch->addMultipleFields([
-            'grpcls.grpcls_id', 'grpcls.grpcls_title', 'grpcls.grpcls_teacher_id', 'grpcls.grpcls_entry_fee as ordcls_amount',
+            'grpcls.grpcls_id', 'grpcls.grpcls_title', 'grpcls.grpcls_teacher_id', 'grpcls.grpcls_entry_fee as ordcls_amount', 'grpcls_address_id',
             'grpcls.grpcls_duration', 'grpcls_total_seats', 'grpcls.grpcls_start_datetime', 'grpcls.grpcls_end_datetime', 'grpcls_booked_seats', 'grpcls_offline','grpcls_address_id'
         ]);
         if ($langId > 0) {
@@ -899,8 +911,9 @@ class GroupClass extends MyAppModel
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
-    public static function offlineEnabled($teacherEnabled = true): bool
+    public static function offlineEnabled($userId = 0): bool
     {
-        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $teacherEnabled);
+        $userOffline = ($userId > 0) ? User::getAttributesById($userId, 'user_offline_sessions') : 1;
+        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $userOffline);
     }
 }

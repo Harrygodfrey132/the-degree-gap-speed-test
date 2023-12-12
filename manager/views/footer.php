@@ -20,7 +20,7 @@
         <a class="footer-action__trigger" title="<?php echo Label::getLabel('LBL_View_Portal'); ?>" href="<?php echo CONF_WEBROOT_FRONT_URL; ?>" target="_blank">
             <span class="icon">
                 <svg class="svg" width="20" height="20">
-                    <use xlink:href="/images/retina/sprite.svg#icon-store">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL ?>images/retina/sprite.svg#icon-store">
                     </use>
                 </svg>
             </span>
@@ -30,7 +30,7 @@
         <a href="javascript:void(0);" class="footer-action__trigger" data-trigger="sidebar">
             <span class="icon">
                 <svg class="svg" width="24" height="24">
-                    <use xlink:href="/images/retina/sprite.svg#menu">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL ?>images/retina/sprite.svg#menu">
                     </use>
                 </svg>
             </span>
@@ -40,7 +40,7 @@
         <a class="footer-action__trigger" title="<?php echo Label::getLabel('LBL_Clear_Cache'); ?>" href="javascript:void(0)" onclick="clearCache()">
             <span class="icon">
                 <svg class="svg" width="20" height="20">
-                    <use xlink:href="/images/retina/sprite.svg#icon-cache">
+                    <use xlink:href="<?php echo CONF_WEBROOT_URL ?>images/retina/sprite.svg#icon-cache">
                     </use>
                 </svg>
             </span>

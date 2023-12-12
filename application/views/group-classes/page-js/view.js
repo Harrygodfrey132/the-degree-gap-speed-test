@@ -20,4 +20,12 @@ $("document").ready(function () {
             {breakpoint: 576, settings: {slidesToShow: 1, arrows: false,dots: true }}
         ]
     });
+
+    viewAddress = function (id) {
+        fcom.ajax(fcom.makeUrl('GroupClasses', 'viewAddress'), {id}, function (resp) {
+            $.facebox(resp, 'facebox-medium');
+        });
+    };
+
 });
+

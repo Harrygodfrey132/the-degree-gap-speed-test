@@ -114,6 +114,9 @@ class ClassesController extends DashboardController
             FatUtility::exitWithErrorCode(404);
         }
         $class = current($classes);
+        if ($class['grpcls_offline'] == AppConstant::YES) {
+            FatUtility::exitWithErrorCode(404);
+        }
         $learners = [];
         if ($this->siteUserType == User::TEACHER) {
             if (empty($class['grpcls_booked_seats'])) {
@@ -255,15 +258,21 @@ class ClassesController extends DashboardController
         if (!$class = $classObj->getClassToComplete()) {
             FatUtility::dieJsonError($classObj->getError());
         }
-        /* Initialize Meeting Tool */
-        $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
-        if (!$meetingObj->initMeeting($class['grpcls_metool_id'])) {
-            FatUtility::dieJsonError($meetingObj->getError());
+        if ($this->siteUserType == User::LEARNER && $class['grpcls_offline'] == AppConstant::YES) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_YOU_ARE_NOT_ALLOWED_TO_END_MEETING'));
         }
-        /* End on Meeting Tool */
-        if (!$meetingObj->endMeeting($class['grpcls_id'], AppConstant::GCLASS)) {
-            FatUtility::dieJsonError($meetingObj->getError());
+        if ($class['grpcls_offline'] == AppConstant::NO) {
+            /* Initialize Meeting Tool */
+            $meetingObj = new Meeting($this->siteUserId, $this->siteUserType);
+            if (!$meetingObj->initMeeting($class['grpcls_metool_id'])) {
+                FatUtility::dieJsonError($meetingObj->getError());
+            }
+            /* End on Meeting Tool */
+            if (!$meetingObj->endMeeting($class['grpcls_id'], AppConstant::GCLASS)) {
+                FatUtility::dieJsonError($meetingObj->getError());
+            }
         }
+        
         /* Mark Meeting Complete */
         if (!$classObj->complete($class)) {
             FatUtility::dieJsonError($classObj->getError());
@@ -418,6 +427,7 @@ class ClassesController extends DashboardController
         $this->set('frm', $form);
         $this->set('classId', $classId);
         $this->set('isClassBooked', $isClassBooked);
+        $this->set('isofflineEnabled', GroupClass::offlineEnabled($this->siteUserId));
         $this->set('languages', Language::getAllNames(false));
         $this->_template->render(false, false);
     }
@@ -442,6 +452,7 @@ class ClassesController extends DashboardController
         if (0 >= $post['grpcls_id']) {
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
+        $post['grpcls_address_id'] = (($post['grpcls_offline'] ?? 0) == AppConstant::NO) ? 0 : $post['grpcls_address_id'];
         $class = new GroupClass($post['grpcls_id'], $this->siteUserId, $this->siteUserType);
         if (!$class->saveClass($post)) {
             FatUtility::dieJsonError($class->getError());
@@ -536,17 +547,18 @@ class ClassesController extends DashboardController
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS', FatUtility::VAR_INT, 9999));
         $form->addSelectBox(Label::getLabel('LBL_LANGUAGE'), 'grpcls_tlang_id', $teachLangData, '', [], Label::getLabel('LBL_SELECT'))->requirements()->setRequired(true);
-        $usrAddress = new UserAddresses($this->siteUserId);
-        $addresses = $usrAddress->getoptions($this->siteLangId);
-        if (!empty($addresses)) {
-            $fld = $form->addCheckBox(Label::getLabel('LBL_OFFLINE'), 'grpcls_offline', AppConstant::YES, [], true, AppConstant::NO);
+        if (GroupClass::offlineEnabled($this->siteUserId)) {
+            $usrAddress = new UserAddresses($this->siteUserId);
+            $addresses = $usrAddress->getoptions($this->siteLangId);
+            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
+            $fld->requirements()->setRequired();
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
             $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
             $addressFieldOptional->setRequired(false);
             $addressFieldRequire = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
             $addressFieldRequire->setRequired(true);
-            $fld->requirements()->addOnChangerequirementUpdate(0, 'eq', $addressField->getName(), $addressFieldOptional);
-            $fld->requirements()->addOnChangerequirementUpdate(1, 'eq', $addressField->getName(), $addressFieldRequire);
+            $fld->requirements()->addOnChangerequirementUpdate(AppConstant::NO, 'eq', $addressField->getName(), $addressFieldOptional);
+            $fld->requirements()->addOnChangerequirementUpdate(AppConstant::YES, 'eq', $addressField->getName(), $addressFieldRequire);
         }
         
         $currencyCode = MyUtility::getSystemCurrency()['currency_code'];

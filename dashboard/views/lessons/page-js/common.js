@@ -84,4 +84,20 @@
             $.facebox(response, 'facebox-large');
         });
     };
+
+    endLesson = function (lessonId) {
+        if (confirm(endLessonConfirmMsg)) {
+            if (typeof statusInterval !== 'undefined') {
+                clearInterval(statusInterval);
+            }
+            var action = fcom.makeUrl('Lessons', 'endMeeting');
+            fcom.ajax(action, { lessonId: lessonId }, function (response) {
+                if (typeof search !== 'undefined') {
+                    search(document.frmSearchPaging);
+                } else {
+                    reloadPage(1000);
+                }
+            });
+        }
+    };
 })();

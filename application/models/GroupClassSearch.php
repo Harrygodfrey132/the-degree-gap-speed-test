@@ -108,13 +108,14 @@ class GroupClassSearch extends YocoachSearch
         if (!empty($post['grpcls_offline'])) {
             $this->addCondition('grpcls.grpcls_offline','=',AppConstant::YES);
         }
-        if (!empty($post['user_lat']) && !empty($post['user_lng']) && !empty($post['user_radius'])) {
-            $this->addDistanceQuery($post['user_lat'], $post['user_lng'], $post['user_radius']);
+        if (!empty($post['user_lat']) && !empty($post['user_lng'])) {
+            $this->addDistanceQuery($post['user_lat'], $post['user_lng']);
         }
     }
 
-    private function addDistanceQuery($latitude, $longitude, $radius)
+    private function addDistanceQuery($latitude, $longitude)
     {
+        $radius = FatApp::getConfig('CONF_DEFAULT_RADIUS_FOR_SEARCH', FatUtility::VAR_INT, 50);
         $this->joinTable(UserAddresses::DB_TBL, 'INNER JOIN', 'usradd.usradd_id = grpcls.grpcls_address_id', 'usradd');
         $sqlDistance = "(((acos(sin((" . $latitude . "*pi()/180)) * sin((`usradd`.`usradd_latitude`*pi()/180))+cos((" . $latitude . "*pi()/180)) * cos((`usradd`.`usradd_latitude`*pi()/180)) * cos(((" . $longitude . "-`usradd`.`usradd_longitude`)*pi()/180))))*180/pi())*60*1.1515*1.609344)";
         $this->addFld($sqlDistance . ' AS distance');
@@ -270,11 +271,15 @@ class GroupClassSearch extends YocoachSearch
      */
     public function getClassAddress(array $class): array
     {
-        if ($class['grpcls_address_id'] == NULL && $class['	grpcls_offline'] == 0) {
+        if ($class['grpcls_address_id'] == NULL && $class['grpcls_offline'] == 0) {
             return [];
         }
         $address = new UserAddresses($class['grpcls_teacher_id']);
-        return $address->getAll($this->langId , [$class['grpcls_address_id']])[0];
+        $addresses = $address->getAll($this->langId, [$class['grpcls_address_id']]);
+        if (empty($addresses)) {
+            return [];
+        }
+        return $addresses[0];
     }
 
     /**
@@ -340,7 +345,6 @@ class GroupClassSearch extends YocoachSearch
         $frm->addHiddenField(Label::getLabel('LBL_LAT'), 'user_lat', '0');
         $frm->addHiddenField(Label::getLabel('LBL_LNG'), 'user_lng', '0');
         $frm->addHiddenField(Label::getLabel('LBL_FORMATTED_ADDRESS'), 'formatted_address', '');
-        $frm->addTextBox(Label::getLabel('LBL_Radius'), 'user_radius', 50, ['placeholder' => Label::getLabel('LBL_RADIUS')]);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear'));
         return $frm;

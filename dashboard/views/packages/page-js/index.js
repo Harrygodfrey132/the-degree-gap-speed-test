@@ -35,6 +35,13 @@
             $.facebox.close();
         }, {fOutMode: 'json'});
     };
+    showAddresses = function (isOffline) {
+        if (isOffline == 1) {
+            $('select[name="grpcls_address_id"]').attr({ 'disabled': false, 'class': '' });
+        } else {
+            $('select[name="grpcls_address_id"]').val('').attr({ 'disabled': true, 'class': 'selection-disabled' });
+        }
+    };
     langForm = function (packageId, langId) {
         fcom.ajax(fcom.makeUrl("Packages", "langForm"), {packageId: packageId, langId: langId}, function (res) {
             $.facebox(res, "facebox-medium");

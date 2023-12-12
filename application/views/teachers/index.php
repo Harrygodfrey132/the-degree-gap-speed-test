@@ -22,7 +22,6 @@ $offlineSessions = $srchFrm->getField('user_offline_sessions');
 $featured = $srchFrm->getField('user_featured');
 $lat = $srchFrm->getField('user_lat');
 $lng = $srchFrm->getField('user_lng');
-$radius = $srchFrm->getField('user_radius');
 $jslabels = json_encode([
     'allLanguages' => Label::getLabel('LBL_ALL_TEACH_LANGUAGES'),
     'selectTiming' => Label::getLabel('LBL_SELECT_TIMING'),
@@ -605,10 +604,9 @@ $jslabels = json_encode([
             </div>
         </div>
         <input type="hidden" name="user_lastseen" value="<?php echo $lastseen->value; ?>" />
-        <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value; ?>" />
+        <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value ?? 0; ?>" />
         <input type="hidden" name="user_lat" value="<?php echo $lat->value; ?>" />
         <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
-        <input type="hidden" name="user_radius" value="<?php echo $radius->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />
         <input type="hidden" name="formatted_address" value="" />
         <input type="hidden" name="sorting" value="<?php echo $sorting->value; ?>" />
@@ -619,4 +617,4 @@ $jslabels = json_encode([
         <div class="page-listing" id="listing"></div>
     </div>
 </section>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDObia-s_Klv6C0n1VzecXZ2k4jxfZsD7w&libraries=places&v=weekly" defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLE_API_KEY', FatUtility::VAR_STRING, '') ?>&libraries=places&v=weekly" defer></script>

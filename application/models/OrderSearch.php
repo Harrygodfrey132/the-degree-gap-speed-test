@@ -76,6 +76,16 @@ class OrderSearch extends YocoachSearch
         if (!empty($post['order_type'])) {
             $this->addCondition('orders.order_type', '=', $post['order_type']);
         }
+        if (isset($post['service_type']) && $post['service_type'] != '') {
+            $cnd = $this->addCondition('ordles_offline', '=', $post['service_type']);
+            $cnd->attachCondition('grpcls_offline', '=', $post['service_type'], 'OR');
+
+            $this->joinTable(OrderPackage::DB_TBL, 'LEFT JOIN', 'orders.order_id = ordpkg_order_id');
+            $cnd->attachCondition('ordpkg_offline', '=', $post['service_type'], 'OR');
+
+            $this->joinTable(Subscription::DB_TBL, 'LEFT JOIN', 'orders.order_id = ordsub_order_id');
+            $cnd->attachCondition('ordsub_offline', '=', $post['service_type'], 'OR');
+        }
         if (!empty($post['order_user_id'])) {
             $this->addCondition('orders.order_user_id', '=', $post['order_user_id']);
         } elseif (!empty($post['order_user'])) {
@@ -112,13 +122,95 @@ class OrderSearch extends YocoachSearch
         $pmethods = PaymentMethod::getPayins(true, false);
         $countryIds = array_column($rows, 'learner_country_id');
         $countries = Country::getNames($this->langId, $countryIds);
+        
+        $serviceTypes = self::getServiceType($rows);
         foreach ($rows as $key => $row) {
             $row['order_pmethod'] = $pmethods[$row['order_pmethod_id']] ?? Label::getLabel('LBL_NA');
             $row['learner_country'] = $countries[$row['learner_country_id']] ?? Label::getLabel('LBL_NA');
             $row['order_addedon'] = MyDate::convert($row['order_addedon']);
+            $row['service_type'] = $serviceTypes[$row['order_id']];
             $rows[$key] = $row;
         }
         return $rows;
+    }
+
+    /**
+     * Get service types
+     *
+     * @param array $orders
+     * @return array
+     */
+    public static function getServiceType(array $orders)
+    {
+        $orderIds = array_column($orders, 'order_id');
+        $subs = self::getSubcriptions($orderIds);
+        $packg = self::getPackages($orderIds);
+        $serviceTypes = [];
+        foreach ($orders as $data) {
+            switch ($data['order_type']) {
+                case Order::TYPE_LESSON:
+                    $isOffline = $data['ordles_offline'];
+                    break;
+                case Order::TYPE_SUBSCR:
+                    $isOffline = $subs[$data['order_id']] ?? AppConstant::NO;
+                    break;
+                case Order::TYPE_GCLASS:
+                    $isOffline = $data['grpcls_offline'];
+                    break;
+                case Order::TYPE_PACKGE:
+                    $isOffline = $packg[$data['order_id']] ?? AppConstant::NO;
+                    break;
+                case Order::TYPE_COURSE:
+                case Order::TYPE_WALLET:
+                case Order::TYPE_GFTCRD:
+                    $isOffline = '';
+                    break;
+                default:
+                    $isOffline = AppConstant::NO;
+                    break;
+            }
+            $label = Label::getLabel('LBL_NA');
+            if ($isOffline == AppConstant::YES) {
+                $label = Label::getLabel('LBL_OFFLINE');
+            } elseif ($isOffline == AppConstant::NO) {
+                $label = Label::getLabel('LBL_ONLINE');
+            }
+            $serviceTypes[$data['order_id']] = $label;
+        }
+
+        return $serviceTypes;
+    }
+
+    /**
+     * Get Offline status for subscriptions
+     *
+     * @param array $orderIds
+     * @return array
+     */
+    private static function getSubcriptions(array $orderIds)
+    {
+        $srch = new SearchBase(Subscription::DB_TBL, 'ordsub');
+        $srch->addMultipleFields(['ordsub_order_id', 'ordsub_offline']);
+        $srch->addDirectCondition('ordsub_order_id IN (' . implode(',', $orderIds) . ')');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+    }
+
+    /**
+     * Get Offline status for packages
+     *
+     * @param array $orderIds
+     * @return array
+     */
+    private static function getPackages(array $orderIds)
+    {
+        $srch = new SearchBase(OrderPackage::DB_TBL, 'ordpkg');
+        $srch->addMultipleFields(['ordpkg_order_id', 'ordpkg_offline']);
+        $srch->addDirectCondition('ordpkg_order_id IN (' . implode(',', $orderIds) . ')');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
 
     /**
@@ -163,6 +255,8 @@ class OrderSearch extends YocoachSearch
             'learner.user_last_name' => 'learner_last_name',
             'learner.user_country_id' => 'learner_country_id',
             'CONCAT(learner.user_first_name," ", learner.user_last_name)' => 'learner_full_name',
+            'ordles_offline' => 'ordles_offline',
+            'grpcls_offline' => 'grpcls_offline',
         ];
     }
 

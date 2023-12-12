@@ -312,6 +312,7 @@ $facebox-panel: "facebox-panel";
     bottom: 0;
     margin: 0;
     padding:  theme('padding.4') 5px; background-color: theme('color.white');
+    z-index: 1;
    
     
     .caption-wraper{
