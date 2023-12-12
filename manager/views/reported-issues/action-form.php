@@ -54,13 +54,11 @@ if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
     $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
 ?>
 
-    <div class="card">
-        <div class="card-head">
-            <div class="card-head-label">
-                <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h3>
-            </div>
+    <div class="table-group">
+        <div class="table-group-head">
+            <h6 class="mb-0"><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h6>
         </div>
-        <div class="card-body">
+        <div class="table-group-body">
             <?php echo $frm->getFormHtml(); ?>
         </div>
     </div>
