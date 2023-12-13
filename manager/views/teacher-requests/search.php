@@ -11,6 +11,9 @@ $arrFlds = [
     'status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
+if(!$canEdit) {
+    unset($arrFlds['action']);
+}
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $val) {
@@ -44,8 +47,8 @@ foreach ($arrListing as $sn => $row) {
                     if (empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
                         $action->addOtherBtn(Label::getLabel('LBL_CHANGE_STATUS'),  'changeStatusForm(' . $row['tereq_id'] . ')', 'edit');
                     }
+                    $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 }
-                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 /* ] */
                 break;
             case 'tereq_date':
