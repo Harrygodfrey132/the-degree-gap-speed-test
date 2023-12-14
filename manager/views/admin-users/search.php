@@ -44,6 +44,7 @@ foreach ($arr_listing as $sn => $row) {
                 if ($row['admin_id'] > 1 && $row['admin_id'] != $adminLoggedInId) {
                     $active = "active";
                     $statucAct = '';
+                    $statusClass = '';
                     if ($row['admin_active'] == AppConstant::YES) {
                         $active = 'active';
                         if ($canEdit) {
@@ -56,9 +57,12 @@ foreach ($arr_listing as $sn => $row) {
                             $statucAct = 'activeStatus(this)';
                         }
                     }
+                    if ($canEdit === false) {
+                        $statusClass = "disabled";
+                    }
                     $str = '<label id="' . $row['admin_id'] . '" class="statustab ' . $active . ' status_' . $row['admin_id'] . '" onclick="' . $statucAct . '">
-                                <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels "></span>
-                                <span class="switch-handles"></span>
+                                <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels"></span>
+                                <span class="switch-handles ' . $statusClass . '"></span>
                             </label>';
                     $td->appendElement('plaintext', [], $str, true);
                 }
