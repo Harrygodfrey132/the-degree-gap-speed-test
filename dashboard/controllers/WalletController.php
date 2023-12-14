@@ -44,15 +44,11 @@ class WalletController extends DashboardController
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
         if (!empty($post['keyword'])) {
-            $keyword = strtoupper(substr($post['keyword'], 0, 3));
-            if ($keyword == 'TXN') {
-                $cond = $srch->addCondition('usrtxn_id', '=', ltrim(str_replace('TXN-', '', $post['keyword']), '0'));
-            } elseif (!empty(FatUtility::int($post['keyword']))) {
-                $cond = $srch->addCondition('usrtxn_id', 'LIKE', '%' . FatUtility::int($post['keyword']) . '%');
-                $cond->attachCondition('usrtxn_comment', 'LIKE', '%' . $post['keyword'] . '%');
-            } else {
-                $srch->addCondition('usrtxn_comment', 'LIKE', '%' . $post['keyword'] . '%');
-            }
+            $string = explode('-', $post['keyword']);
+            $string = $string[1] ?? $string[0];
+            $string = ltrim(trim($string), 0);
+            $string2 = str_replace('%', '|%', $string);
+            $srch->addDirectCondition("(`usrtxn_id` LIKE '%" . $string . "%' OR `usrtxn_id` LIKE '%" . $string . "%' OR `usrtxn_comment` LIKE '%" . $string2 . "%' escape '|' OR `usrtxn_comment` LIKE '%" . $string2 . "%' escape '|')");
         }
         if (!empty($post['date_from'])) {
             $srch->addCondition('usrtxn_datetime', '>=', MyDate::formatDate($post['date_from'] . ' 00:00:00'));
