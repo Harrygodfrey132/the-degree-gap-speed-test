@@ -479,3 +479,4 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.3.20231212' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
+UPDATE `tbl_teacher_stats` SET `testat_minprice` = '0' WHERE `testat_user_id` IN (SELECT utlang_user_id FROM `tbl_user_teach_languages` WHERE utlang_price IS NULL);
