@@ -9268,7 +9268,7 @@ CREATE TABLE `tbl_navigation_links` (
 INSERT INTO `tbl_navigation_links` (`nlink_id`, `nlink_nav_id`, `nlink_cpage_id`, `nlink_category_id`, `nlink_identifier`, `nlink_target`, `nlink_type`, `nlink_parent_id`, `nlink_login_protected`, `nlink_deleted`, `nlink_url`, `nlink_order`) VALUES
 (1, 4, 0, 0, 'FAQ', '_self', 2, 0, 0, 0, '{siteroot}faq', 1),
 (2, 4, 0, 0, 'Contact Us', '_self', 2, 0, 0, 0, '{siteroot}contact', 3),
-(3, 4, 0, 0, 'Apply to Teach', '_self', 2, 0, 0, 0, '{siteroot}apply-to-teach', 4),
+(3, 4, 0, 0, 'Apply to Teach', '_self', 2, 0, 0, 0, '{siteroot}teacher-request', 4),
 (5, 1, 0, 0, 'Blog', '_self', 2, 0, 0, 0, '{SITEROOT}blog', 1),
 (6, 1, 0, 0, 'Find Teachers', '_self', 2, 0, 0, 0, '{siteroot}teachers', 3),
 (7, 1, 3, 0, 'Privacy And Policy', '_self', 0, 0, 0, 0, '', 4),
@@ -9276,9 +9276,9 @@ INSERT INTO `tbl_navigation_links` (`nlink_id`, `nlink_nav_id`, `nlink_cpage_id`
 (9, 2, 0, 0, 'Courses', '_self', 2, 0, 0, 0, '{siteroot}courses', 1),
 (10, 2, 0, 0, 'Find Tutors', '_self', 2, 0, 0, 0, '{SITEROOT}teachers', 2),
 (11, 2, 0, 0, 'Group Classes', '_self', 2, 0, 0, 0, '{SITEROOT}group-classes', 3),
-(12, 2, 0, 0, 'Apply to Teach', '_self', 2, 0, 0, 0, '{siteroot}apply-to-teach', 4),
+(12, 2, 0, 0, 'Apply to Teach', '_self', 2, 0, 0, 0, '{siteroot}teacher-request', 4),
 (13, 4, 1, 0, 'About Us', '_self', 0, 0, 0, 0, '', 2),
-(14, 4, 0, 0, 'Video Content', '_self', 2, 0, 0, 0, '{siteroot}video-content', 5),
+(14, 4, 0, 0, 'Video Content', '_self', 2, 0, 0, 0, '{siteroot}bible', 5),
 (15, 1, 0, 0, 'Blog Contribution', '_self', 2, 0, 0, 0, '{SITEROOT}blog/contribution-form', 2),
 (16, 2, 0, 0, 'Forum', '_self', 2, 0, 0, 0, '{SITEROOT}forum', 5);
 
