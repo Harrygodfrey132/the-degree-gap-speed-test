@@ -202,7 +202,7 @@ class StatesController extends AdminBaseController
         $frm->addTextBox(Label::getLabel('LBL_STATE_CODE'), 'state_code', '', []);
         $fld = $frm->addSelectBox(Label::getLabel('LBL_COuntry'), 'state_country_id', Country::getOptions(), '', [], '');
         $fld->requirements()->setRequired();
-        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'state_status', AppConstant::getActiveArr(), '', [], '');
+        $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'state_active', AppConstant::getActiveArr(), '', [], '');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
         return $frm;
     }
@@ -224,5 +224,44 @@ class StatesController extends AdminBaseController
         $frm->addRequiredField(Label::getLabel('LBL_State_Name'), 'state_name');
         Translator::addTranslatorActions($frm, $langId, $stateId, State::DB_TBL_LANG);
         return $frm;
+    }
+
+    /**
+     * Change Status of the State
+     */
+    public function changeStatus()
+    {
+        $this->objPrivilege->canEditStates();
+        $stateId = FatApp::getPostedData('stateId', FatUtility::VAR_INT, 0);
+        if (0 == $stateId) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $state = new State($stateId);
+        if (!$state->loadFromDb()) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $statesData = $state->getFlds();
+        $status = ($statesData['state_active'] == AppConstant::ACTIVE) ? AppConstant::INACTIVE : AppConstant::ACTIVE;
+        $this->updateStateStatus($stateId, $status);
+        FatUtility::dieJsonSuccess(Label::getLabel('LBL_ACTION_PERFORMED_SUCCESSFULLY'));
+    }
+
+    /**
+     * Update State Status
+     * 
+     * @param int $stateId
+     * @param int $status
+     */
+    private function updateStateStatus($stateId, $status)
+    {
+        $status = FatUtility::int($status);
+        $stateId = FatUtility::int($stateId);
+        if (1 > $stateId || -1 == $status) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $state = new State($stateId);
+        if (!$state->changeStatus($status)) {
+            FatUtility::dieJsonError($state->getError());
+        }
     }
 }

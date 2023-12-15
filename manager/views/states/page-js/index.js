@@ -67,7 +67,7 @@ $(document).ready(function () {
             return;
         }
         var StatesId = parseInt(obj.id);
-        var data = 'StatesId=' + StatesId + "&status=" + active;
+        var data = 'stateId=' + StatesId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('States', 'changeStatus'), data, function (res) {
             $(obj).removeClass("inactive");
             $(obj).addClass("active");
@@ -80,7 +80,7 @@ $(document).ready(function () {
             return;
         }
         var StatesId = parseInt(obj.id);
-        var data = 'StatesId=' + StatesId + "&status=" + inActive;
+        var data = 'stateId=' + StatesId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('States', 'changeStatus'), data, function (res) {
             $(obj).removeClass("active");
             $(obj).addClass("inactive");
