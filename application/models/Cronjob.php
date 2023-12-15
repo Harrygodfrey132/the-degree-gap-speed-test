@@ -520,7 +520,7 @@ class Cronjob
         $srch = new SearchBase(Lesson::DB_TBL, 'ordles');
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
         $srch->addMultipleFields([
-            'orders.order_user_id', 'ordles_teacher_id', 'ordles_id', 'ordles_status'
+            'orders.order_user_id', 'ordles_teacher_id', 'ordles_id', 'ordles_status', 'ordles_lesson_starttime', 'ordles_offline'
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::SCHEDULED);
         $srch->addCondition('ordles.ordles_lesson_endtime', '<', $convertedTime);
@@ -556,12 +556,12 @@ class Cronjob
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields([
             'grpcls_parent', 'ordcls_status', 'ordcls_order_id', 'grpcls_id', 'ordcls_id', 'orders.order_user_id',
-            'grpcls_offline'
+            'grpcls_offline', 'grpcls_start_datetime'
         ]);
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
         while ($row = $db->fetch($resultSet)) {
-            $class = ['grpcls_parent' => $row['grpcls_parent'], 'order_id' => $row['ordcls_order_id'], 'grpcls_offline' => $row['grpcls_offline']];
+            $class = ['grpcls_parent' => $row['grpcls_parent'], 'order_id' => $row['ordcls_order_id'], 'grpcls_offline' => $row['grpcls_offline'], 'grpcls_start_datetime' => $row['grpcls_start_datetime']];
             $ordClass = new GroupClass($row['grpcls_id'], $row['order_user_id'], User::SYSTEMS);
             if (!$ordClass->complete($class)) {
                 return $ordClass->getError();

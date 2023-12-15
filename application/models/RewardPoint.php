@@ -95,6 +95,7 @@ class RewardPoint extends MyAppModel
         if ($this->alreadyAvailed(static::TYPE_PURCHASE, $this->userId)) {
             return true;
         }
+        $user = User::getDetail($this->userId);
         $rewards = FatApp::getConfig('CONF_REFERENT_PURCHASE_REWARDS');
         if ($rewards > 0) {
             $comment = Label::getLabel('LBL_FIRST_PURCHASE');
@@ -105,12 +106,11 @@ class RewardPoint extends MyAppModel
             $comment = Label::getLabel('LBL_FIRST_PURCHASE');
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             $notifi->sendNotification($vars);
-            $user = User::getDetail($this->userId);
-            $refById = FatUtility::int($user['user_referred_by']);
         }
         
         $rewards = FatApp::getConfig('CONF_REFERRER_PURCHASE_REWARDS');
         if ($rewards > 0) {
+            $refById = FatUtility::int($user['user_referred_by']);
             $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
             $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
             if (!$this->credit($refById, static::TYPE_PURCHASE, $rewards, $comment)) {
@@ -161,8 +161,8 @@ class RewardPoint extends MyAppModel
         $srch = new SearchBase(User::DB_TBL, 'user');
         $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'uset.user_id=user.user_id', 'uset');
         $srch->addCondition('user.user_id', '=', $userId);
-        $srch->addCondition('user_referred_by', '>', 0);
         $srch->addCondition('user_active', '=', AppConstant::YES);
+        $srch->addDirectCondition('user_referred_by IS NOT NULL');
         $srch->addDirectCondition('user_verified IS NOT NULL');
         $srch->addDirectCondition('user_deleted IS NULL');
         $srch->doNotCalculateRecords();
