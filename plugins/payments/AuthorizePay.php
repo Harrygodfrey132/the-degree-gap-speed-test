@@ -152,7 +152,6 @@ class AuthorizePay extends Payment implements PaymentInterface
         $fld->requirements()->setLength(12, 20);
         $fld = $frm->addRequiredField(Label::getLabel('LBL_CARD_HOLDER_NAME'), 'cc_owner');
         $fld->requirements()->setLength(4, 40);
-        $fld->requirements()->setCharOnly();
         $frm->addSelectBox(Label::getLabel('LBL_EXPIRY_MONTH'), 'cc_expire_date_month', AppConstant::getMonthsArr(), '', [], '');
         $years = range(date('Y'), date('Y') + 10);
         $frm->addSelectBox(Label::getLabel('LBL_EXPIRY_YEAR'), 'cc_expire_date_year', array_combine($years, $years), '', [], '');
