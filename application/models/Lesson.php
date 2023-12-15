@@ -357,6 +357,16 @@ class Lesson extends MyAppModel
                 }
             }
         }
+        if ($this->userType != User::LEARNER && $lesson['ordles_reward_discount'] > 0) {
+            $record = new RewardPoint($lesson['order_user_id']);
+            $rewardPoints = RewardPoint::convertToPoints($lesson['ordles_reward_discount']);
+            if (!$record->refundRewards($lesson['ordles_order_id'], $rewardPoints)) {
+                $this->error = $record->getError();
+                $db->rollbackTransaction();
+                return false;
+            }
+        }
+
         $sessionLog = new SessionLog($this->mainTableRecordId, AppConstant::LESSON);
         if (!$sessionLog->addCanceledLessonLog($this->userId, $this->userType, $lesson['ordles_status'], $post['comment'])) {
             $this->error = $sessionLog->getError();
@@ -1222,15 +1232,7 @@ class Lesson extends MyAppModel
             }
             $txn->sendEmail();
         }
-
-        if ($lesson['ordles_reward_discount'] > 0) {
-            $record = new RewardPoint($lesson['order_user_id']);
-            $rewardPoints = RewardPoint::convertToPoints($lesson['ordles_reward_discount']);
-            if (!$record->refundRewards($lesson['ordles_order_id'], $rewardPoints)) {
-                $this->error = $record->getError();
-                return false;
-            }
-        }
+        
         if ($refund > 0) {
             $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
             $notifi = new Notification($lesson['order_user_id'], Notification::TYPE_WALLET_CREDIT);

@@ -274,14 +274,6 @@ class OrderCourse extends MyAppModel
             $this->error = $this->getError();
             return false;
         }
-        if ($course['order_reward_value'] > 0) {
-            $record = new RewardPoint($course['order_user_id']);
-            $rewardPoints = RewardPoint::convertToPoints($course['order_reward_value']);
-            if (!$record->refundRewards($course['order_id'], $rewardPoints)) {
-                $this->error = $record->getError();
-                return false;
-            }
-        }
         if ($refundAmt > 0) {
             $txn = new Transaction($this->userId, Transaction::TYPE_LEARNER_REFUND);
             $comment = Label::getLabel('LBL_COURSE_REFUNDED_{order-id}');

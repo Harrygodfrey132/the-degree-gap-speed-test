@@ -369,7 +369,7 @@ class GroupClass extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
-        $orderClass = new OrderClass();
+        $orderClass = new OrderClass(0, 0, $this->userType);
         if (!$orderClass->refundToLearner($ordClses, 100)) {
             $this->error = $orderClass->getError();
             $db->rollbackTransaction();

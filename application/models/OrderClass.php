@@ -310,7 +310,7 @@ class OrderClass extends MyAppModel
                 $notifi = new Notification($value['order_user_id'], Notification::TYPE_WALLET_CREDIT);
                 $notifi->sendNotification($notifiVar);
             }
-            if ($value['ordcls_reward_discount'] > 0) {
+            if ($this->userType != User::LEARNER && $value['ordcls_reward_discount'] > 0) {
                 $record = new RewardPoint($value['order_user_id']);
                 $rewardPoints = RewardPoint::convertToPoints($value['ordcls_reward_discount']);
                 if (!$record->refundRewards($value['order_id'], $rewardPoints)) {
