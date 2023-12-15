@@ -132,7 +132,9 @@ $(function() {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('Courses', 'setup'), data, function(res) {
             $('#mainHeadingJs').text(res.title);
-            window.history.pushState('page', document.title, fcom.makeUrl('Courses', 'form', [res.courseId]));
+            var id = $('input[name="course_id"]').val();
+            id = (id == "") ? '/' + res.courseId : '';
+            window.history.pushState('page', document.title, window.location + id);
             courseId = res.courseId;
             mediaForm();
             getCourseEligibility();
