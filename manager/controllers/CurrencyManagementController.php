@@ -274,8 +274,10 @@ class CurrencyManagementController extends AdminBaseController
         if ($config['status'] == AppConstant::ACTIVE && !empty($config['api_key'])) {
             $currency = new Currency();
             if (!$currency->syncRates()) {
+                $error = $currency->getError();
+                $error = $error['info'] ?? Label::getLabel('LBL_AN_ERROR_OCCURRED._PLEASE_TRY_AGAIN');
                 $db->rollbackTransaction();
-                FatUtility::dieJsonError($currency->getError());
+                FatUtility::dieJsonError($error);
             }
         }
         $db->commitTransaction();
