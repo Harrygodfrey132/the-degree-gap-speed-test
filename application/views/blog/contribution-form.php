@@ -47,20 +47,24 @@ if ($verifyRecaptcha) {
 </section>
 <script src='https://www.google.com/recaptcha/api.js'></script>
 <script>
-    (function () {
-        setupContribution = function (frm) {
+    (function() {
+        setupContribution = function(frm) {
             if (!$(frm).validate()) {
                 return;
             }
+            fcom.process();
             let formData = new FormData(frm);
-            fcom.ajaxMultipart(fcom.makeUrl('Blog', 'setupContribution'), formData, function (ans) {
-<?php if ($verifyRecaptcha) { ?>
+            fcom.ajaxMultipart(fcom.makeUrl('Blog', 'setupContribution'), formData, function(ans) {
+                <?php if ($verifyRecaptcha) { ?>
                     grecaptcha.reset();
-<?php } ?>
+                <?php } ?>
                 if (ans.status == 1) {
                     frm.reset();
                 }
-            }, {fOutMode: 'json', failed: true});
+            }, {
+                fOutMode: 'json',
+                failed: true
+            });
         };
     })();
 </script>

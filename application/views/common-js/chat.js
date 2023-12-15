@@ -26,6 +26,7 @@ setupThreadForm = function (frm) {
     if (!$(frm).validate()) {
         return;
     }
+    fcom.process();
     var formData = new FormData(frm);
     fcom.ajaxMultipart(fcom.makeUrl('Chats', 'threadSetup', [], confWebDashUrl), formData, function (res) {
         loadThread(res);
