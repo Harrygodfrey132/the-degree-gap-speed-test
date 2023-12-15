@@ -44,7 +44,7 @@
                     <div class="card-class__title">
                         <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [CommonHelper::htmlEntitiesDecode($crs['course_slug'])]); ?>" class="snakeline-hover">
                             <?php
-                            echo (strlen($crs['course_title']) > 70) ? CommonHelper::renderHtml(substr($crs['course_title'], 0, 70)) . '...' : CommonHelper::renderHtml($crs['course_title']); ?>
+                            echo (strlen($crs['course_title']) > 70) ? CommonHelper::renderHtml(mb_substr($crs['course_title'], 0, 70, 'utf-8')) . '...' : CommonHelper::renderHtml($crs['course_title']); ?>
                         </a>
                     </div>
                     <div class="card-element">

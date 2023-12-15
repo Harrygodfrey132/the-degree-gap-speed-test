@@ -49,7 +49,7 @@ class WithdrawRequestsController extends AdminBaseController
             'user_email', 'user_username', 'pmethod_code', 'pmethod_fees', 'withdrawal_status'
         ]);
         if (isset($post['keyword']) && $post['keyword'] != '') {
-            $keyword = strtoupper(substr($post['keyword'], 0, 1));
+            $keyword = strtoupper(mb_substr($post['keyword'], 0, 1, 'utf-8'));
             if ($keyword == '#') {
                 $cond = $srch->addCondition('withdrawal_id', '=', ltrim(str_replace('#', '', $post['keyword']), '0'));
             } else {

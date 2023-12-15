@@ -47,7 +47,7 @@ $(document).on('submit', '#page-lang-data', function (e) {
     var data = fcom.frmData(frm);
     fcom.updateWithAjax(fcom.makeUrl('PageLangData', 'langSetup'), data, function (res) {
         fcom.resetEditorInstance();
-        reloadList();
+        searchPageLangData(document.frmPagesSearch);
         if (res.langId > 0) {
             langForm(res.plangId, res.langId);
             return;

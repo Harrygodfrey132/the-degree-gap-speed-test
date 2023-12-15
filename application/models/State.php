@@ -55,7 +55,7 @@ class State extends MyAppModel
         $srch->joinTable(static::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = '
             . 'st.state_id AND stlang.stlang_lang_id = ' . $langId, 'stlang');            
         $srch->addCondition('st.state_country_id', '=', $countryId);
-        $srch->addCondition('st.state_status', '=', AppConstant::YES);
+        $srch->addCondition('st.state_active', '=', AppConstant::YES);
         $srch->addMultipleFields(['st.state_id', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name']);
         $srch->addOrder('stlang.state_name', 'ASC');
         $srch->doNotCalculateRecords();

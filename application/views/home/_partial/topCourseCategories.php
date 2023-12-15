@@ -10,7 +10,7 @@
                     <h6>
                         <?php
                         $string = CommonHelper::renderHtml($row['cate_name']);
-                        echo (strlen($string) > 30) ? substr($string, 0, 30) . '...' : $string;
+                        echo (strlen($string) > 30) ? mb_substr($string, 0, 30, 'utf-8') . '...' : $string;
                         ?>
                     </h6>
                     <p><?php echo $row['course_count'] . ' ' . Label::getLabel('LBL_COURSES');  ?></p>

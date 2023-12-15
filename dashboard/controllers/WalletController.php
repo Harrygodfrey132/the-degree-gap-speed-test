@@ -383,7 +383,7 @@ class WalletController extends DashboardController
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
         if (!empty($post['keyword'])) {
-            $keyword = strtoupper(substr($post['keyword'], 0, 1));
+            $keyword = strtoupper(mb_substr($post['keyword'], 0, 1, 'utf-8'));
             if ($keyword == '#') {
                 $cond = $srch->addCondition('withdrawal_id', '=', ltrim(str_replace('#', '', $post['keyword']), '0'));
             } else {

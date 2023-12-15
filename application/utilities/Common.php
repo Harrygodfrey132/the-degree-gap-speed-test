@@ -70,7 +70,7 @@ class Common
      */
     public static function doesStringStartWith(string $string, string $piece): bool
     {
-        return substr($string, 0, strlen($piece)) == $piece;
+        return mb_substr($string, 0, strlen($piece), 'utf-8') == $piece;
     }
 
     /**

@@ -461,13 +461,13 @@ class Thread extends MyAppModel
             $msg = '<b>' . ucfirst($thread['thread_title']) . '</b><br>';
             if (!empty($attachment)) {
                 if (isset($thread['msg_text']) && !empty($thread['msg_text'])) {
-                    $msg = (strlen($thread['msg_text']) > 40) ? substr($thread['msg_text'], 0, 40) . '...' : $thread['msg_text'] . '<br>';
+                    $msg = (strlen($thread['msg_text']) > 40) ? mb_substr($thread['msg_text'], 0, 40, 'utf-8') . '...' : $thread['msg_text'] . '<br>';
                 }
                 $msg .= '<svg style="width: 16px;float: left;height: 16px;padding: 6px 0 0 0;" class="icon icon--arrow icon--small color-white"">
                         <use xlink:href="' . CONF_WEBROOT_URL . 'images/sprite.svg#attach"></use>
                         </svg><span style="float: left;width: 100px;padding: 6px;">' . Label::getLabel('LBL_Attachment') . '<span></span></span>';
             } else {
-                $msg .= (strlen($thread['msg_text']) > 60) ? substr($thread['msg_text'], 0, 60) . '...' : $thread['msg_text'];
+                $msg .= (strlen($thread['msg_text']) > 60) ? mb_substr($thread['msg_text'], 0, 60, 'utf-8') . '...' : $thread['msg_text'];
             }
             $td->appendElement('plaintext', [], $msg, true);
             $td = $tr->appendElement('td', ["style" => "padding:10px; font-size:13px; color:#333; border-bottom:1px solid #ddd; width:153"]);

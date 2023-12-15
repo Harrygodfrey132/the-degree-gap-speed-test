@@ -6,7 +6,7 @@ $arr_flds = [
     'state_name' => Label::getLabel('LBL_Name'),
     'state_code' => Label::getLabel('LBL_Code'),
     'country_identifier' => Label::getLabel('LBL_Country'),
-    'state_status' => Label::getLabel('LBL_Status'),
+    'state_active' => Label::getLabel('LBL_Status'),
 ];
 if ($canEdit) {
     $arr_flds['action'] = Label::getLabel('LBL_Action');
@@ -36,18 +36,21 @@ foreach ($arr_listing as $sn => $row) {
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
-            case 'state_status':
+            case 'state_active':
                 $active = "";
-                if ($row['state_status'] == AppConstant::ACTIVE) {
+                $function = '';
+                if ($row['state_active'] == AppConstant::ACTIVE) {
                     $active = 'active';
+                    $function = 'inactiveStatus(this)';
                 } else {
+                    $function = 'activeStatus(this)';
                 }
                 $statusClass = '';
                 if ($canEdit === false) {
                     $statusClass = "disabled";
                     $statusAct = '';
                 }
-                $str = '<label id="' . $row['state_id'] . '" class="statustab status_' . $row['state_id'] . ' ' . $active . '">
+                $str = '<label id="' . $row['state_id'] . '" class="statustab status_' . $row['state_id'] . ' ' . $active . '" onclick="'.$function.'">
                     <span data-off="' . $activeLabel . '" data-on="' . $inactiveLabel . '" class="switch-labels"></span>
                     <span class="switch-handles ' . $statusClass . '"></span>
                   </label>';

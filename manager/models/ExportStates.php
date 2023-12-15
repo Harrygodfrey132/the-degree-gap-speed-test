@@ -18,7 +18,7 @@ class ExportStates extends Export
             'state_active' => Label::getLabel('LBL_Status'),
         ];
         return [
-            'IFNULL(stlang.state_name, st.state_identifier) as state_name', 'st.state_code', 'c.country_identifier', 'st.state_status'
+            'IFNULL(stlang.state_name, st.state_identifier) as state_name', 'st.state_code', 'c.country_identifier', 'st.state_active'
         ];
     }
 
@@ -31,7 +31,7 @@ class ExportStates extends Export
                 'state_name' => $row['state_name'],
                 'state_code' => $row['state_code'],
                 'state_country' => $row['country_identifier'],
-                'state_active' => AppConstant::getActiveArr($row['state_status']),
+                'state_active' => AppConstant::getActiveArr($row['state_active']),
             ]);
             $count++;
         }
