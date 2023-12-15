@@ -223,13 +223,13 @@ class CommonHelper
             return ($nl2br) ? nl2br($string) : $string;
         }
         $tempString = str_replace('\n', '^', $string);
-        $tempString = substr($tempString, 0, $limit);
+        $tempString = mb_substr($tempString, 0, $limit, 'utf-8');
         if ('^' == substr($tempString, -1)) {
             $limit = $limit - 1;
         }
-        $string = substr($string, 0, $limit);
+        $string = mb_substr($string, 0, $limit, 'utf-8');
         if (false !== ($breakpoint = strrpos($string, $break))) {
-            $string = substr($string, 0, $breakpoint);
+            $string = mb_substr($string, 0, $breakpoint, 'utf-8');
         }
         return (($nl2br) ? nl2br($string) : $string) . $pad;
     }

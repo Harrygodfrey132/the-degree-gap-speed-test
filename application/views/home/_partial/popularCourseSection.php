@@ -14,7 +14,7 @@
                                 <?php $category = CommonHelper::renderHtml(ucfirst($category)); ?>
                                 <li>
                                     <a href="#inline-content-c<?php echo $id ?>" class="<?php echo ($i == 1) ? 'is-active' : ''; ?>">
-                                        <?php echo (strlen($category) > 50) ? substr($category, 0, 50) . '...' : $category; ?>
+                                        <?php echo (strlen($category) > 50) ? mb_substr($category, 0, 50, 'utf-8') . '...' : $category; ?>
                                     </a>
                                 </li>
                                 <?php $i++; ?>
@@ -75,7 +75,7 @@
 
                                                         <h6 class="short-card__title  margin-bottom-4 margin-top-1">
                                                             <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [$course['course_slug']]); ?>" class="snakeline-hover">
-                                                                <?php echo (strlen($course['course_title']) > 70) ? CommonHelper::renderHtml(substr($course['course_title'], 0, 70)) . '...' : CommonHelper::renderHtml($course['course_title']); ?>
+                                                                <?php echo (strlen($course['course_title']) > 70) ? CommonHelper::renderHtml(mb_substr($course['course_title'], 0, 70, 'utf-8')) . '...' : CommonHelper::renderHtml($course['course_title']); ?>
                                                             </a>
                                                         </h6>
                                                         <?php

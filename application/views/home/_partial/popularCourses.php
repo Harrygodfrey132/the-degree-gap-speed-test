@@ -41,7 +41,7 @@
                         <h5 class="card-tile__title">
                             <a href="<?php echo MyUtility::makeUrl('Courses', 'view', [$crs['course_slug']]); ?>" class="snakeline-hover">
                                 <?php
-                                echo (strlen($crs['course_title']) > 70) ? CommonHelper::renderHtml(substr($crs['course_title'], 0, 70)) . '...' : CommonHelper::renderHtml($crs['course_title']); ?>
+                                echo (strlen($crs['course_title']) > 70) ? CommonHelper::renderHtml(mb_substr($crs['course_title'], 0, 70, 'utf-8')) . '...' : CommonHelper::renderHtml($crs['course_title']); ?>
                             </a>
                         </h5>
                         <div class="card-element">

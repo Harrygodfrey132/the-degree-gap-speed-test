@@ -116,7 +116,7 @@ class Notification extends FatModel
     {
         $payload = json_encode([
             'to' => $this->token, 'priority' => 'high', 'data' => ['sender' => $senderId, 'type' => $this->type],
-            'notification' => ['title' => substr(trim($this->title), 0, 80), 'body' => $this->desc],
+            'notification' => ['title' => mb_substr(trim($this->title), 0, 80, 'utf-8'), 'body' => $this->desc],
         ]);
         $headers = ['Content-Type: application/json', 'Authorization: key=' . FatApp::getConfig('CONF_FIREBASE_SERVER_KEY')];
         $ch = curl_init();
