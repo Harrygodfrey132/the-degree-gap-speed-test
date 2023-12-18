@@ -253,7 +253,7 @@ class BibleContentController extends AdminBaseController
         $frm = new Form('frmBibleLang');
         $frm->addHiddenField('', 'biblecontent_id', $biblecontent_id);
         $frm->addHiddenField('', 'lang_id', $langId);
-        $frm->addRequiredField(Label::getLabel('LBL_Bible_Title'), 'biblecontentlang_biblecontent_title');
+        $frm->addRequiredField(Label::getLabel('LBL_Bible_Title', $langId), 'biblecontentlang_biblecontent_title');
         Translator::addTranslatorActions($frm, $langId, $biblecontent_id, BibleContent::DB_TBL_LANG);
         return $frm;
     }

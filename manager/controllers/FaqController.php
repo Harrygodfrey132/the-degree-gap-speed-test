@@ -267,8 +267,8 @@ class FaqController extends AdminBaseController
         $frm = new Form('frmFaqLang');
         $frm->addHiddenField('', 'faq_id', $faqId);
         $frm->addHiddenField('', 'lang_id', $langId);
-        $frm->addRequiredField(Label::getLabel('LBL_Faq_Title'), 'faq_title');
-        $frm->addHtmlEditor(Label::getLabel('LBL_Faq_Text'), 'faq_description');
+        $frm->addRequiredField(Label::getLabel('LBL_Faq_Title', $langId), 'faq_title');
+        $frm->addHtmlEditor(Label::getLabel('LBL_Faq_Text', $langId), 'faq_description');
         Translator::addTranslatorActions($frm, $langId, $faqId, Faq::DB_TBL_LANG);
         return $frm;
     }

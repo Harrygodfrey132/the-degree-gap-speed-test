@@ -278,8 +278,8 @@ class ContentBlockController extends AdminBaseController
         $frm = new Form('frmBlockLang');
         $frm->addHiddenField('', 'epage_id', $epage_id);
         $frm->addHiddenField('', 'lang_id', $langId);
-        $frm->addRequiredField(Label::getLabel('LBL_Page_Title'), 'epage_label');
-        $frm->addHtmlEditor(Label::getLabel('LBL_Page_Content'), 'epage_content');
+        $frm->addRequiredField(Label::getLabel('LBL_Page_Title', $langId), 'epage_label');
+        $frm->addHtmlEditor(Label::getLabel('LBL_Page_Content', $langId), 'epage_content');
         Translator::addTranslatorActions($frm, $langId, $epage_id, ExtraPage::DB_TBL_LANG);
         return $frm;
     }

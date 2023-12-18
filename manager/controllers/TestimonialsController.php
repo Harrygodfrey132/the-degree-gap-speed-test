@@ -353,7 +353,7 @@ class TestimonialsController extends AdminBaseController
         $frm = new Form('frmTestimonialLang');
         $frm->addHiddenField('', 'lang_id', $lang_id);
         $frm->addHiddenField('', 'testimonial_id', $testimonialId);
-        $fld = $frm->addTextarea(Label::getLabel('LBL_Testimonial_Text'), 'testimonial_text');
+        $fld = $frm->addTextarea(Label::getLabel('LBL_Testimonial_Text', $lang_id), 'testimonial_text');
         $fld->requirements()->setLength(10, 300);
         $fld->requirements()->setRequired();
         Translator::addTranslatorActions($frm, $lang_id, $testimonialId, Testimonial::DB_TBL_LANG);

@@ -515,9 +515,9 @@ class BlogPostsController extends AdminBaseController
         $frm = new Form('frmBlogPostCatLang', ['id' => 'frmBlogPostCatLang']);
         $frm->addHiddenField('', 'post_id', $postId);
         $frm->addHiddenField('', 'lang_id', $langId);
-        $frm->addRequiredField(Label::getLabel('LBL_Title'), 'post_title');
-        $frm->addRequiredField(Label::getLabel('LBL_Post_Author_Name'), 'post_author_name');
-        $frm->addHtmlEditor(Label::getLabel('LBL_Description'), 'post_description')->requirements()->setRequired(true);
+        $frm->addRequiredField(Label::getLabel('LBL_Title', $langId), 'post_title');
+        $frm->addRequiredField(Label::getLabel('LBL_Post_Author_Name', $langId), 'post_author_name');
+        $frm->addHtmlEditor(Label::getLabel('LBL_Description', $langId), 'post_description')->requirements()->setRequired(true);
         Translator::addTranslatorActions($frm, $langId, $postId, BlogPost::DB_LANG_TBL);
         return $frm;
     }

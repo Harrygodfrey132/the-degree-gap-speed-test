@@ -190,7 +190,7 @@ class PageLangDataController extends AdminBaseController
         $frm = new Form('frmPageLang');
         $frm->addHiddenField('', 'plang_lang_id', $langId);
         $frm->addHiddenField('', 'plang_old_key', $plang_key);
-        $frm->addRequiredField(Label::getLabel('LBL_Page_Identifier'), 'plang_key', $plang_key);
+        $frm->addRequiredField(Label::getLabel('LBL_Page_Identifier', $langId), 'plang_key', $plang_key);
         $frm->addRequiredField(Label::getLabel('LBL_Page_Title', $langId), 'plang_title');
         $frm->addTextBox(Label::getLabel('LBL_Page_Summary', $langId), 'plang_summary');
         $frm->addTextBox(Label::getLabel('LBL_Page_Warning', $langId), 'plang_warring_msg');

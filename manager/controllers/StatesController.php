@@ -221,7 +221,7 @@ class StatesController extends AdminBaseController
         $fld->requirements()->setRequired();
         $fld = $frm->addHiddenField('', 'stlang_lang_id');
         $fld->requirements()->setRequired();
-        $frm->addRequiredField(Label::getLabel('LBL_State_Name'), 'state_name');
+        $frm->addRequiredField(Label::getLabel('LBL_State_Name', $langId), 'state_name');
         Translator::addTranslatorActions($frm, $langId, $stateId, State::DB_TBL_LANG);
         return $frm;
     }

@@ -181,15 +181,15 @@ class EmailTemplatesController extends AdminBaseController
     {
         $frm = new Form('frmEtplLang');
         $frm->addHiddenField('', 'etpl_code', $etplCode);
-        $frm->addSelectBox(Label::getLabel('LBL_Language'), 'etpl_lang_id', Language::getAllNames(), '', [], '');
-        $frm->addRequiredField(Label::getLabel('LBL_Name'), 'etpl_name');
-        $frm->addRequiredField(Label::getLabel('LBL_Subject'), 'etpl_subject');
-        $fld = $frm->addHtmlEditor(Label::getLabel('LBL_Body'), 'etpl_body');
+        $frm->addSelectBox(Label::getLabel('LBL_Language', $langId), 'etpl_lang_id', Language::getAllNames(), '', [], '');
+        $frm->addRequiredField(Label::getLabel('LBL_Name', $langId), 'etpl_name');
+        $frm->addRequiredField(Label::getLabel('LBL_Subject', $langId), 'etpl_subject');
+        $fld = $frm->addHtmlEditor(Label::getLabel('LBL_Body', $langId), 'etpl_body');
         $fld->requirements()->setRequired(true);
-        $frm->addHtml(Label::getLabel('LBL_Replacement_Caption'), 'replacement_caption', '<span class="font-bold">' . Label::getLabel('LBL_Replacement_Vars') . '</span>');
-        $frm->addHtml(Label::getLabel('LBL_Replacement_Vars'), 'etpl_vars', '');
+        $frm->addHtml(Label::getLabel('LBL_Replacement_Caption', $langId), 'replacement_caption', '<span class="font-bold">' . Label::getLabel('LBL_Replacement_Vars', $langId) . '</span>');
+        $frm->addHtml(Label::getLabel('LBL_Replacement_Vars', $langId), 'etpl_vars', '');
         Translator::addTranslatorActions($frm, $langId, $etplCode, EmailTemplates::DB_TBL);
-        $fld_button = $frm->addButton('', 'btn_preview', Label::getLabel('LBL_Save_&_Preview'));
+        $fld_button = $frm->addButton('', 'btn_preview', Label::getLabel('LBL_Save_&_Preview', $langId));
         $fld_submit = $frm->getField('btn_submit');
         $fld_submit->attachField($fld_button);
         return $frm;

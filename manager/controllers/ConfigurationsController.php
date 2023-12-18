@@ -791,7 +791,7 @@ class ConfigurationsController extends AdminBaseController
                 $frm->addButton(Label::getLabel('LBL_LESSON_BANNER', $langId), 'lesson_img', 'Upload file', ['class' => 'logoFiles-Js', 'id' => 'lesson_img', 'data-file_type' => Afile::TYPE_LESSON_PAGE_IMAGE]);
                 $frm->addButton(Label::getLabel('LBL_APPLY_TO_TEACH_BANNER', $langId), 'apply_to_teach_banner', 'Upload file', ['class' => 'logoFiles-Js', 'id' => 'apply_to_teach_banner', 'data-file_type' => Afile::TYPE_APPLY_TO_TEACH_BANNER]);
                 if (Course::isEnabled()) {
-                    $frm->addButton(Label::getLabel('LBL_CERTIFICATE_LOGO'), 'certificate_logo', 'Upload file', ['class' => 'logoFiles-Js', 'id' => 'certificate_logo', 'data-file_type' => Afile::TYPE_CERTIFICATE_LOGO]);
+                    $frm->addButton(Label::getLabel('LBL_CERTIFICATE_LOGO', $langId), 'certificate_logo', 'Upload file', ['class' => 'logoFiles-Js', 'id' => 'certificate_logo', 'data-file_type' => Afile::TYPE_CERTIFICATE_LOGO]);
                 }
                 break;
             case Configurations::FORM_MAINTAINANCE_AND_SSL:
