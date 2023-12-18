@@ -5,6 +5,7 @@
      Validation Singleton
      */
     var Validation = function () {
+        console.log(langLbl.selectNew);
         messages = {
             required: "{caption} " + langLbl.isMandatory,
             email: langLbl.pleaseEnterValidEmailId + " {caption}.",
@@ -14,9 +15,9 @@
             username: "{caption} " + langLbl.startWithLetterOnlyAlphanumeric,
             password: "{caption} " + langLbl.mustBeBetweenCharacters,
             user_regex: langLbl.invalidValues + " {caption}.",
-            lengthrange: langLbl.lengthOf + " {caption} " + langLbl.mustBeBetween + " {minlength} " + langLbl.and + " {maxlength}.",
-            range: langLbl.valueOf + " {caption} " + langLbl.mustBeBetween + " {minval} " + langLbl.and + " {maxval}.",
-            selectionrange: langLbl.pleaseSelect + " {minval} " + langLbl.to + " {maxval} " + langLbl.options,
+            lengthrange: langLbl.lengthRangeValidation,
+            range: langLbl.rangeValidation,
+            selectionrange: langLbl.selectRangeValidation,
             comparewith_lt: "{caption} " + langLbl.mustBeLessThan + " {comparefield}.",
             comparewith_le: "{caption} " + langLbl.mustBeLessOrEqual + " {comparefield}.",
             comparewith_gt: "{caption} " + langLbl.mustBeGreaterThan + " {comparefield}.",
