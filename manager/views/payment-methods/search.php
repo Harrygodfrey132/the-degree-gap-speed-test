@@ -3,7 +3,8 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'dragdrop' => '',
     'listserial' => Label::getLabel('LBL_SRNO'),
-    'pmethod_code' => Label::getLabel('LBL_Payment_Method'),
+    'pmethod_code' => Label::getLabel('LBL_Payment_Method_Code'),
+    'pmethod_name' => Label::getLabel('LBL_Payment_Method_Name'),
     'pmethod_type' => Label::getLabel('LBL_Type'),
     'pmethod_active' => Label::getLabel('LBL_Status'),
 ];
@@ -58,9 +59,10 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $str, true);
                 break;
             case 'pmethod_code':
-                $td->appendElement('plaintext', [], Label::getLabel('LBL_' . $row[$key]), true);
-                $td->appendElement('br', []);
-                $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
+                $td->appendElement('plaintext', [], $row[$key], true);
+                break;
+            case 'pmethod_name':
+                $td->appendElement('plaintext', [], Label::getLabel('LBL_' . $row['pmethod_code']), true);
                 break;
             case 'action':
                 $action = new Action($row['pmethod_id']);
