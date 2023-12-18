@@ -91,7 +91,13 @@ $yesNoArr = AppConstant::getYesNoArr();
             <td>
                 <?php
                 if (!empty($order['ordles_ended_by'])) {
-                    echo ($order['ordles_ended_by'] == User::TEACHER) ? $order['teacher_first_name'] . ' ' . $order['teacher_last_name'] : $order['learner_first_name'] . ' ' . $order['learner_last_name'];
+                    if ($order['ordles_ended_by'] == User::TEACHER) {
+                        echo $order['teacher_first_name'] . ' ' . $order['teacher_last_name'];
+                    } elseif ($order['ordles_ended_by'] == User::LEARNER) {
+                        echo $order['learner_first_name'] . ' ' . $order['learner_last_name'];
+                    } else {
+                        echo Label::getLabel('LBL_SYSTEM');
+                    }
                 } else {
                     echo Label::getLabel('LBL_NA');
                 }

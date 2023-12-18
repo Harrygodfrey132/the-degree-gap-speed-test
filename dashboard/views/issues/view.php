@@ -128,7 +128,13 @@
                                 <div>
                                     <?php
                                     if (!empty($issue['ordles_ended_by'])) {
-                                        echo ($issue['ordles_ended_by'] == User::TEACHER)  ? $issue['teacher_full_name'] : $issue['learner_full_name'];
+                                        if ($issue['ordles_ended_by'] == User::TEACHER) {
+                                            echo $issue['teacher_full_name'];
+                                        } elseif ($issue['ordles_ended_by'] == User::LEARNER) {
+                                            echo $issue['learner_full_name'];
+                                        } else {
+                                            echo Label::getLabel('LBL_SYSTEM');
+                                        }
                                     } else {
                                         echo Label::getLabel('LBL_NA');
                                     }; ?>
@@ -157,7 +163,13 @@
                                 <div>
                                     <?php
                                     if (!empty($issue['ordles_ended_by'])) {
-                                        echo ($issue['ordles_ended_by'] == User::TEACHER)  ? $issue['teacher_full_name'] : $issue['learner_full_name'];
+                                        if ($issue['ordles_ended_by'] == User::TEACHER) {
+                                            echo $issue['teacher_full_name'];
+                                        } elseif ($issue['ordles_ended_by'] == User::LEARNER) {
+                                            echo $issue['learner_full_name'];
+                                        } else {
+                                            echo Label::getLabel('LBL_SYSTEM');
+                                        }
                                     } else {
                                         echo Label::getLabel('LBL_NA');
                                     }; ?>

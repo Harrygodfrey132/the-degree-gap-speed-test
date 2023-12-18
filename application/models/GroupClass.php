@@ -333,7 +333,7 @@ class GroupClass extends MyAppModel
         if (isset($class['grpcls_offline']) && $class['grpcls_offline'] == AppConstant::YES) {
             $field = ", ordcls_starttime = '" . $class['grpcls_start_datetime'] . "', ordcls_endtime = '" . $time . "'";
         }
-        $query = " UPDATE " . OrderClass::DB_TBL . " SET ordcls_ended_by = '" . User::TEACHER . "', "
+        $query = " UPDATE " . OrderClass::DB_TBL . " SET ordcls_ended_by = '" . $this->userType . "', "
             . " ordcls_updated = '" . $time . "', ordcls_status = '" . OrderClass::COMPLETED . "' " . $field . " WHERE
                     ordcls_status = " . OrderClass::SCHEDULED . " AND ordcls_grpcls_id = " . $this->mainTableRecordId . ";";
         if (!FatApp::getDb()->query($query)) {
