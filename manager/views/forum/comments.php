@@ -40,7 +40,7 @@ foreach ($records as $sn => $comment) {
                             <p><strong><?php echo Label::getLabel('LBL_Forum_comment_Accepted'); ?>: </strong><?php echo 1 == $comment['fquecom_accepted'] ? Label::getLabel('LBL_Yes') : Label::getLabel('LBL_NO'); ?></p>
                         </div>
                         <div>
-                            <p><strong><?php echo Label::getLabel('LBL_Forum_Comment_Added_on'); ?>: </strong><?php echo MyDate::showDate($comment['fquecom_added_on'], true); ?></p>
+                            <p><strong><?php echo Label::getLabel('LBL_Forum_Comment_Added_on'); ?>: </strong><?php echo $comment['fquecom_added_on']; ?></p>
                         </div>
                         <div>
                             <p><strong><?php echo Label::getLabel('LBL_Forum_Comment_likes'); ?>: </strong><?php echo $comment['fstat_likes']; ?></p>

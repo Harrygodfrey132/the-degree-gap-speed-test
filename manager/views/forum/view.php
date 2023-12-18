@@ -15,7 +15,7 @@
         </tr>
         <tr>
             <th width="40%"><?php echo Label::getLabel('LBL_Added_On'); ?></th>
-            <td><?php echo MyDate::showDate($records['fque_added_on'], true); ?></td>
+            <td><?php echo $records['fque_added_on']; ?></td>
         </tr>
         <tr>
             <th width="40%"><?php echo Label::getLabel('LBL_STATUS'); ?></th>
