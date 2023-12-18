@@ -424,6 +424,21 @@ class GroupClass extends MyAppModel
             $this->error = $record->getError();
             return false;
         }
+
+        $classes = PackageSearch::getClasses($this->mainTableRecordId);
+        if (count($classes) > 0) {
+            foreach ($classes as $class) {
+                $threadId = Thread::getIdByGroupId($class['grpcls_id']);
+                if ($threadId) {
+                    $thread = new Thread($threadId);
+                    if (!$thread->markDelete()) {
+                        $this->error = $thread->getError();
+                        return false;
+                    }
+                }
+            }
+        }
+        
         $googleCalendar = new GoogleCalendarEvent($this->userId, $this->mainTableRecordId, AppConstant::GCLASS);
         $googleCalendar->removeTeacherPackEvents();
         return true;
