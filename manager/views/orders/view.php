@@ -212,10 +212,10 @@ $payins[0] = Label::getLabel('LBL_NA');
                                 <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
                             </p>
                             <p>
-                                <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['grpcls_start_datetime']); ?>
+                                <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo $childeOrderDetails['grpcls_start_datetime'];; ?>
                             </p>
                             <p>
-                                <strong><?php echo Label::getLabel('LBL_END_DATE_TIME'); ?> : </strong> <?php echo MyDate::formatDate($childeOrderDetails['grpcls_end_datetime']); ?>
+                                <strong><?php echo Label::getLabel('LBL_END_DATE_TIME'); ?> : </strong> <?php echo $childeOrderDetails['grpcls_end_datetime']; ?>
                             </p>
                             <p>
                                 <strong><?php echo Label::getLabel('LBL_TOTAL_SEATS'); ?> : </strong><?php echo $childeOrderDetails['grpcls_total_seats']; ?>
