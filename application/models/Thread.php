@@ -223,7 +223,8 @@ class Thread extends MyAppModel
             $record = new TableRecord(static::DB_TBL_USERS);
             $data = [
                 'thusr_user_id' => $userId, 'thusr_thread_id' => $threadId,
-                'thusr_color' => $colors[$userId], 'thusr_deleted' => NULL
+                'thusr_color' => $colors[$userId], 'thusr_deleted' => NULL,
+                'thusr_read' => AppConstant::YES
             ];
             $record->assignValues($data);
             if (!$record->addNew([], $data)) {

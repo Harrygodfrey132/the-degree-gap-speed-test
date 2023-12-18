@@ -45,6 +45,7 @@ class ThreadSearch extends SearchBase
         $this->addDirectCondition('thusr.thusr_deleted IS NULL');
         $this->addCondition('thusr.thusr_user_id', '=', $this->userId);
         $this->addDirectCondition('thread.thread_deleted IS NULL');
+        $this->addDirectCondition('(thread.thread_type = "' . Thread::PRIVATE .'" OR (thread.thread_type = "' . Thread::GROUP . '" AND grpcls.grpcls_booked_seats > 0))');
     }
 
     /**
