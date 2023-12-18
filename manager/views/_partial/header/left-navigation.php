@@ -579,7 +579,7 @@
                 $objPrivilege->canViewGeneralSettings(true) || $objPrivilege->canViewPaymentMethods(true) ||
                 $objPrivilege->canViewSocialPlatforms(true) || $objPrivilege->canViewDiscountCoupons(true) ||
                 $objPrivilege->canViewCurrencyManagement(true) || $objPrivilege->canViewCommissionSettings(true) ||
-                $objPrivilege->canViewThemeManagement(true)
+                $objPrivilege->canViewThemeManagement(true) || $objPrivilege->canViewPageLangData(true)
             ) {
             ?>
                 <li class="menu-item dropdownJs">
@@ -739,7 +739,8 @@
             }
             if (
                 $objPrivilege->canViewMetaTags(true) || $objPrivilege->canViewSeoUrl(true) ||
-                $objPrivilege->canViewSiteMap(true) || $objPrivilege->canEditSiteMap(true)
+                $objPrivilege->canViewSiteMap(true) || $objPrivilege->canEditSiteMap(true) ||
+                $objPrivilege->canViewRobotsSection(true)
             ) {
             ?>
                 <li class="menu-item dropdownJs">
