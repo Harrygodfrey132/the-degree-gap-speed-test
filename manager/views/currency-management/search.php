@@ -3,6 +3,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'dragdrop' => '',
     'listserial' => Label::getLabel('LBL_SRNO'),
+    'currency_name' => Label::getLabel('LBL_CURRENCY_NAME'),
     'currency_code' => Label::getLabel('LBL_CURRENCY'),
     'currency_symbol' => Label::getLabel('LBL_SYMBOL'),
     'currency_active' => Label::getLabel('LBL_STATUS'),
@@ -59,19 +60,19 @@ foreach ($arr_listing as $sn => $row) {
 					</label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;
-            case 'currency_code':
-                if ($row['currency_name'] != '') {
-                    $td->appendElement('plaintext', [], $row['currency_name'], true);
-                    $td->appendElement('br', []);
-                    $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
-                } else {
+            case 'currency_name':
+                if($row[$key] != '') {
                     $td->appendElement('plaintext', [], $row[$key], true);
+                } else {
+                    $td->appendElement('plaintext', [], $row['currency_code'], true);
                 }
                 if ($row['currency_is_default'] == AppConstant::YES) {
                     $td->appendElement('br', []);
                     $td->appendElement('plaintext', [], '<small>[' . Label::getLabel('LBL_THIS_IS_YOUR_DEFAULT_CURRENCY') . ']</small>', true);
                 }
-
+                break;
+            case 'currency_code':
+                $td->appendElement('plaintext', [], $row[$key], true);
                 break;
             case 'action':
                 $action = new Action($row['currency_id']);

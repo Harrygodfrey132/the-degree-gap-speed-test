@@ -253,7 +253,7 @@ class CountriesController extends AdminBaseController
         $fld->requirements()->setRequired();
         $fld = $frm->addHiddenField('', 'countrylang_lang_id');
         $fld->requirements()->setRequired();
-        $frm->addRequiredField(Label::getLabel('LBL_COUNTRY_NAME'), 'country_name');
+        $frm->addRequiredField(Label::getLabel('LBL_COUNTRY_NAME', $langId), 'country_name');
         Translator::addTranslatorActions($frm, $langId, $countryId, Country::DB_TBL_LANG);
         return $frm;
     }

@@ -330,7 +330,7 @@ class FaqCategoriesController extends AdminBaseController
         $frm = new Form('frmFaqCatLang');
         $frm->addHiddenField('', 'faqcat_id');
         $frm->addHiddenField('', 'lang_id');
-        $frm->addRequiredField(Label::getLabel('LBL_Category_Name'), 'faqcat_name');
+        $frm->addRequiredField(Label::getLabel('LBL_Category_Name', $langId), 'faqcat_name');
         Translator::addTranslatorActions($frm, $langId, $faqcatId, FaqCategory::DB_LANG_TBL);
         return $frm;
     }

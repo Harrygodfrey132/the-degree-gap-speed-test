@@ -482,3 +482,15 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.3.20231212' WHERE `tbl_conf
 UPDATE `tbl_teacher_stats` SET `testat_minprice` = '0' WHERE `testat_user_id` IN (SELECT utlang_user_id FROM `tbl_user_teach_languages` WHERE utlang_price IS NULL);
 
 ALTER TABLE `tbl_states` CHANGE `state_status` `state_active` INT NOT NULL;
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'VLBL_PLEASE_SELECT_FROM_{minval}_TO_{maxval}_OPTION', 'Please Select From {minval} To {maxval} Option');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'VLBL_PLEASE_SELECT_FROM_{minval}_TO_{maxval}_OPTION', 'Please Select From {minval} To {maxval} Option');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'VLBL_LENGTH_OF_{caption}_MUST_BE_BETWEEN_{MINLENGTH}_AND_{MAXLENGTH}.', 'Length of {caption} Must Be Between {minlength} And {maxlength}.');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'VLBL_LENGTH_OF_{caption}_MUST_BE_BETWEEN_{MINLENGTH}_AND_{MAXLENGTH}.', 'Length of {caption} Must Be Between {minlength} And {maxlength}.');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'VLBL_VALUE_OF_{caption}_MUST_BE_BETWEEN_{minval}_AND_{maxval}.', 'Value of {caption} Must Be Between {minval} And {maxval}.');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'VLBL_VALUE_OF_{caption}_MUST_BE_BETWEEN_{minval}_AND_{maxval}.', 'Value of {caption} Must Be Between {minval} And {maxval}.');

@@ -9,6 +9,7 @@ if ($type == ExtraPage::TYPE_HOMEPAGE) {
 $arr_flds = $arr_flds + [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'epage_identifier' => Label::getLabel('LBL_Title'),
+    'epage_label' => Label::getLabel('LBL_Label'),
     'epage_active' => Label::getLabel('LBL_Status'),
 ];
 if ($canEdit) {
@@ -38,12 +39,13 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no);
                 break;
             case 'epage_identifier':
-                if ($row['epage_label'] != '') {
-                    $td->appendElement('plaintext', [], $row['epage_label'], true);
-                    $td->appendElement('br', []);
-                    $td->appendElement('plaintext', [], '(' . $row[$key] . ')', true);
-                } else {
                     $td->appendElement('plaintext', [], $row[$key], true);
+                break;
+            case 'epage_label':
+                if ($row['epage_label'] != '') {
+                    $td->appendElement('plaintext', [], $row[$key], true);
+                } else {
+                    $td->appendElement('plaintext', [], Label::getLabel('LBL_N/A'), true);
                 }
                 break;
             case 'epage_active':

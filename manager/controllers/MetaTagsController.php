@@ -418,15 +418,15 @@ class MetaTagsController extends AdminBaseController
         $frm = new Form('frmMetaTagLang');
         $frm->addHiddenField('', 'meta_id', $metaId);
         $frm->addHiddenField('', 'lang_id', $langId);
-        $frm->addTextBox(Label::getLabel('LBL_Meta_Title'), 'meta_title');
-        $frm->addTextarea(Label::getLabel('LBL_Meta_Keywords'), 'meta_keywords');
-        $frm->addTextarea(Label::getLabel('LBL_Meta_Description'), 'meta_description');
-        $frm->addTextarea(Label::getLabel('LBL_Other_Meta_Tags'), 'meta_other_meta_tags');
-        $frm->addTextBox(Label::getLabel('LBL_Open_Graph_Title'), 'meta_og_title');
-        $fld = $frm->addTextBox(Label::getLabel('LBL_Open_Graph_Url'), 'meta_og_url');
+        $frm->addTextBox(Label::getLabel('LBL_Meta_Title', $langId), 'meta_title');
+        $frm->addTextarea(Label::getLabel('LBL_Meta_Keywords', $langId), 'meta_keywords');
+        $frm->addTextarea(Label::getLabel('LBL_Meta_Description', $langId), 'meta_description');
+        $frm->addTextarea(Label::getLabel('LBL_Other_Meta_Tags', $langId), 'meta_other_meta_tags');
+        $frm->addTextBox(Label::getLabel('LBL_Open_Graph_Title', $langId), 'meta_og_title');
+        $fld = $frm->addTextBox(Label::getLabel('LBL_Open_Graph_Url', $langId), 'meta_og_url');
         $fld->requirements()->setRegularExpressionToValidate(AppConstant::URL_REGEX);
-        $frm->addTextarea(Label::getLabel('LBL_Open_Graph_Description'), 'meta_og_description');
-        $fld = $frm->addButton(Label::getLabel("LBL_Open_Graph_Image"), 'open_graph_image', Label::getLabel("LBL_Upload_File"), [
+        $frm->addTextarea(Label::getLabel('LBL_Open_Graph_Description', $langId), 'meta_og_description');
+        $fld = $frm->addButton(Label::getLabel("LBL_Open_Graph_Image", $langId), 'open_graph_image', Label::getLabel("LBL_Upload_File", $langId), [
             'class' => 'meta-tag', 'id' => 'open_graph_image', 'meta_id' => $metaId
         ]);
         Translator::addTranslatorActions($frm, $langId, $metaId, MetaTag::DB_LANG_TBL);
