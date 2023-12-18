@@ -6,7 +6,7 @@ $pageLangFrm->setFormTagAttribute('id', 'page-lang-data');
 $pageLangFrm->developerTags['colClassPrefix'] = 'col-md-';
 $pageLangFrm->developerTags['fld_default_col'] = 12;
 $edFld = $pageLangFrm->getField('plang_helping_text');
-$edFld->htmlBeforeField = '<br/><a class="themebtn btn-primary" onClick="resetToDefaultContent();" href="javascript:void(0)">Reset Editor Content to default</a>';
+$edFld->htmlBeforeField = '<br/><a class="btn btn-primary btn-outline-brand" onClick="resetToDefaultContent();" href="javascript:void(0)">' . Label::getLabel('LBL_Reset_Editor_Content_to_default') . '</a>';
 ?>
 <!-- editor's default content[ -->
 <div id="editor_default_content" style="display:none;">
