@@ -442,15 +442,28 @@ class Cronjob
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
         while ($row = $db->fetch($resultSet)) {
+            $db = FatApp::getDb();
+            $db->startTransaction();
             $record = new TableRecord(GroupClass::DB_TBL);
             $record->setFldValue('grpcls_status', GroupClass::CANCELLED);
             if (!$record->update(['smt' => 'grpcls_id = ? OR grpcls_parent = ?', 'vals' => [$row['grpcls_id'], $row['grpcls_id']]])) {
                 return $record->getError();
             }
+
+            $threadId = Thread::getIdByGroupId($row['grpcls_id']);
+            if ($threadId) {
+                $thread = new Thread($threadId);
+                if (!$thread->markDelete()) {
+                    $db->rollbackTransaction();
+                    return $thread->getError();
+                }
+            }
+
             $vars = ['{teacher_name}' => $row['user_first_name'] . ' ' . $row['user_last_name'], '{title}' => $row['grpcls_title'],];
             $mail = new FatMailer($row['user_lang_id'], 'no_booking_class_or_package_cancelled');
             $mail->setVariables($vars);
             $mail->sendMail([$row['user_email']]);
+            $db->commitTransaction();
         }
         return 'cancel not booked classes successfully';
     }
