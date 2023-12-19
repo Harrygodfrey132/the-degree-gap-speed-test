@@ -25,7 +25,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $srNo);
                 break;
             case 'user_name':
-                $td->appendElement('plaintext', [], $row['user_first_name'] . ' ' . $row['user_last_name']);
+                $td->appendElement('plaintext', [], CommonHelper::renderHtml($row['user_first_name']) . ' ' . CommonHelper::renderHtml($row['user_last_name']));
                 break;
             case 'coapre_status':
                 $td->appendElement('plaintext', [], $requestStatus[$row['coapre_status']]);

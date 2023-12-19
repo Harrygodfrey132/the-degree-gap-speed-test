@@ -24,10 +24,10 @@ foreach ($gdprRequests as $sn => $row) {
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'gdpreq_reason':
-                $td->appendElement('plaintext', [], CommonHelper::truncateCharacters($row['gdpreq_reason'], 50));
+                $td->appendElement('plaintext', [], CommonHelper::renderHtml(CommonHelper::truncateCharacters($row['gdpreq_reason'], 50)));
                 break;
             case 'gdpreq_user_name':
-                $td->appendElement('plaintext', [], implode(" ", [$row['user_first_name'], $row['user_last_name']]));
+                $td->appendElement('plaintext', [], CommonHelper::renderHtml(implode(" ", [$row['user_first_name'], $row['user_last_name']])));
                 break;
             case 'gdpreq_added_on':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]));
