@@ -496,3 +496,5 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'VLBL_VALUE_OF_{caption}_MUST_BE_BETWEEN_{minval}_AND_{maxval}.', 'Value of {caption} Must Be Between {minval} And {maxval}.');
 
 UPDATE `tbl_thread_users` SET thusr_read = 1 WHERE thusr_thread_id IN (SELECT thread_id FROM `tbl_threads` AS thread LEFT JOIN `tbl_thread_msgs` AS msgs ON msgs.msg_thread_id = thread.thread_id GROUP BY thread_id HAVING thread_id = 0); 
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_REWARD_DISCOUNT_REFUND_INFO_TEXT', 'Note: Reward points will not be refunded once the issue is reported.');
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_REWARD_DISCOUNT_REFUND_INFO_TEXT', 'Note: Reward points will not be refunded once the issue is reported.');
