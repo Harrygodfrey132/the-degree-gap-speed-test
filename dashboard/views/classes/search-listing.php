@@ -148,7 +148,7 @@ if (count($allClasses) == 0) {
                                         <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Message'); ?></div>
                                     </a>
                                 <?php } ?>
-                                <?php if ($class['grpcls_booked_seats'] > 0) { ?>
+                                <?php if ($class['grpcls_booked_seats'] > 0 && !$class['isClassCanceled']) { ?>
                                     <?php if ($class['grpcls_offline'] != AppConstant::YES) { ?>
                                         <a href="<?php echo MyUtility::makeUrl('Classes', 'view', [$classId]); ?>" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                             <svg class="icon icon--enter icon--18">
