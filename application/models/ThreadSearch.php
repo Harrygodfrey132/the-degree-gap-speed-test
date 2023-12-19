@@ -160,6 +160,7 @@ class ThreadSearch extends SearchBase
             foreach ($rows as $key => $row) {
                 $filename = $files[$row['msg_id']]['file_name'] ?? $row['msg_text'];
                 $row['msg_text'] = empty($row['msg_text']) ? $filename : $row['msg_text'];
+                $row['msg_created'] = MyDate::convert($row['msg_created']);;
                 $rows[$key] = $row;
             }
         }
