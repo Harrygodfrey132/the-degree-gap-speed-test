@@ -172,6 +172,7 @@ class ThreadMessage extends MyAppModel
     {
         $srch = new SearchBase(Thread::DB_TBL_THREAD_MSGS, 'msg');
         $srch->joinTable(Thread::DB_TBL_USERS, 'INNER JOIN', 'msg.msg_thread_id = thusr.thusr_thread_id AND thusr.thusr_user_id = ' . $userId . ' AND ( thusr.thusr_last_read < msg.msg_created  OR thusr.thusr_last_read IS NULL ) AND thusr.thusr_read = ' . Thread::UNREAD, 'thusr');
+        $srch->joinTable(Thread::DB_TBL, 'INNER JOIN', 'thread_id = thusr_thread_id AND thread_deleted IS NULL');
         $srch->addMultipleFields(['count(msg_id) AS unread_count']);
         $srch->addDirectCondition('msg.msg_deleted IS NULL');
         $srch->addDirectCondition('thusr.thusr_deleted IS NULL');
