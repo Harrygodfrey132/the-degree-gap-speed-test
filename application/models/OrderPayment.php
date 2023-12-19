@@ -111,6 +111,12 @@ class OrderPayment extends FatModel
             $db->rollbackTransaction();
             return false;
         }
+        if(isset($res['ordpay_pmethod_id']) && $res['ordpay_pmethod_id'] != $this->order['order_pmethod_id']) {
+            if(!$this->updatePaymentMethod($res['ordpay_pmethod_id'])) {
+                $db->rollbackTransaction();
+                return false;
+            }
+        }
         if (!$this->relatedOrderPayments()) {
             $db->rollbackTransaction();
             return false;
@@ -757,6 +763,17 @@ class OrderPayment extends FatModel
                 continue;
             }
             Meeting::checkLicense($lesson['ordles_lesson_starttime'], $lesson['ordles_lesson_endtime']);
+        }
+        return true;
+    }
+
+    private function updatePaymentMethod(int $pmethodId): bool
+    {
+        $order = new TableRecord(Order::DB_TBL);
+        $order->setFldValue('order_pmethod_id', $pmethodId);
+        if (!$order->update(['smt' => 'order_id = ?', 'vals' => [$this->orderId]])) {
+            $this->error = $order->getError();
+            return false;
         }
         return true;
     }
