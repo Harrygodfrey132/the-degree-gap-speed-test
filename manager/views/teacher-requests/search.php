@@ -31,7 +31,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], $srNo);
                 break;
             case 'user_full_name':
-                $td->appendElement('plaintext', [], CommonHelper::htmlEntitiesDecode(implode(" ", [$row['tereq_first_name'], $row['tereq_last_name']])));
+                $td->appendElement('plaintext', [], CommonHelper::renderHtml(implode(" ", [$row['tereq_first_name'], $row['tereq_last_name']])));
                 break;
             case 'tereq_comments':
                 $td->appendElement('plaintext', [], nl2br($row[$key]), true);

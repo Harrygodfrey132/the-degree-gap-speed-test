@@ -2,12 +2,12 @@
 <?php
 $flds = array(
     'listserial' => Label::getLabel('LBL_SR'),
-    'taecherName' => Label::getLabel('LBL_TEACHER'),
-    'learnerName' => Label::getLabel('LBL_LEARNER'),
+    'taecherName' => Label::getLabel('LBL_TEACHER_NAME'),
+    'learnerName' => Label::getLabel('LBL_LEARNER_NAME'),
     'order_id' => Label::getLabel('LBL_ORDER_DETAILS'),
     'prevTimings' => Label::getLabel('LBL_PREV_TIMINGS'),
     'sesslog_prev_status' => Label::getLabel('LBL_PREV_STATUS'),
-    'sesslog_changed_status' => Label::getLabel('LBL_ACTION'),
+    'sesslog_changed_status' => Label::getLabel('LBL_ACTION_PERFORMED'),
     'sesslog_created' => Label::getLabel('LBL_ADDED_ON'),
     'sesslog_comment' => Label::getLabel('LBL_REASON')
 );
