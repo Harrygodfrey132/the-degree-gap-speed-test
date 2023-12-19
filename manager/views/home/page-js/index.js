@@ -21,13 +21,6 @@ var canView = '';
             $('.languageDurationType-js2').text(intervalText);
         }, { process: false });
     };
-    getTopCourseCategories = function (interval, intervalText) {
-        $('.topCourseCategories').html('<li>' + fcom.getLoader() + '</li>');
-        fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), { interval: interval }, function (response) {
-            $('.topCourseCategories').html(response);
-            $('.crsCatgDurationType-js2').text(intervalText);
-        }, { process: false });
-    };
     getEventMeasurements = function (interval, intervalText) {
         $('.analytics-event-measurements').html('');
         $('.analytic-event-chart').html(fcom.getLoader());
