@@ -26,7 +26,7 @@ class SalesReportController extends AdminBaseController
     public function index()
     {
         $datetime = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
-        $regendatedtime = str_replace('{datetime}', $datetime . ' (UTC)', Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'));
+        $regendatedtime = str_replace('{datetime}', $datetime, Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'));
         $this->set('regendatedtime', $regendatedtime);
         $this->set('frm', $this->getSearchForm());
         $this->set('isCourseRemoved', Course::isEnabled(1));
@@ -95,14 +95,14 @@ class SalesReportController extends AdminBaseController
      */
     public function regenerate()
     {
-        $date = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
         $saleStat = new SaleStat();
         if (!$saleStat->regenerate()) {
             FatUtility::dieJsonError($saleStat->getError());
         }
+        $date = MyDate::formatDate(date('Y-m-d'), 'Y-m-d', $this->siteTimezone);
         FatUtility::dieJsonSuccess([
             'msg' => Label::getLabel('LBL_REPORT_REGENERATED_SUCCESSFULLY'),
-            'regendatedtime' => str_replace('{datetime}', $date . ' (UTC)', Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'))
+            'regendatedtime' => str_replace('{datetime}', $date, Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'))
         ]);
     }
 

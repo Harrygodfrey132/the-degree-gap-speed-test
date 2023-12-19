@@ -26,7 +26,7 @@ class SettlementsController extends AdminBaseController
     public function index()
     {
         $datetime = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
-        $regendatedtime = str_replace('{datetime}', $datetime . ' (UTC)', Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'));
+        $regendatedtime = str_replace('{datetime}', $datetime, Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'));
         $this->set('regendatedtime', $regendatedtime);
         $this->set('frm', $this->getSearchForm());
         $this->set('isCourseRemoved', Course::isEnabled(1));
