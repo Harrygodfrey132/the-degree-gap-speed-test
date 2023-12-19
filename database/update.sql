@@ -494,3 +494,15 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'VLBL_VALUE_OF_{caption}_MUST_BE_BETWEEN_{minval}_AND_{maxval}.', 'Value of {caption} Must Be Between {minval} And {maxval}.');
 
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'VLBL_VALUE_OF_{caption}_MUST_BE_BETWEEN_{minval}_AND_{maxval}.', 'Value of {caption} Must Be Between {minval} And {maxval}.');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_LESSONS_COMMISSION', 'Lessons Commission');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_LESSONS_COMMISSION', 'Lessons Commission');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_CLASSES_COMMISSION', 'Classes Commission');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_CLASSES_COMMISSION', 'Classes Commission');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_COURSES_COMMISSION', 'Courses Commission');
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_COURSES_COMMISSION', 'Courses Commission');

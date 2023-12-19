@@ -194,10 +194,10 @@
                             </div>
                             <div class="card-head-toolbar">
                                 <ul class="nav nav--button statistics-nav-js">
-                                    <li><a class="active" rel="tabs_1" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_LESSONS'); ?></a></li>
-                                    <li><a rel="tabs_2" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_CLASSES'); ?></a></li>
+                                    <li><a class="active" rel="tabs_1" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_LESSONS_COMMISSION'); ?></a></li>
+                                    <li><a rel="tabs_2" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_CLASSES_COMMISSION'); ?></a></li>
                                     <?php if ($isCourseEnabled) { ?>
-                                        <li><a rel="tabs_3" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_COURSES'); ?></a></li>
+                                        <li><a rel="tabs_3" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_COURSES_COMMISSION'); ?></a></li>
                                     <?php } ?>
                                     <li><a rel="tabs_4" data-chart="true" href="javascript:void(0)"><?php echo Label::getLabel('LBL_SIGN_UPS'); ?></a></li>
                                 </ul>
