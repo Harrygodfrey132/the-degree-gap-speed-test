@@ -26,7 +26,7 @@ class ExportLessons extends Export
         return [
             'CONCAT(learner.user_first_name, " ", learner.user_last_name) AS learner_name',
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) AS teacher_name',
-            '(ordles_amount - ordles_discount - ordles_reward_discount) AS ordles_net_amount',
+            '(ordles_amount - IFNULL(ordles_discount, 0) - IFNULL(ordles_reward_discount, 0)) AS ordles_net_amount',
             'ordles_amount', 'ordles_discount', 'ordles_reward_discount', 'order_id',
             'ordles_id', 'ordles_tlang_id', 'order_payment_status', 'ordles_status',
             'order_pmethod_id', 'order_addedon', 'ordles_offline'
