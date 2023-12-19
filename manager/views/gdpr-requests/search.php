@@ -22,7 +22,7 @@ foreach ($gdprRequests as $sn => $row) {
     $tr = $tbl->appendElement('tr');
     foreach ($arr_flds as $key => $val) {
         $td = $tr->appendElement('td');
-        switch ($key) {
+        switch ($key) {LBL_ACTION
             case 'gdpreq_reason':
                 $td->appendElement('plaintext', [], CommonHelper::renderHtml(CommonHelper::truncateCharacters($row['gdpreq_reason'], 50)));
                 break;
