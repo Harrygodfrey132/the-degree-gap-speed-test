@@ -15,7 +15,7 @@ class ExportCourseRefundRequests extends Export
             'course_title' => Label::getLabel('LBL_COURSE_NAME'),
             'teacher_name' => Label::getLabel('LBL_LEARNER_NAME'),
             'corere_status' => Label::getLabel('LBL_STATUS'),
-            'corere_created' => Label::getLabel('LBL_REQUESTED'),
+            'corere_created' => Label::getLabel('LBL_REQUESTED_ON'),
         ];
         return [
             'course_title', 'corere_status', 'corere_created',

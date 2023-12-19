@@ -15,7 +15,7 @@ class ExportCourseRequests extends Export
             'coapre_title' => Label::getLabel('LBL_COURSE_NAME'),
             'user_name' => Label::getLabel('LBL_TEACHER_NAME'),
             'coapre_status' => Label::getLabel('LBL_STATUS'),
-            'coapre_created' => Label::getLabel('LBL_REQUESTED'),
+            'coapre_created' => Label::getLabel('LBL_REQUESTED_ON'),
         ];
         return [
             'coapre_title', 'coapre_status', 'coapre_created',
