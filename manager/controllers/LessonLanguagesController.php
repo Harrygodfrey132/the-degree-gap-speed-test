@@ -72,6 +72,7 @@ class LessonLanguagesController extends AdminBaseController
         $srch->setPageSize($post['pagesize']);
         $srch->addGroupBy('ordles_tlang_id');
         $srch->addOrder('totalsold', 'DESC');
+        $srch->addOrder('ordles_tlang_id', 'ASC');
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
         }

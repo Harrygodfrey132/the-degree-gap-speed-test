@@ -89,7 +89,6 @@ $(document).ready(function () {
     $position = (layoutDirection != 'rtl') ? 'start' : 'end';
 });
 $(document).ready(function () {
-    console.log(canView);
     if (canView == '1') {
         getStatisticsData();
         getTopClassLanguage();

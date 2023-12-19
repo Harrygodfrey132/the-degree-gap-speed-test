@@ -70,6 +70,7 @@ class ClassLanguagesController extends AdminBaseController
         $srch->setPageSize($post['pagesize']);
         $srch->addGroupBy('grpcls_tlang_id');
         $srch->addOrder('totalsold', 'DESC');
+        $srch->addOrder('grpcls_tlang_id', 'ASC');
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
         }

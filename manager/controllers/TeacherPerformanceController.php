@@ -58,6 +58,7 @@ class TeacherPerformanceController extends AdminBaseController
         $srch->addOrder('testat_ratings', 'DESC');
         $srch->addOrder('testat_students', 'DESC');
         $srch->addOrder('testat_lessons', 'DESC');
+        $srch->addOrder('teacher.user_id', 'ASC');
         $srch->setPageNumber($post['pageno']);
         $srch->setPageSize($post['pagesize']);
         if (FatApp::getPostedData('export')) {
