@@ -22,7 +22,12 @@ if (empty($threads)) {
             </div>
             <div class="msg-list__right">
                 <div class="msg-meta d-flex align-items-center">
-                    <date class="msg-date"><?php echo MyDate::showDate($row['thread_updated'], true); ?></date>
+                    <date class="msg-date">
+                    <?php
+                    $date = $row['msg_created'] ?? $row['thread_updated'];
+                    echo MyDate::showDate($date, true);
+                    ?>
+                    </date>
                     <h6><?php echo $title; ?></h6>
                 </div>
                 <div class="msg-meta d-flex align-items-center justify-content-between">

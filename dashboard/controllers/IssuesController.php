@@ -82,9 +82,23 @@ class IssuesController extends DashboardController
         if (!$issue->validateRecord($recordId, $recordType)) {
             MyUtility::dieJsonError($issue->getError());
         }
+
+        /* get rewards data */
+        $rewardDiscount = 0;
+        if ($this->siteUserType == User::LEARNER) {
+            $class = 'Lesson';
+            $field = 'ordles_reward_discount';
+            if ($recordType == AppConstant::GCLASS) {
+                $class = 'OrderClass';
+                $field = 'ordcls_reward_discount';
+            }
+            $rewardDiscount = $class::getAttributesById($recordId, $field);
+        }
+
         $frm = $this->getForm();
         $frm->fill(['repiss_record_id' => $recordId, 'repiss_record_type' => $recordType]);
         $this->set('frm', $frm);
+        $this->set('rewardDiscount', $rewardDiscount);
         $this->_template->render(false, false);
     }
 

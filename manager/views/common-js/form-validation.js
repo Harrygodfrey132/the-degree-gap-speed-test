@@ -5,7 +5,6 @@
      Validation Singleton
      */
     var Validation = function () {
-        console.log(langLbl.selectNew);
         messages = {
             required: "{caption} " + langLbl.isMandatory,
             email: langLbl.pleaseEnterValidEmailId + " {caption}.",

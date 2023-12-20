@@ -132,6 +132,7 @@ class Coupon extends MyAppModel
             }
         }
         $coupon['coupon_discount'] = min($coupon['coupon_discount'], $amount);
+        $coupon['coupon_discount'] = round(abs($coupon['coupon_discount']), 2);
         return $coupon;
     }
 

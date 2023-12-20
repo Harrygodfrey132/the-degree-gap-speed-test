@@ -789,7 +789,7 @@ class Issue extends MyAppModel
             }
 
             /* Credit reward points */
-            if ($lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
+            if (empty($lesson['repiss_id']) && $lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
                 $record = new RewardPoint($lesson['order_user_id']);
                 if (!$record->purchaseRewards()) {
                     $this->error = $record->getError();

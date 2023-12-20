@@ -228,38 +228,6 @@
                 <div class="card card-height">
                     <div class="card-head">
                         <div class="card-head-label">
-                            <h2 class="card-head-caption"><?php echo Label::getLabel('LBL_TOP_CLASS_LANGUAGES') ?></h2>
-                        </div>
-                        <div class="card-head-toolbar">
-                            <div class="dropdown">
-                                <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs languageDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
-                                <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
-                                    <div class="dropdown-menu-scroll">
-                                        <ul>
-                                            <?php
-                                            foreach ($durationType as $key => $value) {
-                                                $datetime = MyDate::getStartEndDate($key);
-                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
-                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
-                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
-                                            ?>
-                                                <li><a href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
-                                            <?php } ?>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-table">
-                        <div class="scrollbar">
-                            <div class="topClassLanguage"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="card card-height">
-                    <div class="card-head">
-                        <div class="card-head-label">
                             <h3 class="card-head-caption"><?php echo Label::getLabel('LBL_TOP_LESSON_LANGUAGES'); ?></h3>
                         </div>
                         <div class="card-head-toolbar">
@@ -275,7 +243,7 @@
                                                 $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                                 $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
                                             ?>
-                                                <li><a href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopLessonLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
                                             <?php } ?>
                                         </ul>
                                     </div>
@@ -286,6 +254,38 @@
                     <div class="card-table">
                         <div class="scrollbar">
                             <div class="topLessonLanguage"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-height">
+                    <div class="card-head">
+                        <div class="card-head-label">
+                            <h2 class="card-head-caption"><?php echo Label::getLabel('LBL_TOP_CLASS_LANGUAGES') ?></h2>
+                        </div>
+                        <div class="card-head-toolbar">
+                            <div class="dropdown">
+                                <button type="button" class="btn btn-select dropdown-toggle dropdownBtnJs languageDurationType-js" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true"> <?php echo $durationType[MyDate::TYPE_ALL]; ?> </button>
+                                <div class="nav nav-tabs navTabsJs dropdown-menu dropdown-menu-right dropdown-menu-anim" role="tablist" data-popper-placement="bottom-start">
+                                    <div class="dropdown-menu-scroll">
+                                        <ul>
+                                            <?php
+                                            foreach ($durationType as $key => $value) {
+                                                $datetime = MyDate::getStartEndDate($key);
+                                                $days = ($key == MyDate::TYPE_ALL) ? 0 : 1;
+                                                $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
+                                                $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
+                                            ?>
+                                                <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopClassLanguage('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                            <?php } ?>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-table">
+                        <div class="scrollbar">
+                            <div class="topClassLanguage"></div>
                         </div>
                     </div>
                 </div>
@@ -308,7 +308,8 @@
                                                     $datetime['startDate'] = date('Y-m-d', strtotime($datetime['startDate']));
                                                     $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
                                                 ?>
-                                                    <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> (<span> <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+                                                    <li><a class="dropdown-item" href="javascript:void(0);" onClick="getTopCourseCategories('<?php echo $key; ?>', '<?php echo $value; ?>')"><?php echo $value; ?> <span>( <?php echo $datetime['startDate'] . ' - ' . $datetime['endDate'] ?>)</span></a> </li>
+
                                                 <?php } ?>
                                             </ul>
                                         </div>
@@ -318,7 +319,7 @@
                         </div>
                         <div class="card-table">
                             <div class="scrollbar">
-                                <ul class="list list--table topCourseCategories"></ul>
+                                <div class="topCourseCategories"></div>
                             </div>
                         </div>
                     </div>

@@ -414,6 +414,7 @@ class AdminStatistic
         $srch->addCondition('ordles.ordles_tlang_id', '>', 0);
         $srch->addGroupBy('ordles_tlang_id');
         $srch->addOrder('totalsold', 'DESC');
+        $srch->addOrder('ordles_tlang_id', 'ASC');
         $srch->doNotCalculateRecords();
         $srch->setPageSize($limit);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -499,6 +500,7 @@ class AdminStatistic
         $srch->addCondition('grpcls.grpcls_tlang_id', '>', 0);
         $srch->addGroupBy('grpcls_tlang_id');
         $srch->addOrder('totalsold', 'DESC');
+        $srch->addOrder('grpcls_tlang_id', 'ASC');
         $srch->doNotCalculateRecords();
         $srch->setPageSize($limit);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());

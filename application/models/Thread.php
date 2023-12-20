@@ -399,7 +399,8 @@ class Thread extends MyAppModel
             return true;
         }
         $srch = new SearchBase(Thread::DB_TBL_USERS, 'thusr');
-        $srch->joinTable('tbl_threads', 'INNER JOIN', 'thread.thread_id = thusr.thusr_thread_id', 'thread');
+        $srch->joinTable(static::DB_TBL, 'INNER JOIN', 'thread.thread_id = thusr.thusr_thread_id', 'thread');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'thusr.thusr_user_id = usr.user_id AND usr.user_deleted IS NULL', 'usr');
         $srch->addCondition('thusr.thusr_read', '=', 0);
         $srch->addDirectCondition('thusr.thusr_deleted IS NULL');
         $srch->addDirectCondition('thusr.thusr_reminder IS NULL');
