@@ -453,7 +453,9 @@ class AdminStatistic
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_COURSE]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addCondition('orders.order_addedon', '>=', $datetime['startDate']);
-        $srch->addCondition('orders.order_addedon', '<=', $datetime['endDate']);
+        if ($interval != MyDate::TYPE_ALL) {
+            $srch->addCondition('orders.order_addedon', '<=', $datetime['endDate']);
+        }
         $srch->addCondition('course.course_cate_id', '>', 0);
         $srch->addCondition('cate.cate_parent', '=', 0);
         $srch->addGroupBy('course_cate_id');
