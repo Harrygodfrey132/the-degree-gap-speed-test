@@ -192,6 +192,7 @@ class NavigationsController extends AdminBaseController
         ]);
         $srch->addCondition('nav_id', '=', $nav_id);
         $srch->addOrder('nlink_order', 'asc');
+        $srch->addOrder('nlink_id', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $arrListing = FatApp::getDb()->fetchAll($srch->getResultSet());
@@ -451,7 +452,6 @@ class NavigationsController extends AdminBaseController
         $frm->addSelectBox(Label::getLabel('LBL_Link_to_CMS_Page'), 'nlink_cpage_id', ContentPage::getPagesForSelectBox($this->siteLangId), '', [], Label::getLabel('LBL_SELECT'));
         $fld = $frm->addTextBox(Label::getLabel('LBL_External_Page'), 'nlink_url');
         $fld->htmlAfterField = '<br/>' . Label::getLabel('LBL_Prefix_with_{SITEROOT}_if_u_want_to_generate_system_site_url') . '<br/>E.g: {SITEROOT}products, {SITEROOT}contact_us' . Label::getLabel('LBL_etc') . '.';
-        $frm->addTextBox(Label::getLabel('LBL_Display_Order'), 'nlink_order')->requirements()->setInt();
         $frm->addHiddenField('', 'nlink_nav_id');
         $frm->addHiddenField('', 'nlink_id');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));

@@ -106,6 +106,7 @@ class Navigation
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addOrder('nlink_order', 'ASC');
+        $srch->addOrder('nlink_id', 'DESC');
         $rows = FatApp::getDb()->fetchAll($srch->getResultSet());
         $navigation = [];
         $previous_nav_id = 0;
