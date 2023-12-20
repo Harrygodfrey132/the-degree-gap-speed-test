@@ -35,7 +35,7 @@ foreach ($arrListing as $sn => $row) {
             case 'ftag_name':
                 $text = $row['ftag_name'];
                 if ($row['ftag_deleted']) {
-                    $text .= '<br>' . '<span class="label-danger"> ' . Label::getLabel('LBL_Deleted_Record') . ' </span>';
+                    $text .= '<br>' . '<span class="text-danger"> ' . Label::getLabel('LBL_Deleted_Record') . ' </span>';
                 }
                 $td->appendElement('plaintext', [], $text, true);
                 break;

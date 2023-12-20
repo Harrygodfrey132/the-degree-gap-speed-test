@@ -26,7 +26,7 @@ foreach ($orders as $row) {
                 $action = new Action($row['order_id']);
                 $action->addOtherBtn(Label::getLabel('LBL_VIEW'),'javascript:void(0)','view',MyUtility::makeUrl('Orders', 'View', [$row['order_id']]));
                 if ($canEdit && $row['order_payment_status'] == Order::UNPAID && $row['order_status'] != Order::STATUS_CANCELLED) {
-                    $action->addRemoveBtn(Label::getLabel('LBL_CANCEL_ORDER'), 'cancelOrder(' . $row['order_id'] . ')');
+                    $action->addCancelBtn(Label::getLabel('LBL_CANCEL_ORDER'), 'cancelOrder(' . $row['order_id'] . ')');
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;

@@ -32,6 +32,11 @@ class Action
         $this->addBtn(self::REMOVE, $title, $onclick, 'delete', 'javascript:void(0);');
     }
 
+    public  function addCancelBtn(string $title, string $onclick): void
+    {
+        $this->addBtn(self::REMOVE, $title, $onclick, 'close', 'javascript:void(0);');
+    }
+
     public  function addOtherBtn(string $title, string $onclick, string $icon, string $href = 'javascript:void(0);', string $target = null): void
     {
         $this->addBtn(self::OTHER, $title, $onclick, $icon, $href, $target);
