@@ -58,6 +58,7 @@ $(document).ready(function () {
         if (val == REFUND_DECLINED) {
             $('#remarkField').show();
         } else {
+            $('textarea[name="corere_comment"]').val('');
             $('#remarkField').hide();
         }
     };

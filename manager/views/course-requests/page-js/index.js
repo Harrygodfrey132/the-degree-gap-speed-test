@@ -60,6 +60,7 @@ $(document).ready(function () {
             $('#remarkField').show();
         } else {
             $('#remarkField').hide();
+            $('textarea[name="coapre_remark"]').val('');
         }
     };
     changeStatusForm = function (reqId) {

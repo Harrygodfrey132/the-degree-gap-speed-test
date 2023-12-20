@@ -27,6 +27,7 @@ $(document).ready(function () {
         if (val == STATUS_CANCELLED) {
             $('#comments').parents('.row').removeClass('hide');
         } else {
+            $('textarea[name="tereq_comments"]').val('');
             $('#comments').parents('.row').addClass('hide');
         }
     };
