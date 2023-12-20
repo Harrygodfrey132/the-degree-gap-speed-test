@@ -172,6 +172,7 @@ class OrdersController extends AdminBaseController
 
     public function updateStatus()
     {
+        $this->objPrivilege->canEditOrders();
         $payId = FatApp::getPostedData('payId', FatUtility::VAR_INT, 0);
         $status = FatApp::getPostedData('status', FatUtility::VAR_INT, 0);
         if (empty($payId) || empty($status)) {

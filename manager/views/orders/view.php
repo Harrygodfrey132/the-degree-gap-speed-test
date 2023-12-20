@@ -352,13 +352,15 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <td><?php echo $row['bnktras_txn_id']; ?></td>
                                         <td>
                                             <?php echo Label::getLabel('LBL_' . $payins[$bankTransferPay['pmethod_id']]); ?>
-                                            <?php if ($row['bnktras_status'] == BankTransferPay::PENDING) { ?>
-                                                <div>
-                                                    <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::APPROVED; ?>')"><?php echo Label::getLabel('LBL_APPROVE'); ?></a> |
-                                                    <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::DECLINED; ?>')"><?php echo Label::getLabel('LBL_DECLINE'); ?></a>
-                                                </div>
-                                            <?php } else { ?>
-                                                (<?php echo BankTransferPay::getStatuses($row['bnktras_status']); ?>)<br />
+                                            <?php if ($canEdit) { ?>
+                                                <?php if ($row['bnktras_status'] == BankTransferPay::PENDING) { ?>
+                                                    <div>
+                                                        <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::APPROVED; ?>')"><?php echo Label::getLabel('LBL_APPROVE'); ?></a> |
+                                                        <a href="javascript:updateStatus('<?php echo $row['bnktras_id']; ?>','<?php echo BankTransferPay::DECLINED; ?>')"><?php echo Label::getLabel('LBL_DECLINE'); ?></a>
+                                                    </div>
+                                                <?php } else { ?>
+                                                    (<?php echo BankTransferPay::getStatuses($row['bnktras_status']); ?>)<br />
+                                                <?php } ?>
                                             <?php } ?>
                                             <?php if (FatUtility::int($row['file_id']) > 0) { ?>
                                                 <a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_ORDER_PAY_RECEIPT, $row['file_record_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW_PAYMENT_RECEIPT'); ?></a>
