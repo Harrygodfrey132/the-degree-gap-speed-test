@@ -256,7 +256,7 @@ class ChatsController extends DashboardController
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
         $options = [1 => Label::getLabel('LBL_READ'), 0 => Label::getLabel('LBL_UNREAD')];
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'status', $options);
-        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEND'));
+        $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fldCancel = $frm->addResetButton("", "btn_clear", Label::getLabel('LBL_Clear'), ['onclick' => 'clearSearch();', 'class' => 'btn--clear']);
         $fldSubmit->attachField($fldCancel);
         return $frm;

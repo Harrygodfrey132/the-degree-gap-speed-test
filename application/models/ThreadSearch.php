@@ -62,8 +62,8 @@ class ThreadSearch extends SearchBase
         /* Keyword */
         $keyword = trim($post['keyword']);
         if (!empty($keyword)) {
-            $this->addDirectCondition('grpcls.grpcls_title LIKE "%' . $keyword . '%" OR ' .
-                    ' CONCAT(ouser.user_first_name, " ", ouser.user_last_name) LIKE "%' . $keyword . '%"');
+            $this->addDirectCondition('(grpcls.grpcls_title LIKE "%' . $keyword . '%" OR ' .
+                    ' CONCAT(ouser.user_first_name, " ", ouser.user_last_name) LIKE "%' . $keyword . '%")');
         }
     }
 

@@ -5,7 +5,7 @@ $frmSrch->developerTags['colClassPrefix'] = 'col-md-';
 $frmSrch->developerTags['fld_default_col'] = 12;
 $fld = $frmSrch->getField('keyword');
 $fld->setWrapperAttribute('class', 'col-md-12');
-$fld->addFieldTagAttribute('placeholder', $fld->getCaption());
+$fld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_SEARCH_BY_TITLE_AND_NAME'));
 $fld->changeCaption('');
 $fld = $frmSrch->getField('status');
 $fld->setWrapperAttribute('class', 'col-md-12');
@@ -36,7 +36,7 @@ $submitFld->setWrapperAttribute('class', 'col-md-12');
                             </a>
                             <div class="window__search-form window__search-form-js padding-top-5">
                                 <a href="javascript:void(0);" class="-link-close window__search-field-js"></a>
-                                <h3 class="padding-bottom-4"><?php echo Label::getLabel('LBL_SEARCH_TEACHER'); ?></h3>
+                                <h3 class="padding-bottom-4"><?php echo Label::getLabel('LBL_SEARCH'); ?></h3>
                                 <?php echo $frmSrch->getFormHtml(); ?>
                             </div>
                         </div>
