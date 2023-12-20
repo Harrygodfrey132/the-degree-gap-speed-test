@@ -137,7 +137,7 @@
                                                 <?php if ($objPrivilege->canViewCourses(true)) { ?>
                                                     <a href="<?php echo MyUtility::makeUrl('CourseRefundRequests') . '?corere_status=' . Course::REFUND_APPROVED; ?>" class="stats__link"></a>
                                                 <?php } ?>
-                                                <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?><strong><?php echo $stats['TM_REFUNDED_COURSES'] ?? 0; ?></strong></p>
+                                                <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_REFUNDED_COURSES'] ?? 0; ?></strong></p>
                                             </div>
                                         </div>
                                     </div>

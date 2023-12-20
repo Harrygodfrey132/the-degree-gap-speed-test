@@ -32,22 +32,15 @@ $payins[0] = Label::getLabel('LBL_NA');
     <div class="container">
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
+            <div class="action-toolbar">
+                <a href="<?php echo MyUtility::makeUrl('Orders'); ?>" class="btn btn-primary"><?php echo Label::getLabel('LBL_BACK_TO_ORDER'); ?></a>
+            </div>
         </div>
         <div class="card">
             <div class="card-head">
                 <div class="card-head-label">
                     <h3 class="card-head-title"><?php echo Label::getLabel('LBL_CUSTOMER_ORDER_DETAIL'); ?></h3>
                 </div>
-                <?php
-                $ul = new HtmlElement("ul", ["class" => "actions actions--centered"]);
-                $li = $ul->appendElement("li", ['class' => 'droplink']);
-                $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_EDIT')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                $innerLi = $innerUl->appendElement('li');
-                $innerLi->appendElement('a', ['href' => MyUtility::makeUrl('Orders'), 'class' => 'button small green redirect--js', 'title' => Label::getLabel('LBL_BACK_TO_ORDER')], Label::getLabel('LBL_BACK_TO_ORDER'), true);
-                echo $ul->getHtml();
-                ?>
             </div>
             <div class="card-table">
                 <div class="table-responsive">
@@ -134,18 +127,18 @@ $payins[0] = Label::getLabel('LBL_NA');
                     </div>
                     <div class="card-body">
                         <div class="list-group">
-                            <p>
-                                <?php
-                                switch ($order['order_type']) {
-                                    case Order::TYPE_LESSON:
-                                    case Order::TYPE_SUBSCR:
-                                ?>
-                                        <?php if ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
-                                            <strong><?php echo Label::getLabel('LBL_SUBSCRIPTION_START_DATE'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['ordsub_startdate']); ?>
-                            </p>
-                            <p>
-                                <strong><?php echo Label::getLabel('LBL_SUBSCRIPTION_END_DATE'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['ordsub_enddate']); ?>
-                            </p>
+                        <?php
+                        switch ($order['order_type']) {
+                            case Order::TYPE_LESSON:
+                            case Order::TYPE_SUBSCR:
+                        ?>
+                            <?php if ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
+                                <p>
+                                    <strong><?php echo Label::getLabel('LBL_SUBSCRIPTION_START_DATE'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['ordsub_startdate']); ?>
+                                </p>
+                                <p>
+                                    <strong><?php echo Label::getLabel('LBL_SUBSCRIPTION_END_DATE'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['ordsub_enddate']); ?>
+                                </p>
                         <?php } ?>
                         <p>
                             <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo $childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']; ?>

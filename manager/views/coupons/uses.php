@@ -23,13 +23,17 @@
     $sr_no = 0;
     foreach ($records as $sn => $row) {
         $sr_no++;
-        if (!empty($row['couhis_released'])) {
-            $tr = $tbl->appendElement('tr', ['class' => 'label-danger']);
-        } else {
+        // if (!empty($row['couhis_released'])) {
+        //     $tr = $tbl->appendElement('tr', ['class' => 'text-danger']);
+        // } else {
             $tr = $tbl->appendElement('tr');
-        }
+        // }
         foreach ($arr_flds as $key => $val) {
-            $td = $tr->appendElement('td');
+            if(!empty($row['couhis_released'])){
+                $td = $tr->appendElement('td', ['class' => 'text-danger']);
+            } else {
+                $td = $tr->appendElement('td');
+            }
             switch ($key) {
                 case 'order_id':
                     $td->appendElement('plaintext', [], Order::formatOrderId(FatUtility::int($row[$key])), true);

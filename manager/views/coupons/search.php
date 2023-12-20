@@ -21,7 +21,7 @@ foreach ($arr_listing as $sn => $row) {
     foreach ($arr_flds as $key => $val) {
         $td = $tr->appendElement('td');
         if (date('Y-m-d H:i:s') > $row['coupon_end_date']) {
-            $td->setAttribute('class', 'c-red');
+            $td->setAttribute('class', 'text-danger');
         }
         switch ($key) {
             case 'srno':
