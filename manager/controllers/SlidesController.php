@@ -122,7 +122,8 @@ class SlidesController extends AdminBaseController
             'images' => $images,
             'dimensions' => $this->dimensionsArray(),
             'imageExts' => implode(',', Afile::getAllowedExts(Afile::TYPE_HOME_BANNER_DESKTOP)),
-            'languages' => Language::getAllNames()
+            'languages' => Language::getAllNames(),
+            'formLayout' => Language::getLayoutDirection($langId)
         ]);
         $this->_template->render(false, false);
     }
@@ -162,7 +163,6 @@ class SlidesController extends AdminBaseController
         if (!$post = $form->getFormDataFromArray(FatApp::getPostedData() + $_FILES)) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
-
         $db = FatApp::getDb();
         $db->startTransaction();
         foreach (Slide::getDisplaysArr() as $type => $display) {
@@ -324,7 +324,7 @@ class SlidesController extends AdminBaseController
     {
         $frm = new Form('frmSlideMedia');
         $frm->addHiddenField('', 'slide_id');
-        $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', AppConstant::bannerTypeArr(), '', [], '');
+        $frm->addHiddenField('', 'lang_id');
         foreach (Slide::getDisplaysArr() as $type => $display) {
             $fld = $frm->addFileUpload($display, 'slide_image_' . $type, []);
             if (empty($images[$type])) {

@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$form->setFormTagAttribute('class', 'form form_horizontal');
+$form->setFormTagAttribute('class', 'form form_horizontal layout--' . $formLayout);
 $form->setFormTagAttribute('onsubmit', 'setupMedia(this); return false;');
 $form->developerTags['colClassPrefix'] = 'col-md-';
 $form->developerTags['fld_default_col'] = 12;
@@ -91,6 +91,7 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
     </div>
 
     <?php echo $form->getFieldHTML('slide_id'); ?>
+    <?php echo $form->getFieldHTML('lang_id'); ?>
     </form>
     <?php echo $form->getExternalJS(); ?>
 </div>
