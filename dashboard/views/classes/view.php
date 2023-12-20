@@ -96,7 +96,7 @@
                         <?php } ?>
                         <?php if (!$class['isClassCanceled'] && $class['plan']['plan_id'] > 0) { ?>
                             <div class="session-resource">
-                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $class['plan']['plan_id']; ?>')" class="attachment-file padding-2">
+                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $class['plan']['plan_id']; ?>','<?php echo $class['plan']['plancls_id']; ?>', '<?php echo AppConstant::GCLASS; ?>')" class="attachment-file padding-2">
                                     <svg class="icon icon--issue icon--attachement icon--xsmall color-black">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use>
                                     </svg>

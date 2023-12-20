@@ -100,7 +100,7 @@ class Plan extends MyAppModel
         }
         $srch = new SearchBase(static::DB_TBL, 'plan');
         $srch->joinTable(static::DB_TBL_GCLASS, 'LEFT JOIN', 'plancls.plancls_plan_id = plan.plan_id', 'plancls');
-        $srch->addMultipleFields(['plancls_grpcls_id', 'plan_id', 'plan_title', 'plan_detail', 'plan_level', 'plan_links']);
+        $srch->addMultipleFields(['plancls_grpcls_id', 'plan_id', 'plan_title', 'plan_detail', 'plan_level', 'plan_links', 'plancls_id']);
         $srch->addCondition('plancls.plancls_grpcls_id', 'IN', array_unique($classIds));
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet(), 'plancls_grpcls_id');
