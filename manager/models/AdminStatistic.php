@@ -565,7 +565,7 @@ class AdminStatistic
      */
     public static function getAdminLessonEarningStats(int $durationType): array
     {
-        $datetime = MyDate::getStartEndDate($durationType, NULL, true, 'Y-m-d');
+        $datetime = MyDate::getStartEndDate($durationType, NULL, true);
         $srch = new SearchBase('tbl_sales_stats', 'slstat');
         $srch->addCondition('slstat_date', '>=', $datetime['startDate']);
         $srch->addCondition('slstat_date', '<=', $datetime['endDate']);
@@ -597,7 +597,7 @@ class AdminStatistic
      */
     public static function getAdminClassEarningStats(int $durationType): array
     {
-        $datetime = MyDate::getStartEndDate($durationType, NULL, true, 'Y-m-d');
+        $datetime = MyDate::getStartEndDate($durationType, NULL, true);
         $srch = new SearchBase('tbl_sales_stats', 'slstat');
         $srch->addCondition('slstat_date', '>=', $datetime['startDate']);
         $srch->addCondition('slstat_date', '<=', $datetime['endDate']);
@@ -629,7 +629,7 @@ class AdminStatistic
      */
     public static function getAdminCourseEarningStats(int $durationType): array
     {
-        $datetime = MyDate::getStartEndDate($durationType, NULL, true, 'Y-m-d');
+        $datetime = MyDate::getStartEndDate($durationType, NULL, true);
         
         $srch = new SearchBase('tbl_sales_stats', 'slstat');
         $srch->addCondition('slstat_date', '>=', $datetime['startDate']);
