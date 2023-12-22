@@ -11,24 +11,7 @@
                 <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
-        <div class="card">
-            <div class="card-head js--filter-trigger">
-                <div class="card-head-label">
-                    <h3 class="card-head-title"><?php echo Label::getLabel('LBL_SEARCH'); ?></h3>
-                </div>
-            </div>
-            <div class="card-body js--filter-target" style="display:none;">
-                <?php
-                $frmSearch->setFormTagAttribute('onsubmit', 'search(this); return(false);');
-                $frmSearch->setFormTagAttribute('class', 'form');
-                $frmSearch->developerTags['colClassPrefix'] = 'col-md-';
-                $frmSearch->developerTags['fld_default_col'] = 4;
-                $btn_clear = $frmSearch->getField('btn_clear');
-                $btn_clear->addFieldTagAttribute('onclick', 'clearSearch()');
-                echo $frmSearch->getFormHtml();
-                ?>
-            </div>
-        </div>
+        
         <div class="card">
             <div class="card-table">
                 <div id="listing" class="table-responsive">

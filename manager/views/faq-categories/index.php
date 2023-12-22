@@ -11,20 +11,6 @@
             </div>
         </div>
         <div class="card">
-            <div class="card-head js--filter-trigger">
-                <h4> <?php echo Label::getLabel('LBL_Search...'); ?></h4>
-            </div>
-            <div class="card-body js--filter-target" style="display:none;">
-                <?php
-                $searchFrm->setFormTagAttribute('onsubmit', 'searchFaqCategories(this); return(false);');
-                $searchFrm->setFormTagAttribute('class', 'form');
-                $searchFrm->developerTags['colClassPrefix'] = 'col-md-';
-                $searchFrm->developerTags['fld_default_col'] = 4;
-                echo $searchFrm->getFormHtml();
-                ?>
-            </div>
-        </div>
-        <div class="card">
             <div class="card-table">
                 <div id="listing" class="table-responsive">
                     <div class="table-processing loaderJs">

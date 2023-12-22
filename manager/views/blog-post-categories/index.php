@@ -22,14 +22,6 @@ $submitBtn->developerTags['col'] = 6;
             </div>
         </div>
         <div class="card">
-            <div class="card-head js--filter-trigger">
-                <h4><?php echo Label::getLabel('LBL_Search'); ?></h4>
-            </div>
-            <div class="card-body js--filter-target" style="display:none;">
-                <?php echo $searchFrm->getFormHtml(); ?>
-            </div>
-        </div>
-        <div class="card">
             <div class="card-table">
                 <div id="listing" class="table-responsive">
                     <div class="table-processing loaderJs">

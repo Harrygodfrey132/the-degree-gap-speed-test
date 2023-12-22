@@ -55,7 +55,8 @@ class IssueReportOptionsController extends AdminBaseController
         }
         $srch->addOrder('tissueopt_active', 'DESC');
         $srch->addOrder('tissueopt_order', 'asc');
-        
+        $srch->doNotLimitRecords();
+        $srch->doNotCalculateRecords();
         $this->sets([
             "arrListing" => FatApp::getDb()->fetchAll($srch->getResultSet()),
             "recordCount" => $srch->recordCount(),
