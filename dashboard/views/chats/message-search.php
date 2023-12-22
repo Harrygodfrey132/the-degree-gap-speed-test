@@ -79,7 +79,11 @@ if ($page == 1) {
                     <?php } ?>
                     <div class="chat__content">
                         <div class="chat__message">
-                            <span style="color:<?php echo $row['user_color'] ?> !important" class="chat__user color-<?php echo ($fromMe) ? 'black' : 'primary' ?> bold-600 margin-bottom-2 d-block"><?php echo $row['user_name']; ?></span>
+                            <?php if (!$fromMe) { ?>
+                                <span style="color:<?php echo $row['user_color'] ?> !important" class="chat__user bold-600 margin-bottom-2 d-block">
+                                    <?php echo $row['user_name']; ?>
+                                </span>
+                            <?php } ?>
                             <?php if (!empty($row['msg_text'])) { ?>
                                 <div class="chat-text"><?php echo nl2br($row['msg_text']); ?></div>
                             <?php } ?>
