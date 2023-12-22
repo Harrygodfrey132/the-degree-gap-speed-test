@@ -2,7 +2,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [];
 if ($canEdit) {
-    $arr_flds['dragdrop'] = '';
+    $arr_flds['dragdrop'] = '<i class="ion-arrow-move icon"></i>';
 }
 $arr_flds['listserial'] = Label::getLabel('LBL_SRNO');
 $arr_flds['faqcat_identifier'] = Label::getLabel('LBL_CATEGORY_IDENTIFIER');
@@ -14,8 +14,9 @@ if ($canEdit) {
 }
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table', 'id' => 'faqcat']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
-foreach ($arr_flds as $key => $val) {
-    $e = $th->appendElement('th', [], $val);
+foreach ($arr_flds as $k => $val) {
+    $attr = ($k == 'dragdrop') ? ['width' => '5%'] : [];
+    $e = $th->appendElement('th', $attr, $val, true);
 }
 $sr_no = 0;
 foreach ($arr_listing as $sn => $row) {

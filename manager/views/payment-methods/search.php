@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
-    'dragdrop' => '',
+    'dragdrop' => '<i class="ion-arrow-move icon"></i>',
     'listserial' => Label::getLabel('LBL_SRNO'),
     'pmethod_code' => Label::getLabel('LBL_Payment_Method_Code'),
     'pmethod_name' => Label::getLabel('LBL_Payment_Method_Name'),
@@ -15,8 +15,9 @@ if (!$canEdit) {
 }
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'paymentMethod']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
-foreach ($arr_flds as $val) {
-    $e = $th->appendElement('th', [], $val);
+foreach ($arr_flds as $k => $val) {
+    $attr = ($k == 'dragdrop') ? ['width' => '5%'] : [];
+    $e = $th->appendElement('th', $attr, $val, true);
 }
 $paymentMethodType = PaymentMethod::getTypeArray();
 $sr_no = 0;

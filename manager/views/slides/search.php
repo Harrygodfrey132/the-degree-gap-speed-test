@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
-    'dragdrop' => '',
+    'dragdrop' => '<i class="ion-arrow-move icon"></i>',
     'listserial' => Label::getLabel('LBL_SRNO'),
     'slide_identifier' => Label::getLabel('LBL_Title'),
     'slide_url' => Label::getLabel('LBL_URL'),
@@ -16,8 +16,9 @@ $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hov
 $th = $tbl->appendElement('thead')->appendElement('tr');
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');
-foreach ($arr_flds as $val) {
-    $e = $th->appendElement('th', [], $val);
+foreach ($arr_flds as $k => $val) {
+    $attr = ($k == 'dragdrop') ? ['width' => '5%'] : [];
+    $e = $th->appendElement('th', $attr, $val, true);
 }
 $sr_no = 0;
 foreach ($arrListing as $sn => $row) {

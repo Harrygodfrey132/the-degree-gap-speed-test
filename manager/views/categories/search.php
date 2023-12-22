@@ -2,7 +2,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArray = AppConstant::getYesNoArr();
 $arrFlds = [
-    'dragdrop' => '',
+    'dragdrop' => '<i class="ion-arrow-move icon"></i>',
     'listserial' => Label::getLabel('LBL_Sr._No'),
     'cate_identifier' => Label::getLabel('LBL_IDENTIFIER'),
     'cate_name' => Label::getLabel('LBL_NAME'),
@@ -13,7 +13,7 @@ $arrFlds = [
     'status' => Label::getLabel('LBL_STATUS'),
 ];
 $width = [
-    'dragdrop' => '2%',
+    'dragdrop' => '5%',
     'listserial' => '5%',
     'cate_identifier' => '25%',
     'cate_name' => '30%',
@@ -39,7 +39,7 @@ if (!$canEdit) {
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table', 'id' => 'categoriesList']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $key => $val) {
-    $e = $th->appendElement('th', ['width' => $width[$key]], $val);
+    $e = $th->appendElement('th', ['width' => $width[$key]], $val, true);
 }
 $srNo = 0;
 foreach ($arrListing as $sn => $row) {

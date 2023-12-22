@@ -3,7 +3,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [];
 if ($type == ExtraPage::TYPE_HOMEPAGE) {
-    $arr_flds['dragdrop'] = '';
+    $arr_flds['dragdrop'] = '<i class="ion-arrow-move icon"></i>';
 }
 
 $arr_flds = $arr_flds + [
@@ -19,8 +19,9 @@ if ($canEdit) {
 }
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'blockListingTbl']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
-foreach ($arr_flds as $val) {
-    $e = $th->appendElement('th', [], $val);
+foreach ($arr_flds as $k => $val) {
+    $attr = ($k == 'dragdrop') ? ['width' => '5%'] : [];
+    $e = $th->appendElement('th', $attr, $val, true);
 }
 $activeLabel = Label::getLabel('LBL_ACTIVE');
 $inactiveLabel = Label::getLabel('LBL_INACTIVE');

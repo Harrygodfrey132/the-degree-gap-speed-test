@@ -17,7 +17,7 @@
                     <?php } ?>
                     <?php
                     $arr_flds = [
-                        'dragdrop' => '',
+                        'dragdrop' => '<i class="ion-arrow-move icon"></i>',
                         'listserial' => Label::getLabel('LBL_Sr._No'),
                         'nlink_identifier' => Label::getLabel('LBL_IDENTIFIER'),
                         'nlink_caption' => Label::getLabel('LBL_caption'),
@@ -29,8 +29,9 @@
                     }
                     $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered', 'id' => 'pageList']);
                     $th = $tbl->appendElement('thead')->appendElement('tr');
-                    foreach ($arr_flds as $val) {
-                        $e = $th->appendElement('th', [], $val);
+                    foreach ($arr_flds as $k => $val) {
+                        $attr = ($k == 'dragdrop') ? ['width' => '5%'] : [];
+                        $e = $th->appendElement('th', $attr, $val, true);
                     }
                     $sr_no = 0;
                     foreach ($arrListing as $sn => $row) {
