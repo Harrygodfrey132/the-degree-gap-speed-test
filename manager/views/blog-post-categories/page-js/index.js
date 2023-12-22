@@ -93,9 +93,7 @@ $(document).ready(function () {
         var bpcategoryId = parseInt(obj.id);
         var data = 'bpcategoryId=' + bpcategoryId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('BlogPostCategories', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + bpcategoryId).attr('onclick', 'inactiveStatus(this)');
+            searchBlogPostCategories(document.srchForm);
         });
     };
     inactiveStatus = function (obj) {
@@ -106,9 +104,7 @@ $(document).ready(function () {
         var bpcategoryId = parseInt(obj.id);
         var data = 'bpcategoryId=' + bpcategoryId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('BlogPostCategories', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + bpcategoryId).attr('onclick', 'activeStatus(this)');
+            searchBlogPostCategories(document.srchForm);
         });
     };
 })();

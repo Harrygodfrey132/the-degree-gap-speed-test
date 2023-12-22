@@ -79,6 +79,7 @@ $(document).ready(function () {
             $(obj).removeClass("inactive");
             $(obj).addClass("active");
             $(".status_" + tLangId).attr('onclick', 'inactiveStatus(this)');
+            search(document.srchForm);
         });
     };
     inactiveStatus = function (obj) {
@@ -92,6 +93,7 @@ $(document).ready(function () {
             $(obj).removeClass("active");
             $(obj).addClass("inactive");
             $(".status_" + tLangId).attr('onclick', 'activeStatus(this)');
+            search(document.srchForm);
         });
     };
 

@@ -38,7 +38,8 @@ class ContentBlockController extends AdminBaseController
         }
         $srch = ExtraPage::getSearchObject($this->siteLangId, false);
         $srch->addCondition('epage_type', '=', $type);
-        $srch->addOrder('epage_order');
+        $srch->addOrder('epage_active', 'DESC');
+        $srch->addOrder('epage_order', 'asc');
         $rs = $srch->getResultSet();
         $records = FatApp::getDb()->fetchAll($rs);
         $activeInactiveArr = AppConstant::getActiveArr();

@@ -32,8 +32,10 @@ foreach ($arr_listing as $sn => $row) {
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'dragdrop':
-                $td->appendElement('i', ['class' => 'ion-arrow-move icon']);
-                $td->setAttribute("class", 'dragHandle');
+                if ($row['epage_active'] == AppConstant::ACTIVE) {
+                    $td->appendElement('i', ['class' => 'ion-arrow-move icon']);
+                    $td->setAttribute("class", 'dragHandle');
+                }
                 break;
             case 'listserial':
                 $td->appendElement('plaintext', [], $sr_no);

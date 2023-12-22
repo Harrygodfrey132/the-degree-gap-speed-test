@@ -76,9 +76,7 @@ $(document).ready(function () {
         var countryId = parseInt(obj.id);
         var data = 'countryId=' + countryId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('Countries', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + countryId).attr('onclick', 'inactiveStatus(this)');
+            searchCountry(document.srchForm);
         });
     };
     inactiveStatus = function (obj) {
@@ -89,9 +87,7 @@ $(document).ready(function () {
         var countryId = parseInt(obj.id);
         var data = 'countryId=' + countryId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('Countries', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + countryId).attr('onclick', 'activeStatus(this)');
+            searchCountry(document.srchForm);
         });
     };
     clearSearch = function () {

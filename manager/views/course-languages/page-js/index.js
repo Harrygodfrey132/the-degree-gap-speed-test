@@ -22,6 +22,7 @@ $(document).ready(function () {
             } else {
                 $(obj).removeClass("active").addClass("inactive").data("status", 1);
             }
+            search();
         });
     };
     form = function (id) {

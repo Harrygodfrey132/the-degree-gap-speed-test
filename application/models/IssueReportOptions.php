@@ -35,7 +35,6 @@ class IssueReportOptions extends MyAppModel
         $srch = new SearchBase(IssueReportOptions::DB_TBL, 'iropt');
         $on = 'iroptLang.tissueoptlang_tissueopt_id = iropt.tissueopt_id AND iroptLang.tissueoptlang_lang_id = ' . $langId;
         $srch->joinTable(IssueReportOptions::DB_TBL_LANG, 'LEFT JOIN', $on, 'iroptLang');
-        $srch->addOrder('tissueopt_order', 'ASC');
         $srch->doNotCalculateRecords();
         return $srch;
     }

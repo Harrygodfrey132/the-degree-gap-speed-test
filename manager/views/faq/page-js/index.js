@@ -84,9 +84,7 @@ $(document).ready(function () {
         var faqId = parseInt(obj.id);
         var data = 'faqId=' + faqId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('Faq', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + faqId).attr('onclick', 'inactiveStatus(this)');
+            searchFaq(document.srchForm);
         });
     };
     inactiveStatus = function (obj) {
@@ -97,9 +95,7 @@ $(document).ready(function () {
         var faqId = parseInt(obj.id);
         var data = 'faqId=' + faqId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('Faq', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + faqId).attr('onclick', 'activeStatus(this)');
+            searchFaq(document.srchForm);
         });
     };
     clearSearch = function () {

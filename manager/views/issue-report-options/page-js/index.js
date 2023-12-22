@@ -81,6 +81,7 @@ $(document).ready(function () {
             $(obj).removeClass("inactive");
             $(obj).addClass("active");
             $(".status_" + optId).attr('onclick', 'inactiveStatus(this)');
+            search(document.frmIssueReoprtOptions);
         });
     };
     inactiveStatus = function (obj) {
@@ -94,6 +95,7 @@ $(document).ready(function () {
             $(obj).removeClass("active");
             $(obj).addClass("inactive");
             $(".status_" + optId).attr('onclick', 'activeStatus(this)');
+            search(document.frmIssueReoprtOptions);
         });
     };
 })();

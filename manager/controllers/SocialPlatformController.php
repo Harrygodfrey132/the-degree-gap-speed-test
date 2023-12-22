@@ -31,6 +31,7 @@ class SocialPlatformController extends AdminBaseController
     public function search()
     {
         $srch = new SearchBase(SocialPlatform::DB_TBL);
+        $srch->addOrder('splatform_active', 'DESC');
         $srch->addOrder('splatform_order');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();

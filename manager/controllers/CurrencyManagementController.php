@@ -37,6 +37,7 @@ class CurrencyManagementController extends AdminBaseController
         $srch = Currency::getSearchObject($this->siteLangId, false);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
+        $srch->addOrder('currency_active', 'DESC');
         $srch->addOrder('currency_order', 'ASC');
         $this->sets([
             'arr_listing' => FatApp::getDb()->fetchAll($srch->getResultSet()),

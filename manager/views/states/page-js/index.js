@@ -69,9 +69,7 @@ $(document).ready(function () {
         var StatesId = parseInt(obj.id);
         var data = 'stateId=' + StatesId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('States', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + StatesId).attr('onclick', 'inactiveStatus(this)');
+            searchStates(document.srchForm);
         });
     };
     inactiveStatus = function (obj) {
@@ -82,9 +80,7 @@ $(document).ready(function () {
         var StatesId = parseInt(obj.id);
         var data = 'stateId=' + StatesId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('States', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + StatesId).attr('onclick', 'activeStatus(this)');
+            searchStates(document.srchForm);
         });
     };
     clearSearch = function () {

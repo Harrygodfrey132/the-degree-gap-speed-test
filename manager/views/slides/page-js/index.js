@@ -55,9 +55,7 @@ $(document).ready(function () {
         var slideId = parseInt(obj.id);
         var data = 'slideId=' + slideId + '&status=' + active;
         fcom.ajax(fcom.makeUrl('Slides', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + slideId).attr('onclick', 'inactiveStatus(this)');
+            searchSlides(document.frmSlideSearch);
         });
     };
     inactiveStatus = function (obj) {
@@ -68,9 +66,7 @@ $(document).ready(function () {
         var slideId = parseInt(obj.id);
         var data = 'slideId=' + slideId + '&status=' + inActive;
         fcom.ajax(fcom.makeUrl('Slides', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + slideId).attr('onclick', 'activeStatus(this)');
+            searchSlides(document.frmSlideSearch);
         });
     };
     setupMedia = function (frm) {

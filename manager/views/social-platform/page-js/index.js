@@ -39,9 +39,7 @@ $(document).ready(function () {
         var splatformId = parseInt(obj.id);
         var data = 'splatformId=' + splatformId + '&status=' + active;
         fcom.ajax(fcom.makeUrl('SocialPlatform', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + splatformId).attr('onclick', 'inactiveStatus(this)');
+            searchSocialPlatforms();
         });
     };
     inactiveStatus = function (obj) {
@@ -52,9 +50,7 @@ $(document).ready(function () {
         var splatformId = parseInt(obj.id);
         var data = 'splatformId=' + splatformId + '&status=' + inActive;
         fcom.ajax(fcom.makeUrl('SocialPlatform', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + splatformId).attr('onclick', 'activeStatus(this)');
+            searchSocialPlatforms();
         });
     };
 })();

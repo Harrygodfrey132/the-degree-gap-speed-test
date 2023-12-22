@@ -43,8 +43,8 @@ class TeachLanguageController extends AdminBaseController
             $cond = $srch->addCondition('tlang_identifier', 'like', '%' . $post['keyword'] . '%');
             $cond->attachCondition('tlang_name', 'like', '%' . $post['keyword'] . '%');
         }
-        $srch->addOrder('tlang_order', 'asc');
         $srch->addOrder('tlang_active', 'desc');
+        $srch->addOrder('tlang_order', 'asc');
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
         }

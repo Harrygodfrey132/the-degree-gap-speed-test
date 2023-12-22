@@ -49,11 +49,13 @@ class IssueReportOptionsController extends AdminBaseController
             'tissueoptlang_title',
             'tissueopt_identifier',
         ]);
-        $srch->addOrder('tissueopt_order', 'asc');
         if (!empty($post['keyword'])) {
             $cond = $srch->addCondition('tissueopt_identifier', 'like', '%' . $post['keyword'] . '%');
             $cond->attachCondition('tissueoptlang_title', 'like', '%' . $post['keyword'] . '%');
         }
+        $srch->addOrder('tissueopt_active', 'DESC');
+        $srch->addOrder('tissueopt_order', 'asc');
+        
         $this->sets([
             "arrListing" => FatApp::getDb()->fetchAll($srch->getResultSet()),
             "recordCount" => $srch->recordCount(),

@@ -50,6 +50,7 @@ class StatesController extends AdminBaseController
         if (!empty($post['state_country_id'])) {
             $srch->addCondition('st.state_country_id', '=', $post['state_country_id']);
         }
+        $srch->addOrder('state_active', 'DESC');
         $srch->addOrder('state_name');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);

@@ -58,6 +58,7 @@ class CouponsController extends AdminBaseController
             $srch->addCondition('coupon.coupon_end_date', '>', date('Y-m-d H:i:s'));
         }
 
+        $srch->addOrder('coupon_active', 'DESC');
         $srch->addOrder('coupon_id', 'DESC');
         $srch->setPageNumber($post['pageno']);
         $srch->setPageSize($post['pagesize']);

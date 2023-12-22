@@ -1,4 +1,5 @@
 /* global fcom, langLbl, e, oUtil */
+var blockType;
 $(document).ready(function () {
     searchBlocks(type);
 });
@@ -9,6 +10,7 @@ $(document).ready(function () {
         searchBlocks(type);
     };
     searchBlocks = function (type) {
+        blockType = type;
         var dv = '#frmBlock';
         fcom.ajax(fcom.makeUrl('ContentBlock', 'search', [type]), '', function (res) {
             $(dv).html(res);
@@ -90,9 +92,7 @@ $(document).ready(function () {
         var epageId = parseInt(obj.id);
         data = 'epageId=' + epageId + '&status=' + active;
         fcom.ajax(fcom.makeUrl('ContentBlock', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + epageId).attr('onclick', 'inactiveStatus(this)');
+            searchBlocks(blockType);
         });
     };
     inactiveStatus = function (obj) {
@@ -103,9 +103,7 @@ $(document).ready(function () {
         var epageId = parseInt(obj.id);
         var data = 'epageId=' + epageId + '&status=' + inActive;
         fcom.updateWithAjax(fcom.makeUrl('ContentBlock', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + epageId).attr('onclick', 'activeStatus(this)');
+            searchBlocks(blockType);
         });
     };
     removeBgImage = function (epage_id, langId, file_type) {

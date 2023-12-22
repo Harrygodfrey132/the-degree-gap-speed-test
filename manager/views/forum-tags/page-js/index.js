@@ -64,9 +64,7 @@ $(document).ready(function () {
         var ftagId = parseInt(obj.id);
         var data = 'ftag_id=' + ftagId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('ForumTags', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + ftagId).attr('onclick', 'inactiveStatus(this)');
+            search(document.srchForm);
         });
     };
     inactiveStatus = function (obj) {
@@ -77,9 +75,7 @@ $(document).ready(function () {
         var ftagId = parseInt(obj.id);
         var data = 'ftag_id=' + ftagId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('ForumTags', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + ftagId).attr('onclick', 'activeStatus(this)');
+            search(document.srchForm);
         });
     };
 })();

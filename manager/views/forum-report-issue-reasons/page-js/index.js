@@ -78,9 +78,7 @@ $(document).ready(function () {
         var id = parseInt(obj.id);
         var data = 'id=' + id + "&status=" + active;
         fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + id).attr('onclick', 'inactiveStatus(this)');
+            search(document.srchFrmfrireasons);
         });
     };
     inactiveStatus = function (obj) {
@@ -91,9 +89,7 @@ $(document).ready(function () {
         var id = parseInt(obj.id);
         var data = 'id=' + id + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('ForumReportIssueReasons', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + id).attr('onclick', 'activeStatus(this)');
+            search(document.srchFrmfrireasons);
         });
     };
 })();

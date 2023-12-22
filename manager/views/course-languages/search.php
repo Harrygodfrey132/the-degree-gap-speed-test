@@ -27,8 +27,10 @@ foreach ($arrListing as $sn => $row) {
         $td = $tr->appendElement('td');
         switch ($key) {
             case 'dragdrop':
-                $td->appendElement('i', ['class' => 'ion-arrow-move icon']);
-                $td->setAttribute("class", 'dragHandle');
+                if ($row['clang_active'] == AppConstant::YES) {
+                    $td->appendElement('i', ['class' => 'ion-arrow-move icon']);
+                    $td->setAttribute("class", 'dragHandle');
+                }
                 break;
             case 'listserial':
                 $td->appendElement('plaintext', [], $srNo);

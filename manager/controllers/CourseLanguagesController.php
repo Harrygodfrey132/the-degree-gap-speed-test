@@ -41,8 +41,8 @@ class CourseLanguagesController extends AdminBaseController
         $srch->joinTable(CourseLanguage::DB_TBL_LANG, 'LEFT JOIN', 'clanglang.clanglang_clang_id '
                 . ' = clang.clang_id AND clanglang.clanglang_lang_id = ' . $this->siteLangId, 'clanglang');
         $srch->addCondition('clang_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
-        $srch->addOrder('clang_order', 'ASC');
         $srch->addOrder('clang_active', 'DESC');
+        $srch->addOrder('clang_order', 'ASC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         if (FatApp::getPostedData('export')) {

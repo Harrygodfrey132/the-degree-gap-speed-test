@@ -46,6 +46,7 @@ class CountriesController extends AdminBaseController
             $condition->attachCondition('c_l.country_name', 'like', '%' . $post['keyword'] . '%', 'OR');
             $condition->attachCondition('c.country_identifier', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        $srch->addOrder('country_active', 'DESC');
         $srch->addOrder('country_name');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);

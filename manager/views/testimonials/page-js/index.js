@@ -90,9 +90,7 @@ $(document).ready(function () {
         var testimonialId = parseInt(obj.id);
         var data = 'testimonialId=' + testimonialId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('Testimonials', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("inactive");
-            $(obj).addClass("active");
-            $(".status_" + testimonialId).attr('onclick', 'inactiveStatus(this)');
+            searchTestimonial(document.srchForm);
         });
     };
     inactiveStatus = function (obj) {
@@ -103,9 +101,7 @@ $(document).ready(function () {
         var testimonialId = parseInt(obj.id);
         var data = 'testimonialId=' + testimonialId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('Testimonials', 'changeStatus'), data, function (res) {
-            $(obj).removeClass("active");
-            $(obj).addClass("inactive");
-            $(".status_" + testimonialId).attr('onclick', 'activeStatus(this)');
+            searchTestimonial(document.srchForm);
         });
     };
     clearSearch = function () {

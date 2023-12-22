@@ -47,8 +47,8 @@ class SpeakLanguageController extends AdminBaseController
             $cond = $srch->addCondition('slang_identifier', 'like', '%' . $post['keyword'] . '%');
             $cond->attachCondition('slanglang.slang_name', 'like', '%' . $post['keyword'] . '%');
         }
-        $srch->addOrder('slang_order', 'ASC');
         $srch->addOrder('slang_active', 'DESC');
+        $srch->addOrder('slang_order', 'ASC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         if (FatApp::getPostedData('export')) {

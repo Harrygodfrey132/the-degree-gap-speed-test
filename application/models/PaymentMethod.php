@@ -81,6 +81,7 @@ class PaymentMethod extends MyAppModel
     public static function getAll(): array
     {
         $srch = new SearchBase(static::DB_TBL);
+        $srch->addOrder('pmethod_active', 'DESC');
         $srch->addOrder('pmethod_order', 'ASC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
