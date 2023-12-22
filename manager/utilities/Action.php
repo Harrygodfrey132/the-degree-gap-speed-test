@@ -17,34 +17,34 @@ class Action
         $this->recordId = $recordId;
     }
 
-    public  function addViewBtn(string $title, string $onclick): void
+    public  function addViewBtn(string $title, string $onclick, array $attributes = []): void
     {
-        $this->addBtn(self::VIEW, $title, $onclick, 'view', 'javascript:void(0);');
+        $this->addBtn(self::VIEW, $title, $onclick, 'view', 'javascript:void(0);', null, $attributes);
     }
 
-    public  function addEditBtn(string $title, string $onclick): void
+    public  function addEditBtn(string $title, string $onclick, array $attributes = []): void
     {
-        $this->addBtn(self::EDIT, $title, $onclick, 'edit', 'javascript:void(0);');
+        $this->addBtn(self::EDIT, $title, $onclick, 'edit', 'javascript:void(0);', null, $attributes);
     }
 
-    public  function addRemoveBtn(string $title, string $onclick): void
+    public  function addRemoveBtn(string $title, string $onclick, array $attributes = []): void
     {
-        $this->addBtn(self::REMOVE, $title, $onclick, 'delete', 'javascript:void(0);');
+        $this->addBtn(self::REMOVE, $title, $onclick, 'delete', 'javascript:void(0);', null, $attributes);
     }
 
-    public  function addCancelBtn(string $title, string $onclick): void
+    public  function addCancelBtn(string $title, string $onclick, array $attributes = []): void
     {
-        $this->addBtn(self::REMOVE, $title, $onclick, 'close', 'javascript:void(0);');
+        $this->addBtn(self::REMOVE, $title, $onclick, 'close', 'javascript:void(0);', null, $attributes);
     }
 
-    public  function addOtherBtn(string $title, string $onclick, string $icon, string $href = 'javascript:void(0);', string $target = null): void
+    public  function addOtherBtn(string $title, string $onclick, string $icon, string $href = 'javascript:void(0);', string $target = null, array $attributes = []): void
     {
-        $this->addBtn(self::OTHER, $title, $onclick, $icon, $href, $target);
+        $this->addBtn(self::OTHER, $title, $onclick, $icon, $href, $target, $attributes);
     }
 
-    private  function addBtn(string $type, string $title, string $onclick, string $icon, string $href, string $target = null): void
+    private  function addBtn(string $type, string $title, string $onclick, string $icon, string $href, string $target = null, array $attributes = []): void
     {
-        array_push($this->buttons, ['type' => $type, 'title' => $title, 'onclick' => $onclick, 'icon' => $icon, 'href' => $href, 'target' => $target]);
+        array_push($this->buttons, ['type' => $type, 'title' => $title, 'onclick' => $onclick, 'icon' => $icon, 'href' => $href, 'target' => $target, 'attributes' => $attributes]);
     }
 
     public  function renderHtml(): string
@@ -60,6 +60,7 @@ class Action
             }
             $svg = '<svg width="18" height="18" class="svg"><use xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#' . $button['icon'] . '"></use></svg>';
             $attr = ['href' => $button['href'], "onclick" => $button['onclick']];
+            $attr = array_merge($attr, $button['attributes']);
             if (!is_null($button['target'])) {
                 $attr['target'] = $button['target'];
             }

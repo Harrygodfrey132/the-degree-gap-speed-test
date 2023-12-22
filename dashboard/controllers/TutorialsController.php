@@ -233,7 +233,7 @@ class TutorialsController extends DashboardController
         if (!empty($video)) {
             $streamer = new VideoStreamer();
             if (!$videoUrl = $streamer->getUrl($video['lecsrc_link'], true)) {
-                $error = ucwords($streamer->getError());
+                $error = ucwords($streamer->getError() ?? '');
             }
         }
         FatUtility::dieJsonSuccess([

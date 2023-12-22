@@ -22,7 +22,7 @@ foreach ($gdprRequests as $sn => $row) {
     $tr = $tbl->appendElement('tr');
     foreach ($arr_flds as $key => $val) {
         $td = $tr->appendElement('td');
-        switch ($key) {LBL_ACTION
+        switch ($key) {
             case 'gdpreq_reason':
                 $td->appendElement('plaintext', [], CommonHelper::renderHtml(CommonHelper::truncateCharacters($row['gdpreq_reason'], 50)));
                 break;
@@ -44,10 +44,15 @@ foreach ($gdprRequests as $sn => $row) {
                 break;
             case 'action':
                 if ($canEdit) {
+                    $class = $event = 'view(' . $row['gdpreq_id'] . ')';
+                    if ($row['gdpreq_status'] != GdprRequest::STATUS_PENDING) {
+                        $class = "disabled";
+                        $event = "";
+                    }
                     $action = new Action($row['gdpreq_id']);
-                    $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'view(' . $row['gdpreq_id'] . ')');
+                    $action->addEditBtn(Label::getLabel('LBL_EDIT'), $event, ['class' => $class]);
+                    $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 }
-                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);
