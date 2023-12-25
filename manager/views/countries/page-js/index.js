@@ -43,8 +43,10 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('Countries', 'setup'), data, function (t) {
             reloadList();
-            if (t.langId > 0) {
-                langForm(t.countryId, t.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                langForm(t.countryId, langId);
                 return;
             }
             $.yocoachmodal.close();
@@ -61,8 +63,10 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Countries', 'langSetup'), fcom.frmData(frm), function (t) {
             reloadList();
-            if (t.langId > 0) {
-                langForm(t.countryId, t.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                langForm(t.countryId, langId);
                 return;
             }
             $.yocoachmodal.close();

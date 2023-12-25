@@ -18,7 +18,7 @@ $langFld->setWrapperAttribute('class', 'hide');
 </div>
 <div class="form-edit-head">
     <nav class="tab tab-inline">
-        <ul>
+        <ul class="tabs-nav">
             <li><a href="javascript:void(0);" onclick="form(<?php echo $optId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
             <?php foreach ($languages as $langId => $langName) { ?>
                 <li><a class="<?php echo ($lang_id == $langId) ? 'active' : '' ?>" data-id="<?php echo $langId; ?>" href="javascript:void(0);" onclick="langForm(<?php echo $optId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>

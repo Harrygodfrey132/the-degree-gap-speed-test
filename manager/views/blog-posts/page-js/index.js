@@ -31,15 +31,7 @@ $(document).delegate('.language-js', 'change', function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('BlogPosts', 'setup'), fcom.frmData(frm), function (res) {
             reloadList();
-            if (res.openLinksForm) {
-                linksForm(res.postId);
-                return;
-            }
-            if (res.langId > 0) {
-                langForm(res.postId, res.langId);
-                return;
-            }
-            $.yocoachmodal.close();
+            linksForm(res.postId);
         });
     };
     setupPostCategories = function (frm) {
@@ -48,8 +40,10 @@ $(document).delegate('.language-js', 'change', function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('BlogPosts', 'setupCategories'), fcom.frmData(frm), function (res) {
             reloadList();
-            if (res.langId > 0) {
-                langForm(res.postId, res.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                langForm(res.postId, langId);
                 return;
             }
             $.yocoachmodal.close();
@@ -69,16 +63,18 @@ $(document).delegate('.language-js', 'change', function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('BlogPosts', 'langSetup'), fcom.frmData(frm), function (res) {
-            if (res.langId > 0) {
-                langForm(res.postId, res.langId);
-                return;
-            }
-            if (res.openImagesTab) {
-                postImages(res.postId);
-                return;
-            }
             reloadList();
-            $$.yocoachmodal.close();
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                if (langId == 'media') {
+                    postImages(res.postId);
+                } else {
+                    langForm(res.postId, langId);
+                }
+                return;
+            } 
+            $.yocoachmodal.close();
         });
     };
     searchBlogPosts = function (form) {

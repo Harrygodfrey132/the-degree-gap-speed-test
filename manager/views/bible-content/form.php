@@ -16,13 +16,13 @@ $fld->htmlAfterField = "<small>" . Label::getLabel("HTMLAFTERFIELD_VIDEO_CONTENT
 </div>
 <div class="form-edit-head">
     <nav class="tab tab-inline">
-        <ul>
+        <ul class="tabs-nav">
             <li><a class="active" href="javascript:void(0)" onclick="addForm(<?php echo $contentId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
             <?php
             $inactive = ($contentId == 0) ? 'is-inactive' : '';
             foreach ($languages as $langId => $langName) {
             ?>
-                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($contentId > 0) { ?> onclick="addLangForm(<?php echo $contentId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php if ($contentId > 0) { ?> onclick="addLangForm(<?php echo $contentId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
             <?php } ?>
         </ul>
     </nav>

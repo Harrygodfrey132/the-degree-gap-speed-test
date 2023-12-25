@@ -30,8 +30,10 @@ $(document).ready(function () {
         }
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('ContentBlock', 'setup'), data, function (res) {
-            if (res.langId > 0) {
-                langForm(res.epageId, res.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                langForm(res.epageId, langId);
                 return;
             }
             reloadList($('.blocksTabJs li a.active').data('type'));
@@ -55,8 +57,10 @@ $(document).ready(function () {
                 fcom.updateWithAjax(fcom.makeUrl('ContentBlock', 'langSetup'), data, function (res) {
                     fcom.resetEditorInstance();
                     reloadList($('.blocksTabJs li a.active').data('type'));
-                    if (res.langId > 0) {
-                        langForm(res.epageId, res.langId);
+                    let element = $('.tabs-nav a.active').parent().next('li');
+                    if (element.length > 0) {
+                        let langId = element.find('a').attr('data-id');
+                        langForm(res.epageId, langId);
                         return;
                     }
                     $.yocoachmodal.close();

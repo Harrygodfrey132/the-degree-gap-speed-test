@@ -20,7 +20,7 @@ $langFrm->developerTags['fld_default_col'] = 12;
             if ($bpcategory_id > 0) {
                 foreach ($languages as $langId => $langName) {
             ?>
-                    <li><a class="lang-form-js <?php echo ($bpcategory_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="categoryLangForm(<?php echo $bpcategory_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <li><a class="lang-form-js <?php echo ($bpcategory_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" data-id="<?php echo $langId; ?>" onclick="categoryLangForm(<?php echo $bpcategory_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
             <?php
                 }
             }

@@ -18,7 +18,7 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
 </div>
 <div class="form-edit-head">
     <nav class="tab tab-inline">
-        <ul>
+        <ul class="tabs-nav">
             <li><a href="javascript:void(0);" onclick="slideForm(<?php echo $slideId; ?>);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
             <?php
             $inactive = ($slideId == 0) ? 'is-inactive' : '';
@@ -52,11 +52,11 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
                 <div class="form-group">
                     <div class="dropzone mt-3 dropzoneContainerJs">
                         <div class="dropzone-uploaded dropzoneUploadedJs">
-                            <img id="<?php echo  $field->getName();?>" src="<?php echo  MyUtility::makeUrl('image', 'show', [$type, $slideId, Afile::SIZE_SMALL, $langId]) . '?' . time(); ?>">
+                            <img id="<?php echo  $field->getName(); ?>" src="<?php echo  MyUtility::makeUrl('image', 'show', [$type, $slideId, Afile::SIZE_SMALL, $langId]) . '?' . time(); ?>">
                             <div class="dropzone-uploaded-action">
                                 <ul class="actions">
                                     <li>
-                                        <a id="post_image" href="javascript:void(0)" class="homepageSlide-Js" data-fld="<?php echo  $field->getName();?>" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a id="post_image" href="javascript:void(0)" class="homepageSlide-Js" data-fld="<?php echo  $field->getName(); ?>" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
                                             <svg class="svg" width="18" height="18">
                                                 <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                 </use>
@@ -67,9 +67,9 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
                             </div>
                         </div>
                     </div>
-                    <?php 
-                        $field->setFieldTagAttribute('class', 'hide slideImages');
-                        echo $field->getHtml(); 
+                    <?php
+                    $field->setFieldTagAttribute('class', 'hide slideImages');
+                    echo $field->getHtml();
                     ?>
                 </div>
             </div>

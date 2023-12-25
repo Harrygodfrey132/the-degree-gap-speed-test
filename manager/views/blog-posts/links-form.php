@@ -24,12 +24,12 @@ $fld_div->fieldWrapper = ['<div class="box--scroller">', '</div>'];
             if ($post_id > 0) {
                 foreach ($languages as $langId => $langName) {
             ?>
-                    <li><a href="javascript:void(0);" onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <li><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
             <?php
                 }
             }
             ?>
-            <li><a href="javascript:void(0);" onclick="postImages(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
+            <li><a href="javascript:void(0);" data-id="media" onclick="postImages(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
         </ul>
     </nav>
 </div>

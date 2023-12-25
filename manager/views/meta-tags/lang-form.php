@@ -30,7 +30,7 @@ if (!in_array($metaType, [MetaTag::META_GROUP_GRP_CLASS, MetaTag::META_GROUP_TEA
             if ($metaId > 0) {
                 foreach ($languages as $lang_Id => $langName) {
             ?>
-                    <li><a class="lang-form-js <?php echo ($lang_Id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="editMetaTagLangForm('<?php echo $metaId ?>','<?php echo $lang_Id; ?>','<?php echo $metaType; ?>');"><?php echo $langName; ?></a></li>
+                    <li><a class="lang-form-js <?php echo ($lang_Id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" data-id="<?php echo $lang_Id; ?>" onclick="editMetaTagLangForm('<?php echo $metaId ?>','<?php echo $lang_Id; ?>','<?php echo $metaType; ?>');"><?php echo $langName; ?></a></li>
             <?php
                 }
             }

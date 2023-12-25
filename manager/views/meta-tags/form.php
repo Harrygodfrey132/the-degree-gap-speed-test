@@ -29,7 +29,7 @@ if ($metaType == MetaTag::META_GROUP_OTHER) {
             $inactive = ($metaId == 0) ? 'is-inactive' : '';
             foreach ($languages as $langId => $langName) {
             ?>
-                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($metaId > 0) { ?> onclick="editMetaTagLangForm(<?php echo "$metaId,$langId,'$metaType'" ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php if ($metaId > 0) { ?> onclick="editMetaTagLangForm(<?php echo "$metaId,$langId,'$metaType'" ?>);" <?php } ?>><?php echo $langName; ?></a></li>
             <?php } ?>
         </ul>
     </nav>

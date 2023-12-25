@@ -37,8 +37,10 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('ContentPages', 'setup'), fcom.frmData(frm), function (res) {
             reloadList();
-            if (res.langId > 0) {
-                langForm(res.pageId, res.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                langForm(res.pageId, langId);
                 return;
             }
             $.yocoachmodal.close();
@@ -60,8 +62,10 @@ $(document).ready(function () {
                 fcom.updateWithAjax(fcom.makeUrl('ContentPages', 'langSetup'), fcom.frmData(frm), function (t) {
                     fcom.resetEditorInstance();
                     reloadList();
-                    if (t.langId > 0) {
-                        langForm(t.pageId, t.langId);
+                    let element = $('.tabs-nav a.active').parent().next('li');
+                    if (element.length > 0) {
+                        let langId = element.find('a').attr('data-id');
+                        langForm(t.pageId, langId);
                         return;
                     }
                     $.yocoachmodal.close();
@@ -73,8 +77,10 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('ContentPages', 'langSetup'), data, function (t) {
             reloadList();
-            if (t.langId > 0) {
-                langForm(t.pageId, t.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                langForm(t.pageId, langId);
                 return;
             }
             $.yocoachmodal.close();

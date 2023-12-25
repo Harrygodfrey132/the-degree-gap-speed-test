@@ -52,10 +52,12 @@ $(document).on('submit', '#page-lang-data', function (e) {
     fcom.updateWithAjax(fcom.makeUrl('PageLangData', 'langSetup'), data, function (res) {
         fcom.resetEditorInstance();
         searchPageLangData(document.frmPagesSearch);
-        if (res.langId > 0) {
-            langForm(res.plangId, res.langId);
+        let element = $('.tabs-nav a.active').parent().next('li');
+        if (element.length > 0) {
+            let langId = element.find('a').attr('data-id');
+            langForm(res.plangId, langId);
             return;
         }
-        $(document).trigger('close.yocoachmodal');
+        $.yocoachmodal.close();
     });
 })

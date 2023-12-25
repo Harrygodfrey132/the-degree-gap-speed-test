@@ -30,7 +30,12 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Slides', 'setup'), fcom.frmData(frm), function (t) {
             reloadList();
-            slideMediaForm(t.slideId, 0);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                slideMediaForm(t.slideId, langId);
+                return;
+            }
         });
     };
     slideMediaForm = function (slideId, langId) {
@@ -76,7 +81,14 @@ $(document).ready(function () {
         fcom.process();
         var data = new FormData(frm);
         fcom.ajaxMultipart(fcom.makeUrl('Slides', 'setupMedia'), data, function (response) {
-            slideMediaForm(response.slideId, response.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                slideMediaForm(response.slideId, langId);
+                return;
+            } else {
+                $.yocoachmodal.close();
+            }
         }, { fOutMode: 'json' });
     };
     

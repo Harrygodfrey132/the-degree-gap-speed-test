@@ -38,8 +38,14 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('BibleContent', 'setup'), data, function (res) {
             fcom.success(res.msg);
-            $.yocoachmodal.close();
             reloadList();
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                addLangForm(res.bibleId, langId);
+                return;
+            }
+            $.yocoachmodal.close();
         });
         return false;
     };
@@ -58,8 +64,10 @@ $(document).ready(function () {
                 var data = fcom.frmData(frm);
                 fcom.updateWithAjax(fcom.makeUrl('BibleContent', 'langSetup'), data, function (res) {
                     reloadList();
-                    if (res.langId > 0) {
-                        addLangForm(res.biblecontent_id, res.langId);
+                    let element = $('.tabs-nav a.active').parent().next('li');
+                    if (element.length > 0) {
+                        let langId = element.find('a').attr('data-id');
+                        addLangForm(res.biblecontent_id, langId);
                         return;
                     }
                     $.yocoachmodal.close();
@@ -77,7 +85,6 @@ $(document).ready(function () {
                 addLangForm(res.biblecontent_id, res.langId);
                 return;
             }
-            $.yocoachmodal.close();
         });
     };
     deleteRecord = function (id) {

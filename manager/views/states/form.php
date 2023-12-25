@@ -13,8 +13,8 @@ $frm->developerTags['fld_default_col'] = 12;
 </div>
 <div class="form-edit-head">
     <nav class="tabs-nav tab tab-inline">
-        <ul>
-            <li><a class="active" href="javascript:void(0)" onclick="editStateForm(<?php echo $state_id ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
+        <ul class="tabs-nav">
+            <li><a class="active" href="javascript:void(0)" onclick="editStateForm(<?php echo $stateId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
             <?php
             $inactive = ($stateId == 0) ? 'is-inactive' : '';
             foreach ($languages as $langId => $langName) {

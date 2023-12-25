@@ -62,8 +62,10 @@ $(document).delegate('.language-js', 'change', function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('MetaTags', 'setup'), fcom.frmData(frm), function (t) {
             reloadList();
-            if (t.langId > 0) {
-                editMetaTagLangForm(t.metaId, t.langId, t.metaType, false);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                editMetaTagLangForm(t.metaId, langId, t.metaType, false);
                 return;
             }
             $.yocoachmodal.close();
@@ -81,8 +83,10 @@ $(document).delegate('.language-js', 'change', function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('MetaTags', 'langSetup'), fcom.frmData(frm), function (t) {
             reloadList();
-            if (t.langId > 0) {
-                editMetaTagLangForm(t.metaId, t.langId, metaType, false);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                editMetaTagLangForm(t.metaId, langId, metaType, false);
                 return;
             }
             $.yocoachmodal.close();

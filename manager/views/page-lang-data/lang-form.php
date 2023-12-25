@@ -23,10 +23,10 @@ $fld->setFieldTagAttribute('readonly', true);
 </div>
 <div class="form-edit-head">
     <nav class="tab tab-inline">
-        <ul>
+        <ul class="tabs-nav">
             <?php foreach ($languages as $langId => $langName) { ?>
                 <li>
-                    <a class="<?php echo ($plang_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $plang_id ?>, <?php echo $langId; ?>);">
+                    <a class="<?php echo ($plang_lang_id == $langId) ? 'active' : '' ?>" data-id="<?php echo $langId; ?>" href="javascript:void(0);" onclick="langForm(<?php echo $plang_id ?>, <?php echo $langId; ?>);">
                         <?php echo $langName; ?>
                     </a>
                 </li>

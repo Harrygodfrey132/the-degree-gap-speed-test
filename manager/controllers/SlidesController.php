@@ -94,6 +94,7 @@ class SlidesController extends AdminBaseController
         $data = [
             'msg' => Label::getLabel('LBL_SETUP_SUCCESSFUL'),
             'slideId' => $slide->getMainTableRecordId(),
+            'langId' => $slide->getMainTableRecordId(),
         ];
         FatUtility::dieJsonSuccess($data);
     }

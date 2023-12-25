@@ -15,7 +15,7 @@ $frm->developerTags['fld_default_col'] = 12;
 </div>
 <div class="form-edit-head">
     <nav class="tab tab-inline">
-        <ul>
+        <ul class="tabs-nav">
             <li><a class="active" href="javascript:void(0)"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
             <?php
             $inactive = ($optId == 0) ? 'is-inactive' : '';

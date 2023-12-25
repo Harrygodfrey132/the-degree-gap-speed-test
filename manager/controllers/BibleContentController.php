@@ -48,7 +48,10 @@ class BibleContentController extends AdminBaseController
         if (!$bibleContent->save()) {
             FatUtility::dieJsonError($bibleContent->getError());
         }
-        FatUtility::dieJsonSuccess(Label::getLabel('LBL_SETUP_SUCCESSFUL'));
+        FatUtility::dieJsonSuccess([
+            'msg' => Label::getLabel('LBL_SETUP_SUCCESSFUL'),
+            'bibleId' => $bibleContent->getMainTableRecordId()
+        ]);
     }
 
     /**

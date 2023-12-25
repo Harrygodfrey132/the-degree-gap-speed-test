@@ -33,8 +33,10 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('BlogPostCategories', 'setup'), fcom.frmData(frm), function (res) {
             reloadList();
-            if (res.langId > 0) {
-                categoryLangForm(res.catId, res.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                categoryLangForm(res.catId, langId);
                 return;
             }
             $.yocoachmodal.close();
@@ -51,8 +53,10 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('BlogPostCategories', 'langSetup'), fcom.frmData(frm), function (res) {
             reloadList();
-            if (res.langId > 0) {
-                categoryLangForm(res.catId, res.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                categoryLangForm(res.catId, langId);
                 return;
             }
             $.yocoachmodal.close();

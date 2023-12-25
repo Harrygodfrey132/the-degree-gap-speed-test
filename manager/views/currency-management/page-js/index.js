@@ -28,8 +28,10 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('CurrencyManagement', 'setup'), fcom.frmData(frm), function (t) {
             reloadList();
-            if (t.langId > 0) {
-                editCurrencyLangForm(t.currencyId, t.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                editCurrencyLangForm(t.currencyId, langId);
                 return;
             }
             $.yocoachmodal.close();
@@ -71,8 +73,10 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('CurrencyManagement', 'langSetup'), fcom.frmData(frm), function (t) {
             reloadList();
-            if (t.langId > 0) {
-                editCurrencyLangForm(t.currencyId, t.langId);
+            let element = $('.tabs-nav a.active').parent().next('li');
+            if (element.length > 0) {
+                let langId = element.find('a').attr('data-id');
+                editCurrencyLangForm(t.currencyId, langId);
                 return;
             }
             $.yocoachmodal.close();

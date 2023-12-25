@@ -15,13 +15,13 @@ $langFrm->developerTags['fld_default_col'] = 12;
 </div>
 <div class="form-edit-head">
     <nav class="tab tab-inline">
-        <ul>
+        <ul class="tabs-nav">
             <li><a href="javascript:void(0);" onclick="currencyForm(<?php echo $currencyId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
             <?php
             if ($currencyId > 0) {
                 foreach ($languages as $langId => $langName) {
             ?>
-                    <li><a class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="editCurrencyLangForm(<?php echo $currencyId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <li><a class="lang-form-js <?php echo ($lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" data-id="<?php echo $langId; ?>" onclick="editCurrencyLangForm(<?php echo $currencyId ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
             <?php
                 }
             }

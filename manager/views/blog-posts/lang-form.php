@@ -21,12 +21,12 @@ $langFrm->developerTags['fld_default_col'] = 12;
             if ($post_id > 0) {
                 foreach ($languages as $langId => $langName) {
             ?>
-                    <li><a class="<?php echo ($post_lang_id == $langId) ? 'active' : '' ?>" href="javascript:void(0);" onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
+                    <li><a class="<?php echo ($post_lang_id == $langId) ? 'active' : '' ?>" data-id="<?php echo $langId; ?>" href="javascript:void(0);" onclick="langForm(<?php echo $post_id ?>, <?php echo $langId; ?>);"><?php echo $langName; ?></a></li>
             <?php
                 }
             }
             ?>
-            <li><a href="javascript:void(0);" onclick="postImages(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
+            <li><a href="javascript:void(0);" data-id="media" onclick="postImages(<?php echo $post_id ?>);"><?php echo Label::getLabel('LBL_Post_Images'); ?></a></li>
         </ul>
     </nav>
 </div>

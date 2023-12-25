@@ -15,13 +15,13 @@ $frm->developerTags['fld_default_col'] = 12;
 </div>
 <div class="form-edit-head">
     <nav class="tab tab-inline">
-        <ul>
+        <ul class="tabs-nav">
             <li><a class="active" href="javascript:void(0)" onclick="editFaqForm(<?php echo $faqId ?>);"><?php echo Label::getLabel('LBL_General'); ?></a></li>
             <?php
             $inactive = ($faqId == 0) ? 'is-inactive' : '';
             foreach ($languages as $langId => $langName) {
             ?>
-                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($faqId > 0) { ?> onclick="editFaqLangForm(<?php echo $faqId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php if ($faqId > 0) { ?> onclick="editFaqLangForm(<?php echo $faqId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
             <?php } ?>
         </ul>
     </nav>

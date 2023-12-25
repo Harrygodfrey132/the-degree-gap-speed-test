@@ -12,7 +12,7 @@ $langFld->setWrapperAttribute('class', 'hide');
 <div class="card-head">
     <div class="card-head-label">
         <h3 class="card-head-title">
-            <?php echo Label::getLabel('LBL_Country_Setup'); ?>
+            <?php echo Label::getLabel('LBL_State_Setup'); ?>
         </h3>
     </div>
 </div>

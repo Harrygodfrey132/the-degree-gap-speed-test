@@ -37,7 +37,6 @@ $(document).ready(function () {
                 langForm(res.optId, langId);
                 return;
             }
-            $.yocoachmodal.close();
         });
     }
     langForm = function (optId, langId) {

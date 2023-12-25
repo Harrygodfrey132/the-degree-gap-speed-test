@@ -38,7 +38,7 @@ $(document).ready(function () {
                 langForm(res.stateId, langId, false);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     langForm = function (statesId, langId) {
@@ -58,7 +58,7 @@ $(document).ready(function () {
                 langForm(res.stateId, langId, false);
                 return;
             }
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     activeStatus = function (obj) {

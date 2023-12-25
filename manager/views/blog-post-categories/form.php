@@ -23,7 +23,7 @@ $frm->developerTags['fld_default_col'] = 12;
             $inactive = ($bpcategory_id == 0) ? 'is-inactive' : '';
             foreach ($languages as $langId => $langName) {
             ?>
-                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" <?php if ($bpcategory_id > 0) { ?> onclick="categoryLangForm(<?php echo $bpcategory_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
+                <li class="<?php echo $inactive; ?>"><a href="javascript:void(0);" data-id="<?php echo $langId; ?>" <?php if ($bpcategory_id > 0) { ?> onclick="categoryLangForm(<?php echo $bpcategory_id ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $langName; ?></a></li>
             <?php } ?>
         </ul>
     </nav>
