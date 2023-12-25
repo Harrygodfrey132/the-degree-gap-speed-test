@@ -120,7 +120,7 @@ class ForumReportIssueReasonsController extends AdminBaseController
         if (empty(ForumReportIssueReason::getAttributesById($id, 'frireason_id'))) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        $langFrm = $this->getLangForm($langId);
+        $langFrm = $this->getLangForm($langId, $id);
         $languages = $langFrm->getField('frireasonlang_lang_id')->options;
         if (!array_key_exists($langId, $languages)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
@@ -149,7 +149,8 @@ class ForumReportIssueReasonsController extends AdminBaseController
     public function langSetup()
     {
         $this->objPrivilege->canEditDiscussionForum();
-        $frm = $this->getLangForm();
+        $post = FatApp::getPostedData();
+        $frm = $this->getLangForm($post['frireasonlang_lang_id'] ?? 0);
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
@@ -160,6 +161,10 @@ class ForumReportIssueReasonsController extends AdminBaseController
         $obj = new ForumReportIssueReason($post['frireasonlang_frireason_id']);
         if (!$obj->updateLangData($post['frireasonlang_lang_id'], $data)) {
             FatUtility::dieJsonError($obj->getError());
+        }
+        $translator = new Translator();
+        if (!$translator->validateAndTranslate(ForumReportIssueReason::DB_TBL_LANG, $post['frireasonlang_frireason_id'], $post)) {
+            FatUtility::dieJsonError($translator->getError());
         }
         $data = [
             'msg' => Label::getLabel('LBL_SETUP_SUCCESSFUL'),
@@ -221,15 +226,16 @@ class ForumReportIssueReasonsController extends AdminBaseController
      * Get Language Form
      *
      * @param int $langId
+     * @param int $recordId
      * @return Form
      */
-    private function getLangForm(int $langId = 0): Form
+    private function getLangForm(int $langId = 0, int $recordId = 0): Form
     {
         $frm = new Form('langFrmfrireasons');
         $frm->addHiddenField('', 'frireasonlang_frireason_id');
         $frm->addSelectBox('', 'frireasonlang_lang_id', Language::getAllNames(), '', [], '');
         $frm->addRequiredField(Label::getLabel('LBL_TITLE', $langId), 'frireason_name');
-        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_CHANGES', $langId));
+        Translator::addTranslatorActions($frm, $langId, $recordId, ForumReportIssueReason::DB_TBL_LANG);
         return $frm;
     }
 

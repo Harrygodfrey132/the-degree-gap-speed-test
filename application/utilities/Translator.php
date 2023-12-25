@@ -710,6 +710,13 @@ class Translator extends FatModel
             case State::DB_TBL_LANG:
                 $this->textList = ['state_name' => $post['state_name'] ?? ''];
                 break;
+            case ForumReportIssueReason::DB_TBL_LANG:
+                if (empty($post['frireason_name'] ?? '')) {
+                    $this->error = Label::getLabel('LBL_EMPTY_DATA');
+                    return false;
+                }
+                $this->textList['frireason_name'] = $post['frireason_name'];
+                break;
             default:
                 $this->error = Label::getLabel('LBL_INVALID_TABLE');
                 return false;
@@ -785,6 +792,8 @@ class Translator extends FatModel
                 return ['certpl_code' => $recordId, 'certpl_lang_id' => $langId];
             case State::DB_TBL_LANG:
                 return ['stlang_state_id' => $recordId, 'stlang_lang_id' => $langId];
+            case ForumReportIssueReason::DB_TBL_LANG:
+                return ['frireasonlang_frireason_id' => $recordId, 'frireasonlang_lang_id' => $langId];
             default:
                 $this->error = Label::getLabel('LBL_INVALID_TABLE');
                 return false;
