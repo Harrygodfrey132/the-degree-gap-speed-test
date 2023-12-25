@@ -14,7 +14,7 @@ $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
 }
-$sr_no = 0;
+$sr_no = $post['pageno'] == 1 ? 0 : $post['pagesize'] * ($post['pageno'] - 1);
 foreach ($arr_listing as $sn => $row) {
     $sr_no++;
     $tr = $tbl->appendElement('tr');
@@ -26,16 +26,6 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no);
                 break;
             case 'action':
-                // $ul = $td->appendElement("ul", ["class" => "actions actions--centered"]);
-                // $li = $ul->appendElement("li", ['class' => 'droplink']);
-                // $li->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit')], '<i class="ion-android-more-horizontal icon"></i>', true);
-                // $innerDiv = $li->appendElement('div', ['class' => 'dropwrap']);
-                // $innerUl = $innerDiv->appendElement('ul', ['class' => 'linksvertical']);
-                // if ($canEdit) {
-                //     $innerLi = $innerUl->appendElement('li');
-                //     $innerLi->appendElement('a', ['href' => 'javascript:void(0)', 'class' => 'button small green', 'title' => Label::getLabel('LBL_Edit'), "onclick" => "langForm(" . $row['plang_id'] . "," . $row['plang_lang_id'] . ")"], Label::getLabel('LBL_Edit'), true);
-                // }
-                // 
                 $data = [
                     'siteLangId' => $siteLangId,
                     'recordId' => $row['plang_id']
@@ -59,7 +49,6 @@ foreach ($arr_listing as $sn => $row) {
                 }
                 $actionItems = $this->includeTemplate('_partial/listing-action-buttons.php', $data, false, true);
                 $td->appendElement('plaintext', $tdAttr, $actionItems, true);
-                // 
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key], true);
@@ -71,3 +60,6 @@ if (count($arr_listing) == 0) {
     $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
 }
 echo $tbl->getHtml();
+echo FatUtility::createHiddenFormFromData($post, ['name' => 'frmPagesSearchPaging']);
+$pagingArr = ['pageCount' => ceil($recordCount / $post['pagesize']), 'pageSize' => $post['pagesize'], 'page' => $post['pageno'], 'recordCount' => $recordCount];
+$this->includeTemplate('_partial/pagination.php', $pagingArr, false);

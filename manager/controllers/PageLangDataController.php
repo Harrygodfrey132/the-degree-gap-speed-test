@@ -33,6 +33,13 @@ class PageLangDataController extends AdminBaseController
      */
     public function search()
     {
+        $posts = FatApp::getPostedData();
+        $posts['pageno'] = $posts['pageno'] ?? 1;
+        $posts['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
+        $frm = $this->getSearchForm();
+        if (!$post = $frm->getFormDataFromArray($posts)) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
         $srch = PageLangData::getSearchObject(false);
         $srch->addCondition('plang_lang_id', '=', FatApp::getConfig('CONF_DEFAULT_LANG'));
         $keyword = FatApp::getPostedData('keyword', FatUtility::VAR_STRING, '');
@@ -40,8 +47,12 @@ class PageLangDataController extends AdminBaseController
             $srch->addCondition('plang_key', 'LIKE', '%' . $keyword . '%')
                 ->attachCondition('plang_title', 'LIKE', '%' . $keyword . '%');
         }
+        $srch->setPageSize($post['pagesize']);
+        $srch->setPageNumber($post['pageno']);
         $this->sets([
+            'post' => $post,
             'arr_listing' => FatApp::getDb()->fetchAll($srch->getResultSet()),
+            'recordCount' => $srch->recordCount(),
             'canEdit' => $this->objPrivilege->canEditPageLangData(true),
             'canViewAdminPermissions' => $this->objPrivilege->canViewPageLangData(true),
             'adminLoggedInId' => $this->siteAdminId,
@@ -169,6 +180,8 @@ class PageLangDataController extends AdminBaseController
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword', '');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear_Search'));
+        $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
+        $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $fld_submit->attachField($fld_cancel);
         return $frm;
     }

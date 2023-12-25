@@ -1,6 +1,6 @@
 /* global fcom, langLbl */
 $(document).ready(function () {
-    searchPageLangData(document.frmPagesSearchPaging);
+    searchPageLangData(document.frmPagesSearch);
     $(document).on('click', 'ul.linksvertical li a.redirect--js', function (event) {
         event.stopPropagation();
     });
@@ -15,7 +15,11 @@ $(document).ready(function () {
             $(dv).html(res);
         });
     };
-
+    goToSearchPage = function (pageno) {
+        var frm = document.frmPagesSearchPaging;
+        $(frm.pageno).val(pageno);
+        searchPageLangData(frm);
+    };
     langForm = function (plangId, langId) {
         fcom.resetEditorInstance();
         fcom.ajax(fcom.makeUrl('PageLangData', 'langForm', [plangId, langId]), '', function (t) {
