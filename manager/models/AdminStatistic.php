@@ -667,6 +667,9 @@ class AdminStatistic
             $srch->addCondition('order_addedon', '>=', $datetime['startDate']);
             $srch->addCondition('order_addedon', '<=', $datetime['endDate']);
         }
+        if (!Course::isEnabled()) {
+            $srch->addCondition('order_type', '!=', Order::TYPE_COURSE);
+        }
         $srch->addMultipleFields(['COUNT(order_id) AS totalOrders']);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
