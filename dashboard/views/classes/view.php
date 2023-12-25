@@ -103,13 +103,13 @@
                                     <?php echo $class['plan']['plan_title']; ?>
                                 </a>
                             </div>
-                            <?php if ($siteUserType == User::TEACHER && ($class['grpcls_starttime_unix'] - $class['grpcls_currenttime_unix']) > 0) { ?>
+                            <?php if ($siteUserType == User::TEACHER && ($class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix'] || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix'])) { ?>
                                 <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black  padding-2"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>
                                 <a href="javascript:void(0);" onclick="removeAssignedPlan('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black  padding-2"><?php echo Label::getLabel('LBL_REMOVE'); ?></a>
                             <?php } ?>
                             <?php
                         } else {
-                            if ($siteUserType == User::TEACHER && ($class['grpcls_starttime_unix'] - $class['grpcls_currenttime_unix']) > 0) {
+                            if ($siteUserType == User::TEACHER &&  ($class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix'] || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix'])) {
                             ?>
                                 <div class="session-resource">
                                     <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="btn btn--transparent btn--addition color-black padding-2"><?php echo Label::getLabel('LBL_ATTACH_LESSON_PLAN'); ?></a>

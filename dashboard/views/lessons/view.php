@@ -71,12 +71,12 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
                                     </svg>
                                     <?php echo $lesson['plan']['plan_title'] ?>
                                 </a>
-                                <?php if ($siteUserType == User::TEACHER && ($lesson['ordles_starttime_unix'] - $lesson['ordles_currenttime_unix']) > 0) { ?>
+                                <?php if ($siteUserType == User::TEACHER && ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix'] || $lesson['ordles_endtime_unix'] < $lesson['ordles_currenttime_unix'])) { ?>
                                     <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline attachment-file padding-2"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>
                                     <a href="javascript:void(0);" onclick="removeAssignedPlan('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline attachment-file padding-2"><?php echo Label::getLabel('LBL_REMOVE'); ?></a>
                                 <?php } ?>
                             </div>
-                        <?php } else if ($siteUserType == User::TEACHER && $lesson['ordles_status'] != Lesson::CANCELLED && ($lesson['ordles_starttime_unix'] - $lesson['ordles_currenttime_unix']) > 0) { ?>
+                        <?php } else if ($siteUserType == User::TEACHER && $lesson['ordles_status'] != Lesson::CANCELLED && ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix'] || $lesson['ordles_endtime_unix'] < $lesson['ordles_currenttime_unix'])) { ?>
                             <div class="session-resource">
                                 <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="btn btn--transparent btn--addition color-black padding-2"><?php echo Label::getLabel('LBL_ATTACH_LESSON_PLAN'); ?></a>
                             </div>
