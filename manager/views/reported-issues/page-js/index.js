@@ -86,7 +86,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('ReportedIssues', 'setupAction'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             search(document.srchFormPaging);
         });
     };

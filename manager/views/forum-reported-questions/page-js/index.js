@@ -38,7 +38,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('ForumReportedQuestions', 'setupAction'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             search(document.srchFormPaging);
         });
     };

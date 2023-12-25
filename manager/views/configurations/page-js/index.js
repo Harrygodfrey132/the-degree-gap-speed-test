@@ -117,7 +117,7 @@ $(document).ready(function () {
     disableCourses = function () {
         $('#confEnableCoursesJs').prop('checked', false);
         setup(document.frmConfiguration);
-        $.facebox.close();
+        $.yocoachmodal.close();
     };
     contactTeam = function () {
         fcom.ajax(fcom.makeUrl('Configurations', 'contactTeam'), {}, function (res) {
@@ -129,7 +129,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Configurations', 'setupContactRequest'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
 })();

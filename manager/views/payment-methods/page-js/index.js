@@ -25,7 +25,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('PaymentMethods', 'txnfeeSetup'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     settingForm = function (id) {

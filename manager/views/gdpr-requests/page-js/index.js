@@ -21,7 +21,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('GdprRequests', 'updateStatus'), fcom.frmData(frm), function (t) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             searchGdprRequests(document.srchForm);
         });
     };

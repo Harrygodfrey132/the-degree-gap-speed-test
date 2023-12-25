@@ -70,7 +70,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('RatingReviews', 'setup'), fcom.frmData(form), function (res) {
             search(document.srchFormPaging);
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     clearSearch = function () {

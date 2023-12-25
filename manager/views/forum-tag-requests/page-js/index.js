@@ -49,7 +49,7 @@ $(document).ready(function () {
             if ('1' == response.status) {
                 search(document.srchFormPaging);
             }
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     }
 })();
