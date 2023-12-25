@@ -4,9 +4,9 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('onsubmit', 'cancelSetup(this); return(false);');
-if ($lesson['order_discount_value'] > 0) {
+if ($siteUserType == User::LEARNER && ($lesson['order_discount_value'] > 0 || $lesson['ordles_reward_discount'] > 0)) {
     $noteFld = $frm->getField('note_text');
-    $noteFld->htmlAfterField = '<br><spam class="-color-primary color-secondary">' . Label::getLabel('LBL_NOTE_CANCEL_LESSON_DISCOUNT_ORDER_TEXT') . '</spam>';
+    $noteFld->htmlAfterField = '<br><span class="-color-primary color-secondary">' . Label::getLabel('LBL_NOTE_CANCEL_LESSON_DISCOUNT_ORDER_TEXT') . '</span>';
 }
 ?>
 <div class="box -padding-20">

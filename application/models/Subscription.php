@@ -65,7 +65,7 @@ class Subscription extends MyAppModel
             'teacher.user_email as teacher_email', 'teacher.user_timezone as teacher_timezone',
             'teacher.user_lang_id as teacher_lang_id', 'learner.user_first_name as learner_first_name',
             'learner.user_last_name as learner_last_name', 'learner.user_lang_id as learner_lang_id',
-            'order_user_id', 'order_user_id as learner_id'
+            'order_user_id', 'order_user_id as learner_id', 'order_discount_value', 'order_reward_value'
         ]);
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordsub.ordsub_order_id', 'orders');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');

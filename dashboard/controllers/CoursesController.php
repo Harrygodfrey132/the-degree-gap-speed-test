@@ -725,12 +725,13 @@ class CoursesController extends DashboardController
     {
         $ordcrsId = FatApp::getPostedData('ordcrs_id', FatUtility::VAR_INT, 0);
         $order = new OrderCourse($ordcrsId, $this->siteUserId, $this->siteUserType, $this->siteLangId);
-        if (!$order->getCourseToCancel()) {
+        if (!$course = $order->getCourseToCancel()) {
             FatUtility::dieJsonError($order->getError());
         }
         $frm = $this->getCancelForm();
         $frm->fill(['ordcrs_id' => $ordcrsId]);
         $this->sets(['frm' => $frm]);
+        $this->sets(['course' => $course]);
         $this->_template->render(false, false);
     }
 

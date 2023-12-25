@@ -33,7 +33,7 @@ $subOrder = current($subOrders);
                             <div class="detail-info__row"><?php echo Label::getLabel('LBL_TEACHER'); ?>: <?php echo implode(" ", [$subOrder['user_first_name'], $subOrder['user_last_name']]); ?></div>
                             <div class="detail-info__row"><?php echo Label::getLabel('LBL_FROM'); ?>: <?php echo $countries[$subOrder['user_country_id']] ?? Label::getLabel('LBL_NA'); ?></div>
                             <div class="detail-info__row"><?php echo Label::getLabel('LBL_TIMEZONE'); ?>: <?php echo $subOrder['user_timezone']; ?></div>
-                            <?php if ($subOrder['is_offline'] == AppConstant::YES) { ?>
+                            <?php if (($subOrder['is_offline'] ?? 0) == AppConstant::YES) { ?>
                                 <div class="detail-info__row"><?php echo Label::getLabel('LBL_ADDRESS'); ?>: <?php echo $subOrder['teacher_address']; ?></div>
                             <?php } ?>
                         </div>
