@@ -511,3 +511,5 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_COURSES_COMMISSION', 'Courses Commission');
 
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_COURSES_COMMISSION', 'Courses Commission');
+
+UPDATE `tbl_pages_language_data` SET `plang_key` = 'preferences/index/6' WHERE `plang_key` = 'preferences/index/5'; 
