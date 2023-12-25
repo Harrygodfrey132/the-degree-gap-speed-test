@@ -143,7 +143,9 @@ class ReferController extends DashboardController
     private function getMailForm($required = false)
     {
         $frm = new Form('frmRewardMail');
-        $frm->addTextBox('', 'emails')->requirements()->setRequired($required);
+        $fld = $frm->addTextBox('', 'emails');
+        $fld->requirements()->setRequired($required);
+        $fld->requirements()->setLangFile(CONF_INSTALLATION_PATH . 'public/validation/en.php');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Send'));
         return $frm;
     }

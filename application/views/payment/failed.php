@@ -1,5 +1,5 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); 
-$msg = str_replace('{contacturl}','<a href="'.MyUtility::makeUrl('Contact').'" class="color-secondary">'.Label::getLabel('LBL_CLICK_HERE').'</a>', Label::getLabel('MSG_LEARNER_FAILURE_ORDER_{contacturl}'));
+$msg = str_replace('{contacturl}','<a href="'.MyUtility::makeUrl('Contact'). '" class="underline color-primary">'.Label::getLabel('LBL_CLICK_HERE').'</a>', Label::getLabel('MSG_LEARNER_FAILURE_ORDER_{contacturl}'));
 ?>
 <div class="payment-page">
     <div class="cc-payment">

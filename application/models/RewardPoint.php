@@ -337,7 +337,7 @@ class RewardPoint extends MyAppModel
     {
         $points = User::getRewardBalance($this->userId);
         if ($points <= 0) {
-            $this->error = Label::getLabel('LBL_NOTHING_TO_REDEEMED');
+            $this->error = Label::getLabel('LBL_YOU_HAVE_ALREADY_REDEEMED_POINTS');
             return false;
         }
         $minimumPoints =  FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
