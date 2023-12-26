@@ -4310,11 +4310,19 @@ SWITCH 1 - ROUND
 .layout--rtl{
   direction: rtl;
 }
+.layout--ltr{
+  direction: ltr;
+}
 .ion-arrow-move {
   cursor: move;
   width: 30px;
   display: flex;
-  height: 30px;
+  height: 20px;
   justify-content: center;
+  align-items: center;
+}
+.statustab {
+  height: 40px;
+  display: flex;
   align-items: center;
 }

@@ -19877,8 +19877,7 @@ a.link {
   .table td {
     padding: 1rem 1.5625rem;
     vertical-align: top;
-    border-top: solid 1px #eaeaea;
-    color: rgba(0, 0, 0, 0.67); }
+    border-top: solid 1px #eaeaea; }
   .table tr td .checkmark {
     -webkit-filter: grayscale(1);
             filter: grayscale(1); }
@@ -28352,16 +28351,28 @@ SWITCH 1 - ROUND
 .layout--rtl {
   direction: rtl; }
 
+.layout--ltr {
+  direction: ltr; }
+
 .ion-arrow-move {
   cursor: move;
   width: 30px;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  height: 30px;
+  height: 20px;
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
+
+.statustab {
+  height: 40px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center; }
