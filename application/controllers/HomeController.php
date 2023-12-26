@@ -126,8 +126,19 @@ class HomeController extends MyAppController
      */
     public function langAutoComplete()
     {
-        $teachLangs = TeachLanguage::getTeachLanguages($this->siteLangId);
-        FatUtility::dieJsonSuccess(['data' => $teachLangs]);
+        $srch = new SearchBase(TeachLanguage::DB_TBL, 'tlang');
+        $srch->joinTable(TeachLanguage::DB_TBL_LANG, 'LEFT JOIN', 'tlanglang.tlanglang_tlang_id = tlang.tlang_id AND tlanglang.tlanglang_lang_id = ' . $this->siteLangId, 'tlanglang');
+        $srch->addMultiplefields(['tlang_id', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'tlang_slug']);
+        $srch->addCondition('tlang_active', '=', AppConstant::YES);
+        $keyword = FatApp::getPostedData('keyword', FatUtility::VAR_STRING, '');
+        if (!empty($keyword)) {
+            $cnd = $srch->addCondition('tlang_name', 'LIKE', '%' . $keyword . '%');
+            $cnd->attachCondition('tlang_identifier', 'LIKE', '%' . $keyword . '%');
+        }
+        $srch->addDirectCondition('tlang_slug IS NOT NULL');
+        $srch->addOrder('tlang_order', 'ASC');
+        $srch->doNotCalculateRecords();
+        FatUtility::dieJsonSuccess(['data' => FatApp::getDb()->fetchAll($srch->getResultSet())]);
     }
 
     /**
