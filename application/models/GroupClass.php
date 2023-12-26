@@ -386,7 +386,7 @@ class GroupClass extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
-        // mark class thread as deleted
+        /* mark class thread as deleted */
         $threadId = Thread::getIdByGroupId($this->mainTableRecordId);
         if ($threadId) {
             $thread = new Thread($threadId);
@@ -414,6 +414,8 @@ class GroupClass extends MyAppModel
         if (!$this->getPackageToCancel()) {
             return false;
         }
+        $db = FatApp::getDb();
+        $db->startTransaction();
         $this->setFldValue('grpcls_status', static::CANCELLED);
         if (!$this->save()) {
             return false;
@@ -421,6 +423,7 @@ class GroupClass extends MyAppModel
         $record = new TableRecord(static::DB_TBL);
         $record->setFldValue('grpcls_status', static::CANCELLED, true);
         if (!$record->update(['smt' => 'grpcls_parent = ?', 'vals' => [$this->mainTableRecordId]])) {
+            $db->rollbackTransaction();
             $this->error = $record->getError();
             return false;
         }
@@ -432,6 +435,7 @@ class GroupClass extends MyAppModel
                 if ($threadId) {
                     $thread = new Thread($threadId);
                     if (!$thread->markDelete()) {
+                        $db->rollbackTransaction();
                         $this->error = $thread->getError();
                         return false;
                     }
@@ -441,6 +445,7 @@ class GroupClass extends MyAppModel
         
         $googleCalendar = new GoogleCalendarEvent($this->userId, $this->mainTableRecordId, AppConstant::GCLASS);
         $googleCalendar->removeTeacherPackEvents();
+        $db->commitTransaction();
         return true;
     }
 
