@@ -256,6 +256,11 @@ class AdminPrivilege
             if ($returnResult) {
                 return false;
             }
+
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError(Label::getLabel('MSG_UNAUTHORIZED_ACCESS!'));
+            }
+            
             FatUtility::dieWithError(Label::getLabel('MSG_UNAUTHORIZED_ACCESS!'));
         }
         return true;
