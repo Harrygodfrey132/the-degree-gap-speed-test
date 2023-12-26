@@ -30,6 +30,7 @@ class SettlementsController extends AdminBaseController
         $this->set('regendatedtime', $regendatedtime);
         $this->set('frm', $this->getSearchForm());
         $this->set('isCourseRemoved', Course::isEnabled(1));
+        $this->set('canEditReportStatsRegenerate', $this->objPrivilege->canEditReportStatsRegenerate(true));
         $this->_template->render();
     }
 

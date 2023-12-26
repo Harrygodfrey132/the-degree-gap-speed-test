@@ -34,7 +34,7 @@
                     <div class="main-header-toolbar">
                         <div class="header-action">
                             <div class="header-action__item">
-                                <?php if ($controllerName == 'Home' && $actionName == 'index' && $objPrivilege->canViewSalesReport(true)) { ?>
+                                <?php if ($controllerName == 'Home' && $actionName == 'index' && $objPrivilege->canViewSalesReport(true)  && $objPrivilege->canEditReportStatsRegenerate(true)) { ?>
                                     <a class="header-action__trigger" title="<?php echo Label::getLabel('LBL_REGENERATE_STATS') . ' (' . $regendatedtime . ')'; ?>" onclick="regenerateStat();" href="javascript:void(0);">
                                         <span class="icon">
                                             <svg class="svg" width="20" height="20">

@@ -80,6 +80,7 @@ class AdminPrivilege
     const SECTION_DISCUSSION_FORUM = 74;
     const SECTION_ADMIN_EARNINGS = 75;
     const SECTION_PAGE_LANG_DATA = 76;
+    const SECTION_REPORT_STATS_REGENERATE = 77;
     const SECTION_STATES = 77;
     const PRIVILEGE_NONE = 0;
     const PRIVILEGE_READ = 1;
@@ -198,6 +199,7 @@ class AdminPrivilege
             static::SECTION_ADMIN_EARNINGS => Label::getLabel('MSG_ADMIN_EARNINGS', $langId),
             static::SECTION_PAGE_LANG_DATA => Label::getLabel('MSG_PAGE_LANG_DATA', $langId),
             static::SECTION_STATES => Label::getLabel('MSG_STATES', $langId),
+            static::SECTION_REPORT_STATS_REGENERATE => Label::getLabel('MSG_REPORT_STATS_REGENERATE', $langId),
         ];
         if (Course::isEnabled()) {
             $arr[static::SECTION_CATEGORIES] = Label::getLabel('MSG_CATEGORIES', $langId);
@@ -1700,4 +1702,25 @@ class AdminPrivilege
         return $this->checkPermission(static::SECTION_STATES, static::PRIVILEGE_WRITE, $returnResult);
     }
 
+    /**
+     * Can View Report Stats Regenerate 
+     *
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewReportStatsRegenerate(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_REPORT_STATS_REGENERATE, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
+    /**
+     * Can Edit Report Stats Regenerate 
+     *
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canEditReportStatsRegenerate(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_REPORT_STATS_REGENERATE, static::PRIVILEGE_WRITE, $returnResult);
+    }
 }

@@ -12,7 +12,9 @@
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
                 <span class="-color-secondary span-right" id="regendatedtime"><?php echo $regendatedtime; ?></span>
-                <a href="javascript:void(0);" onclick="regenerate();" class="btn  btn-primary"><?php echo Label::getLabel('LBL_REGENERATE'); ?></a>
+                <?php if($canEditReportStatsRegenerate) { ?> 
+                    <a href="javascript:void(0);" onclick="regenerate();" class="btn  btn-primary"><?php echo Label::getLabel('LBL_REGENERATE'); ?></a>
+                 <?php } ?>
                 <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
