@@ -79,7 +79,6 @@ class ClassSearch extends YocoachSearch
             }
             $cond->attachCondition($fullName, 'LIKE', '%' . $keyword . '%', 'OR', true);
             $orderId = FatUtility::int(str_replace("O", '', $keyword));
-            $cond->attachCondition('grpcls.grpcls_id', '=', $orderId);
             $cond->attachCondition('ordcls.ordcls_id', '=', $orderId);
             $cond->attachCondition('ordcls.ordcls_order_id', '=', $orderId);
         }
