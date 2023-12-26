@@ -39687,6 +39687,12 @@ a.ui-button:active,
   .form-settings-bar input.omni-search {
     border: none !important; }
 
+.theme-color-box {
+  border: 1px solid currentColor; }
+
+.field_cover input + input {
+  margin-left: 1rem !important; }
+
 .get-started {
   display: -webkit-box;
   display: -ms-flexbox;

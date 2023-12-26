@@ -21,7 +21,7 @@ if (empty($threads)) {
                 </div>
             </div>
             <div class="msg-list__right">
-                <div class="msg-meta d-flex align-items-center">
+                <div class="msg-meta d-flex align-items-center msg-meta--avtar">
                     <date class="msg-date">
                     <?php
                     $date = $row['msg_created'] ?? $row['thread_updated'];

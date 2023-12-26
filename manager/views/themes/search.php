@@ -41,7 +41,7 @@ foreach ($arr_listing as $sn => $row) {
             case 'theme_secondary_inverse_color':
             case 'theme_footer_color':
             case 'theme_footer_inverse_color':
-                $content = "<a href='javascript:void(0)' class = 'button small green' style='background-color:#" . $row[$key] . "; height: 11px;width: 11px;display: inline-block;'></a> ";
+                $content = "<a href='javascript:void(0)' class = 'button small green theme-color-box' style='background-color:#" . $row[$key] . "; height: 11px;width: 11px;display: inline-block;'></a> ";
                 $td->appendElement('plaintext', [], $content . '#' . $row[$key], true);
                 break;
             case 'action':
