@@ -13,7 +13,7 @@ $("document").ready(function () {
         'minLength': 0,
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('Home', 'langAutoComplete'),
-                { keyword: request }, function (result) {
+                { keyword: request.term }, function (result) {
                     response($.map(result.data, function (item) {
                         return {
                             label: item['tlang_name'],

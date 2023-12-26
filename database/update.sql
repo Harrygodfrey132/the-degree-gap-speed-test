@@ -518,3 +518,5 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_COURSE_DISCOUNTS_REFUND_INFO_TEXT', 'Note: Discount and reward points will not be refunded.'), (2, 'LBL_COURSE_DISCOUNTS_REFUND_INFO_TEXT', 'Note: Discount and reward points will not be refunded.');
 UPDATE `tbl_language_labels` SET `label_caption` = 'Note: Discount and reward points will not be refunded.' WHERE `label_key` = 'LBL_NOTE_CANCEL_LESSON_DISCOUNT_ORDER_TEXT'; 
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_NOTE_CANCEL_CLASS_DISCOUNT_ORDER_TEXT', 'Note: Discount and reward points will not be refunded.'), (2, 'LBL_NOTE_CANCEL_CLASS_DISCOUNT_ORDER_TEXT', 'Note: Discount and reward points will not be refunded.');
+
+UPDATE tbl_navigation_links SET nlink_url = REPLACE(LOWER(nlink_url), '{siteroot}', '{domain}');

@@ -267,6 +267,7 @@ class Thread extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL_USERS);
         $srch->addCondition('thusr_thread_id', '=', $threadId);
+        $srch->addDirectCondition('thusr_deleted IS NULL');
         $srch->addFld('thusr_user_id');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
@@ -493,6 +494,12 @@ class Thread extends MyAppModel
         $record = new TableRecord(static::DB_TBL);
         $record->assignValues(['thread_deleted' => date('Y-m-d H:i:s')]);
         if (!$record->update(['smt' => 'thread_id = ?', 'vals' => [$this->getMainTableRecordId()]])) {
+            $this->error = $record->getError();
+            return false;
+        }
+        $record = new TableRecord(static::DB_TBL_USERS);
+        $record->assignValues(['thusr_deleted' => date('Y-m-d H:i:s')]);
+        if (!$record->update(['smt' => 'thusr_thread_id = ?', 'vals' => [$this->getMainTableRecordId()]])) {
             $this->error = $record->getError();
             return false;
         }
