@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php require_once(CONF_THEME_PATH . 'page-lang-data/helping-text.php'); ?>
-</div>
+
 <!--footer start here-->
 <footer id="footer" class="footer">
     <div class="container">
@@ -22,7 +22,7 @@
                         <?php echo " " . FatApp::getConfig("CONF_YOCOACH_VERSION", FatUtility::VAR_STRING, 'V1.0') ?>
                     </div>
                 </div>
-                <div class="col text-md-right">
+                <div class="col text-md-end">
                     <?php
                     if (false == WHITE_LABELED) {
                         echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_DEVELOPED_BY_TEXT', $siteLangId), $replacements);
@@ -41,7 +41,7 @@
                         <?php echo " " . FatApp::getConfig("CONF_YOCOACH_VERSION", FatUtility::VAR_STRING, 'V1.0') ?>
                     </div>
                 </div>
-                <div class="col text-md-right">
+                <div class="col text-md-end">
                     Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>
                 </div>
             <?php } ?>
@@ -49,7 +49,7 @@
         </div>
     </div>
 </footer>
-</main>
+</div>
 
 <!-- Custom Loader -->
 <div id="app-alert" class="alert-position alert-position--bottom-center fadeInDown animated"></div>

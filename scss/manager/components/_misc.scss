@@ -2463,8 +2463,8 @@ $header-height: 65px;
   display: flex;
   flex-direction: column;
   //padding-#{$start-direction}: $side-bar-size-close;
-
   @media (min-width: 1280px) {
+    min-height: 90vh; 
     padding-#{$start-direction}: $side-bar-size;
   }
 }
