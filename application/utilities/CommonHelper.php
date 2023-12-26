@@ -64,9 +64,9 @@ class CommonHelper
         if (NavigationLinks::NAVLINK_TYPE_CMS == $type) {
             $url = MyUtility::makeUrl('cms', 'view', [$pageId], CONF_WEBROOT_FRONTEND);
         } elseif (NavigationLinks::NAVLINK_TYPE_EXTERNAL_PAGE == $type) {
-            if (strpos(strtolower($nav_url), '{siteroot}') !== false) {
-                $url = str_replace('{SITEROOT}', '', $nav_url);
-                $url = str_replace('{siteroot}', '', $url);
+            if (strpos(strtolower($nav_url), '{domain}') !== false) {
+                $url = str_replace('{DOMAIN}', '', $nav_url);
+                $url = str_replace('{domain}', '', $url);
                 $url = MyUtility::makeUrl($url, CONF_WEBROOT_FRONTEND);
             } else {
                 $url = CommonHelper::processURLString($nav_url);
