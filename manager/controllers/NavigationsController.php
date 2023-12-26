@@ -451,7 +451,7 @@ class NavigationsController extends AdminBaseController
         $frm->addSelectBox(Label::getLabel('LBL_Login_Protected'), 'nlink_login_protected', NavigationLinks::getLinkLoginTypeArr(), '', [], '')->requirements()->setRequired();
         $frm->addSelectBox(Label::getLabel('LBL_Link_to_CMS_Page'), 'nlink_cpage_id', ContentPage::getPagesForSelectBox($this->siteLangId), '', [], Label::getLabel('LBL_SELECT'));
         $fld = $frm->addTextBox(Label::getLabel('LBL_External_Page'), 'nlink_url');
-        $fld->htmlAfterField = '<br/>' . Label::getLabel('LBL_Prefix_with_{SITEROOT}_if_u_want_to_generate_system_site_url') . '<br/>E.g: {SITEROOT}products, {SITEROOT}contact_us' . Label::getLabel('LBL_etc') . '.';
+        $fld->htmlAfterField = '<br/><small>' . Label::getLabel('LBL_TO_LINK_WITH_AN_EXISTING_URL,_USE_PREFIX_{domain}_FOLLOWED_BY_THE_ORIGINAL_URL.') . ' For eg. {domain}/teachers Or {domain}/aboutus</small>';
         $frm->addHiddenField('', 'nlink_nav_id');
         $frm->addHiddenField('', 'nlink_id');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));

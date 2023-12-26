@@ -45,6 +45,7 @@ class ThreadMessage extends MyAppModel
         $userIds = Thread::getUserIds($this->threadId);
         if (!in_array($sender, $userIds)) {
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
         }
         if (!$this->saveThreadMessage($sender, $msg)) {
             return false;
@@ -55,9 +56,11 @@ class ThreadMessage extends MyAppModel
         $thread = new Thread($this->threadId);
         if (!$thread->updateThread()) {
             $this->error = $thread->getError();
+            return false;
         }
         if (!$thread->setUsersReadStatus($sender)) {
             $this->error = $thread->getError();
+            return false;
         }
         if (empty($msg) && !empty($upload)) {
             $msg = Label::getLabel('LBL_ATTACHMENT_RECEIVED');
@@ -122,6 +125,11 @@ class ThreadMessage extends MyAppModel
      */
     public function removeAttachment(int $msgId, int $userId): bool
     {
+        $userIds = Thread::getUserIds($this->threadId);
+        if (!in_array($userId, $userIds)) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
         $srch = new SearchBase(static::DB_TBL, 'msg');
         $srch->addMultipleFields(['msg_created', 'msg_text']);
         $srch->addCondition('msg.msg_user_id', '=', $userId);

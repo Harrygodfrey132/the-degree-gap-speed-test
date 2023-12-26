@@ -92,7 +92,7 @@ class Sitemap
                     'url' => MyUtility::makeFullUrl('Cms', 'view', [$link['nlink_cpage_id']], CONF_WEBROOT_FRONT_URL)
                 ]);
             } elseif ($link['nlink_type'] == NavigationLinks::NAVLINK_TYPE_EXTERNAL_PAGE) {
-                $url = str_replace(['{SITEROOT}', '{siteroot}'], [CONF_WEBROOT_FRONT_URL, CONF_WEBROOT_FRONT_URL], $link['nlink_url']);
+                $url = str_replace(['{DOMAIN}', '{domain}'], [CONF_WEBROOT_FRONT_URL, CONF_WEBROOT_FRONT_URL], $link['nlink_url']);
                 $url = CommonHelper::processURLString($url);
                 array_push($urls, ['url' => CommonHelper::getUrlScheme() . $url, 'value' => $link['nlink_identifier'], 'frequency' => 'monthly']);
             }
