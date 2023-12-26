@@ -419,7 +419,7 @@ class UsersController extends AdminBaseController
      */
     public function addresses($userId = 0)
     {
-        $this->objPrivilege->canEditUsers();
+        $this->objPrivilege->canViewUsers();
         $userId = FatUtility::int($userId);
         if (empty(User::getAttributesById($userId, 'user_id'))) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
