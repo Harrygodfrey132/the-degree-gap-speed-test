@@ -132,6 +132,7 @@ abstract class Export extends MyAppModel
             static::COURSE_ORDERS => Label::getLabel('EXP_COURSE_ORDERS'),
             static::COURSE_REQUESTS => Label::getLabel('EXP_COURSE_REQUESTS'),
             static::COURSE_REFUND_REQUESTS => Label::getLabel('EXP_COURSE_REFUND_REQUESTS'),
+            static::STATES => Label::getLabel('EXP_STATES'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
