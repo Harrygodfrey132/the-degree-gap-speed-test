@@ -213,3 +213,11 @@
         border: none !important;
     }
 }
+.theme-color-box{border: 1px solid currentColor;} 
+.field_cover{
+    input{
+        + input{
+            margin-#{$end-direction}: 1rem !important;
+        }
+    }
+}
