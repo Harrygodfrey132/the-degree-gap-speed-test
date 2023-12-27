@@ -63,7 +63,7 @@ var canView = '';
         }, { process: false });
     };
     getTopCourseCategories = function (interval, intervalText) {
-        $('.topCourseCategories').html('<li>' + fcom.getLoader() + '</li>');
+        $('.topCourseCategories').html('<div>' + fcom.getLoader() + '</div>');
         fcom.ajax(fcom.makeUrl('Home', 'topCourseCategories'), { interval: interval }, function (response) {
             $('.topCourseCategories').html(response);
             $('.crsCatgDurationType-js2').text(intervalText);
