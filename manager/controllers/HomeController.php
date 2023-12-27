@@ -36,6 +36,9 @@ class HomeController extends AdminBaseController
             'regendatedtime' => $regendatedtime,
             'canView' => $this->objPrivilege->canViewAdminDashboard(true),
         ]);
+        if($this->objPrivilege->canViewAdminDashboard(true) == false) {
+            $this->sets(['pageText' => '']);
+        }
         $this->_template->render();
     }
 
