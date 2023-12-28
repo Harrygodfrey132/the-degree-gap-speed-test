@@ -251,11 +251,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-table">
-                        <div class="scrollbar">
-                            <div class="topLessonLanguage"></div>
-                        </div>
-                    </div>
+                    <div class="card-table topLessonLanguage h-100"></div>
                 </div>
                 <div class="card card-height">
                     <div class="card-head">
@@ -283,11 +279,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card-table">
-                        <div class="scrollbar">
-                            <div class="topClassLanguage"></div>
-                        </div>
-                    </div>
+                    <div class="card-table topClassLanguage h-100"></div>
                 </div>
                 <?php if ($isCourseEnabled) { ?>
                     <div class="card card-height">
@@ -317,11 +309,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card-table">
-                            <div class="scrollbar">
-                                <div class="topCourseCategories"></div>
-                            </div>
-                        </div>
+                        <div class="card-table topCourseCategories h-100"></div>
                     </div>
                 <?php } ?>
             </div>

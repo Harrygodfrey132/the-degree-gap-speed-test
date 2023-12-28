@@ -28311,7 +28311,13 @@ SWITCH 1 - ROUND
   .graph-data-table {
     -webkit-box-flex: 1;
         -ms-flex: 1;
-            flex: 1; }
+            flex: 1;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center; }
   .graph-data-1 .ct-series-a .ct-slice-pie {
     fill: #55d8fe; }
   .graph-data-1 .ct-series-b .ct-slice-pie {

@@ -4252,11 +4252,13 @@ SWITCH 1 - ROUND
   @include media-breakpoint-up(xl) {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: center; 
   }
   gap: 3rem;
   &-table {
     flex: 1;
+    display: flex;
+    align-items: center;
   }
   &-1 {
     .ct-series-a .ct-slice-pie {
