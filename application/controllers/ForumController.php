@@ -15,6 +15,12 @@ class ForumController extends MyAppController
             http_response_code(401);
             FatUtility::dieJsonError(Label::getLabel('LBL_SESSION_EXPIRED'));
         }
+        if (in_array($action, ['addComment', 'markComment', 'upVote', 'downVote', 'addReaction', 'reportForm', 'setupReportQuestion']) && empty($this->siteUserId)) {
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+            }
+            FatUtility::exitWithErrorCode(404);
+        }
     }
 
     public function index()
