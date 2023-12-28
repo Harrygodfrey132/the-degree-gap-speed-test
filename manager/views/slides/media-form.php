@@ -7,8 +7,8 @@ $form->developerTags['fld_default_col'] = 12;
 $langIdFld = $form->getField('lang_id');
 $langIdFld->addFieldTagAttribute('class', 'language-js');
 $langIdFld->addFieldTagAttribute('onChange', 'slideMediaForm(' . $slideId . ', this.value);');
-$extensionLabel = Label::getLabel('LBL_ALLOWED_FILE_EXTS_{ext}');
-$dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
+$extensionLabel = Label::getLabel('LBL_ALLOWED_FILE_EXTS_{ext}', $langIdFld->value);
+$dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}', $langIdFld->value);
 ?>
 
 <div class="card-head">
@@ -45,7 +45,7 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}');
                 <div class="form-group">
                     <h6><?php $field->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong><?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?></strong> <?php echo str_replace('{dimensions}', $dimensions[$type], $dimensionsLabel) ?><?php echo str_replace('{ext}', $imageExts, $extensionLabel) ?></span>
+                        <strong><?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $langIdFld->value) ?></strong> <?php echo str_replace('{dimensions}', $dimensions[$type], $dimensionsLabel) ?><?php echo str_replace('{ext}', $imageExts, $extensionLabel) ?></span>
                 </div>
             </div>
             <div class="col-md-6">
