@@ -16,24 +16,30 @@ class ReferController extends DashboardController
      */
     public function __construct(string $action)
     {
-        parent::__construct($action);
+        parent::__construct($action);       
     }
 
     /**
      * Render Refer And Earn Section
      */
     public function index()
-    {
-        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+    {   
+        if(!$this->validateReferRequest()){
             FatUtility::exitWithErrorCode(404);
         }
-        $referCode = RewardPoint::getReferCode($this->siteUserId);
+
         $frm = $this->getSearchForm();
-        $creditBalance = User::getRewardBalance($this->siteUserId);
-        $user = User::getAttributesById($this->siteUserId, ['user_first_name', 'user_last_name']);
+        $creditBalance = User::getRewardBalance($this->siteUserId);               
+      
+        if($this->siteUserType == user::AFFILIATE){
+            $creditBalance = 0;
+        }
+       
+        $referCode = RewardPoint::getReferCode($this->siteUserId);               
+        $user = User::getAttributesById($this->siteUserId, ['user_first_name', 'user_last_name']);               
         $mailFrm = $this->getMailForm();
         $this->set('referCode', $referCode);
-        $this->set('creditBalance', $creditBalance);
+        $this->set('creditBalance', $creditBalance);       
         $this->set('frm', $frm);
         $this->set('mailFrm', $mailFrm);
         $this->set('fullName', $user['user_first_name'] . ' ' . $user['user_last_name']);
@@ -46,7 +52,7 @@ class ReferController extends DashboardController
      */
     public function sendMails()
     {
-        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+        if(!$this->validateReferRequest()){
             MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_NOT_ENABLE'));
         }
         $frm = $this->getMailForm(true);
@@ -82,7 +88,7 @@ class ReferController extends DashboardController
      */
     public function search()
     {
-        if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+        if(!$this->validateReferRequest()){
             MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_NOT_ENABLE'));
         }
         $post = FatApp::getPostedData();
@@ -92,25 +98,55 @@ class ReferController extends DashboardController
         if (!$post = $frm->getFormDataFromArray($post)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        $srch = new RewardPointSearch($this->siteUserId);
-        $srch->applyPrimaryConditions();
-        $srch->applySearchConditions($post);
-        $srch->addSearchListingFields();
-        $srch->addOrder('repnt_datetime', 'DESC');
+        if($this->siteUserType == user::AFFILIATE){
+            $html =  'refer/search-referees.php';
+
+            $srch = new SearchBase(User::DB_TBL, 'user');
+            $srch->joinTable(User::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
+            $srch->addCondition('user_affiliate_user_id', '=', $this->siteUserId);
+            if (isset($post['keyword']) && !empty($post['keyword'])) {
+                $cnd = $srch->addCondition('mysql_func_CONCAT(user_first_name," ", user_last_name)', 'like', '%' . trim($post['keyword']) . '%', 'AND', true);
+                $cnd->attachCondition('user_first_name', 'LIKE', '%' . trim($post['keyword']) . '%');
+                $cnd->attachCondition('user_last_name', 'LIKE', '%' . trim($post['keyword']) . '%', 'OR');
+            }
+            if (!empty($post['date_from'])) {
+                $srch->addCondition('user_created', '>=', MyDate::formatToSystemTimezone($post['date_from'] . ' 00:00:00'));
+            }
+            if (!empty($post['date_to'])) {
+                $srch->addCondition('user_created', '<=', MyDate::formatToSystemTimezone($post['date_to'] . ' 23:59:59'));
+            }
+            $srch->addMultipleFields([
+                'user.user_id', 'user_first_name', 'user_last_name', 'user_deleted',
+                'user_registered_as','user_created'
+            ]);
+            $srch->addOrder('user_created', 'DESC');
+        }
+        else{
+            $html =  'refer/search.php';
+            $srch = new RewardPointSearch($this->siteUserId);
+            $srch->applyPrimaryConditions();
+            $srch->applySearchConditions($post);
+            $srch->addSearchListingFields();
+            $srch->addOrder('repnt_datetime', 'DESC');
+        }
+       
         $srch->setPageNumber($post['pageno']);
         $srch->setPageSize(AppConstant::PAGESIZE);
         $this->sets([
             'frm' => $frm,
-            'records' => $srch->fetchAndFormat(),
+            'records' => ($this->siteUserType == user::AFFILIATE)? FatApp::getDb()->fetchAll($srch->getResultSet()) : $srch->fetchAndFormat(),
             'recordCount' => $srch->recordCount(),
             'post' => $post
         ]);
-        $this->_template->render(false, false);
+        $this->_template->render(false, false, $html);
     }
 
    
     public function redeemPoints()
     {
+        if($this->siteUserType == user::AFFILIATE){
+            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
         $rewardPoints = new RewardPoint($this->siteUserId);
         if (!$rewardPoints->redeemPointsToWallet()) {
             MyUtility::dieJsonError($rewardPoints->getError());
@@ -126,8 +162,15 @@ class ReferController extends DashboardController
     private function getSearchForm()
     {
         $frm = new Form('frmRewardPointSearch');
-        $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'repnt_comment', '', ['placeholder' => Label::getLabel('LBL_KEYWORD')], Label::getLabel('LBL_Keyword'));
-        $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'repnt_type', RewardPoint::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));
+        if($this->siteUserType == user::AFFILIATE){
+            $frm->addTextBox(Label::getLabel('LBL_NAME'), 'keyword');
+            $frm->addDateField(Label::getLabel('LBL_Date_From'), 'date_from', '', ['readonly' => 'readonly', 'class' => 'field--calender']);
+            $frm->addDateField(Label::getLabel('LBL_Date_To'), 'date_to', '', ['readonly' => 'readonly', 'class' => 'field--calender']);          
+        }
+        else{
+            $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'repnt_comment', '', ['placeholder' => Label::getLabel('LBL_KEYWORD')], Label::getLabel('LBL_Keyword'));      
+            $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'repnt_type', RewardPoint::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));           
+        }
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
@@ -146,5 +189,17 @@ class ReferController extends DashboardController
         $frm->addTextBox('', 'emails')->requirements()->setRequired($required);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Send'));
         return $frm;
+    }
+
+    private function validateReferRequest()
+    {
+        switch($this->siteUserType){
+            case user::AFFILIATE:
+                    return FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE' , FatUtility::VAR_INT, 0) ;
+                break;
+            default:
+                    return FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS', FatUtility::VAR_INT, 0);
+                break;
+       }      
     }
 }

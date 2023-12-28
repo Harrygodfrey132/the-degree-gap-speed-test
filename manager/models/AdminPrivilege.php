@@ -81,6 +81,8 @@ class AdminPrivilege
     const SECTION_ADMIN_EARNINGS = 75;
     const SECTION_PAGE_LANG_DATA = 76;
     const SECTION_STATES = 77;
+    const SECTION_AFFILIATE_COMMISSION = 78;
+
     const PRIVILEGE_NONE = 0;
     const PRIVILEGE_READ = 1;
     const PRIVILEGE_WRITE = 2;
@@ -197,7 +199,7 @@ class AdminPrivilege
             static::SECTION_APP_LABELS => Label::getLabel('LBL_APP_LABELS', $langId),
             static::SECTION_ADMIN_EARNINGS => Label::getLabel('MSG_ADMIN_EARNINGS', $langId),
             static::SECTION_PAGE_LANG_DATA => Label::getLabel('MSG_PAGE_LANG_DATA', $langId),
-            static::SECTION_STATES => Label::getLabel('MSG_STATES', $langId),
+            static::SECTION_STATES => Label::getLabel('MSG_STATES', $langId),           
         ];
         if (Course::isEnabled()) {
             $arr[static::SECTION_CATEGORIES] = Label::getLabel('MSG_CATEGORIES', $langId);
@@ -208,6 +210,9 @@ class AdminPrivilege
             $arr[static::SECTION_COURSE_REVIEWS] = Label::getLabel('MSG_COURSE_REVIEWS', $langId);
             $arr[static::SECTION_COURSE_LANGUAGES] = Label::getLabel('MSG_COURSE_LANGUAGES', $langId);
             $arr[static::SECTION_COURSES_ORDERS] = Label::getLabel('MSG_COURSE_ORDERS', $langId);
+        }
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == 1) {
+            $arr[static::SECTION_AFFILIATE_COMMISSION] = Label::getLabel('MSG_AFFILIATE_COMMISSION', $langId);
         }
         return $arr;
     }
@@ -1700,4 +1705,25 @@ class AdminPrivilege
         return $this->checkPermission(static::SECTION_STATES, static::PRIVILEGE_WRITE, $returnResult);
     }
 
+    /**
+     * Can View Affiliate Commission
+     * 
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewAffiliateCommission(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_AFFILIATE_COMMISSION, static::PRIVILEGE_READ, $returnResult);
+    }
+
+     /**
+     * Can Edit Affiliate Commission
+     * 
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canEditAffiliateCommission(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_AFFILIATE_COMMISSION, static::PRIVILEGE_WRITE, $returnResult);
+    }
 }

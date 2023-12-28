@@ -95,7 +95,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
     $blogImg = $frm->getField('blog_img');
     $lessonImg = $frm->getField('lesson_img');
     $applyToTeachImage = $frm->getField('apply_to_teach_banner');
-
+    $affiliateRegisterImage = $frm->getField('affiliate_register_img');
 ?>
     <div class="card-body">
         <?php echo $frm->getFormTag(); ?>
@@ -395,6 +395,48 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                     </div>
                 </div>
             <?php } ?>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <h6><?php echo $affiliateRegisterImage->getCaption(); ?></h6>
+                    <span class="form-text text-muted">
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*900'); ?></span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <div class="dropzone mt-3 dropzoneContainerJs">
+                        <div class="dropzone-uploaded dropzoneUploadedJs">
+                            <?php $img =  MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_AFFILIATE_REGISTRATION_BANNER, 0, Afile::SIZE_SMALL, $lang_id]) . '?' . time(); ?>
+                            <img src=" <?php echo $img; ?>">
+                            <div class="dropzone-uploaded-action">
+                            <?php if($canEdit) { ?>
+                                <ul class="actions">
+                                    <li>
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $affiliateRegisterImage->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <svg class="svg" width="18" height="18">
+                                                <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
+                                                </use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <?php if (!empty($mediaData[Afile::TYPE_AFFILIATE_REGISTRATION_BANNER])) { ?>
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_AFFILIATE_REGISTRATION_BANNER ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <svg class="svg" width="18" height="18">
+                                                    <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
+                                                    </use>
+                                                </svg>
+                                            </a>
+                                        </li>
+                                    <?php } ?>
+                                </ul>
+                            <?php } ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <?php
         echo  $frm->getFieldHTML('lang_id');

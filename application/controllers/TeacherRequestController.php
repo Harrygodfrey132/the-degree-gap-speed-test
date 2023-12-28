@@ -675,9 +675,18 @@ class TeacherRequestController extends MyAppController
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ]);
-        if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+        if (!empty(UserAuth::getReferal())) {
+            $referalUserArr = User::getByReferal(UserAuth::getReferal());
+            if (!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
+                $userData['user_affiliate_user_id'] = $referalUserArr['user_id'];
+            }
+            elseif(!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::NO && !empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {                   
+                $userData['user_referred_by'] = $referalUserArr['user_id'];                   
+            }           
         }
+       /* if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
+            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+        } */
         $user = new User();
         $user->assignValues($userData);
         if (FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO) {
@@ -703,6 +712,11 @@ class TeacherRequestController extends MyAppController
         if (!$record->registerRewards()) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
+        }
+        $record = new User();
+        if (!$record->settleAffiliateSignupCommission($userId)) {
+            $db->rollbackTransaction();
+            FatUtility::dieJsonError(Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET'));
         }
         if (!$db->commitTransaction()) {
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));

@@ -51,6 +51,10 @@ class Notification extends FatModel
     /* Wallet */
     const TYPE_REWARD_POINT_CREDIT = 31;
     const TYPE_REWARD_POINT_DEBIT = 32;
+    /* Affiliate */
+    const TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE = 33;
+    const TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE = 34;
+
     const FCM_URL = 'https://fcm.googleapis.com/fcm/send';
 
     private $userId;
@@ -266,6 +270,15 @@ class Notification extends FatModel
                 $title = Label::getLabel('NOTIFI_TITLE_TYPE_REWARD_POINT_CREDIT', $langId);
                 $desc = Label::getLabel('NOTIFI_DESC_TYPE_REWARD_POINT_CREDIT', $langId);
                 break;
+            case static::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE:
+                $title = Label::getLabel('NOTIFI_TITLE_TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
+                $desc = Label::getLabel('NOTIFI_DESC_TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
+                break; 
+            case static::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE:
+                $title = Label::getLabel('NOTIFI_TITLE_TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
+                $desc = Label::getLabel('NOTIFI_DESC_TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
+                break;      
+                  
         }
         $this->title = str_replace(array_keys($vars), $vars, $title);
         $this->desc = str_replace(array_keys($vars), $vars, $desc);

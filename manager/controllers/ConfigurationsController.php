@@ -755,6 +755,14 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_END_SESSION_DURATION(HOURS)"), "CONF_TEACHER_END_SESSION_DURATION");
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_TEACHER_SESSION_END_DURATION_INFO") . "</small>";
                 break;
+            case Configurations::FORM_AFFILIATE_SETTINGS:
+                $frm->addHtml('', 'Admin', '<h3>' . Label::getLabel('LBL_AFFILIATE_SETTINGS') . '</h3>');
+                $fld = $frm->addCheckBox(Label::getLabel('CONF_ENABLE_AFFILIATE_MODULE'), 'CONF_ENABLE_AFFILIATE_MODULE', 1, [], false, 0);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_ENABLE/DISABLE_AFFILIATE_MODULE') . '</small>';
+                $fld = $frm->addIntegerField(Label::getLabel("CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION"), 'CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION');
+                $fld->requirements()->setRange(0, 1000);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION') . '</small>';
+                break;
         }
         $frm->addHiddenField('', 'form_type', $type);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel("LBL_Save_Changes"));
@@ -793,6 +801,8 @@ class ConfigurationsController extends AdminBaseController
                 if (Course::isEnabled()) {
                     $frm->addButton(Label::getLabel('LBL_CERTIFICATE_LOGO', $langId), 'certificate_logo', 'Upload file', ['class' => 'logoFiles-Js', 'id' => 'certificate_logo', 'data-file_type' => Afile::TYPE_CERTIFICATE_LOGO]);
                 }
+                $frm->addButton(Label::getLabel('LBL_AFFILIATE_REGISTRATION_PAGE_BANNER', $langId), 'affiliate_register_img', 'Upload file', ['class' => 'logoFiles-Js', 'id' => 'lesson_img', 'data-file_type' => Afile::TYPE_AFFILIATE_REGISTRATION_BANNER]);
+              
                 break;
             case Configurations::FORM_MAINTAINANCE_AND_SSL:
                 $fld = $frm->addHtmlEditor(Label::getLabel('LBL_Maintenance_Text', $langId), 'CONF_MAINTENANCE_TEXT_' . $langId);
@@ -900,7 +910,8 @@ class ConfigurationsController extends AdminBaseController
             Afile::TYPE_BLOG_PAGE_IMAGE,
             Afile::TYPE_LESSON_PAGE_IMAGE,
             Afile::TYPE_APPLY_TO_TEACH_BANNER,
-            Afile::TYPE_CERTIFICATE_LOGO
+            Afile::TYPE_CERTIFICATE_LOGO,
+            Afile::TYPE_AFFILIATE_REGISTRATION_BANNER
         ];
     }
 

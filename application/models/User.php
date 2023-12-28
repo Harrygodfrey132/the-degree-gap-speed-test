@@ -40,6 +40,7 @@ class User extends MyAppModel
     const TEACHER = 2;
     const SUPPORT = 3;
     const SYSTEMS = 4;
+    const AFFILIATE = 5;
 
     /* Device Types */
     const DEVICE_IOS = 1;
@@ -86,6 +87,7 @@ class User extends MyAppModel
         $arr = [
             User::LEARNER => Label::getLabel('LBL_Learner'),
             User::TEACHER => Label::getLabel('LBL_Teacher'),
+            User::AFFILIATE => Label::getLabel('LBL_Affiliate'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
@@ -552,7 +554,7 @@ class User extends MyAppModel
         $srch->addMultipleFields([
             'user.user_id as user_id', 'user_first_name', 'user_last_name', 'user_email',
             'user_username', 'user_password', 'user_timezone', 'user_gender', 'user_lang_id',
-            'user_country_id', 'user_is_teacher', 'user_active', 'user_verified', 'user_dashboard'
+            'user_country_id', 'user_is_teacher', 'user_active', 'user_verified', 'user_dashboard','user_is_affiliate'
         ]);
         $srch->addCondition('user_email', '=', $email);
         $srch->addDirectCondition('user_deleted IS NULL');
@@ -759,4 +761,97 @@ class User extends MyAppModel
         return MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $userId, Afile::SIZE_LARGE], CONF_WEBROOT_FRONT_URL) . '?t=' . time();
     }
 
+    /**
+     * Get By Username
+     * 
+     * @param string $username
+     * @param array $fields
+     * @return null|array
+     */
+    public static function getByReferal(string $code, array $fields = null)
+    {
+        $srch = new SearchBase(User::DB_TBL, 'user');
+        $srch->joinTable(User::DB_TBL_SETTING, 'INNER JOIN', 'user.user_id=uset.user_id', 'uset');
+        if (is_null($fields)) {
+            $fields = [
+                'user.user_id as user_id', 'user_first_name', 'user_last_name', 'user_email',
+                'user_username', 'user_password', 'user_timezone', 'user_gender', 'user_lang_id',
+                'user_country_id', 'user_is_teacher', 'user_active', 'user_verified', 'user_dashboard',
+                'user_is_affiliate'
+            ];
+        }
+        $srch->addMultipleFields($fields);
+        $srch->addCondition('user_referral_code', '=', $code);
+        $srch->addDirectCondition('user_deleted IS NULL');
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
+    /**
+     * Settle Affiliate Referal Signup Commission
+     * 
+     * @param int $userId
+     * 
+     * @return bool
+     */
+    public function  settleAffiliateSignupCommission(int $userId)
+    {
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0)  == AppConstant::NO) {
+            return true;
+        }
+        $affCommisssion = FatApp::getConfig('CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', FatUtility::VAR_FLOAT, 0);
+        if ($affCommisssion  < 1) {
+            return true;
+        }
+        
+        $user = User::getDetail($userId);
+        if(empty($user) || $user['user_verified'] == NULL || $user['user_affiliate_user_id'] < 1 || $user['user_is_affiliate'] == AppConstant::YES){
+            return true;
+        }        
+        
+        $affiliate = User::getDetail($user['user_affiliate_user_id']);
+        if(empty($affiliate) || $affiliate['user_verified'] == NULL || $affiliate['user_is_affiliate'] == AppConstant::NO){
+            return true;
+        }
+
+        $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
+        $rewards = FatApp::getConfig('CONF_REFERRER_REGISTER_REWARDS');
+        $txn = new Transaction($user['user_affiliate_user_id'], Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
+        if (!$txn->credit($affCommisssion, $comment)) {
+            return false;
+        }
+        $notifi = new Notification($user['user_affiliate_user_id'], Notification::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE);
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
+        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+        if (!$notifi->sendNotification($vars)) {
+            return false;
+        }
+        return true;
+    }
+    
+    /**
+     * Settle Affiliate Referal Signup Commission
+     * 
+     * @param int $userId
+     * 
+     * @return bool
+     */
+
+    public function getAffiliateReferalCount(int $userId)
+    {
+        if($userId < 1){
+            return 0;
+        }
+        $user = User::getDetail($userId);
+        if(empty($user) || $user['user_verified'] == NULL  || $user['user_is_affiliate'] == AppConstant::NO){
+            return 0;
+        }   
+        $srch = new SearchBase(User::DB_TBL_SETTING, 'user');
+        $srch->doNotCalculateRecords();
+        $srch->addFld('COUNT(*) as total');  
+        $srch->addCondition('user_affiliate_user_id', '=', $userId);
+        return FatApp::getDb()->fetch($srch->getResultSet())['total'];
+
+    }
 }

@@ -579,7 +579,8 @@
                 $objPrivilege->canViewGeneralSettings(true) || $objPrivilege->canViewPaymentMethods(true) ||
                 $objPrivilege->canViewSocialPlatforms(true) || $objPrivilege->canViewDiscountCoupons(true) ||
                 $objPrivilege->canViewCurrencyManagement(true) || $objPrivilege->canViewCommissionSettings(true) ||
-                $objPrivilege->canViewThemeManagement(true) || $objPrivilege->canViewPageLangData(true)
+                $objPrivilege->canViewThemeManagement(true) || $objPrivilege->canViewPageLangData(true) ||
+                ((FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == 1) &&  $objPrivilege->canViewAffiliateCommission(true)) 
             ) {
             ?>
                 <li class="menu-item dropdownJs">
@@ -671,6 +672,12 @@
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs dropdown-toggle-custom" href="<?php echo MyUtility::makeUrl('PageLangData') ?>">
                                         <span class="menu-title"><?php echo Label::getLabel('LBL_Page_Language_Data'); ?></span></a>
+                                </li>
+                            <?php } ?>
+                            <?php if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == 1 &&  $objPrivilege->canViewAffiliateCommission(true)) { ?>
+                                <li class="nav_item navItemJs">
+                                    <a class="nav_link navLinkJs dropdown-toggle-custom" href="<?php echo MyUtility::makeUrl('AffiliateCommission') ?>">
+                                        <span class="menu-title"><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?></span></a>
                                 </li>
                             <?php } ?>
                         </ul>

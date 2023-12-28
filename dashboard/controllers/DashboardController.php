@@ -30,6 +30,22 @@ class DashboardController extends MyAppController
             MyUtility::setUserType(User::LEARNER);
             FatApp::redirectUser(MyUtility::makeUrl('TeacherRequest', 'form', [], CONF_WEBROOT_FRONTEND));
         }
+        if ($this->siteUserType == User::AFFILIATE) {
+            $isAffiliateModEnabled = FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0);
+            if(!$isAffiliateModEnabled)
+            {
+                FatUtility::exitWithErrorCode(404);
+            }
+            $controllers = [
+                'AffiliateController', 'AccountController', 'WalletController', 'NotificationsController', 'DashboardController', 'ReferController'
+            ];
+            if (!in_array($this->_controllerName, $controllers)) {
+                if (FatUtility::isAjaxCall()) {
+                    FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+                }
+                FatUtility::exitWithErrorCode(404);
+            }
+        }
     }
 
     /**

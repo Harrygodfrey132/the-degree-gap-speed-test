@@ -511,3 +511,53 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_COURSES_COMMISSION', 'Courses Commission');
 
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_COURSES_COMMISSION', 'Courses Commission');
+
+
+
+
+--
+---- Affiliate Module
+----
+
+
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
+('CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', '0', 0),
+('CONF_ENABLE_AFFILIATE_MODULE', '0', 0);
+
+
+
+INSERT INTO `tbl_extra_pages` (`epage_id`, `epage_identifier`, `epage_block_type`, `epage_type`, `epage_editable`, `epage_active`, `epage_default_content`, `epage_order`) VALUES
+(19, 'Affiliate Register banner section', 19, 6, 1, 1, '', 4);
+
+
+INSERT INTO `tbl_extra_pages_lang` (`epagelang_epage_id`, `epagelang_lang_id`, `epage_label`, `epage_content`) VALUES
+(19, 1, 'Affiliate registration static banner section', '<div class=\"affiliate-slogan-txt\">\n                                                    <h3>Make Money with Our Affiliate Program!</h3>\n                                                <p>Our affiliate program is easy &amp; free to join! It enables you to earn revenue by referring potential customers to our website. <br>\nWhether you are a large content network, social media butterfly or a seasoned blogger, you can earn our standard 5.00% commission on referred purchases. <br>\nFor more information, please visit our FAQ page and don\'t forget to read our Terms &amp; Conditions!</p>\n                    </div>'),
+(19, 2, 'Affiliate registration static banner section', '<div class=\"affiliate-slogan-txt\">\n                                                    <h3>Make Money with Our Affiliate Program!</h3>\n                                                <p>Our affiliate program is easy &amp; free to join! It enables you to earn revenue by referring potential customers to our website. <br>\nWhether you are a large content network, social media butterfly or a seasoned blogger, you can earn our standard 5.00% commission on referred purchases. <br>\nFor more information, please visit our FAQ page and don\'t forget to read our Terms &amp; Conditions!</p>\n                    </div>');
+
+
+
+ALTER TABLE `tbl_users` ADD `user_is_affiliate` TINYINT(1) NOT NULL DEFAULT '0' AFTER `user_is_teacher`;
+ALTER TABLE `tbl_user_settings` ADD `user_affiliate_user_id` INT NOT NULL AFTER `user_referred_by`;
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'ASR_AFFILIATE_SHARE_TEXT', "Hi {full_name} has invited you to join {website_url}.");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'ASR_AFFILIATE_SHARE_TEXT', "مرحبًا، لقد دعاك {full_name} للانضمام إلى {website_url}.");
+
+
+
+CREATE TABLE `tbl_affiliate_commissions` (
+  `afcomm_id` int(11) NOT NULL  PRIMARY KEY AUTO_INCREMENT,
+  `afcomm_user_id` int(11) DEFAULT NULL,
+  `afcomm_commission` decimal(10,2) NOT NULL,
+  `afcomm_created` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+INSERT INTO `tbl_affiliate_commissions` (`afcomm_id`, `afcomm_user_id`, `afcomm_commission`, `afcomm_created`) VALUES
+(1, NULL, '10.00', '2023-12-27 14:36:17');
+
+
+CREATE TABLE `tbl_affiliate_commission_history` (
+  `afcomhis_id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  `afcomhis_user_id` int(11) DEFAULT NULL,
+  `afcomhis_commission` decimal(10,2) NOT NULL,
+  `afcomhis_created` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

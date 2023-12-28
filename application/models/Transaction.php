@@ -27,6 +27,8 @@ class Transaction extends MyAppModel
     const TYPE_SUPPORT_DEBIT = 13;
     const TYPE_SUPPORT_CREDIT = 14;
     const TYPE_REWARD_POINTS_REDEEMED = 15;
+    const TYPE_REFERRAL_ORDER_COMMISSION = 16;
+    const TYPE_REFERRAL_SIGNUP_COMMISSION = 17;
 
     private $userId;
     private $txnType;
@@ -181,7 +183,8 @@ class Transaction extends MyAppModel
             static::TYPE_LEARNER_REFUND => Label::getLabel('TXN_STUDENT_REFUND'),
             static::TYPE_SUPPORT_CREDIT => Label::getLabel('TXN_SUPPORT_CREDIT'),
             static::TYPE_SUPPORT_DEBIT => Label::getLabel('TXN_SUPPORT_DEBIT'),
-            static::TYPE_REWARD_POINTS_REDEEMED => Label::getLabel('TXN_REWARD_POINTS_REDEEMED')
+            static::TYPE_REWARD_POINTS_REDEEMED => Label::getLabel('TXN_REWARD_POINTS_REDEEMED'),
+            static::TYPE_REFERRAL_SIGNUP_COMMISSION => Label::getLabel('TXN_REFERRAL_SIGNUP_COMMISSION')
         ];
         return AppConstant::returArrValue($arr, $key);
     }

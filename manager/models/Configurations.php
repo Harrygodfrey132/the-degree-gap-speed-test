@@ -26,6 +26,7 @@ class Configurations extends FatModel
     const FORM_DASHBOARD_COURSES = 13;
     const FORM_REFERRAL_SETTINGS = 14;
     const FORM_OFFLINE_SESSIONS_SETTINGS = 15;
+    const FORM_AFFILIATE_SETTINGS = 16;
     const MODERATE = 0;
     const HIGH = 1;
 
@@ -86,6 +87,7 @@ class Configurations extends FatModel
             Configurations::FORM_PWA_SETTINGS => Label::getLabel('MSG_PWA_SETTINGS'),
             Configurations::FORM_REFERRAL_SETTINGS => Label::getLabel('MSG_REFERRAL_SETTINGS'),
             Configurations::FORM_OFFLINE_SESSIONS_SETTINGS => Label::getLabel('MSG_OFFLINE_SESSIONS'),
+            Configurations::FORM_AFFILIATE_SETTINGS => Label::getLabel('MSG_AFFILIATE_SETTINGS'),            
         ];
         if (!Course::isEnabled()) {
             unset($configurationArr[Configurations::FORM_DASHBOARD_COURSES]);

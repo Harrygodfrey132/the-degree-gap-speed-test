@@ -145,6 +145,11 @@ class Verification extends FatModel
             $this->error = $record->getError();
             return false;
         }
+        $record = new User();
+        if (!$record->settleAffiliateSignupCommission($userId)) {
+            $this->error = $record->getError();
+            return false;
+        }
         return true;
     }
 

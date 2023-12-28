@@ -3,14 +3,16 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->setFormTagAttribute('class', 'form form--small');
 $frm->setFormTagAttribute('onsubmit', 'search(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-sm-';
-$rewardPointType = $frm->getField('repnt_type');
-$submitBtn = $frm->getField('btn_submit');
-$submitBtn->developerTags['col'] = 6;
 $btnReset = $frm->getField('btn_reset');
 $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
 $mailFrm->setFormTagAttribute('class', 'form');
 $mailFrm->setFormTagAttribute('onsubmit', 'sendMails(this); return(false);');
 $referralUrl = MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referral=' . $referCode;
+$refMsg = Label::getLabel('ASR_SHARE_TEXT');
+if($siteUserType == User::AFFILIATE && FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') == 0){
+    $refMsg = Label::getLabel('ASR_AFFILIATE_SHARE_TEXT');
+}
+$searchTitle =  ($siteUserType == User::AFFILIATE) ?  Label::getLabel('LBL_YOUR_REFEREES') : Label::getLabel('LBL_TRACK_YOUR_REWARD_POINTS');
 $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL)], Label::getLabel('ASR_SHARE_TEXT'));
 ?>
 <!-- [ PAGE ========= -->
@@ -18,7 +20,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
     <div class="page__head">
         <div class="row align-items-center justify-content-between">
             <div class="col-sm-6">
-                <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1>
+            <?php if ($creditBalance > 0) { ?>  <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1> <?php } ?>
             </div>
             <div class="col-sm-auto">
                 <?php if ($creditBalance > 0) { ?>
@@ -110,7 +112,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                 <div class="page-view__head padding-bottom-5">
                     <div class="row align-items-center justify-content-between">
                         <div class="col-sm-6">
-                            <h3><?php echo Label::getLabel('LBL_TRACK_YOUR_REWARD_POINTS'); ?></h3>
+                            <h3><?php echo $searchTitle; ?></h3>
                         </div>
                         <div class="col-sm-auto">
                             <div class="buttons-group d-flex align-items-center">

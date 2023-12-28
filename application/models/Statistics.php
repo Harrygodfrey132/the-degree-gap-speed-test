@@ -47,7 +47,7 @@ class Statistics extends FatModel
      * @param bool $forGraph
      * @return array
      */
-    public function getEarning(int $duration, bool $forGraph = false): array
+    public function getEarning(int $duration, int $type, bool $forGraph = false): array
     {
         $userTimezone = MyUtility::getSiteTimezone();
         $datetime = MyDate::getStartEndDate($duration, $userTimezone, true);
@@ -55,7 +55,7 @@ class Statistics extends FatModel
         $srch->addCondition('usrtxn_datetime', '>=', $datetime['startDate']);
         $srch->addCondition('usrtxn_datetime', '<=', $datetime['endDate']);
         $srch->addCondition('usrtxn_user_id', '=', $this->userId);
-        $srch->addCondition('usrtxn_type', '=', Transaction::TYPE_TEACHER_PAYMENT);
+        $srch->addCondition('usrtxn_type', '=',$type);
         $srch->addMultipleFields(['IFNULL(sum(usrtxn_amount),0) as earning', 'usrtxn_datetime']);
         /**
          * Currently switch case only from graph data, 

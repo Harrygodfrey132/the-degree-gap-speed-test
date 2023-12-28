@@ -63,11 +63,16 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'type':
                 $str = '<ul class="chips">';
-                $str .= '<li class="chip supplier">' . $userTypeArray[User::LEARNER] . '</li>';
-                if ($row['user_is_teacher']) {
-                    $str .= '<li class="chip advertiser">' . $userTypeArray[User::TEACHER]. '</li>';
-                } elseif ($row['user_registered_as'] == User::TEACHER) {
-                    $str .= '<li><small class="badge badge-danger">' . $signUpForStr . '</small></li>';
+                if($row['user_is_affiliate']){
+                    $str .= '<li class="chip supplier">' . $userTypeArray[User::AFFILIATE] . '</li>';
+                }
+                else{
+                    $str .= '<li class="chip supplier">' . $userTypeArray[User::LEARNER] . '</li>';
+                    if ($row['user_is_teacher']) {
+                        $str .= '<li class="chip advertiser">' . $userTypeArray[User::TEACHER]. '</li>';
+                    } elseif ($row['user_registered_as'] == User::TEACHER) {
+                        $str .= '<li><small class="badge badge-danger">' . $signUpForStr . '</small></li>';
+                    }
                 }
                 $str .= '</ul>';
                 $td->appendElement('plaintext', [], $str, true);

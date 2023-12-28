@@ -156,9 +156,18 @@ class UsersController extends AdminBaseController
             $srch->addCondition('user.user_featured', '=', $post['user_featured']);
         }
         $type = FatApp::getPostedData('type', FatUtility::VAR_STRING, 0);
-        if ($type == User::TEACHER) {
-            $srch->addCondition('user.user_is_teacher', '=', AppConstant::YES);
+        switch($type){
+            CASE User::TEACHER :
+                $srch->addCondition('user.user_is_teacher', '=', AppConstant::YES);
+            break;
+            CASE User::LEARNER :
+                $srch->addCondition('user.user_is_affiliate', '=', AppConstant::NO);
+            break;
+            CASE User::AFFILIATE :
+                $srch->addCondition('user.user_is_affiliate', '=', AppConstant::YES);
+            break;
         }
+       
         $user_regdate_from = FatApp::getPostedData('user_regdate_from', FatUtility::VAR_DATE, '');
         if (!empty($user_regdate_from)) {
             $user_regdate_from = MyDate::formatToSystemTimezone($user_regdate_from);
@@ -175,7 +184,7 @@ class UsersController extends AdminBaseController
         $srch->addMultipleFields([
             'user.user_id', 'user_email', 'user_registered_as', 'user_verified',
             'user_active', 'user_created', 'user_is_teacher', 'user_phone_code', 'user_phone_number',
-            'CONCAT(user_first_name, " ", user_last_name) AS user_full_name', 'user_featured'
+            'CONCAT(user_first_name, " ", user_last_name) AS user_full_name', 'user_featured','user_is_affiliate'
         ]);
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
