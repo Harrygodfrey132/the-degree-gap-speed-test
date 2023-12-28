@@ -50,7 +50,7 @@ foreach ($arr_listing as $sn => $row) {
                     $statusClass = "disabled";
                     $statusAct = '';
                 }
-                $str = '<label id="' . $row['state_id'] . '" class="statustab status_' . $row['state_id'] . ' ' . $active . '" onclick="'.$function.'">
+                $str = '<label id="' . $row['state_id'] . '" class="statustab status_' . $row['state_id'] . ' ' . $active . (($canEdit) ? '" onclick="' . $function  : "" ).'">
                     <span data-off="' . $activeLabel . '" data-on="' . $inactiveLabel . '" class="switch-labels"></span>
                     <span class="switch-handles ' . $statusClass . '"></span>
                   </label>';

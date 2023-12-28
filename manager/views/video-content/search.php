@@ -47,10 +47,14 @@ foreach ($arr_listing as $sn => $row) {
                 if ($row['biblecontent_active']) {
                     $active = 'active';
                 }
+                $statusClass = "";
+                if ($canEdit === false) {
+                    $statusClass = "disabled";
+                }
                 $statucAct = ($canEdit === true) ? 'toggleStatus(this)' : '';
                 $str = '<label id="' . $row['biblecontent_id'] . '" class="statustab ' . $active . '" onclick="' . $statucAct . '">
                       <span data-off="Inactive" data-on="Active" class="switch-labels"></span>
-                      <span class="switch-handles"></span>
+                      <span class="switch-handles '. $statusClass.'"></span>
                     </label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;

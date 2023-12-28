@@ -32,9 +32,13 @@ foreach ($records as $row) {
                 $newStatus = empty($row['metool_status']) ? '1' : '0';
                 $activeClass = empty($row['metool_status']) ? 'inactive' : 'active';
                 $changeStatus = ($canEdit && $row['metool_status'] != AppConstant::ACTIVE) ? 'onclick="changeStatus(' . $row['metool_id'] . ',' . $newStatus . ')"' : '';
+                $statusClass = "";
+                if ($canEdit === false) {
+                    $statusClass = "disabled";
+                }
                 $str = '<label id="' . $row['metool_id'] . '" class="statustab ' . $activeClass . '" ' . $changeStatus . '>
                         <span data-off="' . Label::getLabel('LBL_ACTIVE') . '" data-on="' . Label::getLabel('LBL_INACTIVE') . '" class="switch-labels"></span>
-                        <span class="switch-handles"></span>
+                        <span class="switch-handles '. $statusClass.'"></span>
                         </label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;

@@ -34,9 +34,15 @@ foreach ($arr_listing as $sn => $row) {
                     $active = 'inactive';
                     $statucAct = 'activeStatus(this)';
                 }
+
+                $statusClass = "";
+                if ($canEdit === false) {
+                    $statusClass = "disabled";
+                }
+
                 $str = '<label id="' . $row['etpl_code'] . '" class="statustab ' . $active . ' status_' . $row['etpl_code'] . '" onclick="' . $statucAct . '">
 				  <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels "></span>
-				  <span class="switch-handles"></span>
+				  <span class="switch-handles '. $statusClass.'"></span>
 				</label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;

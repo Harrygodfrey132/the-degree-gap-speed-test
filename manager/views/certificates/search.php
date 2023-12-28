@@ -35,9 +35,13 @@ foreach ($arrListing as $row) {
                 if ($row['certpl_status'] == AppConstant::NO) {
                     $active = 'inactive';
                 }
+                $statusClass = "";
+                if ($canEdit === false) {
+                    $statusClass = "disabled";
+                }
                 $str = '<label class="statustab ' . $active . '" ' . (($canEdit) ? 'onclick="updateStatus(\'' . $row['certpl_code'] . '\', \'' . $row['certpl_status'] . '\')"' : "") . '>
 				  <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels "></span>
-				  <span class="switch-handles"></span>
+				  <span class="switch-handles '. $statusClass.'"></span>
 				</label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;
