@@ -9,17 +9,17 @@ $frmSearch->setFormTagAttribute('style', 'display:none');
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
 
-            <?php if ($canEdit || $parentId > 0) { ?>
-                <div class="action-toolbar">
+            <div class="action-toolbar">
+                <?php if ($canEdit || $parentId > 0) { ?>
                     <?php if ($parentId > 0) { ?>
                         <a href="<?php echo MyUtility::makeUrl('Categories'); ?>" class="btn btn-primary"><?php echo Label::getLabel('LBL_BACK'); ?></a>
                     <?php } ?>
                     <?php if ($canEdit) { ?>
                         <a href="javascript:void(0);" onclick="categoryForm(0, '<?php echo $siteLangId; ?>');" class="btn btn-primary"><?php echo Label::getLabel('LBL_ADD_NEW'); ?></a>
                     <?php } ?>
-                    <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
-                </div>
-            <?php } ?>
+                <?php } ?>
+                <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
+            </div>
         </div>
         <?php echo $frmSearch->getFormHtml(); ?>
         <div class="card">
