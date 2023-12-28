@@ -22,8 +22,8 @@ var canView = '';
         }, { process: false });
     };
     getEventMeasurements = function (interval, intervalText) {
-        $('.analytics-event-measurements').html('');
-        $('.analytic-event-chart').html(fcom.getLoader());
+        $('.analytics-event-measurements').html(fcom.getLoader());
+        $('.analytic-event-chart').html('').hide();
         chartEventData = null;
         if (eventChart) {
             eventChart.off();
@@ -33,8 +33,9 @@ var canView = '';
         $('.eventDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsEvents'), { interval: interval }, function (response) {
             $('.analytics-event-measurements').html(response);
-            $('.analytic-event-chart').html('');
+            $('.analytic-event-chart').html('').hide();
             if (chartEventData) {
+                $('.analytic-event-chart').show();
                 var dataTraficSrc = google.visualization.arrayToDataTable(chartEventData);
                 var optionsTraficSrc = { title: '', width: $('#analytic-event-chart').width(), height: 360, pieHole: 0.4, pieStartAngle: 100, legend: { position: 'bottom', textStyle: { fontSize: 12, alignment: 'center' } } };
                 var trafic = new google.visualization.PieChart(document.getElementById('analytic-event-chart'));
@@ -43,8 +44,8 @@ var canView = '';
         }, { process: false });
     };
     getTrafficAcquitions = function (interval, intervalText) {
-        $('.analytics-traffic--acquitions').html('');
-        $('.analytic-traffic-chart').html(fcom.getLoader());
+        $('.analytics-traffic--acquitions').html(fcom.getLoader());
+        $('.analytic-traffic-chart').html('').hide();
         chartTrafficData = null;
         if (trafficChart) {
             trafficChart.detach();
@@ -53,8 +54,9 @@ var canView = '';
         $('.trafficDurationType-js').text(intervalText);
         fcom.ajax(fcom.makeUrl('Home', 'googleAnalyticsTrafficAcquitions'), { interval: interval }, function (response) {
             $('.analytics-traffic--acquitions').html(response);
-            $('.analytic-traffic-chart').html('');
+            $('.analytic-traffic-chart').html('').hide();
             if (chartTrafficData) {
+                $('.analytic-traffic-chart').show();
                 var dataTraficSrc = google.visualization.arrayToDataTable(chartTrafficData);
                 var optionsTraficSrc = { title: '', width: $('#analytic-traffic-chart').width(), height: 360, pieHole: 0.4, pieStartAngle: 100, legend: { position: 'bottom', textStyle: { fontSize: 12, alignment: 'center' } } };
                 var trafic = new google.visualization.PieChart(document.getElementById('analytic-traffic-chart'));
