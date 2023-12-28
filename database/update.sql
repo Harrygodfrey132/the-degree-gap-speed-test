@@ -513,8 +513,7 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_COURSES_COMMISSION', 'Courses Commission');
 
 UPDATE `tbl_pages_language_data` SET `plang_key` = 'preferences/index/6' WHERE `plang_key` = 'preferences/index/5'; 
-INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES
-(null, 'faq-categories', 1, 'FAQ Categories', '', '', '', '', '');
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (null, 'faq-categories', 1, 'FAQ Categories', '', '', '', '', '');
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_COURSE_DISCOUNTS_REFUND_INFO_TEXT', 'Note: Discount and reward points will not be refunded.'), (2, 'LBL_COURSE_DISCOUNTS_REFUND_INFO_TEXT', 'Note: Discount and reward points will not be refunded.');
 UPDATE `tbl_language_labels` SET `label_caption` = 'Note: Discount and reward points will not be refunded.' WHERE `label_key` = 'LBL_NOTE_CANCEL_LESSON_DISCOUNT_ORDER_TEXT'; 
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_NOTE_CANCEL_CLASS_DISCOUNT_ORDER_TEXT', 'Note: Discount and reward points will not be refunded.'), (2, 'LBL_NOTE_CANCEL_CLASS_DISCOUNT_ORDER_TEXT', 'Note: Discount and reward points will not be refunded.');
@@ -527,3 +526,4 @@ DELETE FROM `tbl_pages_language_data` WHERE `plang_key` = 'update-sitemap';
 UPDATE `tbl_pages_language_data` SET `plang_key` = 'bible-content' WHERE `plang_key` = 'video-content'; 
 UPDATE `tbl_seo_urls` SET `seourl_original` = 'videos' WHERE `seourl_original` = 'bible'; 
 UPDATE tbl_navigation_links SET nlink_url = REPLACE(LOWER(nlink_url), 'bible', 'videos');
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (null, 'states', 1, 'States', '', '', '', '', ''), (null, 'navigations/pages/1', 1, 'Navigations', '', '', '', '', ''), (null, 'navigations/pages/2', 1, 'Navigations', '', '', '', '', ''), (null, 'navigations/pages/4', 1, 'Navigations', '', '', '', '', '');
