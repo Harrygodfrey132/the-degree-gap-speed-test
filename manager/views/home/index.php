@@ -224,7 +224,7 @@
                     </div>
                 </div>
             </div>
-            <div class="d-grid mt-4 pt-1 pt-lg-0 mt-lg-0" data-view="3">
+            <div class="d-grid mt-4 pt-1 pt-lg-0 mt-lg-0" data-view="<?php echo ($isCourseEnabled) ? '3' : '2' ?>">
                 <div class="card card-height">
                     <div class="card-head">
                         <div class="card-head-label">
