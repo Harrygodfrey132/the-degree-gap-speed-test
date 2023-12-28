@@ -25,7 +25,9 @@ foreach ($arrListing as $row) {
             case 'action':
                 $action = new Action($row['course_id']);
                 $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['course_id'] . ')');
-                $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['course_teacher_id'] . '", "' . $row['course_id'] . '","preview")', 'preview', 'javascript:void(0)');
+                if ($canEdit === true) {
+                    $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['course_teacher_id'] . '", "' . $row['course_id'] . '","preview")', 'preview', 'javascript:void(0)');
+                }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'teacher_name':
@@ -39,9 +41,13 @@ foreach ($arrListing as $row) {
                 if ($row['course_active'] == AppConstant::NO) {
                     $active = 'inactive';
                 }
+                $statusClass = "";
+                if ($canEdit === false) {
+                    $statusClass = "disabled";
+                }
                 $str = '<label class="statustab ' . $active . '" ' . (($canEdit) ? 'onclick="updateStatus(\'' . $row['course_id'] . '\', \'' . $row['course_active'] . '\')"' : "") . '>
 				  <span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels "></span>
-				  <span class="switch-handles"></span>
+				  <span class="switch-handles '. $statusClass.'"></span>
 				</label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;
