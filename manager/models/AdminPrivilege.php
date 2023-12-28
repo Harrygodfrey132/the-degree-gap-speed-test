@@ -35,7 +35,7 @@ class AdminPrivilege
     const SECTION_COUNTRIES = 24;
     const SECTION_SOCIALPLATFORM = 25;
     const SECTION_PRICE_SLAB = 26;
-    const SECTION_BIBLE_CONTENT = 27;
+    const SECTION_VIDEO_CONTENT = 27;
     const SECTION_SLIDES = 28;
     const SECTION_TESTIMONIAL = 30;
     const SECTION_LANGUAGE_LABELS = 31;
@@ -165,7 +165,7 @@ class AdminPrivilege
             static::SECTION_CONTENT_BLOCKS => Label::getLabel('MSG_CONTENT_BLOCKS', $langId),
             static::SECTION_NAVIGATION_MANAGEMENT => Label::getLabel('MSG_NAVIGATION_MANAGEMENT', $langId),
             static::SECTION_COUNTRIES => Label::getLabel('MSG_COUNTRIES', $langId),
-            static::SECTION_BIBLE_CONTENT => Label::getLabel('MSG_BIBLE_CONTENT', $langId),
+            static::SECTION_VIDEO_CONTENT => Label::getLabel('MSG_VIDEO_CONTENT', $langId),
             static::SECTION_TESTIMONIAL => Label::getLabel('MSG_TESTIMONIAL', $langId),
             static::SECTION_LANGUAGE_LABELS => Label::getLabel('MSG_LANGUAGE_LABELS', $langId),
             static::SECTION_FAQ_CATEGORY => Label::getLabel('MSG_MANAGE_FAQ_CATEGORIES', $langId),
@@ -786,25 +786,25 @@ class AdminPrivilege
     }
 
     /**
-     * Can View Bible Content
+     * Can View Video Content
      *
      * @param bool $returnResult
      * @return type
      */
-    public function canViewBibleContent(bool $returnResult = false)
+    public function canViewVideoContent(bool $returnResult = false)
     {
-        return $this->checkPermission(static::SECTION_BIBLE_CONTENT, static::PRIVILEGE_READ, $returnResult);
+        return $this->checkPermission(static::SECTION_VIDEO_CONTENT, static::PRIVILEGE_READ, $returnResult);
     }
 
     /**
-     * Can Edit Bible Content
+     * Can Edit Video Content
      *
      * @param bool $returnResult
      * @return type
      */
-    public function canEditBibleContent(bool $returnResult = false)
+    public function canEditVideoContent(bool $returnResult = false)
     {
-        return $this->checkPermission(static::SECTION_BIBLE_CONTENT, static::PRIVILEGE_WRITE, $returnResult);
+        return $this->checkPermission(static::SECTION_VIDEO_CONTENT, static::PRIVILEGE_WRITE, $returnResult);
     }
 
     /**

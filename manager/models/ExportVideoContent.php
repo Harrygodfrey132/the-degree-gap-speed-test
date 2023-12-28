@@ -1,11 +1,11 @@
 <?php
 
-class ExportBibleContent extends Export
+class ExportVideoContent extends Export
 {
 
     public function __construct(int $langId, int $exportId = 0)
     {
-        $this->type = static::BIBLE_CONTENT;
+        $this->type = static::VIDEO_CONTENT;
         parent::__construct($langId, $exportId);
     }
 

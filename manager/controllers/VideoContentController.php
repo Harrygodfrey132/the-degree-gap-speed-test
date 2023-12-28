@@ -1,32 +1,32 @@
 <?php
 
 /**
- * Bible Controller is used for Bible Content handling
+ * Video Controller is used for Video Content handling
  *  
  * @package YoCoach
  * @author Fatbit Team
  */
-class BibleContentController extends AdminBaseController
+class VideoContentController extends AdminBaseController
 {
 
     /**
-     * Initialize Bible Content
+     * Initialize Video Content
      * 
      * @param string $action
      */
     public function __construct(string $action)
     {
         parent::__construct($action);
-        $this->objPrivilege->canViewBibleContent();
+        $this->objPrivilege->canViewVideoContent();
     }
 
     /**
-     * Render Bible Content Search Form
+     * Render Video Content Search Form
      */
     public function index()
     {
         $this->set('srchFrm', $this->getSearchForm());
-        $this->set("canEdit", $this->objPrivilege->canEditBibleContent(true));
+        $this->set("canEdit", $this->objPrivilege->canEditVideoContent(true));
         $this->_template->render();
     }
 
@@ -35,7 +35,7 @@ class BibleContentController extends AdminBaseController
      */
     public function setup()
     {
-        $this->objPrivilege->canEditBibleContent();
+        $this->objPrivilege->canEditVideoContent();
         $frm = $this->getForm();
         $postedData = FatApp::getPostedData();
         $postedData['image'] = 1;
@@ -43,7 +43,7 @@ class BibleContentController extends AdminBaseController
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $bibleContentId = FatUtility::int($post['biblecontent_id']);
-        $bibleContent = new BibleContent($bibleContentId);
+        $bibleContent = new VideoContent($bibleContentId);
         $bibleContent->assignValues($post);
         if (!$bibleContent->save()) {
             FatUtility::dieJsonError($bibleContent->getError());
@@ -62,8 +62,8 @@ class BibleContentController extends AdminBaseController
         $searchForm = $this->getSearchForm();
         $data = FatApp::getPostedData();
         $post = $searchForm->getFormDataFromArray($data);
-        $srch = new SearchBased(BibleContent::DB_TBL);
-        $srch->joinTable(BibleContent::DB_TBL_LANG, 'LEFT JOIN', 'biblecontent_id = '
+        $srch = new SearchBased(VideoContent::DB_TBL);
+        $srch->joinTable(VideoContent::DB_TBL_LANG, 'LEFT JOIN', 'biblecontent_id = '
         . ' biblecontentlang_biblecontent_id AND biblecontentlang_lang_id=' . $this->siteLangId);
         if (!empty($post['keyword'])) {
             $srch->addCondition('biblecontent_title', 'like', '%' . $post['keyword'] . '%');
@@ -86,12 +86,12 @@ class BibleContentController extends AdminBaseController
         $this->set("arr_listing", $records);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
-        $this->set("canEdit", $this->objPrivilege->canEditBibleContent(true));
+        $this->set("canEdit", $this->objPrivilege->canEditVideoContent(true));
         $this->_template->render(false, false);
     }
 
     /**
-     * Render Bible Content Form
+     * Render Video Content Form
      * 
      * @param type $contentId
      */
@@ -100,7 +100,7 @@ class BibleContentController extends AdminBaseController
         $contentId = FatUtility::int($contentId);
         $frm = $this->getForm($contentId);
         if ($contentId > 0) {
-            $data = BibleContent::getBibleContentById($contentId);
+            $data = VideoContent::getBibleContentById($contentId);
             if (empty($data)) {
                 FatUtility::dieJsonError("Invalid Request");
             }
@@ -118,7 +118,7 @@ class BibleContentController extends AdminBaseController
     }
 
     /**
-     * Render Bible Content Lang Form
+     * Render Video Content Lang Form
      * 
      * @param int $biblecontent_id
      * @param int $langId
@@ -134,7 +134,7 @@ class BibleContentController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $bibleLangFrm = $this->getLangForm($biblecontent_id, $langId);
-        $langData = BibleContent::getAttributesByLangId($langId, $biblecontent_id);
+        $langData = VideoContent::getAttributesByLangId($langId, $biblecontent_id);
         if ($langData) {
             $bibleLangFrm->fill($langData);
         }
@@ -151,7 +151,7 @@ class BibleContentController extends AdminBaseController
      */
     public function langSetup()
     {
-        $this->objPrivilege->canEditBibleContent();
+        $this->objPrivilege->canEditVideoContent();
         $post = FatApp::getPostedData();
         $biblecontent_id = $post['biblecontent_id'];
         $langId = $post['lang_id'];
@@ -165,20 +165,20 @@ class BibleContentController extends AdminBaseController
             'biblecontentlang_biblecontent_id' => $biblecontent_id,
             'biblecontentlang_biblecontent_title' => $post['biblecontentlang_biblecontent_title']
         ];
-        $bible = new BibleContent($biblecontent_id);
-        if (!$bible->updateLangData($langId, $data)) {
-            FatUtility::dieJsonError($bible->getError());
+        $video = new VideoContent($biblecontent_id);
+        if (!$video->updateLangData($langId, $data)) {
+            FatUtility::dieJsonError($video->getError());
         }
         $newTabLangId = 0;
         $languages = Language::getAllNames();
         foreach ($languages as $langId => $langName) {
-            if (!$row = BibleContent::getAttributesByLangId($langId, $biblecontent_id)) {
+            if (!$row = VideoContent::getAttributesByLangId($langId, $biblecontent_id)) {
                 $newTabLangId = $langId;
                 break;
             }
         }
         $translator = new Translator();
-        if (!$translator->validateAndTranslate(BibleContent::DB_TBL_LANG, $biblecontent_id, $post)) {
+        if (!$translator->validateAndTranslate(VideoContent::DB_TBL_LANG, $biblecontent_id, $post)) {
             FatUtility::dieJsonError($translator->getError());
         }
         FatUtility::dieJsonSuccess([
@@ -193,13 +193,13 @@ class BibleContentController extends AdminBaseController
      */
     public function changeStatus()
     {
-        $this->objPrivilege->canEditBibleContent();
+        $this->objPrivilege->canEditVideoContent();
         $biblecontent_active = FatApp::getPostedData('biblecontent_active', FatUtility::VAR_INT, -1);
         if (!in_array($biblecontent_active, [0, 1])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $biblecontent_id = FatApp::getPostedData('biblecontent_id', FatUtility::VAR_INT, 0);
-        $bibleContent = new BibleContent($biblecontent_id);
+        $bibleContent = new VideoContent($biblecontent_id);
         if (!$bibleContent->loadFromDb()) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
@@ -214,17 +214,17 @@ class BibleContentController extends AdminBaseController
      */
     public function deleteRecord()
     {
-        $this->objPrivilege->canEditBibleContent();
+        $this->objPrivilege->canEditVideoContent();
         $biblecontent_id = FatApp::getPostedData('id', FatUtility::VAR_INT, 0);
         if ($biblecontent_id < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $db = FatApp::getDb();
-        $db->deleteRecords(BibleContent::DB_TBL, ['smt' => 'biblecontent_id = ?', 'vals' => [$biblecontent_id]]);
+        $db->deleteRecords(VideoContent::DB_TBL, ['smt' => 'biblecontent_id = ?', 'vals' => [$biblecontent_id]]);
         if ($db->getError()) {
             FatUtility::dieJsonError($db->getError());
         }
-        $db->deleteRecords(BibleContent::DB_TBL_LANG, ['smt' => 'biblecontentlang_biblecontent_id = ?', 'vals' => [$biblecontent_id]]);
+        $db->deleteRecords(VideoContent::DB_TBL_LANG, ['smt' => 'biblecontentlang_biblecontent_id = ?', 'vals' => [$biblecontent_id]]);
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_RECORD_DELETED_SUCCESSFULLY'));
     }
 
@@ -233,10 +233,10 @@ class BibleContentController extends AdminBaseController
      */
     public function updateOrder()
     {
-        $this->objPrivilege->canEditBibleContent();
+        $this->objPrivilege->canEditVideoContent();
         $post = FatApp::getPostedData();
         if (!empty($post)) {
-            $BibleContent = new BibleContent();
+            $BibleContent = new VideoContent();
             if (!$BibleContent->updateOrder($post['bibleList'])) {
                 FatUtility::dieJsonError($BibleContent->getError());
             }
@@ -257,7 +257,7 @@ class BibleContentController extends AdminBaseController
         $frm->addHiddenField('', 'biblecontent_id', $biblecontent_id);
         $frm->addHiddenField('', 'lang_id', $langId);
         $frm->addRequiredField(Label::getLabel('LBL_Bible_Title', $langId), 'biblecontentlang_biblecontent_title');
-        Translator::addTranslatorActions($frm, $langId, $biblecontent_id, BibleContent::DB_TBL_LANG);
+        Translator::addTranslatorActions($frm, $langId, $biblecontent_id, VideoContent::DB_TBL_LANG);
         return $frm;
     }
 

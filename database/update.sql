@@ -520,3 +520,10 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Note: Discount and reward po
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_NOTE_CANCEL_CLASS_DISCOUNT_ORDER_TEXT', 'Note: Discount and reward points will not be refunded.'), (2, 'LBL_NOTE_CANCEL_CLASS_DISCOUNT_ORDER_TEXT', 'Note: Discount and reward points will not be refunded.');
 
 UPDATE tbl_navigation_links SET nlink_url = REPLACE(LOWER(nlink_url), '{siteroot}', '{domain}');
+
+DELETE FROM `tbl_pages_language_data` WHERE `plang_key` = 'xml-sitemap';
+DELETE FROM `tbl_pages_language_data` WHERE `plang_key` = 'html-sitemap';
+DELETE FROM `tbl_pages_language_data` WHERE `plang_key` = 'update-sitemap';
+UPDATE `tbl_pages_language_data` SET `plang_key` = 'bible-content' WHERE `plang_key` = 'video-content'; 
+UPDATE `tbl_seo_urls` SET `seourl_original` = 'videos' WHERE `seourl_original` = 'bible'; 
+UPDATE tbl_navigation_links SET nlink_url = REPLACE(LOWER(nlink_url), 'bible', 'videos');

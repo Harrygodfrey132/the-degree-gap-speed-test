@@ -13,13 +13,13 @@ $(document).ready(function () {
     };
     searchPages = function (form) {
         var dv = '#pageListing';
-        fcom.ajax(fcom.makeUrl('BibleContent', 'search'), fcom.frmData(form), function (res) {
+        fcom.ajax(fcom.makeUrl('VideoContent', 'search'), fcom.frmData(form), function (res) {
             $(dv).html(res);
         });
     };
     addForm = function (id) {
         fcom.resetEditorInstance();
-        fcom.ajax(fcom.makeUrl('BibleContent', 'form', [id]), '', function (t) {
+        fcom.ajax(fcom.makeUrl('VideoContent', 'form', [id]), '', function (t) {
             $.yocoachmodal(t);
             var frm = $('.modal form')[0];
             var validator = $(frm).validation({errordisplay: 3});
@@ -36,7 +36,7 @@ $(document).ready(function () {
             return;
         }
         var data = fcom.frmData(frm);
-        fcom.updateWithAjax(fcom.makeUrl('BibleContent', 'setup'), data, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('VideoContent', 'setup'), data, function (res) {
             fcom.success(res.msg);
             reloadList();
             let element = $('.tabs-nav a.active').parent().next('li');
@@ -51,7 +51,7 @@ $(document).ready(function () {
     };
     addLangForm = function (pageId, langId) {
         fcom.resetEditorInstance();
-        fcom.ajax(fcom.makeUrl('BibleContent', 'langForm', [pageId, langId]), '', function (t) {
+        fcom.ajax(fcom.makeUrl('VideoContent', 'langForm', [pageId, langId]), '', function (t) {
             $.yocoachmodal(t);
             var frm = $('.modal form')[0];
             var validator = $(frm).validation({errordisplay: 3});
@@ -62,7 +62,7 @@ $(document).ready(function () {
                     return;
                 }
                 var data = fcom.frmData(frm);
-                fcom.updateWithAjax(fcom.makeUrl('BibleContent', 'langSetup'), data, function (res) {
+                fcom.updateWithAjax(fcom.makeUrl('VideoContent', 'langSetup'), data, function (res) {
                     reloadList();
                     let element = $('.tabs-nav a.active').parent().next('li');
                     if (element.length > 0) {
@@ -79,7 +79,7 @@ $(document).ready(function () {
         if (!$(frm).validate()) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('BibleContent', 'langSetup'), fcom.frmData(frm), function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('VideoContent', 'langSetup'), fcom.frmData(frm), function (res) {
             reloadList();
             if (res.langId > 0) {
                 addLangForm(res.biblecontent_id, res.langId);
@@ -91,7 +91,7 @@ $(document).ready(function () {
         if (!confirm("Do you really want to delete this record?")) {
             return;
         }
-        fcom.ajax(fcom.makeUrl('BibleContent', 'deleteRecord'), {id: id}, function (res) {
+        fcom.ajax(fcom.makeUrl('VideoContent', 'deleteRecord'), {id: id}, function (res) {
             reloadList();
         });
     };
@@ -115,7 +115,7 @@ $(document).ready(function () {
             statusStr = 'biblecontent_active=1';
         }
         var data = 'biblecontent_id=' + biblecontentId + '&' + statusStr;
-        fcom.ajax(fcom.makeUrl('BibleContent', 'changeStatus'), data, function (res) {
+        fcom.ajax(fcom.makeUrl('VideoContent', 'changeStatus'), data, function (res) {
             $(obj).toggleClass("active");
             setTimeout(function () {
                 reloadList();

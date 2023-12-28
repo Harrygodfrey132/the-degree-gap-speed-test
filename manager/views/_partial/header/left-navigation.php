@@ -442,7 +442,7 @@
             if (
                 $objPrivilege->canViewSlides(true) || $objPrivilege->canViewContentPages(true) ||
                 $objPrivilege->canViewContentBlocks(true) || $objPrivilege->canViewNavigationManagement(true) ||
-                $objPrivilege->canViewCountries(true) || $objPrivilege->canViewBibleContent(true) ||
+                $objPrivilege->canViewCountries(true) || $objPrivilege->canViewVideoContent(true) ||
                 $objPrivilege->canViewTestimonial(true) || $objPrivilege->canViewLanguageLabel(true) ||
                 $objPrivilege->canViewFaqCategory(true) || $objPrivilege->canViewFaq(true) || $objPrivilege->canViewEmailTemplates(true) ||  $objPrivilege->canViewStates(true)
             ) {
@@ -514,11 +514,11 @@
                                     </a>
                                 </li>
                             <?php }
-                            if ($objPrivilege->canViewBibleContent(true)) { ?>
+                            if ($objPrivilege->canViewVideoContent(true)) { ?>
                                 <li class="nav_item navItemJs">
-                                    <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('BibleContent'); ?>">
+                                    <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('VideoContent'); ?>">
                                         <span class="nav_text navTextJs">
-                                            <?php echo Label::getLabel('LBL_BIBLE_CONTENT'); ?>
+                                            <?php echo Label::getLabel('LBL_VIDEO_CONTENT'); ?>
                                         </span>
                                     </a>
                                 </li>

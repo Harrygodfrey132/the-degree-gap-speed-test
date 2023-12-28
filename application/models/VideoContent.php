@@ -1,12 +1,12 @@
 <?php
 
 /**
- * This class is used to handle Bible Content
+ * This class is used to handle Video Content
  * 
  * @package YoCoach
  * @author Fatbit Team
  */
-class BibleContent extends MyAppModel
+class VideoContent extends MyAppModel
 {
 
     const DB_TBL = "tbl_bible_content";
@@ -15,7 +15,7 @@ class BibleContent extends MyAppModel
     const DB_TBL_LANG_PREFIX = "biblecontentlang_";
 
     /**
-     * Initialize Bible Content
+     * Initialize Video Content
      * 
      * @param int $id
      */
@@ -41,7 +41,7 @@ class BibleContent extends MyAppModel
     }
 
     /**
-     * Get Bible Content By Id
+     * Get Video Content By Id
      * 
      * @param int $id
      * @return null|array

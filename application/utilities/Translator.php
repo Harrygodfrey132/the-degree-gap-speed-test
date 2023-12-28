@@ -599,7 +599,7 @@ class Translator extends FatModel
                 }
                 $this->textList = ['country_name' => $post['country_name']];
                 break;
-            case BibleContent::DB_TBL_LANG:
+            case VideoContent::DB_TBL_LANG:
                 if (empty($post['biblecontentlang_biblecontent_title'] ?? '')) {
                     $this->error = Label::getLabel('LBL_EMPTY_DATA');
                     return false;
@@ -756,7 +756,7 @@ class Translator extends FatModel
                 return ['nlinklang_lang_id' => $langId, 'nlinklang_nlink_id' => $recordId];
             case Country::DB_TBL_LANG:
                 return ['countrylang_lang_id' => $langId, 'countrylang_country_id' => $recordId];
-            case BibleContent::DB_TBL_LANG:
+            case VideoContent::DB_TBL_LANG:
                 return ['biblecontentlang_lang_id' => $langId, 'biblecontentlang_biblecontent_id' => $recordId];
             case Testimonial::DB_TBL_LANG:
                 return ['testimoniallang_lang_id' => $langId, 'testimoniallang_testimonial_id' => $recordId];

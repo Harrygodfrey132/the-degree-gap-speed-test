@@ -79,7 +79,7 @@ echo $tbl->getHtml();
         $('#bibleList').tableDnD({
             onDrop: function(table, row) {
                 var order = $.tableDnD.serialize('id');
-                fcom.ajax(fcom.makeUrl('BibleContent', 'updateOrder'), order, function(res) {
+                fcom.ajax(fcom.makeUrl('VideoContent', 'updateOrder'), order, function(res) {
                     searchPages(document.frmPagesSearch);
                 });
             },

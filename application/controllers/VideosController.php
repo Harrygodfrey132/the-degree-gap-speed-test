@@ -1,16 +1,16 @@
 <?php
 
 /**
- * Bible Controller
+ * Video Controller
  *  
  * @package YoCoach
  * @author Fatbit Team
  */
-class BibleController extends MyAppController
+class VideosController extends MyAppController
 {
 
     /**
-     * Initialize Bible
+     * Initialize Video
      * 
      * @param string $action
      */
@@ -34,13 +34,13 @@ class BibleController extends MyAppController
         $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
         $json['status'] = true;
         $json['msg'] = '';
-        $bibleObj = new BibleContent();
-        $srch = $bibleObj->getList($this->siteLangId);
+        $videoObj = new VideoContent();
+        $srch = $videoObj->getList($this->siteLangId);
         $srch->addOrder('biblecontent_order', 'ASC');
         $pageSize = AppConstant::PAGESIZE;
         $srch->setPageSize($pageSize);
         $srch->setPageNumber($page);
-        $bibleList = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $videoList = FatApp::getDb()->fetchAll($srch->getResultSet());
         $totalRecords = $srch->recordCount();
         $pagingArr = [
             'page' => $page,
@@ -48,11 +48,11 @@ class BibleController extends MyAppController
             'recordCount' => $totalRecords,
             'pageCount' => $srch->pages(),
         ];
-        $this->set('bibles', $bibleList);
+        $this->set('bibles', $videoList);
         $post['page'] = $page;
         $this->set('postedData', $post);
         $this->set('pagingArr', $pagingArr);
-        $json['html'] = $this->_template->render(false, false, 'bible/search.php', true, false);
+        $json['html'] = $this->_template->render(false, false, 'videos/search.php', true, false);
         $startRecord = ($page - 1) * $pageSize + 1;
         $endRecord = $page * $pageSize;
         if ($totalRecords < $endRecord) {

@@ -5,7 +5,7 @@ $("document").ready(function () {
 });
 (function () {
     searchBible = function (frm) {
-        fcom.updateWithAjax(fcom.makeUrl('Bible', 'search'), fcom.frmData(frm), function (ans) {
+        fcom.updateWithAjax(fcom.makeUrl('Videos', 'search'), fcom.frmData(frm), function (ans) {
             if ($('#total_records').length > 0) {
                 $('#total_records').html(ans.totalRecords);
             }

@@ -37,7 +37,7 @@ abstract class Export extends MyAppModel
     const SPEAK_LANGUAGE = 'SpeakLanguage';
     const TEACH_LANGUAGE = 'TeachLanguage';
     const COUNTRIES = 'Countries';
-    const BIBLE_CONTENT = 'BibleContent';
+    const VIDEO_CONTENT = 'VideoContent';
     const TESTIMONIALS = 'Testimonials';
     const FAQ_CATEGORIES = 'FaqCategories';
     const FAQS = 'Faq';
@@ -103,7 +103,7 @@ abstract class Export extends MyAppModel
             static::SPEAK_LANGUAGE => Label::getLabel('EXP_SPEAK_LANGUAGE'),
             static::TEACH_LANGUAGE => Label::getLabel('EXP_TEACH_LANGUAGE'),
             static::COUNTRIES => Label::getLabel('EXP_COUNTRIES'),
-            static::BIBLE_CONTENT => Label::getLabel('EXP_BIBLE_CONTENT'),
+            static::VIDEO_CONTENT => Label::getLabel('EXP_VIDEO_CONTENT'),
             static::TESTIMONIALS => Label::getLabel('EXP_TESTIMONIALS'),
             static::FAQ_CATEGORIES => Label::getLabel('EXP_FAQ_CATEGORIES'),
             static::FAQS => Label::getLabel('EXP_FAQS'),
