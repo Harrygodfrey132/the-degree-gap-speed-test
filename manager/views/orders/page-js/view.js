@@ -16,4 +16,16 @@
             location.reload();
         });
     };
+    showText = function(event, show) {
+        var str = $(event).attr('text');
+        if(show) {
+            $(event).siblings('.break-me').html(str);
+            $(event).addClass('hide');
+            $(event).siblings('.show-less').removeClass('hide');
+        } else {
+            $(event).siblings('.break-me').html(str.substring(0, 150));
+            $(event).addClass('hide');
+            $(event).siblings('.show-more').removeClass('hide');
+        }
+    }
 })();
