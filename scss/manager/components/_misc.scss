@@ -2463,8 +2463,8 @@ $header-height: 65px;
   display: flex;
   flex-direction: column;
   //padding-#{$start-direction}: $side-bar-size-close;
-
   @media (min-width: 1280px) {
+    min-height: 90vh; 
     padding-#{$start-direction}: $side-bar-size;
   }
 }
@@ -4310,11 +4310,19 @@ SWITCH 1 - ROUND
 .layout--rtl{
   direction: rtl;
 }
+.layout--ltr{
+  direction: ltr;
+}
 .ion-arrow-move {
   cursor: move;
   width: 30px;
   display: flex;
-  height: 30px;
+  height: 20px;
   justify-content: center;
+  align-items: center;
+}
+.statustab {
+  height: 40px;
+  display: flex;
   align-items: center;
 }

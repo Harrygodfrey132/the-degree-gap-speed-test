@@ -4233,7 +4233,11 @@ div.tagsinput div {
           order: 2;
   margin-left: auto;
   font-size: 11px;
-  opacity: 0.7; }
+  opacity: 0.7;
+  white-space: nowrap; }
+
+.msg-meta--avtar {
+  gap: 1rem; }
 
 .avtar--group {
   color: var(--color-primary); }
