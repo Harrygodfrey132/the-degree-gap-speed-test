@@ -1,3 +1,123 @@
+## TV-4.8.4.20231229
+
+Tasks:
+
+    Task-113515 - Admin Help Desk - Labels Data Updates
+
+Fixes:
+
+    #078869 - Language Page Data reset to default content button not working.
+	#078587 - The user can send a message and delete the attachment if the message thread is open and the learner cancels the class
+	#078585 - The user can delete the attachment sent in messages after 1 minute from the defined settings
+	#078559 - Lesson plan attach, change and remove options are not coming on the unscheduled/completed lesson meeting page
+	#078557 - Add a gap between the class name and date on the message page
+	#078556 - The "emails is mandatory" Label is not manageable from the admin panel
+	#078552 - Message goes to another user when sending the message from my teacher listing
+	#078535 - The unread message email is getting triggered to no email address of a deleted user
+	#078532 - On the learner panel, the enter classroom button is coming on some of the cancelled classes
+	#078530 - The deleted group chat unread messages count is coming on the message icon
+	#078529 - Group chats are coming in which no message is sent when filtering unread messages
+	#078528 - Deleted attachment DateTime is coming in the message listing
+	#078514 - Special characters are not rendering correctly in the tutor request listing
+	#078513 - The date filter design is incorrect for top lesson/class languages, and top course categories
+	#078511 - The loader, message and pie chart position should be vertically and horizontally centred
+	#078499 - Lesson stats rescheduled and cancelled exported file column names do not match with the admin panel
+	#078497 - Add display order for lesson/class top languages and teacher performance in alphabetic order
+	#078493 - Show a common help text for the discount coupon and reward points on lesson, class and course cancellation
+	#078492 - The date is not changing on the “report generated on” label for the first time
+	#078489 - Payment methods are different in order listing and detail page after order payment by admin
+	#078486 - The top course categories count does not match with records for the "all" filter
+	#078483 - All month's entry is not coming in the sign-up graph
+	#078482 - It is not mentioned in the statistics graph that commission is coming
+	#078479 - Sub-admin can regenerate the stats on the settlement page with none permission
+	#078478 - A random banner image showing when creating a new group class.
+	#078473 - One record does not consist of the keyword when searching with the “386” keyword in class orders
+	#078469 - The total orders count is incorrect if the course module is inactive
+	#078463 - The lesson order net amount is incorrect for one record in the exported file
+	#078456 - The “Requested On” column value is not the same in course requests and course refund requests exported file
+	#078455 - Some of the issues related to UI and UX in admin panel
+	#078450 - The top class/lesson languages section design is not coming properly when the course module is inactive
+	#078448 - The Group Chats for the package classes are displayed to the learner even if the payment is not completed.
+	#078428 - In every chat, the user is displayed with their name highlighted in random colors
+	#078422 - The total order tile link is not correct in the admin dashboard
+	#078407 - Content block background image is not manageable.
+	#078405 - Warning and fatal errors are coming on the cron page
+	#078403 - Inactive FAQs are still visible on the apply to teach page.
+	#078302 - The location of the Export CSV button is not as per the new Admin Theme.
+	#078300 - There is an inconsistency on the export button while hovering after performing the export.
+	#078291 - There is an inconsistency in the color and style of the labels on the order details page.
+	#078284 - Sub-admin can access the teacher performance page without permission
+	#078282 - The "Clear" functionality is not working on the package orders page
+	#078281 - Sub-admin can approve and decline the bank transfer transaction with read-only permission
+	#078215 - The white color as the Footer Inverse Color is not visible to the admin on the Theme Management page.
+	#078204 - The addresses button does not redirect sub-admin anywhere in the platform when read-only permission is given to them. But as it is read-only, the address tab should be displayed to the sub-admin
+	#078201 - Sub-admin is displayed with the Page Warning and Recommendation texts even with none permission from the Admin.
+	#078192 - The States exported file name is not coming correct
+	#078191 - Deleted group chats also come up when searching with the teacher's name
+	#078190 - A fatal error occurs when teacher/learner views lesson plan on the lesson meeting page
+	#078183 - The icon "log into the profile" does not allow access to the sub-admin when only read-only permission is granted by the admin but is clickable.
+	#078180 - The same information is displayed to the Admin on the slide window as in the information columns.
+	#078176 - Multiple UI related issues while adding/editing the Link Category for a Blog Post on the Admin Panel.
+	#078174 - No warning message is displayed to the Sub-Admin while performing editing permission with read-only permission.
+	#078169 - There is a scroll bar present on the admin login page even though the content on the page is minimal.
+	#078131 - On settlement reward points should not go to the referrer and referee if an issue is reported on the referee's first lesson/class
+	#078130 - The copyright label position is not correct in the learner and teacher panel
+	#078127 - Functionality and UI issues in the admin orders module
+	#078126 - Payment methods are active when the order amount is 0 after applying both discount coupon and reward discount
+	#078098 - The Export button is not displayed on the Course Categories page as is displayed on other pages on the Admin Panel.
+	#078082 - For read-only permission granted to a sub-admin related to the Page Language Data and Robots Txt, both these pages are not displayed until some other module's permission is granted from their subsequent parent menus.
+	#078081 - For read-only permission granted to a sub-admin of States, the Add button and Action button are displayed even if they are non-clickable.
+	#078080 - For read-only permission granted to a sub-admin, the status icons are not viewed as blurred and non-clickable throughout the platform.
+	#078079 - There is an inconsistency related to the displaying of the help suggestion box for the English and Arabic language.
+	#078078 - Sub-Admin is unable to view the contents of the page and a warning message is displayed on the screen instead when read only permission is granted by the Admin to the sub-admin.
+	#078042 - Group chat should get deleted if a class or package is cancelled due to no booking
+	#078041 - After adding a course in Arabic language, the lang code is not coming in the URL
+	#078040 - The Fatal errors and warnings are coming on the cron page
+	#077990 - Special character are not rendering properly on home search
+	#077989 - Group chats are available for learners when they place the class or package unpaid bank transfer order
+	#077988 - Group chats are still coming on the teacher panel after package cancellation by the teacher
+	#077946 - There are multiple locations on the admin Panel where a slider view is present which inhibits the view of complete details on the page
+	#077945 - There are multiple data entries under the title column on the Video Content page where the text accompanied by the continuation dots are displayed with a question mark symbol
+	#077944 - The alignment of the status button, edit button, and edit button are not placed in symmetry throughout the platform.
+	#077942 - After searching and editing any data entry, the searched content does not display results as on other pages on the platform.
+	#077940 - The status button for updating the status of States is not working
+	#077909 - If the payment method is inactive then its value is not coming in the gift card orders exported file
+	#077908 - Learner class ID is coming on teacher wallet transaction on class cancellation by learner
+	#077897 - DateTime format is different in the forum all questions page in the admin panel
+	#077875 - Course refund decline comment is coming in email if admin enters the comment and after that approves the request
+	#077872 - The classes icon is not visible in the group classes listing in the admin panel
+	#077868 - Learner is getting the reward points refund after he cancels the lesson, class and course
+	#077866 - Special characters are not allowed in Card Name at the time of checkout
+	#077845 - The UI of the "Reset Editor Content To Default" button is not proper. Furthermore, its label is also not manageable.
+	#077829 - The labels, save changes button, Autofill button. checkbox, and the text entry in the Arabic language selection throughout the platform are not aligned as per RTL.
+	#077815 - Auto completed lesson and class are coming as ended by the learner
+	#077812 - Show values in different columns in content block, payment method and currency management pages
+	#077802 - The style of table is displayed differently on the Content Blocks as compared to the other pages where such functionality is present on the platform
+	#077799 - The suggestion text on Navigation Link Setup page is not user friendly for a non technical user.
+	#077797 - The warning message while saving none of the allowed class slots is not manageable combined under a single label
+	#077787 - The Admin is able to add multiple Display Orders with the same count while defining the sequencing of links in the Navigation section on the Admin Panel
+	#077782 - Issue Reported Options when disabled are not draggable but speaking languages are draggable for the same operation performed
+	#077781 - There is drag and drop functionality present along with the search bar.
+	#077779 - The alignment of column names and row data entries is not displaying properly on Lessons Include page under Teacher Preferences on the Admin Panel.
+	#077775 - There is inconsistency while saving the video content as the data entry slider pop-up closes on its own after saving the first page details and not for languages pages
+	#077773 - Class start and end DateTime are not coming as per the admin timezone in order details
+	#077765 - There is no pagination for the Page Language Data page
+	#077760 - After performing an action successfully on a reported question, the side window popup is not closing
+	#077754 - While updating images for desktop, mobile and ipad, If the images are already uploaded and admin clicks on the update button, warning messages should not be displayed.
+	#077752 - Text translation functionality is missing in the forum report reasons page
+	#077747 - There is no warning message being displayed on the page as there is for other pages lying under teacher preferences
+	#077746 - The error message is not coming after submitting the form if enter an invalid API key for the fixer API
+	#077741 - The Test Preparation page heading is not manageable from the Admin Panel
+	#077734 - The processing loader is not coming when sending a message to teacher for the first time
+	#077732 - The alignment of edit, delete, and preview icons is not displaying properly.
+	#077719 - There is no distinction on the basis of colour changes on the save buttons as it is on other buttons throughout the admin panel
+	#077535 - Timezone undefined
+	#077435 - Kindly remove the Zoom meeting tool and related things from the platform
+	#077417 - Results are not coming up correctly when searching with the “reward” keyword on wallet page
+	#077414 - “View order id” is not coming as the link when viewing the lesson, class, package order detail
+	#076668 - Teacher profile page is loaded partially.
+	#073877 - Apply to teach page is not working with Arabic language.
+
 ## TV-4.8.3.20231212
 
 Tasks:

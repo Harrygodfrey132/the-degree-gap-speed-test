@@ -712,3 +712,5 @@ INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VAL
 (null, 'navigations/pages/1', ''),
 (null, 'navigations/pages/2', ''),
 (null, 'navigations/pages/4', '');
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.4.20231227' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
