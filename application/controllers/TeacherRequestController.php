@@ -20,15 +20,13 @@ class TeacherRequestController extends MyAppController
     public function __construct(string $action)
     {
         parent::__construct($action);
-        if(!isset($this->siteUserType) && !isset($this->userId)){
-             MyUtility::setUserType(User::LEARNER);
-             $this->userId = 0;
-         }
-        if ($this->siteUserId > 0) {
-            if($this->siteUserType == user::AFFILIATE){
-                Message::addErrorMessage(Label::getLabel("LBL_YOU_ARE_ALREADY_LOGIN_AS_AFFILATE"));
-                FatUtility::exitWithErrorCode(404);
-            }
+        if($this->siteUserType == user::AFFILIATE){
+            Message::addErrorMessage(Label::getLabel("LBL_YOU_ARE_ALREADY_LOGIN_AS_AFFILATE"));
+            FatUtility::exitWithErrorCode(404);
+        }
+        MyUtility::setUserType(User::LEARNER);
+        $this->userId = 0;
+        if ($this->siteUserId > 0) {           
             $this->userId = $this->siteUserId;
         } elseif (TeacherRequest::getSession('user_id')) {
             $this->userId = TeacherRequest::getSession('user_id');
