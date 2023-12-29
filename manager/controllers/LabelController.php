@@ -43,6 +43,7 @@ class LabelController extends AdminBaseController
         }
         $srch = Label::getSearchObject();
         $srch->joinTable('tbl_languages', 'inner join', 'label_lang_id = language_id and language_active = ' . AppConstant::ACTIVE);
+        $srch->addCondition('label_lang_id', '=', $this->siteLangId);
         $srch->addOrder('lbl.label_id', 'DESC');
         $srch->addGroupBy('lbl.label_key');
         $srch->setPageNumber($page);
