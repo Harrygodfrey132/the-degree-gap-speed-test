@@ -11,6 +11,7 @@ class PageLangData extends MyAppModel
 
     const DB_TBL = 'tbl_pages_language_data';
     const DB_TBL_PREFIX = 'plang_';
+    const DB_TBL_DATA = 'tbl_pages_data';
 
     /**
      * Initialize  Pages language data
@@ -40,6 +41,16 @@ class PageLangData extends MyAppModel
         $srch->addCondition('plang_lang_id', '=', $langId);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
+        return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
+    public static function getDefaultDataByKey($key)
+    {
+        $srch = new SearchBase(static::DB_TBL_DATA);
+        $srch->addCondition('pdata_key', '=', $key);
+        $srch->addFld('pdata_helping_text');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 

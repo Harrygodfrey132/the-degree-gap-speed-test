@@ -12,7 +12,7 @@ $fld->setFieldTagAttribute('readonly', true);
 ?>
 <!-- editor's default content[ -->
 <div id="editor_default_content" style="display:none;">
-    <?php echo (isset($epageData)) ? html_entity_decode($epageData['epage_default_content']) : ''; ?>
+    <?php echo (isset($defaultContent['pdata_helping_text'])) ? html_entity_decode($defaultContent['pdata_helping_text']) : ''; ?>
 </div>
 <!-- ] -->
 

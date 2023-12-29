@@ -81,6 +81,8 @@ class PageLangDataController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
 
+        /* get default data */
+        $this->set('defaultContent', PageLangData::getDefaultDataByKey($pageKey));
         $langData = PageLangData::getAttributesByKey($pageKey, $lang_id);
         $pageLangFrm = $this->getLangForm($pageKey, $lang_id);
         if ($langData) {
