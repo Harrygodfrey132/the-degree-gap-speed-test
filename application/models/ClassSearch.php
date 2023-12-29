@@ -481,7 +481,8 @@ class ClassSearch extends YocoachSearch
             return [];
         }
         $address = new UserAddresses($package['grpcls_teacher_id']);
-        return $address->getAll($this->langId, [$package['grpcls_address_id']])[0];
+        $data = $address->getAll($this->langId, [$package['grpcls_address_id']]);
+        return $data[0] ?? [];
     }
 
 

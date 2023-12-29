@@ -443,7 +443,7 @@ class ClassesController extends DashboardController
         }
         $form = $this->getAddForm(true);
         $post['grpcls_slug'] = MyUtility::createSlug($post['grpcls_slug']);
-        if (!$post = $form->getFormDataFromArray($post + $_FILES)) {
+        if (!$post = $form->getFormDataFromArray($post + $_FILES, ['grpcls_address_id'])) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
         $post['grpcls_start_datetime'] = MyDate::formatToSystemTimezone($post['grpcls_start_datetime']);
@@ -453,6 +453,11 @@ class ClassesController extends DashboardController
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
         $post['grpcls_address_id'] = (($post['grpcls_offline'] ?? 0) == AppConstant::NO) ? 0 : $post['grpcls_address_id'];
+        if ($post['grpcls_address_id'] > 0) {
+            if (!UserAddresses::getAttributesById($post['grpcls_address_id'], 'usradd_id')) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+            }
+        }
         $class = new GroupClass($post['grpcls_id'], $this->siteUserId, $this->siteUserType);
         if (!$class->saveClass($post)) {
             FatUtility::dieJsonError($class->getError());
