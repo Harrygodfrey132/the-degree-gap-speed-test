@@ -157,6 +157,18 @@ class BlogPostCategoriesController extends AdminBaseController
         $bpcategory_parent = FatUtility::int($post['bpcategory_parent']);
         unset($post['bpcategory_id']);
         $record = new BlogPostCategory($bpcategory_id);
+        if (count($record::getSubIds($bpcategory_id)) > 0 && $bpcategory_parent>0) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_CANNOT_ASSIGN_PARENT_AS_THIS_CATEGORY_HAS_ITS_OWN_SUBCATEGORIES'));
+        }
+        $ptcSrch = new SearchBase(BlogPost::DB_POST_TO_CAT_TBL, 'ptc');
+        $ptcSrch->addCondition('ptc_bpcategory_id', '=', $catId);
+        $ptcSrch->doNotCalculateRecords();
+        $ptcSrch->doNotLimitRecords();
+        $rs = $ptcSrch->getResultSet();
+        $ptcRes = FatApp::getDb()->fetch($rs);
+        if ($ptcRes && $post['bpcategory_active'] == AppConstant::INACTIVE) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_CATEGORIES_ATTACHED_WITH_THE_BLOGS_CANNOT_BE_MARKED_INACTIVE'));
+        }
         if ($bpcategory_id == 0) {
             $display_order = $record->getMaxOrder($bpcategory_parent);
             $post['bpcategory_order'] = $display_order;
@@ -246,6 +258,21 @@ class BlogPostCategoriesController extends AdminBaseController
         if (!$bpCat->canMarkRecordDelete($bpcategory_id)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
+
+        $ptcSrch = new SearchBase(BlogPost::DB_POST_TO_CAT_TBL, 'ptc');
+        $getSubIds = $bpCat::getSubIds($bpcategory_id);
+        if($getSubIds) {
+            $ptcSrch->addCondition('ptc_bpcategory_id', 'IN', [$bpcategory_id, implode(',', $getSubIds)]);
+        } else{
+            $ptcSrch->addCondition('ptc_bpcategory_id', '=', $bpcategory_id);
+        }
+        $ptcSrch->doNotCalculateRecords();
+        $ptcSrch->doNotLimitRecords();
+        $rs = $ptcSrch->getResultSet();
+        $ptcRes = FatApp::getDb()->fetch($rs); 
+        if ($ptcRes) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_CATEGORIES_ATTACHED_WITH_THE_BLOGS_CANNOT_BE_DELETED'));
+        }
         $bpCat->assignValues([BlogPostCategory::tblFld('deleted') => 1]);
         if (!$bpCat->save()) {
             FatUtility::dieJsonError($bpCat->getError());
@@ -322,6 +349,16 @@ class BlogPostCategoriesController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $data = $blogPostCategory->getFlds();
+        
+        $ptcSrch = new SearchBase(BlogPost::DB_POST_TO_CAT_TBL, 'ptc');
+        $ptcSrch->addCondition('ptc_bpcategory_id', '=', $bpcategoryId);
+        $ptcSrch->doNotCalculateRecords();
+        $ptcSrch->doNotLimitRecords();
+        $rs = $ptcSrch->getResultSet();
+        $ptcRes = FatApp::getDb()->fetch($rs);
+        if ($ptcRes && $status == AppConstant::INACTIVE) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_CATEGORIES_ATTACHED_WITH_THE_BLOGS_CANNOT_BE_MARKED_INACTIVE'));
+        }
         if (!$blogPostCategory->changeStatus($status)) {
             FatUtility::dieJsonError($blogPostCategory->getError());
         }

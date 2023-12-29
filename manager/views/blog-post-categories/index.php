@@ -6,6 +6,7 @@ $btn_clear = $searchFrm->getField('btn_clear');
 $btn_clear->addFieldTagAttribute('onclick', 'clearSearch()');
 $submitBtn = $searchFrm->getField('btn_submit');
 $submitBtn->developerTags['col'] = 6;
+$searchFrm->setFormTagAttribute('style', 'display:none');
 ?>
 <main class="main">
     <div class="container">
@@ -21,6 +22,7 @@ $submitBtn->developerTags['col'] = 6;
                 <a href="javascript:void(0);" onclick="exportCSV();" class="btn btn-primary"><?php echo Label::getLabel('LBL_EXPORT'); ?></a>
             </div>
         </div>
+        <?php  echo $searchFrm->getFormHtml();  ?>
         <div class="card">
             <div class="card-table">
                 <div id="listing" class="table-responsive">
