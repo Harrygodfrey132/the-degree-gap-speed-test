@@ -10,8 +10,6 @@ $accountHolderName = $frm->getField('ub_account_holder_name');
 $accountNumber = $frm->getField('ub_account_number');
 $ifscCodeField = $frm->getField('ub_ifsc_swift_code');
 $ubBankAddress = $frm->getField('ub_bank_address');
-$btnBack = $frm->getField('btn_back');
-$btnBack->addFieldTagAttribute('onclick', '$(".address-form-js").trigger("click");');
 ?>
 <div class="content-panel__head">
     <div class="d-flex align-items-center justify-content-between">
@@ -112,11 +110,7 @@ $btnBack->addFieldTagAttribute('onclick', '$(".address-form-js").trigger("click"
         </div>
         <div class="form__actions">
             <div class="d-flex align-items-center justify-content-between">
-                <?php if ($siteUserType == User::TEACHER) { ?>
-                    <div><?php echo $btnBack->getHtml(); ?></div>
-                <?php } else { ?>
-                    <div></div>
-                <?php } ?>
+                <div></div>
                 <div><?php echo $frm->getFieldHTML('btn_submit'); ?></div>
             </div>
         </div>

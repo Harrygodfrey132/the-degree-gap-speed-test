@@ -125,14 +125,7 @@
             </div>
         </div>
         <div class="form__actions">
-            <div class="d-flex align-items-center justify-content-between">
-                <div>
-                    <input type="button" onclick="$('.teacher-preferences-js').trigger('click');" value="<?php echo label::getLabel('LBL_BACK'); ?>">
-                </div>
-                <div>
-                    <input type="button" value="<?php echo label::getLabel('LBL_next'); ?>" onclick="$('.teacher-bankinfo-js').trigger('click');">
-                </div>
-            </div>
+            
         </div>
     </div>
 </div>

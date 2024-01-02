@@ -628,7 +628,6 @@ class AccountController extends DashboardController
     {
         $frm = new Form('frmBankInfo');
         $frm->addEmailField(Label::getLabel('M_Paypal_Email_Address'), 'ub_paypal_email_address');
-        $frm->addButton('', 'btn_back', Label::getLabel('LBL_Back'));
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE'));
         return $frm;
     }
@@ -646,7 +645,6 @@ class AccountController extends DashboardController
         $frm->addRequiredField(Label::getLabel('M_Bank_Account_Number'), 'ub_account_number', '');
         $frm->addRequiredField(Label::getLabel('M_IFSC_Code/Swift_Code'), 'ub_ifsc_swift_code', '');
         $frm->addTextArea(Label::getLabel('M_Bank_Address'), 'ub_bank_address', '');
-        $frm->addButton('', 'btn_back', Label::getLabel('LBL_Back'));
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE'));
         return $frm;
     }

@@ -7,13 +7,6 @@ $frm->developerTags['fld_default_col'] = 12;
 $frm->setFormTagAttribute('onsubmit', 'setupPaypalInfo(this); return(false);');
 $ub_paypal_email_address = $frm->getField('ub_paypal_email_address');
 $ub_paypal_email_address->developerTags['col'] = 8;
-$btnBack = $frm->getField('btn_back');
-if ($siteUserType == User::LEARNER) {
-    $onClickBack = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : '$(".profile-Info-js").trigger("click");';
-} else {
-    $onClickBack = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : '$(".address-form-js").trigger("click");';
-}
-$btnBack->addFieldTagAttribute('onclick', $onClickBack);
 ?>
 <div class="content-panel__head">
     <div class="d-flex align-items-center justify-content-between">
@@ -57,7 +50,6 @@ $btnBack->addFieldTagAttribute('onclick', $onClickBack);
         <div class="form__actions">
             <div class="d-flex align-items-center justify-content-between">
                 <div>
-                    <?php echo $frm->getFieldHTML('btn_back'); ?>
                 </div>
                 <div>
                     <?php echo $frm->getFieldHTML('btn_submit'); ?>
