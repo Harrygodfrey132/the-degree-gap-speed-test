@@ -194,6 +194,9 @@ class Translator extends FatModel
         } elseif ($table == CertificateTemplate::DB_TBL) {
             $data = $this->getTextFromDb($recordId, $table);
             return $this->translateCertificateText($recordId, $data, false);
+        } elseif ($table == PageLangData::DB_TBL) {
+            $data = $this->getTextFromDb($recordId, $table);
+            return $this->translatePageLangText($recordId, $data, false);
         } else {
             $data = $this->getTextFromDb($recordId, $table);
             return $this->translate($table, $data, $recordId, false);
@@ -237,6 +240,8 @@ class Translator extends FatModel
                 return $this->translateCategoryText($recordId, $post);
             case CertificateTemplate::DB_TBL:
                 return $this->translateCertificateText($recordId, $post);
+            case PageLangData::DB_TBL:
+                return $this->translatePageLangText($recordId, $post);
             default:
                 return $this->translate($table, $post, $recordId);
         }
@@ -369,6 +374,38 @@ class Translator extends FatModel
             if ($update && !$this->updateContent($data, $recordId, $post)) {
                 return false;
             }
+        }
+        return true;
+    }
+
+    /**
+     * Translate Page Lang Data
+     *
+     * @param string $recordId
+     * @param array $post
+     * @param boolean $update
+     * @return bool
+     */
+    public function translatePageLangText(string $recordId, array $post, bool $update = true)
+    {
+        if (empty($post['plang_title'] ?? '')) {
+            $this->error = Label::getLabel('LBL_PAGE_TITLE_IS_EMPTY');
+            return false;
+        }
+        $this->textList = [
+            'plang_title' => $post['plang_title'] ?? '',
+            'plang_summary' => $post['plang_summary'] ?? '',
+            'plang_warring_msg' => $post['plang_warring_msg'] ?? '',
+            'plang_recommendations' => $post['plang_recommendations'] ?? '',
+            'plang_helping_text' => $post['plang_helping_text'] ?? '',
+        ];
+        if (!$data = $this->getTranslatedText()) {
+            return false;
+        }
+        $data = $this->formatTranslatedFields($data);
+
+        if ($update && !$this->updateContent($data, $recordId)) {
+            return false;
         }
         return true;
     }
@@ -794,6 +831,8 @@ class Translator extends FatModel
                 return ['stlang_state_id' => $recordId, 'stlang_lang_id' => $langId];
             case ForumReportIssueReason::DB_TBL_LANG:
                 return ['frireasonlang_frireason_id' => $recordId, 'frireasonlang_lang_id' => $langId];
+            case PageLangData::DB_TBL:
+                return ['plang_key' => $recordId, 'plang_lang_id' => $langId];
             default:
                 $this->error = Label::getLabel('LBL_INVALID_TABLE');
                 return false;

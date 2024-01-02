@@ -117,6 +117,7 @@ class PageLangDataController extends AdminBaseController
         if ($lang_id != FatApp::getConfig('CONF_DEFAULT_LANG')) {
             $langData = PageLangData::getAttributesByKey($plang_key, $lang_id);
         }
+        $pageId = $langData['plang_id'] ?? 0;
 
         $frm = $this->getLangForm($plang_key, $lang_id);
         $post = $frm->getFormDataFromArray(FatApp::getPostedData());
@@ -125,6 +126,7 @@ class PageLangDataController extends AdminBaseController
         }
         $data = [
             'plang_lang_id' => $lang_id,
+            'plang_key' => $plang_key,
             'plang_title' => $post['plang_title'],
             'plang_summary' => $post['plang_summary'],
             'plang_summary' => $post['plang_summary'],
@@ -132,7 +134,6 @@ class PageLangDataController extends AdminBaseController
             'plang_recommendations' => $post['plang_recommendations'],
             'plang_helping_text' => $post['plang_helping_text'],
         ];
-        $pageId = $langData['plang_id'] ?? 0;
         $epage = new PageLangData($pageId);
         $epage->assignValues($data);
         if (!$epage->save()) {
@@ -145,6 +146,10 @@ class PageLangDataController extends AdminBaseController
                 $newTabLangId = $langId;
                 break;
             }
+        }
+        $translator = new Translator();
+        if (!$translator->validateAndTranslate(PageLangData::DB_TBL, $plang_key, $post)) {
+            FatUtility::dieJsonError($translator->getError());
         }
         FatUtility::dieJsonSuccess([
             'msg' => Label::getLabel('LBL_SETUP_SUCCESSFUL'),
@@ -205,7 +210,7 @@ class PageLangDataController extends AdminBaseController
         $frm->addTextBox(Label::getLabel('LBL_Page_Warning', $langId), 'plang_warring_msg');
         $frm->addTextBox(Label::getLabel('LBL_Recommendation', $langId), 'plang_recommendations');
         $frm->addHtmlEditor(Label::getLabel('LBL_HELPING_TEXT', $langId), 'plang_helping_text');
-        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes', $langId));
+        Translator::addTranslatorActions($frm, $langId, $plang_key, PageLangData::DB_TBL);
         return $frm;
     }
 
