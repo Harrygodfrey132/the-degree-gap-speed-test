@@ -3,7 +3,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
 ?>
 <div class="card-head">
     <div class="card-head-label">
-        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_VIEW_USER_DETAIL'); ?></h3>
+        <h3 class="card-head-title"><?php echo Label::getLabel('LBL_USER_ADDRESSES'); ?></h3>
     </div>
 </div>
 <div class="form-edit-body p-0">
