@@ -196,7 +196,7 @@ class PackageSearch extends YocoachSearch
     {
         $frm = new Form('frmPackageSearch');
         $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'keyword');
-        $frm->addSelectBox(Label::getLabel('LBL_OFFLINE_CLASSES'), 'service_type', AppConstant::getServiceType());
+        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'service_type', AppConstant::getServiceType());
         $frm->addHiddenField(Label::getLabel('LBL_PAGESIZE'), 'pagesize', 10)->requirements()->setInt();
         $frm->addHiddenField(Label::getLabel('LBL_PAGENO'), 'pageno', 1)->requirements()->setInt();
         $frm->addHiddenField('', 'grpcls_id')->requirements()->setInt();
