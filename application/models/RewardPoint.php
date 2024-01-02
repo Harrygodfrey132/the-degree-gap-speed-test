@@ -15,6 +15,7 @@ class RewardPoint extends MyAppModel
     const TYPE_REGISTER = 1;
     const TYPE_PURCHASE = 2;
     const TYPE_POINTS_USED = 3;
+    const TYPE_POINTS_REFUNDED = 4;
 
     private $userId;
 
@@ -147,7 +148,7 @@ class RewardPoint extends MyAppModel
     {
         $comment = Label::getLabel('LBL_REFUND_FOR_ORDER_ID:_{orderid}');
         $comment = str_replace('{orderid}', Order::formatOrderId($orderId), $comment);
-        return $this->credit($this->userId, static::TYPE_POINTS_USED, $points, $comment);
+        return $this->credit($this->userId, static::TYPE_POINTS_REFUNDED, $points, $comment);
     }
 
     /**
@@ -284,6 +285,7 @@ class RewardPoint extends MyAppModel
             static::TYPE_REGISTER => Label::getLabel('REPNT_REGISTER'),
             static::TYPE_PURCHASE => Label::getLabel('REPNT_PURCHASE'),
             static::TYPE_POINTS_USED => Label::getLabel('REPNT_POINTS_USED'),
+            static::TYPE_POINTS_REFUNDED => Label::getLabel('REPNT_POINTS_REFUNDED'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
