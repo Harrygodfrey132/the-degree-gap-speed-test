@@ -19,7 +19,7 @@
                         <th><?php echo $lblSTATE = Label::getLabel('LBL_STATE'); ?></th>
                         <th><?php echo $lblCOUNTRY = Label::getLabel('LBL_COUNTRY'); ?></th>
                         <th><?php echo $lblDefault = Label::getLabel('LBL_IS_DEFAULT'); ?></th>
-                        <th><?php echo $lblAction = Label::getLabel('LBL_ACTIONS'); ?></th>
+                        <th width="15%"><?php echo $lblAction = Label::getLabel('LBL_ACTIONS'); ?></th>
                     </tr>
                     <?php foreach ($records as $address) { ?>
                         <tr id="address-<?php echo $address['usradd_id']; ?>">

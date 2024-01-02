@@ -13,7 +13,7 @@ class UserAddresses extends MyAppModel
 
     const DB_TBL = 'tbl_user_addresses';
     const DB_TBL_PREFIX = 'usradd_';
-    const TYPE_WORK = 1;
+    const TYPE_HOME = 1;
     const TYPE_OFFICE = 2;
     const TYPE_OTHER = 3;
 
@@ -35,7 +35,7 @@ class UserAddresses extends MyAppModel
     public static function getAddressTypes()
     {
         return [
-            static::TYPE_WORK => Label::getLabel('LBL_WORK'),
+            static::TYPE_HOME => Label::getLabel('LBL_HOME'),
             static::TYPE_OFFICE => Label::getLabel('LBL_OFFICE'),
             static::TYPE_OTHER => Label::getLabel('LBL_OTHER'),
         ];
