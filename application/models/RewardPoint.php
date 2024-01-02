@@ -16,6 +16,7 @@ class RewardPoint extends MyAppModel
     const TYPE_PURCHASE = 2;
     const TYPE_POINTS_USED = 3;
     const TYPE_POINTS_REFUNDED = 4;
+    const TYPE_POINTS_REDEEMED = 5;
 
     private $userId;
 
@@ -286,6 +287,7 @@ class RewardPoint extends MyAppModel
             static::TYPE_PURCHASE => Label::getLabel('REPNT_PURCHASE'),
             static::TYPE_POINTS_USED => Label::getLabel('REPNT_POINTS_USED'),
             static::TYPE_POINTS_REFUNDED => Label::getLabel('REPNT_POINTS_REFUNDED'),
+            static::TYPE_POINTS_REDEEMED => Label::getLabel('REPNT_POINTS_REDEEMED'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
@@ -353,7 +355,7 @@ class RewardPoint extends MyAppModel
         $db->startTransaction();
         $amount =  self::convertToValue($points);
         $comment = Label::getLabel('LBL_REDEEMED_TO_WALLET');
-        if (!$this->debit($this->userId, static::TYPE_POINTS_USED, $points, $comment)) {
+        if (!$this->debit($this->userId, static::TYPE_POINTS_REDEEMED, $points, $comment)) {
             $this->error = $this->getError();
             $db->rollbackTransaction();
             return false;
