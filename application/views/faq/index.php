@@ -69,7 +69,7 @@
         $iframe.css({
             height: height + 'px'
         });
-        $(this).siblings('.faq__target-js').css('height', height + 35 + 'px');
+        //$(this).siblings('.faq__target-js').css('height', height + 35 + 'px');
     });
     $(".faq-panel-js").click(function() {
         $(".faq-panel-js").parent().removeClass('is--active');
