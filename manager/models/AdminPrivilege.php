@@ -82,6 +82,7 @@ class AdminPrivilege
     const SECTION_PAGE_LANG_DATA = 76;
     const SECTION_STATES = 77;
     const SECTION_AFFILIATE_COMMISSION = 78;
+    const SECTION_AFFILIATE_REPORT = 79;
 
     const PRIVILEGE_NONE = 0;
     const PRIVILEGE_READ = 1;
@@ -211,8 +212,9 @@ class AdminPrivilege
             $arr[static::SECTION_COURSE_LANGUAGES] = Label::getLabel('MSG_COURSE_LANGUAGES', $langId);
             $arr[static::SECTION_COURSES_ORDERS] = Label::getLabel('MSG_COURSE_ORDERS', $langId);
         }
-        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == 1) {
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
             $arr[static::SECTION_AFFILIATE_COMMISSION] = Label::getLabel('MSG_AFFILIATE_COMMISSION', $langId);
+            $arr[static::SECTION_AFFILIATE_REPORT] = Label::getLabel('MSG_AFFILIATE_REPORT', $langId);
         }
         return $arr;
     }
@@ -1725,5 +1727,16 @@ class AdminPrivilege
     public function canEditAffiliateCommission(bool $returnResult = false)
     {
         return $this->checkPermission(static::SECTION_AFFILIATE_COMMISSION, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
+     /**
+     * Can View Affiliate Commission
+     * 
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewAffiliateReport(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_AFFILIATE_REPORT, static::PRIVILEGE_READ, $returnResult);
     }
 }

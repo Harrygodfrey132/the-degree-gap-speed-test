@@ -24,6 +24,8 @@ class User extends MyAppModel
     const DB_TBL_USER_TO_SPOKEN_LANGUAGES = 'tbl_user_speak_languages';
     const DB_TBL_TEACHER_FAVORITE = 'tbl_user_favourite_teachers';
     const DB_TBL_COURSE_FAVORITE = 'tbl_user_favourite_courses';
+    const DB_TBL_AFFILIATE_STAT = 'tbl_affiliate_stats';
+
     const GENDER_MALE = 1;
     const GENDER_FEMALE = 2;
     const LESSION_EMAIL_BEFORE_12_HOUR = 12;
@@ -816,14 +818,16 @@ class User extends MyAppModel
 
         $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
-        $rewards = FatApp::getConfig('CONF_REFERRER_REGISTER_REWARDS');
         $txn = new Transaction($user['user_affiliate_user_id'], Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
         if (!$txn->credit($affCommisssion, $comment)) {
             return false;
         }
+        if(!$this->updateAffiliateSignupStats($user['user_affiliate_user_id'])){
+            return false;
+        }
         $notifi = new Notification($user['user_affiliate_user_id'], Notification::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE);
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
-        $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+        $vars = ['{rewards}' => $affCommisssion, '{message}' => $comment];
         if (!$notifi->sendNotification($vars)) {
             return false;
         }
@@ -835,7 +839,7 @@ class User extends MyAppModel
      * 
      * @param int $userId
      * 
-     * @return bool
+     * @return int
      */
 
     public function getAffiliateReferalCount(int $userId)
@@ -843,15 +847,57 @@ class User extends MyAppModel
         if($userId < 1){
             return 0;
         }
-        $user = User::getDetail($userId);
+        /* $user = User::getDetail($userId);
         if(empty($user) || $user['user_verified'] == NULL  || $user['user_is_affiliate'] == AppConstant::NO){
             return 0;
-        }   
+        }*/   
         $srch = new SearchBase(User::DB_TBL_SETTING, 'user');
         $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
         $srch->addFld('COUNT(*) as total');  
         $srch->addCondition('user_affiliate_user_id', '=', $userId);
         return FatApp::getDb()->fetch($srch->getResultSet())['total'];
 
+    }
+
+     /**
+     * Update Affiliate Signup Stat
+     * 
+     * @param int $userId
+     * @param array $teacherIds
+     * @return array
+     */
+
+    public function updateAffiliateSignupStats(int $userId): bool
+    {
+        if($userId < 1){
+            return false;
+        }
+        $row = [
+            'afstat_user_id' =>  $userId,
+            'afstat_referees' => $this->getAffiliateReferalCount($userId),
+            'afstat_signup_revenue' => $this->getAffiliateSignupCommission($userId)
+        ];
+        $record = new TableRecord(User::DB_TBL_AFFILIATE_STAT);
+        $record->assignValues($row);
+        if (!$record->addNew([], $row)) {
+            $this->error = $record->getError();
+            return false;
+        }
+        return true;
+    }
+
+    public function getAffiliateSignupCommission($userId)
+    {
+        if($userId < 1){
+            return 0;
+        }
+        $srch = new SearchBase(Transaction::DB_TBL, 'ut');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addCondition('usrtxn_type', '=', Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
+        $srch->addCondition('usrtxn_user_id', '=', $userId);
+        $srch->addFld('SUM(usrtxn_amount) AS total');
+        return FatApp::getDb()->fetch($srch->getResultSet())['total'];
     }
 }

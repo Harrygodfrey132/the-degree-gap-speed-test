@@ -796,19 +796,52 @@ class Issue extends MyAppModel
                     $db->rollbackTransaction();
                     return false;
                 }
-            }
+            }  
+            /* settle Affiliate Order Commission */          
+            $affiliateCommissionByTeacher = 0.00;
+            $affiliateCommissionByLearner = 0.00;
+            $affiliateCommission = 0.00;           
+            if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES && empty($lesson['repiss_id']) && $lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
+                $learner = User::getDetail($lesson['order_user_id']);
+                if( $learner['user_affiliate_user_id'] > 0){
+                    $learnerAffiliatecommission =  AffiliateCommission::getCommission($learner['user_affiliate_user_id']);                       
+                    $affiliateCommissionByLearner = ($learnerAffiliatecommission['afcomm_commission'] / 100) * $lesson['ordles_amount']; 
+                                        
+                }
 
+                $teacher = User::getDetail($lesson['ordles_teacher_id']);
+                if($teacher['user_affiliate_user_id'] > 0){
+                $teacherAffiliatecommission =  AffiliateCommission::getCommission($teacher['user_affiliate_user_id']);                  
+                $affiliateCommissionByTeacher = ($teacherAffiliatecommission['afcomm_commission'] / 100) * $lesson['ordles_amount'];                   
+                }
+                $affiliateCommission =  $affiliateCommissionByLearner + $affiliateCommissionByTeacher;
+                $affiliateCommission = round(($affiliateCommission), 2);
+
+            }            
+           
             /* Mark lesson detail record as paid */
             $whr = ['smt' => 'ordles_id = ?', 'vals' => [$lesson['ordles_id']]];
             $record = new TableRecord(Lesson::DB_TBL);
             $record->setFldValue('ordles_teacher_paid', $teacherAmount);
-            $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $teacherAmount + $lesson['ordles_reward_discount']);
+            $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $teacherAmount + $lesson['ordles_reward_discount'] + $affiliateCommission);
             $record->setFldValue('ordles_earnings', FatUtility::float($earnings));
+            $record->setFldValue('ordles_affiliate_commission', FatUtility::float($affiliateCommission));
             $record->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
             if (!$record->update($whr)) {
                 $this->error = $record->getError();
                 $db->rollbackTransaction();
                 return false;
+            }
+
+            /* settle Affiliate Order Commission */
+            if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
+                if (empty($lesson['repiss_id']) && $lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
+                    if(!$this->settleAffiliateSessionCommission($lesson['order_user_id'], $lesson['ordles_teacher_id'], $lesson['ordles_id'], Order::TYPE_LESSON)){
+                        $this->error = Label::getLabel('LBL_PLEASE_TRY_AGAIN');;
+                        $db->rollbackTransaction();
+                        return false;
+                    }
+                }
             }
             $txn = new AdminTransaction($lesson['ordles_id'], AppConstant::LESSON);
             if (!$txn->logEarningTxn($earnings)) {
@@ -1025,4 +1058,8 @@ class Issue extends MyAppModel
         return current($issues);
     }
 
+    private function settleAffiliateSessionCommission()
+    {
+
+    }
 }

@@ -71,15 +71,15 @@ class AffiliateCommission extends MyAppModel
     /**
      * Get Commission
      * 
-     * @param int $teacherId
+     * @param int $userId
      * @return null|array
      */
-    public static function getCommission(int $teacherId)
+    public static function getCommission(int $userId)
     {
         $srch = new SearchBase(static::DB_TBL);
-        $srch->addMultipleFields(['comm_lessons', 'comm_classes', 'comm_courses', 'comm_id']);
-        $srch->addDirectCondition('comm_user_id = ' . $teacherId . ' OR comm_user_id IS NULL');
-        $srch->addOrder('comm_user_id', 'DESC');
+        $srch->addMultipleFields(['afcomm_commission', 'afcomm_user_id', 'afcomm_id']);
+        $srch->addDirectCondition('afcomm_user_id = ' . $userId . ' OR afcomm_user_id IS NULL');
+        $srch->addOrder('afcomm_user_id', 'DESC');
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetch($srch->getResultSet());
     }

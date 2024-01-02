@@ -25,7 +25,9 @@ class UsersController extends AdminBaseController
      */
     public function index()
     {
-        $this->set('form', $this->getUserSearchForm());
+        $frm = $this->getUserSearchForm();
+        $frm->fill(FatApp::getQueryStringData());      
+        $this->set('form', $frm);
         $this->_template->addJs(['js/jquery.form.js']);
         $this->_template->render();
     }
@@ -375,6 +377,7 @@ class UsersController extends AdminBaseController
     {
         $keyword = FatApp::getPostedData('keyword', FatUtility::VAR_STRING, '');
         $isTeacher = FatApp::getPostedData('user_is_teacher', FatUtility::VAR_STRING, '');
+        $isAffiliate = FatApp::getPostedData('user_is_affiliate', FatUtility::VAR_STRING, '');
         if (empty($keyword)) {
             FatUtility::dieJsonSuccess(['data' => []]);
         }
@@ -389,6 +392,9 @@ class UsersController extends AdminBaseController
         }
         if ($isTeacher == AppConstant::YES) {
             $srch->addCondition('user_is_teacher', '=', AppConstant::YES);
+        }
+        if ($isAffiliate == AppConstant::YES) {
+            $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);
         }
         $srch->addOrder('full_name', 'ASC');
         $srch->setPageSize(20);
