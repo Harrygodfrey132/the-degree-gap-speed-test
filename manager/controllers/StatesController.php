@@ -106,7 +106,7 @@ class StatesController extends AdminBaseController
         }
         $data = [
             'stateId' => $state->getMainTableRecordId(),
-            'msg' => Label::getLabel('LBL_UPDATED_SUCCESSFULLY')
+            'msg' => Label::getLabel('LBL_STATE_SETUP_SUCCESSFUL')
         ];
         FatUtility::dieJsonSuccess($data);
     }

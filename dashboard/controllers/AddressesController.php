@@ -71,7 +71,7 @@ class AddressesController extends DashboardController
             FatUtility::dieJsonError($usrAdd->getError());
         }
         $data = [
-            'msg' => Label::getLabel('LBL_UPDATED_SUCCESSFULLY')
+            'msg' => Label::getLabel('LBL_ADDRESS_SETUP_SUCCESSFUL')
         ];
         FatUtility::dieJsonSuccess($data);
     }
