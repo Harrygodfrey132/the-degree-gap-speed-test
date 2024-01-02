@@ -251,7 +251,7 @@ $submitBtn = $frm->getField('btn_submit');
 
         function setFormValues(place) {
             var buildingNo = place.address_components[0].long_name;
-            var street = place.address_components[1].long_name + ',' + place.address_components[2].long_name;
+            var street = place.address_components[1].long_name + ', ' + place.address_components[2].long_name;
             var pin = place.address_components[place.address_components.length - 1].long_name;
             var city = place.address_components[place.address_components.length - 4].long_name;
 
@@ -260,10 +260,10 @@ $submitBtn = $frm->getField('btn_submit');
             document.frmAddressInfo.usradd_latitude.value = place.geometry.location.lat();
             document.frmAddressInfo.usradd_longitude.value = place.geometry.location.lng();
             document.frmAddressInfo.usradd_zipcode.value = pin;
-            document.frmAddressInfo.usradd_address.value = buildingNo + ',' + street;
+            document.frmAddressInfo.usradd_address.value = buildingNo + ', ' + street;
             document.frmAddressInfo.usradd_city.value = city;
             $('#google-autocomplete').val(place.formatted_address);
-            setInfoWindow(buildingNo + ',' + street, place.name);
+            setInfoWindow(buildingNo + ', ' + street, place.name);
         }
 
         function setMarker(latlng) {
