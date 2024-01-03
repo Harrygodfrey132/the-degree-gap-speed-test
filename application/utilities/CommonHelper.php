@@ -277,7 +277,6 @@ class CommonHelper
             'text/x-comma-separated-values',
             'text/comma-separated-values',
             'application/octet-stream',
-            'application/vnd.ms-excel',
             'application/x-csv',
             'text/x-csv',
             'text/csv',
