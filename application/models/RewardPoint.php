@@ -344,13 +344,6 @@ class RewardPoint extends MyAppModel
             $this->error = Label::getLabel('LBL_YOU_HAVE_ALREADY_REDEEMED_POINTS');
             return false;
         }
-        $minimumPoints =  FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
-        if ($points <= $minimumPoints) {
-            $lbl = Label::getLabel('LBL_REWARD_POINTS_LESS_THAN_{points}_CANNOT_BE_REDEEMED');
-            $label = str_replace('{points}', $minimumPoints,  $lbl);
-            $this->error = $label;
-            return false;
-        }
         $db = FatApp::getDb();
         $db->startTransaction();
         $amount =  self::convertToValue($points);
