@@ -572,3 +572,14 @@ CREATE TABLE `tbl_affiliate_stats` (
 
 
 ALTER TABLE `tbl_order_lessons` ADD `ordles_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordles_metool_id`;
+
+
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'NOTIFI_TITLE_TYPE_ORDER_COMMISSSION_CREDIT', 'Order commission created');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'NOTIFI_DESC_TYPE_ORDER_COMMISSSION_AMOUNT_CREDIT_{message}', 'Order Commission credit {message}');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES
+(NULL, 1, 'NOTIFI_TITLE_TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE', 'Registration Commisssion Credited'),
+(NULL, 1, 'NOTIFI_DESC_TYPE_SIGNUP_COMMISSSION_{rewards}_CREDIT_TO_AFFILIATE_{message}', 'Registration Commisssion {rewards} Credited - {message}');
+
+
+ALTER TABLE `tbl_order_classes` ADD `ordcls_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordcls_ended_by`;
+ALTER TABLE `tbl_order_courses` ADD `ordcrs_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordcrs_updated`;

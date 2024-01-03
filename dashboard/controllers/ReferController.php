@@ -104,7 +104,7 @@ class ReferController extends DashboardController
 
             $srch = new SearchBase(User::DB_TBL, 'user');
             $srch->joinTable(User::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
-            $srch->addCondition('user_affiliate_user_id', '=', $this->siteUserId);
+            $srch->addCondition('user_referred_by', '=', $this->siteUserId);
             if (isset($post['keyword']) && !empty($post['keyword'])) {
                 $cnd = $srch->addCondition('mysql_func_CONCAT(user_first_name," ", user_last_name)', 'like', '%' . trim($post['keyword']) . '%', 'AND', true);
                 $cnd->attachCondition('user_first_name', 'LIKE', '%' . trim($post['keyword']) . '%');

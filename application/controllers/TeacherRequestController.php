@@ -680,8 +680,9 @@ class TeacherRequestController extends MyAppController
             'user_timezone' => MyUtility::getSiteTimezone(),
         ]);
 
+        $refUserId = User::getReferrerId(UserAuth::getReferal()); 
         if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE') || FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS')) {
-            $userData['user_referred_by'] = User::getReferrerId(UserAuth::getReferal());   
+            $userData['user_referred_by'] = $refUserId;   
         }
 
         $user = new User();
@@ -705,16 +706,19 @@ class TeacherRequestController extends MyAppController
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }
-        $record = new RewardPoint($userId);
-        if (!$record->registerRewards()) {
-            $db->rollbackTransaction();
-            FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
-        }
-        $record = new User();
-        if (!$record->settleAffiliateSignupCommission($userId)) {
-            $db->rollbackTransaction();
-            FatUtility::dieJsonError(Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET'));
-        }
+        if(!User::isAffilate($refUserId)){
+            $record = new RewardPoint($userId);
+            if (!$record->registerRewards()) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
+            }
+        }else{
+            $record = new User();
+            if (!$record->settleAffiliateSignupCommission($userId)) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET'));
+            }
+        } 
         if (!$db->commitTransaction()) {
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }

@@ -272,11 +272,11 @@ class Notification extends FatModel
                 break;
             case static::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE:
                 $title = Label::getLabel('NOTIFI_TITLE_TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
-                $desc = Label::getLabel('NOTIFI_DESC_TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
+                $desc = Label::getLabel('NOTIFI_DESC_TYPE_SIGNUP_COMMISSSION_{rewards}_CREDIT_TO_AFFILIATE_{message}', $langId);
                 break; 
             case static::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE:
-                $title = Label::getLabel('NOTIFI_TITLE_TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
-                $desc = Label::getLabel('NOTIFI_DESC_TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE', $langId);
+                $title = Label::getLabel('NOTIFI_TITLE_TYPE_ORDER_COMMISSSION_CREDIT', $langId);
+                $desc = Label::getLabel('NOTIFI_DESC_TYPE_ORDER_COMMISSSION_AMOUNT_CREDIT_{message}', $langId);
                 break;      
                   
         }

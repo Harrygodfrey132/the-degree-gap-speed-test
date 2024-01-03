@@ -781,25 +781,25 @@ class User extends MyAppModel
         }
         
         $user = User::getDetail($userId);
-        if(empty($user) || $user['user_verified'] == NULL || $user['user_affiliate_user_id'] < 1 || $user['user_is_affiliate'] == AppConstant::YES){
+        if(empty($user) || $user['user_verified'] == NULL || $user['user_referred_by'] < 1 || $user['user_is_affiliate'] == AppConstant::YES){
             return true;
         }        
         
-        $affiliate = User::getDetail($user['user_affiliate_user_id']);
+        $affiliate = User::getDetail($user['user_referred_by']);
         if(empty($affiliate) || $affiliate['user_verified'] == NULL || $affiliate['user_is_affiliate'] == AppConstant::NO){
             return true;
         }
 
         $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
-        $txn = new Transaction($user['user_affiliate_user_id'], Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
+        $txn = new Transaction($user['user_referred_by'], Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
         if (!$txn->credit($affCommisssion, $comment)) {
             return false;
         }
-        if(!$this->updateAffiliateStats($user['user_affiliate_user_id'])){
+        if(!$this->updateAffiliateStats($user['user_referred_by'],Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION)){
             return false;
         }
-        $notifi = new Notification($user['user_affiliate_user_id'], Notification::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE);
+        $notifi = new Notification($user['user_referred_by'], Notification::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE);
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
         $vars = ['{rewards}' => $affCommisssion, '{message}' => $comment];
         if (!$notifi->sendNotification($vars)) {
@@ -816,20 +816,16 @@ class User extends MyAppModel
      * @return int
      */
 
-    public function getAffiliateReferalCount(int $userId)
+    public function getReferalCount(int $userId)
     {
         if($userId < 1){
             return 0;
         }
-        /* $user = User::getDetail($userId);
-        if(empty($user) || $user['user_verified'] == NULL  || $user['user_is_affiliate'] == AppConstant::NO){
-            return 0;
-        }*/   
         $srch = new SearchBase(User::DB_TBL_SETTING, 'user');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addFld('COUNT(*) as total');  
-        $srch->addCondition('user_affiliate_user_id', '=', $userId);
+        $srch->addCondition('user_referred_by', '=', $userId);
         return FatApp::getDb()->fetch($srch->getResultSet())['total'];
 
     }
@@ -850,7 +846,7 @@ class User extends MyAppModel
         if($type == Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION){
             $row = [
                 'afstat_user_id' =>  $userId,
-                'afstat_referees' => $this->getAffiliateReferalCount($userId),
+                'afstat_referees' => $this->getReferalCount($userId),
                 'afstat_signup_revenue' => $this->getAffiliateCommission($userId , $type)
             ];
         }
@@ -910,6 +906,24 @@ class User extends MyAppModel
         $srch->addFld('user_id');
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         return FatUtility::int($row['user_id'] ?? 0);
+    }
+
+    public static function isAffilate(int $userId) : bool
+    {
+        if($userId < 1){
+            return false;
+        }
+        $srch = new SearchBase(static::DB_TBL,'user');
+        $srch->addCondition('user.user_id', '=', $userId);
+        $srch->addCondition('user_active', '=', AppConstant::YES);
+        $srch->addDirectCondition('user_referred_by IS NOT NULL');
+        $srch->addDirectCondition('user_verified IS NOT NULL');
+        $srch->addDirectCondition('user_deleted IS NULL');
+        $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);
+        $srch->doNotCalculateRecords();
+        $srch->addFld('COUNT(*) as total');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return (FatUtility::int($row['total']) == 0);
     }
 
 }

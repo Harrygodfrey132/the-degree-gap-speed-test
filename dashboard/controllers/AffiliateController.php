@@ -28,18 +28,11 @@ class AffiliateController extends DashboardController
         $refSignupEarning = $stats->getEarning(MyDate::TYPE_ALL, Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
         $refOrderEarning = $stats->getEarning(MyDate::TYPE_ALL, Transaction::TYPE_REFERRAL_ORDER_COMMISSION);
         $this->sets([
-            'referralsCount' => (new User())->getAffiliateReferalCount($this->siteUserId),
+            'referralsCount' => (new User())->getReferalCount($this->siteUserId),
             'totalSignupCommission' => $refSignupEarning['earning'] ?? 0,
             'totalOrderCommission' => $refOrderEarning['earning'] ?? 0,
             'walletBalance' => User::getWalletBalance($this->siteUserId),
         ]);
-        if (API_CALL) {
-            $this->sets([
-                'referralsCount' => (new User())->getAffiliateReferalCount($this->siteUserId),
-                'totalCommission' => $earningData['earning'] ?? 0,
-                'walletBalance' => User::getWalletBalance($this->siteUserId),
-            ]);
-        } 
         $this->_template->render();
     }
 
