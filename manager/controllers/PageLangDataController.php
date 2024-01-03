@@ -153,7 +153,7 @@ class PageLangDataController extends AdminBaseController
         }
         FatUtility::dieJsonSuccess([
             'msg' => Label::getLabel('LBL_SETUP_SUCCESSFUL'),
-            'plangId' => $pageId, 'langId' => $newTabLangId
+            'plangId' => $epage->getMainTableRecordId(), 'langId' => $newTabLangId
         ]);
     }
 
