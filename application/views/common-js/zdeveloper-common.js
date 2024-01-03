@@ -355,17 +355,23 @@ $(document).ready(function () {
             newsletterAjaxRuning = false;
         }, {fOutMode: 'json', failed: true});
     };
+    resetDeviceIframe = function (frame) {
+        if ($(window).width() < 576) {
+            return;
+        }
+        resetIframe(frame);
+    }
     resetIframe = function (frame) {
-        var height = $(frame).contents().height();
-        $(frame).css({height: height + 'px'});
-        $(frame).parent('.iframe-content').css('height', height + 'px');
+        setTimeout(() => {
+            var height = $(frame).contents().height();
+            $(frame).css({ height: height + 'px' });
+            $(frame).parent().css({ height: height + 'px' });
+        }, 100);
     };
     resetIframes = function () {
         $('.iframe-content').each(function () {
             var iframe = $(this).children('iframe');
-            var height = iframe.contents().height();
-            iframe.css({height: height + 'px'});
-            $(this).css('height', height + 'px');
+            resetIframe(iframe);
         });
     };
 

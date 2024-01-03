@@ -351,9 +351,11 @@ $(document).ready(function () {
         $('.subheader .nav__dropdown-target').fadeOut();
     };
     resetIframe = function (frame) {
-        var height = $(frame).contents().height();
-        $(frame).css({ height: height + 'px' });
-        $(frame).parent('.iframe-content').css('height', height + 'px');
+        setTimeout(() => {
+            var height = $(frame).contents().height();
+            $(frame).css({height: height + 'px'});
+            $(frame).parent('.iframe-content').css('height', height + 'px');
+        }, 100);
     };
 })(jQuery);
 function setCookie(key, value) {
