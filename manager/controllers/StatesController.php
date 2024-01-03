@@ -44,8 +44,9 @@ class StatesController extends AdminBaseController
         $srch->joinTable(Country::DB_TBL, 'LEFT JOIN', 'c.country_id = st.state_country_id', 'c');
         $srch->addMultipleFields(['st.*', 'IFNULL(stlang.state_name, st.state_identifier) as state_name', 'c.country_identifier']);
         if (!empty($post['keyword'])) {
-            $condition = $srch->addCondition('stlang.state_name', 'like', '%' . $post['keyword']);
+            $condition = $srch->addCondition('stlang.state_name', 'like', '%' . $post['keyword'] . '%');
             $condition->attachCondition('st.state_identifier', 'like', '%' . $post['keyword'] . '%', 'OR');
+            $condition->attachCondition('st.state_code', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
         if (!empty($post['state_country_id'])) {
             $srch->addCondition('st.state_country_id', '=', $post['state_country_id']);
