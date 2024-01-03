@@ -914,12 +914,13 @@ class User extends MyAppModel
             return false;
         }
         $srch = new SearchBase(static::DB_TBL,'user');
+        $srch->joinTable(static::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
         $srch->addCondition('user.user_id', '=', $userId);
         $srch->addCondition('user_active', '=', AppConstant::YES);
+        $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);       
         $srch->addDirectCondition('user_referred_by IS NOT NULL');
         $srch->addDirectCondition('user_verified IS NOT NULL');
         $srch->addDirectCondition('user_deleted IS NULL');
-        $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);
         $srch->doNotCalculateRecords();
         $srch->addFld('COUNT(*) as total');
         $row = FatApp::getDb()->fetch($srch->getResultSet());

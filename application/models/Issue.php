@@ -1122,7 +1122,7 @@ class Issue extends MyAppModel
         if(!$userObj->updateAffiliateStats($data['user_id'],Transaction::TYPE_REFERRAL_ORDER_COMMISSION)){
             return false;
         }
-        $notifi = new Notification($user['user_id'], Notification::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE);
+        $notifi = new Notification($data['user_id'], Notification::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE);
         $comment = str_replace(['{user}','{rewards}'], [$data['username']], Label::getLabel('LBL_PURCHASE_COMMISSION_{rewards}_RECEIVED_ON_REFERAL_{user}'));
         $vars = ['{message}' => $comment ];
         if (!$notifi->sendNotification($vars)) {
