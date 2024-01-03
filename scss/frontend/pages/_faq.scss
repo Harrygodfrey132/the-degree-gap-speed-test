@@ -171,6 +171,11 @@
                 }
             }
         }
+        &.is-active{
+            .faq-answer{
+                display:block !important;
+            }
+        }
     }
     .is-active{
         .faq-title{
