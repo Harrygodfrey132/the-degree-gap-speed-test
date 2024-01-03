@@ -6465,6 +6465,8 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
           line-height: 25px; } }
       .faq-container .faq-row .faq-answer p:last-child {
         margin-bottom: 0; }
+  .faq-container .faq-row.is-active .faq-answer {
+    display: block !important; }
 
 .faq-container .is-active .faq-title h5 {
   color: var(--color-primary); }
@@ -10963,7 +10965,9 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
     width: 80px;
     margin-top: 0.3rem; }
   .video-item__content {
-    width: calc(100% - 100px);
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;

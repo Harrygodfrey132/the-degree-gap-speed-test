@@ -517,7 +517,7 @@ $video-item: 'video-item';
 .#{$video-item} {
     &{display: flex; justify-content: space-between;width: 100%; cursor: pointer; padding: theme('padding.3') theme('padding.5') theme('padding.3');
         &__media{width: 80px; margin-top: 0.3rem;}
-        &__content{ width: calc(100% - 100px); display: flex; justify-content: space-between;}
+        &__content{ flex:1; display: flex; justify-content: space-between;}
         &__title{max-width: 80%; line-height: 1.7; font-size: theme('font.size.small'); display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;  
