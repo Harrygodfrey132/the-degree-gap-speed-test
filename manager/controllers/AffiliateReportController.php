@@ -17,7 +17,8 @@ class AffiliateReportController extends AdminBaseController
     public function __construct(string $action)
     {
         parent::__construct($action);
-        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::NO) {
+        if(!User::isAffiliateEnabled()){
+            FatUtility::exitWithErrorCode(404);
         }
         $this->objPrivilege->canViewAffiliateCommission();
     }

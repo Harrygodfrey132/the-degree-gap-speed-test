@@ -764,32 +764,6 @@ class User extends MyAppModel
     }
 
     /**
-     * Get By Username
-     * 
-     * @param string $username
-     * @param array $fields
-     * @return null|array
-     */
-    public static function getByReferal(string $code, array $fields = null)
-    {
-        $srch = new SearchBase(User::DB_TBL, 'user');
-        $srch->joinTable(User::DB_TBL_SETTING, 'INNER JOIN', 'user.user_id=uset.user_id', 'uset');
-        if (is_null($fields)) {
-            $fields = [
-                'user.user_id as user_id', 'user_first_name', 'user_last_name', 'user_email',
-                'user_username', 'user_password', 'user_timezone', 'user_gender', 'user_lang_id',
-                'user_country_id', 'user_is_teacher', 'user_active', 'user_verified', 'user_dashboard',
-                'user_is_affiliate'
-            ];
-        }
-        $srch->addMultipleFields($fields);
-        $srch->addCondition('user_referral_code', '=', $code);
-        $srch->addDirectCondition('user_deleted IS NULL');
-        $srch->doNotCalculateRecords();
-        return FatApp::getDb()->fetch($srch->getResultSet());
-    }
-
-    /**
      * Settle Affiliate Referal Signup Commission
      * 
      * @param int $userId
@@ -798,7 +772,7 @@ class User extends MyAppModel
      */
     public function  settleAffiliateSignupCommission(int $userId)
     {
-        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0)  == AppConstant::NO) {
+        if(!User::isAffiliateEnabled()){
             return true;
         }
         $affCommisssion = FatApp::getConfig('CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', FatUtility::VAR_FLOAT, 0);
@@ -822,7 +796,7 @@ class User extends MyAppModel
         if (!$txn->credit($affCommisssion, $comment)) {
             return false;
         }
-        if(!$this->updateAffiliateSignupStats($user['user_affiliate_user_id'])){
+        if(!$this->updateAffiliateStats($user['user_affiliate_user_id'])){
             return false;
         }
         $notifi = new Notification($user['user_affiliate_user_id'], Notification::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE);
@@ -868,16 +842,24 @@ class User extends MyAppModel
      * @return array
      */
 
-    public function updateAffiliateSignupStats(int $userId): bool
+    public function updateAffiliateStats(int $userId, int $type): bool
     {
         if($userId < 1){
             return false;
         }
-        $row = [
-            'afstat_user_id' =>  $userId,
-            'afstat_referees' => $this->getAffiliateReferalCount($userId),
-            'afstat_signup_revenue' => $this->getAffiliateSignupCommission($userId)
-        ];
+        if($type == Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION){
+            $row = [
+                'afstat_user_id' =>  $userId,
+                'afstat_referees' => $this->getAffiliateReferalCount($userId),
+                'afstat_signup_revenue' => $this->getAffiliateCommission($userId , $type)
+            ];
+        }
+        if($type == Transaction::TYPE_REFERRAL_ORDER_COMMISSION){
+            $row = [
+                'afstat_user_id' =>  $userId,
+                'afstat_order_revenue' => $this->getAffiliateCommission($userId, $type)
+            ];
+        }
         $record = new TableRecord(User::DB_TBL_AFFILIATE_STAT);
         $record->assignValues($row);
         if (!$record->addNew([], $row)) {
@@ -887,7 +869,7 @@ class User extends MyAppModel
         return true;
     }
 
-    public function getAffiliateSignupCommission($userId)
+    public function getAffiliateCommission(int $userId, int $type = 0)
     {
         if($userId < 1){
             return 0;
@@ -895,9 +877,39 @@ class User extends MyAppModel
         $srch = new SearchBase(Transaction::DB_TBL, 'ut');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addCondition('usrtxn_type', '=', Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
+        if($type > 0){
+            $srch->addCondition('usrtxn_type', '=', Transaction::TYPE_REFERRAL_ORDER_COMMISSION);       
+        }
         $srch->addCondition('usrtxn_user_id', '=', $userId);
         $srch->addFld('SUM(usrtxn_amount) AS total');
         return FatApp::getDb()->fetch($srch->getResultSet())['total'];
     }
+
+     /**
+     * Return affiliate enabled/disabled status
+     *
+     * @return boolean
+     */
+    public static function isAffiliateEnabled()
+    {
+        $status = FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0);
+        return (bool) $status;      
+    }
+
+      /**
+     * Get Referrer Id
+     * 
+     * @param string $code
+     * @return int $userId
+     */
+    public static function getReferrerId(string $code): int
+    {
+        $srch = new SearchBase(UserSetting::DB_TBL);
+        $srch->addCondition('user_referral_code', '=', $code);
+        $srch->doNotCalculateRecords();
+        $srch->addFld('user_id');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return FatUtility::int($row['user_id'] ?? 0);
+    }
+
 }

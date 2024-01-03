@@ -31,9 +31,7 @@ class DashboardController extends MyAppController
             FatApp::redirectUser(MyUtility::makeUrl('TeacherRequest', 'form', [], CONF_WEBROOT_FRONTEND));
         }
         if ($this->siteUserType == User::AFFILIATE) {
-            $isAffiliateModEnabled = FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0);
-            if(!$isAffiliateModEnabled)
-            {
+            if(!User::isAffiliateEnabled()){
                 FatUtility::exitWithErrorCode(404);
             }
             $controllers = [

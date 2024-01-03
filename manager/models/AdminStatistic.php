@@ -55,7 +55,7 @@ class AdminStatistic
             $stats['TM_REFUNDED_COURSES'] = static::getRefundedCourses();
             $stats['ALL_REFUNDED_COURSES'] = static::getRefundedCourses(true);
         }
-        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
+        if (User::isAffiliateEnabled()) {
             $stats['TM_AFFILIATES_TOTAL'] = static::getUsersTotal(false, User::AFFILIATE);
             $stats['ALL_AFFILIATES_TOTAL'] = static::getUsersTotal(true, User::AFFILIATE);
         }

@@ -782,8 +782,7 @@ class GuestUserController extends MyAppController
     */
     public function affiliateSignupForm()
     {        
-        $isAffiliateModEnabled = FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0);
-        if(!$isAffiliateModEnabled)
+        if(!User::isAffiliateEnabled())
         {
             Message::addErrorMessage(Label::getLabel('LBL_AFFILIATE_MODULE_IS_NOT_ENABLED'));
             FatApp::redirectUser(MyUtility::makeUrl('Home'));
@@ -812,11 +811,8 @@ class GuestUserController extends MyAppController
     */
 
     public function affiliateSignupSetup()
-    {   
-       
-        $isAffiliateModEnabled = FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0);
-        if(!$isAffiliateModEnabled)
-        {
+    {          
+        if(!User::isAffiliateEnabled()){
             MyUtility::dieJsonError(Label::getLabel('LBL_AFFILIATE_MODULE_IS_NOT_ENABLED'));
         }
         $frm = $this->getSignupForm();
@@ -828,14 +824,11 @@ class GuestUserController extends MyAppController
             MyUtility::dieJsonError(Label::getLabel('MSG_PASSWORD_MUST_BE_EIGHT_ALPHANUMERIC'));
         }
         $auth = new UserAuth();
-        if (!$auth->AffiliateSignup($post)) {
+        if (!$auth->affiliateSignup($post)) {
             MyUtility::dieJsonError($auth->getError());
         }
         $autoLogin = false;
         $user = User::getByEmail($post['user_email']);
-        if (API_CALL) {
-            User::setDevice(FatUtility::int($user['user_id']));
-        }
         $response = $auth->sendSignupEmails($user);
         if (!empty($response)) {
             MyUtility::dieJsonSuccess([
@@ -860,11 +853,6 @@ class GuestUserController extends MyAppController
             $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_PLEASE_WAIT!..');
         }
         $response = ['msg' => $msg, 'redirectUrl' => $redirectUrl, 'autoLogin' => $autoLogin];
-        if (API_CALL && $autoLogin) {
-            $response['token'] = $auth->getToken();
-            $response['user'] = User::getDetail(UserAuth::getLoggedUserId());
-            $response['user']['user_photo'] = User::getPhoto(UserAuth::getLoggedUserId());
-        }
         MyUtility::dieJsonSuccess($response);
     }
 

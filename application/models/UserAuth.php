@@ -315,19 +315,9 @@ class UserAuth extends FatModel
             'user_lang_id' => MyUtility::getSiteLangId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ];
-        if (!empty(UserAuth::getReferal())) {
-            $referalUserArr = User::getByReferal(UserAuth::getReferal());
-            if (!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
-                $userData['user_affiliate_user_id'] = $referalUserArr['user_id'];
-            }
-            elseif(!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::NO && !empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {                   
-                $userData['user_referred_by'] = $referalUserArr['user_id'];                   
-            }           
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE') || FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS')) {
+            $userData['user_referred_by'] = User::getReferrerId(UserAuth::getReferal());   
         }
-        /* if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
-        }
-        */
         $db = FatApp::getDb();
         if (!$db->startTransaction()) {
             $this->error = Label::getLabel('ERR_SOMETHING_WENT_WRONG');
@@ -593,18 +583,11 @@ class UserAuth extends FatModel
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone()
         ];
-        if (!empty(UserAuth::getReferal())) {
-            $referalUserArr = User::getByReferal(UserAuth::getReferal());
-            if (!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
-                $userData['user_affiliate_user_id'] = $referalUserArr['user_id'];
-            }
-            elseif(!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::NO && !empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {                   
-                $userData['user_referred_by'] = $referalUserArr['user_id'];                   
-            }           
+
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE') || FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS')) {
+            $userData['user_referred_by'] = User::getReferrerId(UserAuth::getReferal());   
         }
-        /*if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
-        } */
+
         $userObj = new User();
         $userObj->assignValues($userData);
         $userObj->setFldValue('user_active', AppConstant::YES);
@@ -714,18 +697,9 @@ class UserAuth extends FatModel
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ];
-        if (!empty(UserAuth::getReferal())) {
-            $referalUserArr = User::getByReferal(UserAuth::getReferal());
-            if (!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
-                $userData['user_affiliate_user_id'] = $referalUserArr['user_id'];
-            }
-            elseif(!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::NO && !empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {                   
-                $userData['user_referred_by'] = $referalUserArr['user_id'];                   
-            }           
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE') || FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS')) {
+            $userData['user_referred_by'] = User::getReferrerId(UserAuth::getReferal());   
         }
-        /*if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
-        } */
         $userObj = new User();
         $userObj->assignValues($userData);
         $userObj->setFldValue('user_active', AppConstant::YES);
@@ -838,18 +812,9 @@ class UserAuth extends FatModel
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ];
-        if (!empty(UserAuth::getReferal())) {
-            $referalUserArr = User::getByReferal(UserAuth::getReferal());
-            if (!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
-                $userData['user_affiliate_user_id'] = $referalUserArr['user_id'];
-            }
-            elseif(!empty($referalUserArr) && $referalUserArr['user_is_affiliate'] == AppConstant::NO && !empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {                   
-                $userData['user_referred_by'] = $referalUserArr['user_id'];                   
-            }           
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE') || FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS')) {
+            $userData['user_referred_by'] = User::getReferrerId(UserAuth::getReferal());   
         }
-        /*if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
-        }*/
         $userObj = new User();
         $userObj->assignValues($userData);
         $userObj->setFldValue('user_active', AppConstant::YES);
@@ -1029,7 +994,7 @@ class UserAuth extends FatModel
         return $frm;
     }
 
-    public function AffiliateSignup(array $data): bool
+    public function affiliateSignup(array $data): bool
     {
         if (
                 empty($data['user_email']) || empty($data['user_password']) ||
@@ -1050,9 +1015,6 @@ class UserAuth extends FatModel
             'user_is_affiliate' => AppConstant::YES,
             'user_referral_code' => uniqid(),
         ];
-        /*if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
-        }*/
         $db = FatApp::getDb();
         if (!$db->startTransaction()) {
             $this->error = Label::getLabel('ERR_SOMETHING_WENT_WRONG');
@@ -1071,7 +1033,6 @@ class UserAuth extends FatModel
             $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');
             return false;
         }
-        $userId = $user->getMainTableRecordId();
         if (!$user->setSettings($userData)) {
             $db->rollbackTransaction();
             $this->error = Label::getLabel('MSG_SETTINGS_COULD_NOT_BE_SET');
@@ -1082,17 +1043,6 @@ class UserAuth extends FatModel
             $this->error = Label::getLabel('MSG_PASSWORD_COULD_NOT_BE_SET');
             return false;
         }
-        /*if (!$user->assignGiftCard($data['user_email'])) {
-            $db->rollbackTransaction();
-            $this->error = Label::getLabel('MSG_GIFTCARD_COULD_NOT_BE_SET');
-            return false;
-        }
-         $record = new RewardPoint($userId);
-        if (!$record->registerRewards()) {
-            $db->rollbackTransaction();
-            $this->error = Label::getLabel('MSG_REWARDS_COULD_NOT_BE_SET');
-            return false;
-        } */
         if (!$db->commitTransaction()) {
             $this->error = Label::getLabel('ERR_SOMETHING_WENT_WRONG');
             return false;

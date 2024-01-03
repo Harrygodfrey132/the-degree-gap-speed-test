@@ -801,12 +801,24 @@ class Issue extends MyAppModel
             $affiliateCommissionByTeacher = 0.00;
             $affiliateCommissionByLearner = 0.00;
             $affiliateCommission = 0.00;           
-            if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES && empty($lesson['repiss_id']) && $lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
+            if (User::isAffiliateEnabled() && empty($lesson['repiss_id']) && $lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
                 $learner = User::getDetail($lesson['order_user_id']);
-                if( $learner['user_affiliate_user_id'] > 0){
+                if($learner['user_affiliate_user_id'] > 0){
                     $learnerAffiliatecommission =  AffiliateCommission::getCommission($learner['user_affiliate_user_id']);                       
                     $affiliateCommissionByLearner = ($learnerAffiliatecommission['afcomm_commission'] / 100) * $lesson['ordles_amount']; 
-                                        
+                    $data = [
+                        'user_affiliate_user_id' => $learner['user_affiliate_user_id'],
+                        'order_id' => $lesson['ordles_order_id'],
+                        'username' => $learner['user_first_name']. " " . $learner['user_last_name'],
+                        'commission' =>  $affiliateCommissionByLearner,
+                        'type'  => User::LEARNER,
+                    ];
+
+                    if(!$this->settleAffiliateSessionCommission($data)){
+
+                    }                        
+                
+                
                 }
 
                 $teacher = User::getDetail($lesson['ordles_teacher_id']);
@@ -834,7 +846,7 @@ class Issue extends MyAppModel
             }
 
             /* settle Affiliate Order Commission */
-            if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0) == AppConstant::YES) {
+            if (User::isAffiliateEnabled()) {
                 if (empty($lesson['repiss_id']) && $lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
                     if(!$this->settleAffiliateSessionCommission($lesson['order_user_id'], $lesson['ordles_teacher_id'], $lesson['ordles_id'], Order::TYPE_LESSON)){
                         $this->error = Label::getLabel('LBL_PLEASE_TRY_AGAIN');;
@@ -1058,8 +1070,33 @@ class Issue extends MyAppModel
         return current($issues);
     }
 
-    private function settleAffiliateSessionCommission()
-    {
-
+    private function settleAffiliateSessionCommission(array $data)
+    {       
+        $affiliate = User::getDetail($data['user_affiliate_user_id']);
+        if(empty($affiliate) || $affiliate['user_verified'] == NULL || $affiliate['user_is_affiliate'] == AppConstant::NO){
+            return true;
+        }
+        if($data['type'] == User::LEARNER){
+            $msg = Label::getLabel('LBL_PURCHASE_COMMISSION_RECEIVED_{orderid}_BY_{referral}');                   
+        }
+        if($data['type'] == User::LEARNER){
+            $msg = Label::getLabel('LBL_COMMISSION_RECEIVED_SESSION_DELIVERED_SUCCESSFULLY_{orderid}_BY_{referral}');                
+        }
+        $comment = str_replace(['{orderid}', '{referral}'], [$data['order_id'], $data['username']], $msg);
+        $txn = new Transaction($data['user_affiliate_user_id'], Transaction::TYPE_REFERRAL_ORDER_COMMISSION);
+        if (!$txn->credit($data['commission'], $comment)) {
+            return false;
+        }
+        $userObj = new User();
+        if(!$userObj->updateAffiliateStats($data['user_affiliate_user_id'],Transaction::TYPE_REFERRAL_ORDER_COMMISSION)){
+            return false;
+        }
+        $notifi = new Notification($user['user_affiliate_user_id'], Notification::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE);
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
+        $vars = ['{rewards}' => $data['commission'], '{message}' => $comment];
+        if (!$notifi->sendNotification($vars)) {
+            return false;
+        }
+        return true;
     }
 }
