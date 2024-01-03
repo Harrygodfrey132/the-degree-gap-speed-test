@@ -825,7 +825,8 @@
                 $objPrivilege->canViewLessonLanguages(true) || $objPrivilege->canViewClassLanguages(true) ||
                 $objPrivilege->canViewTeacherPerformance(true) || $objPrivilege->canViewLessonStatsReport(true) ||
                 $objPrivilege->canViewSalesReport(true) || $objPrivilege->canViewSettlementsReport(true) ||
-                $objPrivilege->canViewAdminEarningsReport(true)
+                $objPrivilege->canViewAdminEarningsReport(true) ||
+                (User::isAffiliateEnabled() && $objPrivilege->canViewAffiliateReport(true))
             ) {
             ?>
                 <li class="menu-item dropdownJs">
@@ -900,6 +901,15 @@
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('admin-earnings'); ?>">
                                         <span class="nav_text navTextJs">
                                             <?php echo Label::getLabel('LBL_ADMIN_EARNINGS'); ?>
+                                        </span>
+                                    </a>
+                                </li>
+                            <?php } 
+                             if ($objPrivilege->canViewAffiliateReport(true)) { ?>
+                                <li class="nav_item navItemJs">
+                                    <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('affiliate-report'); ?>">
+                                        <span class="nav_text navTextJs">
+                                            <?php echo Label::getLabel('LBL_AFFILIATE_REPORT'); ?>
                                         </span>
                                     </a>
                                 </li>
