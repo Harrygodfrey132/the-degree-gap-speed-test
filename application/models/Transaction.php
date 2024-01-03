@@ -184,7 +184,8 @@ class Transaction extends MyAppModel
             static::TYPE_SUPPORT_CREDIT => Label::getLabel('TXN_SUPPORT_CREDIT'),
             static::TYPE_SUPPORT_DEBIT => Label::getLabel('TXN_SUPPORT_DEBIT'),
             static::TYPE_REWARD_POINTS_REDEEMED => Label::getLabel('TXN_REWARD_POINTS_REDEEMED'),
-            static::TYPE_REFERRAL_SIGNUP_COMMISSION => Label::getLabel('TXN_REFERRAL_SIGNUP_COMMISSION')
+            static::TYPE_REFERRAL_SIGNUP_COMMISSION => Label::getLabel('TXN_REFERRAL_SIGNUP_COMMISSION'),
+            static::TYPE_REFERRAL_ORDER_COMMISSION => Label::getLabel('TXN_REFERRAL_ORDER_COMMISSION')
         ];
         return AppConstant::returArrValue($arr, $key);
     }
