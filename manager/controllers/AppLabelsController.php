@@ -177,7 +177,9 @@ class AppLabelsController extends AdminBaseController
         $langIndexLangIds = [];
         foreach ($firstLine as $key => $langCode) {
             if (!array_key_exists($langCode, $languages)) {
-                continue;
+                $msg = Label::getLabel('LBL_INVAILD_LANGUAGE_CODE');
+                $msg .= !empty($langCode) ? ' "' . $langCode . '"' : '';
+                FatUtility::dieJsonError($msg);
             }
             $langIndexLangIds[$key] = $languages[$langCode]['language_id'];
         }
@@ -186,6 +188,7 @@ class AppLabelsController extends AdminBaseController
         }
 
         /* import data */
+        $count = 0;
         while (($line = fgetcsv($csvFilePointer)) !== FALSE) {
             if ($line[0] != '') {
                 $labelKey = array_shift($line);
@@ -203,9 +206,12 @@ class AppLabelsController extends AdminBaseController
                         FatUtility::dieJsonError($label->getError());
                     }
                 }
+                $count++;
             }
         }
-
+        if ($count < 1) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_NO_DATA_IMPORTED.'));
+        }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_LABELS_DATA_IMPORTED_SUCCESSFULLY'));
     }
 
