@@ -95,7 +95,7 @@ $submitBtn->setFieldTagAttribute('class', 'btn btn--secondary btn--large btn--bl
         <?php } ?>
     </div>
 </section>
-<?php 
+<?php
 if (!empty($contentBlocks)) {
     foreach ($contentBlocks as $sn => $row) {
         switch ($row['epage_block_type']) {
@@ -139,7 +139,7 @@ if (!empty($contentBlocks)) {
                                 <h5><?php echo $ques['faq_title']; ?></h5>
                             </a>
                             <div class="faq-answer faq__target faq__target-js">
-                                <iframe onload="resetIframe(this)" src="<?php echo MyUtility::makeUrl('Faq', 'frame', [$ques['faq_id']]); ?>" style="border:none;width: 100%;height: 30px;"></iframe>
+                                <iframe src="<?php echo MyUtility::makeUrl('Faq', 'frame', [$ques['faq_id']]); ?>" style="border:none;width: 100%;height: 30px;"></iframe>
                             </div>
                         </div>
                     <?php } ?>
@@ -150,8 +150,9 @@ if (!empty($contentBlocks)) {
     <?php $this->includeTemplate('_partial/contact-us-section.php', ['siteLangId' => $siteLangId]); ?>
 <?php } ?>
 <script>
-    $(".faq__trigger-js").click(function (e) {
+    $(".faq__trigger-js").click(function(e) {
         e.preventDefault();
+        resetIframe($(this).siblings('.faq__target-js').children('iframe'));
         if ($(this).parents('.faq-group-js').hasClass('is-active')) {
             $(this).siblings('.faq__target-js').slideUp();
             $('.faq-group-js').removeClass('is-active');
@@ -161,9 +162,5 @@ if (!empty($contentBlocks)) {
             $('.faq__target-js').slideUp();
             $(this).siblings('.faq__target-js').slideDown(0);
         }
-        $iframe = $(this).siblings('.faq__target-js').children('iframe');
-        height = $iframe.contents().height();
-        $iframe.css({height: height + 'px'});
-        $(this).siblings('.faq__target-js').css('height', height + 35 + 'px');
     });
 </script>

@@ -89,6 +89,7 @@ $(document).ready(function () {
     if ($(window).width() < 576) {
         $(".panel-target-js").hide();
         $(".panel-trigger-js").click(function(e) {
+            resetIframe($(this).parent().find('.iframe-content iframe'));
             e.preventDefault();
             if ($(this).parents('.panel-content-js').hasClass('is-active')) {
                 $(this).siblings('.panel-target-js').slideUp();
