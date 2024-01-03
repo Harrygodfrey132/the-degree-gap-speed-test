@@ -53,7 +53,7 @@
 </section>
 <?php $this->includeTemplate('_partial/contact-us-section.php', ['siteLangId' => $siteLangId]); ?>
 <script>
-     $(".faq__trigger-js").click(function(e) {
+       $(".faq__trigger-js").click(function(e) {
         e.preventDefault();
         if ($(this).parents('.faq-group-js').hasClass('is-active')) {
             $(this).siblings('.faq__target-js').slideUp();
@@ -74,8 +74,12 @@
         });
         $(this).siblings('.faq__target-js').css('height', height + 35 + 'px');
     },10)
+      
+       
+    });
 
 
+    
     $(".faq-panel-js").click(function() {
         $(".faq-panel-js").parent().removeClass('is--active');
         $(".faq-container").hide();
