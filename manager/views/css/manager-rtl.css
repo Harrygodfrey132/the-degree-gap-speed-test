@@ -20278,7 +20278,7 @@ a.link {
   vertical-align: top;
   white-space: nowrap;
   margin: 0;
-  gap: .5rem; }
+  gap: 1.25rem; }
   .actions > li {
     display: inline-block;
     vertical-align: top;
@@ -20286,8 +20286,6 @@ a.link {
     .actions > li:last-child {
       margin-left: 0; }
     .actions > li > a {
-      width: 40px;
-      height: 40px;
       position: relative;
       z-index: 0;
       color: rgba(0, 0, 0, 0.67);
@@ -20323,8 +20321,8 @@ a.link {
         color: #0037B4; }
         .actions > li > a:hover::before {
           opacity: 1;
-          width: 100%;
-          height: 100%; }
+          width: 200%;
+          height: 200%; }
       .actions > li > a .svg {
         width: 18px;
         height: 18px; }
@@ -20341,8 +20339,8 @@ a.link {
   color: #0037B4; }
   .table .actions > li > a:hover::before {
     opacity: 1;
-    width: 100%;
-    height: 100%; }
+    width: 200%;
+    height: 200%; }
 
 .table .actions .droplink:hover > a:before {
   opacity: 1;
@@ -28371,15 +28369,6 @@ SWITCH 1 - ROUND
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center; }
-
-.statustab {
-  height: 40px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center; }
