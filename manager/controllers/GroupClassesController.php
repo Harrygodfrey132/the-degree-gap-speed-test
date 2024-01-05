@@ -50,7 +50,8 @@ class GroupClassesController extends AdminBaseController
         $srch->addMultipleFields(['teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
             'grpcls_type', 'grpcls_id', 'grpcls_slug', 'grpcls_teacher_id', 'grpcls_tlang_id', 'grpcls_start_datetime',
             'grpcls_end_datetime', 'grpcls_teacher_starttime', 'grpcls_teacher_endtime', 'grpcls_total_seats',
-            'grpcls_entry_fee', 'grpcls_added_on', 'grpcls_status', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title',
+            'grpcls_entry_fee', 'grpcls_added_on', 'grpcls_status', 'grpcls_parent',
+            'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title',
             'IFNULL(gclang.grpcls_description, grpcls.grpcls_description) as grpcls_description']);
         $keyword = trim(FatApp::getPostedData('keyword', null, ''));
         if (!empty($keyword)) {
@@ -71,18 +72,27 @@ class GroupClassesController extends AdminBaseController
         if (!empty($post['grpcls_start_datetime'])) {
             $srch->addCondition('grpcls.grpcls_start_datetime', ">=", MyDate::formatToSystemTimezone($post['grpcls_start_datetime'] . ' 00:00:00'), 'AND', true);
         }
+        if (!empty($post['grpcls_parent'])) {
+            $srch->addCondition('grpcls.grpcls_parent', "=", $post['grpcls_parent']);
+        }
         if (!empty($post['grpcls_end_datetime'])) {
             $srch->addCondition('grpcls.grpcls_end_datetime', "<=", MyDate::formatToSystemTimezone($post['grpcls_end_datetime'] . ' 23:59:59'), 'AND', true);
         }
         if (!empty($post['grpcls_type'])) {
-            $srch->addCondition('grpcls.grpcls_type', '=', $post['grpcls_type']);
+            if ($post['grpcls_type'] == GroupClass::TYPE_PACKAGE) {
+                $srch->addCondition('grpcls.grpcls_parent', '>', 0);
+            } else {
+                $srch->addCondition('grpcls.grpcls_type', '=', $post['grpcls_type']);
+                $srch->addCondition('grpcls.grpcls_parent', '=', 0);
+            }
         }
         if (!empty($post['grpcls_status'])) {
             $srch->addCondition('grpcls.grpcls_status', '=', $post['grpcls_status']);
         }
         $page = $post['page'];
-        $srch->addCondition('grpcls_parent', '=', 0);
+        $srch->addCondition('grpcls_type', '=', GroupClass::TYPE_REGULAR);
         $srch->addOrder('grpcls.grpcls_start_datetime', 'DESC');
+        $srch->addOrder('grpcls.grpcls_id', 'DESC');
         $srch->setPageSize($pagesize);
         $srch->setPageNumber($page);
         if (FatApp::getPostedData('export')) {
@@ -125,6 +135,7 @@ class GroupClassesController extends AdminBaseController
     {
         $frm = new Form('srchForm');
         $frm->addHiddenField('', 'teacher_id');
+        $frm->addHiddenField('', 'grpcls_parent', 0);
         $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
         $frm->addTextBox(Label::getLabel('LBL_SEARCH_BY_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Search_By_Keyword')]);
         $frm->addTextBox(Label::getLabel('LBL_TEACHER'), 'teacher');

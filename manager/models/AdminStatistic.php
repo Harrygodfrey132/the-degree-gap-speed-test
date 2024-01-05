@@ -187,7 +187,7 @@ class AdminStatistic
             $srch->addCondition('grpcls_added_on', '<=', $datetime['endDate']);
         }
         $srch->addMultipleFields(['COUNT(grpcls_id) AS totalClasses']);
-        $srch->addCondition('grpcls_parent', '=', 0);
+        $srch->addCondition('grpcls_type', '=', GroupClass::TYPE_REGULAR);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $records = FatApp::getDb()->fetch($srch->getResultSet());
@@ -266,7 +266,7 @@ class AdminStatistic
             $srch->addCondition('ordcls_updated', '>=', $datetime['startDate']);
             $srch->addCondition('ordcls_updated', '<=', $datetime['endDate']);
         }
-        $srch->addMultipleFields(['COUNT(distinct ordcls_grpcls_id) AS totalClasses']);
+        $srch->addMultipleFields(['COUNT(ordcls_grpcls_id) AS totalClasses']);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $records = FatApp::getDb()->fetch($srch->getResultSet());

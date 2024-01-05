@@ -25,7 +25,7 @@ class ExportGroupClasses extends Export
         return [
             'CONCAT(teacher.user_first_name, " ", teacher.user_last_name) as teacher_name',
             'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title',
-            'grpcls_type', 'grpcls_total_seats', 'grpcls_entry_fee',
+            'grpcls_type', 'grpcls_total_seats', 'grpcls_entry_fee', 'grpcls_parent',
             'grpcls_start_datetime', 'grpcls_end_datetime', 'grpcls_added_on', 'grpcls_status',
         ];
     }
@@ -35,9 +35,14 @@ class ExportGroupClasses extends Export
         $count = 0;
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
+            $types = GroupClass::getClassTypes();
+            $type = $types[$row['grpcls_type']];
+            if ($row['grpcls_parent'] > 0) {
+                $type = $types[GroupClass::TYPE_PACKAGE];
+            }
             fputcsv($fh, [
                 'grpcls_title' => $row['grpcls_title'],
-                'grpcls_type' => GroupClass::getClassTypes($row['grpcls_type']),
+                'grpcls_type' => $type,
                 'teacher_name' => $row['teacher_name'],
                 'grpcls_total_seats' => $row['grpcls_total_seats'],
                 'grpcls_entry_fee' => MyUtility::formatMoney($row['grpcls_entry_fee']),

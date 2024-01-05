@@ -90,7 +90,7 @@
                                         <div class="d-flex align-items-center justify-content-between">
                                             <h3 class="counter" data-currency="0"><?php echo $stats['ALL_COMPLETED_CLASSES'] ?? 0; ?></h3>
                                             <?php if ($objPrivilege->canViewGroupClasses(true)) { ?>
-                                                <a href="<?php echo MyUtility::makeUrl('GroupClasses') . '?grpcls_status=' . GroupClass::COMPLETED; ?>" class="stats__link"></a>
+                                                <a href="<?php echo MyUtility::makeUrl('Classes') . '?ordcls_status=' . OrderClass::COMPLETED; ?>" class="stats__link"></a>
                                             <?php } ?>
                                             <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_COMPLETED_CLASSES'] ?? 0; ?></strong></p>
                                         </div>

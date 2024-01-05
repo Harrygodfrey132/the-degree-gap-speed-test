@@ -3,13 +3,13 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
-    'grpcls_title' => Label::getLabel('LBL_CLASS_TITLE'),
-    'grppkg_title' => Label::getLabel('LBL_PACKAGE'),
+    'grpcls_title' => Label::getLabel('LBL_PACKAGE'),
     'teacher_name' => Label::getLabel('LBL_TEACHER'),
     'grpcls_start_datetime' => Label::getLabel('LBL_START_TIME'),
     'grpcls_end_datetime' => Label::getLabel('LBL_END_TIME'),
     'grpcls_added_on' => Label::getLabel('LBL_CREATED'),
     'grpcls_status' => Label::getLabel('LBL_STATUS'),
+    'action' => Label::getLabel('LBL_ACTION'),
 ];
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
@@ -36,6 +36,11 @@ foreach ($classes as $sn => $row) {
                 break;
             case 'grpcls_status':
                 $td->appendElement('plaintext', [], GroupClass::getStatuses($row[$key]), true);
+                break;
+            case 'action':
+                $action = new Action($row['grpcls_id']);
+                $action->addOtherBtn(Label::getLabel('LBL_CLasses'), 'javascript:void(0)', 'view', MyUtility::makeUrl('GroupClasses') . '?grpcls_parent=' . $row['grpcls_id']);
+                $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:
                 $td->appendElement('plaintext', [], html_entity_decode($row[$key]));

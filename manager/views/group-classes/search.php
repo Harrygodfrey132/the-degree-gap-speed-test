@@ -33,7 +33,12 @@ foreach ($classes as $sn => $row) {
                 $td->appendElement('plaintext', [], $row['user_first_name'] . ' ' . $row['user_last_name'], true);
                 break;
             case 'grpcls_type':
-                $td->appendElement('plaintext', [], GroupClass::getClassTypes($row[$key]));
+                $types = GroupClass::getClassTypes();
+                $type = $types[$row[$key]];
+                if ($row['grpcls_parent'] > 0) {
+                    $type = $types[GroupClass::TYPE_PACKAGE];
+                }
+                $td->appendElement('plaintext', [], $type);
                 break;
             case 'grpcls_entry_fee':
                 $td->appendElement('plaintext', [], MyUtility::formatMoney($row[$key]), true);
