@@ -714,3 +714,20 @@ INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VAL
 (null, 'navigations/pages/4', '');
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.4.20231227' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'orders/view', ''); 
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'orders/view', '1', 'Orders View', '', '', '', '', ''); 
+INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'categories/index', ''); 
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'categories/index', '1', 'Course Sub Categories', '', '', '', '', ''); 
+INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'certificates/form', ''); 
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'certificates/form', '1', 'Certificates Form', '', '', '', '', ''); 
+INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'navigations/pages', ''); 
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'navigations/pages', '1', 'Navigation Pages', '', '', '', '', ''); 
+DELETE FROM `tbl_pages_language_data` WHERE `plang_key` = 'navigations/pages/1';
+DELETE FROM `tbl_pages_language_data` WHERE `plang_key` = 'navigations/pages/2';
+DELETE FROM `tbl_pages_language_data` WHERE `plang_key` = 'navigations/pages/4';
+INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'blog-post-categories/index', ''); 
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'blog-post-categories/index', '1', 'Blog Sub Categories', '', '', '', '', ''); 
+
+INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'admin-users/permissions', ''); 
+INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'admin-users/permissions', '1', 'Admin User Permissions', '', '', '', '', ''); 

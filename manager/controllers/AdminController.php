@@ -74,6 +74,9 @@ class AdminController extends FatController
             $uriPath = urldecode($requestUri['path'] ?? '');
             $pageKey = str_replace("/admin/", "", $uriPath);
         }
+        $key = explode('/', $pageKey);
+        $key = array_chunk($key, 2);
+        $pageKey = implode('/', $key[0]);
         $pageData = PageLangData::getAttributesByKey($pageKey, $this->siteLangId);
         $this->set(
             'pageText',
