@@ -10,7 +10,6 @@ $arrFields = [
     'username' => Label::getLabel('LBL_USER'),
     'user_registered_as' => Label::getLabel('LBL_REGISTERED_AS'),
     'user_created' => Label::getLabel('LBL_JOINING_DATE'),
-    'action' => Label::getLabel('LBL_ACTION'),
     
 ];
 $userTypes = User::getUserTypes();
@@ -38,22 +37,6 @@ foreach ($records as $sn => $row) {
                 break;    
             case 'user_created':
                 $div->appendElement('plaintext', [], MyDate::showDate($row['user_created'], true));
-                break;
-            case 'action':
-                $dv = $div->appendElement('div', ['class' => 'flex-cell__content'])->appendElement('div', ['class' => 'actions-group']);
-                $dv->appendElement(
-                    'a',
-                    [
-                        'href' =>'javascript:void(0)',
-                        'class' => 'btn btn--bordered btn--shadow btn--equal margin-1 is-hover',
-                        'title' => Label::getLabel('LBL_View'),
-                        'onClick'=> "view('".$row['user_id']."')",
-                    ],
-                    '<svg data-type="new" class="icon icon--message icon--small">'
-                    . '<use xlink:href="' . CONF_WEBROOT_FRONT_URL . 'images/forum/sprite.svg#view-icon"></use>'
-                    . '</svg>',
-                    true
-            );
                 break;
             default:
                 $div->appendElement('div', ['class' => 'flex-cell__content'], $row[$key], true);

@@ -768,8 +768,22 @@ class Issue extends MyAppModel
         $srch->addDirectCondition('((repiss.repiss_id IS NULL) OR (repiss.repiss_status = ' . static::STATUS_CLOSED . ' AND repiss.repiss_last_action = ' . static::ACTION_RESET_AND_UNSCHEDULED . '))', 'AND');
         $srch->addOrder('ordles.ordles_id', 'ASC');
         $srch->doNotCalculateRecords();
-        $resultSet = $srch->getResultSet();
-        while ($lesson = FatApp::getDb()->fetch($resultSet)) {
+        $lessons =  FatApp::getDb()->fetchAll($srch->getResultSet());
+        if(empty($lessons)){
+            return true;
+        }
+        $affCommissionArr = [];
+        if (User::isAffiliateEnabled()){
+        $learnerIds = array_column($lessons, 'order_user_id');
+        $teacherIds = array_column($lessons, 'ordles_teacher_id');
+        $userIds = array_merge($learnerIds, $teacherIds);
+        $affCommissionArr = AffiliateCommission::getCommission($userIds);      
+            if(!empty($affCommissionArr)){
+                $globalCommission = AffiliateCommission::getGlobalCommission();
+            }
+        }   
+        foreach($lessons as $lesson) {  
+            $data = [];         
             $db = FatApp::getDb();
             if (!$db->startTransaction()) {
                 $this->error = Label::getLabel('LBL_PLEASE_TRY_AGAIN');
@@ -788,9 +802,7 @@ class Issue extends MyAppModel
                 }
             }
 
-            $affiliateCommissionByTeacher = 0.00;
-            $affiliateCommissionByLearner = 0.00;
-            $affiliateCommission = 0.00;           
+            $affiliateCommission = 0.00;     
            
             /* Credit reward points */
             if (empty($lesson['repiss_id']) && $lesson['ordles_type'] != Lesson::TYPE_FTRAIL) {
@@ -799,46 +811,34 @@ class Issue extends MyAppModel
                     $this->error = $record->getError();
                     $db->rollbackTransaction();
                     return false;
-                }
+                }               
                 /* settle Affiliate Order Commission */ 
-                if (User::isAffiliateEnabled()){
-                    $learner = User::getDetail($lesson['order_user_id']);
-                    if($learner['user_referred_by'] > 0 && User::isAffilate($learner['user_referred_by'])){
-                        $learnerAffiliatecommission =  AffiliateCommission::getCommission($learner['user_referred_by']);                       
-                        $affiliateCommissionByLearner = ($learnerAffiliatecommission['afcomm_commission'] / 100) * $lesson['ordles_amount']; 
-                        $data = [
-                            'user_id' => $learner['user_referred_by'],
-                            'username' => $learner['user_first_name']. " " . $learner['user_last_name'],
-                            'commission' =>  $affiliateCommissionByLearner,
-                         ];
-                         if(!$this->settleAffiliateSessionCommission($data)){
-                            $this->error = Label::getLabel('LBL_ERROR_IN_SETTLE_AFFILIATE_SESSION_COMMISSION');
-                            $db->rollbackTransaction();
-                            return false;
-                         } 
-                    }
-                    $teacher = User::getDetail($lesson['ordles_teacher_id']);
-                    if($teacher['user_referred_by'] > 0 && User::isAffilate($teacher['user_referred_by'])){
-                        $teacherAffiliatecommission =  AffiliateCommission::getCommission($teacher['user_referred_by']);                       
-                        $affiliateCommissionByTeacher = ($teacherAffiliatecommission['afcomm_commission'] / 100) * $lesson['ordles_amount']; 
-                        $data = [
-                            'user_id' => $learner['user_referred_by'],
-                            'username' => $teacher['user_first_name']. " " . $teacher['user_last_name'],
-                            'commission' =>  $affiliateCommissionByTeacher,
-                         ];
-                         if(!$this->settleAffiliateSessionCommission($data)){
-                            $this->error = Label::getLabel('LBL_ERROR_IN_SETTLE_AFFILIATE_SESSION_COMMISSION');
-                            $db->rollbackTransaction();
-                            return false;
-                         } 
-                    }
-                    $affiliateCommission =  $affiliateCommissionByLearner + $affiliateCommissionByTeacher;
-                    $affiliateCommission = round(($affiliateCommission), 2);
+                if(isset($affCommissionArr[$lesson['order_user_id']])){
+                    $data[] = [
+                        'affiliate_id' => $affCommissionArr[$lesson['order_user_id']]['affiliate_user_id'],
+                        'user_name' => $affCommissionArr[$lesson['order_user_id']]['user_first_name']. " " . $affCommissionArr[$lesson['order_user_id']]['user_last_name'],
+                        'afcomm_commission' =>  ($affCommissionArr[$lesson['order_user_id']]['afcomm_commission']) ??  $globalCommission ,
+                     ];
+    
+                }               
+                if(isset($affCommissionArr[$lesson['ordles_teacher_id']])){
+                    $data[] = [
+                        'affiliate_id' => $affCommissionArr[$lesson['ordles_teacher_id']]['affiliate_user_id'],
+                        'user_name' => $affCommissionArr[$lesson['ordles_teacher_id']]['user_first_name']. " " . $affCommissionArr[$lesson['ordles_teacher_id']]['user_last_name'],
+                        'afcomm_commission' =>  ($affCommissionArr[$lesson['ordles_teacher_id']]['afcomm_commission']) ??  $globalCommission ,
+                     ];    
                 }
-            }  
-                  
-          
-           
+
+                if(!empty($data)){
+                    if(!$this->setupAffiliateSessionCommission($data, $lesson['ordles_amount'], $affiliateCommission)){
+                        $this->error = $this->getError();
+                        $db->rollbackTransaction();
+                        return false;
+                     } 
+                     $affiliateCommission = round(($affiliateCommission), 2);
+                }
+            }            
+            
             /* Mark lesson detail record as paid */
             $whr = ['smt' => 'ordles_id = ?', 'vals' => [$lesson['ordles_id']]];
             $record = new TableRecord(Lesson::DB_TBL);
@@ -895,9 +895,23 @@ class Issue extends MyAppModel
         $srch->addDirectCondition('repiss.repiss_id IS NULL', 'AND');
         $srch->addOrder('ordcls.ordcls_id', 'ASC');
         $srch->doNotCalculateRecords();
-        $resultSet = $srch->getResultSet();
+        $classes =  FatApp::getDb()->fetchAll($srch->getResultSet());
+        if(empty($classes)){
+            return true;
+        }
+        $affCommissionArr = [];
+        if (User::isAffiliateEnabled()){
+        $learnerIds = array_column($classes, 'order_user_id');
+        $teacherIds = array_column($classes, 'grpcls_teacher_id');
+        $userIds = array_merge($learnerIds, $teacherIds);
+        $affCommissionArr = AffiliateCommission::getCommission($userIds);      
+            if(!empty($affCommissionArr)){
+                $globalCommission = AffiliateCommission::getGlobalCommission();
+            }
+        } 
         $db = FatApp::getDb();
-        while ($class = $db->fetch($resultSet)) {
+        foreach($classes as $class) {  
+            $data = [];
             if (!$db->startTransaction()) {
                 $this->error = Label::getLabel('LBL_PLEASE_TRY_AGAIN');
                 return false;
@@ -923,47 +937,33 @@ class Issue extends MyAppModel
                 $db->rollbackTransaction();
                 return false;
             }
-
-            $affiliateCommissionByTeacher = 0.00;
-            $affiliateCommissionByLearner = 0.00;
+            
             $affiliateCommission = 0.00; 
             /* settle Affiliate Order Commission */ 
-            if (User::isAffiliateEnabled()){
-                $learner = User::getDetail($class['order_user_id']);
-                if($learner['user_referred_by'] > 0 && User::isAffilate($learner['user_referred_by'])){
-                    $learnerAffiliatecommission =  AffiliateCommission::getCommission($learner['user_referred_by']);                       
-                    $affiliateCommissionByLearner = ($learnerAffiliatecommission['afcomm_commission'] / 100) * $class['ordcls_amount']; 
-                    $data = [
-                        'user_id' => $learner['user_referred_by'],
-                        'username' => $learner['user_first_name']. " " . $learner['user_last_name'],
-                        'commission' =>  $affiliateCommissionByLearner,
-                     ];
-                     if(!$this->settleAffiliateSessionCommission($data)){
-                        $this->error = Label::getLabel('LBL_ERROR_IN_SETTLE_AFFILIATE_SESSION_COMMISSION');
-                        $db->rollbackTransaction();
-                        return false;
-                     } 
-                }
-                $teacher = User::getDetail($class['grpcls_teacher_id']);
-                if($teacher['user_referred_by'] > 0 && User::isAffilate($teacher['user_referred_by'])){
-                    $teacherAffiliatecommission =  AffiliateCommission::getCommission($teacher['user_referred_by']);                       
-                    $affiliateCommissionByTeacher = ($teacherAffiliatecommission['afcomm_commission'] / 100) * $class['ordcls_amount']; 
-                    $data = [
-                        'user_id' => $learner['user_referred_by'],
-                        'username' => $teacher['user_first_name']. " " . $teacher['user_last_name'],
-                        'commission' =>  $affiliateCommissionByTeacher,
-                     ];
-                     if(!$this->settleAffiliateSessionCommission($data)){
-                        $this->error = Label::getLabel('LBL_ERROR_IN_SETTLE_AFFILIATE_SESSION_COMMISSION');
-                        $db->rollbackTransaction();
-                        return false;
-                     } 
-                }
-                $affiliateCommission =  $affiliateCommissionByLearner + $affiliateCommissionByTeacher;
-                $affiliateCommission = round(($affiliateCommission), 2);
+            if(isset($affCommissionArr[$class['order_user_id']])){
+                $data[] = [
+                    'affiliate_id' => $affCommissionArr[$class['order_user_id']]['affiliate_user_id'],
+                    'user_name' => $affCommissionArr[$class['order_user_id']]['user_first_name']. " " . $affCommissionArr[$class['order_user_id']]['user_last_name'],
+                    'afcomm_commission' =>  ($affCommissionArr[$class['order_user_id']]['afcomm_commission']) ??  $globalCommission ,
+                 ];
+
+            }               
+            if(isset($affCommissionArr[$class['grpcls_teacher_id']])){
+                $data[] = [
+                    'affiliate_id' => $affCommissionArr[$class['grpcls_teacher_id']]['affiliate_user_id'],
+                    'user_name' => $affCommissionArr[$class['grpcls_teacher_id']]['user_first_name']. " " . $affCommissionArr[$class['grpcls_teacher_id']]['user_last_name'],
+                    'afcomm_commission' =>  ($affCommissionArr[$class['grpcls_teacher_id']]['afcomm_commission']) ??  $globalCommission ,
+                 ];    
             }
 
-
+            if(!empty($data)){
+                if(!$this->setupAffiliateSessionCommission($data, $class['ordcls_amount'], $affiliateCommission)){
+                    $this->error = $this->getError();
+                    $db->rollbackTransaction();
+                    return false;
+                 } 
+                 $affiliateCommission = round(($affiliateCommission), 2);
+            }
             /* Mark class detail record as paid */
             $whr = ['smt' => 'ordcls_id = ?', 'vals' => [$class['ordcls_id']]];
             $record = new TableRecord(OrderClass::DB_TBL);
@@ -1109,25 +1109,31 @@ class Issue extends MyAppModel
         return current($issues);
     }
 
-    public function settleAffiliateSessionCommission(array $data)
-    {       
-       
-        $msg = Label::getLabel('LBL_PURCHASE_COMMISSION_RECEIVED_ON_REFERAL_{referral}'); 
-        $comment = str_replace(['{referral}'], [$data['username']], $msg);
-        $txn = new Transaction($data['user_id'], Transaction::TYPE_REFERRAL_ORDER_COMMISSION);
-        if (!$txn->credit($data['commission'], $comment)) {
-            return false;
-        }
-        $userObj = new User();
-        if(!$userObj->updateAffiliateStats($data['user_id'],Transaction::TYPE_REFERRAL_ORDER_COMMISSION)){
-            return false;
-        }
-        $notifi = new Notification($data['user_id'], Notification::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE);
-        $comment = str_replace(['{user}','{rewards}'], [$data['username']], Label::getLabel('LBL_PURCHASE_COMMISSION_{rewards}_RECEIVED_ON_REFERAL_{user}'));
-        $vars = ['{message}' => $comment ];
-        if (!$notifi->sendNotification($vars)) {
-            return false;
-        }
+    public function setupAffiliateSessionCommission(array $data, float $amount, float &$affiliateCommission)
+    {  
+        foreach($data as $data){
+            $msg = Label::getLabel('LBL_PURCHASE_COMMISSION_RECEIVED_ON_REFERAL_{referral}');       
+            $comment = str_replace(['{referral}'], [$data['user_name']], $msg);
+            $commission = ($data['afcomm_commission'] / 100) *  $amount; 
+                  
+            $txn = new Transaction($data['affiliate_id'], Transaction::TYPE_REFERRAL_ORDER_COMMISSION);
+            if (!$txn->credit($data['afcomm_commission'], $comment)) {
+                $this->error = $txn->getError();
+                return false;
+            }
+            $userObj = new User();
+            if(!$userObj->updateAffiliateStats($data['affiliate_id'],Transaction::TYPE_REFERRAL_ORDER_COMMISSION)){
+                return false;
+            }
+            $notifi = new Notification($data['affiliate_id'], Notification::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE);
+            $comment = str_replace(['{user}','{rewards}'], [$data['user_name']], Label::getLabel('LBL_PURCHASE_COMMISSION_{rewards}_RECEIVED_ON_REFERAL_{user}'));
+            $vars = ['{message}' => $comment ];
+            if (!$notifi->sendNotification($vars)) {
+                $this->error = $notifi->getError();
+                return false;
+            }
+            $affiliateCommission += $commission;
+        }      
         return true;
     }
 }

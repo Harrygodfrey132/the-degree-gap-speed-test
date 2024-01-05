@@ -770,7 +770,7 @@ class User extends MyAppModel
      * 
      * @return bool
      */
-    public function  settleAffiliateSignupCommission(int $userId)
+    public function  settleAffiliateSignupCommission()
     {
         if(!User::isAffiliateEnabled()){
             return true;
@@ -780,7 +780,7 @@ class User extends MyAppModel
             return true;
         }
         
-        $user = User::getDetail($userId);
+        $user = User::getDetail($this->getMainTableRecordId());
         if(empty($user) || $user['user_verified'] == NULL || $user['user_referred_by'] < 1 || $user['user_is_affiliate'] == AppConstant::YES){
             return true;
         }        
@@ -927,4 +927,5 @@ class User extends MyAppModel
         return (FatUtility::int($row['total']) == 0);
     }
 
+    
 }

@@ -361,8 +361,8 @@ class UserAuth extends FatModel
                 return false;
             }
         }else{
-            $record = new User();
-            if (!$record->settleAffiliateSignupCommission($userId)) {
+            $record = new User($userId);
+            if (!$record->settleAffiliateSignupCommission()) {
                 $db->rollbackTransaction();
                 $this->error = Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET');
                 return false;
@@ -617,8 +617,8 @@ class UserAuth extends FatModel
                 return false;
             }
         }else{
-            $record = new User();
-            if (!$record->settleAffiliateSignupCommission($userId)) {
+            $record = new User($userId);
+            if (!$record->settleAffiliateSignupCommission()) {
                 $db->rollbackTransaction();
                 $this->error = Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET');
                 return false;
@@ -734,8 +734,8 @@ class UserAuth extends FatModel
                 return false;
             }
         }else{
-            $record = new User();
-            if (!$record->settleAffiliateSignupCommission($userId)) {
+            $record = new User($userId);
+            if (!$record->settleAffiliateSignupCommission()) {
                 $db->rollbackTransaction();
                 $this->error = Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET');
                 return false;
@@ -852,8 +852,8 @@ class UserAuth extends FatModel
                 return false;
             }
         }else{
-            $record = new User();
-            if (!$record->settleAffiliateSignupCommission($userId)) {
+            $record = new User($userId);
+            if (!$record->settleAffiliateSignupCommission()) {
                 $db->rollbackTransaction();
                 $this->error = Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET');
                 return false;

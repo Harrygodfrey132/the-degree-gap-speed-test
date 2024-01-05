@@ -929,4 +929,17 @@ class ConfigurationsController extends AdminBaseController
             'browser' => Label::getLabel('LBL_BROWSER')
         ];
     }
+
+     /**
+     * Check if course module can be disabled
+     *
+     * @return json
+     */
+    public function checkAffiliates()
+    {
+        $config = new Configurations();
+        $stats = $config->getAffiliateStats();
+        $this->set('stats', $stats);
+        $this->_template->render(false, false);
+    }
 }

@@ -184,7 +184,7 @@
                                 <?php } ?>
                             </div>
                         </div>
-                        <?php if(isset($stats['ALL_AFFILIATES_TOTAL']) && $objPrivilege->canViewUsers(true) && User::isAffiliateEnabled()) { ?>
+                        <?php if($objPrivilege->canViewUsers(true) && User::isAffiliateEnabled()) { ?>
                             <div class="stats stats-bg-1">
                                 <span class="stats__icon">
                                     <img src="<?php echo CONF_WEBROOT_URL ?>images/total-users.svg" alt="">

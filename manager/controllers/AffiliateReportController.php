@@ -20,7 +20,7 @@ class AffiliateReportController extends AdminBaseController
         if(!User::isAffiliateEnabled()){
             FatUtility::exitWithErrorCode(404);
         }
-        $this->objPrivilege->canViewAffiliateCommission();
+        $this->objPrivilege->canViewAffiliateReport();
     }
 
     /**

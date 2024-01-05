@@ -713,8 +713,8 @@ class TeacherRequestController extends MyAppController
                 FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
             }
         }else{
-            $record = new User();
-            if (!$record->settleAffiliateSignupCommission($userId)) {
+            $record = new User($userId);
+            if (!$record->settleAffiliateSignupCommission()) {
                 $db->rollbackTransaction();
                 FatUtility::dieJsonError(Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET'));
             }

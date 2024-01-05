@@ -71,17 +71,32 @@ class AffiliateCommission extends MyAppModel
     /**
      * Get Commission
      * 
-     * @param int $userId
-     * @return null|array
+     * @param array $userIds
+     * @return array
      */
-    public static function getCommission(int $userId)
+    public static function getCommission(array $userIds)
     {
-        $srch = new SearchBase(static::DB_TBL);
-        $srch->addMultipleFields(['afcomm_commission', 'afcomm_user_id', 'afcomm_id']);
-        $srch->addDirectCondition('afcomm_user_id = ' . $userId . ' OR afcomm_user_id IS NULL');
+        if(empty($userIds)){
+            return [];
+        }
+        $srch = new SearchBase(User::DB_TBL,'user');  
+        $srch->joinTable(User::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'affiliate.user_id= uset.user_referred_by  AND  affiliate.user_active = '.AppConstant::YES.' AND affiliate.user_is_affiliate ='.AppConstant::YES, 'affiliate');
+        $srch->joinTable(static::DB_TBL, 'LEFT JOIN', 'affiliate.user_id= afcomm.afcomm_user_id', 'afcomm');
+        $srch->addMultipleFields([
+            'user.user_id as user_id', 'affiliate.user_id as affiliate_user_id', 'afcomm_commission','user.user_first_name','user.user_last_name',
+
+        ]);
+        $srch->addCondition('user.user_id', 'IN', $userIds);
+        $srch->addCondition('user.user_active', '=', AppConstant::YES);
+        $srch->addCondition('user.user_is_affiliate', '=', AppConstant::NO); 
+        $srch->addDirectCondition('user.user_deleted IS NULL');
+        $srch->addDirectCondition('affiliate.user_deleted IS NULL');
         $srch->addOrder('afcomm_user_id', 'DESC');
         $srch->doNotCalculateRecords();
-        return FatApp::getDb()->fetch($srch->getResultSet());
+        return FatApp::getDb()->fetchAll($srch->getResultSet(), 'user_id');
+       
+
     }
 
     /**
@@ -126,5 +141,21 @@ class AffiliateCommission extends MyAppModel
             return false;
         }
         return true;
+    }
+
+     /**
+     * get Global Commsision
+     *
+     * @return float
+     */
+
+    public static function getGlobalCommission()
+    {
+        $srch = new SearchBase(static::DB_TBL);
+        $srch->addMultipleFields(['afcomm_commission', 'afcomm_user_id', 'afcomm_id']);
+        $srch->addDirectCondition('afcomm_user_id IS NULL');
+        $srch->addOrder('afcomm_user_id', 'DESC');
+        $srch->doNotCalculateRecords();
+        return FatApp::getDb()->fetch($srch->getResultSet())['afcomm_commission'];
     }
 }

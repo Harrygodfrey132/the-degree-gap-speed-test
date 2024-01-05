@@ -140,7 +140,7 @@ class Verification extends FatModel
             $this->error = $user->getError();
             return false;
         }
-        $userDetail = User::getDetail($userId);
+        $userDetail = UserSetting::getSettings($userId,['user_referred_by']);
         if(!User::isAffilate($userDetail['user_referred_by'])){
             $record = new RewardPoint($userId);
             if (!$record->registerRewards()) {
@@ -148,8 +148,8 @@ class Verification extends FatModel
                 return false;
             }
         }else{
-            $record = new User();
-            if (!$record->settleAffiliateSignupCommission($userId)) {
+            $record = new User($userId);
+            if (!$record->settleAffiliateSignupCommission()) {
                 $this->error = Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET');
                 return false;
             }

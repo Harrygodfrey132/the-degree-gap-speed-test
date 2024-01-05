@@ -200,3 +200,18 @@ $(document).on('click', '.logoFiles-Js', function () {
         }
     }, 500);
 });
+
+checkAffiliates = function (_obj) {
+    var ch = $(_obj).is(':checked');
+    if (ch == false) {
+        $('#confEnableAffiliatesJs').prop('checked', true);
+        fcom.ajax(fcom.makeUrl('Configurations', 'checkAffiliates'), {}, function (res) {
+            $.yocoachmodal(res);
+        });
+    }
+};
+disableAffiliates = function () {
+    $('#confEnableAffiliatesJs').prop('checked', false);
+    setup(document.frmConfiguration);
+    $.yocoachmodal.close();
+};

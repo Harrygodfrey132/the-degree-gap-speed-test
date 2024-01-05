@@ -174,4 +174,29 @@ class Configurations extends FatModel
         return $stats;
     }
 
+     /**
+     * Check if Affiliate can be disabled
+     *
+     * @return bool
+     */
+    public function getAffiliateStats()
+    {
+        $stats = [];
+        /* get total active affiliates */
+        $srch = new SearchBase(User::DB_TBL);
+        $srch->addFld('COUNT(user_id) as affiliates');
+        $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);  
+        $srch->addCondition('user_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->doNotCalculateRecords();
+        $stats['affiliates'] = FatApp::getDb()->fetch($srch->getResultSet())['affiliates'];
+
+        /* get total affiliate revenue */
+        $srch = new SearchBase(User::DB_TBL_AFFILIATE_STAT);
+        $srch->addMultipleFields(['IFNULL(SUM(afstat_signup_revenue + afstat_order_revenue), 0) as revenue']);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $stats['revenue'] = FatApp::getDb()->fetch($srch->getResultSet())['revenue'];
+        return $stats;
+    }
+
 }

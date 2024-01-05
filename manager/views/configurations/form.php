@@ -60,6 +60,11 @@ switch ($frmType) {
         $frm->getField('pwa_settings[background_color]')->overrideFldType('color');
         $frm->getField('pwa_settings[theme_color]')->overrideFldType('color');
         break;
+    case Configurations::FORM_AFFILIATE_SETTINGS:
+        $affiliateEnable = $frm->getField('CONF_ENABLE_AFFILIATE_MODULE');
+        $affiliateEnable->setFieldTagAttribute('onchange', 'checkAffiliates(this)');
+        $affiliateEnable->setFieldTagAttribute('id', 'confEnableAffiliatesJs');
+        break;
 }
 ?>
 

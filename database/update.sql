@@ -583,3 +583,40 @@ INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `la
 
 ALTER TABLE `tbl_order_classes` ADD `ordcls_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordcls_ended_by`;
 ALTER TABLE `tbl_order_courses` ADD `ordcrs_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordcrs_updated`;
+
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_CONFIRM_AFFILIATE_DEACTIVATION', 'System has below affiliates stats. Please confirm and proceed accordingly:');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '2', 'LBL_CONFIRM_AFFILIATE_DEACTIVATION', 'النظام لديه أدناه احصائيات الشركات التابعة. يرجى التأكيد والمتابعة وفقًا لذلك:');
+INSERT INTO `tbl_language_labels` ( `label_lang_id`, `label_key`, `label_caption`) VALUES
+(1, 'LBL_AFFILIATE_SETTINGS', 'Affiliate Settings'),
+(2, 'LBL_AFFILIATE_SETTINGS', 'إعدادات التابعة'),
+(1, 'MSG_AFFILIATE_SETTINGS', 'Affiliate Settings'),
+(2, 'MSG_AFFILIATE_SETTINGS', 'إعدادات التابعة'),
+(1, 'LBL_AFFILIATE_COMMISSION', 'Affiliate Commission'),
+(2, 'LBL_AFFILIATE_COMMISSION', 'اللجنة التابعة'),
+(1, 'LBL_AFFILIATE', 'Affiliate'),
+(2, 'LBL_AFFILIATE', 'انضم'),
+(1, 'LBL_TOTAL_REVENUE', 'Total Revenue'),
+(2, 'LBL_TOTAL_REVENUE', 'إجمالي الإيرادات'),
+(1, 'LBL_REFEREE_COUNT', 'Referee Count'),
+(2, 'LBL_REFEREE_COUNT', 'عدد الحكام'),
+(1, 'LBL_SESSIONS_COUNT', 'Sessions Count'),
+(2, 'LBL_SESSIONS_COUNT', 'عدد الجلسات'),
+(1, 'LBL_SIGN-UP_REVENUE', 'Sign-up Revenue'),
+(2, 'LBL_SIGN-UP_REVENUE', 'إيرادات الاشتراك'),
+(1, 'LBL_SESSION_REVENUE', 'Session Revenue'),
+(2, 'LBL_SESSION_REVENUE', 'إيرادات الجلسة'),
+(1, 'LBL_AFFILIATE_REPORT', 'Affiliate Report'),
+(2, 'LBL_AFFILIATE_REPORT', 'تقرير التابعة لها'),
+(1, 'EXP_AFFILIATE_REPORT', 'Affiliate Report'),
+(2, 'EXP_AFFILIATE_REPORT', 'تقرير التابعة لها'),
+(1, 'LBL_COMMISSION_[%]', 'Commission [%]'),
+(2, 'LBL_COMMISSION_[%]', 'عمولة [٪]'),
+(1, 'HAF_ENABLE/DISABLE_AFFILIATE_MODULE', 'Enable/disable Affiliate Module'),
+(2, 'HAF_ENABLE/DISABLE_AFFILIATE_MODULE', 'تمكين/تعطيل الوحدة التابعة'),
+(1, 'HAF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'Affiliate Commission On User Registration'),
+(2, 'HAF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'اللجنة التابعة لتسجيل المستخدم'),
+(1, 'CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'Affiliate Commission On User Registration'),
+(2, 'CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'اللجنة التابعة لتسجيل المستخدم'),
+(1, 'CONF_ENABLE_AFFILIATE_MODULE', 'Enable Affiliate Module'),
+(2, 'CONF_ENABLE_AFFILIATE_MODULE', 'تمكين الوحدة التابعة')
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
