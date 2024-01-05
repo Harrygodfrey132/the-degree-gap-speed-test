@@ -766,8 +766,6 @@ class User extends MyAppModel
     /**
      * Settle Affiliate Referal Signup Commission
      * 
-     * @param int $userId
-     * 
      * @return bool
      */
     public function  settleAffiliateSignupCommission()
@@ -789,7 +787,6 @@ class User extends MyAppModel
         if(empty($affiliate) || $affiliate['user_verified'] == NULL || $affiliate['user_is_affiliate'] == AppConstant::NO){
             return true;
         }
-
         $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
         $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
         $txn = new Transaction($user['user_referred_by'], Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
@@ -874,7 +871,7 @@ class User extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         if($type > 0){
-            $srch->addCondition('usrtxn_type', '=', Transaction::TYPE_REFERRAL_ORDER_COMMISSION);       
+            $srch->addCondition('usrtxn_type', '=', $type);       
         }
         $srch->addCondition('usrtxn_user_id', '=', $userId);
         $srch->addFld('SUM(usrtxn_amount) AS total');
