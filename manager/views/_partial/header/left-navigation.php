@@ -124,7 +124,7 @@
                                 <li class="nav_item navItemJs">
                                     <a class="nav_link navLinkJs" href="<?php echo MyUtility::makeUrl('PackageClasses'); ?>">
                                         <span class="nav_text navTextJs">
-                                            <?php echo Label::getLabel('LBL_PACKAGE_CLASSES'); ?>
+                                            <?php echo Label::getLabel('LBL_PACKAGES'); ?>
                                         </span>
                                     </a>
                                 </li>
