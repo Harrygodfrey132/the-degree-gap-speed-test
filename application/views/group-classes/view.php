@@ -155,10 +155,10 @@ $teacherName = $class['user_full_name'];
                                                 </svg>
                                             </span>
                                             <span class="view-list__item-label">
-                                                <a href="javascript:void(0);" onclick="viewAddress('<?php echo $class['grpcls_address_id']; ?>');">
+                                                <a href="javascript:void(0);" class="underline color-secondary" onclick="viewAddress('<?php echo $class['grpcls_address_id']; ?>');">
                                                     <?php
                                                         $address = $class['grpcls_address'];
-                                                        echo Label::getLabel('LBL_ADDRESS'); ?> : <?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+                                                        echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
                                                     ?>
                                                 </a>
                                             </span>
