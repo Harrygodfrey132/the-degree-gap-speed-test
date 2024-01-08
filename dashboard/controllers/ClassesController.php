@@ -555,7 +555,7 @@ class ClassesController extends DashboardController
         if (GroupClass::offlineEnabled($this->siteUserId)) {
             $usrAddress = new UserAddresses($this->siteUserId);
             $addresses = $usrAddress->getoptions($this->siteLangId);
-            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
+            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(),'', [], Label::getLabel('LBL_SELECT'));
             $fld->requirements()->setRequired();
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
             $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
