@@ -5,6 +5,7 @@ $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'state_name' => Label::getLabel('LBL_Name'),
     'state_code' => Label::getLabel('LBL_Code'),
+    'state_identifier' => Label::getLabel('LBL_STATE_IDENTIFIER'),
     'country_identifier' => Label::getLabel('LBL_Country'),
     'state_active' => Label::getLabel('LBL_Status'),
 ];
