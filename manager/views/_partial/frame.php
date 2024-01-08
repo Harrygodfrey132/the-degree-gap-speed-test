@@ -19,7 +19,7 @@
 
         </style>
         <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" type="text/css" href="/public/admin.php?url=js-css/css-common&f=style.css" />
+        <link rel="stylesheet" type="text/css" href="/public/admin.php?url=js-css/css&f=css/manager-<?php echo $siteLanguage['language_direction']; ?>.css" />
     </head>
     <body>
         <div class="editor-content">

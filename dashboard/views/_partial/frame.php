@@ -12,8 +12,9 @@
                 -ms-overflow-style: scrollbar;
                 -webkit-tap-highlight-color: transparent;
                 font-size: 14px;
-                font-family: var(--font-family-base);
                 color: var(--color-black);
+                font-family: var(--font-family-base) !important;
+                background-color: transparent !important;
             }
 
         </style>
