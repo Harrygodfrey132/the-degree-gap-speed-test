@@ -34,7 +34,7 @@ foreach ($arrListing as $sn => $row) {
                 $td->appendElement('plaintext', [], CommonHelper::renderHtml(implode(" ", [$row['tereq_first_name'], $row['tereq_last_name']])));
                 break;
             case 'tereq_comments':
-                $td->appendElement('plaintext', [], nl2br($row[$key]), true);
+                $td->appendElement('plaintext', [], $row[$key], true);
                 break;
             case 'status':
                 $td->appendElement('plaintext', [], TeacherRequest::getStatuses($row['tereq_status']), true);

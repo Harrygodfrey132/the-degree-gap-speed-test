@@ -40,6 +40,9 @@ foreach ($arr_listing as $sn => $row) {
             case 'post_title':
                 $td->appendElement('plaintext', [], ucfirst($row[$key]), true);
                 break;
+            case 'bpcomment_content':
+                $td->appendElement('plaintext', [], $row[$key], true);
+                break;
             case 'action':
                 $action = new Action($row['bpcomment_id']);
                 if ($canEdit) {

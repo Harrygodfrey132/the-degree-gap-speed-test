@@ -28,7 +28,7 @@ foreach ($arr_listing as $sn => $row) {
                 $td->appendElement('plaintext', [], $sr_no, true);
                 break;
             case 'label_caption':
-                $td->appendElement('plaintext', [], nl2br($row[$key]), true);
+                $td->appendElement('plaintext', [], ($row[$key]), true);
                 break;
             case 'action':
                 $action = new Action($row['label_id']);
