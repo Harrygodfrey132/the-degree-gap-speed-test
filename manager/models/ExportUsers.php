@@ -16,7 +16,7 @@ class ExportUsers extends Export
             'user_full_name' => Label::getLabel('LBL_NAME'),
             'user_email' => Label::getLabel('LBL_EMAIL_ID'),
             'user_phone_number' => Label::getLabel('LBL_PHONE'),
-            'user_is_teacher' => Label::getLabel('LBL_TEACHER'),
+            'user_is_teacher' => Label::getLabel('LBL_TYPE'),
             'user_created' => Label::getLabel('LBL_REGISTERED'),
             'user_featured' => Label::getLabel('LBL_FEATURED'),
             'user_verified' => Label::getLabel('LBL_VERIFIED'),
@@ -40,11 +40,11 @@ class ExportUsers extends Export
                 'user_full_name' => $row['user_full_name'],
                 'user_email' => $row['user_email'],
                 'user_phone_number' => ($ccode[$row['user_phone_code']] ?? '') . ' ' . $row['user_phone_number'],
-                'user_is_teacher' => AppConstant::getYesNoArr(FatUtility::int($row['user_is_teacher'])),
+                'user_is_teacher' => FatUtility::int($row['user_is_teacher']) ?  Label::getLabel('LBL_TEACHER') : Label::getLabel('LBL_LEARNER'),
                 'user_created' => MyDate::formatDate($row['user_created']),
                 'user_featured' => AppConstant::getYesNoArr(FatUtility::int($row['user_featured'])),
                 'user_verified' => $row['user_verified'] ? Label::getLabel('LBL_YES') : Label::getLabel('LBL_NO'),
-                'user_active' => AppConstant::getYesNoArr(FatUtility::int($row['user_active'])),
+                'user_active' => AppConstant::getActiveArr(FatUtility::int($row['user_active'])),
             ]);
             $count++;
         }
