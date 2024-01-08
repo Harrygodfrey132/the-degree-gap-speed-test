@@ -170,6 +170,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordles_commission'] . '%'; ?>
                                     </p>
+                                    <?php if(User::isAffiliateEnabled()) { ?>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordles_affiliate_commission']); ?>
+                                    </p>
+                                    <?php } ?>
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_TEACH_LANGUAGE'); ?> : </strong><?php echo $childeOrderDetails['tlang_name']; ?>
                                     </p>
@@ -219,6 +224,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%'; ?>
                                         </p>
+                                        <?php if(User::isAffiliateEnabled()) { ?>
+                                        <p>
+                                        <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_affiliate_commission']); ?>
+                                        </p>
+                                        <?php } ?>
                                         <p>
                                             <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
                                         <?php break;
@@ -257,6 +267,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%/' . Label::getLabel('LBL_PER_CLASS'); ?>
                                         </p>
+                                        <?php if(User::isAffiliateEnabled()) { ?>
+                                        <p>
+                                        <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_affiliate_commission']); ?>
+                                        </p>
+                                        <?php } ?>
                                         <p>
                                             <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Packages') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_PACKAGES_ORDER'); ?></a></strong>
                                         </p>
@@ -312,6 +327,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                                 <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['ordcrs_amount']); ?>
                                             </p>
                                             <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcrs_commission'] . '%'; ?>
+                                            <?php if(User::isAffiliateEnabled()) { ?>
+                                            <p>
+                                            <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcrs_affiliate_commission']); ?>
+                                            </p>
+                                            <?php } ?>
 
                                         <?php break;
                                     } ?>

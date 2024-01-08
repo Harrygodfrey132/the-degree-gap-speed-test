@@ -557,6 +557,7 @@ class LessonSearch extends YocoachSearch
             'ordles.ordles_student_starttime' => 'ordles_student_starttime',
             'ordles.ordles_student_endtime' => 'ordles_student_endtime',
             'ordles.ordles_commission' => 'ordles_commission',
+            'ordles.ordles_affiliate_commission' => 'ordles_affiliate_commission',
             'ordles.ordles_duration' => 'ordles_duration',
             'ordles.ordles_amount' => 'ordles_amount',
             'ordles.ordles_discount' => 'ordles_discount',
