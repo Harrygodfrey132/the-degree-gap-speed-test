@@ -106,6 +106,9 @@ class AddressesController extends DashboardController
      */
     private function getForm(): Form
     {
+        if (empty($this->siteUser['user_country_id'])) {
+            MyUtility::dieJsonError(Label::getLabel('MSG_PLEASE_SELECT_COUNTRY_FROM_PROFILE_INFO'));
+        }
         $data = State::getNames($this->siteLangId, $this->siteUser['user_country_id']);
         if (empty($data)) {
             MyUtility::dieJsonError(Label::getLabel('MSG_NO_STATES_FOUND_FOR_YOUR_COUNTRY'));
