@@ -200,6 +200,12 @@ $(document).ready(function () {
         search(document.frmSearch);
         $("body").trigger('click');
     };
+    
+    clearLocation = function () {
+        $("#btnCloseJs").hide();
+        $("input[name='user_lat'], input[name='user_lng'], input[name='address'],  input[name='formatted_address']").val('');
+        search(document.frmSearch);
+    };
 
     search = function (frmSearch) {
         closeFilter();

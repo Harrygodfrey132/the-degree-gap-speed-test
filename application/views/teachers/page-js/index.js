@@ -171,6 +171,12 @@ $(document).ready(function () {
         clearAllDesktop();
     };
 
+    clearLocation = function () {
+        $("#btnCloseJs").hide();
+        $("input[name='user_lat'], input[name='user_lng'], input[name='address'],  input[name='formatted_address']").val('');
+        search(document.frmSearch);
+    };
+
     toggleSort = function () {
         $('body').toggleClass('sort-active');
         $('.sort-trigger-js').toggleClass('is-active');
@@ -388,20 +394,20 @@ $(document).ready(function () {
     }
 
     geocodePosition = function (pos) {
-        console.log(pos);
         var latlng = new google.maps.LatLng(pos.coords.latitude, pos.coords.longitude);
         geocoder = new google.maps.Geocoder();
         geocoder.geocode({
             latLng: latlng
         }, function (responses) {
             if (responses && responses.length > 0) {
-                console.log(responses[0].geometry.location.lng());
                 setLatLng(responses[0]);
             } else {
                 console.log('Cannot determine address at this location.');
             }
         });
     }
+
+
 
     shrinkFilters();
     searchLanguage(true);

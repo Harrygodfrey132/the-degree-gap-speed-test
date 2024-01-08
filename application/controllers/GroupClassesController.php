@@ -47,7 +47,7 @@ class GroupClassesController extends MyAppController
         if (!$post = $frm->getFormDataFromArray($posts)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        if ($post['grpcls_offline'] && $post['user_lat'] == 0) {
+        if ($post['grpcls_offline'] && empty($post['user_lat'])) {
             $userAddress = UserAddresses::getDefault($userId, $langId);
             if ($userAddress && $userAddress['usradd_latitude']) {
                 $post['user_lat'] = $userAddress['usradd_latitude'];
