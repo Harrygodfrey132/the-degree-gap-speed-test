@@ -50,6 +50,7 @@ class AppLabelsController extends AdminBaseController
             $cond = $srch->addCondition('lbl.applbl_key', 'like', '%' . $post['keyword'] . '%', 'AND');
             $cond->attachCondition('lbl.applbl_value', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        $srch->addOrder('lbl.applbl_id', 'DESC');
         $srch->setPageSize($pagesize);
         $srch->setPageNumber($page);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
