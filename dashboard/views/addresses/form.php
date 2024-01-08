@@ -180,12 +180,12 @@ $submitBtn = $frm->getField('btn_submit');
                 <div class="field-set">
                     <div class="caption-wraper">
                         <label class="field_label">
-                            Enter a location
+                            <?php echo Label::getLabel('LBL_ENTER_A_LOCATION'); ?><span class="spn_must_field">*</span>
                         </label>
                     </div>
                     <div class="field-wraper">
                         <div class="field_cover">
-                            <input id="google-autocomplete" type="text" value="" placeholder="Enter a location" autocomplete="off">
+                            <input id="google-autocomplete" type="text" value="" placeholder="<?php echo Label::getLabel('LBL_ENTER_A_LOCATION'); ?>" autocomplete="off">
                         </div>
                     </div>
                 </div>

@@ -116,7 +116,9 @@ class AddressesController extends DashboardController
         $frm->addHiddenField('', 'usradd_place_name', 'usradd_place_name');
         $frm->addHiddenField('', 'usradd_place_id', 'usradd_place_id');
         $frm->addRequiredField(Label::getLabel('LBL_Addresses'), 'usradd_address', '');
-        $frm->addRequiredField(Label::getLabel('LBL_Phone'), 'usradd_phone');
+        $fld = $frm->addRequiredField(Label::getLabel('LBL_Phone'), 'usradd_phone');
+        $fld->requirements()->setRegularExpressionToValidate(AppConstant::PHONE_NO_REGEX);
+        $fld->requirements()->setCustomErrorMessage(Label::getLabel('LBL_PHONE_NO_VALIDATION_MSG'));
         $fld = $frm->addSelectBox(Label::getLabel('LBL_State'), 'usradd_state_id', $data, 0, [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired(true);
         $frm->addRequiredField(Label::getLabel('LBL_City'), 'usradd_city');
