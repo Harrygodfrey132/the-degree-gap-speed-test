@@ -731,3 +731,111 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 
 INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'admin-users/permissions', ''); 
 INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'admin-users/permissions', '1', 'Admin User Permissions', '', '', '', '', ''); 
+
+
+
+--
+---- Affiliate Module
+----
+
+
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
+('CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', '0', 0),
+('CONF_ENABLE_AFFILIATE_MODULE', '1', 0);
+
+
+
+INSERT INTO `tbl_extra_pages` (`epage_id`, `epage_identifier`, `epage_block_type`, `epage_type`, `epage_editable`, `epage_active`, `epage_default_content`, `epage_order`) VALUES
+(19, 'Affiliate Register banner section', 19, 6, 1, 1, '', 4);
+
+
+INSERT INTO `tbl_extra_pages_lang` (`epagelang_epage_id`, `epagelang_lang_id`, `epage_label`, `epage_content`) VALUES
+(19, 1, 'Affiliate registration static banner section', '<div class=\"affiliate-slogan-txt\">\n                                                    <h3>Make Money with Our Affiliate Program!</h3>\n                                                <p>Our affiliate program is easy &amp; free to join! It enables you to earn revenue by referring potential customers to our website. <br>\nWhether you are a large content network, social media butterfly or a seasoned blogger, you can earn our standard 5.00% commission on referred purchases. <br>\nFor more information, please visit our FAQ page and don\'t forget to read our Terms &amp; Conditions!</p>\n                    </div>'),
+(19, 2, 'Affiliate registration static banner section', '<div class=\"affiliate-slogan-txt\">\n                                                    <h3>Make Money with Our Affiliate Program!</h3>\n                                                <p>Our affiliate program is easy &amp; free to join! It enables you to earn revenue by referring potential customers to our website. <br>\nWhether you are a large content network, social media butterfly or a seasoned blogger, you can earn our standard 5.00% commission on referred purchases. <br>\nFor more information, please visit our FAQ page and don\'t forget to read our Terms &amp; Conditions!</p>\n                    </div>');
+
+
+
+ALTER TABLE `tbl_users` ADD `user_is_affiliate` TINYINT(1) NOT NULL DEFAULT '0' AFTER `user_is_teacher`;
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'ASR_AFFILIATE_SHARE_TEXT', "Hi {full_name} has invited you to join {website_url}.");
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'ASR_AFFILIATE_SHARE_TEXT', "مرحبًا، لقد دعاك {full_name} للانضمام إلى {website_url}.");
+
+
+
+CREATE TABLE `tbl_affiliate_commissions` (
+  `afcomm_id` int(11) NOT NULL  PRIMARY KEY AUTO_INCREMENT,
+  `afcomm_user_id` int(11) DEFAULT NULL,
+  `afcomm_commission` decimal(10,2) NOT NULL,
+  `afcomm_created` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+INSERT INTO `tbl_affiliate_commissions` (`afcomm_id`, `afcomm_user_id`, `afcomm_commission`, `afcomm_created`) VALUES
+(1, NULL, '10.00', '2023-12-27 14:36:17');
+
+
+CREATE TABLE `tbl_affiliate_commission_history` (
+  `afcomhis_id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  `afcomhis_user_id` int(11) DEFAULT NULL,
+  `afcomhis_commission` decimal(10,2) NOT NULL,
+  `afcomhis_created` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+	
+CREATE TABLE `tbl_affiliate_stats` (
+  `afstat_user_id` int(11) NOT NULL PRIMARY KEY,
+  `afstat_referees` int(11) NOT NULL,
+  `afstat_referee_sessions` int(11) NOT NULL,
+  `afstat_signup_revenue` decimal(10,2) NOT NULL,
+  `afstat_order_revenue` decimal(10,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+ALTER TABLE `tbl_order_lessons` ADD `ordles_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordles_metool_id`;
+
+
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'NOTIFI_TITLE_TYPE_ORDER_COMMISSSION_CREDIT', 'Order commission created');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'NOTIFI_DESC_TYPE_ORDER_COMMISSSION_AMOUNT_CREDIT_{message}', 'Order Commission credit {message}');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES
+(NULL, 1, 'NOTIFI_TITLE_TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE', 'Registration Commisssion Credited'),
+(NULL, 1, 'NOTIFI_DESC_TYPE_SIGNUP_COMMISSSION_{rewards}_CREDIT_TO_AFFILIATE_{message}', 'Registration Commisssion {rewards} Credited - {message}');
+
+
+ALTER TABLE `tbl_order_classes` ADD `ordcls_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordcls_ended_by`;
+ALTER TABLE `tbl_order_courses` ADD `ordcrs_affiliate_commission` DECIMAL(10,2) NOT NULL AFTER `ordcrs_updated`;
+
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_CONFIRM_AFFILIATE_DEACTIVATION', 'System has below affiliates stats. Please confirm and proceed accordingly:');
+INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '2', 'LBL_CONFIRM_AFFILIATE_DEACTIVATION', 'النظام لديه أدناه احصائيات الشركات التابعة. يرجى التأكيد والمتابعة وفقًا لذلك:');
+INSERT INTO `tbl_language_labels` ( `label_lang_id`, `label_key`, `label_caption`) VALUES
+(1, 'LBL_AFFILIATE_SETTINGS', 'Affiliate Settings'),
+(2, 'LBL_AFFILIATE_SETTINGS', 'إعدادات التابعة'),
+(1, 'MSG_AFFILIATE_SETTINGS', 'Affiliate Settings'),
+(2, 'MSG_AFFILIATE_SETTINGS', 'إعدادات التابعة'),
+(1, 'LBL_AFFILIATE_COMMISSION', 'Affiliate Commission'),
+(2, 'LBL_AFFILIATE_COMMISSION', 'اللجنة التابعة'),
+(1, 'LBL_AFFILIATE', 'Affiliate'),
+(2, 'LBL_AFFILIATE', 'انضم'),
+(1, 'LBL_TOTAL_REVENUE', 'Total Revenue'),
+(2, 'LBL_TOTAL_REVENUE', 'إجمالي الإيرادات'),
+(1, 'LBL_REFEREE_COUNT', 'Referee Count'),
+(2, 'LBL_REFEREE_COUNT', 'عدد الحكام'),
+(1, 'LBL_SESSIONS_COUNT', 'Sessions Count'),
+(2, 'LBL_SESSIONS_COUNT', 'عدد الجلسات'),
+(1, 'LBL_SIGN-UP_REVENUE', 'Sign-up Revenue'),
+(2, 'LBL_SIGN-UP_REVENUE', 'إيرادات الاشتراك'),
+(1, 'LBL_SESSION_REVENUE', 'Session Revenue'),
+(2, 'LBL_SESSION_REVENUE', 'إيرادات الجلسة'),
+(1, 'LBL_AFFILIATE_REPORT', 'Affiliate Report'),
+(2, 'LBL_AFFILIATE_REPORT', 'تقرير التابعة لها'),
+(1, 'EXP_AFFILIATE_REPORT', 'Affiliate Report'),
+(2, 'EXP_AFFILIATE_REPORT', 'تقرير التابعة لها'),
+(1, 'LBL_COMMISSION_[%]', 'Commission [%]'),
+(2, 'LBL_COMMISSION_[%]', 'عمولة [٪]'),
+(1, 'HAF_ENABLE/DISABLE_AFFILIATE_MODULE', 'Enable/disable Affiliate Module'),
+(2, 'HAF_ENABLE/DISABLE_AFFILIATE_MODULE', 'تمكين/تعطيل الوحدة التابعة'),
+(1, 'HAF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'Affiliate Commission On User Registration'),
+(2, 'HAF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'اللجنة التابعة لتسجيل المستخدم'),
+(1, 'CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'Affiliate Commission On User Registration'),
+(2, 'CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', 'اللجنة التابعة لتسجيل المستخدم'),
+(1, 'CONF_ENABLE_AFFILIATE_MODULE', 'Enable Affiliate Module'),
+(2, 'CONF_ENABLE_AFFILIATE_MODULE', 'تمكين الوحدة التابعة')
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);

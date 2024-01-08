@@ -19,10 +19,14 @@ class TeacherRequestController extends MyAppController
      */
     public function __construct(string $action)
     {
-        MyUtility::setUserType(User::LEARNER);
         parent::__construct($action);
+        if($this->siteUserType == user::AFFILIATE){
+            Message::addErrorMessage(Label::getLabel("LBL_YOU_ARE_ALREADY_LOGIN_AS_AFFILATE"));
+            FatUtility::exitWithErrorCode(404);
+        }
+        MyUtility::setUserType(User::LEARNER);
         $this->userId = 0;
-        if ($this->siteUserId > 0) {
+        if ($this->siteUserId > 0) {           
             $this->userId = $this->siteUserId;
         } elseif (TeacherRequest::getSession('user_id')) {
             $this->userId = TeacherRequest::getSession('user_id');
@@ -675,9 +679,12 @@ class TeacherRequestController extends MyAppController
             'user_currency_id' => MyUtility::getSiteCurrId(),
             'user_timezone' => MyUtility::getSiteTimezone(),
         ]);
-        if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
-            $userData['user_referred_by'] = RewardPoint::getReferrerId(UserAuth::getReferal());
+
+        $refUserId = User::getReferrerId(UserAuth::getReferal()); 
+        if (FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE') || FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS')) {
+            $userData['user_referred_by'] = $refUserId;   
         }
+
         $user = new User();
         $user->assignValues($userData);
         if (FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO) {
@@ -699,11 +706,19 @@ class TeacherRequestController extends MyAppController
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }
-        $record = new RewardPoint($userId);
-        if (!$record->registerRewards()) {
-            $db->rollbackTransaction();
-            FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
-        }
+        if(!User::isAffilate($refUserId)){
+            $record = new RewardPoint($userId);
+            if (!$record->registerRewards()) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
+            }
+        }else{
+            $record = new User($userId);
+            if (!$record->settleAffiliateSignupCommission()) {
+                $db->rollbackTransaction();
+                FatUtility::dieJsonError(Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET'));
+            }
+        } 
         if (!$db->commitTransaction()) {
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }

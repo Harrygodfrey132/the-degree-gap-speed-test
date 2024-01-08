@@ -67,6 +67,7 @@ abstract class Export extends MyAppModel
     const COURSE_REQUESTS = 'CourseRequests';
     const COURSE_REFUND_REQUESTS = 'CourseRefundRequests';
     const STATES = 'States';
+    const AFFILIATE_REPORT = 'AffiliateReport';
 
     protected $sql;
     protected $type;
@@ -133,6 +134,8 @@ abstract class Export extends MyAppModel
             static::COURSE_REQUESTS => Label::getLabel('EXP_COURSE_REQUESTS'),
             static::COURSE_REFUND_REQUESTS => Label::getLabel('EXP_COURSE_REFUND_REQUESTS'),
             static::STATES => Label::getLabel('EXP_STATES'),
+            static::AFFILIATE_REPORT => Label::getLabel('EXP_AFFILIATE_REPORT'),
+            
         ];
         return AppConstant::returArrValue($arr, $key);
     }
