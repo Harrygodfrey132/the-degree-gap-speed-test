@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <div class="facebox-panel">
     <div class="facebox-panel__head padding-bottom-6">
-        <h5>Grp</h5>
+        <h5><?php echo Label::getLabel('LBL_GROUP_CLASS/PACKAGE_ADDRESS'); ?></h5>
     </div>
     <div class="facebox-panel__body padding-0">
         <div id="map" style="aspect-ratio:2/1"></div>
