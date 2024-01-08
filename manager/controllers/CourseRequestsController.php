@@ -85,6 +85,7 @@ class CourseRequestsController extends AdminBaseController
             'pageCount' => $srch->pages(),
             'recordCount' => $srch->recordCount(),
             'canEdit' => $this->objPrivilege->canEditCourseRequests(true),
+            'canEditUsers' => $this->objPrivilege->canEditUsers(true),
         ]);
         $this->_template->render(false, false);
     }

@@ -43,7 +43,7 @@ foreach ($arrListing as $sn => $row) {
             case 'action':
                 $action = new Action($row['coapre_id']);
                 $action->addViewBtn(Label::getLabel('LBL_VIEW'),  'view(' . $row['coapre_id'] . ')');
-                if (empty($row['course_deleted'])) {
+                if ($canEditUsers && empty($row['course_deleted'])) {
                     $action->addOtherBtn(Label::getLabel('LBL_PREVIEW'), 'userLogin("' . $row['user_id'] . '", "' . $row['coapre_course_id'] . '")', 'double-arrow-right', 'javascript:void(0)');
                 }
                 if ($canEdit && $row['coapre_status'] == Course::REQUEST_PENDING) {

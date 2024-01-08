@@ -834,6 +834,7 @@ class ConfigurationsController extends AdminBaseController
      */
     public function checkCourses()
     {
+        $this->objPrivilege->canEditGeneralSettings();
         $config = new Configurations();
         $stats = $config->getCoursesStats();
         $this->set('stats', $stats);

@@ -1,5 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-
+<?php
+$frmSearch->setFormTagAttribute('style', 'display:none;');
+?>
 <main class="main">
     <div class="container">
         <div class="breadcrumb-wrap">
@@ -20,6 +22,7 @@
                     </div>
                 </div>
             </div>
+            <?php echo $frmSearch->getFormHtml(); ?>
         </div>
     </div>
 </main>
