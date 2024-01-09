@@ -839,3 +839,6 @@ INSERT INTO `tbl_language_labels` ( `label_lang_id`, `label_key`, `label_caption
 (1, 'CONF_ENABLE_AFFILIATE_MODULE', 'Enable Affiliate Module'),
 (2, 'CONF_ENABLE_AFFILIATE_MODULE', 'تمكين الوحدة التابعة')
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.0.20240109' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
