@@ -6,7 +6,10 @@ $blockLangFrm->developerTags['fld_default_col'] = 12;
 if ($cpage_layout == ContentPage::CONTENT_PAGE_LAYOUT1_TYPE) {
     $fld = $blockLangFrm->getField('cpage_bg_image');
     $fld->addFieldTagAttribute('class', 'btn btn--primary btn--sm');
-    $preferredDimensionsStr = '<small class="text--small"> ' . Label::getLabel('LBL_This_will_be_displayed_on_your_cms_Page') . '</small>';
+    $label = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{DIMENSIONS}');
+    $dimensions = implode('x', (new Afile(Afile::TYPE_CPAGE_BACKGROUND_IMAGE))->getImageSizes('LARGE'));
+    $label = str_replace('{dimensions}', $dimensions, $label);
+    $preferredDimensionsStr = '<small class="text--small"> ' . Label::getLabel('LBL_This_will_be_displayed_on_your_cms_Page') . '<br> ' . $label . '</small>';
     $htmlAfterField = $preferredDimensionsStr;
     if (!empty($bgImage)) {
         $htmlAfterField .= '<div class="image-div-js"><div class="image-listing row">';

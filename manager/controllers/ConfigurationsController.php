@@ -705,7 +705,10 @@ class ConfigurationsController extends AdminBaseController
                 $fld->requirements()->setLength(1, 200);
                 $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_PWA_Description') . '</small>';
                 $fld = $frm->addFileUpload(Label::getLabel('LBL_App_Icon'), 'icon', ['accept' => 'image/png']);
-                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_PWA_App_Icon') . '</small>';
+                $label = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{DIMENSIONS}');
+                $dimensions = implode('x', (new Afile(Afile::TYPE_PWA_APP_ICON))->getImageSizes('LARGE'));
+                $label = str_replace('{dimensions}', $dimensions, $label);
+                $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_PWA_App_Icon') . ' ' . $label . '</small>';
                 $fld->attachField($frm->addHTML('', 'icon_img', ''));
                 $fld = $frm->addRequiredField(Label::getLabel('LBL_Background_Color'), 'pwa_settings[background_color]');
                 $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_PWA_Background_color') . '</small>';

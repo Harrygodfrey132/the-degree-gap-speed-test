@@ -23,9 +23,10 @@ if ($isClassBooked) {
     $frm->getField('grpcls_tlang_id')->addFieldTagAttribute('readonly', 'readonly');
     $frm->getField('grpcls_entry_fee')->addFieldTagAttribute('readonly', 'readonly');
 }
-$bannerInfo = Label::getLabel('LBL_MAX_SIZE_{size}_&_EXT_ARE_{ext}');
+$bannerInfo = Label::getLabel('LBL_MAX_SIZE:_{size},_EXTENSION:_{ext}_&_DIMENSIONS_{dimensions}');
 $bannerExt = implode(", ", Afile::getAllowedExts(Afile::TYPE_GROUP_CLASS_BANNER));
 $bannerSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_GROUP_CLASS_BANNER)) . ' MB';
+$bannerDimensions = implode('x', (new Afile(Afile::TYPE_GROUP_CLASS_BANNER))->getImageSizes('LARGE'));
 $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
 if ($isofflineEnabled) {
     $addressFld = $frm->getField('grpcls_address_id');
@@ -114,7 +115,7 @@ if ($isofflineEnabled) {
                     <div class="field-wraper">
                         <div class="field_cover">
                             <?php echo $bannerFld->getHtml(); ?>
-                            <small class="margin-0"><?php echo str_replace(['{size}', '{ext}'], [$bannerSize, $bannerExt], $bannerInfo); ?></small>
+                            <small class="margin-0"><?php echo str_replace(['{size}', '{ext}', '{dimensions}'], [$bannerSize, $bannerExt, $bannerDimensions], $bannerInfo); ?></small>
                         </div>
                     </div>
                 </div>

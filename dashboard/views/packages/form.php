@@ -18,9 +18,10 @@ $classStattimeFld = $frm->getField('starttime[]');
 $submitBtn = $frm->getField('submit');
 $languages = array_column($siteLanguages, 'language_name', 'language_id');
 $bannerFld = $frm->getField('grpcls_banner');
-$bannerInfo = Label::getLabel('LBL_MAX_SIZE_{size}_&_EXT_ARE_{ext}');
+$bannerInfo = Label::getLabel('LBL_MAX_SIZE:_{size},_EXTENSION:_{ext}_&_DIMENSIONS_{dimensions}');
 $bannerExt = implode(", ", Afile::getAllowedExts(Afile::TYPE_GROUP_CLASS_BANNER));
 $bannerSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_GROUP_CLASS_BANNER)) . ' MB';
+$bannerDimensions = implode('x', (new Afile(Afile::TYPE_GROUP_CLASS_BANNER))->getImageSizes('LARGE'));
 $counter = 1;
 if ($isofflineEnabled) {
     $addressFld = $frm->getField('grpcls_address_id');
@@ -109,7 +110,7 @@ if ($isofflineEnabled) {
                     <div class="field-wraper">
                         <div class="field_cover">
                             <?php echo $bannerFld->getHtml(); ?>
-                            <small class="margin-0"><?php echo str_replace(['{size}', '{ext}'], [$bannerSize, $bannerExt], $bannerInfo); ?></small>
+                            <small class="margin-0"><?php echo str_replace(['{size}', '{ext}', '{dimensions}'], [$bannerSize, $bannerExt, $bannerDimensions], $bannerInfo); ?></small>
                         </div>
                     </div>
                 </div>

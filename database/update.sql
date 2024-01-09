@@ -731,3 +731,6 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 
 INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VALUES (NULL, 'admin-users/permissions', ''); 
 INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'admin-users/permissions', '1', 'Admin User Permissions', '', '', '', '', ''); 
+
+UPDATE `tbl_language_labels` SET `label_key` = 'LBL_MAX_SIZE:_{size},_EXTENSION:_{ext}_&_DIMENSIONS_{dimensions}' WHERE `label_key` = 'LBL_MAX_SIZE_{size}_&_EXT_ARE_{ext}';
+UPDATE `tbl_language_labels` SET `label_caption` = 'Max Size: {size}, Extension: {ext} & Dimensions: {dimensions}' WHERE `label_key` = 'LBL_MAX_SIZE:_{size},_EXTENSION:_{ext}_&_DIMENSIONS_{dimensions}';
