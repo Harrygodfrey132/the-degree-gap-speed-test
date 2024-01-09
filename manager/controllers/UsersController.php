@@ -424,7 +424,7 @@ class UsersController extends AdminBaseController
         if (empty(User::getAttributesById($userId, 'user_id'))) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        $addresses =  (new UserAddresses($userId))->getAll($this->siteLangId);
+        $addresses =  (new UserAddresses($userId))->getAll($this->siteLangId, [], true);
         $this->set('addresses', $addresses);
         $this->_template->render(false, false);
     }

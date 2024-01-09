@@ -31,7 +31,7 @@ class AddressesController extends DashboardController
     public function search()
     {
         $address = new UserAddresses($this->siteUserId);
-        $this->set("records",  $address->getAll($this->siteLangId));
+        $this->set("records",  $address->getAll($this->siteLangId, [], true));
         $this->set("userId", $this->siteUserId);
         $this->_template->render(false, false);
     }
@@ -43,10 +43,14 @@ class AddressesController extends DashboardController
     {
         $addressId = FatApp::getPostedData('address_id');
         $frm = $this->getForm();
-        $address = new UserAddresses($this->siteUserId);
-        $data = $address->getAll($this->siteLangId, [$addressId]);
-        if(!empty($data)){
-            $frm->fill($data[0]);
+        $data = [];
+        if ($addressId > 0) {
+            $address = new UserAddresses($this->siteUserId);
+            $data = $address->getAll($this->siteLangId, [$addressId], true);
+            if (empty($data)) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+            }
+            $frm->fill(current($data));
         }
         $this->set('frm', $frm);
         $this->_template->render(false, false);
@@ -66,6 +70,9 @@ class AddressesController extends DashboardController
         }
         $usrAdrsId = FatUtility::int($post['usradd_id']);
         $usrAdd = new UserAddresses($this->siteUserId, $usrAdrsId);
+        if (!$usrAdd->getAddressById($this->siteLangId)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+        }
         $post['usradd_country_id'] = $this->siteUser['user_country_id'];
         if (!$usrAdd->saveRecord($post)) {
             FatUtility::dieJsonError($usrAdd->getError());
@@ -83,19 +90,9 @@ class AddressesController extends DashboardController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         /* validate address */
-        $address = new UserAddresses($this->siteUserId);
-        $address = $address->getAll($this->siteLangId, [$addressId]);
-        $address = current($address);
-        if (empty($address)) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
-        }
-        /* check default address */
-        if ($address['usradd_default'] == AppConstant::YES) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_CANNOT_DELETE_DEFAULT_ADDRESS'));
-        }
-        $db = FatApp::getDb();
-        if (!$db->deleteRecords(UserAddresses::DB_TBL, ['smt' => 'usradd_id = ?', 'vals' => [$addressId]])) {
-            FatUtility::dieJsonError($db->getError());
+        $address = new UserAddresses($this->siteUserId, $addressId);
+        if (!$address->remove()) {
+            FatUtility::dieJsonError($address->getError());
         }
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_ADDRESS_REMOVED_SUCCESSFULLY'));
     }

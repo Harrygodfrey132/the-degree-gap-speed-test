@@ -181,7 +181,7 @@ class TeacherSearch extends YocoachSearch
     private function addDistanceQuery($latitude, $longitude)
     {
         $radius = FatApp::getConfig('CONF_DEFAULT_RADIUS_FOR_SEARCH', FatUtility::VAR_INT, 50);
-        $this->joinTable(UserAddresses::DB_TBL, 'INNER JOIN', 'usradd.usradd_user_id = teacher.user_id AND 	usradd.usradd_default = 1', 'usradd');
+        $this->joinTable(UserAddresses::DB_TBL, 'INNER JOIN', 'usradd.usradd_user_id = teacher.user_id AND 	usradd.usradd_default = 1 AND usradd_deleted IS NULL', 'usradd');
         $sqlDistance = "(((acos(sin((" . $latitude . "*pi()/180)) * sin((`usradd`.`usradd_latitude`*pi()/180))+cos((" . $latitude . "*pi()/180)) * cos((`usradd`.`usradd_latitude`*pi()/180)) * cos(((" . $longitude . "-`usradd`.`usradd_longitude`)*pi()/180))))*180/pi())*60*1.1515*1.609344)";
         $this->addFld($sqlDistance . ' AS distance');
         $this->addHaving('distance', '<=', $radius);

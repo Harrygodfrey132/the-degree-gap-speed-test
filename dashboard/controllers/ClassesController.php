@@ -454,7 +454,8 @@ class ClassesController extends DashboardController
         }
         $post['grpcls_address_id'] = (($post['grpcls_offline'] ?? 0) == AppConstant::NO) ? 0 : $post['grpcls_address_id'];
         if ($post['grpcls_address_id'] > 0) {
-            if (!UserAddresses::getAttributesById($post['grpcls_address_id'], 'usradd_id')) {
+            $userAddress = new UserAddresses($this->siteUserId, $post['grpcls_address_id']);
+            if (!$userAddress->getAddressById($this->siteLangId)) {
                 FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
             }
         }

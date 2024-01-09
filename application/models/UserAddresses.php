@@ -68,7 +68,7 @@ class UserAddresses extends MyAppModel
      * Get addresses
      * @return array
      */
-    public function getAll(int $langId, $addresses = []): array
+    public function getAll(int $langId, $addresses = [], $deleted = false): array
     {
         $srch = new SearchBase(UserAddresses::DB_TBL, 'usradd');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_id', 'usr');
@@ -80,6 +80,9 @@ class UserAddresses extends MyAppModel
         $srch->addCondition('usradd_user_id', '=', $this->userId);
         if (count($addresses) > 0) {
             $srch->addDirectCondition('usradd.usradd_id IN (' . implode(',', $addresses) . ')');
+        }
+        if ($deleted) {
+            $srch->addDirectCondition('usradd_deleted IS NULL');
         }
         $srch->addMultipleFields(['usradd.*', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name', 'IFNULL(clang.country_name, c.country_identifier) AS country_name']);
         $srch->doNotCalculateRecords();
@@ -100,6 +103,7 @@ class UserAddresses extends MyAppModel
         $srch->joinTable(State::DB_TBL, 'INNER JOIN', 'st.state_id = usradd.usradd_state_id', 'st');
         $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id AND stlang.stlang_lang_id = ' . $langId, 'stlang');
         $srch->addCondition('usradd_user_id', '=', $this->userId);
+        $srch->addDirectCondition('usradd_deleted IS NULL');
         $srch->addMultipleFields(['usradd.usradd_id', 'CONCAT_WS(",",usradd.usradd_address, usradd.usradd_city, usradd.usradd_zipcode, IFNULL(stlang.state_name, st.state_identifier)) AS address']);
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
@@ -121,6 +125,7 @@ class UserAddresses extends MyAppModel
     {
         $srch = new SearchBase(static::DB_TBL, 'usradd');
         $srch->addCondition('usradd_user_id', '=', $this->userId);
+        $srch->addDirectCondition('usradd_deleted IS NULL');
         $srch->addCondition('usradd_default', '=', AppConstant::YES);
         if ($this->getMainTableRecordId() > 0) {
             $srch->addCondition('usradd_id', '!=', $this->getMainTableRecordId());
@@ -170,9 +175,43 @@ class UserAddresses extends MyAppModel
         $srch->joinTable(State::DB_TBL, 'INNER JOIN', 'st.state_id = usradd.usradd_state_id', 'st');
         $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id AND stlang.stlang_lang_id = ' . $langId, 'stlang');
         $srch->addCondition('usradd.usradd_id', '=', $this->getMainTableRecordId());
+        $srch->addDirectCondition('usradd.usradd_deleted IS NULL');
         $srch->addMultipleFields(['usradd.*', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name', 'IFNULL(clang.country_name, c.country_identifier) AS country_name']);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
+    }
+
+    public function remove()
+    {
+        $addressId = $this->getMainTableRecordId();
+        $address = $this->getAddressById(0);
+        if (empty($address)) {
+            $this->error = Label::getLabel('LBL_ADDRESS_NOT_FOUND');
+            return false;
+        }
+        /* check default address */
+        if ($address['usradd_default'] == AppConstant::YES) {
+            $this->error = Label::getLabel('LBL_CANNOT_DELETE_DEFAULT_ADDRESS');
+            return false;
+        }
+        $db = FatApp::getDb();
+        /* check if address is used */
+        $srch = new SearchBase(GroupClass::DB_TBL);
+        $srch->addCondition('grpcls_address_id', '=', $addressId);
+        $srch->addCondition('grpcls_start_datetime', '>', date('Y-m-d H:i:s'));
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        if ($db->fetch($srch->getResultSet())) {
+            $this->error = Label::getLabel('LBL_CANNOT_DELETE_THIS_ADDRESS._IT_IS_ASSOCIATED_WITH_CLASSES');
+            return false;
+        }
+
+        $this->setFldValue('usradd_deleted', date('Y-m-d H:i:s'));
+        if (!$this->save()) {
+            $this->error = $this->getError();
+            return false;
+        }
+        return true;
     }
 }

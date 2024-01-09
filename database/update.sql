@@ -734,3 +734,5 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 
 UPDATE `tbl_language_labels` SET `label_key` = 'LBL_MAX_SIZE:_{size},_EXTENSION:_{ext}_&_DIMENSIONS_{dimensions}' WHERE `label_key` = 'LBL_MAX_SIZE_{size}_&_EXT_ARE_{ext}';
 UPDATE `tbl_language_labels` SET `label_caption` = 'Max Size: {size}, Extension: {ext} & Dimensions: {dimensions}' WHERE `label_key` = 'LBL_MAX_SIZE:_{size},_EXTENSION:_{ext}_&_DIMENSIONS_{dimensions}';
+
+ALTER TABLE `tbl_user_addresses` ADD `usradd_deleted` DATETIME NULL AFTER `usradd_type`; 

@@ -84,6 +84,10 @@ class Cart extends FatModel
         if (!empty($lesson['ordles_address_id'])) {
             $addrs = (new UserAddresses($lesson['ordles_teacher_id'], $lesson['ordles_address_id']));
             $address = $addrs->getFormattedAddress($this->langId);
+            if (empty($address)) {
+                $this->error = Label::getLabel('LBL_ADDRESS_FOR_OFFLINE_LESSON_NOT_AVAILABLE');
+                return false;
+            }
         }
         $lesson['ordles_address'] = $address;
         $this->items[static::LESSON][$key] = $lesson;
@@ -117,6 +121,10 @@ class Cart extends FatModel
         if (!empty($subscription['ordles_address_id'])) {
             $addrs = (new UserAddresses($subscription['ordles_teacher_id'], $subscription['ordles_address_id']));
             $address = $addrs->getFormattedAddress($this->langId);
+            if (empty($address)) {
+                $this->error = Label::getLabel('LBL_ADDRESS_FOR_OFFLINE_LESSON_NOT_AVAILABLE');
+                return false;
+            }
         }
         $subscription['ordles_address'] = $address;
         $this->items[static::SUBSCR] = $subscription;
