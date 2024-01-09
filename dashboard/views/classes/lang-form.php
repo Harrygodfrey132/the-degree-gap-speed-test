@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $languageIds = array_column($languages, 'language_direction', 'language_id');
-$class = ($languageIds[$langId] == 'rtl') ? 'form form--rtl' : 'form';
+$class = ($languageIds[$langId] == 'rtl') ? 'form form--rtl' : 'form form--ltr';
 $frm->setFormTagAttribute('id', 'classLangForm');
 $frm->setFormTagAttribute('class', $class);
 $frm->setFormTagAttribute('onsubmit', 'setupLangData(this, true); return(false);');
