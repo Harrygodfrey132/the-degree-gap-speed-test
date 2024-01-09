@@ -42,7 +42,8 @@ class StatesController extends AdminBaseController
         $srch = new SearchBased(State::DB_TBL, 'st');
         $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id and stlang.stlang_lang_id = ' . $this->siteLangId, 'stlang');
         $srch->joinTable(Country::DB_TBL, 'LEFT JOIN', 'c.country_id = st.state_country_id', 'c');
-        $srch->addMultipleFields(['st.*', 'IFNULL(stlang.state_name, st.state_identifier) as state_name', 'c.country_identifier', 'st.state_identifier']);
+        $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', 'clang.countrylang_country_id  = c.country_id  and clang.countrylang_lang_id   = ' . $this->siteLangId, 'clang');
+        $srch->addMultipleFields(['st.*', 'IFNULL(stlang.state_name, st.state_identifier) as state_name', 'IFNULL(clang.country_name, c.country_identifier) as country_identifier', 'st.state_identifier']);
         if (!empty($post['keyword'])) {
             $condition = $srch->addCondition('stlang.state_name', 'like', '%' . $post['keyword'] . '%');
             $condition->attachCondition('st.state_identifier', 'like', '%' . $post['keyword'] . '%', 'OR');
@@ -182,7 +183,7 @@ class StatesController extends AdminBaseController
     {
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword');
-        $frm->addSelectBox(Label::getLabel('LBL_Country'), 'state_country_id', Country::getOptions(), '', [], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_Country'), 'state_country_id', Country::getOptions($this->siteLangId), '', [], Label::getLabel('LBL_SELECT'));
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear_Search'));
         $fld_submit->attachField($fld_cancel);
@@ -202,7 +203,7 @@ class StatesController extends AdminBaseController
         $fld->requirements()->setRequired();
         $frm->addHiddenField('', 'state_id');
         $frm->addTextBox(Label::getLabel('LBL_STATE_CODE'), 'state_code', '', []);
-        $fld = $frm->addSelectBox(Label::getLabel('LBL_COuntry'), 'state_country_id', Country::getOptions(), '', [], '');
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_COuntry'), 'state_country_id', Country::getOptions($this->siteLangId), '', [], '');
         $fld->requirements()->setRequired();
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'state_active', AppConstant::getActiveArr(), '', [], '');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));

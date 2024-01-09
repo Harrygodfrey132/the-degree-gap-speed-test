@@ -54,6 +54,9 @@
 <!-- Custom Loader -->
 <div id="app-alert" class="alert-position alert-position--bottom-center fadeInDown animated"></div>
 
+<?php
+if (AdminAuth::isAdminLogged()) {
+?>
 <div class="footer-action">
     <div class="footer-action__item">
         <a class="footer-action__trigger" title="<?php echo Label::getLabel('LBL_View_Portal'); ?>" href="<?php echo CONF_WEBROOT_FRONT_URL; ?>" target="_blank">
@@ -136,7 +139,7 @@
         </div>
     </div>
 </div>
-
+<?php } ?>
 </body>
 
 </html>

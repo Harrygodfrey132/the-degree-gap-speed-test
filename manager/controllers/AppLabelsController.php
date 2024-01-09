@@ -137,7 +137,6 @@ class AppLabelsController extends AdminBaseController
         $frm = new Form('frmImportLabels', ['id' => 'frmImportLabels']);
         $fldImg = $frm->addFileUpload(Label::getLabel('LBL_File_to_be_uploaded:'), 'import_file', ['id' => 'import_file']);
         $fldImg->requirements()->setRequired();
-        $fldImg->setFieldTagAttribute('onChange', '$(\'#importFileName\').html(this.value)');
         $fldImg->htmlBeforeField = '<div class="filefield"><span class="filename" id="importFileName"></span>';
         $fldImg->htmlAfterField = '</div><small>' . nl2br(Label::getLabel('LBL_Import_Labels_Instructions')) . '</small>';
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_IMPORT'));

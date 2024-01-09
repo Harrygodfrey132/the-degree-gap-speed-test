@@ -59,7 +59,7 @@ $subOrder = current($subOrders);
                         ?>
                                 <div class="detail-info__row">
                                     <?php echo is_null($subOrder['tlang_name']) ? Label::getLabel('LBL_FREE_TRIAL') : $subOrder['tlang_name']; ?>,
-                                    <?php echo $subOrder['ordles_duration']; ?>,
+                                    <?php echo $subOrder['ordles_duration']; ?>
                                     <?php echo Label::getLabel('LBL_MINUTES'); ?>
                                 </div>
                                 <div class="detail-info__row">

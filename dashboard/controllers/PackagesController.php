@@ -394,14 +394,14 @@ class PackagesController extends DashboardController
         $fld = $frm->addHiddenField('', 'gclang_lang_id');
         $fld->requirements()->setRequired();
         $fld->requirements()->setIntPositive(true);
-        $fld = $frm->addRequiredField(Label::getLabel('LBL_TITLE'), 'grpcls_title');
+        $fld = $frm->addRequiredField(Label::getLabel('LBL_TITLE', $langId), 'grpcls_title');
         $fld->requirements()->setLength(10, 100);
-        $fld = $frm->addTextArea(Label::getLabel('LBL_DESCRIPTION'), 'grpcls_description');
+        $fld = $frm->addTextArea(Label::getLabel('LBL_DESCRIPTION', $langId), 'grpcls_description');
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setLength(10, 1000);
-        $frm->addRequiredField(Label::getLabel('LBL_CLASS_TITLE'), 'title[]')->requirements()->setLength(10, 100);
+        $frm->addRequiredField(Label::getLabel('LBL_CLASS_TITLE', $langId), 'title[]')->requirements()->setLength(10, 100);
         Translator::addTranslatorActions($frm, $langId, $packageId, GroupClass::DB_TBL_LANG, $this->siteLangId);
-        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_&_NEXT'));
+        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE_&_NEXT', $langId));
         return $frm;
     }
 

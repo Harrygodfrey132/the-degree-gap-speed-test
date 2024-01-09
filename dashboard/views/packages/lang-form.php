@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $langIds = array_column($siteLanguages, 'language_direction', 'language_id');
-$formClass = (($langIds[$tabLangId] ?? '') == 'rtl') ? 'form form--rtl' : 'form';
+$formClass = (($langIds[$tabLangId] ?? '') == 'rtl') ? 'form form--rtl' : 'form form--ltr';
 $frm->setFormTagAttribute('class', $formClass);
 $frm->setFormTagAttribute('onsubmit', 'langSetup(this, true); return(false);');
 $fld = $frm->getField('gclang_grpcls_id');
