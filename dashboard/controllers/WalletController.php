@@ -51,10 +51,10 @@ class WalletController extends DashboardController
             $srch->addDirectCondition("(`usrtxn_id` LIKE '%" . $string . "%' OR `usrtxn_id` LIKE '%" . $string . "%' OR `usrtxn_comment` LIKE '%" . $string2 . "%' escape '|' OR `usrtxn_comment` LIKE '%" . $string2 . "%' escape '|')");
         }
         if (!empty($post['date_from'])) {
-            $srch->addCondition('usrtxn_datetime', '>=', MyDate::formatDate($post['date_from'] . ' 00:00:00'));
+            $srch->addCondition('usrtxn_datetime', '>=', MyDate::formatToSystemTimezone($post['date_from'] . ' 00:00:00'));
         }
         if (!empty($post['date_to'])) {
-            $srch->addCondition('usrtxn_datetime', '<=', MyDate::formatDate($post['date_to'] . ' 23:59:59'));
+            $srch->addCondition('usrtxn_datetime', '<=', MyDate::formatToSystemTimezone($post['date_to'] . ' 23:59:59'));
         }
         $txns = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($txns as $key => $txn) {
