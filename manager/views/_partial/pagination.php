@@ -33,7 +33,7 @@ $pagination .= FatUtility::getPageString(
                 '<li><a href="javascript:void(0);" onclick="' . $callBackJsFunc . '">xxpagexx</a></li>',
                 $pageCount, $pageNumber,
                 ' <li class="selected"><a href="javascript:void(0);">xxpagexx</a></li>',
-                ' <li><a href="javascript:void(0);">...</a></li> ',
+                ' ',
                 $linksToDisp,
                 ' <li><a href="javascript:void(0);" onclick="' . $callBackJsFunc . '"><i class="ion-ios-arrow-left"></i><i class="ion-ios-arrow-left"></i></a></li>',
                 ' <li><a href="javascript:void(0);" onclick="' . $callBackJsFunc . '"><i class="ion-ios-arrow-right"></i><i class="ion-ios-arrow-right"></i></a></li>',

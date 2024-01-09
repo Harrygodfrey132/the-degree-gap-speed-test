@@ -34,7 +34,7 @@ $pagination .= FatUtility::getPageString(
                 $pageCount,
                 $pageNumber,
                 '<li><button class="is-active">xxpagexx</button></li>',
-                '<li><button class="is-disabled">...</button></li> ',
+                '',
                 $linksToDisp,
                 '<li><button class="is-backward"  onclick="' . $callBackJsFunc . '" title="' . Label::getLabel('LBL_Previous') . '"></button></li>',
                 '<li><button class="is-forward" onclick="' . $callBackJsFunc . '" title="' . Label::getLabel('LBL_Next') . '"></button></li>',
