@@ -43,7 +43,7 @@
                         </span>
                         <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_OFFLINE_SESSIONS'); ?></span>
                         <span class="tooltip tooltip--top bg-black">
-                            <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_PROVIDE_OFFLINE_LECTURES'); ?></span>
+                            <span class="tooltip__content"><?php echo Label::getLabel('LBL_CLASSES_THAT_ARE_AVAILABLE_OFFLINE'); ?></span>
                         </span>
                     </label>
                 <?php } ?>

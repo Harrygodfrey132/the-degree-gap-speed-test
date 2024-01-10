@@ -20,7 +20,7 @@ $isCourseEnabled = Course::isEnabled();
                                 <input class="switch__label" type="checkbox" onclick="searchOnline(this.checked);" <?php echo empty($post['user_lastseen'] ?? '') ? '' : 'checked'; ?> />
                                 <i class="switch__handle bg-green"></i>
                             </span>
-                            <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_ONLINE'); ?></span>
+                            <span class="switch-action-label margin-left-2"><?php echo Label::getLabel('LBL_ACTIVE_TEACHERS'); ?></span>
                             <span class="tooltip tooltip--top bg-black">
                                 <span class="tooltip__content"><?php echo Label::getLabel('LBL_TEACHERS_WHO_ARE_CONNECTED_RIGHT_NOW'); ?></span>
                             </span>
