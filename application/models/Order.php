@@ -73,11 +73,16 @@ class Order extends MyAppModel
         foreach ($lessons as $lesson) {
             $lessonObj = new Lesson(0, $this->userId, User::LEARNER);
             if (!$lesson = $lessonObj->getLessonPrice($lesson)) {
-                $this->error = Label::getLabel('LBL_LESSON_NOT_AVAILABLE');
-                return false;
+                FatUtility::dieJsonError(Label::getLabel('LBL_LESSON_NOT_AVAILABLE'));
             }
-            if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($lesson['ordles_teacher_id'])) {
-                FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE._PLEASE_TRY_AGAIN'));
+            if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
+                if (!Lesson::offlineEnabled($lesson['ordles_teacher_id'])) {
+                    FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
+                }
+                $usrAddres = new UserAddresses($lesson['ordles_teacher_id'], $lesson['ordles_address_id']);
+                if (!$usrAddres->getAddressById(0)) {
+                    FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_FOR_OFFLINE_LESSON_NOT_AVAILABLE'));
+                }
             }
             $comm = Commission::getCommission($lesson['ordles_teacher_id']);
             $lessonData = [
@@ -122,8 +127,14 @@ class Order extends MyAppModel
             $this->error = $lesson->getError();
             return false;
         }
-        if (isset($subscription['ordles_offline']) && $subscription['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($subscription['ordles_teacher_id'])) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
+        if (isset($subscription['ordles_offline']) && $subscription['ordles_offline'] == AppConstant::YES) {
+            if (!Lesson::offlineEnabled($subscription['ordles_teacher_id'])) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
+            }
+            $usrAddres = new UserAddresses($subscription['ordles_teacher_id'], $subscription['ordles_address_id']);
+            if (!$usrAddres->getAddressById(0)) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_FOR_OFFLINE_LESSON_NOT_AVAILABLE'));
+            }
         }
         $lessonAmount = OfferPrice::applyLessonOffer($this->userId, $subscription);
         $comm = Commission::getCommission($subscription['ordles_teacher_id']);
