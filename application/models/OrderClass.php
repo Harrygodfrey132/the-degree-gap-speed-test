@@ -256,6 +256,9 @@ class OrderClass extends MyAppModel
     private function sendCancelClassNotification(array $class)
     {
         $url = MyUtility::makeUrl('Classes', 'view', [$class['grpcls_id']]);
+        if (isset($class['grpcls_offline']) && $class['grpcls_offline'] == AppConstant::YES) {
+            $url = MyUtility::makeUrl('Classes');
+        }
         if (($class['grpcls_booked_seats'] - 1) <= 0) {
             $url = MyUtility::makeUrl('Classes', 'index') . '?grpcls_id=' . $class['grpcls_id'];
         }
@@ -467,7 +470,7 @@ class OrderClass extends MyAppModel
             'teacher.user_email as teacher_email',
             'teacher.user_lang_id as teacher_lang_id',
             'grpcls_start_datetime', 'ordcls.ordcls_id',
-            'grpcls_booked_seats', 'ordcls_commission'
+            'grpcls_booked_seats', 'ordcls_commission', 'grpcls_offline'
         ]);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {

@@ -459,6 +459,9 @@ class GroupClass extends MyAppModel
     {
         foreach ($ordClses as $value) {
             $url = MyUtility::makeUrl('Classes', 'view', [$value['ordcls_id']]);
+            if (isset($class['grpcls_offline']) && $class['grpcls_offline'] == AppConstant::YES) {
+                $url = MyUtility::makeUrl('Classes');
+            }
             $noti = new Notification($value['user_id'], Notification::TYPE_CLASS_CANCELLED);
             $noti->sendNotification(['{link}' => $url, '{class_name}' => $class['grpcls_title']], User::LEARNER);
             $mail = new FatMailer($value['learner_lang_id'], 'teacher_class_cancelled_email');
@@ -632,7 +635,7 @@ class GroupClass extends MyAppModel
         $srch->addCondition('grpcls.grpcls_status', '=', static::SCHEDULED);
         $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->addCondition('grpcls.grpcls_type', '=', static::TYPE_REGULAR);
-        $srch->addMultipleFields(['grpcls.grpcls_id', 'grpcls_start_datetime', 'grpcls_booked_seats']);
+        $srch->addMultipleFields(['grpcls.grpcls_id', 'grpcls_start_datetime', 'grpcls_booked_seats', 'grpcls_offline']);
         $row = FatApp::getDb()->fetch($srch->getResultSet());
         if (empty($row)) {
             $this->error = Label::getLabel('LBL_CLASS_NOT_FOUND');

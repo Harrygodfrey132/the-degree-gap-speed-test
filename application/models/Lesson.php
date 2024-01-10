@@ -636,7 +636,8 @@ class Lesson extends MyAppModel
             'ordles.ordles_lesson_starttime', 'ordles.ordles_amount', 'order_discount_value',
             'order_net_amount', 'ordles_discount', 'ordles_reward_discount', 'ordles.ordles_commission',
             'ordles.ordles_order_id', 'ordles.ordles_id', 'ordles.ordles_tlang_id', 'order_item_count',
-            'ordles.ordles_lesson_endtime', 'ordles.ordles_teacher_id', 'ordles.ordles_teacher_id as teacher_id', 'order_total_amount',
+            'ordles.ordles_lesson_endtime', 'ordles.ordles_teacher_id', 'ordles.ordles_teacher_id as teacher_id',
+            'order_total_amount', 'ordles.ordles_offline',
             'teacher.user_first_name as teacher_first_name', 'teacher.user_last_name as teacher_last_name',
             'teacher.user_email as teacher_email', 'teacher.user_timezone as teacher_timezone',
             'teacher.user_lang_id as teacher_lang_id',
@@ -985,6 +986,9 @@ class Lesson extends MyAppModel
     private function sendRescheduledMailToTeacher(array $lesson)
     {
         $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        if ($lesson['ordles_offline'] == AppConstant::YES) {
+            $link = MyUtility::makeUrl('lessons');
+        }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
             '{user-name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
@@ -1023,6 +1027,9 @@ class Lesson extends MyAppModel
     private function sendRescheduledMailToLearner(array $lesson): bool
     {
         $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        if ($lesson['ordles_offline'] == AppConstant::YES) {
+            $link = MyUtility::makeUrl('lessons');
+        }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
             '{user-name}' => $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'],
@@ -1056,6 +1063,9 @@ class Lesson extends MyAppModel
     private function sendCancelledNotifiToLearner(array $lesson): bool
     {
         $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        if ($lesson['ordles_offline'] == AppConstant::YES) {
+            $link = MyUtility::makeUrl('lessons');
+        }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
             '{user-name}' => $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'],
@@ -1093,6 +1103,9 @@ class Lesson extends MyAppModel
     private function sendCancelledNotifiToTeacher(array $lesson): bool
     {
         $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        if ($lesson['ordles_offline'] == AppConstant::YES) {
+            $link = MyUtility::makeUrl('lessons');
+        }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
             '{user-name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
@@ -1285,9 +1298,13 @@ class Lesson extends MyAppModel
      */
     private function sendCompletedLessonNotiToTeacher(array $lesson): bool
     {
+        $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
+            $link = MyUtility::makeUrl('lessons');
+        }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
-            '{link}' => MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']])
+            '{link}' => $link
         ];
         $notifi = new Notification($lesson['ordles_teacher_id'], Notification::TYPE_LESSON_COMPLETED);
         return $notifi->sendNotification($vars, User::TEACHER);
@@ -1301,9 +1318,13 @@ class Lesson extends MyAppModel
      */
     private function sendCompletedLessonNotiToLearner(array $lesson): bool
     {
+        $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
+            $link = MyUtility::makeUrl('lessons');
+        }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
-            '{link}' => MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']])
+            '{link}' => $link
         ];
         $notifi = new Notification($lesson['order_user_id'], Notification::TYPE_LESSON_COMPLETED);
         return $notifi->sendNotification($vars, User::LEARNER);
