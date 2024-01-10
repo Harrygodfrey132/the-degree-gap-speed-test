@@ -116,8 +116,18 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                                 </div>
                             </div>
                             <div class="actions-group">
-                                <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) { ?>
-                                    <?php if ($lesson['ordles_offline'] != AppConstant::YES) { ?>
+                                <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) {
+                                    if ($lesson['ordles_offline'] == AppConstant::YES) {; ?>
+                                        <a href="javascript:void(0);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                            <svg class="icon icon--enter icon--18">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#address'; ?>"></use>
+                                            </svg>
+                                            <div class="tooltip tooltip--top bg-black">
+                                                <?php echo $lesson['ordles_address'] ?>
+                                            </div>
+                                        </a>
+                                    <?php }
+                                    if ($lesson['ordles_offline'] != AppConstant::YES) { ?>
                                         <a href="<?php echo MyUtility::makeUrl('Lessons', 'view', [$lesson['ordles_id']]); ?>" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                             <svg class="icon icon--enter icon--18">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#enter'; ?>"></use>

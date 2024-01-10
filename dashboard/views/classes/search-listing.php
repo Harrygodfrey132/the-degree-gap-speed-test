@@ -85,10 +85,16 @@ if (count($allClasses) == 0) {
                                         <?php echo Label::getLabel('LBL_PLAYBACK'); ?>
                                     </span>
                                 </a>
-                            <?php } ?>
-                            <?php if (isset($class['grpcls_address']) && !empty($class['grpcls_address'])) {
-                                $address = $class['grpcls_address']; ?>
-                                <span title="<?php echo $address['usradd_phone'] . ', ' . $address['usradd_address'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', Zipcode- ' . $address['usradd_zipcode'] ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
+                            <?php }?>
+                            <?php
+                            $address = '';
+                            if ($class['grpcls_offline'] == AppConstant::YES) {
+                                $clsaddress = $class['grpcls_address'] ?? '';
+                                if (!empty($clsaddress)) {
+                                    $address = $clsaddress['usradd_phone'] . ', ' . $clsaddress['usradd_address'] . ', ' . $clsaddress['state_name'] . ', ' . $clsaddress['country_name'] . ', Zipcode- ' . $clsaddress['usradd_zipcode'];
+                                }
+                                ?>
+                                <span title="<?php echo $address; ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>
                             <?php if ($siteUserType == User::TEACHER) { ?>
                                 <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_ENTRY_FEE') . ': ' . MyUtility::formatMoney($class['grpcls_entry_fee']); ?></span>
@@ -146,6 +152,16 @@ if (count($allClasses) == 0) {
                                             <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
                                         </svg>
                                         <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Message'); ?></div>
+                                    </a>
+                                <?php } ?>
+                                <?php if ($class['grpcls_offline'] == AppConstant::YES) {; ?>
+                                    <a href="javascript:void(0);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                        <svg class="icon icon--enter icon--18">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#address'; ?>"></use>
+                                        </svg>
+                                        <div class="tooltip tooltip--top bg-black">
+                                            <?php echo $address ?>
+                                        </div>
                                     </a>
                                 <?php } ?>
                                 <?php if ($class['grpcls_booked_seats'] > 0 && !$class['isClassCanceled']) { ?>
