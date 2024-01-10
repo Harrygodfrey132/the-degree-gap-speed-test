@@ -99,6 +99,16 @@ class StatesController extends AdminBaseController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+
+        $srch = new SearchBase(State::DB_TBL);
+        $srch->addCondition('state_country_id', '=', $post['state_country_id']);
+        $srch->addCondition('state_code', '=', $post['state_code']);
+        $srch->addCondition('state_id', '!=', $post['state_id']);
+        $srch->doNotCalculateRecords();
+        if (FatApp::getDb()->fetch($srch->getResultSet())) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_STATE_CODE_IS_ALREADY_IN_USE', $this->siteLangId));
+        }
+
         $stateId = FatUtility::int($post['state_id']);
         $data = State::getAttributesById($stateId);
         $state = new state($stateId);
@@ -160,6 +170,16 @@ class StatesController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $state = new State($post['stlang_state_id']);
+        $countryId = $state::getAttributesById($post['stlang_state_id'],['state_country_id'])['state_country_id'];
+        $srch = new SearchBase(State::DB_TBL, 's');
+        $srch->joinTable(State::DB_TBL_LANG, 'INNER JOIN', 'S_l.stlang_state_id  = s.state_id and S_l.stlang_lang_id  = ' . $post['stlang_lang_id'], 'S_l');
+        $srch->addCondition('s.state_country_id', '=', $countryId);
+        $srch->addCondition('s_l.state_name', '=', trim($post['state_name']));
+        $srch->addCondition('s.state_id', '!=', $post['stlang_state_id']);
+        $srch->doNotCalculateRecords();
+        if (FatApp::getDb()->fetch($srch->getResultSet())) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_STATE_NAME_IS_ALREADY_IN_USE', $this->siteLangId));
+        }
         if (!$state->addUpdateLangData($post)) {
             FatUtility::dieJsonError($state->getError());
         }
