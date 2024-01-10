@@ -24,7 +24,7 @@ $logs = array_reverse($logs);
             <div class="log-item <?php echo $statusClsArr[$log['reislo_added_by_type']]['cls']; ?>">
                 <?php echo $statusClsArr[$log['reislo_added_by_type']]['html']; ?>
                 <div class="log-item__content">
-                    <span class="log-date"><?php  echo MyDate::formatDate($log['reislo_added_on'], 'd M Y'); ?></span>
+                    <span class="log-date"><?php echo MyDate::formatDate($log['reislo_added_on'], 'd M Y'); ?></span>
                     <span class="log-title">
                         <span class="log-author"> <?php echo $log['user_fullname']; ?> <?php echo '(' . Issue::getUserTypeArr($log['reislo_added_by_type']) . ')'; ?></span><span class="log-message"> <?php echo $actionArr[$log['reislo_action']]; ?></span>
                     </span>
@@ -92,12 +92,16 @@ $logs = array_reverse($logs);
                     <td><?php echo MyUtility::formatMoney($issue['ordles_amount']); ?></td>
                 </tr>
                 <tr>
-                    <th width="40%"><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>:</th>
-                    <td><?php echo MyUtility::formatMoney($order['order_net_amount']); ?></td>
-                </tr>
-                <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_ORDER_DISCOUNT_TOTAL'); ?>:</th>
                     <td><?php echo MyUtility::formatMoney($order['order_discount_value']); ?></td>
+                </tr>
+                <tr>
+                    <th width="40%"><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?>:</th>
+                    <td><?php echo MyUtility::formatMoney($order['order_reward_value']); ?></td>
+                </tr>
+                <tr>
+                    <th width="40%"><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>:</th>
+                    <td><?php echo MyUtility::formatMoney($order['order_net_amount']); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_Teacher_Name'); ?>:</th>
