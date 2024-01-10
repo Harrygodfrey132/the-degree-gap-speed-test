@@ -37,7 +37,11 @@ class PackagesController extends DashboardController
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
         $srch->addSearchListingFields();
-        $srch->addOrder('grpcls_id', 'DESC');
+        if ($this->siteUserType == User::LEARNER || $this->siteUserType == User::SUPPORT) {
+            $srch->addOrder('ordpkg.ordpkg_order_id', 'DESC');
+        } else {
+            $srch->addOrder('grpcls_id', 'DESC');
+        }
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
         $rows = $srch->fetchAndFormat();

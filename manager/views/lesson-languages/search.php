@@ -9,8 +9,11 @@ $arrFlds = [
     'completed' => Label::getLabel('LBL_COMPLETED'),
     'cancelled' => Label::getLabel('LBL_CANCELLED'),
     'totalsold' => Label::getLabel('LBL_TOTAL_SOLD'),
-    'action' => Label::getLabel('LBL_ACTION')
 ];
+
+if ($canViewLessons == true) {
+    $arrFlds['action'] = Label::getLabel('LBL_ACTION');
+}
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $val) {

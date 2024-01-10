@@ -75,6 +75,8 @@ class GdprRequestsController extends AdminBaseController
      */
     public function view()
     {
+        $this->objPrivilege->canEditGdprRequests();
+
         $requestId = FatApp::getPostedData('id', FatUtility::VAR_INT, 0);
         if ($requestId <= 0) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));

@@ -1298,9 +1298,9 @@ class Lesson extends MyAppModel
      */
     private function sendCompletedLessonNotiToTeacher(array $lesson): bool
     {
-        $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']], '', CONF_WEBROOT_DASHBOARD);
         if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
-            $link = MyUtility::makeUrl('lessons');
+            $link = MyUtility::makeUrl('lessons', 'index', [], '', CONF_WEBROOT_DASHBOARD);
         }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],

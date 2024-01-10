@@ -222,6 +222,7 @@ class AppLabelsController extends AdminBaseController
      */
     public function form(int $labelId)
     {
+        $this->objPrivilege->canEditAppLabels();
         $data = AppLabel::getAttributesById($labelId, ['applbl_key']);
         if (empty($data)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));

@@ -59,6 +59,7 @@ class SlidesController extends AdminBaseController
      */
     public function form($slide_id = 0)
     {
+        $this->objPrivilege->canEditSlides();
         $slide_id = FatUtility::int($slide_id);
         $slideFrm = $this->getForm();
         if (0 < $slide_id) {

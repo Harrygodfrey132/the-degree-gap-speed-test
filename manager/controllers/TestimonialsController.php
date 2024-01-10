@@ -53,6 +53,7 @@ class TestimonialsController extends AdminBaseController
      */
     public function form($testimonialId)
     {
+        $this->objPrivilege->canEditTestimonial();
         $testimonialId = FatUtility::int($testimonialId);
         $frm = $this->getForm($testimonialId);
         if (0 < $testimonialId) {
