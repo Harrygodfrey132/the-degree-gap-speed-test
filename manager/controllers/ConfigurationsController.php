@@ -750,7 +750,7 @@ class ConfigurationsController extends AdminBaseController
                 $fld->htmlAfterField = '<small>' . Label::getLabel('HAF_REWARDS_TO_REFERREE_ON_FIRST_PURCHASE') . '</small>';
                 break;
             case Configurations::FORM_OFFLINE_SESSIONS_SETTINGS:
-                $frm->addHtml('', 'offline_lesson', '<h3>' . Label::getLabel("LBL_ENABLE_OFFLINE_LESSON") . '</h3>');
+                $frm->addHtml('', 'offline_lesson', '<h3>' . Label::getLabel("LBL_OFFLINE_SESSIONS_SETTINGS") . '</h3>');
                 $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_LESSON"), 'CONF_ENABLE_OFFLINE_LESSON', 1, [], false, 0);
                 $fld5 = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_OFFLINE_CLASS"), 'CONF_ENABLE_OFFLINE_CLASS', 1, [], false, 0);
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_DEFAULT_RADIUS_FOR_SEARCH"), "CONF_DEFAULT_RADIUS_FOR_SEARCH");

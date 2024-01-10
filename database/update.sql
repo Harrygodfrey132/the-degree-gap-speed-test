@@ -736,3 +736,5 @@ UPDATE `tbl_language_labels` SET `label_key` = 'LBL_MAX_SIZE:_{size},_EXTENSION:
 UPDATE `tbl_language_labels` SET `label_caption` = 'Max Size: {size}, Extension: {ext} & Dimensions: {dimensions}' WHERE `label_key` = 'LBL_MAX_SIZE:_{size},_EXTENSION:_{ext}_&_DIMENSIONS_{dimensions}';
 
 ALTER TABLE `tbl_user_addresses` ADD `usradd_deleted` DATETIME NULL AFTER `usradd_type`; 
+
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_OFFLINE_SESSIONS_SETTINGS', 'Offline Sessions'), (2, 'LBL_OFFLINE_SESSIONS_SETTINGS', 'Offline Sessions');
