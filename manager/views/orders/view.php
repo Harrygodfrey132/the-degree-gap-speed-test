@@ -173,6 +173,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_TEACH_LANGUAGE'); ?> : </strong><?php echo $childeOrderDetails['tlang_name']; ?>
                                     </p>
+                                    <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
+                                        <p>
+                                            <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
+                                        </p>
+                                    <?php } ?>
                                     <p>
                                         <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Lessons', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_LESSON_ORDER'); ?></a></strong>
                                     </p>
@@ -219,6 +224,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%'; ?>
                                         </p>
+                                        <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
+                                            <p>
+                                                <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
+                                            </p>
+                                        <?php } ?>
                                         <p>
                                             <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
                                         <?php break;
@@ -257,6 +267,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%/' . Label::getLabel('LBL_PER_CLASS'); ?>
                                         </p>
+                                        <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
+                                            <p>
+                                                <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
+                                            </p>
+                                        <?php } ?>
                                         <p>
                                             <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Packages') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_PACKAGES_ORDER'); ?></a></strong>
                                         </p>
