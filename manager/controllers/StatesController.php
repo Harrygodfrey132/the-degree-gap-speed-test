@@ -109,6 +109,16 @@ class StatesController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_STATE_CODE_IS_ALREADY_IN_USE', $this->siteLangId));
         }
 
+        if ($post['state_active'] == AppConstant::NO) {
+            $srch = new SearchBase(UserAddresses::DB_TBL);
+            $srch->addCondition('usradd_state_id', '=', $post['state_id']);
+            $srch->addDirectCondition('usradd_deleted IS NULL');
+            $srch->doNotCalculateRecords();
+            if (FatApp::getDb()->fetch($srch->getResultSet())) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_STATE_ATTACHED_WITH_THE_ADDRESS_CAN_NOT_BE_MARKED_AS_INACTIVE'));
+            }
+        }
+
         $stateId = FatUtility::int($post['state_id']);
         $data = State::getAttributesById($stateId);
         $state = new state($stateId);
@@ -265,6 +275,15 @@ class StatesController extends AdminBaseController
         }
         $statesData = $state->getFlds();
         $status = ($statesData['state_active'] == AppConstant::ACTIVE) ? AppConstant::INACTIVE : AppConstant::ACTIVE;
+        if ($status == AppConstant::INACTIVE) {
+            $srch = new SearchBase(UserAddresses::DB_TBL);
+            $srch->addCondition('usradd_state_id', '=', $stateId);
+            $srch->addDirectCondition('usradd_deleted IS NULL');
+            $srch->doNotCalculateRecords();
+            if(FatApp::getDb()->fetch($srch->getResultSet())) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_STATE_ATTACHED_WITH_THE_ADDRESS_CAN_NOT_BE_MARKED_AS_INACTIVE'));
+            }
+        }
         $this->updateStateStatus($stateId, $status);
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_ACTION_PERFORMED_SUCCESSFULLY'));
     }

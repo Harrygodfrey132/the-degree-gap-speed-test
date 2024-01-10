@@ -119,7 +119,7 @@ class AddressesController extends DashboardController
         $fld = $frm->addRequiredField(Label::getLabel('LBL_Phone'), 'usradd_phone');
         $fld->requirements()->setRegularExpressionToValidate(AppConstant::PHONE_NO_REGEX);
         $fld->requirements()->setCustomErrorMessage(Label::getLabel('LBL_PHONE_NO_VALIDATION_MSG'));
-        $fld = $frm->addSelectBox(Label::getLabel('LBL_State'), 'usradd_state_id', $data, 0, [], Label::getLabel('LBL_SELECT'));
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_State'), 'usradd_state_id', $data, '', [], '');
         $fld->requirements()->setRequired(true);
         $frm->addRequiredField(Label::getLabel('LBL_City'), 'usradd_city');
         $frm->addRequiredField(Label::getLabel('LBL_Zipcode'), 'usradd_zipcode');
