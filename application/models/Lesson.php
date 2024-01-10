@@ -1287,7 +1287,7 @@ class Lesson extends MyAppModel
     {
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
-            '{link}' => MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']])
+            '{link}' => MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']], '', CONF_WEBROOT_DASHBOARD)
         ];
         $notifi = new Notification($lesson['ordles_teacher_id'], Notification::TYPE_LESSON_COMPLETED);
         return $notifi->sendNotification($vars, User::TEACHER);
