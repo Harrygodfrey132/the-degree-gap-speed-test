@@ -82,6 +82,7 @@ class LessonLanguagesController extends AdminBaseController
         $this->set('page', $post['pageno']);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
+        $this->set('canViewLessons', $this->objPrivilege->canViewLessonsOrders(true));
         $this->_template->render(false, false);
     }
 

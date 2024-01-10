@@ -55,6 +55,10 @@ class AdminEarningsController extends AdminBaseController
             'frm' => $frm, 'post' => $post,
             'records' => $srch->fetchAndFormat(),
             'recordCount' => $srch->recordCount(),
+            'canViewClasses' => $this->objPrivilege->canViewClassesOrders(true),
+            'canViewLessons' => $this->objPrivilege->canViewLessonsOrders(true),
+            'canViewCourses' => $this->objPrivilege->canViewCoursesOrders(true),
+            'canViewOrders' => $this->objPrivilege->canViewOrders(true),
         ]);
         $this->_template->render(false, false);
     }

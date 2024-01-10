@@ -80,6 +80,7 @@ class ClassLanguagesController extends AdminBaseController
         $this->set('page', $post['pageno']);
         $this->set('pageCount', $srch->pages());
         $this->set('recordCount', $srch->recordCount());
+        $this->set('canViewClasses', $this->objPrivilege->canViewClassesOrders(true));
         $this->_template->render(false, false);
     }
 

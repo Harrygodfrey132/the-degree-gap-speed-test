@@ -40,21 +40,25 @@ foreach ($records as $row) {
                 break;
             case 'action':
                 $trgt = '';
-                if ($row['admtxn_record_type'] == AppConstant::LESSON) {
+                $href = 'javascript:void(0)';
+                $onCLick = '';
+                $statusClass = "disabled";
+                if ($row['admtxn_record_type'] == AppConstant::LESSON && $canViewLessons == true) {
                     $onCLick = 'viewLesson(' . $row['admtxn_record_id'] . ')';
-                    $href = 'javascript:void(0)';
-                } else if ($row['admtxn_record_type'] == AppConstant::COURSE) {
+                    $statusClass = '';
+                } else if ($row['admtxn_record_type'] == AppConstant::COURSE && $canViewCourses == true && $canViewOrders == true) {
                     $onCLick = 'javascript:void(0)';
                     $href = MyUtility::makeUrl('Orders', 'view', [$row['admtxn_record_id']]);
                     $trgt = '_blank';
-                } else {
+                    $statusClass = '';
+                } else if ($row['admtxn_record_type'] == AppConstant::GCLASS && $canViewClasses == true) {
                     $onCLick = 'viewClass(' . $row['admtxn_record_id'] . ')';
-                    $href = 'javascript:void(0)';
-
+                    $statusClass = '';
                 }
+               
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
-                $li->appendElement('a', ['href' => $href, 'target' => $trgt, 'class' => 'button small green', 'title' => Label::getLabel('LBL_View'), "onclick" => $onCLick], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
+                $li->appendElement('a', ['href' => $href, 'target' => $trgt, 'class' => 'button small green '. $statusClass, 'title' => Label::getLabel('LBL_View'), "onclick" => $onCLick], '<svg class="svg" width="18" height="18"><use xlink:href="/admin/images/retina/sprite-actions.svg#view"></use></svg>', true);
                 break;
             default:
                 $td->appendElement('plaintext', [], $row[$key]);

@@ -8,8 +8,10 @@ $arrFlds = [
     'completed' => Label::getLabel('LBL_COMPLETED'),
     'cancelled' => Label::getLabel('LBL_CANCELLED'),
     'totalsold' => Label::getLabel('LBL_TOTAL_SOLD'),
-    'action' => Label::getLabel('LBL_ACTION')
 ];
+if($canViewClasses == true) {
+    $arrFlds['action'] = Label::getLabel('LBL_ACTION');
+}
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arrFlds as $val) {
@@ -25,6 +27,7 @@ foreach ($records as $sn => $row) {
             case 'srno':
                 $td->appendElement('plaintext', [], $srno);
                 break;
+
             case 'action':
                 $ul = $td->appendElement("ul", ["class" => "actions"]);
                 $li = $ul->appendElement("li");
