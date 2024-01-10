@@ -81,6 +81,7 @@ class BlogContributionsController extends AdminBaseController
      */
     public function view($bcontributions_id)
     {
+        $this->objPrivilege->canEditBlogContributions();
         $bcontributions_id = FatUtility::int($bcontributions_id);
         if ($bcontributions_id < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));

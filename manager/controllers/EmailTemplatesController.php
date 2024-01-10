@@ -108,6 +108,7 @@ class EmailTemplatesController extends AdminBaseController
      */
     public function langForm(string $etplCode = '', $lang_id = 0)
     {
+        $this->objPrivilege->canEditEmailTemplates();
         $lang_id = FatUtility::int($lang_id);
         if ($etplCode == '' || $lang_id == 0) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));

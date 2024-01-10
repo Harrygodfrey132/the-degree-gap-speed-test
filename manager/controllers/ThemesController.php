@@ -61,6 +61,7 @@ class ThemesController extends AdminBaseController
      */
     public function activate($stopPreview = 0)
     {
+        $this->objPrivilege->canEditThemeManagement();
         $this->objPrivilege->canEditThemeManagement(true);
         $themeId = FatApp::getPostedData('themeId', FatUtility::VAR_INT, 0);
         /* validate theme id is valid or not */
@@ -85,6 +86,7 @@ class ThemesController extends AdminBaseController
      */
     public function edit()
     {
+        $this->objPrivilege->canEditThemeManagement();
         $this->objPrivilege->canEditThemeManagement(true);
         $themeId = FatApp::getPostedData('themeId', FatUtility::VAR_INT, 0);
         if ($themeId < 1) {
@@ -134,7 +136,7 @@ class ThemesController extends AdminBaseController
 
     public function delete()
     {
-        $this->objPrivilege->canEditThemeManagement(true);
+        $this->objPrivilege->canEditThemeManagement();
         $themeId = FatApp::getPostedData('themeId', FatUtility::VAR_INT, 0);
         if ($themeId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));

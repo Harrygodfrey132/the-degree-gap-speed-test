@@ -130,6 +130,7 @@ class TeacherRequestsController extends AdminBaseController
      */
     public function changeStatusForm($requestId)
     {
+        $this->objPrivilege->canEditTeacherRequests();
         $requestId = FatUtility::int($requestId);
         $srch = new SearchBase(TeacherRequest::DB_TBL, 'tereq');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'u.user_id = tereq.tereq_user_id', 'u');

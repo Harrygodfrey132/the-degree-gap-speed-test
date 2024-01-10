@@ -97,6 +97,7 @@ class VideoContentController extends AdminBaseController
      */
     public function form($contentId = 0)
     {
+        $this->objPrivilege->canEditVideoContent();
         $contentId = FatUtility::int($contentId);
         $frm = $this->getForm($contentId);
         if ($contentId > 0) {

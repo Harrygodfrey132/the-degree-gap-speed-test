@@ -70,6 +70,7 @@ class LabelController extends AdminBaseController
      */
     public function form($labelId)
     {
+        $this->objPrivilege->canEditLanguageLabel();
         $labelId = FatUtility::int($labelId);
         if ($labelId == 0) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));

@@ -76,6 +76,7 @@ class FaqController extends AdminBaseController
      */
     public function form($faqId)
     {
+        $this->objPrivilege->canEditFaq();
         $faqId = FatUtility::int($faqId);
         $frm = $this->getForm($faqId);
         if (0 < $faqId) {
