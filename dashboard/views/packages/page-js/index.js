@@ -52,7 +52,7 @@
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl("Packages", "setupLang"), fcom.frmData(form), function (res) {
-            search(document.frmClassSearch);
+            search(document.frmPackageSearch);
             if (goToNext && $('.lang-list .is-active').next('li').length > 0) {
                 $('.lang-list .is-active').next('li').find('a').trigger('click');
                 return;
