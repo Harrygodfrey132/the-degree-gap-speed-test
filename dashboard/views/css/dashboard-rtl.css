@@ -1141,7 +1141,8 @@ p {
         -ms-flex-pack: center;
             justify-content: center;
     overflow: hidden;
-    position: relative; }
+    position: relative;
+    z-index: 1; }
     .infobar__media-icon:before {
       position: absolute;
       left: 0;
@@ -1149,9 +1150,9 @@ p {
       top: 0;
       bottom: 0;
       content: "";
-      opacity: 0.1; }
+      z-index: -1; }
   .infobar__media-icon--alert {
-    color: var(--color-yellow);
+    color: var(--color-black);
     font-size: var(--font-size-xxxl);
     font-weight: 700; }
     .infobar__media-icon--alert:before {
@@ -1679,6 +1680,15 @@ p {
   font-size: var(--font-size-h4);
   color: var(--color-gray-000);
   margin-top: 3px; }
+
+.infobar--danger {
+  background: var(--color-danger);
+  color: var(--color-danger-inverse);
+  overflow: hidden; }
+  .infobar--danger .timer {
+    color: inherit; }
+  .infobar--danger p, .infobar--danger span {
+    color: currentColor; }
 
 .infobar--primary {
   background: var(--color-primary);

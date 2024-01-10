@@ -3,10 +3,10 @@ $infobar: "infobar";
 .#{$infobar}{
     background-color: theme('color.white'); position: relative;  border-radius: theme('radius.0'); box-shadow: theme('boxShadow.all'); padding: theme('padding-6'); margin-bottom: theme('margin-4'); 
     &__media{
-        &-icon{width: 3.5rem; height: 3.5rem; border-radius: theme('radius.round');display: flex; align-items: center; justify-content: center;overflow: hidden; position: relative;
-            &:before{position: absolute; left: 0; right: 0; top: 0; bottom: 0; content: "";opacity: 0.1;}
+        &-icon{width: 3.5rem; height: 3.5rem; border-radius: theme('radius.round');display: flex; align-items: center; justify-content: center;overflow: hidden; position: relative;z-index: 1;
+            &:before{position: absolute; left: 0; right: 0; top: 0; bottom: 0; content: "";z-index: -1;}
         }
-        &-icon--alert{color:theme('color.yellow'); font-size: theme('font.size.xxxl'); font-weight: 700;
+        &-icon--alert{color:theme('color.black'); font-size: theme('font.size.xxxl'); font-weight: 700;
             &:before{ background-color: theme('color.yellow');}
         }
         &-icon--vcamera{color:theme('color.secondary'); overflow: visible; background-color: #fff;
@@ -405,12 +405,22 @@ $sale-stat__count: "sale-stat__count";
     }
 }
 
-
+.infobar--danger {
+    background: theme('color.danger');
+    color: theme('color.danger-inverse');
+    overflow: hidden;
+    .timer{
+        color: inherit;
+    }
+    p, span{
+        color: currentColor;
+    }
+}
 
 .infobar--primary {
     background: theme('color.primary');
     color: theme('color.primary-inverse');
-    overflow: hidden;
+    overflow: hidden; 
     
     &::before{
         content: "";
