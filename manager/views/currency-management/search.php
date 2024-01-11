@@ -51,13 +51,15 @@ foreach ($arr_listing as $sn => $row) {
                     $statucAct = 'activeStatus(this)';
                 }
                 $disabledClass = "";
+                $statusCls = '';
                 if ($canEdit == false || $row['currency_is_default'] == AppConstant::YES) {
                     $disabledClass = "disabled-switch opacity-5";
                     $statucAct = "";
+                    $statusCls = 'disabled';
                 }
                 $str = '<label id="' . $row['currency_id'] . '" class="statustab ' . $active . ' ' . $disabledClass . '" onclick="' . $statucAct . '">
 					<span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels status_' . $row['currency_id'] . '"></span>
-					<span class="switch-handles"></span>
+					<span class="switch-handles '. $statusCls.'"></span>
 					</label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;
