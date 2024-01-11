@@ -4,8 +4,8 @@ $arr_flds = [
     'dragdrop' => '<i class="ion-arrow-move icon"></i>',
     'listserial' => Label::getLabel('LBL_SRNO'),
     'currency_name' => Label::getLabel('LBL_CURRENCY_NAME'),
-    'currency_code' => Label::getLabel('LBL_CURRENCY'),
-    'currency_symbol' => Label::getLabel('LBL_SYMBOL'),
+    'currency_code' => Label::getLabel('LBL_CURRENCY_CODE'),
+    'currency_symbol' => Label::getLabel('LBL_CURRENCY_SYMBOL'),
     'currency_active' => Label::getLabel('LBL_STATUS'),
 ];
 if (!$canEdit) {
