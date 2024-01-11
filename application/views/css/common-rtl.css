@@ -6642,6 +6642,9 @@ textarea {
   transition: .3s all ease-in-out;
   border-radius: var(--radius-1); }
 
+.form--ltr {
+  direction: ltr; }
+
 .form--rtl {
   direction: rtl; }
   .form--rtl input[type="submit"] {
@@ -6814,15 +6817,15 @@ input[type=file] {
 .checkbox .input-helper:before, .checkbox .input-helper:after {
   content: "";
   position: absolute;
-  right: 8px;
+  left: 8px;
   bottom: 5px;
   width: 0;
   height: 2px;
   background: var(--color-secondary);
   border-radius: 3px;
-  -webkit-transform-origin: center right;
-      -ms-transform-origin: center right;
-          transform-origin: center right;
+  -webkit-transform-origin: center left;
+      -ms-transform-origin: center left;
+          transform-origin: center left;
   -webkit-transition: width 200ms ease;
   transition: width 200ms ease; }
 
@@ -6838,7 +6841,7 @@ input[type=file] {
   -webkit-transform: rotate(42deg);
       -ms-transform: rotate(42deg);
           transform: rotate(42deg);
-  right: 5px;
+  left: 5px;
   bottom: 9.1px;
   -webkit-transition-delay: 180ms;
           transition-delay: 180ms;
@@ -6935,11 +6938,11 @@ textarea[disabled] {
   min-height: unset !important; }
 
 .checkbox .input-helper::before {
-  right: 3px;
+  left: 3px;
   bottom: 6.1px; }
 
 .checkbox .input-helper::after {
-  right: 6px;
+  left: 6px;
   bottom: 3px; }
 
 .field-wraper label .errorlist.erlist_tereq_terms {
@@ -8255,7 +8258,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
           align-items: center;
   padding: var(--padding-1) var(--padding-2);
   background-color: var(--color-white);
-  border-radius: 3px;
+  border-radius: var(--radius-1);
   color: var(--color-black);
   font-weight: var(--font-weight-medium);
   border: 1px solid var(--color-gray-400); }
@@ -12178,6 +12181,19 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
     -webkit-box-ordinal-group: 2;
         -ms-flex-order: 1;
             order: 1; }
+
+.form--ltr {
+  direction: ltr; }
+  .form--ltr .form-action-sticky input[type="submit"] {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+    -webkit-box-ordinal-group: 3;
+        -ms-flex-order: 2;
+            order: 2; }
+  .form--ltr .form-action-sticky .btn-primary.btn-primary-bordered {
+    -webkit-box-ordinal-group: 3;
+        -ms-flex-order: 2;
+            order: 2; }
 
 .popup__head {
   padding: var(--padding-10);

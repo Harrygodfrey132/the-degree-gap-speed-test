@@ -4,7 +4,7 @@ $social-button: "social-button";
     display: inline-flex;
     align-items: center;
     padding: theme('padding.1') theme('padding.2');
-    background-color: theme('color.white'); border-radius:3px;
+    background-color: theme('color.white'); border-radius:theme('radius.1');
     color: theme('color.black'); font-weight: theme('font.weight.medium');border:1px solid theme('color.gray.400');
 
     &__label {
