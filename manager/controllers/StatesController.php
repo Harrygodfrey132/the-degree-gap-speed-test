@@ -105,7 +105,7 @@ class StatesController extends AdminBaseController
         $srch->addCondition('state_code', '=', $post['state_code']);
         $srch->addCondition('state_id', '!=', $post['state_id']);
         $srch->doNotCalculateRecords();
-        if (FatApp::getDb()->fetch($srch->getResultSet())) {
+        if (FatApp::getDb()->fetch($srch->getResultSet()) && $post['state_code'] != '') {
             FatUtility::dieJsonError(Label::getLabel('LBL_STATE_CODE_IS_ALREADY_IN_USE', $this->siteLangId));
         }
 

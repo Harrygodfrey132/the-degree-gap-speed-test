@@ -51,7 +51,7 @@ $(document).on('submit', '#page-lang-data', function (e) {
     var data = fcom.frmData(frm);
     fcom.updateWithAjax(fcom.makeUrl('PageLangData', 'langSetup'), data, function (res) {
         fcom.resetEditorInstance();
-        searchPageLangData(document.frmPagesSearch);
+        searchPageLangData(document.frmPagesSearchPaging);
         let element = $('.tabs-nav a.active').parent().next('li');
         if (element.length > 0) {
             let langId = element.find('a').attr('data-id');
