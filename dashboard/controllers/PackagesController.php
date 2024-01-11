@@ -103,6 +103,7 @@ class PackagesController extends DashboardController
             $this->set('banner', $file->getFile($packageId));
             $frm->fill($record);
         }
+        $frm->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS')]);
         $this->set('frm', $frm);
         $this->set('packageId', $packageId);
         $this->set('isofflineEnabled', GroupClass::offlineEnabled($this->siteUserId));
@@ -124,6 +125,9 @@ class PackagesController extends DashboardController
             if (!$record = $groupClass->getPackageToSave()) {
                 FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
             }
+        }
+        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') == AppConstant::NO) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
         $mindate = MyDate::formatToSystemTimezone(min($post['starttime']));
         if (time() > strtotime($mindate)) {
@@ -345,6 +349,7 @@ class PackagesController extends DashboardController
         $teachLangData = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
         $form = new Form('frmPackage');
         $form->addHiddenField('', 'grpcls_id')->requirements()->setIntPositive();
+        $form->addHiddenField('', 'grpcls_offline_module');
         $fld = $form->addRequiredField(Label::getLabel('LBL_TITLE'), 'grpcls_title');
         $fld->requirements()->setLength(10, 100);
         $fld = $form->addTextBox(Label::getLabel('LBL_SLUG'), 'grpcls_slug');

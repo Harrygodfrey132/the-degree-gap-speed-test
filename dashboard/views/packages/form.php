@@ -44,6 +44,7 @@ if ($isofflineEnabled) {
     <div class="facebox-panel__body">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHTML('grpcls_id'); ?>
+        <?php echo $frm->getFieldHTML('grpcls_offline_module'); ?>
         <div class="row">
             <div class="col-md-8">
                 <div class="field-set">

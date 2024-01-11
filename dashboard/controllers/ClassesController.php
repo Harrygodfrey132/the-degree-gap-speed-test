@@ -423,7 +423,7 @@ class ClassesController extends DashboardController
             $min = max($classData['grpcls_booked_seats'], 1);
             $form->getField('grpcls_total_seats')->requirements()->setRange($min, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS'));
         }
-
+        $form->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS')]);
         $this->set('frm', $form);
         $this->set('classId', $classId);
         $this->set('isClassBooked', $isClassBooked);
@@ -443,7 +443,7 @@ class ClassesController extends DashboardController
         }
         $form = $this->getAddForm(true);
         $post['grpcls_slug'] = MyUtility::createSlug($post['grpcls_slug']);
-        if (!$post = $form->getFormDataFromArray($post + $_FILES, ['grpcls_address_id'])) {
+        if (!$post = $form->getFormDataFromArray($post + $_FILES, ['grpcls_address_id', 'grpcls_offline'])) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
         $post['grpcls_start_datetime'] = MyDate::formatToSystemTimezone($post['grpcls_start_datetime']);
@@ -452,13 +452,19 @@ class ClassesController extends DashboardController
         if (0 >= $post['grpcls_id']) {
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
-        $post['grpcls_address_id'] = (($post['grpcls_offline'] ?? 0) == AppConstant::NO) ? 0 : $post['grpcls_address_id'];
+        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') == AppConstant::NO) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
+        }
+        if (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') == AppConstant::NO) {
+            $post['grpcls_address_id'] = $post['grpcls_offline'] = 0;
+        }
         if ($post['grpcls_address_id'] > 0) {
             $userAddress = new UserAddresses($this->siteUserId, $post['grpcls_address_id']);
             if (!$userAddress->getAddressById($this->siteLangId)) {
                 FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
             }
         }
+        
         $class = new GroupClass($post['grpcls_id'], $this->siteUserId, $this->siteUserType);
         if (!$class->saveClass($post)) {
             FatUtility::dieJsonError($class->getError());
@@ -536,6 +542,8 @@ class ClassesController extends DashboardController
         $teachLangData = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
         $form = new Form('classesForm');
         $fld = $form->addHiddenField('', 'grpcls_id');
+        $fld->requirements()->setIntPositive(true);
+        $fld = $form->addHiddenField('', 'grpcls_offline_module');
         $fld->requirements()->setIntPositive(true);
         $fld = $form->addRequiredField(Label::getLabel('LBL_Title'), 'grpcls_title');
         $fld->requirements()->setLength(10, 100);
