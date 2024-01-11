@@ -2,7 +2,7 @@
 
 Features:
 
-    Task-116204 Affiliate Module (customization and development)
+    Task-116792 Bug Fixing
 
 Enhancements: NA
 
