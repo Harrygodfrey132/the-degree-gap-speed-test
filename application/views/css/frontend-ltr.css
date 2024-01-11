@@ -8829,11 +8829,15 @@ body[dir="rtl"] .author-slider .slick-arrow.slick-prev:after {
     font-weight: normal;
     text-decoration: underline; }
   .book__actions .btn--trial {
-    height: 40px;
+    height: auto;
+    line-height: 1.4;
+    min-height: 2.875rem;
+    padding: .5rem 1.25rem;
     margin-bottom: var(--margin-1);
     margin-top: var(--margin-10); }
     .book__actions .btn--trial span {
-      margin-right: 3px; }
+      margin-right: 3px;
+      white-space: normal; }
   .book__actions p {
     color: var(--color-dark);
     margin-bottom: 0; }

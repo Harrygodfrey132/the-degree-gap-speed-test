@@ -113,9 +113,9 @@ $isCourseEnabled = Course::isEnabled();
             </div>
         </div>
         <div class="col-12">
-            <div class="geo-location_body mt-4" style="display: none;">
-                <div class="geo-location col-lg-7 -no-padding-left align-items-center">
-                    <div class="geo-location-top">
+            <div class="geo-location_body row mt-4" style="display: none;">
+                <div class="col-lg-7">
+                    <div class="geo-location">
                         <div class="geo-location-wrap">
                             <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
                             <span class="close btn-close" id="btnCloseJs" onclick="clearLocation();" style="display:<?php echo empty($post['formatted_address']) ? 'none' : 'block' ?>"></span>

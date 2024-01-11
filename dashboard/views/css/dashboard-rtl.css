@@ -4808,17 +4808,13 @@ div.tagsinput div {
 @media (min-width: 767px) {
   .detail-list__item {
     -webkit-box-flex: 0;
-        -ms-flex: 0 0 25%;
-            flex: 0 0 25%;
-    max-width: 25%; } }
+        -ms-flex: 0 0 33.33%;
+            flex: 0 0 33.33%;
+    max-width: 33.33%; } }
 
 @media (max-width: 767px) {
   .detail-list__item:not(:last-child) {
     margin-bottom: var(--margin-8); } }
-
-@media (min-width: 991px) {
-  .detail-list__item:last-child {
-    text-align: center; } }
 
 .detail-title h6 {
   text-transform: uppercase;

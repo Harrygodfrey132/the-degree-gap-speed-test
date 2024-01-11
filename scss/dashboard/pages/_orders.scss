@@ -125,8 +125,8 @@ $detail-list: "detail-list";
 
     &__item{
         @media(min-width:theme('breakpoints.md','value')){
-            flex: 0 0 25%;
-            max-width: 25%;
+            flex: 0 0 33.33%;
+            max-width: 33.33%;
         }
         @media(max-width:theme('breakpoints.md','value')){
             &:not(:last-child){
@@ -135,7 +135,7 @@ $detail-list: "detail-list";
         }
         &:last-child{
             @media(min-width:theme('breakpoints.lg','value')){
-                text-align: center;
+                //text-align: center;
             }
         }
     }
