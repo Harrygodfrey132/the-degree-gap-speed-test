@@ -644,6 +644,9 @@ class TeacherRequestController extends MyAppController
         $srch = Faq::getSearchObject($this->siteLangId, false);
         $srch->addMultipleFields(['IFNULL(faq_title, faq_identifier) as faq_title', 'faq_id', 'faq_category', 'faq_active', 'faq_description']);
         $srch->addCondition('faq_category', '=', Faq::CATEGORY_APPLY_TO_TEACH);
+        $srch->joinTable(FaqCategory::DB_TBL, 'INNER JOIN', 'faqcat_id = faq_category');
+        $srch->addCondition('faqcat_active', '=', AppConstant::YES);
+        $srch->addCondition('faq_active', '=', AppConstant::YES);
         $srch->addOrder('faq_active', 'desc');
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         return $records;

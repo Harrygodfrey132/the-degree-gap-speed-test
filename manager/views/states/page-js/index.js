@@ -69,7 +69,7 @@ $(document).ready(function () {
         var StatesId = parseInt(obj.id);
         var data = 'stateId=' + StatesId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('States', 'changeStatus'), data, function (res) {
-            searchStates(document.srchForm);
+            searchStates(document.srchFormPaging);
         });
     };
     inactiveStatus = function (obj) {
@@ -80,7 +80,7 @@ $(document).ready(function () {
         var StatesId = parseInt(obj.id);
         var data = 'stateId=' + StatesId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('States', 'changeStatus'), data, function (res) {
-            searchStates(document.srchForm);
+            searchStates(document.srchFormPaging);
         });
     };
     clearSearch = function () {

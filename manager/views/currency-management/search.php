@@ -4,8 +4,8 @@ $arr_flds = [
     'dragdrop' => '<i class="ion-arrow-move icon"></i>',
     'listserial' => Label::getLabel('LBL_SRNO'),
     'currency_name' => Label::getLabel('LBL_CURRENCY_NAME'),
-    'currency_code' => Label::getLabel('LBL_CURRENCY'),
-    'currency_symbol' => Label::getLabel('LBL_SYMBOL'),
+    'currency_code' => Label::getLabel('LBL_CURRENCY_CODE'),
+    'currency_symbol' => Label::getLabel('LBL_CURRENCY_SYMBOL'),
     'currency_active' => Label::getLabel('LBL_STATUS'),
 ];
 if (!$canEdit) {
@@ -51,13 +51,15 @@ foreach ($arr_listing as $sn => $row) {
                     $statucAct = 'activeStatus(this)';
                 }
                 $disabledClass = "";
+                $statusCls = '';
                 if ($canEdit == false || $row['currency_is_default'] == AppConstant::YES) {
                     $disabledClass = "disabled-switch opacity-5";
                     $statucAct = "";
+                    $statusCls = 'disabled';
                 }
                 $str = '<label id="' . $row['currency_id'] . '" class="statustab ' . $active . ' ' . $disabledClass . '" onclick="' . $statucAct . '">
 					<span data-off="' . Label::getLabel('LBL_Active') . '" data-on="' . Label::getLabel('LBL_Inactive') . '" class="switch-labels status_' . $row['currency_id'] . '"></span>
-					<span class="switch-handles"></span>
+					<span class="switch-handles '. $statusCls.'"></span>
 					</label>';
                 $td->appendElement('plaintext', [], $str, true);
                 break;

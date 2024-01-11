@@ -80,7 +80,7 @@ $(document).ready(function () {
         var countryId = parseInt(obj.id);
         var data = 'countryId=' + countryId + "&status=" + active;
         fcom.ajax(fcom.makeUrl('Countries', 'changeStatus'), data, function (res) {
-            searchCountry(document.srchForm);
+            searchCountry(document.srchFormPaging);
         });
     };
     inactiveStatus = function (obj) {
@@ -91,7 +91,7 @@ $(document).ready(function () {
         var countryId = parseInt(obj.id);
         var data = 'countryId=' + countryId + "&status=" + inActive;
         fcom.ajax(fcom.makeUrl('Countries', 'changeStatus'), data, function (res) {
-            searchCountry(document.srchForm);
+            searchCountry(document.srchFormPaging);
         });
     };
     clearSearch = function () {

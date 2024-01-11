@@ -8,8 +8,8 @@ if ($type == ExtraPage::TYPE_HOMEPAGE) {
 
 $arr_flds = $arr_flds + [
     'listserial' => Label::getLabel('LBL_SRNO'),
-    'epage_identifier' => Label::getLabel('LBL_Title'),
-    'epage_label' => Label::getLabel('LBL_Label'),
+    'epage_identifier' => Label::getLabel('LBL_PAGE_IDENTIFIER'),
+    'epage_label' => Label::getLabel('LBL_PAGE_Title'),
     'epage_active' => Label::getLabel('LBL_Status'),
 ];
 if ($canEdit) {

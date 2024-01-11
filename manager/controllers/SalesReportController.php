@@ -96,6 +96,7 @@ class SalesReportController extends AdminBaseController
      */
     public function regenerate()
     {
+        $this->objPrivilege->canEditReportStatsRegenerate();
         $saleStat = new SaleStat();
         if (!$saleStat->regenerate()) {
             FatUtility::dieJsonError($saleStat->getError());
