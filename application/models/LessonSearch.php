@@ -416,10 +416,10 @@ class LessonSearch extends YocoachSearch
         }
         if ($lesson['ordles_offline'] == AppConstant::YES && empty($lesson['ordles_teacher_endtime'])) {
             $currentTime = strtotime(MyDate::formatDate(date('Y-m-d H:i:s')));
-            $startTime = strtotime($lesson['ordles_lesson_starttime']);
+            $endTime = strtotime($lesson['ordles_lesson_endtime']);
             $duration = FatApp::getConfig('CONF_TEACHER_END_SESSION_DURATION');
-            $endTime = strtotime('+' . $duration . ' hour', strtotime($lesson['ordles_lesson_endtime']));
-            if ($startTime < $currentTime && $currentTime <= $endTime) {
+            $endTimeWithDuration = strtotime('+' . $duration . ' hour', strtotime($lesson['ordles_lesson_endtime']));
+            if ($endTime <= $currentTime && $currentTime <= $endTimeWithDuration) {
                 return true;
             }
         }
