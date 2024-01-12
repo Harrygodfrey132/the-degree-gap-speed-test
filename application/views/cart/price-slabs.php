@@ -51,7 +51,7 @@ $max = 99;
                                             <path d="M8,14a6,6,0,1,1,6-6A6,6,0,0,1,8,14Zm0-1.2A4.8,4.8,0,1,0,3.2,8,4.8,4.8,0,0,0,8,12.8ZM7.4,5H8.6V6.2H7.4Zm0,2.4H8.6V11H7.4Z" transform="translate(3.857 4)" fill="#0037b4"></path>
                                         </g>
                                     </svg>
-                                    <div class="tooltip tooltip--top bg-black"><?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['state_name'] . ', ' . $address['country_name'] . ', zipcode - ' . $address['usradd_zipcode']; ?></div>
+                                    <div class="tooltip tooltip--top bg-black"><?php echo UserAddresses::format($address); ?></div>
                                 </span>
                             </span>
                         </div>

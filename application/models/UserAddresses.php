@@ -104,9 +104,17 @@ class UserAddresses extends MyAppModel
         $srch->joinTable(State::DB_TBL_LANG, 'LEFT JOIN', 'stlang.stlang_state_id = st.state_id AND stlang.stlang_lang_id = ' . $langId, 'stlang');
         $srch->addCondition('usradd_user_id', '=', $this->userId);
         $srch->addDirectCondition('usradd_deleted IS NULL');
-        $srch->addMultipleFields(['usradd.usradd_id', 'CONCAT_WS(",",usradd.usradd_address, usradd.usradd_city, usradd.usradd_zipcode, IFNULL(stlang.state_name, st.state_identifier)) AS address']);
+        $srch->addMultipleFields(['usradd.usradd_id', 'usradd.usradd_address', 'usradd.usradd_city', 'IFNULL(stlang.state_name, st.state_identifier) as state_name', 'usradd.usradd_zipcode', 'usradd.usradd_zipcode', 'IFNULL(clang.country_name, c.country_identifier) country_name']);
         $srch->doNotCalculateRecords();
-        return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+        $addresses = FatApp::getDb()->fetchAll($srch->getResultSet());
+        if (empty($addresses)) {
+            return [];
+        }
+        $data = [];
+        foreach ($addresses as $address) {
+            $data[$address['usradd_id']] = self::format($address);
+        }
+        return $data;
     }
 
     public  function clearDefault()
@@ -162,7 +170,7 @@ class UserAddresses extends MyAppModel
         if (empty($address)) {
             return '';
         }
-        return $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+        return self::format($address);
     }
 
     public function getAddressById(int $langId)
@@ -213,5 +221,10 @@ class UserAddresses extends MyAppModel
             return false;
         }
         return true;
+    }
+
+    public static function format(array $address)
+    {
+        return $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['state_name'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['country_name'];
     }
 }

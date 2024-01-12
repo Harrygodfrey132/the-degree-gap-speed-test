@@ -18,11 +18,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
                 <tr class="<?php echo ($value['usradd_default'] == AppConstant::YES) ? 'table-secondary' : ''; ?>">
                     <td><?php echo $srn++; ?></td>
                     <td>
-                        <?php echo $value['usradd_address']; ?>,
-                        <?php echo $value['usradd_phone']; ?>,
-                        <?php echo $value['usradd_city']; ?>,
-                        <?php echo $value['state_name']; ?>,
-                        <?php echo $value['country_name']; ?>
+                        <?php echo UserAddresses::format($value); ?>
                     </td>
                 </tr>
             <?php } ?>

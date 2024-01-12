@@ -10,7 +10,7 @@
 <script>
     var lat = <?php echo $address['usradd_latitude'] ?? 0 ?>;
     var lng = <?php echo $address['usradd_longitude'] ?? 0 ?>;
-    var address = '<?php echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name']; ?>';
+    var address = '<?php echo UserAddresses::format($address); ?>';
     window.initMap = initMap;
     $(document).ready(function() {
         window.initMap();

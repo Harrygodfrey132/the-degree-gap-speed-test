@@ -143,7 +143,7 @@ $steps = Cart::getSteps();
                         <?php foreach ($cartItems[Cart::GCLASS] as $key => $class) { ?>
                             <?php if (!empty($class['address'])) { ?>
                                 <div class="payment__row">
-                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> - <?php echo $class['address']['usradd_address']  ?>, <?php echo $class['address']['usradd_phone']  ?>, <?php echo Label::getLabel('LBL_ZIPCODE') ?> - <?php echo $class['address']['usradd_zipcode'] ?>,<?php echo $class['address']['usradd_city'] ?>, <?php echo $class['address']['state_name'] ?>, <?php echo $class['address']['country_name'] ?> </p>
+                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> : <?php echo UserAddresses::format($class['address']); ?> </p>
                                 </div>
                             <?php } ?>
                             <div class="payment__row">

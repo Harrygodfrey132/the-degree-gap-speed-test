@@ -158,7 +158,7 @@ $teacherName = $class['user_full_name'];
                                                 <a href="javascript:void(0);" class="underline color-secondary" onclick="viewAddress('<?php echo $class['grpcls_address_id']; ?>');">
                                                     <?php
                                                         $address = $class['grpcls_address'];
-                                                        echo $address['usradd_address'] . ', ' . $address['usradd_city'] . ', ' . $address['usradd_zipcode'] . ', ' . $address['state_name'] . ', ' . $address['country_name'];
+                                                        echo UserAddresses::format($address);
                                                     ?>
                                                 </a>
                                             </span>
