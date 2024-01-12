@@ -556,7 +556,7 @@ class BlogPostsController extends AdminBaseController
         $frm = new Form('frmLinks', ['id' => 'frmLinks']);
         $prodCatObj = new BlogPostCategory();
         $arrOptions = $prodCatObj->getBlogPostCatTreeStructure();
-        $fld = $frm->addCheckBoxes(Label::getLabel('LBL_Category'), 'categories', $arrOptions, $selectedCats, ['class' => 'list']);
+        $fld = $frm->addCheckBoxes('', 'categories', $arrOptions, $selectedCats, ['class' => 'list']);
         $frm->addHiddenField('', 'post_id', $postId);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
         return $frm;

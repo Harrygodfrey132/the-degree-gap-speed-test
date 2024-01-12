@@ -195,7 +195,7 @@ class BlogPostCategory extends MyAppModel
         $return = [];
         $seprator = '';
         if ($level > 0) {
-            $seprator = '&raquo;&raquo;&nbsp;&nbsp;';
+            $seprator = '&nbsp;&nbsp;&raquo;&raquo;&nbsp;&nbsp;';
             $seprator = CommonHelper::renderHtml($seprator);
         }
         foreach ($records as $bpcategory_id => $bpcategory_identifier) {
