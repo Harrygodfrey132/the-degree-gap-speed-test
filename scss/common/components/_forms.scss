@@ -93,7 +93,7 @@ textarea {
     font-weight: 600;
     -webkit-transition: .3s all ease-in-out;
     transition: .3s all ease-in-out;
-    margin-#{theme('direction.right','value')}: theme('margin.3');
+    // margin-#{theme('direction.right','value')}: theme('margin.3');
     border-radius: theme('radius.1');
     &:hover{
         background: theme('color.secondary');
@@ -139,7 +139,7 @@ textarea {
 .form--ltr{direction: ltr;
 }
 .form--rtl{direction: rtl;
-    input[type="submit"]{ margin-#{theme('direction.left','value')}: 10px; margin-#{theme('direction.right','value')}: 0;}
+    // input[type="submit"]{ margin-#{theme('direction.left','value')}: 10px; margin-#{theme('direction.right','value')}: 0;}
 }
 
 textarea {
@@ -166,11 +166,11 @@ input[type=file] {
 }
 
 .form small {
-    font-style: italic; opacity: 0.5;
-
+    font-style: italic;
+    opacity: 0.5;
     margin: 10px 0 0;
     display: block;
-
+    padding:0 .25rem;
 }
 
 .field-set {

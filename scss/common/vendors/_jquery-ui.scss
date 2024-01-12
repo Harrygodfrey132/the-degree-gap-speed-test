@@ -390,9 +390,9 @@ input.ui-button::-moz-focus-inner {
     width: 100%;
     font-size: 0;
 }
-.ui-datepicker-rtl {
-    direction: #{theme('direction.rtl-direction','value')};
-}
+// .ui-datepicker-rtl {
+//     direction: #{theme('direction.rtl-direction','value')};
+// }
 .ui-datepicker-rtl .ui-datepicker-prev {
     #{theme('direction.right','value')}: 2px;
     #{theme('direction.left','value')}: auto;
@@ -1650,7 +1650,7 @@ a.ui-button:active {
             border-top: 5px solid transparent;
             border-bottom: 5px solid transparent; 
             
-            border-#{theme('direction.left','value')}:7px solid #999;
+            border-left:7px solid #999;
         }
     
     }
@@ -1659,7 +1659,7 @@ a.ui-button:active {
             border-top: 5px solid transparent;
             border-bottom: 5px solid transparent; 
             
-            border-#{theme('direction.right','value')}:7px solid #999;}
+            border-right:7px solid #999;}
     }
 }
 

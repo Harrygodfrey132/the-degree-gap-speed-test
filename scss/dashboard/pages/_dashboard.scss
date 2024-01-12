@@ -438,7 +438,7 @@ $margin-bottom-6: "margin-bottom-6";
         .select2-selection__rendered{
             line-height: 38px !important;
             padding: 0 theme('padding.4') !important;
-            color: #999 !important;
+            //color: #999 !important;
             padding-right: 30px !important;
         }
         .select2-selection__arrow{
@@ -494,8 +494,8 @@ $aside--progress--menu: "aside--progress--menu";
             content: "";
             position: absolute;
             top: 0.9rem;
-            #{theme('direction.right','value')}: 0.75rem;
-            transform: translate(25%, -25%);
+            #{theme('direction.right','value')}: 0.5rem;
+            transform: translateY(-25%);
             display: inline-flex;
             align-items: center;
             justify-content: center;

@@ -711,7 +711,7 @@ p {
     margin-bottom: 2px; }
     .menu--primary > ul > li > a {
       padding: calc(3px + 0.1vw) 5px;
-      padding-right: 0;
+      padding-right: 2rem;
       padding-left: 0.8rem;
       display: -webkit-box;
       display: -ms-flexbox;
@@ -772,7 +772,8 @@ p {
   opacity: 1; }
 
 .menu--steps > ul > li > a {
-  padding: calc(10px + 0.3vw) var(--padding-6); }
+  padding: calc(10px + 0.3vw) var(--padding-6);
+  padding-right: 3rem; }
 
 .menu--steps .menu__icon {
   width: 16px;
@@ -1383,6 +1384,13 @@ p {
   -webkit-box-pack: end;
       -ms-flex-pack: end;
           justify-content: flex-end; }
+  .submit-row .field_cover {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+    gap: 1rem; }
   @media (max-width: 576px) {
     .submit-row .field_cover {
       display: -webkit-box;
@@ -2023,10 +2031,6 @@ iframe#st_gdpr_iframe {
   .field-count__wrap, .field-count input[type="text"] {
     padding-right: var(--padding-12) !important; }
 
-@media (min-width: 576px) {
-  .submit-row-lang .btn-primary-bordered {
-    margin-right: 10px; } }
-
 @media (max-width: 576px) {
   .submit-row-lang input[type="submit"], .submit-row-lang input[type="button"] {
     -webkit-box-ordinal-group: 3;
@@ -2038,11 +2042,6 @@ iframe#st_gdpr_iframe {
             order: 1 !important;
     margin-bottom: 10px;
     width: 100% !important; } }
-
-@media (min-width: 576px) {
-  .form.form--rtl .submit-row-lang .btn-primary-bordered {
-    margin-right: 0;
-    margin-left: 10px; } }
 
 .white-box {
   background-color: var(--color-white);
@@ -2733,7 +2732,6 @@ div.tagsinput div {
   .select2-container .select2-selection--single .select2-selection__rendered {
     line-height: 38px !important;
     padding: 0 var(--padding-4) !important;
-    color: #999 !important;
     padding-right: 30px !important; }
   .select2-container .select2-selection--single .select2-selection__arrow {
     display: -webkit-box;
@@ -2781,10 +2779,10 @@ div.tagsinput div {
     content: "";
     position: absolute;
     top: 0.9rem;
-    right: 0.75rem;
-    -webkit-transform: translate(25%, -25%);
-        -ms-transform: translate(25%, -25%);
-            transform: translate(25%, -25%);
+    right: 0.5rem;
+    -webkit-transform: translateY(-25%);
+        -ms-transform: translateY(-25%);
+            transform: translateY(-25%);
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
     display: inline-flex;
@@ -3641,7 +3639,8 @@ div.tagsinput div {
   width: 100%;
   display: -webkit-box;
   display: -ms-flexbox;
-  display: flex; }
+  display: flex;
+  gap: 1rem; }
   .form-buttons-group .field_cover input {
     -webkit-box-flex: 1;
         -ms-flex: 1;

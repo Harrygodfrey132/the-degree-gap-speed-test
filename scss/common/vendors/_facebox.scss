@@ -337,10 +337,10 @@ $facebox-panel: "facebox-panel";
 
 .form--rtl{direction: rtl;
     .#{form-action-sticky} {
-        input[type="submit"]{
-            margin-#{theme('direction.left','value')}: 0 !important;
-            margin-#{theme('direction.right','value')}: auto!important;order: 2;
-        }
+        // input[type="submit"]{
+        //     margin-#{theme('direction.left','value')}: 0 !important;
+        //     margin-#{theme('direction.right','value')}: auto!important;order: 2;
+        // }
         .btn-primary.btn-primary-bordered{order: 1;}
     }
 }
