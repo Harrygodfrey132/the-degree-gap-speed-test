@@ -17,13 +17,14 @@
         });
     };
     showText = function(event, show) {
-        var str = $(event).attr('text');
         if(show) {
-            $(event).siblings('.break-me').html(str);
+            $(event).siblings('.show-more-div').removeClass('hide');
+            $(event).siblings('.show-less-div').addClass('hide');
             $(event).addClass('hide');
             $(event).siblings('.show-less').removeClass('hide');
         } else {
-            $(event).siblings('.break-me').html(str.substring(0, 150));
+             $(event).siblings('.show-less-div').removeClass('hide');
+            $(event).siblings('.show-more-div').addClass('hide');
             $(event).addClass('hide');
             $(event).siblings('.show-more').removeClass('hide');
         }

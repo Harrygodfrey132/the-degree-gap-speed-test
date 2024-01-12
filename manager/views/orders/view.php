@@ -376,11 +376,12 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         </td>
                                         <td><?php echo MyUtility::formatMoney($row['bnktras_amount']); ?></td>
                                         <td>
-                                            <div class="break-me collapse-text"><?php echo mb_substr(nl2br($row['bnktras_response']), 0, 250, 'utf-8'); ?></div>
-                                            <?php if (strlen($row['bnktras_response']) > 250) { ?>
-                                                <a class="collapse-btn link-text show-more" href="javascript:void(0)" text="<?php echo $row['bnktras_response'] ?>" onclick="showText(this,true)"> <?php echo Label::getLabel('LBL_SHOW_MORE'); ?> </a>
+                                            <div class="break-me collapse-text show-less-div"><?php echo mb_substr(nl2br($row['bnktras_response']), 0, 200, 'utf-8'); ?></div>
+                                            <div class="break-me collapse-text show-more-div hide"><?php echo $row['bnktras_response']; ?></div>
+                                            <?php if (strlen($row['bnktras_response']) > 200) { ?>
+                                                <a class="collapse-btn link-text show-more" href="javascript:void(0)" onclick="showText(this,true)"> <?php echo Label::getLabel('LBL_SHOW_MORE'); ?> </a>
                                             <?php } ?>
-                                            <a class="collapse-btn link-text show-less hide" href="javascript:void(0)" text="<?php echo $row['bnktras_response'] ?>" onclick="showText(this,false)"> <?php echo Label::getLabel('LBL_SHOW_LESS'); ?> </a>
+                                            <a class="collapse-btn link-text show-less hide" href="javascript:void(0)" onclick="showText(this,false)"> <?php echo Label::getLabel('LBL_SHOW_LESS'); ?> </a>
                                         </td>
                                     </tr>
                                 <?php } ?>
@@ -394,12 +395,14 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <td><?php echo Label::getLabel('LBL_' . $payins[$row['ordpay_pmethod_id']]); ?></td>
                                     <td><?php echo MyUtility::formatMoney($row['ordpay_amount']); ?></td>
                                     <td>
-                                        <div class="break-me"><?php echo mb_substr($row['ordpay_response'], 0, 250, 'utf-8');  ?>
+                                        <div class="break-me show-less-div"><?php echo mb_substr($row['ordpay_response'], 0, 200, 'utf-8');  ?>
                                         </div>
-                                        <?php if (strlen($row['ordpay_response']) > 250) { ?>
-                                            <a class="collapse-btn link-text show-more" href="javascript:void(0)" text="<?php echo $row['ordpay_response'] ?>" onclick="showText(this,true)"> <?php echo Label::getLabel('LBL_SHOW_MORE'); ?> </a>
+                                        <div class="break-me show-more-div hide"><?php echo $row['ordpay_response'];  ?>
+                                        </div>
+                                        <?php if (strlen($row['ordpay_response']) > 200) { ?>
+                                            <a class="collapse-btn link-text show-more" href="javascript:void(0)" onclick="showText(this,true)"> <?php echo Label::getLabel('LBL_SHOW_MORE'); ?> </a>
                                         <?php } ?>
-                                        <a class="collapse-btn link-text show-less hide" href="javascript:void(0)" text="<?php echo $row['ordpay_response'] ?>" onclick="showText(this,false)"> <?php echo Label::getLabel('LBL_SHOW_LESS'); ?> </a>
+                                        <a class="collapse-btn link-text show-less hide" href="javascript:void(0)" onclick="showText(this,false)"> <?php echo Label::getLabel('LBL_SHOW_LESS'); ?> </a>
                                     </td>
                                 </tr>
                             <?php } ?>
