@@ -48,10 +48,7 @@ class RewardPoint extends MyAppModel
         if ($this->alreadyAvailed(static::TYPE_REGISTER, $this->userId)) {
             return true;
         }
-        $user = User::getDetail($this->userId);
-        if(User::isAffilate($user['user_referred_by'])){
-            return true;
-        }
+        $user = User::getDetail($this->userId);        
         $rewards = FatApp::getConfig('CONF_REFERENT_REGISTER_REWARDS');
         if ($rewards > 0) {
             $comment = Label::getLabel('LBL_REGISTER_REWARD_POINTS');
@@ -66,6 +63,10 @@ class RewardPoint extends MyAppModel
             }
         }
 
+        if(User::isAffilate($user['user_referred_by'])){
+            return true;
+        }
+        
         $rewards = FatApp::getConfig('CONF_REFERRER_REGISTER_REWARDS');
         if ($rewards > 0) {
             $refById = FatUtility::int($user['user_referred_by']);
