@@ -238,7 +238,7 @@ class Cronjob
             'learner.user_timezone as learner_timezone', 'ordsub_teacher_id',
             'learner.user_lang_id as learner_lang_id', 'learner.user_first_name as learner_first_name',
             'learner.user_last_name as learner_last_name', 'learner.user_email as learner_email',
-            'DATEDIFF(ordsub_enddate, ordsub_startdate) as subdays', 'order_total_amount'
+            'DATEDIFF(ordsub_enddate, ordsub_startdate) as subdays', 'order_total_amount', 'ordsub_offline'
         ]);
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordsub.ordsub_order_id', 'orders');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
@@ -255,7 +255,6 @@ class Cronjob
         $rows = $db->fetchAll($srch->getResultSet(), 'ordsub_id');
         $orderIds = array_column($rows, 'subdays', 'order_id');
         $orderLessons = $this->orderLessons($orderIds);
-
         foreach ($rows as $value) {
             if (empty($orderLessons[$value['order_id']])) {
                 continue;
@@ -288,6 +287,7 @@ class Cronjob
                 'ordles_type' => Lesson::TYPE_SUBCRIP,
                 'order_pmethod_id' => $walletPay['pmethod_id'],
                 'ordsub_teacher_id' => $value['ordsub_teacher_id'],
+                'ordsub_offline' => $value['ordsub_offline'],
                 'ordsub_startdate' => $startEndDate['ordsub_startdate'],
                 'ordsub_enddate' => $startEndDate['ordsub_enddate'],
                 'lessons' => $lessons['lessons']
@@ -359,7 +359,7 @@ class Cronjob
             'ordles.ordles_tlang_id', 'ordles.ordles_duration', 'ordles_type', 'ordles_teacher_id',
             'ordles_tlang_id', 'ordles_commission', 'ordles.ordles_order_id',
             'ordles_teacher_id', 'ordles_lesson_starttime', 'ordles_amount',
-            'ordles_lesson_starttime', 'ordles_lesson_endtime'
+            'ordles_lesson_starttime', 'ordles_lesson_endtime', 'ordles_offline', 'ordles_address'
         ]);
         $srch->addCondition('ordles_order_id', 'IN', array_keys($orderIds));
         $srch->doNotCalculateRecords();

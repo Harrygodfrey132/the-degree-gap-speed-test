@@ -442,7 +442,6 @@ class Order extends MyAppModel
      */
     public function recurringSubscription(array $subscrp): bool
     {
-
         $currency = MyUtility::getSystemCurrency();
         $this->assignValues([
             'order_type' => static::TYPE_SUBSCR,
@@ -466,6 +465,7 @@ class Order extends MyAppModel
             'ordsub_teacher_id' => $subscrp['ordsub_teacher_id'],
             'ordsub_startdate' => $subscrp['ordsub_startdate'],
             'ordsub_enddate' => $subscrp['ordsub_enddate'],
+            'ordsub_offline' => $subscrp['ordsub_offline'],
             'ordsub_recurring' => AppConstant::YES,
             'ordsub_status' => Subscription::ACTIVE,
             'ordsub_created' => date('Y-m-d H:i:s'),
