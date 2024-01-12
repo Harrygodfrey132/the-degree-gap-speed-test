@@ -17,6 +17,10 @@ class AffiliateController extends DashboardController
     public function __construct(string $action)
     {  
         parent::__construct($action);
+        if ($this->siteUserType != User::AFFILIATE) {
+            FatUtility::exitWithErrorCode(404);
+        }
+
     }
 
     /**

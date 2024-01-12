@@ -97,6 +97,10 @@ class UserAuth extends FatModel
             $this->error = str_replace("{link}", $link->getHtml(), $error);
             return false;
         }
+        if ($user['user_is_affiliate'] == AppConstant::YES && !User::isAffiliateEnabled()) {
+            $this->error = Label::getLabel('MSG_AFFILIATE_MODULE_IS_DISABLED_BY_ADMIN');      
+            return false;
+        }
         if (!$this->setUserSession($username, $userip, $user)) {
             $this->error = Label::getLabel('ERR_SOMETHING_WENT_WRONT_TRY_AGAIN');
             return false;

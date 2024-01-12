@@ -9,6 +9,7 @@ Fixes:
    #079169 - The labels on the refer and earn page for the learner/teacher accounts are not relevant to the page.
    #079176 - There is a warning message being displayed while hitting the cronjobs hit the cronjobs.
    #079250 - For an affiliate signing up into the platform using an affiliate link, the referrer affiliate is not earning the user registration rewards.
+   #079166 - An error is displayed to the affiliate on every detail page when the admin disables the affiliate module.
 
 
 -----------------------------------------------------
