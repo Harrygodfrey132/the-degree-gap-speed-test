@@ -62,7 +62,7 @@ class RewardPoint extends MyAppModel
                 return false;
             }
         }
-
+        
         if(User::isAffilate($user['user_referred_by'])){
             return true;
         }
@@ -102,9 +102,6 @@ class RewardPoint extends MyAppModel
             return true;
         }
         $user = User::getDetail($this->userId);
-        if(User::isAffilate($user['user_referred_by'])){
-            return true;
-        }
         $rewards = FatApp::getConfig('CONF_REFERENT_PURCHASE_REWARDS');
         if ($rewards > 0) {
             $comment = Label::getLabel('LBL_FIRST_PURCHASE');
@@ -116,7 +113,9 @@ class RewardPoint extends MyAppModel
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             $notifi->sendNotification($vars);
         }
-        
+        if(User::isAffilate($user['user_referred_by'])){
+            return true;
+        }
         $rewards = FatApp::getConfig('CONF_REFERRER_PURCHASE_REWARDS');
         if ($rewards > 0) {
             $refById = FatUtility::int($user['user_referred_by']);
@@ -174,7 +173,6 @@ class RewardPoint extends MyAppModel
         $srch->addDirectCondition('user_referred_by IS NOT NULL');
         $srch->addDirectCondition('user_verified IS NOT NULL');
         $srch->addDirectCondition('user_deleted IS NULL');
-        $srch->addCondition('user_is_affiliate', '=', AppConstant::NO);
         $srch->doNotCalculateRecords();
         $srch->addFld('COUNT(*) as total');
         $row = FatApp::getDb()->fetch($srch->getResultSet());

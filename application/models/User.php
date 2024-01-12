@@ -921,7 +921,7 @@ class User extends MyAppModel
         $srch->doNotCalculateRecords();
         $srch->addFld('COUNT(*) as total');
         $row = FatApp::getDb()->fetch($srch->getResultSet());
-        return (FatUtility::int($row['total']) == 0);
+        return (FatUtility::int($row['total']) > 0);
     }
 
     
