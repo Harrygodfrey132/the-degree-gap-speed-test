@@ -1212,11 +1212,11 @@ class Course extends MyAppModel
                  ];
 
             }               
-            if(isset($affCommissionArr[$course['grpcls_teacher_id']])){
+            if(isset($affCommissionArr[$course['teacher_id']])){
                 $data[] = [
-                    'affiliate_id' => $affCommissionArr[$course['grpcls_teacher_id']]['affiliate_user_id'],
-                    'user_name' => $affCommissionArr[$course['grpcls_teacher_id']]['user_first_name']. " " . $affCommissionArr[$course['grpcls_teacher_id']]['user_last_name'],
-                    'afcomm_commission' =>  ($affCommissionArr[$course['grpcls_teacher_id']]['afcomm_commission']) ??  $globalCommission ,
+                    'affiliate_id' => $affCommissionArr[$course['teacher_id']]['affiliate_user_id'],
+                    'user_name' => $affCommissionArr[$course['teacher_id']]['user_first_name']. " " . $affCommissionArr[$course['teacher_id']]['user_last_name'],
+                    'afcomm_commission' =>  ($affCommissionArr[$course['teacher_id']]['afcomm_commission']) ??  $globalCommission ,
                  ];    
             }
 
