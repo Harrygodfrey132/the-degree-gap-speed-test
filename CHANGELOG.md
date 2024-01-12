@@ -1,3 +1,14 @@
+## 
+Features:NA
+
+
+Enhancements: NA
+
+Fixes:
+   #079161 - Verification through email is leading to a fatal error
+
+-----------------------------------------------------
+
 ## TV-1.0.1.20240111(TV-4.8.4.20231229)
 
 Features:
