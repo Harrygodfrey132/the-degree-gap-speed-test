@@ -146,7 +146,7 @@ if (count($allClasses) == 0) {
                                 <?php } ?>
                             </div>
                             <div class="actions-group">
-                                <?php if ($class['canMessage']) { ?>
+                                <?php if ($class['canMessage'] && $class['grpcls_booked_seats'] > 0) { ?>
                                     <a href="javascript:void(0);" onClick="threadForm(<?php echo $class['grpcls_id']; ?>, <?php echo Thread::GROUP ?>);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                         <svg class="icon icon--messaging">
                                             <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
