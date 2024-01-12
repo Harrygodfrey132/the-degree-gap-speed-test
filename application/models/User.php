@@ -779,7 +779,7 @@ class User extends MyAppModel
         }
         
         $user = User::getDetail($this->getMainTableRecordId());
-        if(empty($user) || $user['user_verified'] == NULL || $user['user_referred_by'] < 1 || $user['user_is_affiliate'] == AppConstant::YES){
+        if(empty($user) || $user['user_verified'] == NULL || $user['user_referred_by'] < 1){
             return true;
         }        
         
