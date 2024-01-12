@@ -6,6 +6,7 @@ Enhancements: NA
 
 Fixes:
    #079161 - Verification through email is leading to a fatal error
+   #079169 - The labels on the refer and earn page for the learner/teacher accounts are not relevant to the page.
 
 -----------------------------------------------------
 

@@ -30,7 +30,7 @@
                     <svg class="icon icon--gifts margin-right-2">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#giftcards'; ?>"></use>
                     </svg>
-                    <span><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?></span>
+                    <span><?php echo Label::getLabel('LBL_AFFILIATE_LINK'); ?></span>
                 </a>
             </li>
         </ul>
