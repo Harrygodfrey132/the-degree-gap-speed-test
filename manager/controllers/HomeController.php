@@ -113,6 +113,9 @@ class HomeController extends AdminBaseController
         $datetime['endDate'] = date('Y-m-d', strtotime($datetime['endDate'] . ' -' . $days . ' day'));
         $analytics = new GoogleAnalytics();
         $data = $analytics->getEventMeasurements($datetime['startDate'], $datetime['endDate']);
+        if(FatApp::getConfig('CONF_ENABLE_COURSES') == AppConstant::NO) {
+           unset($data['book_course']);
+        }
         if ($data === false) {
             $this->set('error', true);
             $this->set('errorMsg', $analytics->getError());
