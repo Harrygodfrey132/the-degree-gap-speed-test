@@ -138,4 +138,10 @@ $("document").ready(function () {
             { breakpoint: 767, settings: { slidesToShow: 1, dots: true, arrows: false } },
         ]
     });
+
+    $('input[name=\'language\']').autocomplete({
+        focus: function(event, ui) {
+            event.preventDefault();
+        }
+    });
 });
