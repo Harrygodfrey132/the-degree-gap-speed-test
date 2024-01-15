@@ -8,7 +8,7 @@ $isCourseEnabled = Course::isEnabled();
 ?>
 <div class="page-listing__head">
     <div class="row justify-content-between align-items-center">
-        <div class="col-lg-6">
+        <div class="col-lg-auto">
             <h4><?php echo str_replace('{recordcount}', $recordCount, Label::getLabel('LBL_FOUND_THE_BEST_{recordcount}_TEACHERS_FOR_YOU')) ?></h4>
         </div>
         <div class="col-lg-auto">

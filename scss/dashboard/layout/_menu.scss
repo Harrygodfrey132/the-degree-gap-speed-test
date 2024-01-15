@@ -23,10 +23,11 @@
                 &{flex-direction: column; height: 100%;}
             }
             > li{position: relative; margin: theme('margin.1') 0;
-
+                @media(max-width:theme('breakpoints.lg','value')){
+                 & {margin: 0;}
+                }
                 @media(max-width:theme('breakpoints.md','value')){
-                    &{position: static;margin: 0; flex: 1;} 
-                    
+                    &{position: static;margin: 0; flex: 1;}                     
                 }
 
                 @media(max-width:theme('breakpoints.sm','value')){
@@ -37,8 +38,8 @@
 
                 & > a{padding: theme('padding-5');display: block; position: relative;
 
-                    @media(max-width:theme('breakpoints.md','value')){
-                      & {padding: theme('padding-5') theme('padding-4');}
+                    @media(max-width:theme('breakpoints.lg','value')){
+                      & {padding: theme('padding-3') theme('padding-3');}
                     }
 
                      @media(min-width:theme('breakpoints.xl','value')){

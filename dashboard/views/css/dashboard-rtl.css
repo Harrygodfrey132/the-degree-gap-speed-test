@@ -593,6 +593,9 @@ p {
     .menu--secondary > ul > li {
       position: relative;
       margin: var(--margin-1) 0; }
+      @media (max-width: 991px) {
+        .menu--secondary > ul > li {
+          margin: 0; } }
       @media (max-width: 767px) {
         .menu--secondary > ul > li {
           position: static;
@@ -613,9 +616,9 @@ p {
         padding: var(--padding-5);
         display: block;
         position: relative; }
-        @media (max-width: 767px) {
+        @media (max-width: 991px) {
           .menu--secondary > ul > li > a {
-            padding: var(--padding-5) var(--padding-4); } }
+            padding: var(--padding-3) var(--padding-3); } }
         @media (min-width: 1199px) {
           .menu--secondary > ul > li > a[data-tooltip]:after {
             position: absolute;
@@ -1086,31 +1089,22 @@ p {
       font-size: 0.9rem;
       color: #666; }
 
-.page__footer {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center; }
+@media (max-width: 767px) {
+  .page__footer {
+    text-align: center; } }
+
+.page__footer p {
+  margin-bottom: 0;
+  margin-right: auto;
+  font-size: 0.9rem;
+  color: #666; }
+  .page__footer p a {
+    color: #666;
+    text-decoration: underline; }
   @media (max-width: 576px) {
-    .page__footer {
-      -webkit-box-orient: vertical;
-      -webkit-box-direction: normal;
-          -ms-flex-direction: column;
-              flex-direction: column; } }
-  .page__footer p {
-    margin-bottom: 0;
-    margin-right: auto;
-    font-size: 0.9rem;
-    color: #666; }
-    .page__footer p a {
-      color: #666;
-      text-decoration: underline; }
-    @media (max-width: 576px) {
-      .page__footer p {
-        margin-right: unset;
-        text-align: center !important; } }
+    .page__footer p {
+      margin-right: unset;
+      text-align: center !important; } }
 
 .lessons.view .page__footer {
   padding-left: var(--padding-10);
@@ -3440,8 +3434,9 @@ div.tagsinput div {
     .card-landscape:hover {
       -webkit-box-shadow: var(--boxShadow-vertical);
               box-shadow: var(--boxShadow-vertical);
-      margin-left: -5px;
-      margin-right: -5px; } }
+      -webkit-transform: scaleX(1.005);
+          -ms-transform: scaleX(1.005);
+              transform: scaleX(1.005); } }
   .card-landscape__actions {
     display: -webkit-box;
     display: -ms-flexbox;

@@ -633,7 +633,11 @@ img {
 .text-right {
     text-align: #{theme('direction.right','value')};
 }
-
+@media (min-width: 768px){
+    .text-md-right {
+        text-align: #{theme('direction.right','value')};
+    } 
+}
 
 
 .issueReportLink {

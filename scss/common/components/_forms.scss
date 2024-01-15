@@ -524,6 +524,7 @@ textarea[disabled] {
     background-repeat: no-repeat;
     background-position: calc(100% - 12px) 11px;
     background-size: 16px 16px;
+    padding-#{theme('direction.right','value')}:34px !important;
 }
 
 html[dir="rtl"],body[dir="rtl"]{
