@@ -843,3 +843,12 @@ ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.0.20240109' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.1.20240111' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+
+INSERT INTO `tbl_language_labels` ( `label_lang_id`, `label_key`, `label_caption`) VALUES
+(1, 'ASR_HELPTEXT_WHATSAPP', 'For using Whatsapp and Telegram sharing, please ensure you have apps installed.'),
+(2, 'ASR_HELPTEXT_WHATSAPP', 'لاستخدام مشاركة Whatsapp وTelegram، يرجى التأكد من تثبيت التطبيقات.'),
+(1, 'ASR_AFFILIATE_REFER_FRIEND_INVITE_INFO_TEXT', 'Invite your friends to {website_name}, if they sign-up, you and your friend will get earn rewards and commissions..!!'),
+(2, 'ASR_AFFILIATE_REFER_FRIEND_INVITE_INFO_TEXT', 'قم بدعوة أصدقائك إلى {website_name}، إذا قاموا بالتسجيل، ستحصل أنت وصديقك على مكافآت وعمولات..!!')
+ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
+

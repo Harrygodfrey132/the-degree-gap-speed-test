@@ -9,8 +9,10 @@ $mailFrm->setFormTagAttribute('class', 'form');
 $mailFrm->setFormTagAttribute('onsubmit', 'sendMails(this); return(false);');
 $referralUrl = MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referral=' . $referCode;
 $refMsg = Label::getLabel('ASR_SHARE_TEXT');
-if($siteUserType == User::AFFILIATE && FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') == 0){
-    $refMsg = Label::getLabel('ASR_AFFILIATE_SHARE_TEXT');
+$refInviteInfo = Label::getLabel('ASR_REFER_FRIEND_INVITE_INFO_TEXT');
+if($siteUserType == User::AFFILIATE){
+    $refMsg = Label::getLabel('ASR_AFFILIATE_SHARE_TEXT');    
+    $refInviteInfo = Label::getLabel('ASR_AFFILIATE_REFER_FRIEND_INVITE_INFO_TEXT');
 }
 $searchTitle =  ($siteUserType == User::AFFILIATE) ?  Label::getLabel('LBL_YOUR_REFEREES') : Label::getLabel('LBL_TRACK_YOUR_REWARD_POINTS');
 $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL)], Label::getLabel('ASR_SHARE_TEXT'));
@@ -56,7 +58,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
                     <div class="field-group">
                         <div class="field-group__head">
                             <h5><?php echo Label::getLabel('LBL_Share_The_Referral_Link'); ?></h5>
-                            <p><?php $inviteInfoText = str_replace(['{website_name}'], [FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId)], Label::getLabel('ASR_REFER_FRIEND_INVITE_INFO_TEXT'));
+                            <p><?php $inviteInfoText = str_replace(['{website_name}'], [FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId)], $refInviteInfo);
                                 echo $inviteInfoText; ?></p>
                         </div>
                         <div class="field-group__body">
