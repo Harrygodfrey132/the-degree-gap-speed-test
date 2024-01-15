@@ -852,3 +852,5 @@ INSERT INTO `tbl_language_labels` ( `label_lang_id`, `label_key`, `label_caption
 (2, 'ASR_AFFILIATE_REFER_FRIEND_INVITE_INFO_TEXT', 'قم بدعوة أصدقائك إلى {website_name}، إذا قاموا بالتسجيل، ستحصل أنت وصديقك على مكافآت وعمولات..!!')
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.2.20240115' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
