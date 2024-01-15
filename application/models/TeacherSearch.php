@@ -196,6 +196,7 @@ class TeacherSearch extends YocoachSearch
                 $this->addOrder('testat.testat_ratings', 'DESC');
                 break;
         }
+        $this->addOrder('teacher.user_id', 'DESC');
     }
 
     /**
