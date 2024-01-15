@@ -103,6 +103,11 @@ class RewardPoint extends MyAppModel
             return true;
         }
         $user = User::getDetail($this->userId);
+
+        if(User::isAffilate($user['user_referred_by'])){
+            return true;
+        }
+        
         $rewards = FatApp::getConfig('CONF_REFERENT_PURCHASE_REWARDS');
         if ($rewards > 0) {
             $comment = Label::getLabel('LBL_FIRST_PURCHASE');
@@ -114,9 +119,7 @@ class RewardPoint extends MyAppModel
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             $notifi->sendNotification($vars);
         }
-        if(User::isAffilate($user['user_referred_by'])){
-            return true;
-        }
+       
         $rewards = FatApp::getConfig('CONF_REFERRER_PURCHASE_REWARDS');
         if ($rewards > 0) {
             $refById = FatUtility::int($user['user_referred_by']);
