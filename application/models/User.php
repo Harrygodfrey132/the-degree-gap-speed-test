@@ -818,7 +818,9 @@ class User extends MyAppModel
         if($userId < 1){
             return 0;
         }
-        $srch = new SearchBase(User::DB_TBL_SETTING, 'user');
+        $srch = new SearchBase(static::DB_TBL,'user');
+        $srch->joinTable(static::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
+        $srch->addDirectCondition('user_verified IS NOT NULL');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $srch->addFld('COUNT(*) as total');  
