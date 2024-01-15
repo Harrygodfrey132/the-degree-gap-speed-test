@@ -444,13 +444,7 @@ class CommonHelper
 
     public static function checkOfflineSessionsEnabled($offlineSessions = true, $type = null): bool
     {
-        if (!FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && !FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS')) {
-            return false;
-        }
-        if (!FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && $type == AppConstant::OFFLINE_LESSON) {
-            return false;
-        }
-        if (!FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $type == AppConstant::OFFLINE_CLASS) {
+        if (!FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS')) {
             return false;
         }
         if (!$offlineSessions) {

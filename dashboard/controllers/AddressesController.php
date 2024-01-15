@@ -18,7 +18,7 @@ class AddressesController extends DashboardController
      */
     public function __construct(string $action)
     {
-        if (!Lesson::offlineEnabled() && !GroupClass::offlineEnabled()) {
+        if (!User::offlineSessionsEnabled()) {
             FatUtility::dieJsonError(Label::getLabel('MSG_MODULE_NOT_ENABLED'));
         }
         parent::__construct($action);

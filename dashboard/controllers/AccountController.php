@@ -469,7 +469,7 @@ class AccountController extends DashboardController
                 $frm->addCheckBox(Label::getLabel('LBL_ENABLE_TRIAL_LESSON'), 'user_trial_enabled', AppConstant::YES, [], true, AppConstant::NO);
             }
         }
-        if ($this->siteUserType == User::TEACHER && (Lesson::offlineEnabled() || GroupClass::offlineEnabled())) {
+        if ($this->siteUserType == User::TEACHER && (User::offlineSessionsEnabled())) {
             $fld = $frm->addCheckBox(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'user_offline_sessions', AppConstant::YES, [], true, AppConstant::NO);
         }
         $fld = $frm->addSelectBox(Label::getLabel('LBL_NOTIFICATION_LANGUAGE'), 'user_lang_id', Language::getAllNames(), '', [], Label::getLabel('LBL_SELECT'));

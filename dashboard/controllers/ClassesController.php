@@ -423,11 +423,11 @@ class ClassesController extends DashboardController
             $min = max($classData['grpcls_booked_seats'], 1);
             $form->getField('grpcls_total_seats')->requirements()->setRange($min, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS'));
         }
-        $form->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS')]);
+        $form->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS')]);
         $this->set('frm', $form);
         $this->set('classId', $classId);
         $this->set('isClassBooked', $isClassBooked);
-        $this->set('isofflineEnabled', GroupClass::offlineEnabled($this->siteUserId));
+        $this->set('isofflineEnabled', User::offlineSessionsEnabled($this->siteUserId));
         $this->set('languages', Language::getAllNames(false));
         $this->_template->render(false, false);
     }
@@ -452,10 +452,10 @@ class ClassesController extends DashboardController
         if (0 >= $post['grpcls_id']) {
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
-        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') == AppConstant::NO) {
+        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
-        if (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') == AppConstant::NO) {
+        if (FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
             $post['grpcls_address_id'] = $post['grpcls_offline'] = 0;
         }
         if ($post['grpcls_address_id'] > 0) {
@@ -561,7 +561,7 @@ class ClassesController extends DashboardController
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS', FatUtility::VAR_INT, 9999));
         $form->addSelectBox(Label::getLabel('LBL_LANGUAGE'), 'grpcls_tlang_id', $teachLangData, '', [], Label::getLabel('LBL_SELECT'))->requirements()->setRequired(true);
-        if (GroupClass::offlineEnabled($this->siteUserId)) {
+        if (User::offlineSessionsEnabled($this->siteUserId)) {
             $usrAddress = new UserAddresses($this->siteUserId);
             $addresses = $usrAddress->getoptions($this->siteLangId);
             $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(),'', [], Label::getLabel('LBL_SELECT'));

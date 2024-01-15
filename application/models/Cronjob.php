@@ -522,9 +522,14 @@ class Cronjob
         return 'Email log deleted Successfully!';
     }
 
-    public function autoCompleteLessonSession()
+    public function autoCompleteLessonSession(int $offline = 0)
     {
-        if (empty($hours = FatApp::getConfig('CONF_AUTOCOMPLETE_LESSON_SESSION', FatUtility::VAR_INT, 0))) {
+        if ($offline == 1) {
+            $hours = FatApp::getConfig('CONF_TEACHER_END_SESSION_DURATION', FatUtility::VAR_INT, 0);
+        } else {
+            $hours = FatApp::getConfig('CONF_AUTOCOMPLETE_LESSON_SESSION', FatUtility::VAR_INT, 0);
+        }
+        if (empty($hours)) {
             return 'Autocomplete lesson session not configured';
         }
 
@@ -537,7 +542,11 @@ class Cronjob
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::SCHEDULED);
         $srch->addCondition('ordles.ordles_lesson_endtime', '<', $convertedTime);
-        $srch->addDirectCondition("((ordles_offline = '" . AppConstant::NO . "' AND ordles_teacher_starttime IS NOT NULL) OR (ordles_offline = '" . AppConstant::YES . "'))");
+        if ($offline == 1) {
+            $srch->addDirectCondition("ordles_offline = '" . AppConstant::YES . "'");
+        } else {
+            $srch->addDirectCondition("ordles_offline = '" . AppConstant::NO . "' AND ordles_teacher_starttime IS NOT NULL");
+        }
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
@@ -551,9 +560,14 @@ class Cronjob
         return 'Lessons Marked Completed Successfully!';
     }
 
-    public function autoCompleteClassSession()
+    public function autoCompleteClassSession(int $offline = 0)
     {
-        if (!$hours = FatApp::getConfig('CONF_AUTOCOMPLETE_CLASSES_SESSION', FatUtility::VAR_INT, 0)) {
+        if ($offline == 1) {
+            $hours = FatApp::getConfig('CONF_TEACHER_END_SESSION_DURATION', FatUtility::VAR_INT, 0);
+        } else {
+            $hours = FatApp::getConfig('CONF_AUTOCOMPLETE_CLASSES_SESSION', FatUtility::VAR_INT, 0);
+        }
+        if (empty($hours)) {
             return 'Autocomplete class session not configured';
         }
         $startTime = date("Y-m-d H:i:s");
@@ -562,7 +576,12 @@ class Cronjob
         $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
         $srch->addCondition('grpcls.grpcls_end_datetime', '<', $convertedTime);
-        $srch->addDirectCondition('((grpcls.grpcls_offline = ' . AppConstant::NO . ' AND grpcls.grpcls_teacher_starttime IS NOT NULL AND ordcls.ordcls_endtime IS NULL) OR grpcls_offline = ' . AppConstant::YES . ')');
+
+        if ($offline == 1) {
+            $srch->addDirectCondition("grpcls_offline = '" . AppConstant::YES . "'");
+        } else {
+            $srch->addDirectCondition("grpcls.grpcls_offline = '" . AppConstant::NO . "' AND grpcls.grpcls_teacher_starttime IS NOT NULL AND ordcls.ordcls_endtime IS NULL");
+        }
 
         $srch->addCondition('ordcls.ordcls_status', '=', OrderClass::SCHEDULED);
         $srch->setPageSize(10);

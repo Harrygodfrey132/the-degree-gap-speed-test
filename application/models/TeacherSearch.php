@@ -639,7 +639,7 @@ class TeacherSearch extends YocoachSearch
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $frm->addHiddenField(Label::getLabel('LBL_LANG_SLUG'), 'langslug', '');
         $frm->addHiddenField(Label::getLabel('LBL_ONLINE'), 'user_lastseen', '0');
-        if (Lesson::offlineEnabled()) {
+        if (User::offlineSessionsEnabled()) {
             $frm->addHiddenField(Label::getLabel('LBL_OFFLINE_SESSIONS'), 'user_offline_sessions', '0');
         }
         $frm->addHiddenField(Label::getLabel('LBL_FEATURED'), 'user_featured', '0');

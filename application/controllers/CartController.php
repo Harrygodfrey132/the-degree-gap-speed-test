@@ -159,7 +159,7 @@ class CartController extends LoggedUserController
         ) {
             FatUtility::dieJsonError(Label::getLabel('LBL_YOU_ALLREADY_AVAILED_FREE_TRIAL_LESSON'));
         }
-        if (isset($post['ordles_offline']) && $post['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($post['ordles_teacher_id'])) {
+        if (isset($post['ordles_offline']) && $post['ordles_offline'] == AppConstant::YES && !User::offlineSessionsEnabled($post['ordles_teacher_id'])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
         }
         if (!$cart->addLesson($post)) {
@@ -183,7 +183,7 @@ class CartController extends LoggedUserController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        if (isset($post['ordles_offline']) && $post['ordles_offline'] == AppConstant::YES && !Lesson::offlineEnabled($post['ordles_teacher_id'])) {
+        if (isset($post['ordles_offline']) && $post['ordles_offline'] == AppConstant::YES && !User::offlineSessionsEnabled($post['ordles_teacher_id'])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
         }
         $post['lessons'] = $this->formatLessonData($post);

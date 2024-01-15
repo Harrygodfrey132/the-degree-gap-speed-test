@@ -26,7 +26,7 @@ $isCourseEnabled = Course::isEnabled();
                             </span>
                         </label>
                     </div>
-                    <?php if (Lesson::offlineEnabled()) { ?>
+                    <?php if (User::offlineSessionsEnabled()) { ?>
                         <div class="switch-options__item">
                             <label class="switch-action is-hover">
                                 <span class="switch switch--small">

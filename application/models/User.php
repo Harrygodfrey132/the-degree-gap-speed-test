@@ -759,4 +759,9 @@ class User extends MyAppModel
         return MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $userId, Afile::SIZE_LARGE], CONF_WEBROOT_FRONT_URL) . '?t=' . time();
     }
 
+    public static function offlineSessionsEnabled($userId = 0): bool
+    {
+        $userOffline = ($userId > 0) ? User::getAttributesById($userId, 'user_offline_sessions') : 1;
+        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') && $userOffline);
+    }
 }

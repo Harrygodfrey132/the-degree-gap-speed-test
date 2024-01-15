@@ -1318,9 +1318,9 @@ class Lesson extends MyAppModel
      */
     private function sendCompletedLessonNotiToLearner(array $lesson): bool
     {
-        $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']]);
+        $link = MyUtility::makeUrl('lessons', 'view', [$lesson['ordles_id']], '', CONF_WEBROOT_DASHBOARD);
         if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
-            $link = MyUtility::makeUrl('lessons');
+            $link = MyUtility::makeUrl('lessons', 'index', [], '', CONF_WEBROOT_DASHBOARD);
         }
         $vars = [
             '{lesson-id}' => $lesson['ordles_id'],
@@ -1509,11 +1509,5 @@ class Lesson extends MyAppModel
             return false;
         }
         return true;
-    }
-
-    public static function offlineEnabled($userId = 0): bool
-    {
-        $userOffline = ($userId > 0) ? User::getAttributesById($userId, 'user_offline_sessions') : 1;
-        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_LESSON') && $userOffline);
     }
 }

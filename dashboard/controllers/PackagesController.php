@@ -103,10 +103,10 @@ class PackagesController extends DashboardController
             $this->set('banner', $file->getFile($packageId));
             $frm->fill($record);
         }
-        $frm->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS')]);
+        $frm->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS')]);
         $this->set('frm', $frm);
         $this->set('packageId', $packageId);
-        $this->set('isofflineEnabled', GroupClass::offlineEnabled($this->siteUserId));
+        $this->set('isofflineEnabled', User::offlineSessionsEnabled($this->siteUserId));
         $this->set('classes', PackageSearch::getClasses($packageId));
         $this->_template->render(false, false);
     }
@@ -126,7 +126,7 @@ class PackagesController extends DashboardController
                 FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
             }
         }
-        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') == AppConstant::NO) {
+        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
         $mindate = MyDate::formatToSystemTimezone(min($post['starttime']));
@@ -372,7 +372,7 @@ class PackagesController extends DashboardController
         $fld->requirements()->setPositive(true);
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, 9999);
-        if (GroupClass::offlineEnabled($this->siteUserId)) {
+        if (User::offlineSessionsEnabled($this->siteUserId)) {
             $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
             $fld->requirements()->setRequired();
             $usrAddress = new UserAddresses($this->siteUserId);

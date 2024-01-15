@@ -32,7 +32,7 @@ $max = 99;
         <div class="d-flex justify-content-center">
             <div class="col-lg-4 col-sm-6">
                 <div class="total-price">
-                    <?php if (Lesson::offlineEnabled($teacher['user_id'])) { ?>
+                    <?php if (User::offlineSessionsEnabled($teacher['user_id'])) { ?>
                         <div class="selector-switch  margin-bottom-12">
                             <label class="selector-switch__control">
                                 <span class="selector-switch__label"><?php echo Label::getLabel('LBL_OFFLINE_LESSON'); ?></span>

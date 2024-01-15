@@ -933,10 +933,4 @@ class GroupClass extends MyAppModel
         $srch->setPageSize(1);
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
-
-    public static function offlineEnabled($userId = 0): bool
-    {
-        $userOffline = ($userId > 0) ? User::getAttributesById($userId, 'user_offline_sessions') : 1;
-        return (FatApp::getConfig('CONF_ENABLE_OFFLINE_CLASS') && $userOffline);
-    }
 }

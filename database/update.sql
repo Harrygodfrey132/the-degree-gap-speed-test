@@ -746,3 +746,9 @@ UPDATE `tbl_extra_pages_lang` SET `epage_content` = '<section class=\"section se
 
 DELETE FROM `tbl_attached_files` WHERE file_type = 55 AND file_record_id > (SELECT grpcls_id FROM `tbl_group_classes` ORDER BY `grpcls_id` DESC limit 1); 
 
+
+DELETE From `tbl_language_labels` WHERE `label_key` = 'LBL_ENABLE_OFFLINE_CLASS';
+DELETE From `tbl_language_labels` WHERE `label_key` = 'LBL_ENABLE_OFFLINE_LESSON';
+DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_OFFLINE_CLASS';
+UPDATE `tbl_configurations` SET `conf_name` = 'CONF_ENABLE_OFFLINE_SESSIONS',  `conf_val` = '1' WHERE `conf_name` = 'CONF_ENABLE_OFFLINE_LESSON';
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Auto complete offline class session', 'autoCompleteClassSession/1', '1', '1'), (NULL, 'Auto complete offline lesson session', 'autoCompleteLessonSession/1', '1', '1'); 

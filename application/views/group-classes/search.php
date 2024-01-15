@@ -35,7 +35,7 @@
         </div>
         <div class="col-lg-12">
             <div class="d-sm-flex align-items-center justify-content-between mt-3">
-                <?php if (GroupClass::offlineEnabled()) { ?>
+                <?php if (User::offlineSessionsEnabled()) { ?>
                     <label class="switch-action is-hover">
                         <span class="switch switch--small">
                             <input class="switch__label" type="checkbox" onclick="searchOfflineClasses(this.checked);" <?php echo empty($post['grpcls_offline'] ?? '') ? '' : 'checked'; ?> />

@@ -76,7 +76,7 @@ class Order extends MyAppModel
                 FatUtility::dieJsonError(Label::getLabel('LBL_LESSON_NOT_AVAILABLE'));
             }
             if (isset($lesson['ordles_offline']) && $lesson['ordles_offline'] == AppConstant::YES) {
-                if (!Lesson::offlineEnabled($lesson['ordles_teacher_id'])) {
+                if (!User::offlineSessionsEnabled($lesson['ordles_teacher_id'])) {
                     FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
                 }
                 $usrAddres = new UserAddresses($lesson['ordles_teacher_id'], $lesson['ordles_address_id']);
@@ -128,7 +128,7 @@ class Order extends MyAppModel
             return false;
         }
         if (isset($subscription['ordles_offline']) && $subscription['ordles_offline'] == AppConstant::YES) {
-            if (!Lesson::offlineEnabled($subscription['ordles_teacher_id'])) {
+            if (!User::offlineSessionsEnabled($subscription['ordles_teacher_id'])) {
                 FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_LESSONS_NOT_AVAILABLE'));
             }
             $usrAddres = new UserAddresses($subscription['ordles_teacher_id'], $subscription['ordles_address_id']);
