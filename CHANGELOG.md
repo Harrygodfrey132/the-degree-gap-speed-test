@@ -11,6 +11,7 @@ Fixes:
    #079250 - For an affiliate signing up into the platform using an affiliate link, the referrer affiliate is not earning the user registration rewards.
    #079166 - An error is displayed to the affiliate on every detail page when the admin disables the affiliate module.
    #079217 - Refer and Earn reward points are not generated for both the referee and the referrer.
+   #079288 - Admin Commission on the order detail pages is displayed in percentage.
 
 
 -----------------------------------------------------

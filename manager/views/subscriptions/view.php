@@ -1,6 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
+$commission = ($order['ordles_commission'] / 100) * $order['ordles_amount'];
 ?>
 <div class="card">
     <div class="card-head">
@@ -134,9 +135,9 @@ $yesNoArr = AppConstant::getYesNoArr();
                 <div class="field-set">
                     <div class="caption-wraper">
                         <label class="field_label">
-                            <?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?>
+                            <?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?>
                         </label>
-                        : <strong><?php echo $order['ordles_commission'] . '%'; ?></strong>
+                        : <strong><?php echo MyUtility::formatMoney($commission); ?></strong>
                     </div>
                 </div>
             </div>

@@ -131,6 +131,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                             switch ($order['order_type']) {
                                 case Order::TYPE_LESSON:
                                 case Order::TYPE_SUBSCR:
+                                    $commission = ($childeOrderDetails['ordles_commission'] / 100) * $childeOrderDetails['ordles_amount'];
                             ?>
                                     <?php if ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
                                         <p>
@@ -168,7 +169,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <strong><?php echo Label::getLabel('LBL_LESSON_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordles_amount']) . '/' . Label::getLabel('LBL_PER_LESSON'); ?>
                                     </p>
                                     <p>
-                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordles_commission'] . '%'; ?>
+                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($commission); ?>
                                     </p>
                                     <?php if(User::isAffiliateEnabled()) { ?>
                                     <p>
@@ -189,6 +190,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <?php
                                     break;
                                 case Order::TYPE_GCLASS:
+                                    $commission = ($childeOrderDetails['ordcls_commission'] / 100) * $childeOrderDetails['ordcls_amount'];
                                     ?>
                                         </p>
                                         <p>
@@ -222,7 +224,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                             <strong><?php echo Label::getLabel('LBL_CLASS_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_amount']); ?>
                                         </p>
                                         <p>
-                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%'; ?>
+                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($commission); ?>
                                         </p>
                                         <?php if(User::isAffiliateEnabled()) { ?>
                                         <p>
@@ -232,7 +234,9 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <p>
                                             <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
                                         <?php break;
-                                    case Order::TYPE_PACKGE:  ?>
+                                    case Order::TYPE_PACKGE:  
+                                        $commission = ($childeOrderDetails['ordcls_commission'] / 100) * $childeOrderDetails['ordpkg_amount'];
+                                    ?>
                                         </p>
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo $childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']; ?>
@@ -265,7 +269,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                             <strong><?php echo Label::getLabel('LBL_PACKAGE_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordpkg_amount']); ?>
                                         </p>
                                         <p>
-                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%/' . Label::getLabel('LBL_PER_CLASS'); ?>
+                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo  MyUtility::formatMoney($commission) . '/' . Label::getLabel('LBL_PER_CLASS'); ?>
                                         </p>
                                         <?php if(User::isAffiliateEnabled()) { ?>
                                         <p>
@@ -314,6 +318,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                             <?php
                                             break;
                                         case Order::TYPE_COURSE:
+                                            $commission = ($childeOrderDetails['ordcrs_commission'] / 100) * $childeOrderDetails['ordcrs_amount'];
                                             ?>
                                                 <strong><?php echo Label::getLabel('LBL_COURSE_TITLE'); ?> : </strong><?php echo $childeOrderDetails['course_title']; ?>
                                             </p>
@@ -326,7 +331,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                             <p>
                                                 <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['ordcrs_amount']); ?>
                                             </p>
-                                            <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcrs_commission'] . '%'; ?>
+                                            <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($commission); ?>
                                             <?php if(User::isAffiliateEnabled()) { ?>
                                             <p>
                                             <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcrs_affiliate_commission']); ?>
