@@ -477,6 +477,7 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (2, 'LBL_DEVELOPED_BY_TEXT', "Developed by {owner}");
 
 
+
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.3.20231212' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 UPDATE `tbl_teacher_stats` SET `testat_minprice` = '0' WHERE `testat_user_id` IN (SELECT utlang_user_id FROM `tbl_user_teach_languages` WHERE utlang_price IS NULL);
@@ -738,3 +739,10 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Max Size: {size}, Extension:
 ALTER TABLE `tbl_user_addresses` ADD `usradd_deleted` DATETIME NULL AFTER `usradd_type`; 
 
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_OFFLINE_SESSIONS_SETTINGS', 'Offline Sessions'), (2, 'LBL_OFFLINE_SESSIONS_SETTINGS', 'Offline Sessions');
+
+UPDATE `tbl_extra_pages` SET `epage_default_content` = '<section class=\"section section--cta\" style=\"background-image:url(image/editor-image/1650429510-background.png);\"> \r\n<div class=\"container container--narrow\"> \r\n \r\n	<div class=\"cta-content\"> \r\n \r\n		<h2 class=\"margin-bottom-5\">Do you want to become a teacher on Platform?</h2> \r\n \r\n		<p class=\"margin-bottom-5\">Connect with thousands of learners around the world and teach from your living room</p> <a class=\"btn btn--secondary btn--large applytoteach\">Apply Now</a> </div> </div> </section> ' WHERE `tbl_extra_pages`.`epage_block_type` = 9;
+UPDATE `tbl_extra_pages_lang` SET `epage_content` = '<section class=\"section section--cta\" style=\"background-image:url(image/editor-image/1650429510-background.png);\"> \n	<div class=\"container container--narrow\"> \n 		<div class=\"cta-content\"> \n 			<h2 class=\"margin-bottom-5\">Do you want to become a teacher on Platform?</h2> \n \n			<p class=\"margin-bottom-5\">Connect with thousands of learners around the world and teach from your living room</p> <a class=\"btn btn--secondary btn--large applytoteach\">Apply Now</a> </div> </div></section>' WHERE epagelang_epage_id = (SELECT epage_id FROM `tbl_extra_pages` WHERE `epage_block_type` = 9) and epagelang_lang_id = 1;
+UPDATE `tbl_extra_pages_lang` SET `epage_content` = '<section class=\"section section--cta\" style=\"background-image:url(image/editor-image/1650429510-background.png);\">\n<div class=\"container container--narrow\"> \n \n	<div class=\"cta-content\"> \n \n		<h2 class=\"margin-bottom-5\">هل تريد أن تصبح مدرسا على المنصة؟</h2> \n \n		<p class=\"margin-bottom-5\">تواصل مع الآلاف من المتعلمين حول العالم وقم بالتدريس من غرفة المعيشة الخاصة بك</p><a class=\"btn btn--secondary btn--large applytoteach\">قدم الآن</a> </div> </div> </section>' WHERE epagelang_epage_id = (SELECT epage_id FROM `tbl_extra_pages` WHERE `epage_block_type` = 9) and epagelang_lang_id = 2;
+
+DELETE FROM `tbl_attached_files` WHERE file_type = 55 AND file_record_id > (SELECT grpcls_id FROM `tbl_group_classes` ORDER BY `grpcls_id` DESC limit 1); 
+

@@ -110,9 +110,7 @@ if (!empty($contentBlocks)) {
                 echo '</section>';
                 break;
             case ExtraPage::BLOCK_APPLY_TO_TEACH_STATIC_BANNER:
-                echo '<section class="section section--cta" style="background-image:url(image/editor-image/1650429510-background.png);">';
                 echo FatUtility::decodeHtmlEntities($row['epage_content']);
-                echo '</section>';
                 break;
             case ExtraPage::BLOCK_APPLY_TO_TEACH_BECOME_A_TUTOR_SECTION:
                 echo '<section class="section section--services">';

@@ -10,7 +10,7 @@ var FatEventCalendar = function (teacherId, offset) {
         initialView: 'timeGridWeek',
         headerToolbar: {left: 'time', center: 'title', right: 'prev,next today'},
         slotDuration: '00:15',
-        buttonText: {today: langLbl.today},
+        buttonText: {today: decodeHtmlCharCodes(langLbl.today)},
         direction: layoutDirection,
         nowIndicator: true,
         navLinks: false,

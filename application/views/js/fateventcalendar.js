@@ -14,7 +14,7 @@ var FatEventCalendar = function (teacherId, offset) {
         },
         slotDuration: "00:15",
         buttonText: {
-            today: langLbl.today,
+            today: decodeHtmlCharCodes(langLbl.today),
         },
         direction: layoutDirection,
         dayHeaderFormat: "{EEE/{d}}",
