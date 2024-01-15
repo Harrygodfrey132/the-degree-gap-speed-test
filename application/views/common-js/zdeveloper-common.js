@@ -396,6 +396,11 @@ function getCookie(key) {
     var keyValue = document.cookie.match('(^|;) ?' + key + '=([^;]*)(;|$)');
     return keyValue ? keyValue[2] : null;
 }
+function decodeHtmlCharCodes(str) {
+    return str.replace(/(&#(\d+);)/g, function (match, capture, charCode) {
+        return String.fromCharCode(charCode);
+    });
+}
 
 $(document).ready(function () {
     var userTimezone = getCookie('CONF_SITE_TIMEZONE');
