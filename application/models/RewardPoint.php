@@ -49,20 +49,22 @@ class RewardPoint extends MyAppModel
             return true;
         }
         $user = User::getDetail($this->userId); 
+        if($user['user_is_affiliate'] == AppConstant::NO){
 
-        $rewards = FatApp::getConfig('CONF_REFERENT_REGISTER_REWARDS');
-        if ($rewards > 0) {
-            $comment = Label::getLabel('LBL_REGISTER_REWARD_POINTS');
-            if (!$this->credit($this->userId, static::TYPE_REGISTER, $rewards, $comment)) {
-                return false;
+            $rewards = FatApp::getConfig('CONF_REFERENT_REGISTER_REWARDS');
+            if ($rewards > 0) {
+                $comment = Label::getLabel('LBL_REGISTER_REWARD_POINTS');
+                if (!$this->credit($this->userId, static::TYPE_REGISTER, $rewards, $comment)) {
+                    return false;
+                }
+                $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
+                $comment = Label::getLabel('LBL_REGISTRATION');
+                $vars = ['{rewards}' => $rewards, '{message}' => $comment];
+                if (!$notifi->sendNotification($vars)) {
+                    return false;
+                }
             }
-            $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
-            $comment = Label::getLabel('LBL_REGISTRATION');
-            $vars = ['{rewards}' => $rewards, '{message}' => $comment];
-            if (!$notifi->sendNotification($vars)) {
-                return false;
-            }
-        }
+        }       
         
         if(User::isAffilate($user['user_referred_by'])){
             return true;
@@ -174,7 +176,6 @@ class RewardPoint extends MyAppModel
         $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'uset.user_id=user.user_id', 'uset');
         $srch->addCondition('user.user_id', '=', $userId);
         $srch->addCondition('user_active', '=', AppConstant::YES);
-        $srch->addCondition('user_is_affiliate', '=', AppConstant::NO);
         $srch->addDirectCondition("((user_referred_by IS NOT NULL) OR (user_referred_by != '". AppConstant::NO. "'))");
         $srch->addDirectCondition('user_referred_by IS NOT NULL');
         $srch->addDirectCondition('user_verified IS NOT NULL');
