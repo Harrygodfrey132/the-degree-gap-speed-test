@@ -1291,10 +1291,14 @@ body[dir="rtl"]{
         text-decoration: underline;
     }
     .btn--trial{
-        height: 40px;
+        height: auto;
+        line-height: 1.4;
+        min-height: 2.875rem;
+        padding: .5rem 1.25rem;
         margin-bottom: theme('margin.1'); margin-top: theme('margin.10');
         span{
             margin-#{theme('direction.right','value')}: 3px;
+            white-space: normal;           
         }
     }
     p{

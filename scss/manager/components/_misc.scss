@@ -391,7 +391,7 @@ input.not-allowed {
 
 b,
 strong {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .font-brand {
@@ -4309,6 +4309,11 @@ SWITCH 1 - ROUND
 .break-me {
   word-break: break-all;
 } 
+.table{
+  .break-me {
+   max-width: 400px;
+  } 
+}
 .layout--rtl{
   direction: rtl;
 }

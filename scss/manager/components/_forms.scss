@@ -8,7 +8,7 @@ $input-border-color: transparent;
 $input-border: $border;
 $input-border-radius: 4px;
 $input-bg: #fff;
-$input-color: #666;
+$input-color: #000;
 @mixin input {
   border: $input-border;
   background-color: $input-bg;
@@ -32,6 +32,11 @@ $input-color: #666;
     transition: 0.3s all ease-in-out;
     border-color: $brand-color;
   }
+/* all */
+&::-webkit-input-placeholder {opacity:.4 }
+&::-moz-placeholder { opacity:.4 } /* firefox 19+ */
+&:-ms-input-placeholder { opacity:.4 } /* ie */
+&:-moz-placeholder { opacity:.4 }
 
   &:disabled {
     opacity: 0.5;
@@ -52,7 +57,7 @@ $input-color: #666;
   background-size: 10px;
   background-repeat: no-repeat;
   background-position: calc(100% - 12px) center;
-  color: $txt-gray;
+  //color: $txt-gray;
   &:hover {
     cursor: pointer;
   }

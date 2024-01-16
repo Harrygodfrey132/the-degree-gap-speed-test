@@ -11,24 +11,24 @@
                 );
                 ?>
                 <div class="col-md-6">
-                    <div class="footer-nav">
+                    <div class="copyright mb-2 mb-md-0">
                         <?php
                         echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT', $siteLangId), $replacements);
                         ?>
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <p class="small align-right">
+                    <div class="small text-md-right">
                         <?php
                         if (false == WHITE_LABELED) {
                             echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_DEVELOPED_BY_TEXT', $siteLangId), $replacements);
                         }
                         ?>
-                    </p>
+                    </div>
                 </div>
             <?php } else { ?>
                 <div class="col-md-6">
-                    <div class="footer-nav">
+                    <div class="copyright mb-2 mb-md-0">
                         Copyright &copy; <?php echo date("Y"); ?>
                         <span class="bold-600">
                             <a target="_blank" href="https://yo-coach.com">
@@ -38,9 +38,9 @@
                     </div>
                 </div>
                 <div class="col-md-6">
-                    <p class="small align-right">
+                    <div class="small text-md-right">
                         Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>
-                    </p>
+                    </div>
                 </div>
             <?php } ?>
         </div>

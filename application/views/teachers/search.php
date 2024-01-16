@@ -8,7 +8,7 @@ $isCourseEnabled = Course::isEnabled();
 ?>
 <div class="page-listing__head">
     <div class="row justify-content-between align-items-center">
-        <div class="col-lg-6">
+        <div class="col-lg-auto">
             <h4><?php echo str_replace('{recordcount}', $recordCount, Label::getLabel('LBL_FOUND_THE_BEST_{recordcount}_TEACHERS_FOR_YOU')) ?></h4>
         </div>
         <div class="col-lg-auto">
@@ -113,9 +113,9 @@ $isCourseEnabled = Course::isEnabled();
             </div>
         </div>
         <div class="col-12">
-            <div class="geo-location_body mt-4" style="display: none;">
-                <div class="geo-location col-lg-7 -no-padding-left align-items-center">
-                    <div class="geo-location-top">
+            <div class="geo-location_body row mt-4" style="display: none;">
+                <div class="col-lg-7">
+                    <div class="geo-location">
                         <div class="geo-location-wrap">
                             <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
                             <span class="close btn-close" id="btnCloseJs" onclick="clearLocation();" style="display:<?php echo empty($post['formatted_address']) ? 'none' : 'block' ?>"></span>

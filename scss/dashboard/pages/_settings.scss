@@ -180,7 +180,11 @@ $selection: "selection";
 $submit-row: "submit-row";
 .#{$submit-row}{
     justify-content: flex-end;
-
+    .field_cover{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
     @media(max-width:theme('breakpoints.sm','value')){
         &{
             .field_cover{display: flex; justify-content: space-between; flex-wrap: wrap;
@@ -751,7 +755,7 @@ $field-count: "field-count";
 
 .submit-row-lang{
     @media (min-width:theme('breakpoints.sm','value')) {
-        & .btn-primary-bordered{margin-#{theme('direction.right','value')}:10px;}
+        // & .btn-primary-bordered{margin-#{theme('direction.right','value')}:10px;}
     }
     @media (max-width:theme('breakpoints.sm','value')) {
         
@@ -763,9 +767,9 @@ $field-count: "field-count";
 .form.form--rtl{
 
     .submit-row-lang{
-        @media (min-width:theme('breakpoints.sm','value')) {
-            & .btn-primary-bordered{margin-#{theme('direction.right','value')}:0;margin-#{theme('direction.left','value')}:10px;}
-        }
+        // @media (min-width:theme('breakpoints.sm','value')) {
+        //     & .btn-primary-bordered{margin-#{theme('direction.right','value')}:0;margin-#{theme('direction.left','value')}:10px;}
+        // }
     }
 
 }

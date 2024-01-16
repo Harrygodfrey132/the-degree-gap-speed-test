@@ -337,14 +337,23 @@ $facebox-panel: "facebox-panel";
 
 .form--rtl{direction: rtl;
     .#{form-action-sticky} {
-        input[type="submit"]{
-            margin-#{theme('direction.left','value')}: 0 !important;
-            margin-#{theme('direction.right','value')}: auto!important;order: 2;
-        }
+        // input[type="submit"]{
+        //     margin-#{theme('direction.left','value')}: 0 !important;
+        //     margin-#{theme('direction.right','value')}: auto!important;order: 2;
+        // }
         .btn-primary.btn-primary-bordered{order: 1;}
     }
 }
 
+.form--ltr{direction: ltr;
+    .#{form-action-sticky} { 
+        input[type="submit"]{
+            margin-#{theme('direction.left','value')}: auto !important;
+            margin-#{theme('direction.right','value')}: 0 !important;order: 2;
+        }
+        .btn-primary.btn-primary-bordered{order: 2;}
+    }
+}
 
 .popup__head{padding: theme('padding.10'); padding-bottom: 0;  border-bottom: 1px solid theme('color.gray.300');}
 .popup__body{padding: theme('padding.10');}
