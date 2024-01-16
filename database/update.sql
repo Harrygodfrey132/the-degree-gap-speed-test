@@ -752,3 +752,5 @@ DELETE From `tbl_language_labels` WHERE `label_key` = 'LBL_ENABLE_OFFLINE_LESSON
 DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_OFFLINE_CLASS';
 UPDATE `tbl_configurations` SET `conf_name` = 'CONF_ENABLE_OFFLINE_SESSIONS',  `conf_val` = '1' WHERE `conf_name` = 'CONF_ENABLE_OFFLINE_LESSON';
 INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Auto complete offline class session', 'autoCompleteClassSession/1', '1', '1'), (NULL, 'Auto complete offline lesson session', 'autoCompleteLessonSession/1', '1', '1'); 
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.5.20240116' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

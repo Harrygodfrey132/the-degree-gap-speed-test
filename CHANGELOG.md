@@ -1,3 +1,116 @@
+## TV-4.8.5.20240116
+
+Tasks:
+
+    Task-115471 - UAT Pointers - Offline Classes Module
+        - Auto complete offline sessions with the end sessions settings.
+        - Common setting for enable/disable instead of separate settings of class and lesson
+
+Fixes:
+
+    #079336 - Pagination issue on teacher listing page.
+    #079327 - Spanish content not rendering properly on checkout. 
+    #078697 - Addresses option is not available for the learner in account settings 
+    #078838 - A fatal error is coming on the class listing after saving the deleted address in the class setup 
+    #078894 - The address type values are incorrect in the address setup 
+    #078895 - Space is not coming after the comma in the address fetched from Google map 
+    #078892 - The service type filter name is incorrect in the classes, lesson and packages search section 
+    #078835 - The next button on addresses is not working correctly on run time when the bank payout is inactive 
+    #078644 - For cases involving redeeming of reward points, a successful purchase by using reward points, and a refund of the reward points, the type is mentioned the same as "Points Used" 
+    #078814 - The success message is not correct when adding the new state and address 
+    #078813 - The popup title is incorrect when viewing the address in the user management 
+    #077832 - There is no Autofill language translation button or checkbox for converting English Language text to Arabic language button while editing or entering text in the Page Language Data section
+    #078959 - Unnecessary spacing for FAQs in IOS devices. 
+    #077832 - There is no Autofill language translation button or checkbox for converting English Language text to Arabic language button while editing or entering text in the Page Language Data section 
+    #078830 - Active/inactive value is not changing on the toggle change of the offline session 
+    #078714 - The keyword filter is not working based on the state name 
+    #078642 - The user is unable to Redeem the Reward Points if the Reward Point Minimum Use is set to more than the points earned by the user 
+    #078549 - The error message is not relevant when importing the .xls file 
+    #078545 - The success message is coming and no data is getting imported when the English lang code is wrong in the import file 
+    #078481 - The total classes this month count and completed classes total and this month's count does not match the records 
+    #078299 - Multiple issues while searching for a user through the search filter on the Admin Panel.
+    #078285 - There is no page lang data available for the order detail page 
+    #078292 - There is a different date search functionality present on the GDPR Requests page compared to other pages on the Admin Panel where Search functionality is available 
+    #078206 - The Page heading of the Users page is not manageable from the Admin Panel when the page identifier is edited from the Page Language Data
+    #078203 - For read-only permissions granted to a sub-admin, the action buttons are not hidden on the admin panel. 
+    #078198 - The next and last page icon orientations are displayed incorrectly for pages where pagination is present. 
+    #078178 - The style and font size of the Course Description is not the same as other data in the Courses detail on the Courses and Approval Requests page under Manage Courses. 
+    #079070 - While adding or deleting a new entry on the Teacher's Accents page, the same entry is getting updated on the Teaching Level, Learner Ages, Lesson Includes, and Test Preparation pages 
+    #077876 - Content is not coming in the format it added in the testimonial listing 
+    #078965 - The checkbox is displaying an incorrect view for the check symbol in RTL throughout the platform.
+    #079048 - Unable to check records without address if once the address is added to offline session filter 
+    #079047 - The popup heading is incorrect when viewing the address on the class detail page 
+    #078956 - The Address detail which is clickable on the Tutor's detail page can have some improvements 
+    #078942 - Multiple issues while adding an address of a teacher 
+    #078974 - Image dimensions missing on CMS pages and other places
+    #078199 - The page continuation icons present along with the pagination are displayed as clickable but are not in actuality 
+    #079041 - The user should not be able to delete the used address
+    #079042 - Offline session help text on classes listing is coming same as coming on the teacher listing 
+    #079037 - Show address icon under actions on lesson and class listing in learner and teacher panel 
+    #079034 - The offline sessions settings tab title is incorrect 
+    #079033 - Show the address detail on the order detail in the admin panel 
+    #079014 - Learners and teachers can access lesson and class meeting pages from notifications and emails 
+    #079003 - The “Mark lesson complete” option is coming after the start time of the session 
+    #079002 - The “end lesson duration” setting is accepting negative values 
+    #078999 - Warnings are coming on the class and package detail page if the attached address is deleted
+    #079012 - If the offline module is disabled on runtime by the teacher or admin then the class and package get saved as online and no error message is coming 
+    #079000 - The offline session is coming as online session after the subscription renewal 
+    #078981 - The address field name is different in the listing and setup form 
+    #079006 - In manage users > addresses, the zip code is not coming 
+    #077803 - The second level of Blog Category is disappearing from the listing but exists in the platform
+    #078195 - There is an inconsistency while saving the text contents of language labels which are displayed under Caption on the Language Label page
+    #078458 - A few extra columns are coming in group classes exported file
+    #078548 - The latest imported app labels are coming at the end
+    #078553 - The status column value is coming as Yes/No instead of Active/Inactive in the user's exported file
+    #078710 - The identifier column is not coming in the state listing
+    #078833 - The colour of the addresses tab text should be grey in the account settings
+    #078893 - The error message is not relevant if a user does not add the country in account settings
+    #078948 - The "Select" label while selecting the Class type is not manageable from the Admin Panel as it is for the Address beside it.
+    #078550 - Menus are coming in the bottom bar on the admin login page on mobile
+    #078543 - No need to show the fake path when importing labels and app labels
+    #078939 - The position of the Biography label on the front end is not as per RTL when the Arabic language.  
+    #078827 - In country listing country order is based on name and in states country order is based on identifier
+    #078976 - Multiple RTL alignment issues while adding a Group Class and Package Classes  
+    #078998 - An extra comma is coming after the session duration in the order details
+    #079004 - My wallet date filters are not working correctly as other date records are also coming
+    #078995 - The lesson completed notification link is incorrect  
+    #078990 - In the package page if filters are applied and after that saving the lang tab data then all the records are coming instead of filtered records
+    #078607 - The action column should not come if the sub-admin doesn't have respective module permission
+    #079031 - State names and codes should not be duplicated on a country basis
+    #079032 - Admin should not be able to deactivate country and state if it is used anywhere
+    #079023 - The latest purchased packages are coming at the end in the learner panel
+    #079015 - Show reward discount on the reported issue detail in the admin panel 
+    #078174 - No warning message is displayed to the Sub-Admin while performing editing permission with read-only permission.
+    #077812 - Show values in different columns in content block, payment method and currency management pages
+    #077942 - After searching and editing any data entry, the searched content does not display results as on other pages on the platform
+    #078080 - For read-only permission granted to a sub-admin, the status icons are not viewed as blurred and non-clickable throughout the platform.
+    #078403 - Inactive FAQs are still visible on the apply to teach page
+    #078479 - Sub-admin can regenerate the stats on the settlement page with none permission
+    #077990 - Special character are not rendering properly on home search
+    #079017 - If the course module is inactive then course data should not come in Google Analytics section
+    #078127 - Functionality and UI issues in the admin orders module
+    #078176 - Multiple UI related issues while adding/editing the Link Category for a Blog Post on the Admin Panel. 
+    #078448 - The Group Chats for the package classes are displayed to the learner even if the payment is not completed
+    #079048 - Unable to check records without address if once the address is added to offline session filter
+    #079038 - The offline tag is not aligned properly with the class language in the listing
+    #079037 - Show address icon under actions on lesson and class listing in learner and teacher panel
+    #079013 - Improve the design of order detail on the learner panel
+    #078989 - "You have already availed the Free Trial" text in exceeding the button area in portrait view in Ipad mini.
+    #078976 - Multiple RTL alignment issues while adding a Group Class and Package Classes.
+    #078970 - The border-radius of the “sync Google calendar” button should be as other buttons
+    #078965 - The checkbox is displaying an incorrect view for the check symbol in RTL throughout the platform.
+    #078961 - Company details and Copyright information is not aligned properly in portrait mode
+    #078958 - The menu icon is hidden in the landscape view. (Samsung Galaxy A31 (Black) and iPhone 11)
+    #078953 - For resolution 1280*800, the calendar Icon and the date are overlapping with no spacing amongst them
+    #078951 - (a)
+    #078944 - Multiple issues related to RTL with respect to calendars on the front end.
+    #078940 - The warning symbol suggesting the teacher has not set the availability calendar is missing the exclamation mark as it is there for LTR
+    #078939 - The position of the Biography label on the front end is not as per RTL when the Arabic language.
+    #078938 - The suggestion text corners are visible while selecting from a select box.
+    #078935 - The column for date and Txn Id are not aligned as per in the windows
+    #078934 - Suggestion texts are slightly darker on the Mac system compared to the window system
+    #078712 - There should be more gap between the lecture title and its duration when previewing the lecture
+
 ## TV-4.8.4.20231229
 
 Tasks:
