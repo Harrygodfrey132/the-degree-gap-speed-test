@@ -110,6 +110,7 @@ Fixes:
     #078935 - The column for date and Txn Id are not aligned as per in the windows
     #078934 - Suggestion texts are slightly darker on the Mac system compared to the window system
     #078712 - There should be more gap between the lecture title and its duration when previewing the lecture
+    #078987 	Classes listing fluctuates when hovering over the class detail 
 
 ## TV-4.8.4.20231229
 
