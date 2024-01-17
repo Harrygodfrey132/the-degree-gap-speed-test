@@ -42,6 +42,10 @@ $(document).ready(function () {
             $(this).addClass("is-active");
             $('.toggle-target-js').slideUp();
             $(this).siblings('.toggle-target-js').slideDown();
+            var obj = $(this).siblings('.toggle-target-js');
+            $('html, body').animate({
+                scrollTop: $(obj).offset().top
+            }, 800);
         });
     }
     /* FOR STICKY HEADER */
