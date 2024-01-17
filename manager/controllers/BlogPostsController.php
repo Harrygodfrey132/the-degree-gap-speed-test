@@ -56,6 +56,7 @@ class BlogPostsController extends AdminBaseController
         $srch->addGroupby('post_id');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
+        $srch->addOrder('bp.post_added_on', 'DESC');
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
         }

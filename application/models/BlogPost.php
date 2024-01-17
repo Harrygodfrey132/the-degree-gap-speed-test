@@ -73,7 +73,6 @@ class BlogPost extends MyAppModel
     public static function getSearchObject(int $langId = 0, bool $joinCategory = true, bool $post_published = false, bool $categoryActive = false): SearchBase
     {
         $srch = new SearchBased(static::DB_TBL, 'bp');
-        $srch->addOrder('bp.post_published', 'DESC');
         if ($joinCategory) {
             $srch->joinTable(static::DB_POST_TO_CAT_TBL, 'LEFT OUTER JOIN', 'bptc.ptc_post_id = bp.post_id', 'bptc');
             $srch->joinTable(BlogPostCategory::DB_TBL, 'LEFT OUTER JOIN', 'bptc.ptc_bpcategory_id = bpc.bpcategory_id and bpc.bpcategory_deleted = 0', 'bpc');
@@ -231,6 +230,7 @@ class BlogPost extends MyAppModel
         $srch->addCondition('bpc.bpcategory_active', '=', self::ACTIVE);
         $srch->doNotCalculateRecords();
         $srch->addGroupBy('bp.post_id');
+        $srch->addOrder('bp.post_published', 'DESC');
         $srch->addOrder('bp.post_id', 'DESC');
         $srch->setPageSize(4);
         $posts = FatApp::getDb()->fetchAll($srch->getResultSet());

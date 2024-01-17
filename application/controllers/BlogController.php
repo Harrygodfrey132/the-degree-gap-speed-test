@@ -96,6 +96,7 @@ class BlogController extends MyAppController
             $keywordCond->attachCondition('post_description', 'like', "%$keyword%");
         }
         $srch->addCondition('post_published', '=', AppConstant::YES);
+        $srch->addOrder('bp.post_published', 'DESC');
         $srch->addOrder('post_added_on', 'desc');
         $srch->setPageSize(AppConstant::PAGESIZE);
         $srch->setPageNumber($page);
