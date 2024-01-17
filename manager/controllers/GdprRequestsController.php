@@ -49,10 +49,15 @@ class GdprRequestsController extends AdminBaseController
         if (!empty($post['status'])) {
             $srch->addCondition('gdpreq_status', '=', $post['status']);
         }
-        if (!empty($post['added_on'])) {
-            $srch->addCondition('gdpreq_added_on', '>=', MyDate::formatToSystemTimezone($post['added_on'] . ' 00:00:00'), 'AND', true);
-            $srch->addCondition('gdpreq_added_on', '<=', MyDate::formatToSystemTimezone($post['added_on'] . ' 23:59:59'), 'AND', true);
+        if (!empty($post['added_on_from'])) {
+            $fromdate = MyDate::formatToSystemTimezone($post['added_on_from'] . ' 00:00:00');
+            $srch->addCondition('gdpreq_added_on', '>=', $fromdate);
         }
+        if (!empty($post['added_on_to'])) {
+            $tilldate = MyDate::formatToSystemTimezone($post['added_on_to'] . ' 23:59:59');
+            $srch->addCondition('gdpreq_added_on', '<=', $tilldate);
+        }
+
         $srch->addOrder('gdpreq_added_on', 'DESC');
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
@@ -113,7 +118,8 @@ class GdprRequestsController extends AdminBaseController
         $statuses = GdprRequest::getStatusArr();
         unset($statuses[GdprRequest::STATUS_DELETED_REQUEST]);
         $frm->addSelectBox(Label::getLabel('LBl_Status'), 'status', $statuses, '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addDateField(Label::getLabel('LBl_Added_On'), 'added_on');
+        $frm->addDateField(Label::getLabel('LBl_Added_On_From'), 'added_on_from');
+        $frm->addDateField(Label::getLabel('LBl_Added_On_To'), 'added_on_to');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $frm->addButton('', 'btn_reset', Label::getLabel('LBL_CLEAR'));
         return $frm;
