@@ -23,12 +23,13 @@ class ThreadSearch extends SearchBase
      * 
      * @param int $userId
      */
-    public function __construct(int $userId)
+    public function __construct(int $userId, int $langId = 0)
     {
         $this->userId = $userId;
         parent::__construct(Thread::DB_TBL_USERS, 'thusr');
         $this->joinTable(Thread::DB_TBL, 'INNER JOIN', 'thread.thread_id = thusr.thusr_thread_id', 'thread');
         $this->joinTable(GroupClass::DB_TBL, 'LEFT JOIN', 'grpcls.grpcls_id = thread.thread_group_id', 'grpcls');
+        $this->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'grpcls.grpcls_id = grpclsLang.gclang_grpcls_id AND grpclsLang.gclang_lang_id = ' . $langId, 'grpclsLang');
         $this->joinTable(Thread::DB_TBL_USERS, 'LEFT JOIN', 'thusr2.thusr_thread_id = thusr.thusr_thread_id AND thusr2.thusr_user_id !=' . $this->userId, 'thusr2');
         $this->joinTable(User::DB_TBL, 'LEFT JOIN', 'ouser.user_id = thusr2.thusr_user_id', 'ouser');
         $this->addGroupBy('thread.thread_id');
@@ -126,7 +127,7 @@ class ThreadSearch extends SearchBase
             'thusr.thusr_read' => 'thread_read',
             'thusr.thusr_color' => 'thusr_color',
             'grpcls.grpcls_id' => 'grpcls_id',
-            'grpcls.grpcls_title' => 'grpcls_title',
+            'IFNULL(grpclsLang.grpcls_title, grpcls.grpcls_title)' => 'grpcls_title',
             'grpcls.grpcls_parent' => 'grpcls_parent',
             'CONCAT(ouser.user_first_name, " ", ouser.user_last_name)' => 'ouser_name',
             'ouser.user_id' => 'ouser_id'

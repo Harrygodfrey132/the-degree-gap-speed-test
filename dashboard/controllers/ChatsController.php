@@ -31,7 +31,7 @@ class ChatsController extends DashboardController
         $post = FatApp::getPostedData();
         $frm = $this->getThreadSearchForm();
         $post = $frm->getFormDataFromArray($post);
-        $srch = new ThreadSearch($this->siteUserId);
+        $srch = new ThreadSearch($this->siteUserId, $this->siteLangId);
         $srch->applyPrimaryConditions();
         $srch->applySearchConditions($post);
         $srch->addSearchListingFields();
