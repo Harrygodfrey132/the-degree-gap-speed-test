@@ -70,8 +70,10 @@ class AddressesController extends DashboardController
         }
         $usrAdrsId = FatUtility::int($post['usradd_id']);
         $usrAdd = new UserAddresses($this->siteUserId, $usrAdrsId);
-        if (!$usrAdd->getAddressById($this->siteLangId)) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+        if ($usrAdrsId > 0) {
+            if (!$usrAdd->getAddressById($this->siteLangId)) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+            }
         }
         $post['usradd_country_id'] = $this->siteUser['user_country_id'];
         if (!$usrAdd->saveRecord($post)) {
@@ -111,10 +113,10 @@ class AddressesController extends DashboardController
             MyUtility::dieJsonError(Label::getLabel('MSG_NO_STATES_FOUND_FOR_YOUR_COUNTRY'));
         }
         $frm = new Form('frmAddressInfo');
-        $frm->addHiddenField('', 'usradd_id', 'usradd_id');
-        $frm->addHiddenField('', 'usradd_country_id', 'usradd_country_id');
-        $frm->addHiddenField('', 'usradd_place_name', 'usradd_place_name');
-        $frm->addHiddenField('', 'usradd_place_id', 'usradd_place_id');
+        $frm->addHiddenField('', 'usradd_id', '');
+        $frm->addHiddenField('', 'usradd_country_id', '');
+        $frm->addHiddenField('', 'usradd_place_name', '');
+        $frm->addHiddenField('', 'usradd_place_id', '');
         $frm->addRequiredField(Label::getLabel('LBL_Street'), 'usradd_address', '');
         $fld = $frm->addRequiredField(Label::getLabel('LBL_Phone'), 'usradd_phone');
         $fld->requirements()->setRegularExpressionToValidate(AppConstant::PHONE_NO_REGEX);

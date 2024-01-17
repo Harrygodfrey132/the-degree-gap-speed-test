@@ -250,20 +250,46 @@ $submitBtn = $frm->getField('btn_submit');
         }
 
         function setFormValues(place) {
-            var buildingNo = place.address_components[0].long_name;
-            var street = place.address_components[1].long_name + ', ' + place.address_components[2].long_name;
-            var pin = place.address_components[place.address_components.length - 1].long_name;
-            var city = place.address_components[place.address_components.length - 4].long_name;
-
+            var pin = city = street = state = country = '';
+            for (var component of place.address_components) {
+                var componentType = component.types[0];
+                switch (componentType) {
+                    case "premise":
+                    case "sublocality_level_1":
+                    case "sublocality":
+                    case "political":
+                    case "street_number":
+                    case "route":
+                        street += component.long_name + ', ';
+                        break;
+                    case "postal_code": {
+                        pin = component.long_name;
+                        break;
+                    }
+                    case "locality": {
+                        city = component.long_name;
+                        break;
+                    }
+                    case "administrative_area_level_1": {
+                        state = component.short_name;
+                        break;
+                    }
+                    case "country": {
+                        country = component.long_name;
+                        break;
+                    }
+                }
+            }
+            street = street.replace(/,\s*$/, "");
             document.frmAddressInfo.usradd_place_id.value = place.place_id;
-            document.frmAddressInfo.usradd_place_name.value = place.name;
+            document.frmAddressInfo.usradd_place_name.value = (place.name == undefined) ? '' : place.name;
             document.frmAddressInfo.usradd_latitude.value = place.geometry.location.lat();
             document.frmAddressInfo.usradd_longitude.value = place.geometry.location.lng();
             document.frmAddressInfo.usradd_zipcode.value = pin;
-            document.frmAddressInfo.usradd_address.value = buildingNo + ', ' + street;
+            document.frmAddressInfo.usradd_address.value = street;
             document.frmAddressInfo.usradd_city.value = city;
             $('#google-autocomplete').val(place.formatted_address);
-            setInfoWindow(buildingNo + ', ' + street, place.name);
+            setInfoWindow(place.formatted_address, place.name);
         }
 
         function setMarker(latlng) {
