@@ -194,7 +194,7 @@ class ChatsController extends DashboardController
         $threadId = $post['thread_id'];
         $message = new ThreadMessage($threadId);
         $post['upload'] = empty($post['upload']) ? [] : $post['upload'];
-        if (!$message->setupMessage($this->siteUserId, $post['message'], $post['upload'])) {
+        if (!$message->setupMessage($this->siteUserId, $post['message'], $post['upload'], $this->siteUserType)) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError($message->getError());
         }
