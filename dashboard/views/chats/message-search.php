@@ -109,7 +109,7 @@ if ($page == 1) {
                                             $currentTime = new DateTime('now', new DateTimeZone($userTimeZone));
                                             $difference = $msgTime->diff($currentTime);
                                             $minutes = $difference->format('%i');
-                                            if ($fromMe && $minutes <= $deleteDuration) {
+                                            if ($fromMe && $minutes < $deleteDuration) {
                                                 ?>
                                                 <a href="javascript:void(0)" class="btn btn--small btn--transparent btn--equal color-black chat-attachment__trigger" onclick="deleteAttachment('<?php echo $row['msg_id'] ?>')">
                                                     <svg class="icon icon--close icon--small" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
