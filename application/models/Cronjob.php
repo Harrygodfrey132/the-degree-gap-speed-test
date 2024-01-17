@@ -540,4 +540,37 @@ class Cronjob
         return 'Google Calendar Synchronization Success';
     }
 
+    /**
+     * Watch For Calendar Changes
+     * 
+     * @return string
+    */
+    public function watchForCalendarChanges()
+    {
+        $srch = new SearchBase(User::DB_TBL, 'user');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.us_user_id', 'us');
+        $srch->addMultipleFields([
+            'user_google_event_watch_id',
+            'user_google_event_watch_resource_id',
+            'user_google_event_watch_expiration',
+            'user_google_token',
+            'user_id',
+        ]);
+        $srch->addCondition('user_google_token', '!=', '');
+        $srch->addCondition('user_google_event_watch_id', '!=', '');
+        $srch->addCondition('user_google_event_watch_resource_id', '!=', '');
+        $srch->addHaving('user_google_event_watch_expiration', '<=', date("Y-m-d H:i:s", strtotime('+1 hours')));
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(10);
+        $resultSet = $srch->getResultSet();
+        while ($user = FatApp::getDb()->fetch($resultSet)) {
+            $googleCalendar = new GoogleCalendar($user['user_id']);
+            if (!$googleCalendar->addGoogleWatch($$user['user_google_access_token'])) {
+                return $googleCalendar->getError();
+            }
+
+            // SocialMedia::removeWatch($user['user_google_access_token'], $user['user_google_event_watch_id'], $user['us_google_event_watch_resource_id']);
+        }
+    }
+
 }

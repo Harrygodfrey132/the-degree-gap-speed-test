@@ -2,6 +2,7 @@
 
 use Google\Service\Calendar;
 use Google\Service\Calendar\Event;
+use Google\Service\Calendar\Channel;
 
 /**
  * A Common Google Calendar Utility  
@@ -161,14 +162,17 @@ class GoogleCalendar extends Google
     /**
      * Add Google Calendar Events
      * 
-     * @param int $userId
      * @param string $token
      * @param $startDate
      * @param int $syncDays
      * @return bool
      */
-    public function addGoogleCalendarEvents(int $userId, string $token, $startDate = NULL, int $syncDays = 90)
+    public function addGoogleCalendarEvents(string $token, $startDate = NULL, int $syncDays = 90)
     {
+        if (!$token = $this->getUserToken($token ?? '')) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
         try {
             if (!$client = $this->getClient()) {
                 return false;
@@ -193,7 +197,7 @@ class GoogleCalendar extends Google
                     if ($event->status == "confirmed") {
                         $start = $event->getStart();
                         $end = $event->getEnd();
-                        $googleCalendar = new GoogleCalendarEvent($userId);
+                        $googleCalendar = new GoogleCalendarEvent($this->userId);
                         if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
                             $this->error = $googleCalendar->getError();
                             return false;
@@ -207,10 +211,52 @@ class GoogleCalendar extends Google
             if (!empty($nextSyncToken)) {
                 $settingData['us_google_event_sync_token'] = $nextSyncToken;
             }
-            $usrStngObj = new UserSetting($userId);
+            $usrStngObj = new UserSetting($this->userId);
             if (!$usrStngObj->saveData($settingData)) {
                 $this->error = $usrStngObj->getError();
                 return false;
+            }
+            return true;
+        } catch (Exception $e) {
+            $this->error = $e->getMessage();
+            return false;
+        }
+    }
+
+    /**
+     * Watch Changes In Google Calendar Events
+     * 
+     * @param string $token
+     * @return bool
+     */
+    public function addGoogleWatch($token) :bool
+    {
+        if (!$token = $this->getUserToken($token ?? '')) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+        try {
+            if (!$client = $this->getClient()) {
+                return false;
+            }
+            $client->refreshToken($token);
+            $service = new Calendar($client);
+            $channel =  new Channel($service);
+            $channel->setId(uniqid('user_' . $this->userId . '_'));
+            $channel->setType('webhook');
+            $channel->setToken(json_encode(['user_id' => $this->userId]));
+            $channel->setAddress(MyUtility::generateFullUrl('Teachers', 'googleEventWatch', [$this->userId], '', false));
+            $watch = $service->events->watch('primary', $channel);
+            if (!empty($watch)) {
+                $usrStngObj = new UserSetting($this->userId);
+                if (!$usrStngObj->saveData([
+                    'us_google_event_watch_id' => $watch->id,
+                    'us_google_event_watch_resource_id' => $watch->resourceId,
+                    'us_google_event_watch_expiration' => date('Y-m-d H:i:s', ($watch->expiration / 1000))
+                ])) {
+                    $this->error = $usrStngObj->getError();
+                    return false;
+                }
             }
             return true;
         } catch (Exception $e) {
