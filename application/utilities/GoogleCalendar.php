@@ -158,4 +158,65 @@ class GoogleCalendar extends Google
         return true;
     }
 
+    /**
+     * Add Google Calendar Events
+     * 
+     * @param int $userId
+     * @param string $token
+     * @param $startDate
+     * @param int $syncDays
+     * @return bool
+     */
+    public function addGoogleCalendarEvents(int $userId, string $token, $startDate = NULL, int $syncDays = 90)
+    {
+        try {
+            if (!$client = $this->getClient()) {
+                return false;
+            }
+            $client->refreshToken($token);
+            $service = new Calendar($client);
+            $startDate = (empty($startDate)) ? date('c', strtotime('today midnight')) : date('c', strtotime($startDate));
+            $endDate = strtotime($startDate . ' +' . $syncDays . ' days');
+            $endDate = strtotime($startDate . ' +' . $syncDays . ' days');
+            $endDate = date('c', $endDate);
+            $optParams = [
+                'singleEvents' => true, 'showDeleted' => false,
+                'timeZone' => MyUtility::getSystemTimezone(), 'timeMin' => $startDate, 'timeMax' => $endDate
+            ];
+            $nextPageToken = null;
+            do {
+                if (!empty($nextPageToken)) {
+                    $optParams['pageToken'] = $nextPageToken;
+                }
+                $events = $service->events->listEvents('primary', $optParams);
+                foreach ($events->getItems() as $event) {
+                    if ($event->status == "confirmed") {
+                        $start = $event->getStart();
+                        $end = $event->getEnd();
+                        $googleCalendar = new GoogleCalendarEvent($userId);
+                        if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
+                            $this->error = $googleCalendar->getError();
+                            return false;
+                        }
+                    }
+                }
+                $nextPageToken = $events->getNextPageToken();
+            } while (!empty($nextPageToken));
+            $settingData = ['us_google_event_sync_date' => $endDate];
+            $nextSyncToken = $events->getNextSyncToken();
+            if (!empty($nextSyncToken)) {
+                $settingData['us_google_event_sync_token'] = $nextSyncToken;
+            }
+            $usrStngObj = new UserSetting($userId);
+            if (!$usrStngObj->saveData($settingData)) {
+                $this->error = $usrStngObj->getError();
+                return false;
+            }
+            return true;
+        } catch (Exception $e) {
+            $this->error = $e->getMessage();
+            return false;
+        }
+    }
+
 }

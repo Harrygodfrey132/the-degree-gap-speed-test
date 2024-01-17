@@ -84,3 +84,11 @@ UPDATE `tbl_extra_pages_lang` SET `epage_content` = '<section class=\"section se
 UPDATE `tbl_extra_pages_lang` SET `epage_content` = '<section class=\"section section--cta\" style=\"background-image:url(image/editor-image/1650429510-background.png);\">\n<div class=\"container container--narrow\"> \n \n	<div class=\"cta-content\"> \n \n		<h2 class=\"margin-bottom-5\">هل تريد أن تصبح مدرسا على المنصة؟</h2> \n \n		<p class=\"margin-bottom-5\">تواصل مع الآلاف من المتعلمين حول العالم وقم بالتدريس من غرفة المعيشة الخاصة بك</p><a class=\"btn btn--secondary btn--large applytoteach\">قدم الآن</a> </div> </div> </section>' WHERE epagelang_epage_id = (SELECT epage_id FROM `tbl_extra_pages` WHERE `epage_block_type` = 9) and epagelang_lang_id = 2;
 
 DELETE FROM `tbl_attached_files` WHERE file_type = 55 AND file_record_id > (SELECT grpcls_id FROM `tbl_group_classes` ORDER BY `grpcls_id` DESC limit 1); 
+
+-- ---------------------------------
+-- task-116974-google-calendar-two-way-synchronization
+-- ---------------------------------
+
+ALTER TABLE `tbl_user_settings` ADD `user_google_event_sync_token` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_token`, ADD `user_google_event_sync_date` DATETIME NULL DEFAULT NULL AFTER `user_google_event_sync_token`, ADD `user_google_event_watch_id` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_event_sync_date`, ADD `user_google_event_watch_resource_id` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_event_watch_id`, ADD `user_google_event_watch_expiration` DATETIME NULL DEFAULT NULL AFTER `user_google_event_watch_resource_id`;
+
+ALTER TABLE `tbl_google_calendar_events` ADD `gocaev_starttime` DATETIME NULL DEFAULT NULL AFTER `gocaev_event_id`, ADD `gocaev_endtime` DATETIME NULL DEFAULT NULL AFTER `gocaev_starttime`;

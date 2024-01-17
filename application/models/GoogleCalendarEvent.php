@@ -12,6 +12,9 @@ class GoogleCalendarEvent extends MyAppModel
     const DB_TBL = 'tbl_google_calendar_events';
     const DB_TBL_PREFIX = 'gocaev_';
 
+    /* Entity Type */
+    const GOOGLE_EVENTS = 4;
+
     private $userId;
     private $recordId;
     private $recordType;
@@ -23,12 +26,29 @@ class GoogleCalendarEvent extends MyAppModel
      * @param int $recordId
      * @param int $recordType
      */
-    public function __construct(int $userId, int $recordId, int $recordType, $id = 0)
+    public function __construct(int $userId = 0, int $recordId = 0, int $recordType = 0, $id = 0)
     {
         parent::__construct(static::DB_TBL, 'gocaev_id', $id);
         $this->userId = $userId;
         $this->recordId = $recordId;
         $this->recordType = $recordType;
+    }
+
+    /**
+     * Add Google Events List
+     * 
+     * @param string $token
+     * @param string $startDate
+     * @param int $syncDays
+     * @return bool
+     */
+    public function addEventsList(string $token, string $startDate, int $syncDays = 90)
+    {
+        $googleCalendar = new GoogleCalendar($this->userId);
+        if (!$googleCalendar->addGoogleCalendarEvents($this->userId, $token, $startDate, $syncDays)) {
+            $this->error = $googleCalendar->getError();
+            return false;
+        }
     }
 
     /**
@@ -96,6 +116,31 @@ class GoogleCalendarEvent extends MyAppModel
             'gocaev_user_id' => $this->userId,
             'gocaev_record_id' => $this->recordId,
             'gocaev_record_type' => $this->recordType
+        ]);
+        if (!$this->addNew()) {
+            $this->error = $this->getError();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Add Google Calendar Events
+     * 
+     * @param string $eventId
+     * @param string $startTime
+     * @param string $endTime
+     * @return bool
+     */
+    public function addGoogleCalEvent(string $eventId, string $startTime, string $endTime): bool
+    {
+        $this->assignValues([
+            'gocaev_event_id' => $eventId,
+            'gocaev_user_id' => $this->userId,
+            'gocaev_record_id' => 0,
+            'gocaev_record_type' => $this->recordType,
+            'gocaev_starttime' => $startTime,
+            'gocaev_endtime' => $endTime
         ]);
         if (!$this->addNew()) {
             $this->error = $this->getError();

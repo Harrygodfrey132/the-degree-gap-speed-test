@@ -506,4 +506,38 @@ class Cronjob
         return 'Email log deleted Successfully!';
     }
 
+    /**
+     * Synchronize Google Calendar Events
+     * 
+     * @return string
+    */
+    public function syncGoogleCalEvents()
+    {
+        $days = 7;
+        $srch = new SearchBase(User::DB_TBL, 'user');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.us_user_id', 'us');
+        $srch->addMultipleFields([
+            'user_google_event_watch_id',
+            'user_google_event_watch_expiration',
+            'user_google_event_sync_token',
+            'user_google_token',
+            'user_id',
+            'user_google_event_sync_date',
+            'datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '") as dayCount'
+        ]);
+        $srch->addCondition('user_google_token', '!=', '');
+        $srch->addCondition('datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '")', '<', $days);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(10);
+        $resultSet = $srch->getResultSet();
+        while ($user = FatApp::getDb()->fetch($resultSet)) {
+            $syncDays = $days - $user['dayCount'];
+            $googleCalendar = new GoogleCalendarEvent($user['user_id'], 0, GoogleCalendarEvent::GOOGLE_EVENTS);
+            if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'], $syncDays)) {
+                return $googleCalendar->getError();
+            }
+        }
+        return 'Google Calendar Synchronization Success';
+    }
+
 }
