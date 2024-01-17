@@ -52,7 +52,7 @@ class SaleStat extends FatModel
             return false;
         }
         $record = new TableRecord(Configurations::DB_TBL);
-        $record->setFldValue('conf_val', date('Y-m-d'));
+        $record->setFldValue('conf_val', date('Y-m-d H:i:s'));
         if (!$record->update(['smt' => 'conf_name = ?', 'vals' => ['CONF_SALES_REPORT_GENERATED_DATE']])) {
             $db->rollbackTransaction();
             $this->error = $record->getError();

@@ -28,8 +28,10 @@ class HomeController extends AdminBaseController
         if (strpos($_SERVER['HTTP_USER_AGENT'], 'Trident/7.0; rv:11.0') !== false) {
             $this->_template->addCss('css/ie.css');
         }
-        $datetime = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
-        $regendatedtime = str_replace('{datetime}', $datetime . ' (UTC)', Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'));
+        $date = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
+        $timezone = Admin::getAttributesById($this->siteAdminId, ['admin_timezone'])['admin_timezone'];
+        $datetime = MyDate::convert($date, $timezone);
+        $regendatedtime = str_replace('{datetime}', $datetime . ' ('.$timezone. ')', Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'));
         $this->sets([
             'objPrivilege' => $this->objPrivilege,
             'stats' => AdminStatistic::getDashboardStats(),

@@ -25,7 +25,9 @@ class SettlementsController extends AdminBaseController
      */
     public function index()
     {
-        $datetime = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
+        $date = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
+        $timezone = Admin::getAttributesById($this->siteAdminId, ['admin_timezone'])['admin_timezone'];
+        $datetime = MyDate::convert($date, $timezone);
         $regendatedtime = str_replace('{datetime}', $datetime, Label::getLabel('LBL_REPORT_GENERATED_ON_{datetime}'));
         $this->set('regendatedtime', $regendatedtime);
         $this->set('frm', $this->getSearchForm());

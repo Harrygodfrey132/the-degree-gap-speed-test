@@ -40,13 +40,22 @@ class ThreadMessage extends MyAppModel
      * @param array $upload
      * @return bool
      */
-    public function setupMessage(int $sender, string $msg, array $upload): bool
+    public function setupMessage(int $sender, string $msg, array $upload, $userType = 0): bool
     {
         $userIds = Thread::getUserIds($this->threadId);
         if (!in_array($sender, $userIds)) {
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
+        if($userType == User::TEACHER) {
+            $groupId = Thread::getAttributesById($this->threadId, ['thread_group_id'])['thread_group_id'];
+            $bookedSeats = GroupClass::getAttributesById($groupId, ['grpcls_booked_seats'])['grpcls_booked_seats'];
+            if($bookedSeats == 0) {
+                $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+                return false;
+            }
+        }
+
         if (!$this->saveThreadMessage($sender, $msg)) {
             return false;
         }
