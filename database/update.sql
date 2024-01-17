@@ -754,3 +754,5 @@ UPDATE `tbl_configurations` SET `conf_name` = 'CONF_ENABLE_OFFLINE_SESSIONS',  `
 INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Auto complete offline class session', 'autoCompleteClassSession/1', '1', '1'), (NULL, 'Auto complete offline lesson session', 'autoCompleteLessonSession/1', '1', '1'); 
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.5.20240116' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+UPDATE `tbl_language_labels` SET `label_caption` = 'One Time Online Trial Lesson' WHERE `label_key` = 'LBL_TRIAL_LESSON_ONE_TIME';
