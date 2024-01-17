@@ -56,6 +56,7 @@ class BlogPostsController extends AdminBaseController
         $srch->addGroupby('post_id');
         $srch->setPageNumber($page);
         $srch->setPageSize($pagesize);
+        $srch->addOrder('bp.post_added_on', 'DESC');
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
         $this->set("canEdit", $this->objPrivilege->canEditBlogPosts(true));
         $this->set("arr_listing", $records);

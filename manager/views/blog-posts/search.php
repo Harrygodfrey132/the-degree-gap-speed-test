@@ -5,6 +5,7 @@ $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'post_title' => Label::getLabel('LBL_Post_Title'),
     'categories' => Label::getLabel('LBL_Category'),
+    'post_added_on' => Label::getLabel('LBL_Added_Date'),
     'post_published_on' => Label::getLabel('LBL_Published_Date'),
     'post_published' => Label::getLabel('LBL_Post_Status'),
 ];
