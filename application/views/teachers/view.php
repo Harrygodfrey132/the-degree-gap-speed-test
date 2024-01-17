@@ -133,7 +133,7 @@ $isCourseEnabled = Course::isEnabled();
             </div>
             <div class="profile-primary">
                 <div class="panel-cover">
-                    <div class="panel-cover__head panel__head-trigger panel__head-trigger-js">
+                    <div class="panel-cover__head panel__head-trigger panel__head-trigger-js is-active">
                         <h3><?php echo Label::getLabel('LBL_About'); ?> <?php echo $teacher['user_first_name'] . ' ' . $teacher['user_last_name']; ?></h3>
                     </div>
                     <div class="panel-cover__body panel__body-target panel__body-target-js" style="display:block;">
