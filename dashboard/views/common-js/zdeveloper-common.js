@@ -27,7 +27,11 @@ function thousandsSeparators(num) {
     num_parts[0] = num_parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, langLbl.currencyGroupingSymbol);
     return num_parts.join(langLbl.currencyDecimalSymbol);
 }
-
+function decodeHtmlCharCodes(str) {
+    return str.replace(/(&#(\d+);)/g, function (match, capture, charCode) {
+        return String.fromCharCode(charCode);
+    });
+}
 function formatMoney(price) {
     let format = (0 > price) ? langLbl.currencyNegativeFormat : langLbl.currencyPositiveFormat;
     price = Math.abs(price);
