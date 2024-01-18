@@ -565,10 +565,10 @@ class Cronjob
         $resultSet = $srch->getResultSet();
         while ($user = FatApp::getDb()->fetch($resultSet)) {
             $googleCalendar = new GoogleCalendar($user['user_id']);
-            if (!$googleCalendar->addGoogleWatch($user['user_google_access_token'])) {
+            if (!$googleCalendar->addGoogleWatch($user['user_google_token'])) {
                 return $googleCalendar->getError();
             }
-            if (!$googleCalendar->removeWatch($user['user_google_access_token'], $user['user_google_event_watch_id'], $user['us_google_event_watch_resource_id'])) {
+            if (!$googleCalendar->removeWatch($user['user_google_token'], $user['user_google_event_watch_id'], $user['user_google_event_watch_resource_id'])) {
                 return $googleCalendar->getError();
             }
         }
