@@ -5,8 +5,9 @@ Features:NA
 Enhancements: NA
 
 Fixes:
-    #079217 - Refer and Earn reward points are not generated for both the referee and the referrer. 
-    #079173 - The second user is earning reward points for signing up for the platform but there is no provision for the same.
+    bug-079217 - Refer and Earn reward points are not generated for both the referee and the referrer. 
+    bug-079173 - The second user is earning reward points for signing up for the platform but there is no provision for the same.
+    bug-079288 - Admin Commission on the order detail pages is displayed in percentage.
 
 
 -----------------------------------------------------

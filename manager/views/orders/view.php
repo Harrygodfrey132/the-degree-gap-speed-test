@@ -131,7 +131,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                             switch ($order['order_type']) {
                                 case Order::TYPE_LESSON:
                                 case Order::TYPE_SUBSCR:
-                                    $commission = ($childeOrderDetails['ordles_commission'] / 100) * $childeOrderDetails['ordles_amount'];
+                                    $commission = ($childeOrderDetails['ordles_commission'] / 100) * ($childeOrderDetails['ordles_amount'] - ($childeOrderDetails['ordles_discount'] + $childeOrderDetails['ordles_reward_discount']));
                             ?>
                                     <?php if ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
                                         <p>
@@ -190,7 +190,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <?php
                                     break;
                                 case Order::TYPE_GCLASS:
-                                    $commission = ($childeOrderDetails['ordcls_commission'] / 100) * $childeOrderDetails['ordcls_amount'];
+                                    $commission = ($childeOrderDetails['ordcls_commission'] / 100) * ($childeOrderDetails['ordcls_amount'] - ($childeOrderDetails['ordcls_discount'] + $childeOrderDetails['ordcls_reward_discount']));
                                     ?>
                                         </p>
                                         <p>
@@ -235,7 +235,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                             <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
                                         <?php break;
                                     case Order::TYPE_PACKGE:  
-                                        $commission = ($childeOrderDetails['ordcls_commission'] / 100) * $childeOrderDetails['ordpkg_amount'];
+                                        $commission = ($childeOrderDetails['ordcls_commission'] / 100) * ($childeOrderDetails['ordpkg_amount'] - ($childeOrderDetails['ordpkg_discount'] + $childeOrderDetails['ordpkg_reward_discount']));
                                     ?>
                                         </p>
                                         <p>
@@ -269,7 +269,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                             <strong><?php echo Label::getLabel('LBL_PACKAGE_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordpkg_amount']); ?>
                                         </p>
                                         <p>
-                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo  MyUtility::formatMoney($commission) . '/' . Label::getLabel('LBL_PER_CLASS'); ?>
+                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo  MyUtility::formatMoney($commission); ?>
                                         </p>
                                         <?php if(User::isAffiliateEnabled()) { ?>
                                         <p>
@@ -318,7 +318,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                             <?php
                                             break;
                                         case Order::TYPE_COURSE:
-                                            $commission = ($childeOrderDetails['ordcrs_commission'] / 100) * $childeOrderDetails['ordcrs_amount'];
+                                            $commission = ($childeOrderDetails['ordcrs_commission'] / 100) * ($childeOrderDetails['ordcrs_amount'] - $childeOrderDetails['ordcrs_discount']);
                                             ?>
                                                 <strong><?php echo Label::getLabel('LBL_COURSE_TITLE'); ?> : </strong><?php echo $childeOrderDetails['course_title']; ?>
                                             </p>

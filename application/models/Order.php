@@ -1198,7 +1198,7 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
                     'ordles_status', 'ordles_duration', 'ordles_commission', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordles_offline as is_offline', 
-                    'ordles_address as teacher_address','ordles_affiliate_commission'
+                    'ordles_address as teacher_address','ordles_affiliate_commission','ordles_reward_discount','ordles_discount'
                 ]);
                 break;
             case Order::TYPE_SUBSCR:
@@ -1211,7 +1211,7 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
                     'ordles_status', 'ordles_duration', 'ordles_commission', 'teacher.user_timezone', 'ordsub_startdate', 'ordsub_enddate', 'ordsub_status', 'ordsub_created',
-                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordsub_offline as is_offline', 'ordles_address as teacher_address','ordles_affiliate_commission'
+                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordsub_offline as is_offline', 'ordles_address as teacher_address','ordles_affiliate_commission','ordles_reward_discount','ordles_discount'
                 ]);
                 break;
             case Order::TYPE_GCLASS:
@@ -1228,7 +1228,7 @@ class Order extends MyAppModel
                     'ordcls_id', 'ordcls_status', 'ordcls_order_id', 'grpcls_teacher_id', 'ordcls_amount', 'grpcls_tlang_id', 'grpcls_total_seats',
                     'grpcls_start_datetime', 'grpcls_end_datetime', 'ordcls_commission', 'grpcls_duration', 'ordcls_amount',
                     'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon', 'grpcls_offline as is_offline',
-                    'ordcls_address as teacher_address','ordcls_affiliate_commission'
+                    'ordcls_address as teacher_address','ordcls_affiliate_commission','ordcls_discount','ordcls_reward_discount'
                 ]);
                 break;
             case Order::TYPE_PACKGE:
@@ -1251,7 +1251,7 @@ class Order extends MyAppModel
                     'package.grpcls_end_datetime as package_end',
                     'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name',
                     'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon',
-                    'ordpkg_offline as is_offline', 'ordcls_address as teacher_address','ordcls_affiliate_commission'
+                    'ordpkg_offline as is_offline', 'ordcls_address as teacher_address','ordcls_affiliate_commission','ordpkg_discount','ordpkg_reward_discount'
                 ]);
                 break;
             case Order::TYPE_COURSE:
@@ -1272,7 +1272,7 @@ class Order extends MyAppModel
                     'ordcrs.ordcrs_amount',
                     'teacher.user_email',
                     'ordcrs.ordcrs_status',
-                    'ordcrs.ordcrs_commission', 'order_addedon','ordcrs_affiliate_commission'
+                    'ordcrs.ordcrs_commission', 'order_addedon','ordcrs_affiliate_commission','ordcrs_discount'
                 ]);
                 break;
             case Order::TYPE_WALLET:
