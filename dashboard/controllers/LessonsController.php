@@ -31,6 +31,7 @@ class LessonsController extends DashboardController
             $data['ordles_lesson_starttime'] = '';
         }
         $frm->fill($data);
+		$zoomVerificationCheck = Meeting::zoomVerificationCheck($this->siteUserId, 0, true);
         $this->sets([
             'frm' => $frm,
             'setMonthAndWeekNames' => true,
