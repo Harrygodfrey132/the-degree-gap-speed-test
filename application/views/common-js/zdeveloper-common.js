@@ -371,7 +371,11 @@ $(document).ready(function () {
     resetIframes = function () {
         $('.iframe-content').each(function () {
             var iframe = $(this).children('iframe');
-            resetIframe(iframe);
+			
+			var height = iframe.contents().height();
+            iframe.css({height: height + 'px'});
+            $(this).css('height', height + 'px');			
+			
         });
     };
 

@@ -14,7 +14,7 @@ class TeachersController extends MyAppController
      * 
      * @param string $action
      */
-    function __construct(string $action)
+    public function __construct(string $action)
     {
         parent::__construct($action);
     }
@@ -77,10 +77,15 @@ class TeachersController extends MyAppController
         $srch = new TeacherSearch($langId, $userId, $userType);
         $srch->addSearchListingFields();
         $srch->applyPrimaryConditions();
+		$srch->joinSettingTabel();
+        $post['verify_zoom'] = 1;		
+		
         $srch->applySearchConditions($post);
         $srch->applyOrderBy($post['sorting']);
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
+		$srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'us.user_id = teacher.user_id', 'us');
+        $srch->addMultipleFields(['us.user_trial_enabled', 'IFNULL(us.user_slots, "") as user_slots'])		
         $teachers = $srch->fetchAndFormat();
         $recordCount = $srch->recordCount();
         $this->set('post', $post);
@@ -103,6 +108,10 @@ class TeachersController extends MyAppController
         $srch->addMultipleFields(['us.user_trial_enabled', 'IFNULL(us.user_slots, "") as user_slots']);
         $srch->addCondition('teacher.user_username', '=', $username);
         $srch->applyPrimaryConditions();
+		$srch->joinSettingTabel();
+        $cond = $srch->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
+            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);		
+		
         $srch->addSearchListingFields();
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);

@@ -9,11 +9,11 @@
 class UserAuth extends FatModel
 {
 
-    const SESSION_ELEMENT = 'APP_SESSION';
-    const COOKIES_ELEMENT = 'APP_COOKIES';
-    const DB_TBL_USER_AUTH = 'tbl_user_auth_token';
-    const DB_TBL_USER_PRR = 'tbl_user_password_reset_requests';
-    const DB_TBL_FAILED_ATTEMPTS = 'tbl_failed_login_attempts';
+    public const SESSION_ELEMENT = 'APP_SESSION';
+    public const COOKIES_ELEMENT = 'APP_COOKIES';
+    public const DB_TBL_USER_AUTH = 'tbl_user_auth_token';
+    public const DB_TBL_USER_PRR = 'tbl_user_password_reset_requests';
+    public const DB_TBL_FAILED_ATTEMPTS = 'tbl_failed_login_attempts';
 
     private $token;
     public $verified = 1;
@@ -308,6 +308,7 @@ class UserAuth extends FatModel
             $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');
             return false;
         }
+		$user->setupMeetUser();
         if (!$user->setSettings($userData)) {
             $db->rollbackTransaction();
             $this->error = Label::getLabel('MSG_USER_COULD_NOT_BE_SET');

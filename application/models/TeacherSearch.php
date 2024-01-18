@@ -169,6 +169,13 @@ class TeacherSearch extends YocoachSearch
         if (!empty($post['user_lastseen'])) {
             $this->addDirectCondition('TIMESTAMPDIFF(SECOND, teacher.user_lastseen, "' . date('Y-m-d H:i:s') . '") <= 60 ');
         }
+        /** Check Zoom */
+        if (!empty($post['verify_zoom']) && $post['verify_zoom'] == 1) {
+            $this->joinSettingTabel();
+            $cond = $this->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
+                ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);
+        }		
+		
     }
 
     /**
@@ -225,6 +232,7 @@ class TeacherSearch extends YocoachSearch
         $userProfileImages = static::getUserProfileImages($teacherIds);
         $offers = OfferPrice::getOffers($this->userId, $teacherIds);
         $courses = static::getCourses($teacherIds);
+		$freeTrialConf = FatApp::getConfig('CONF_ENABLE_FREE_TRIAL', FatUtility::VAR_INT, 0);
         foreach ($records as $key => $record) {
             $record['uft_id'] = $favorites[$record['user_id']] ?? 0;
             $record['thread_id'] = $threads[$record['user_id']] ?? 0;
@@ -245,6 +253,8 @@ class TeacherSearch extends YocoachSearch
             $record['user_photo_id'] = $userProfileImages[$record['user_id']]['file_id'] ?? 0;
             $record['user_online'] = MyUtility::getOnlineStatus($record['user_lastseen']);
             $record['canBookLesson'] = $this->userId != $record['user_id'];
+			$record['freeTrialEnabled'] = ($record['user_trial_enabled'] && $freeTrialConf);
+            $record['isFreeTrailAvailed'] = Lesson::isTrailAvailed($this->userId, $record['user_id']);			
             $records[$key] = $record;
         }
         return $records;

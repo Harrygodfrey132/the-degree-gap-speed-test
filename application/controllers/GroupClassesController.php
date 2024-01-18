@@ -47,6 +47,7 @@ class GroupClassesController extends MyAppController
         if (!$post = $frm->getFormDataFromArray($posts)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+		$post['verify_zoom'] = 1;
         $srch = new GroupClassSearch($langId, $userId, $userType);
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
@@ -80,6 +81,9 @@ class GroupClassesController extends MyAppController
         $srch->addCondition('grpcls.grpcls_slug', '=', $slug);
         $srch->applyOrderBy('grpcls_start_datetime');
         $srch->applyPrimaryConditions();
+		$srch->joinSettingTable();
+        $cond = $srch->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
+            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);		
         $srch->addSearchDetailFields();
         $srch->setPageNumber(1);
         $srch->setPageSize(1);

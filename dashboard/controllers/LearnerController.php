@@ -38,6 +38,7 @@ class LearnerController extends DashboardController
             'walletBalance' => User::getWalletBalance($this->siteUserId),
             'setMonthAndWeekNames' => true,
         ]);
+		$this->zoomVerificationCheck();
         if (API_CALL) {
             $myDate = new MyDate();
             $myDate->setMonthAndWeekNames();

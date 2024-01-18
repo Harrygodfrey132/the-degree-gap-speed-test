@@ -9,41 +9,41 @@
 class User extends MyAppModel
 {
 
-    const ADMIN_SESSION_ELEMENT = 'yoCoachAdmin';
-    const DB_TBL = 'tbl_users';
-    const DB_TBL_PREFIX = 'user_';
-    const DB_TBL_STAT = 'tbl_teacher_stats';
-    const DB_TBL_STAT_PREFIX = 'tstat_';
-    const DB_TBL_SETTING = 'tbl_user_settings';
-    const DB_TBL_USR_BANK_INFO = 'tbl_user_bank_details';
-    const DB_TBL_USR_BANK_INFO_PREFIX = 'ub_';
-    const DB_TBL_USR_WITHDRAWAL_REQ = 'tbl_user_withdrawal_requests';
-    const DB_TBL_USR_WITHDRAWAL_REQ_PREFIX = 'withdrawal_';
-    const DB_TBL_LANG = 'tbl_users_lang';
-    const DB_TBL_LANG_PREFIX = 'userlang_';
-    const DB_TBL_USER_TO_SPOKEN_LANGUAGES = 'tbl_user_speak_languages';
-    const DB_TBL_TEACHER_FAVORITE = 'tbl_user_favourite_teachers';
-    const DB_TBL_COURSE_FAVORITE = 'tbl_user_favourite_courses';
-    const GENDER_MALE = 1;
-    const GENDER_FEMALE = 2;
-    const LESSION_EMAIL_BEFORE_12_HOUR = 12;
-    const LESSION_EMAIL_BEFORE_24_HOUR = 24;
-    const LESSION_EMAIL_BEFORE_48_HOUR = 48;
-    const USER_NOTICATION_NUMBER_12 = 12;
-    const USER_NOTICATION_NUMBER_24 = 24;
-    const USER_NOTICATION_NUMBER_48 = 48;
-    const WITHDRAWAL_METHOD_TYPE_BANK = 1;
-    const WITHDRAWAL_METHOD_TYPE_PAYPAL = 2;
+    public const ADMIN_SESSION_ELEMENT = 'yoCoachAdmin';
+    public const DB_TBL = 'tbl_users';
+    public const DB_TBL_PREFIX = 'user_';
+    public const DB_TBL_STAT = 'tbl_teacher_stats';
+    public const DB_TBL_STAT_PREFIX = 'tstat_';
+    public const DB_TBL_SETTING = 'tbl_user_settings';
+    public const DB_TBL_USR_BANK_INFO = 'tbl_user_bank_details';
+    public const DB_TBL_USR_BANK_INFO_PREFIX = 'ub_';
+    public const DB_TBL_USR_WITHDRAWAL_REQ = 'tbl_user_withdrawal_requests';
+    public const DB_TBL_USR_WITHDRAWAL_REQ_PREFIX = 'withdrawal_';
+    public const DB_TBL_LANG = 'tbl_users_lang';
+    public const DB_TBL_LANG_PREFIX = 'userlang_';
+    public const DB_TBL_USER_TO_SPOKEN_LANGUAGES = 'tbl_user_speak_languages';
+    public const DB_TBL_TEACHER_FAVORITE = 'tbl_user_favourite_teachers';
+    public const DB_TBL_COURSE_FAVORITE = 'tbl_user_favourite_courses';
+    public const GENDER_MALE = 1;
+    public const GENDER_FEMALE = 2;
+    public const LESSION_EMAIL_BEFORE_12_HOUR = 12;
+    public const LESSION_EMAIL_BEFORE_24_HOUR = 24;
+    public const LESSION_EMAIL_BEFORE_48_HOUR = 48;
+    public const USER_NOTICATION_NUMBER_12 = 12;
+    public const USER_NOTICATION_NUMBER_24 = 24;
+    public const USER_NOTICATION_NUMBER_48 = 48;
+    public const WITHDRAWAL_METHOD_TYPE_BANK = 1;
+    public const WITHDRAWAL_METHOD_TYPE_PAYPAL = 2;
 
     /* User Types */
-    const LEARNER = 1;
-    const TEACHER = 2;
-    const SUPPORT = 3;
-    const SYSTEMS = 4;
+    public const LEARNER = 1;
+    public const TEACHER = 2;
+    public const SUPPORT = 3;
+    public const SYSTEMS = 4;
 
     /* Device Types */
-    const DEVICE_IOS = 1;
-    const DEVICE_ANDROID = 2;
+    public const DEVICE_IOS = 1;
+    public const DEVICE_ANDROID = 2;
 
     /**
      * Initialize User
@@ -732,5 +732,20 @@ class User extends MyAppModel
     {
         return MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $userId, Afile::SIZE_LARGE], CONF_WEBROOT_FRONT_URL) . '?t=' . time();
     }
+	
+    public function setupMeetUser($userType = self::LEARNER)
+    {
+        $meetObject = new Meeting($this->getMainTableRecordId(), $userType);
+        if (!$meetObject->initMeeting()) {
+            return false;
+        }
+
+        $user = $this->getFlds();
+        $user['user_id'] = $this->getMainTableRecordId();
+        $user['user_type'] = $userType;
+
+        $meetObject->handleUserAccountRequest($user);
+        return true;
+    }	
 
 }

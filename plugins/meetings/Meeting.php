@@ -13,7 +13,7 @@ class Meeting extends FatModel
     private $userId;
     private $userType;
 
-    const DB_TBL = 'tbl_meetings';
+    public const DB_TBL = 'tbl_meetings';
 
     /**
      * Initialize Meeting Model
@@ -405,5 +405,96 @@ class Meeting extends FatModel
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }
+	
+
+    public function handleUserAccountRequest(array $user, $action = '')
+    {
+        if ($this->tool['metool_code'] != ZoomMeeting::KEY) {
+            return true;
+        }
+        /* Initialize meeting tool */
+        $tool = new $this->tool['metool_code']();
+        if (!$tool->initMeetingTool()) {
+            $this->error = $tool->getError();
+            return false;
+        }
+
+        if ('verify' == $action) {
+            if (!$tool->verifyAccount($user)) {
+                $this->error = $tool->getError();
+                return false;
+            }
+            return true;
+        }
+
+        if (!$tool->handleCreateUser($user)) {
+            $this->error = $tool->getError();
+            return false;
+        }
+
+        return true;
+    }
+
+    public static function zoomVerificationCheck(int $userId, int $teacherId = 0, $returnStatus = false, &$msg = '')
+    {
+        // NOTE: need to handle API calls if required
+
+        if (1 == FatApp::getConfig('CONF_ZOOM_ISV_ENABLED', 0)) {
+            return true;
+        }
+
+        $verified = false;
+        // student check
+        $settingData = UserSetting::getSettings($userId, ['user_zoom_status']);
+
+        $msg = Label::getLabel('MSG_EITHER_ZOOM_ACCOUNT_NOT_CREATED_OR_UN_VERIFIED');
+        if (is_array($settingData) && count($settingData) > 0) {
+            if (ZoomMeeting::ACC_SYNCED_AND_VERIFIED == $settingData['user_zoom_status']) {
+                $verified = true;
+            } elseif (AppConstant::INACTIVE == $settingData['user_zoom_status']) {
+                $verified = true;
+            }
+        }
+        if (true !== $verified) {
+            if ($returnStatus) {
+                return false;
+            }
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError($msg);
+            } else {
+                Message::addErrorMessage($msg);
+                FatApp::redirectUser(MyUtility::makeUrl(''));
+            }
+        }
+
+        // teacher check
+        if (0 < $teacherId) {
+            $verified = false;
+            $settingData = UserSetting::getSettings($teacherId, ['user_zoom_status']);
+
+            $msg = Label::getLabel('MSG_ZOOM_INVALID_REQUEST_FOR_TEACHER');
+            if (is_array($settingData) && count($settingData) > 0) {
+                if (ZoomMeeting::ACC_SYNCED_AND_VERIFIED == $settingData['user_zoom_status']) {
+                    $verified = true;
+                } elseif (AppConstant::INACTIVE == $settingData['user_zoom_status']) {
+                    $verified = true;
+                }
+            }
+            if (true !== $verified) {
+                if ($returnStatus) {
+                    return false;
+                }
+                if (FatUtility::isAjaxCall()) {
+                    FatUtility::dieJsonError($msg);
+                } else {
+                    Message::addErrorMessage($msg);
+                    FatApp::redirectUser(MyUtility::makeUrl(''));
+                }
+            }
+        }
+
+        return true;
+    }
+	
 
 }

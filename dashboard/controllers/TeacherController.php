@@ -40,6 +40,7 @@ class TeacherController extends DashboardController
             'setMonthAndWeekNames' => true,
             'courseCount' => $courseStats['totalCourses']
         ]);
+		$this->zoomVerificationCheck();
         $this->_template->addJs([
             'js/moment.min.js', 'js/fullcalendar-luxon.min.js',
             'js/fateventcalendar.js', 'js/app.timer.js',

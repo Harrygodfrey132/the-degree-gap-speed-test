@@ -16,6 +16,11 @@ class ZoomMeeting extends AbstractMeeting
     public const OAUTH_URL = 'https://zoom.us/oauth/token';
     public const USER_TYPE_BASIC = 1;
     public const USER_TYPE_LICENSED = 2;
+	
+	public const ACC_NOT_SYNCED = 1;
+    public const ACC_SYNCED_NOT_VERIFIED = 2;
+    public const ACC_SYNCED_AND_VERIFIED = 3;
+	
 
     public function __construct()
     {
@@ -58,6 +63,7 @@ class ZoomMeeting extends AbstractMeeting
             return false;
         }
         $this->settings['license_count'] = $this->settings['license_count'] ?? 0;
+		$this->settings['ISV_ENABLED'] = $this->settings['ISV_ENABLED'] ?? 0;
         return true;
     }
 
@@ -248,6 +254,7 @@ class ZoomMeeting extends AbstractMeeting
     {
         $srch = new SearchBase(static::DB_TBL_USERS, 'zmusr');
         $srch->addCondition('zmusr_user_id', '=', $userId);
+		$srch->addCondition('zmusr_verified', '=', AppConstant::ACTIVE);
         $srch->addFld('zmusr.*');
         $srch->doNotCalculateRecords();
         $user = FatApp::getDb()->fetch($srch->getResultSet());
@@ -271,8 +278,13 @@ class ZoomMeeting extends AbstractMeeting
     private function createUser(array $user)
     {
         $type = $this->getUserType($user);
+		$action = 'create';
+        if (AppConstant::ACTIVE == FatApp::getConfig('CONF_ZOOM_ISV_ENABLED', 0)) {
+            $action = 'custCreate';
+        }		
+		
         $request = [
-            'action' => 'custCreate',
+            'action' => $action,
             'user_info' => [
                 'type' => $type,
                 'email' => $user['user_email'],
@@ -288,7 +300,7 @@ class ZoomMeeting extends AbstractMeeting
         /**
          * 1005 is user already exists in the account
          */
-        if (!empty($response['code']) && $response['code'] == 1005) {
+        if (!empty($response['code']) && ($response['code'] == 1005 || $response['code'] == 1009)) {
             if (!$response = $this->getZoomUser($user['user_email'])) {
                 return false;
             }
@@ -299,16 +311,31 @@ class ZoomMeeting extends AbstractMeeting
         }
         /* Map Zoom User with Users */
         $record = new TableRecord(static::DB_TBL_USERS);
+		
+		$userVerified = $response['verified'] ?? 0;
+        $userStatus = $response['status'] ?? 'pending';
+        $zmusrVerified = 0;
+        if ($userVerified == 1 && $userStatus == 'active') {
+            $zmusrVerified = 1;
+        }		
+		
         $record->assignValues([
             'zmusr_user_id' => $user['user_id'],
             'zmusr_zoom_type' => $type,
             'zmusr_zoom_id' => $response['id'],
-            'zmusr_details' => json_encode($response)
+            'zmusr_details' => json_encode($response),
+			'zmusr_verified' => $zmusrVerified
         ]);
         if (!$record->addNew([], $record->getFlds())) {
             $this->error = $record->getError();
             return false;
         }
+		
+        $userSettings = new UserSetting($user['user_id']);
+		$userSettings->saveData([
+            'user_zoom_status' => $zmusrVerified == 1 ? static::ACC_SYNCED_AND_VERIFIED : static::ACC_SYNCED_NOT_VERIFIED
+        ]);		
+		
         $response = array_merge($response, [
             'zmusr_user_id' => $user['user_id'],
             'zmusr_zoom_type' => $type,
@@ -406,12 +433,14 @@ class ZoomMeeting extends AbstractMeeting
         $this->curlResult['httpcode'] = $httpcode;
         $response = json_decode($curlResult, true) ?? [];
         if (empty($response)) {
-            $this->error = Label::getLabel('LBL_CONTACT_WITH_ADMIN_ISSUE_WITH_MEETING_TOOL');
-        }
-        if (!empty($response['code']) || empty($response)) {
             $this->error = 'Zoom: ' . ($response['message'] ?? Label::getLabel('LBL_CONTACT_WITH_ADMIN'));
             return false;
         }
+		
+		if (!empty($response['code'])) {
+            return $response;
+        }		
+		
         return $response;
     }
 
@@ -580,5 +609,63 @@ class ZoomMeeting extends AbstractMeeting
             return $error->getMessage();
         }
     }
+	
+    public function handleCreateUser(array $user)
+    {
+        if (!array_key_exists('meeting_duration', $user)) {
+            $user['meeting_duration'] = $this->getFreeMinutes();
+        }
 
+        return $this->createUser($user);
+    }
+
+    // need to more optimized
+    public function verifyAccount(array $user)
+    {
+        $user['meeting_duration'] = $this->getFreeMinutes();
+        $zoomUser = $this->getZoomUser($user['user_email']);
+
+        if (!$zoomUser) {
+            // Send a request to Zoom to create a new user
+            $result = $this->createUser($user);
+            if (!$result) {
+                $this->error = $this->getError();
+                return false;
+            }
+            $this->error = Label::getLabel('LBL_PLEASE_CHECK_YOUR_EMAIL_TO_VERIFY_YOUR_ZOOM_ACCOUNT');
+            return false;
+        }
+
+        $zmusrVerified = 0;
+
+        if ('active' == $zoomUser['status']) {
+            // update the DB with details
+            $record = new TableRecord(static::DB_TBL_USERS);
+            $zmusrVerified = 1;
+
+            $record->assignValues([
+                'zmusr_user_id' => $user['user_id'],
+                'zmusr_zoom_type' => $zoomUser['type'],
+                'zmusr_zoom_id' => $zoomUser['id'],
+                'zmusr_details' => json_encode($zoomUser),
+                'zmusr_verified' => $zmusrVerified
+            ]);
+
+            if (!$record->addNew([], $record->getFlds())) {
+                $this->error = $record->getError();
+                return false;
+            }
+        }
+
+        $userSettings = new UserSetting($user['user_id']);
+        $userSettings->saveData([
+            'user_zoom_status' => $zmusrVerified == 1 ? static::ACC_SYNCED_AND_VERIFIED : static::ACC_SYNCED_NOT_VERIFIED
+        ]);
+        if (1 == $zmusrVerified) {
+            return true;
+        }
+        $this->error = Label::getLabel('LBL_PLEASE_CHECK_YOUR_EMAIL_TO_VERIFY_YOUR_ZOOM_ACCOUNT');
+        return false;
+    }
+	
 }

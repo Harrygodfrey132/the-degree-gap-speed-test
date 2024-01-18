@@ -84,3 +84,9 @@ UPDATE `tbl_extra_pages_lang` SET `epage_content` = '<section class=\"section se
 UPDATE `tbl_extra_pages_lang` SET `epage_content` = '<section class=\"section section--cta\" style=\"background-image:url(image/editor-image/1650429510-background.png);\">\n<div class=\"container container--narrow\"> \n \n	<div class=\"cta-content\"> \n \n		<h2 class=\"margin-bottom-5\">هل تريد أن تصبح مدرسا على المنصة؟</h2> \n \n		<p class=\"margin-bottom-5\">تواصل مع الآلاف من المتعلمين حول العالم وقم بالتدريس من غرفة المعيشة الخاصة بك</p><a class=\"btn btn--secondary btn--large applytoteach\">قدم الآن</a> </div> </div> </section>' WHERE epagelang_epage_id = (SELECT epage_id FROM `tbl_extra_pages` WHERE `epage_block_type` = 9) and epagelang_lang_id = 2;
 
 DELETE FROM `tbl_attached_files` WHERE file_type = 55 AND file_record_id > (SELECT grpcls_id FROM `tbl_group_classes` ORDER BY `grpcls_id` DESC limit 1); 
+
+--- --------------- Zoom ISV_DISABLED -----------------------------
+ALTER TABLE tbl_zoom_users ADD zmusr_verified TINYINT(1) NOT NULL DEFAULT '0' AFTER zmusr_details;
+ALTER TABLE tbl_user_settings ADD user_zoom_status TINYINT(1) NOT NULL DEFAULT '1' AFTER user_slots;
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ZOOM_ISV_ENABLED', '0', '1');
+--- --------------- Zoom ISV_DISABLED -----------------------------

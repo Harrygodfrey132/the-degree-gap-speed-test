@@ -688,6 +688,8 @@ class TeacherRequestController extends MyAppController
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }
+		$user->setupMeetUser();		
+		
         if (!$user->setSettings($userData)) {
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));

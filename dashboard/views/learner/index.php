@@ -10,6 +10,14 @@ $frmSrch->setFormTagAttribute('class', 'd-none');
                 <h1><?php echo Label::getLabel('LBL_DASHBOARD'); ?></h1>
             </div>
             <div class="page__body">
+
+                <?php if ($zoomVerificationRequired) {
+                    $data = [
+                        'zoomVerificationStatus' => $zoomVerificationStatus
+                    ];
+                    $this->includeTemplate('_partial/zoom-verification-bar.php', $data, false);
+                } ?>			
+			
                 <div class="stats-row">
                     <div class="row align-items-center">
                         <div class="col-lg-4 col-md-6 col-sm-6">

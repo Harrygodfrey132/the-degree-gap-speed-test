@@ -465,3 +465,13 @@ $(document).ready(function () {
         return true;
     };
 });
+
+const createZoomAccount = (actionType) => {
+    actionType = actionType || 'verify';
+    fcom.updateWithAjax(fcom.makeUrl('Dashboard', 'createZoomAccount', [actionType], confWebRootUrl), '', function (res) {
+        if (res.status == 1) {
+            window.location.reload();
+        }
+    });
+}
+
