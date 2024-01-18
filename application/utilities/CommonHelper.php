@@ -233,12 +233,12 @@ class CommonHelper
 
     public static function getFirstChar($string, $capitalize = false)
     {
-        $string = iconv('UTF-8', 'ASCII//TRANSLIT', $string);
+        $string = mb_substr(html_entity_decode($string), 0, 1, 'utf8');
         if (!empty($string)) {
             if (true == $capitalize) {
-                return strtoupper($string[0]);
+                return strtoupper($string);
             }
-            return $string[0];
+            return $string;
         }
     }
 
