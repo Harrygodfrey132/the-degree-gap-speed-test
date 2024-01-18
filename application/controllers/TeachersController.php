@@ -85,7 +85,7 @@ class TeachersController extends MyAppController
         $srch->setPageSize($post['pagesize']);
         $srch->setPageNumber($post['pageno']);
 		$srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'us.user_id = teacher.user_id', 'us');
-        $srch->addMultipleFields(['us.user_trial_enabled', 'IFNULL(us.user_slots, "") as user_slots'])		
+        $srch->addMultipleFields(['us.user_trial_enabled', 'IFNULL(us.user_slots, "") as user_slots']);		
         $teachers = $srch->fetchAndFormat();
         $recordCount = $srch->recordCount();
         $this->set('post', $post);
