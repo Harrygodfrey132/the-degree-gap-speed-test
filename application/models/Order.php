@@ -68,7 +68,8 @@ class Order extends MyAppModel
     private function addLessons(array $lessons): bool
     {
         if (empty($lessons)) {
-            return true;
+            $this->error = Label::getLabel('LBL_CART_IS_EMPTY');
+            return false;
         }
         foreach ($lessons as $lesson) {
             $lessonObj = new Lesson(0, $this->userId, User::LEARNER);
@@ -120,7 +121,8 @@ class Order extends MyAppModel
     private function addSubscriptions(array $subscription)
     {
         if (empty($subscription)) {
-            return true;
+            $this->error = Label::getLabel('LBL_CART_IS_EMPTY');
+            return false;
         }
         $lesson = new Lesson(0, $this->userId, User::LEARNER);
         if (!$subscription = $lesson->getLessonPrice($subscription)) {
@@ -172,7 +174,8 @@ class Order extends MyAppModel
     private function addClasses(array $classes): bool
     {
         if (empty($classes)) {
-            return true;
+            $this->error = Label::getLabel('LBL_CART_IS_EMPTY');
+            return false;
         }
         foreach ($classes as $classId => $value) {
             $classObj = new GroupClass($classId, $this->userId, User::LEARNER);
@@ -219,7 +222,8 @@ class Order extends MyAppModel
     private function addPackages(array $packages): bool
     {
         if (empty($packages)) {
-            return true;
+            $this->error = Label::getLabel('LBL_CART_IS_EMPTY');
+            return false;
         }
         foreach ($packages as $packageId => $value) {
             $classObj = new GroupClass($packageId, $this->userId, User::LEARNER);
@@ -276,7 +280,8 @@ class Order extends MyAppModel
             return false;
         }
         if (empty($courses)) {
-            return true;
+            $this->error = Label::getLabel('LBL_CART_IS_EMPTY');
+            return false;
         }
 
         $courseIds = array_keys($courses);
