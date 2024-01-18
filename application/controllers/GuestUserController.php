@@ -139,8 +139,7 @@ class GuestUserController extends MyAppController
             MyUtility::dieJsonError($auth->getError());
         }
         $autoLogin = false;
-        $user = User::getByEmail($post['user_email']);
-		$this->processCreateMeetUser($user, $meetTool);		
+        $user = User::getByEmail($post['user_email']);	
         $response = $auth->sendSignupEmails($user);
         if (!empty($response)) {
             MyUtility::dieJsonSuccess([
@@ -776,26 +775,4 @@ class GuestUserController extends MyAppController
                     'scope' => 'name email',
         ]);
     }
-	
-	
-	public function processCreateMeetUser(array $user, array $meetTool): bool
-    {
-        if (API_CALL) {
-            //NOTE need to handle the mobile app api calls
-        } else {
-            $meetTool = MeetingTool::getDetail(0);
-            if ($meetTool['metool_code'] != ZoomMeeting::KEY) {
-                return true;
-            }
-        }
-
-        $meetObject = new Meeting($user['user_id'], $user['user_type']);
-        if (!$meetObject->initMeeting()) {
-            return false;
-        }
-
-        $meetObject->createUser($user);
-    }
-	
-
 }
