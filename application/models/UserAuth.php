@@ -905,7 +905,7 @@ class UserAuth extends FatModel
             $msg[] = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL');
             $response = [
                 'msg' => implode(", ", $msg),
-                'url' => MyUtility::makeFullUrl()
+                'url' => MyUtility::makeFullUrl('Home','',[],)
             ];
         }
         return $response;

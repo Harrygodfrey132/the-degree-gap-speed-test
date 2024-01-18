@@ -151,7 +151,7 @@ class GuestUserController extends MyAppController
                 'autoLogin' => $autoLogin
             ]);
         }
-        $redirectUrl = MyUtility::makeFullUrl();
+        $redirectUrl = MyUtility::makeFullUrl('Home');
         $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_YOU_CAN_LOGIN!');
         if (
                 FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
@@ -837,7 +837,7 @@ class GuestUserController extends MyAppController
                 'autoLogin' => $autoLogin
             ]);
         }
-        $redirectUrl = MyUtility::makeFullUrl();
+        $redirectUrl = MyUtility::makeFullUrl('Home');
         $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_YOU_CAN_LOGIN!');
         if (
                 FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
