@@ -1,3 +1,16 @@
+##  
+Features:NA
+
+
+Enhancements: NA
+
+Fixes:
+    #079217 - Refer and Earn reward points are not generated for both the referee and the referrer. 
+    #079173 - The second user is earning reward points for signing up for the platform but there is no provision for the same.
+
+
+-----------------------------------------------------
+
 ##  TV-1.0.2.20240115(TV-4.8.4.20231229)
 Features:NA
 
