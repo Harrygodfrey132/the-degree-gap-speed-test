@@ -185,152 +185,154 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <?php if ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
                                         <p>
                                             <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Subscriptions') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_SUBSCRIPTION_ORDER'); ?></a></strong>
-                                        <?php } ?>
-                                    <?php
+
+                                        </p>
+                                    <?php } ?>
+                                <?php
                                     break;
                                 case Order::TYPE_GCLASS:
+                                ?>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo $childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['user_email']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_ID'); ?> : </strong><?php echo $childeOrderDetails['grpcls_teacher_id']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_TIMEZONE'); ?> : </strong><?php echo MyDate::formatTimeZoneLabel($childeOrderDetails['user_timezone']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_CLASS_NAME'); ?> : </strong><?php echo $childeOrderDetails['grpcls_title']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo $childeOrderDetails['grpcls_start_datetime'];; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_END_DATE_TIME'); ?> : </strong> <?php echo $childeOrderDetails['grpcls_end_datetime']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TOTAL_SEATS'); ?> : </strong><?php echo $childeOrderDetails['grpcls_total_seats']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_CLASS_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_amount']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%'; ?>
+                                    </p>
+                                    <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
+                                        <p>
+                                            <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
+                                        </p>
+                                    <?php } ?>
+                                    <p>
+                                        <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
+
+                                    </p>
+                                <?php break;
+                                case Order::TYPE_PACKGE:  ?>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo $childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['user_email']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_ID'); ?> : </strong><?php echo $childeOrderDetails['grpcls_teacher_id']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_TIMEZONE'); ?> : </strong><?php echo MyDate::formatTimeZoneLabel($childeOrderDetails['user_timezone']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_PACKAGE_NAME'); ?> : </strong><?php echo $childeOrderDetails['package_title']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['package_start']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_END_DATE_TIME'); ?> : </strong> <?php echo MyDate::formatDate($childeOrderDetails['package_end']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TOTAL_SEATS'); ?> : </strong><?php echo $childeOrderDetails['grpcls_total_seats']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_PACKAGE_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordpkg_amount']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%/' . Label::getLabel('LBL_PER_CLASS'); ?>
+                                    </p>
+                                    <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
+                                        <p>
+                                            <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
+                                        </p>
+                                    <?php } ?>
+                                    <p>
+                                        <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Packages') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_PACKAGES_ORDER'); ?></a></strong>
+                                    </p>
+                                    <p>
+                                        <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
+                                    </p>
+
+                                <?php break;
+                                case Order::TYPE_WALLET: ?>
+
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_AMOUNT_ADDED'); ?> : </strong><?php echo MyUtility::formatMoney($order['order_net_amount']); ?>
+                                    </p>
+
+                                    <?php if (!empty($order['order_related_order_id'])) { ?>
+                                        <p>
+                                            <strong><?php echo Label::getLabel('LBL_RELATED_ORDER'); ?> : </strong><a target="_blank" class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Orders', 'view', [$order['order_related_order_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW') . ' ' . Order::formatOrderId($order['order_related_order_id']); ?> </a>
+                                        </p>
+                                    <?php }
+                                    break;
+                                case Order::TYPE_GFTCRD:
                                     ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo $childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['user_email']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_ID'); ?> : </strong><?php echo $childeOrderDetails['grpcls_teacher_id']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_TIMEZONE'); ?> : </strong><?php echo MyDate::formatTimeZoneLabel($childeOrderDetails['user_timezone']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_CLASS_NAME'); ?> : </strong><?php echo $childeOrderDetails['grpcls_title']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo $childeOrderDetails['grpcls_start_datetime'];; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_END_DATE_TIME'); ?> : </strong> <?php echo $childeOrderDetails['grpcls_end_datetime']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TOTAL_SEATS'); ?> : </strong><?php echo $childeOrderDetails['grpcls_total_seats']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_CLASS_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_amount']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%'; ?>
-                                        </p>
-                                        <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
-                                            </p>
-                                        <?php } ?>
-                                        <p>
-                                            <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
-                                        <?php break;
-                                    case Order::TYPE_PACKGE:  ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo $childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['user_email']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_ID'); ?> : </strong><?php echo $childeOrderDetails['grpcls_teacher_id']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TEACHER_TIMEZONE'); ?> : </strong><?php echo MyDate::formatTimeZoneLabel($childeOrderDetails['user_timezone']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_PACKAGE_NAME'); ?> : </strong><?php echo $childeOrderDetails['package_title']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_SERVICE_TYPE'); ?> : </strong><?php echo AppConstant::getServiceType($childeOrderDetails['is_offline']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_START_DATE_TIME'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['package_start']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_END_DATE_TIME'); ?> : </strong> <?php echo MyDate::formatDate($childeOrderDetails['package_end']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_TOTAL_SEATS'); ?> : </strong><?php echo $childeOrderDetails['grpcls_total_seats']; ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_PACKAGE_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordpkg_amount']); ?>
-                                        </p>
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%/' . Label::getLabel('LBL_PER_CLASS'); ?>
-                                        </p>
-                                        <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
-                                            </p>
-                                        <?php } ?>
-                                        <p>
-                                            <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Packages') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_PACKAGES_ORDER'); ?></a></strong>
-                                        </p>
-                                        <p>
-                                            <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Classes', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_CLASS_ORDER'); ?></a></strong>
-                                        </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_GIFTCARD_CODE'); ?> : </strong><?php echo $childeOrderDetails['ordgift_code']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_RECIPIENT_NAME'); ?> : </strong><?php echo $childeOrderDetails['ordgift_receiver_name']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_RECIPIENT_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['ordgift_receiver_email']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_GIFTCARD_STATUS'); ?> : </strong><?php echo Giftcard::getStatuses($childeOrderDetails['ordgift_status']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['order_net_amount']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Giftcards', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_GIFTCARD_ORDER'); ?></a></strong>
+                                    <?php
+                                    break;
+                                case Order::TYPE_COURSE:
+                                    ?>
+                                        <strong><?php echo Label::getLabel('LBL_COURSE_TITLE'); ?> : </strong><?php echo $childeOrderDetails['course_title']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo ucwords($childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']); ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_TEACHER_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['user_email']; ?>
+                                    </p>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['ordcrs_amount']); ?>
+                                    </p>
+                                    <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcrs_commission'] . '%'; ?>
 
-                                    <?php break;
-                                    case Order::TYPE_WALLET: ?>
-
-                                        <p>
-                                            <strong><?php echo Label::getLabel('LBL_AMOUNT_ADDED'); ?> : </strong><?php echo MyUtility::formatMoney($order['order_net_amount']); ?>
-                                        </p>
-
-                                        <?php if (!empty($order['order_related_order_id'])) { ?>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_RELATED_ORDER'); ?> : </strong><a target="_blank" class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Orders', 'view', [$order['order_related_order_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW') . ' ' . Order::formatOrderId($order['order_related_order_id']); ?> </a>
-                                            <?php }
-                                        break;
-                                    case Order::TYPE_GFTCRD:
-                                            ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_GIFTCARD_CODE'); ?> : </strong><?php echo $childeOrderDetails['ordgift_code']; ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_RECIPIENT_NAME'); ?> : </strong><?php echo $childeOrderDetails['ordgift_receiver_name']; ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_RECIPIENT_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['ordgift_receiver_email']; ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_GIFTCARD_STATUS'); ?> : </strong><?php echo Giftcard::getStatuses($childeOrderDetails['ordgift_status']); ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['order_net_amount']); ?>
-                                            </p>
-                                            <p>
-                                                <strong><a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Giftcards', 'index') . '?order_id=' . $order['order_id']; ?>"><?php echo Label::getLabel('LBL_VIEW_GIFTCARD_ORDER'); ?></a></strong>
-                                            <?php
-                                            break;
-                                        case Order::TYPE_COURSE:
-                                            ?>
-                                                <strong><?php echo Label::getLabel('LBL_COURSE_TITLE'); ?> : </strong><?php echo $childeOrderDetails['course_title']; ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_TEACHER_NAME'); ?> : </strong><?php echo ucwords($childeOrderDetails['user_first_name'] . ' ' . $childeOrderDetails['user_last_name']); ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_TEACHER_EMAIL'); ?> : </strong><?php echo $childeOrderDetails['user_email']; ?>
-                                            </p>
-                                            <p>
-                                                <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['ordcrs_amount']); ?>
-                                            </p>
-                                            <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcrs_commission'] . '%'; ?>
-
-                                        <?php break;
-                                    } ?>
-                                            </p>
+                                <?php break;
+                            } ?>
+                                    </p>
                         </div>
                     </div>
                 </div>
