@@ -547,4 +547,45 @@ class TeachersController extends MyAppController
         return $frm;
     }
 
+    /**
+     * Google Events Watch Webhook
+     * 
+     * @param int $userId
+     */
+    public function googleEventWatch($userId)
+    {
+        $userId = FatUtility::int($userId);
+        $userData = User::getAttributesById($userId, ['user_id']);
+        if (empty($userData)) {
+            exit();
+        }
+        $headers = FatApp::getApacheRequestHeaders();
+        $channelId = (!empty($headers['X-Goog-Channel-ID'])) ? $headers['X-Goog-Channel-ID'] : '';
+        $srch = new SearchBase(UserSetting::DB_TBL, 'us');
+        $srch->addMultipleFields([
+            'user_google_event_watch_id',
+            'user_google_event_watch_expiration',
+            'user_google_event_sync_token',
+            'user_google_token'
+        ]);
+        $srch->addCondition('user_id', '=', $userId);
+        $srch->addCondition('user_google_token', '!=', '');
+        $srch->addCondition('user_google_event_sync_token', '!=', '');
+        $srch->addCondition('user_google_event_watch_id', '=', $channelId);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $settings = FatApp::getDb()->fetch($srch->getResultSet());
+        if (empty($settings)) {
+            exit();
+        }
+        $resourceState = (!empty($headers['X-Goog-Resource-State'])) ? $headers['X-Goog-Resource-State'] : '';
+        if ($resourceState == 'sync') {
+            exit();
+        }
+        $googleCalendar = new GoogleCalendar($userId);
+        if(!$googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token'])) {
+            return $googleCalendar->getError();
+        };
+    }
+
 }

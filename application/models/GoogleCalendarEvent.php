@@ -138,7 +138,7 @@ class GoogleCalendarEvent extends MyAppModel
             'gocaev_event_id' => $eventId,
             'gocaev_user_id' => $this->userId,
             'gocaev_record_id' => 0,
-            'gocaev_record_type' => $this->recordType,
+            'gocaev_record_type' => self::GOOGLE_EVENTS,
             'gocaev_starttime' => $startTime,
             'gocaev_endtime' => $endTime
         ]);

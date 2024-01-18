@@ -515,13 +515,13 @@ class Cronjob
     {
         $days = 7;
         $srch = new SearchBase(User::DB_TBL, 'user');
-        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.us_user_id', 'us');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.user_id', 'us');
         $srch->addMultipleFields([
             'user_google_event_watch_id',
             'user_google_event_watch_expiration',
             'user_google_event_sync_token',
             'user_google_token',
-            'user_id',
+            'us.user_id',
             'user_google_event_sync_date',
             'datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '") as dayCount'
         ]);
@@ -532,7 +532,7 @@ class Cronjob
         $resultSet = $srch->getResultSet();
         while ($user = FatApp::getDb()->fetch($resultSet)) {
             $syncDays = $days - $user['dayCount'];
-            $googleCalendar = new GoogleCalendarEvent($user['user_id'], 0, GoogleCalendarEvent::GOOGLE_EVENTS);
+            $googleCalendar = new GoogleCalendarEvent($user['user_id']);
             if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'], $syncDays)) {
                 return $googleCalendar->getError();
             }
@@ -548,13 +548,13 @@ class Cronjob
     public function watchForCalendarChanges()
     {
         $srch = new SearchBase(User::DB_TBL, 'user');
-        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.us_user_id', 'us');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.user_id', 'us');
         $srch->addMultipleFields([
             'user_google_event_watch_id',
             'user_google_event_watch_resource_id',
             'user_google_event_watch_expiration',
             'user_google_token',
-            'user_id',
+            'us.user_id',
         ]);
         $srch->addCondition('user_google_token', '!=', '');
         $srch->addCondition('user_google_event_watch_id', '!=', '');
@@ -565,11 +565,12 @@ class Cronjob
         $resultSet = $srch->getResultSet();
         while ($user = FatApp::getDb()->fetch($resultSet)) {
             $googleCalendar = new GoogleCalendar($user['user_id']);
-            if (!$googleCalendar->addGoogleWatch($$user['user_google_access_token'])) {
+            if (!$googleCalendar->addGoogleWatch($user['user_google_access_token'])) {
                 return $googleCalendar->getError();
             }
-
-            // SocialMedia::removeWatch($user['user_google_access_token'], $user['user_google_event_watch_id'], $user['us_google_event_watch_resource_id']);
+            if (!$googleCalendar->removeWatch($user['user_google_access_token'], $user['user_google_event_watch_id'], $user['us_google_event_watch_resource_id'])) {
+                return $googleCalendar->getError();
+            }
         }
     }
 
