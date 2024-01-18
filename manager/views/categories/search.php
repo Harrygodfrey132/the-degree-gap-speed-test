@@ -78,7 +78,7 @@ foreach ($arrListing as $sn => $row) {
                             if ($postedData['parent_id'] > 0) {
                                 $qryString = '?course_cateid=' . $postedData['parent_id'] . '&course_subcateid=' . $row['cate_id'];
                             }
-                            $td->appendElement('a', ['href' => MyUtility::makeUrl('Courses', 'index') . $qryString, 'class' => 'link-text link-underline', 'title' => Label::getLabel('LBL_COURSES')], $row['cate_records'], true);
+                            $td->appendElement('a', ['href' => MyUtility::makeUrl('Courses', '') . $qryString, 'class' => 'link-text link-underline', 'title' => Label::getLabel('LBL_COURSES')], $row['cate_records'], true);
                         } else {
                             $td->appendElement('plaintext', ['title' => Label::getLabel('LBL_COURSES')], $row['cate_records']);
                         }
