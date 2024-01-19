@@ -15,7 +15,6 @@ class ExportBlogPostCategories extends Export
             'bpcategory_identifier' => Label::getLabel('LBL_CATEGORY_IDENTIFIER'),
             'bpcategory_name' => Label::getLabel('LBL_Category_Name'),
             'child_count' => Label::getLabel('LBL_Subcategories'),
-            'bpcategory_featured' => Label::getLabel('LBL_Featured'),
             'bpcategory_active' => Label::getLabel('LBL_Status'),
         ];
         if ($this->filters['bpcategory_parent'] > 0) {
@@ -23,7 +22,7 @@ class ExportBlogPostCategories extends Export
         }
         return [
             'bpc.bpcategory_identifier', 'bpc_l.bpcategory_name',
-            'bpc.bpcategory_featured', 'COUNT(s.bpcategory_id) as child_count', 'bpc.bpcategory_active'
+            'COUNT(s.bpcategory_id) as child_count', 'bpc.bpcategory_active'
         ];
     }
 
@@ -37,7 +36,6 @@ class ExportBlogPostCategories extends Export
                 'bpcategory_identifier' => $row['bpcategory_identifier'],
                 'bpcategory_name' => $row['bpcategory_name'],
                 'child_count' => $row['child_count'],
-                'bpcategory_featured' => $yesNoArray[$row['bpcategory_featured']],
                 'bpcategory_active' => AppConstant::getActiveArr($row['bpcategory_active']),
             ];
             if ($this->filters['bpcategory_parent'] > 0) {

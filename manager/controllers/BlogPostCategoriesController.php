@@ -60,7 +60,7 @@ class BlogPostCategoriesController extends AdminBaseController
         $parentCatData = BlogPostCategory::getAttributesById($parent);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
-        $srch->addMultipleFields(["bpcategory_name", 'bpc.bpcategory_featured']);
+        $srch->addMultipleFields(["bpcategory_name"]);
         if (FatApp::getPostedData('export')) {
             return ['post' => $post, 'srch' => $srch];
         }

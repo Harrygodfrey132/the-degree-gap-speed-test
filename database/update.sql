@@ -756,3 +756,5 @@ INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.5.20240116' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 UPDATE `tbl_language_labels` SET `label_caption` = 'One Time Online Trial Lesson' WHERE `label_key` = 'LBL_TRIAL_LESSON_ONE_TIME';
+
+ALTER TABLE `tbl_blog_post_categories` DROP COLUMN `bpcategory_featured`;

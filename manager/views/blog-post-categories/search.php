@@ -9,7 +9,6 @@ $arr_flds = [
 if (empty($parentData)) {
     $arr_flds['child_count'] = Label::getLabel('LBL_Subcategories');
 }
-$arr_flds['bpcategory_featured'] = Label::getLabel('LBL_featured');
 $arr_flds['bpcategory_active'] = Label::getLabel('LBL_Status');
 
 if (!$canEdit) {
@@ -57,9 +56,6 @@ foreach ($arr_listing as $sn => $row) {
                 } else {
                     $td->appendElement('a', ['href' => MyUtility::makeUrl('BlogPostCategories', 'index', [$row['bpcategory_id']]), 'title' => Label::getLabel('LBL_View_Categories'), 'class' => "link-text link-underline"], $row[$key]);
                 }
-                break;
-            case 'bpcategory_featured':
-                $td->appendElement('plaintext', [], AppConstant::getYesNoArr($row[$key]), true);
                 break;
             case 'bpcategory_active':
                 $active = "";
