@@ -1,21 +1,27 @@
+$txt-body: rgba(0, 0, 0, 0.87);
+$success-color: #1dc9b7;
+$warning-color: #ffb822;
+$info-color: #5578eb;
+$danger-color: #fd397a;
+
 .modal {
   z-index: 999;
   &-content {
-    border-radius: $common-radius;
+    border-radius: 4px;
     border: none;
     box-shadow: 0 2px 48px 0 rgba(0, 0, 0, 0.06);
     .close {
-      font-weight: 400;
+      font-weight: 400; 
     }
   }
   &-header {
     .close {
       margin: -1rem;
-      margin-#{$start-direction}: auto !important;
+      margin-#{theme('direction.left','value')}: auto !important;
     }
     .btn-close {
-      margin-#{$start-direction}: auto !important;
-      margin-#{$end-direction}: 0 !important;
+      margin-#{theme('direction.left','value')}: auto !important;
+      margin-#{theme('direction.right','value')}: 0 !important;
     }
   }
   &-title {
@@ -31,12 +37,12 @@
     //justify-content: inherit;
   }
   &.fixed-right {
-    padding-#{$end-direction}: 0 !important;
+    padding-#{theme('direction.right','value')}: 0 !important;
     .modal-dialog-vertical {
       height: 100%;
       max-width: 600px;
       margin: 0;
-      margin-#{$start-direction}: auto;
+      margin-#{theme('direction.left','value')}: auto;
       .modal-content {
         border-radius: 0px;
         height: inherit;
