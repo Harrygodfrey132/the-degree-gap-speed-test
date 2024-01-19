@@ -1,3 +1,8 @@
+## TV-4.8.0.20240119 (19-01-2024)
+Features:
+    - Zoom meeting tool integration
+
+
 ## RV-4.1.2 (16-10-2023)
 
 Features:
