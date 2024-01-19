@@ -248,6 +248,7 @@ a {
   background-color: transparent;
   -webkit-text-decoration-skip: objects;
   -webkit-transition: .3s all ease-in-out;
+  -o-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out; }
 
 a:not([href]):not([tabindex]) {
@@ -319,6 +320,7 @@ textarea {
   outline: 0;
   font-family: inherit;
   -webkit-transition: .3s all ease-in-out;
+  -o-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out; }
 
 button,
@@ -1613,6 +1615,7 @@ ul {
       pointer-events: none; }
     .select-dropdown__trigger-label {
       -webkit-transition: all 0.4s;
+      -o-transition: all 0.4s;
       transition: all 0.4s;
       padding: var(--padding-1) var(--padding-3);
       position: absolute;
@@ -1752,6 +1755,7 @@ ul {
       font-size: 12px;
       padding: var(--padding-4);
       -webkit-transition: none;
+      -o-transition: none;
       transition: none; }
 
 .offers-box {
@@ -1984,6 +1988,7 @@ ul {
 .fc-event.slot_unavailable {
   background: var(--color-gray-500);
   border-color: transparent;
+  background-image: -o-linear-gradient(45deg, #dddddd 14.29%, #ffffff 14.29%, #ffffff 50%, #dddddd 50%, #dddddd 64.29%, #ffffff 64.29%, #ffffff 100%);
   background-image: linear-gradient(45deg, #dddddd 14.29%, #ffffff 14.29%, #ffffff 50%, #dddddd 50%, #dddddd 64.29%, #ffffff 64.29%, #ffffff 100%);
   background-size: 9.90px 9.90px; }
   .fc-event.slot_unavailable .fc-event-time {
@@ -2919,6 +2924,7 @@ ul.tagit li.tagit-choice .tagit-close .text-icon {
 
 .-transition {
   -webkit-transition: 0.3s all ease-in-out;
+  -o-transition: 0.3s all ease-in-out;
   transition: 0.3s all ease-in-out; }
 
 .no-float {
@@ -3021,6 +3027,7 @@ img {
 
 .-transition {
   -webkit-transition: .3s all ease-in-out;
+  -o-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out; }
 
 .-no-border {
@@ -3245,6 +3252,7 @@ img {
   right: 16px;
   border-radius: var(--radius-2);
   -webkit-transition: background-color .1s ease-in-out;
+  -o-transition: background-color .1s ease-in-out;
   transition: background-color .1s ease-in-out;
   z-index: 10; }
   @media (max-width: 576px) {
@@ -3367,6 +3375,7 @@ img {
   -ms-transform: rotate(-135deg);
   transform: rotate(-135deg);
   -webkit-transition: .3s ease-in-out all;
+  -o-transition: .3s ease-in-out all;
   transition: .3s ease-in-out all; }
 
 .arrow-link:hover:after {
@@ -3558,12 +3567,14 @@ img {
 
 .snakeline-hover {
   text-decoration: none;
+  background-image: -o-linear-gradient(currentColor, currentColor);
   background-image: -webkit-gradient(linear, left top, left bottom, from(currentColor), to(currentColor));
   background-image: linear-gradient(currentColor, currentColor);
   background-position: 0% 100%;
   background-repeat: no-repeat;
   background-size: 0% 1px;
   -webkit-transition: background-size .3s;
+  -o-transition: background-size .3s;
   transition: background-size .3s; }
   @media (min-width: 1199px) {
     .snakeline-hover:hover {
@@ -3669,6 +3680,7 @@ img {
   margin-left: 3px;
   border-radius: var(--radius-1);
   -webkit-transition: width 250ms;
+  -o-transition: width 250ms;
   transition: width 250ms; }
 
 @media (max-width: 1199px) {
@@ -5272,6 +5284,7 @@ img {
   border: 1px solid #ceced0;
   border-bottom: none;
   -webkit-transition: 0.3s all ease-in-out;
+  -o-transition: 0.3s all ease-in-out;
   transition: 0.3s all ease-in-out; }
 
 .accordian:last-child {
@@ -5767,6 +5780,7 @@ img {
       -ms-user-select: none;
           user-select: none;
   -webkit-transition: all 0.4s;
+  -o-transition: all 0.4s;
   transition: all 0.4s; }
   .badge > svg:first-child:not(:last-child),
   .badge > img:first-child:not(:last-child) {
@@ -5809,6 +5823,7 @@ img {
     pointer-events: none;
     opacity: 0.15;
     -webkit-transition: all 0.4s;
+    -o-transition: all 0.4s;
     transition: all 0.4s; }
   @media (min-width: 576px) {
     .badge:hover:before {
@@ -5915,6 +5930,7 @@ img {
   line-height: 2.8rem;
   font-weight: 500;
   -webkit-transition: .3s all ease-in-out;
+  -o-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out;
   white-space: nowrap;
   border: none;
@@ -5927,6 +5943,7 @@ img {
     border-radius: var(--radius-0);
     margin-bottom: var(--margin-10);
     -webkit-transition: all 0.4s;
+    -o-transition: all 0.4s;
     transition: all 0.4s;
     border: 1px solid transparent;
     text-align: center;
@@ -6484,6 +6501,7 @@ input.btn--block {
   position: fixed;
   right: 0;
   -webkit-transition: all 0.3s ease 0s;
+  -o-transition: all 0.3s ease 0s;
   transition: all 0.3s ease 0s;
   width: 100%;
   z-index: 1000; }
@@ -6510,6 +6528,7 @@ input.btn--block {
   margin-left: 10px;
   padding: 0 10px;
   -webkit-transition: all 0.3s ease-in-out 0s;
+  -o-transition: all 0.3s ease-in-out 0s;
   transition: all 0.3s ease-in-out 0s; }
 
 input::-webkit-input-placeholder {
@@ -6604,6 +6623,7 @@ textarea {
   color: var(--color-primary-inverse);
   font-weight: 600;
   -webkit-transition: .3s all ease-in-out;
+  -o-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out;
   border-radius: var(--radius-1); }
   .form input[type="submit"]:hover {
@@ -6625,6 +6645,7 @@ textarea {
   color: var(--color-primary);
   font-weight: 600;
   -webkit-transition: .3s all ease-in-out;
+  -o-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out;
   border-radius: var(--radius-1); }
 
@@ -6642,6 +6663,7 @@ textarea {
   color: var(--color-primary);
   font-weight: 600;
   -webkit-transition: .3s all ease-in-out;
+  -o-transition: .3s all ease-in-out;
   transition: .3s all ease-in-out;
   border-radius: var(--radius-1); }
 
@@ -6752,6 +6774,7 @@ input[type=file] {
           box-shadow: inset 0 0 0 1px var(--color-gray-300);
   -webkit-transition: background 250ms ease, -webkit-box-shadow 250ms ease;
   transition: background 250ms ease, -webkit-box-shadow 250ms ease;
+  -o-transition: background 250ms ease, box-shadow 250ms ease;
   transition: background 250ms ease, box-shadow 250ms ease;
   transition: background 250ms ease, box-shadow 250ms ease, -webkit-box-shadow 250ms ease; }
 
@@ -6789,9 +6812,11 @@ input[type=file] {
 .radio .input-helper:after,
 .radio .input-helper:before {
   -webkit-transition: all;
+  -o-transition: all;
   transition: all;
   -webkit-transition-duration: 250ms;
-  transition-duration: 250ms;
+  -o-transition-duration: 250ms;
+     transition-duration: 250ms;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   position: absolute;
@@ -6808,11 +6833,13 @@ input[type=file] {
 .checkbox input:checked + .input-helper:after {
   width: 10px;
   -webkit-transition-delay: 180ms;
+       -o-transition-delay: 180ms;
           transition-delay: 180ms; }
 
 .checkbox input:checked + .input-helper:before {
   width: 4px;
   -webkit-transition-delay: 0ms;
+       -o-transition-delay: 0ms;
           transition-delay: 0ms; }
 
 .checkbox .input-helper:before, .checkbox .input-helper:after {
@@ -6828,6 +6855,7 @@ input[type=file] {
       -ms-transform-origin: center left;
           transform-origin: center left;
   -webkit-transition: width 200ms ease;
+  -o-transition: width 200ms ease;
   transition: width 200ms ease; }
 
 .checkbox .input-helper:after {
@@ -6835,6 +6863,7 @@ input[type=file] {
       -ms-transform: rotate(-50deg);
           transform: rotate(-50deg);
   -webkit-transition-delay: 0ms;
+       -o-transition-delay: 0ms;
           transition-delay: 0ms;
   border-radius: 0 3px 3px 0; }
 
@@ -6845,6 +6874,7 @@ input[type=file] {
   left: 5px;
   bottom: 9.1px;
   -webkit-transition-delay: 180ms;
+       -o-transition-delay: 180ms;
           transition-delay: 180ms;
   border-radius: 3px 0 0 3px; }
 
@@ -6932,6 +6962,7 @@ textarea[disabled] {
       position: relative;
       cursor: pointer;
       -webkit-transition: .3s all ease-in-out;
+      -o-transition: .3s all ease-in-out;
       transition: .3s all ease-in-out;
       white-space: nowrap; }
 
@@ -7570,6 +7601,7 @@ html[dir="rtl"] .fld-date, html[dir="rtl"] #grpcls_start_datetime, html[dir="rtl
   overflow: hidden; }
   .progress__bar {
     -webkit-transition: width .6s ease;
+    -o-transition: width .6s ease;
     transition: width .6s ease;
     background-color: currentColor;
     display: -webkit-box;
@@ -8601,6 +8633,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
       visibility: hidden;
       z-index: 1;
       -webkit-transition: all 0.2s;
+      -o-transition: all 0.2s;
       transition: all 0.2s; }
       .share__target:before {
         position: absolute;
@@ -8729,6 +8762,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
 @media (min-width: 576px) {
   .table--styled tr {
     -webkit-transition: all 0.4s;
+    -o-transition: all 0.4s;
     transition: all 0.4s; }
   .table--styled td {
     background-color: var(--color-white);
@@ -9231,6 +9265,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
   opacity: 0;
   filter: alpha(opacity=0);
   -webkit-transition: all 300ms;
+  -o-transition: all 300ms;
   transition: all 300ms;
   -webkit-transform-origin: top center;
   -ms-transform-origin: top center;
@@ -9333,6 +9368,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
     opacity: 1;
     visibility: visible;
     -webkit-transition: all 0.5s;
+    -o-transition: all 0.5s;
     transition: all 0.5s; }
 
 .btn .tooltip {
@@ -9562,12 +9598,14 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
     background-color: #d8d8d9;
     border-radius: 60px;
     -webkit-transition: background 0.4s;
+    -o-transition: background 0.4s;
     transition: background 0.4s; }
   .switch__label + .switch__handle:after {
     width: 20px;
     background-color: #fff;
     border-radius: 100%;
     -webkit-transition: margin 0.4s;
+    -o-transition: margin 0.4s;
     transition: margin 0.4s;
     top: 3px;
     bottom: 3px;
@@ -9706,6 +9744,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
         align-self: flex-start;
     border-radius: 60px;
     -webkit-transition: all 0.4s;
+    -o-transition: all 0.4s;
     transition: all 0.4s;
     margin-left: auto; }
     .alert__close:before {
@@ -11895,6 +11934,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
   bottom: 0 !important;
   -webkit-transition: -webkit-transform .5s ease-out;
   transition: -webkit-transform .5s ease-out;
+  -o-transition: transform .5s ease-out;
   transition: transform .5s ease-out;
   transition: transform .5s ease-out, -webkit-transform .5s ease-out;
   display: -webkit-box;
@@ -11979,6 +12019,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
           transform: translateY(0);
   -webkit-transition: -webkit-transform .5s ease-out;
   transition: -webkit-transform .5s ease-out;
+  -o-transition: transform .5s ease-out;
   transition: transform .5s ease-out;
   transition: transform .5s ease-out, -webkit-transform .5s ease-out;
   opacity: 1;
@@ -13588,6 +13629,7 @@ a.fc-event:hover {
   border-right: 0;
   background: #428bca;
   background: -webkit-gradient(linear, left bottom, left top, from(#428bca), to(#7fc3e8));
+  background: -o-linear-gradient(bottom, #428bca 0%, #7fc3e8 100%);
   background: linear-gradient(to top, #428bca 0%, #7fc3e8 100%);
   /* W3C */
   border-radius: 16px 0 0 16px;
@@ -13715,6 +13757,7 @@ body[class*="jconfirm-no-scroll-"] {
   right: 0;
   bottom: 0;
   -webkit-transition: opacity 0.4s;
+  -o-transition: opacity 0.4s;
   transition: opacity 0.4s; }
 
 .jconfirm .jconfirm-bg.jconfirm-bg-h {
@@ -13744,11 +13787,13 @@ body[class*="jconfirm-no-scroll-"] {
 .jconfirm .jconfirm-box-container {
   -webkit-transition: -webkit-transform;
   transition: -webkit-transform;
+  -o-transition: transform;
   transition: transform;
   transition: transform, -webkit-transform; }
 
 .jconfirm .jconfirm-box-container.jconfirm-no-transition {
   -webkit-transition: none !important;
+  -o-transition: none !important;
   transition: none !important; }
 
 .jconfirm .jconfirm-box {
@@ -13983,6 +14028,7 @@ body[class*="jconfirm-no-scroll-"] {
   margin-bottom: 15px;
   height: auto;
   -webkit-transition: height 0.4s ease-in;
+  -o-transition: height 0.4s ease-in;
   transition: height 0.4s ease-in;
   display: inline-block;
   width: 100%;
@@ -14043,6 +14089,7 @@ body[class*="jconfirm-no-scroll-"] {
   transition: opacity 0.1s ease, background-color 0.1s ease, color 0.1s ease, background 0.1s ease, -webkit-box-shadow 0.1s ease;
   -webkit-transition: opacity 0.1s ease, background-color 0.1s ease, color 0.1s ease, background 0.1s ease, -webkit-box-shadow 0.1s ease;
   transition: opacity 0.1s ease, background-color 0.1s ease, color 0.1s ease, background 0.1s ease, -webkit-box-shadow 0.1s ease;
+  -o-transition: opacity 0.1s ease, background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
   transition: opacity 0.1s ease, background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
   transition: opacity 0.1s ease, background-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease, background 0.1s ease, -webkit-box-shadow 0.1s ease;
   -webkit-tap-highlight-color: transparent;
@@ -14054,6 +14101,7 @@ body[class*="jconfirm-no-scroll-"] {
   color: #fff;
   text-shadow: none;
   -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
   transition: background 0.2s; }
 
 .jconfirm .jconfirm-box .jconfirm-buttons button.btn-blue:hover {
@@ -14065,6 +14113,7 @@ body[class*="jconfirm-no-scroll-"] {
   color: #fff;
   text-shadow: none;
   -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
   transition: background 0.2s; }
 
 .jconfirm .jconfirm-box .jconfirm-buttons button.btn-green:hover {
@@ -14076,6 +14125,7 @@ body[class*="jconfirm-no-scroll-"] {
   color: #fff;
   text-shadow: none;
   -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
   transition: background 0.2s; }
 
 .jconfirm .jconfirm-box .jconfirm-buttons button.btn-red:hover {
@@ -14087,6 +14137,7 @@ body[class*="jconfirm-no-scroll-"] {
   color: #fff;
   text-shadow: none;
   -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
   transition: background 0.2s; }
 
 .jconfirm .jconfirm-box .jconfirm-buttons button.btn-orange:hover {
@@ -14098,6 +14149,7 @@ body[class*="jconfirm-no-scroll-"] {
   color: #000;
   text-shadow: none;
   -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
   transition: background 0.2s; }
 
 .jconfirm .jconfirm-box .jconfirm-buttons button.btn-default:hover {
@@ -14109,6 +14161,7 @@ body[class*="jconfirm-no-scroll-"] {
   color: #fff;
   text-shadow: none;
   -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
   transition: background 0.2s; }
 
 .jconfirm .jconfirm-box .jconfirm-buttons button.btn-purple:hover {
@@ -14120,6 +14173,7 @@ body[class*="jconfirm-no-scroll-"] {
   color: #fff;
   text-shadow: none;
   -webkit-transition: background 0.2s;
+  -o-transition: background 0.2s;
   transition: background 0.2s; }
 
 .jconfirm .jconfirm-box .jconfirm-buttons button.btn-dark:hover {
@@ -14227,6 +14281,7 @@ body[class*="jconfirm-no-scroll-"] {
   font-weight: bold;
   text-shadow: none;
   -webkit-transition: background 0.1s;
+  -o-transition: background 0.1s;
   transition: background 0.1s;
   color: white; }
 
@@ -14321,6 +14376,7 @@ body[class*="jconfirm-no-scroll-"] {
 .jconfirm .jconfirm-box {
   opacity: 1;
   -webkit-transition-property: all;
+  -o-transition-property: all;
   transition-property: all; }
 
 .jconfirm .jconfirm-box.jconfirm-animation-top,
@@ -14589,6 +14645,7 @@ body[class*="jconfirm-no-scroll-"] {
 .jconfirm.jconfirm-modern .jconfirm-box div.jconfirm-title-c .jconfirm-icon-c {
   -webkit-transition: -webkit-transform 0.5s;
   transition: -webkit-transform 0.5s;
+  -o-transition: transform 0.5s;
   transition: transform 0.5s;
   transition: transform 0.5s, -webkit-transform 0.5s;
   -webkit-transform: scale(0);
@@ -14614,6 +14671,7 @@ body[class*="jconfirm-no-scroll-"] {
   font-weight: bold;
   text-transform: uppercase;
   -webkit-transition: background 0.1s;
+  -o-transition: background 0.1s;
   transition: background 0.1s;
   padding: 10px 20px; }
 
@@ -15164,7 +15222,8 @@ input.ui-button::-moz-focus-inner {
   white-space: nowrap;
   width: 90%;
   overflow: hidden;
-  text-overflow: ellipsis; }
+  -o-text-overflow: ellipsis;
+     text-overflow: ellipsis; }
 
 .ui-dialog .ui-dialog-titlebar-close {
   position: absolute;
@@ -15368,7 +15427,8 @@ input.ui-button::-moz-focus-inner {
   display: block;
   margin-right: 20px;
   overflow: hidden;
-  text-overflow: ellipsis; }
+  -o-text-overflow: ellipsis;
+     text-overflow: ellipsis; }
 
 .ui-selectmenu-button.ui-button {
   text-align: left;
@@ -16327,6 +16387,7 @@ a.ui-button:active {
   background: var(--color-secondary);
   color: #fff;
   -webkit-transition: 0.5s all ease;
+  -o-transition: 0.5s all ease;
   transition: 0.5s all ease; }
 
 .dropdown-menu {
@@ -16673,7 +16734,8 @@ a.ui-button:active {
     display: block;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+       text-overflow: ellipsis;
     position: relative; }
     .xdsoft_datetimepicker .xdsoft_month > span:after {
       position: absolute;
@@ -16698,7 +16760,8 @@ a.ui-button:active {
     display: block;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+       text-overflow: ellipsis;
     position: relative; }
     .xdsoft_datetimepicker .xdsoft_year > span:after {
       position: absolute;
@@ -17120,7 +17183,7 @@ div.tagsinput div {
   padding: 0 20px 0 20px;
   color: #646464; }
 
-@media only screen and (-webkit-min-device-pixel-ratio: 1.5), only screen and (min-device-pixel-ratio: 1.5), (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+@media only screen and (-webkit-min-device-pixel-ratio: 1.5), only screen and (min-device-pixel-ratio: 1.5), (-webkit-min-device-pixel-ratio: 2), (-o-min-device-pixel-ratio: 2/1), (min-resolution: 192dpi) {
   .rating-f .br-widget a {
     /* background: url('../images/star@2x.png');
         background-size: 24px 48px; */ } }
@@ -17244,6 +17307,7 @@ a.view-teacher-link {
   border: none;
   outline: none;
   -webkit-transition: 0.4s;
+  -o-transition: 0.4s;
   transition: 0.4s; }
 
 /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
@@ -17394,6 +17458,7 @@ ul.list-accordion li .iss_accordion {
   font-weight: 600;
   margin-right: 10px;
   -webkit-transition: 0.3s all ease-in-out;
+  -o-transition: 0.3s all ease-in-out;
   transition: 0.3s all ease-in-out; }
 
 .cookie-consent .checkbox input[type="checkbox"][disabled] {

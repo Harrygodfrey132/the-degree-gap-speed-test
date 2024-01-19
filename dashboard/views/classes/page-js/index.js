@@ -50,7 +50,8 @@ $.datepicker.setDefaults($.datepicker.regional['']);
     };
     addForm = function (classId) {
         fcom.ajax(fcom.makeUrl('Classes', 'addForm'), {classId: classId}, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response);
+            // $.facebox(response, 'facebox-medium');
             bindDatetimePicker("#grpcls_start_datetime");
         });
     };
