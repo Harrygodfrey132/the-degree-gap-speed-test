@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
-$commission = ($order['ordcls_commission'] / 100) * $order['ordcls_amount'];
+$commission = !empty(FatUtility::float($order['ordcls_teacher_paid'])) ?  MyUtility::formatMoney(($order['ordcls_commission'] / 100) * $order['ordcls_teacher_paid']) : '--' ;
 ?>
 
 <div class="card-head">
@@ -68,7 +68,7 @@ $commission = ($order['ordcls_commission'] / 100) * $order['ordcls_amount'];
         </tr>
         <tr>
             <th><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?>:</th>
-            <td><?php echo MyUtility::formatMoney($commission); ?></td>
+            <td><?php echo $commission; ?></td>
         </tr>
         <?php if(User::isAffiliateEnabled()) { ?>
         <tr>

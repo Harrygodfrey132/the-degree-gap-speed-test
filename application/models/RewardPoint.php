@@ -49,6 +49,11 @@ class RewardPoint extends MyAppModel
             return true;
         }
         $user = User::getDetail($this->userId); 
+        
+        if(User::isAffilate($user['user_referred_by'])){
+            return true;
+        }
+        
         if($user['user_is_affiliate'] == AppConstant::NO){
 
             $rewards = FatApp::getConfig('CONF_REFERENT_REGISTER_REWARDS');
@@ -65,10 +70,6 @@ class RewardPoint extends MyAppModel
                 }
             }
         }       
-        
-        if(User::isAffilate($user['user_referred_by'])){
-            return true;
-        }
         
         $rewards = FatApp::getConfig('CONF_REFERRER_REGISTER_REWARDS');
         if ($rewards > 0) {
