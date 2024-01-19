@@ -855,3 +855,4 @@ ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.2.20240115' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.3.20240118' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.4.20240119' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
