@@ -1132,6 +1132,8 @@ class Issue extends MyAppModel
                 $this->error = $notifi->getError();
                 return false;
             }
+
+            $txn->sendEmail();
             $affiliateCommission += $commission;
         }      
         return true;

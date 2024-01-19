@@ -803,6 +803,9 @@ class User extends MyAppModel
         if (!$notifi->sendNotification($vars)) {
             return false;
         }
+        
+        $txn->sendEmail();
+
         return true;
     }
     
