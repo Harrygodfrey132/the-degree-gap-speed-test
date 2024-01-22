@@ -785,7 +785,8 @@ class User extends MyAppModel
         }        
         
         $affiliate = User::getDetail($user['user_referred_by']);
-        if(empty($affiliate) || $affiliate['user_verified'] == NULL || $affiliate['user_is_affiliate'] == AppConstant::NO){
+        if(empty($affiliate) || $affiliate['user_verified'] == NULL || $affiliate['user_is_affiliate'] == AppConstant::NO ||
+        $affiliate['user_active'] == AppConstant::INACTIVE ){
             return true;
         }
         $username = $user['user_first_name'] . ' ' . $user['user_last_name'];

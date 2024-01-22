@@ -89,7 +89,7 @@ class AffiliateCommission extends MyAppModel
         ]);
         $srch->addCondition('user.user_id', 'IN', $userIds);
         $srch->addCondition('user.user_active', '=', AppConstant::YES);
-        $srch->addCondition('user.user_is_affiliate', '=', AppConstant::NO); 
+        $srch->addCondition('user.user_is_affiliate', '=', AppConstant::YES); 
         $srch->addDirectCondition('user.user_deleted IS NULL');
         $srch->addDirectCondition('affiliate.user_deleted IS NULL');
         $srch->addOrder('afcomm_user_id', 'DESC');
