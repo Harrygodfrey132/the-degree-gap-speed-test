@@ -1198,7 +1198,8 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
                     'ordles_status', 'ordles_duration', 'ordles_commission', 'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordles_offline as is_offline', 
-                    'ordles_address as teacher_address','ordles_affiliate_commission','ordles_reward_discount','ordles_discount','ordles.ordles_teacher_paid AS teacher_amount'
+                    'ordles_address as teacher_address','ordles_affiliate_commission','ordles_reward_discount','ordles_discount',
+                    'IFNULL(ordles.ordles_teacher_paid, 0) AS teacher_amount','IFNULL(ordles.ordles_refund, 0) AS ordles_refund',
                 ]);
                 break;
             case Order::TYPE_SUBSCR:
@@ -1211,8 +1212,8 @@ class Order extends MyAppModel
                     'teacher.user_timezone', 'teacher.user_country_id', 'teacher.user_first_name', 'teacher.user_last_name', 'teacher.user_email',
                     'ordles_id', 'ordles_order_id', 'ordles_type', 'ordles_teacher_id', 'ordles_amount', 'ordles_tlang_id', 'order_item_count', 'ordles_lesson_starttime', 'ordles_lesson_endtime',
                     'ordles_status', 'ordles_duration', 'ordles_commission', 'teacher.user_timezone', 'ordsub_startdate', 'ordsub_enddate', 'ordsub_status', 'ordsub_created',
-                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordsub_offline as is_offline', 'ordles_address as teacher_address','ordles_affiliate_commission','ordles_reward_discount','ordles_discount',
-                    'ordles.ordles_teacher_paid AS teacher_amount'
+                    'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'order_addedon', 'ordsub_offline as is_offline', 'ordles_address as teacher_address','ordles_affiliate_commission',
+                    'ordles_reward_discount','ordles_discount','IFNULL(ordles.ordles_teacher_paid, 0) AS teacher_amount','IFNULL(ordles.ordles_refund, 0) AS ordles_refund'
                 ]);
                 break;
             case Order::TYPE_GCLASS:
@@ -1229,7 +1230,8 @@ class Order extends MyAppModel
                     'ordcls_id', 'ordcls_status', 'ordcls_order_id', 'grpcls_teacher_id', 'ordcls_amount', 'grpcls_tlang_id', 'grpcls_total_seats',
                     'grpcls_start_datetime', 'grpcls_end_datetime', 'ordcls_commission', 'grpcls_duration', 'ordcls_amount',
                     'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name', 'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon', 'grpcls_offline as is_offline',
-                    'ordcls_address as teacher_address','ordcls_affiliate_commission','ordcls_discount','ordcls_reward_discount','ordcls_teacher_paid AS teacher_amount'
+                    'ordcls_address as teacher_address','ordcls_affiliate_commission','ordcls_discount','ordcls_reward_discount',
+                    'IFNULL(ordcls_teacher_paid, 0) AS teacher_amount','IFNULL(ordcls_refund, 0) AS ordcls_refund',
                 ]);
                 break;
             case Order::TYPE_PACKGE:
@@ -1252,7 +1254,8 @@ class Order extends MyAppModel
                     'package.grpcls_end_datetime as package_end',
                     'IFNULL(tlanglang.tlang_name, tlang.tlang_identifier) as tlang_name',
                     'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title', 'order_addedon',
-                    'ordpkg_offline as is_offline', 'ordcls_address as teacher_address','ordcls_affiliate_commission','ordpkg_discount','ordpkg_reward_discount','ordcls_teacher_paid AS teacher_amount'
+                    'ordpkg_offline as is_offline', 'ordcls_address as teacher_address','ordcls_affiliate_commission','ordpkg_discount','ordpkg_reward_discount',
+                    'IFNULL(ordcls_teacher_paid, 0) AS teacher_amount','IFNULL(ordcls_refund, 0) AS ordcls_refund', 'ordcls_discount','ordcls_reward_discount',
                 ]);
                 break;
             case Order::TYPE_COURSE:
@@ -1273,7 +1276,9 @@ class Order extends MyAppModel
                     'ordcrs.ordcrs_amount',
                     'teacher.user_email',
                     'ordcrs.ordcrs_status',
-                    'ordcrs.ordcrs_commission', 'order_addedon','ordcrs_affiliate_commission','ordcrs_discount','ordcrs.ordcrs_teacher_paid AS teacher_amount'
+                    'ordcrs.ordcrs_commission', 'order_addedon','ordcrs_affiliate_commission','ordcrs_discount',
+                    'IFNULL(ordcrs.ordcrs_teacher_paid, 0) AS teacher_amount','IFNULL(ordcrs_refund, 0) AS ordcrs_refund',
+
                 ]);
                 break;
             case Order::TYPE_WALLET:
@@ -1286,21 +1291,29 @@ class Order extends MyAppModel
         $srch->doNotCalculateRecords();
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
         
-        if($orderType == Order::TYPE_LESSON || $orderType == Order::TYPE_SUBSCR || $orderType == Order::TYPE_GCLASS ||  $orderType == Order::TYPE_PACKGE){
-            $teacherAmount =  array_sum(array_column($orders,'teacher_amount'));
-            $orders[0]['teacher_amount'] =  $teacherAmount;
-       
-        }       
+        $commAmount = 0.00;      
         foreach ($orders as $key => $order) {       
             $orders[$key]['order_addedon'] = MyDate::convert($order['order_addedon']);
             if ($orderType == Order::TYPE_LESSON || $orderType == Order::TYPE_SUBSCR) {
                 $orders[$key]['ordles_lesson_starttime'] = MyDate::convert($order['ordles_lesson_starttime']);
                 $orders[$key]['ordles_lesson_endtime'] = MyDate::convert($order['ordles_lesson_endtime']);
+                if($orders[$key]['teacher_amount'] > 0){
+                    $commAmount += ($orders[$key]['ordles_amount'] - ($orders[$key]['ordles_discount'] + $orders[$key]['ordles_reward_discount'] + $orders[$key]['ordles_refund'])) * ($orders[$key]['ordles_commission']) / 100;
+                }
             } elseif ($orderType == Order::TYPE_GCLASS || $orderType == Order::TYPE_PACKGE) {
                 $orders[$key]['grpcls_start_datetime'] = MyDate::convert($order['grpcls_start_datetime']);
                 $orders[$key]['grpcls_end_datetime'] = MyDate::convert($order['grpcls_end_datetime']);
+                if($orders[$key]['teacher_amount'] > 0){ 
+                    $commAmount += ($orders[$key]['ordcls_amount'] - ($orders[$key]['ordcls_discount'] + $orders[$key]['ordcls_reward_discount'] + $orders[$key]['ordcls_refund'])) * ($orders[$key]['ordcls_commission']) / 100;
+                }
+            }
+            elseif($orderType == Order::TYPE_COURSE){
+                $commAmount += ($orders[$key]['ordcrs_amount'] - ($orders[$key]['ordcrs_discount'] + $orders[$key]['ordcrs_refund']))* ($orders[$key]['ordcrs_commission']) / 100;
             }
         }
+
+        $orders[0]['admin_commission'] =  $commAmount;
+
         return $orders;
     }
 
@@ -1436,5 +1449,5 @@ class Order extends MyAppModel
     {
         $this->rewardPoint = $point;
         $this->rewardValue = $value;
-    }   
+    }
 }

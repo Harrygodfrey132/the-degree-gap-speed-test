@@ -1,9 +1,9 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
-$commission = !empty(FatUtility::float($order['ordles_teacher_paid'])) ? MyUtility::formatMoney(($order['ordles_commission'] / 100) * $order['ordles_teacher_paid']) : '--' ;
-?>
+$commission = !empty(FatUtility::float($order['ordles_teacher_paid'])) ? MyUtility::formatMoney(($order['ordles_amount'] - ($order['ordles_discount'] + $order['ordles_reward_discount'] + $order['ordles_refund'])) * ($order['ordles_commission']) / 100) : '--' ;
 
+?>
 <div class="card-head">
     <div class="card-head-label">
         <h3 class="card-head-title"><?php echo Label::getLabel('LBL_VIEW_LESSON_DETAIL'); ?></h3>
