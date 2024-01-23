@@ -1298,17 +1298,17 @@ class Order extends MyAppModel
                 $orders[$key]['ordles_lesson_starttime'] = MyDate::convert($order['ordles_lesson_starttime']);
                 $orders[$key]['ordles_lesson_endtime'] = MyDate::convert($order['ordles_lesson_endtime']);
                 if($order['teacher_amount'] > 0){
-                    $commAmount += ($order['ordles_amount'] - ($order['ordles_discount'] + $order['ordles_reward_discount'] + $order['ordles_refund'])) * ($order['ordles_commission']) / 100;
+                    $commAmount += ($order['ordles_amount'] - $order['ordles_refund']) * ($order['ordles_commission']) / 100;
                 }
             } elseif ($orderType == Order::TYPE_GCLASS || $orderType == Order::TYPE_PACKGE) {
                 $orders[$key]['grpcls_start_datetime'] = MyDate::convert($order['grpcls_start_datetime']);
                 $orders[$key]['grpcls_end_datetime'] = MyDate::convert($order['grpcls_end_datetime']);
                 if($orders[$key]['teacher_amount'] > 0){ 
-                    $commAmount += ($order['ordcls_amount'] - ($order['ordcls_discount'] + $order['ordcls_reward_discount'] + $order['ordcls_refund'])) * ($order['ordcls_commission']) / 100;
+                    $commAmount += ($order['ordcls_amount'] - $order['ordcls_refund']) * ($order['ordcls_commission']) / 100;
                 }
             }
             elseif($orderType == Order::TYPE_COURSE){
-                $commAmount += ($order['ordcrs_amount'] - ($order['ordcrs_discount'] + $order['ordcrs_refund']))* ($order['ordcrs_commission']) / 100;
+                $commAmount += ($order['ordcrs_amount'] - $order['ordcrs_refund'])* ($order['ordcrs_commission']) / 100;
             }
         }
 
