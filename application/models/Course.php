@@ -164,14 +164,15 @@ class Course extends MyAppModel
      * Get Approval Requests Status List
      *
      * @param integer $key
+     * @param integer $langId
      * @return string|array
      */
-    public static function getRequestStatuses(int $key = null)
+    public static function getRequestStatuses(int $key = null, int $langId = 0)
     {
         $arr = [
-            static::REQUEST_PENDING => Label::getLabel('LBL_PENDING'),
-            static::REQUEST_APPROVED => Label::getLabel('LBL_APPROVED'),
-            static::REQUEST_DECLINED => Label::getLabel('LBL_DECLINED')
+            static::REQUEST_PENDING => Label::getLabel('LBL_PENDING', $langId),
+            static::REQUEST_APPROVED => Label::getLabel('LBL_APPROVED', $langId),
+            static::REQUEST_DECLINED => Label::getLabel('LBL_DECLINED', $langId)
         ];
         return AppConstant::returArrValue($arr, $key);
     }
@@ -180,14 +181,15 @@ class Course extends MyAppModel
      * Get Refund Requests Status List
      *
      * @param integer $key
+     * @param integer $langId
      * @return string|array
      */
-    public static function getRefundStatuses(int $key = null)
+    public static function getRefundStatuses(int $key = null, int $langId = 0)
     {
         $arr = [
-            static::REFUND_PENDING => Label::getLabel('LBL_REFUND_PENDING'),
-            static::REFUND_APPROVED => Label::getLabel('LBL_REFUND_APPROVED'),
-            static::REFUND_DECLINED => Label::getLabel('LBL_REFUND_DECLINED')
+            static::REFUND_PENDING => Label::getLabel('LBL_REFUND_PENDING', $langId),
+            static::REFUND_APPROVED => Label::getLabel('LBL_REFUND_APPROVED', $langId),
+            static::REFUND_DECLINED => Label::getLabel('LBL_REFUND_DECLINED', $langId)
         ];
         return AppConstant::returArrValue($arr, $key);
     }
@@ -323,7 +325,7 @@ class Course extends MyAppModel
         $vars = [
             '{username}' => ucwords($data['user_first_name'] . ' ' . $data['user_last_name']),
             '{course_title}' => ucwords($data['coapre_title']),
-            '{request_status}' => static::getRequestStatuses($data['coapre_status']),
+            '{request_status}' => static::getRequestStatuses($data['coapre_status'], $this->langId),
             '{admin_comment}' => empty($data['coapre_remark']) ? Label::getLabel('LBL_NA') : nl2br($data['coapre_remark']),
         ];
         $mail->setVariables($vars);
@@ -422,7 +424,7 @@ class Course extends MyAppModel
         $vars = [
             '{username}' => ucwords($data['user_first_name'] . ' ' . $data['user_last_name']),
             '{course_title}' => ucwords($data['course_title']),
-            '{request_status}' => static::getRefundStatuses($data['corere_status']),
+            '{request_status}' => static::getRefundStatuses($data['corere_status'], $data['user_lang_id']),
             '{admin_comment}' => empty($data['corere_remark']) ? Label::getLabel('LBL_NA') : nl2br($data['corere_remark']),
         ];
         $mail->setVariables($vars);
@@ -948,7 +950,7 @@ class Course extends MyAppModel
             'crsdetail.course_title AS course_title',
         ]);
         $data = FatApp::getDb()->fetch($srch->getResultSet());
-        $mail = new FatMailer($this->langId, 'course_approval_request_email_to_admin');
+        $mail = new FatMailer(FatApp::getConfig('CONF_DEFAULT_LANG'), 'course_approval_request_email_to_admin');
         $vars = [
             '{username}' => ucwords($data['teacher_first_name'] . ' ' . $data['teacher_last_name']),
             '{course_title}' => ucwords($data['course_title']),

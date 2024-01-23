@@ -278,8 +278,9 @@ class Lesson extends MyAppModel
             return false;
         }
         $this->addRescheduleLog($lesson, $post);
+        $langId = ($this->userType == User::LEARNER) ? $lesson['teacher_lang_id'] : $lesson['learner_lang_id'];
         $tlanguageNames = TeachLanguage::getNames($langId, [$lesson['ordles_tlang_id']]);
-        $lesson['tlang_name'] = $tlanguageNames[$lesson['ordles_tlang_id']] ?? Label::getLabel('LBL_TRIAL');
+        $lesson['tlang_name'] = $tlanguageNames[$lesson['ordles_tlang_id']] ?? Label::getLabel('LBL_TRIAL', $langId);
         $lesson = array_merge($lesson, $post);
         $this->deleteGoogleEvent($lesson);
         if ($this->userType == User::LEARNER) {
@@ -917,7 +918,7 @@ class Lesson extends MyAppModel
                 <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . $record['tlang_name'] . '</td>
                 <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . MyDate::showDate($date) . '</td>
                 <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . $time . '</td>
-                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . Label::getLabel('LBL_N/A') . '</td>
+                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . Label::getLabel('LBL_N/A', $lesson['teacher_lang_id']) . '</td>
             </tr>';
             $count++;
         }
@@ -978,7 +979,7 @@ class Lesson extends MyAppModel
             '{lesson_date}' => MyDate::showDate($lesson['ordles_lesson_starttime']),
             '{lesson_start_time}' => MyDate::showTime($lesson['ordles_lesson_starttime']),
             '{lesson_end_time}' => MyDate::showTime($lesson['ordles_lesson_endtime']),
-            '{action}' => Label::getLabel('LBL_RESCHEDULED'),
+            '{action}' => Label::getLabel('LBL_RESCHEDULED', $lesson['teacher_lang_id']),
             '{lesson_url}' => $link,
             '{learner_comment}' => nl2br($lesson['comment'])
         ];
@@ -1011,7 +1012,7 @@ class Lesson extends MyAppModel
             '{learner_name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
             '{teacher_name}' => $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'],
             '{lesson_name}' => $lesson['tlang_name'],
-            '{action}' => Label::getLabel('LBL_RESCHEDULED'),
+            '{action}' => Label::getLabel('LBL_RESCHEDULED', $lesson['learner_lang_id']),
             '{lesson_url}' => $link,
             '{teacher_comment}' => nl2br($lesson['comment'])
         ];
@@ -1047,12 +1048,12 @@ class Lesson extends MyAppModel
         $vars = [
             '{learner_name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
             '{teacher_name}' => $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'],
-            '{lesson_name}' => !empty($languageName) ? $languageName : Label::getLabel('LBL_TRIAL'),
+            '{lesson_name}' => !empty($languageName) ? $languageName : Label::getLabel('LBL_TRIAL', $langId),
             '{teacher_comment}' => nl2br($lesson['comment']),
-            '{action}' => Label::getLabel('LBL_CANCELED'),
+            '{action}' => Label::getLabel('LBL_CANCELED', $langId),
             '{lesson_url}' => $link,
         ];
-        $mail = new FatMailer($lesson['learner_lang_id'], 'teacher_lesson_cancelled_email');
+        $mail = new FatMailer($langId, 'teacher_lesson_cancelled_email');
         $mail->setVariables($vars);
         if (!$mail->sendMail([$lesson['learner_email']])) {
             $this->error = $mail->getError();
@@ -1084,12 +1085,12 @@ class Lesson extends MyAppModel
         $vars = [
             '{learner_name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
             '{teacher_name}' => $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'],
-            '{lesson_name}' => !empty($languageName) ? $languageName : Label::getLabel('LBL_TRIAL'),
+            '{lesson_name}' => !empty($languageName) ? $languageName : Label::getLabel('LBL_TRIAL', $langId),
             '{lesson_date}' => '',
             '{lesson_start_time}' => '',
             '{lesson_end_time}' => '',
             '{learner_comment}' => nl2br($lesson['comment']),
-            '{action}' => Label::getLabel('LBL_CANCELED'),
+            '{action}' => Label::getLabel('LBL_CANCELED', $langId),
             '{lesson_url}' => $link,
         ];
         if (!empty($lesson['ordles_lesson_starttime'])) {
@@ -1099,7 +1100,7 @@ class Lesson extends MyAppModel
             $vars['{lesson_start_time}'] = MyDate::showTime($lesson['ordles_lesson_starttime']);
             $vars['{lesson_end_time}'] = MyDate::showTime($lesson['ordles_lesson_endtime']);
         }
-        $mail = new FatMailer($lesson['teacher_lang_id'], 'learner_cancelled_lesson_email');
+        $mail = new FatMailer($langId, 'learner_cancelled_lesson_email');
         $mail->setVariables($vars);
         if (!$mail->sendMail([$lesson['teacher_email']])) {
             $this->error = $mail->getError();
@@ -1201,7 +1202,7 @@ class Lesson extends MyAppModel
         }
         if ($refund > 0) {
             $txn = new Transaction($lesson['order_user_id'], Transaction::TYPE_LEARNER_REFUND);
-            $comment = Label::getLabel('LBL_CANCEL_LESSON_REFUND_{lesson-id}_{refund-percentage}');
+            $comment = Label::getLabel('LBL_CANCEL_LESSON_REFUND_{lesson-id}_{refund-percentage}', $lesson['learner_lang_id']);
             $comment = str_replace(['{lesson-id}', '{refund-percentage}'], [$lesson['ordles_id'], $refundPercent], $comment);
             if (!$txn->credit($refund, $comment)) {
                 $this->error = $txn->getError();

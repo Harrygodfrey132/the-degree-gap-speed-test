@@ -135,9 +135,9 @@ class Transaction extends MyAppModel
         if (0 >= $langId) {
             $langId = MyUtility::getSiteLangId();
         }
-        $txnTypeLabel = Label::getLabel('LBL_CREDITED');
+        $txnTypeLabel = Label::getLabel('LBL_CREDITED', $langId);
         if ($txn["usrtxn_amount"] < 0) {
-            $txnTypeLabel = Label::getLabel('LBL_DEBITED');
+            $txnTypeLabel = Label::getLabel('LBL_DEBITED', $langId);
         }
         $vars = [
             '{user_first_name}' => $txn["user_first_name"],

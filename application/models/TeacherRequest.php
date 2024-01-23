@@ -63,14 +63,15 @@ class TeacherRequest extends MyAppModel
      * Get Statuses
      * 
      * @param int $key
+     * @param int $langId
      * @return string|array
      */
-    public static function getStatuses(int $key = null)
+    public static function getStatuses(int $key = null, int $langId = 0)
     {
         $arr = [
-            static::STATUS_PENDING => Label::getLabel('LBL_Pending'),
-            static::STATUS_APPROVED => Label::getLabel('LBL_Approved'),
-            static::STATUS_CANCELLED => Label::getLabel('LBL_Cancelled')
+            static::STATUS_PENDING => Label::getLabel('LBL_Pending', $langId),
+            static::STATUS_APPROVED => Label::getLabel('LBL_Approved', $langId),
+            static::STATUS_CANCELLED => Label::getLabel('LBL_Cancelled', $langId)
         ];
         return AppConstant::returArrValue($arr, $key);
     }

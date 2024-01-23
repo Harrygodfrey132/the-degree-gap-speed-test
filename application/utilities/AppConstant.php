@@ -113,13 +113,14 @@ class AppConstant
      * Get Yes No Array
      *
      * @param int $key
+     * @param int $langId
      * @return string|array
      */
-    public static function getYesNoArr(int $key = null)
+    public static function getYesNoArr(int $key =null, int $langId = 0)
     {
         $arr = [
-            static::YES => Label::getLabel('LBL_YES'),
-            static::NO => Label::getLabel('LBL_NO')
+            static::YES => Label::getLabel('LBL_YES', $langId),
+            static::NO => Label::getLabel('LBL_NO', $langId)
         ];
         return static::returArrValue($arr, $key);
     }
@@ -128,6 +129,7 @@ class AppConstant
      * Get Active Array
      *
      * @param int $key
+     * @param int $langId
      * @return string|array
      */
     public static function getActiveArr(int $key = null, int $langId = 0)
