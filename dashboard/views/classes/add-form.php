@@ -39,12 +39,12 @@ if ($isofflineEnabled) {
         <h3 class="card-head-title"><?php echo Label::getLabel('LBL_ADD_GROUP_CLASS'); ?></h3>
     </div>
 </div>
-<div class="form-edit-body p-0">
+<div class="card-body p-0">
     <div class="form-edit-head">
-        <nav class="tab tab-inline">
-            <ul class="tabs-nav">
-                <li>
-                    <a class="active" href="javascript:void(0)"><?php echo Label::getLabel('LBL_GENERAL'); ?></a>
+        <nav class="tabs tabs--line border-bottom-0">
+            <ul>
+                <li class="is-active">
+                    <a  href="javascript:void(0)"><?php echo Label::getLabel('LBL_GENERAL'); ?></a>
                 </li>
                 <?php foreach ($languages as $langId => $language) { ?>
                     <li>

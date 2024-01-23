@@ -1,7 +1,7 @@
 (function ($) {
     var displayInPopup = false;
     $.yocoachmodal = function (data, popupView = false, dialogClassParm = "", modalClassParm = "", bodyClass = "") {
-        modalClass = 'fixed-right ' + modalClassParm;
+        modalClass = ' modal-lg' + modalClassParm;
         var dialogClass = 'modal-dialog-vertical ' + dialogClassParm;
         var bodyClass = 'p-0' + bodyClass;
 

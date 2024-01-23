@@ -306,6 +306,7 @@
   position: relative;
   flex: 1 1 auto;
   padding: var(--bs-modal-padding);
+  &.p-0{padding: 0;}
 }
 
 .modal-footer {
