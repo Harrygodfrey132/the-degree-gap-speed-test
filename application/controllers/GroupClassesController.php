@@ -47,7 +47,7 @@ class GroupClassesController extends MyAppController
         if (!$post = $frm->getFormDataFromArray($posts)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-		$post['verify_zoom'] = 1;
+		/*$post['verify_zoom'] = 1;*/
         $srch = new GroupClassSearch($langId, $userId, $userType);
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
