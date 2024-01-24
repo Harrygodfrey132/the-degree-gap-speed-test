@@ -157,7 +157,7 @@ class BlogPostCategoriesController extends AdminBaseController
         $bpcategory_parent = FatUtility::int($post['bpcategory_parent']);
         unset($post['bpcategory_id']);
         $record = new BlogPostCategory($bpcategory_id);
-        if (count($record::getSubIds($bpcategory_id)) > 0 && $bpcategory_parent>0) {
+        if (count($record::getSubIds($bpcategory_id)) > 0 && $bpcategory_parent>0 && $bpcategory_id>0) {
             FatUtility::dieJsonError(Label::getLabel('LBL_CANNOT_ASSIGN_PARENT_AS_THIS_CATEGORY_HAS_ITS_OWN_SUBCATEGORIES'));
         }
         $ptcSrch = new SearchBase(BlogPost::DB_POST_TO_CAT_TBL, 'ptc');
