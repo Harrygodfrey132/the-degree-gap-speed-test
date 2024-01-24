@@ -1,3 +1,14 @@
+##  TV-1.0.6.20240124(TV-4.8.4.20231229)
+Features:NA
+
+
+Enhancements: NA
+
+Fixes:
+    bug-079288 - Admin Commission on the order detail pages is displayed in percentage.
+      
+-----------------------------------------------------
+
 ##  TV-1.0.5.20240123(TV-4.8.4.20231229)
 Features:NA
 
