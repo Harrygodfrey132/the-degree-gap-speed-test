@@ -1,7 +1,7 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
-$commission = !empty(FatUtility::float($order['ordles_teacher_paid'])) ? MyUtility::formatMoney(($order['ordles_amount'] - ($order['ordles_discount'] + $order['ordles_reward_discount'] + $order['ordles_refund'])) * ($order['ordles_commission']) / 100) : '--' ;
+$commission = !empty($order['ordles_teacher_paid']) ? MyUtility::formatMoney(($order['ordles_amount'] - $order['ordles_refund']) * ($order['ordles_commission']) / 100) : '--' ;
 
 ?>
 <div class="card-head">
