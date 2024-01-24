@@ -229,7 +229,7 @@ class BlogPostCategory extends MyAppModel
         $rows = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($rows as &$row) {
             $row['children'] = self::getParentChilds($langId, $row['bpcategory_id']);
-            $row['countChildBlogPosts'] = BlogPost::getPostsCount($langId, $row['bpcategory_id'], $row['children']);
+            $row['countChildBlogPosts'] = BlogPost::getPostsCount($langId, $row['bpcategory_id'], $row['children'], $row['children']);
         }
         return $rows;
     }

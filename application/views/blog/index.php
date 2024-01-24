@@ -41,7 +41,7 @@
                             <a href="<?php echo MyUtility::makeUrl('Blog', 'category', [$categoryId]); ?>">
                                 <?php
                                 echo $category['bpcategory_name'];
-                                echo ($category['countChildBlogPosts'] > 0) ? " (" . $blogPostCount . ")" : '';
+                                echo ($blogPostCount > 0) ? " (" . $blogPostCount . ")" : '';
                                 ?>
                             </a>
                             <span class="categories-touch-trigger cate-trigger-js"></span>

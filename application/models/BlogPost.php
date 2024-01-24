@@ -97,10 +97,19 @@ class BlogPost extends MyAppModel
      * @param int $bpcategory_id
      * @return array
      */
-    public static function getPostsCount(int $langId, int $bpcategory_id): int
+    public static function getPostsCount(int $langId, int $bpcategory_id, $blogChild = []): int
     {
         $srch = BlogPost::getSearchObject($langId, true, true, true);
         $srch->addCondition('ptc_bpcategory_id', '=', $bpcategory_id);
+        $srch->joinTable(BlogPost::DB_LANG_TBL, 'INNER JOIN', 'bp_l.postlang_post_id = bp.post_id and bp_l.postlang_lang_id = ' . $langId, 'bp_l');
+        if(count($blogChild)>0) {
+            $id = implode(',', array_column($blogChild, 'bpcategory_id'));
+            $srchPost = new SearchBase(BlogPost::DB_POST_TO_CAT_TBL);
+            $srchPost->addDirectCondition('ptc_bpcategory_id  IN ('.$id.')');
+            $postData = FatApp::getDb()->fetchAll($srchPost->getResultSet());
+            $postIds = implode(',', array_column($postData, 'ptc_post_id'));
+            $srch->addDirectCondition('ptc_post_id  NOT IN (' . $postIds . ')');
+        }
         $srch->addGroupby('ptc_bpcategory_id');
         $srch->addFld('COUNT(*) as posts');
         $srch->doNotCalculateRecords();
