@@ -108,7 +108,7 @@ class BlogPost extends MyAppModel
             $srchPost->addDirectCondition('ptc_bpcategory_id  IN ('.$id.')');
             $postData = FatApp::getDb()->fetchAll($srchPost->getResultSet());
             $postIds = implode(',', array_column($postData, 'ptc_post_id'));
-            $srch->addDirectCondition('ptc_post_id  NOT IN (' . $postIds . ')');
+            ($postIds) ? $srch->addDirectCondition('ptc_post_id  NOT IN (' . $postIds . ')'): '';
         }
         $srch->addGroupby('ptc_bpcategory_id');
         $srch->addFld('COUNT(*) as posts');
