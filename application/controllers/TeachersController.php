@@ -78,7 +78,7 @@ class TeachersController extends MyAppController
         $srch->addSearchListingFields();
         $srch->applyPrimaryConditions();
 		$srch->joinSettingTabel();
-        $post['verify_zoom'] = 1;		
+        /*$post['verify_zoom'] = 1;*/	
 		
         $srch->applySearchConditions($post);
         $srch->applyOrderBy($post['sorting']);
@@ -109,8 +109,8 @@ class TeachersController extends MyAppController
         $srch->addCondition('teacher.user_username', '=', $username);
         $srch->applyPrimaryConditions();
 		$srch->joinSettingTabel();
-        $cond = $srch->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
-            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);		
+        /*$cond = $srch->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
+            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);*/		
 		
         $srch->addSearchListingFields();
         $srch->doNotCalculateRecords();
