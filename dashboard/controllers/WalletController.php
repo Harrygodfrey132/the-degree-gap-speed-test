@@ -261,6 +261,7 @@ class WalletController extends DashboardController
         if ($txnFee['fee'] > 0) {
             $withdrawalAmountAfterHTML .= "<small class='-color-secondary transaction-fee'>" . Label::getLabel('LBL_Transaction_Fee') . ' ' . $payoutFee . '</small>';
         }
+        $this->set('txnFee', $payoutFee);
         $withdrawalAmountFld->htmlAfterField = $withdrawalAmountAfterHTML;
         return $form;
     }
