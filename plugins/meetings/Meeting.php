@@ -447,7 +447,7 @@ class Meeting extends FatModel
         // student check
         $settingData = UserSetting::getSettings($userId, ['user_zoom_status']);
 
-        $msg = Label::getLabel('MSG_EITHER_ZOOM_ACCOUNT_NOT_CREATED_OR_UN_VERIFIED');
+        $msg = Label::getLabel('MSG_EITHER_USER_ZOOM_ACCOUNT_NOT_CREATED_OR_UN_VERIFIED');
         if (is_array($settingData) && count($settingData) > 0) {
             if (ZoomMeeting::ACC_SYNCED_AND_VERIFIED == $settingData['user_zoom_status']) {
                 $verified = true;
@@ -472,7 +472,7 @@ class Meeting extends FatModel
             $verified = false;
             $settingData = UserSetting::getSettings($teacherId, ['user_zoom_status']);
 
-            $msg = Label::getLabel('MSG_ZOOM_INVALID_REQUEST_FOR_TEACHER');
+            $msg = Label::getLabel('MSG_EITHER_TEACHER_ZOOM_ACCOUNT_NOT_CREATED_OR_UN_VERIFIED');
             if (is_array($settingData) && count($settingData) > 0) {
                 if (ZoomMeeting::ACC_SYNCED_AND_VERIFIED == $settingData['user_zoom_status']) {
                     $verified = true;
