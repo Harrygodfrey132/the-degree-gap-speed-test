@@ -499,7 +499,7 @@ class LessonSearch extends YocoachSearch
         $frm->addDateField(Label::getLabel('LBL_LESSON_ENDDATE'), 'ordles_lesson_endtime', '', ['readonly' => 'readonly']);
         $frm->addRadioButtons(Label::getLabel('LBL_VIEW'), 'view', AppConstant::getDisplayViews(), AppConstant::VIEW_LISTING);
         $frm->addRadioButtons(Label::getLabel('LBL_STATUS'), 'ordles_status', $status, '-1');
-        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'ordles_offline', AppConstant::getServiceType());
+        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'ordles_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         if ($forCalendar) {
             $frm->addRequiredField(Label::getLabel('LBL_START'), 'start');
             $frm->addRequiredField(Label::getLabel('LBL_END'), 'end');

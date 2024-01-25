@@ -219,7 +219,7 @@ class BlogPostCategory extends MyAppModel
     {
         $srch = new SearchBase(BlogPostCategory::DB_TBL, 'bpc');
         $srch->joinTable(BlogPostCategory::DB_TBL_LANG, 'LEFT JOIN', 'bpcategorylang_bpcategory_id = bpc.bpcategory_id AND bpcategorylang_lang_id = ' . $langId, 'bpc_l');
-        $srch->addMultipleFields(['bpcategory_id', 'bpcategory_featured', 'IFNULL(bpcategory_name, bpcategory_identifier) as bpcategory_name']);
+        $srch->addMultipleFields(['bpcategory_id', 'IFNULL(bpcategory_name, bpcategory_identifier) as bpcategory_name']);
         $srch->addCondition('bpcategory_active', '=', AppConstant::ACTIVE);
         $srch->addCondition('bpcategory_deleted', '=', AppConstant::NO);
         $srch->addCondition('bpcategory_parent', '=', $parentId);
@@ -229,7 +229,7 @@ class BlogPostCategory extends MyAppModel
         $rows = FatApp::getDb()->fetchAll($srch->getResultSet());
         foreach ($rows as &$row) {
             $row['children'] = self::getParentChilds($langId, $row['bpcategory_id']);
-            $row['countChildBlogPosts'] = BlogPost::getPostsCount($langId, $row['bpcategory_id']);
+            $row['countChildBlogPosts'] = BlogPost::getPostsCount($langId, $row['bpcategory_id'], $row['children'], $row['children']);
         }
         return $rows;
     }

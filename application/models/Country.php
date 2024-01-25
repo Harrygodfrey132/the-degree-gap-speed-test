@@ -79,7 +79,7 @@ class Country extends MyAppModel
         $srch->addCondition('country.country_active', '=', AppConstant::YES);
         $srch->addMultipleFields(['country.country_id', 'IFNULL(clang.country_name, country.country_identifier) as country_identifier']);
         $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', 'clang.countrylang_country_id  = country.country_id  and clang.countrylang_lang_id   = ' . $langId, 'clang');
-        $srch->addOrder('country.country_identifier', 'ASC');
+        $srch->addOrder('country_identifier', 'ASC');
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }

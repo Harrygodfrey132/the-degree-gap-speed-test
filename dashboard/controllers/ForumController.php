@@ -213,7 +213,7 @@ class ForumController extends AccountController
         $frm->addHtmlEditor(Label::getLabel('LBL_Description'), 'fque_description')->requirements()->setRequired();
         $languages = Language::getAllNames();
         $langId = User::getAttributesById($this->siteUserId, 'user_lang_id');
-        $fld = $frm->addSelectBox(Label::getLabel('LBL_Language'), 'fque_lang_id', $languages);
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_Language'), 'fque_lang_id', $languages, '', [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired();
         $fld->requirements()->setInt();
         $fld = $frm->addCheckBox(Label::getLabel('LBL_Allow_Comments'), 'fque_comments_allowed', 1, [], false, 0);
