@@ -40,7 +40,7 @@ class ExportUsers extends Export
                 'user_full_name' => $row['user_full_name'],
                 'user_email' => $row['user_email'],
                 'user_phone_number' => ($ccode[$row['user_phone_code']] ?? '') . ' ' . $row['user_phone_number'],
-                'user_is_teacher' => FatUtility::int($row['user_is_teacher']) ?  Label::getLabel('LBL_TEACHER') : Label::getLabel('LBL_LEARNER'),
+                'user_is_teacher' => FatUtility::int($row['user_is_teacher']) ?  Label::getLabel('LBL_LEARNER') .' | '. Label::getLabel('LBL_TEACHER'): Label::getLabel('LBL_LEARNER'),
                 'user_created' => MyDate::formatDate($row['user_created']),
                 'user_featured' => AppConstant::getYesNoArr(FatUtility::int($row['user_featured'])),
                 'user_verified' => $row['user_verified'] ? Label::getLabel('LBL_YES') : Label::getLabel('LBL_NO'),
