@@ -357,7 +357,7 @@ class Cronjob
         $srch = new SearchBase(Lesson::DB_TBL, 'ordles');
         $srch->addMultipleFields([
             'ordles.ordles_tlang_id', 'ordles.ordles_duration', 'ordles_type', 'ordles_teacher_id',
-            'ordles_tlang_id', 'ordles_commission', 'ordles.ordles_order_id',
+            'ordles_tlang_id', 'ordles_commission', 'ordles_commission_amount', 'ordles.ordles_order_id',
             'ordles_teacher_id', 'ordles_lesson_starttime', 'ordles_amount',
             'ordles_lesson_starttime', 'ordles_lesson_endtime', 'ordles_offline', 'ordles_address'
         ]);

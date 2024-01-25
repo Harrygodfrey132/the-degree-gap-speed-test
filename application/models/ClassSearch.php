@@ -560,6 +560,7 @@ class ClassSearch extends YocoachSearch
             'ordcls.ordcls_starttime' => 'ordcls_starttime',
             'ordcls.ordcls_endtime' => 'ordcls_endtime',
             'ordcls.ordcls_commission' => 'ordcls_commission',
+            'ordcls.ordcls_commission_amount' => 'ordcls_commission_amount',
             'ordcls.ordcls_amount' => 'ordcls_amount',
             'ordcls.ordcls_discount' => 'ordcls_discount',
             'ordcls.ordcls_reward_discount' => 'ordcls_reward_discount',

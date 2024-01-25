@@ -1192,6 +1192,7 @@ class Course extends MyAppModel
             $earnings = $course['ordcrs_amount'] - ($course['ordcrs_discount'] + $teacherAmount + $course['order_reward_value']);
             $orderCourse->assignValues([
                 'ordcrs_teacher_paid' => $teacherAmount,
+                'ordcrs_commission_amount' => $commission,
                 'ordcrs_earnings' => FatUtility::float($earnings),
                 'ordcrs_updated' => date('Y-m-d H:i:s')
             ]);

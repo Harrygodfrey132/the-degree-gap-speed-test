@@ -531,6 +531,8 @@ class Issue extends MyAppModel
             $lesson->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
             $lesson->setFldValue('ordles_earnings', FatUtility::float($earnings));
             $lesson->setFldValue('ordles_teacher_paid', FatUtility::float($issue['paymentAmount']));
+            $lesson->setFldValue('ordles_commission_amount', FatUtility::float($issue['commissionAmount']));
+            
             if (!$lesson->save()) {
                 $this->error = $lesson->getError();
                 return false;
@@ -541,6 +543,7 @@ class Issue extends MyAppModel
         $record->setFldValue('ordcls_updated', date('Y-m-d H:i:s'));
         $record->setFldValue('ordcls_earnings', FatUtility::float($earnings));
         $record->setFldValue('ordcls_teacher_paid', FatUtility::float($issue['paymentAmount']));
+        $record->setFldValue('ordcls_commission_amount', FatUtility::float($issue['commissionAmount']));
         if (!$record->update(['smt' => 'ordcls_id = ?', 'vals' => [$issue['ordcls_id']]])) {
             $this->error = $record->getError();
             return false;
@@ -802,6 +805,7 @@ class Issue extends MyAppModel
             $whr = ['smt' => 'ordles_id = ?', 'vals' => [$lesson['ordles_id']]];
             $record = new TableRecord(Lesson::DB_TBL);
             $record->setFldValue('ordles_teacher_paid', $teacherAmount);
+            $record->setFldValue('ordles_commission_amount', $commission);
             $earnings = $lesson['ordles_amount'] - ($lesson['ordles_discount'] + $teacherAmount + $lesson['ordles_reward_discount']);
             $record->setFldValue('ordles_earnings', FatUtility::float($earnings));
             $record->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
@@ -885,6 +889,7 @@ class Issue extends MyAppModel
             $whr = ['smt' => 'ordcls_id = ?', 'vals' => [$class['ordcls_id']]];
             $record = new TableRecord(OrderClass::DB_TBL);
             $record->setFldValue('ordcls_teacher_paid', $teacherAmount);
+            $record->setFldValue('ordcls_commission_amount', $commission);
             $earnings = $class['ordcls_amount'] - ($class['ordcls_discount'] + $teacherAmount + $class['ordcls_reward_discount']);
             $record->setFldValue('ordcls_earnings', FatUtility::float($earnings));
             if (!$record->update($whr)) {

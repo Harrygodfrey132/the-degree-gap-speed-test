@@ -1485,6 +1485,7 @@ class Lesson extends MyAppModel
 
         if ($teacherAmount > 0) {
             $this->setFldValue('ordles_teacher_paid', $teacherAmount);
+            $this->setFldValue('ordles_commission_amount', $commission);
             $this->setFldValue('ordles_earnings', $earnings);
             $this->setFldValue('ordles_updated', date('Y-m-d H:i:s'));
             if (!$this->save()) {
