@@ -24,6 +24,8 @@ class User extends MyAppModel
     const DB_TBL_USER_TO_SPOKEN_LANGUAGES = 'tbl_user_speak_languages';
     const DB_TBL_TEACHER_FAVORITE = 'tbl_user_favourite_teachers';
     const DB_TBL_COURSE_FAVORITE = 'tbl_user_favourite_courses';
+    const DB_TBL_AFFILIATE_STAT = 'tbl_affiliate_stats';
+
     const GENDER_MALE = 1;
     const GENDER_FEMALE = 2;
     const LESSION_EMAIL_BEFORE_12_HOUR = 12;
@@ -40,6 +42,7 @@ class User extends MyAppModel
     const TEACHER = 2;
     const SUPPORT = 3;
     const SYSTEMS = 4;
+    const AFFILIATE = 5;
 
     /* Device Types */
     const DEVICE_IOS = 1;
@@ -86,6 +89,7 @@ class User extends MyAppModel
         $arr = [
             User::LEARNER => Label::getLabel('LBL_Learner'),
             User::TEACHER => Label::getLabel('LBL_Teacher'),
+            User::AFFILIATE => Label::getLabel('LBL_Affiliate'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
@@ -552,7 +556,7 @@ class User extends MyAppModel
         $srch->addMultipleFields([
             'user.user_id as user_id', 'user_first_name', 'user_last_name', 'user_email',
             'user_username', 'user_password', 'user_timezone', 'user_gender', 'user_lang_id',
-            'user_country_id', 'user_is_teacher', 'user_active', 'user_verified', 'user_dashboard'
+            'user_country_id', 'user_is_teacher', 'user_active', 'user_verified', 'user_dashboard','user_is_affiliate'
         ]);
         $srch->addCondition('user_email', '=', $email);
         $srch->addDirectCondition('user_deleted IS NULL');
@@ -763,5 +767,170 @@ class User extends MyAppModel
     {
         $userOffline = ($userId > 0) ? User::getAttributesById($userId, 'user_offline_sessions') : 1;
         return (FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') && $userOffline);
+    }
+     
+    /**
+     * Settle Affiliate Referal Signup Commission
+     * 
+     * @return bool
+     */
+    public function  settleAffiliateSignupCommission()
+    {
+        if(!User::isAffiliateEnabled()){
+            return true;
+        }
+        $affCommisssion = FatApp::getConfig('CONF_AFFILIATE_COMMISSION_ON_USER_REGISTRATION', FatUtility::VAR_FLOAT, 0);
+        if ($affCommisssion  < 1) {
+            return true;
+        }
+        
+        $user = User::getDetail($this->getMainTableRecordId());
+        
+        if(empty($user) || $user['user_verified'] == NULL || $user['user_referred_by'] < 1 ){
+            return true;
+        }        
+        
+        $affiliate = User::getDetail($user['user_referred_by']);
+        if(empty($affiliate) || $affiliate['user_verified'] == NULL || $affiliate['user_is_affiliate'] == AppConstant::NO ||
+        $affiliate['user_active'] == AppConstant::INACTIVE ){
+            return true;
+        }
+        $username = $user['user_first_name'] . ' ' . $user['user_last_name'];
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_{user}_REGISTERED'));
+        $txn = new Transaction($user['user_referred_by'], Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION);
+        if (!$txn->credit($affCommisssion, $comment)) {
+            return false;
+        }
+        if(!$this->updateAffiliateStats($user['user_referred_by'],Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION)){
+            return false;
+        }
+        $notifi = new Notification($user['user_referred_by'], Notification::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE);
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
+        $vars = ['{rewards}' => $affCommisssion, '{message}' => $comment];
+        if (!$notifi->sendNotification($vars)) {
+            return false;
+        }
+        
+        $txn->sendEmail();
+
+        return true;
+    }
+    
+    /**
+     * Settle Affiliate Referal Signup Commission
+     * 
+     * @param int $userId
+     * 
+     * @return int
+     */
+
+    public function getReferalCount(int $userId)
+    {
+        if($userId < 1){
+            return 0;
+        }
+        $srch = new SearchBase(static::DB_TBL,'user');
+        $srch->joinTable(static::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
+        $srch->addDirectCondition('user_verified IS NOT NULL');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $srch->addFld('COUNT(*) as total');  
+        $srch->addCondition('user_referred_by', '=', $userId);
+        return FatApp::getDb()->fetch($srch->getResultSet())['total'];
+
+    }
+
+     /**
+     * Update Affiliate Signup Stat
+     * 
+     * @param int $userId
+     * @param array $teacherIds
+     * @return array
+     */
+
+    public function updateAffiliateStats(int $userId, int $type): bool
+    {
+        if($userId < 1){
+            return false;
+        }
+        if($type == Transaction::TYPE_REFERRAL_SIGNUP_COMMISSION){
+            $row = [
+                'afstat_user_id' =>  $userId,
+                'afstat_referees' => $this->getReferalCount($userId),
+                'afstat_signup_revenue' => $this->getAffiliateCommission($userId , $type)
+            ];
+        }
+        if($type == Transaction::TYPE_REFERRAL_ORDER_COMMISSION){
+            $row = [
+                'afstat_user_id' =>  $userId,
+                'afstat_order_revenue' => $this->getAffiliateCommission($userId, $type)
+            ];
+        }
+        $record = new TableRecord(User::DB_TBL_AFFILIATE_STAT);
+        $record->assignValues($row);
+        if (!$record->addNew([], $row)) {
+            $this->error = $record->getError();
+            return false;
+        }
+        return true;
+    }
+
+    public function getAffiliateCommission(int $userId, int $type = 0)
+    {
+        if($userId < 1){
+            return 0;
+        }
+        $srch = new SearchBase(Transaction::DB_TBL, 'ut');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        if($type > 0){
+            $srch->addCondition('usrtxn_type', '=', $type);       
+        }
+        $srch->addCondition('usrtxn_user_id', '=', $userId);
+        $srch->addFld('SUM(usrtxn_amount) AS total');
+        return FatApp::getDb()->fetch($srch->getResultSet())['total'];
+    }
+
+     /**
+     * Return affiliate enabled/disabled status
+     *
+     * @return boolean
+     */
+    public static function isAffiliateEnabled()
+    {
+        $status = FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE', FatUtility::VAR_INT, 0);
+        return (bool) $status;      
+    }
+
+      /**
+     * Get Referrer Id
+     * 
+     * @param string $code
+     * @return int $userId
+     */
+    public static function getReferrerId(string $code): int
+    {
+        $srch = new SearchBase(UserSetting::DB_TBL);
+        $srch->addCondition('user_referral_code', '=', $code);
+        $srch->doNotCalculateRecords();
+        $srch->addFld('user_id');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return FatUtility::int($row['user_id'] ?? 0);
+    }
+
+    public static function isAffilate(int $userId) : bool
+    {
+        if($userId < 1){
+            return false;
+        }
+        $srch = new SearchBase(static::DB_TBL,'user');
+        $srch->joinTable(static::DB_TBL_SETTING, 'INNER JOIN', 'uset.user_id = user.user_id', 'uset');
+        $srch->addCondition('user.user_id', '=', $userId);
+        $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);       
+        $srch->addDirectCondition('user_deleted IS NULL');
+        $srch->doNotCalculateRecords();
+        $srch->addFld('COUNT(*) as total');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return (FatUtility::int($row['total']) > 0);
     }
 }

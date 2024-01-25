@@ -26,7 +26,7 @@ class TeacherController extends DashboardController
     public function index()
     {
         $statistics = new Statistics($this->siteUserId);
-        $earningData = $statistics->getEarning(MyDate::TYPE_ALL);
+        $earningData = $statistics->getEarning(MyDate::TYPE_ALL, Transaction::TYPE_TEACHER_PAYMENT);
         $sessionStats = $statistics->getSessionStats();
         $courseStats = (new OrderCourse(0, $this->siteUserId, $this->siteUserType, $this->siteLangId))->getCourseStats();
         $this->sets([

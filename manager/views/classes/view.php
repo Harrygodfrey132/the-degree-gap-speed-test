@@ -69,6 +69,12 @@ $yesNoArr = AppConstant::getYesNoArr();
             <th><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?>:</th>
             <td><?php echo MyUtility::formatMoney($order['ordcls_commission_amount']); ?></td>
         </tr>
+        <?php if(User::isAffiliateEnabled()) { ?>
+        <tr>
+            <th><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['ordcls_affiliate_commission']); ?></td>
+        </tr>
+        <?php } ?>
         <tr>
             <th><?php echo Label::getLabel('LBL_TEACHER_PAID'); ?>:</th>
             <td><?php echo (empty(FatUtility::float($order['ordcls_teacher_paid']))) ? Label::getLabel('LBL_NO') : Label::getLabel('LBL_YES'); ?></td>

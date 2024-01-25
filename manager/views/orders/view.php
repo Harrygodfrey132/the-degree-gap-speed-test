@@ -131,7 +131,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                             switch ($order['order_type']) {
                                 case Order::TYPE_LESSON:
                                 case Order::TYPE_SUBSCR:
-                            ?>
+                              ?>
                                     <?php if ($order['order_type'] == Order::TYPE_SUBSCR) { ?>
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_SUBSCRIPTION_START_DATE'); ?> : </strong><?php echo MyDate::formatDate($childeOrderDetails['ordsub_startdate']); ?>
@@ -170,6 +170,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordles_commission_amount']); ?>
                                     </p>
+                                    <?php if(User::isAffiliateEnabled()) { ?>
+                                    <p>
+                                        <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordles_affiliate_commission'])  . '/' . Label::getLabel('LBL_PER_LESSON'); ?>
+                                    </p>
+                                    <?php } ?>
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_TEACH_LANGUAGE'); ?> : </strong><?php echo $childeOrderDetails['tlang_name']; ?>
                                     </p>
@@ -225,6 +230,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_commission_amount']); ?>
                                     </p>
+                                    <?php if(User::isAffiliateEnabled()) { ?>
+                                        <p>
+                                        <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_affiliate_commission']); ?>
+                                        </p>
+                                    <?php } ?>
                                     <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
@@ -269,6 +279,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_commission_amount']); ?>
                                     </p>
+                                    <?php if(User::isAffiliateEnabled()) { ?>
+                                        <p>
+                                        <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_affiliate_commission']); ?>
+                                        </p>
+                                    <?php } ?>
                                     <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
                                         <p>
                                             <strong><?php echo Label::getLabel('LBL_ADDRESS'); ?> : </strong><?php echo $childeOrderDetails['teacher_address']; ?>
@@ -329,7 +344,11 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['ordcrs_amount']); ?>
                                     </p>
                                     <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcrs_commission_amount']); ?>
-
+                                    <?php if(User::isAffiliateEnabled()) { ?>
+                                    <p>
+                                    <strong><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcrs_affiliate_commission']); ?>
+                                    </p>
+                                    <?php } ?>
                                 <?php break;
                             } ?>
                                     </p>

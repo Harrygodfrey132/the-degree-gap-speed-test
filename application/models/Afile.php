@@ -53,6 +53,7 @@ class Afile extends FatModel
     const TYPE_CATEGORY_IMAGE = 64;
     const TYPE_COURSE_PREVIEW_VIDEO = 65;
     const TYPE_COURSE_LECTURE_VIDEO = 66;
+    const TYPE_AFFILIATE_REGISTRATION_BANNER = 67;
 
     /* Image Sizes */
     const SIZE_SMALL = 'SMALL';
@@ -625,6 +626,7 @@ class Afile extends FatModel
             case static::TYPE_APPLY_TO_TEACH_BANNER:
             case static::TYPE_CERTIFICATE_LOGO:
             case static::TYPE_CATEGORY_IMAGE:
+            case static::TYPE_AFFILIATE_REGISTRATION_BANNER:    
                 return ['png', 'jpg', 'jpeg'];
             case static::TYPE_PAYIN:
             case static::TYPE_BANNER:
@@ -847,6 +849,11 @@ class Afile extends FatModel
                 static::SIZE_SMALL => [60, 60],
                 static::SIZE_MEDIUM => [120, 120],
                 static::SIZE_LARGE => [240, 240]
+            ],
+            static::TYPE_AFFILIATE_REGISTRATION_BANNER => [
+                static::SIZE_SMALL => [500, 225],
+                static::SIZE_MEDIUM => [1000, 450],
+                static::SIZE_LARGE => [2000, 900]
             ],
         ];
         if ($size === null) {

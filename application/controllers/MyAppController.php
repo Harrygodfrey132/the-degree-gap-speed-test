@@ -33,6 +33,7 @@ class MyAppController extends FatController
         $this->setSiteCurrency();
         $this->setSiteTimezone();
         $this->setCookieConsent();
+        $this->checkAffiliateModule();
         $siteLanguages = $this->getSiteLanguages();
         $this->sets([
             'siteUserId' => $this->siteUserId,
@@ -134,7 +135,7 @@ class MyAppController extends FatController
         if ($this->siteUser['user_is_teacher'] == AppConstant::YES) {
             $this->siteUserType = User::TEACHER;
             $this->siteUser['profile_progress'] = User::getProfileProgress($this->siteUserId);
-        }
+        }        
         if (!empty(MyUtility::getUserType())) {
             $this->siteUserType = MyUtility::getUserType();
         }
@@ -386,4 +387,24 @@ class MyAppController extends FatController
         $this->_template->render(false, false, 'error-pages/404.php');
     }
 
+    /**
+     * Check System Affiliate Mode
+     * 
+     * @return boolean
+     */
+    private function checkAffiliateModule()
+    {
+        if (User::isAffiliateEnabled()) {
+            return true;
+        }
+        if ($this->siteUserType == User::AFFILIATE){
+            UserAuth::logout();
+            AppToken::clearToken();
+            if (FatUtility::isAjaxCall()) {
+                FatUtility::dieJsonError(Label::getLabel('MSG_AFFILIATE_MODULE_IS_DISABLED_BY_ADMIN'));
+            }
+            Message::addErrorMessage(Label::getLabel('MSG_AFFILIATE_MODULE_IS_DISABLED_BY_ADMIN'));
+            FatApp::redirectUser(MyUtility::makeUrl('home', '', [], CONF_WEBROOT_FRONT_URL));
+        }       
+    }
 }

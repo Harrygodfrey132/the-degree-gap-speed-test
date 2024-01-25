@@ -184,6 +184,19 @@
                                 <?php } ?>
                             </div>
                         </div>
+                        <?php if($objPrivilege->canViewUsers(true) && User::isAffiliateEnabled()) { ?>
+                            <div class="stats stats-bg-1">
+                                <span class="stats__icon">
+                                    <img src="<?php echo CONF_WEBROOT_URL ?>images/total-users.svg" alt="">
+                                </span>
+                                <div class="stats__content">
+                                    <h6><?php echo Label::getLabel('LBL_TOTAL_AFFILIATES'); ?></h6>
+                                    <h3 class="counter" data-currency="0"><?php echo $stats['ALL_AFFILIATES_TOTAL'] ?? 0; ?></h3>
+                                    <p><?php echo Label::getLabel('LBL_THIS_MONTH'); ?> <strong><?php echo $stats['TM_AFFILIATES_TOTAL'] ?? 0; ?></strong></p>
+                                    <a href="<?php echo MyUtility::makeUrl('Users') . '?type=' . User::AFFILIATE; ?>" class="stats__link"></a>
+                                </div>
+                            </div>
+                        <?php } ?>
                     </div>
                 </div>
                 <div class="grid-panel__item">

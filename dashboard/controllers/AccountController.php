@@ -23,9 +23,19 @@ class AccountController extends DashboardController
     }
 
     public function index()
-    {
-        $url = ($this->siteUserType == User::TEACHER) ? 'Teacher' : 'Learner';
-        FatApp::redirectUser(MyUtility::makeUrl($url));
+    {   
+        switch ($this->siteUserType) {
+            case User::AFFILIATE:
+                $url = MyUtility::makeFullUrl('Affiliate', '', [], CONF_WEBROOT_DASHBOARD);
+            break;
+            case User::TEACHER:
+                $url = MyUtility::makeFullUrl('Teacher', '', [], CONF_WEBROOT_DASHBOARD);
+            break;
+            default:
+                $url = MyUtility::makeFullUrl('Learner', '', [], CONF_WEBROOT_DASHBOARD);
+            break;
+        }
+        FatApp::redirectUser($url);
     }
 
     /**

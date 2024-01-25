@@ -238,7 +238,9 @@ class GdprRequest extends MyAppModel
             'user_facebook_id' => null,
             'user_apple_token' => null,
             'user_google_token' => null,
-            'user_facebook_token' => null
+            'user_facebook_token' => null,
+            'user_referral_code' => null,
+
         ];
         if (!FatApp::getDb()->updateFromArray(User::DB_TBL_SETTING, $data,
                         ['smt' => 'user_id = ?', 'vals' => [$userId]])) {
