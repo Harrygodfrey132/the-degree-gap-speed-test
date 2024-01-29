@@ -69,14 +69,7 @@ $(document).ready(function () {
         if (input.value == '') {
             return;
         }
-        wid = $(window).width();
-        if (wid > 767) {
-            wid = 500;
-        } else {
-            wid = 280;
-        }
         if (input.files && input.files[0]) {
-            // Allowing file type
             var allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif)$/i;
             if (!allowedExtensions.exec(input.value)) {
                 input.value = '';
@@ -85,9 +78,10 @@ $(document).ready(function () {
             }
             var reader = new FileReader();
             reader.onload = function (e) {
-                $.yocoachmodal('<div class="p-4"><div class="img-container " style="width: 558px; height: 281px;"><img alt="Picture" src="' + e.target.result + '" class="" id="new-img" /></div><span class="gap"></span><div class="d-flex flex-wrap gap-2 g-4 justify-content-center"><a href="javascript:void(0)" class="btn btn-primary btn-sm" title="' + $("#rotate_left").val() + '" data-option="-90" data-method="rotate">' + $("#rotate_left").val() + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn-primary btn-sm">' + $("#update_profile_img").val() + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn-primary btn-sm rotate-right" title="' + $("#rotate_right").val() + '" data-option="90" data-method="rotate" type="button">' + $("#rotate_right").val() + '</a></div></div>');
-                $('#new-img').width(wid);
-                cropImage($('#new-img'));
+                $.yocoachmodal('<div class="p-4"><div class="img-container"><img alt="Picture" src="' + e.target.result + '" class="" id="new-img" /></div><span class="gap"></span><div class="d-flex flex-wrap gap-2 g-4 justify-content-center"><a href="javascript:void(0)" class="btn btn-primary btn-sm" title="' + $("#rotate_left").val() + '" data-option="-90" data-method="rotate">' + $("#rotate_left").val() + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn-primary btn-sm">' + $("#update_profile_img").val() + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn-primary btn-sm rotate-right" title="' + $("#rotate_right").val() + '" data-option="90" data-method="rotate" type="button">' + $("#rotate_right").val() + '</a></div></div>', true, 'modal-lg');
+                setTimeout(function () {
+                    cropImage($('#new-img'));
+                }, 300);
             };
             reader.readAsDataURL(input.files[0]);
         }
