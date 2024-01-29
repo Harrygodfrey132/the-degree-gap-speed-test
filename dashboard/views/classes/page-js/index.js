@@ -50,7 +50,7 @@ $.datepicker.setDefaults($.datepicker.regional['']);
     };
     addForm = function (classId) {
         fcom.ajax(fcom.makeUrl('Classes', 'addForm'), {classId: classId}, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
             bindDatetimePicker("#grpcls_start_datetime");
         });
     };
@@ -73,12 +73,12 @@ $.datepicker.setDefaults($.datepicker.regional['']);
                 langForm(res.classId, langId);
                 return;
             }
-            $.facebox.close();
+            $.yocoachmodal.close();
         }, {fOutMode: 'json'});
     };
     langForm = function (classId, langId) {
         fcom.ajax(fcom.makeUrl('Classes', 'langForm'), {classId: classId, langId: langId}, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response, { 'size':'modal-lg'});
         });
     };
     setupLangData = function (form, goToNext) {
@@ -91,7 +91,7 @@ $.datepicker.setDefaults($.datepicker.regional['']);
                 $('.lang-list .is-active').next('li').find('a').trigger('click');
                 return;
             }
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     formatSlug = function (fld) {

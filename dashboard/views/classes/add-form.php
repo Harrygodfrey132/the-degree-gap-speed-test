@@ -34,19 +34,28 @@ if ($isofflineEnabled) {
     $offlineFld->setFieldTagAttribute('onchange', 'showAddresses(this.value);');
 }
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
-        <h4><?php echo Label::getLabel('LBL_ADD_GROUP_CLASS'); ?></h4>
-        <div class="tabs tabs--line border-bottom-0">
+<div class="modal-header">
+    <h5><?php echo Label::getLabel('LBL_ADD_GROUP_CLASS'); ?></h5>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body p-0">
+    <div class="form-edit-head">
+        <nav class="tabs tabs--line border-bottom-0">
             <ul>
-                <li class="is-active"><a href="javascript:void(0);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                <li class="is-active">
+                    <a href="javascript:void(0)"><?php echo Label::getLabel('LBL_GENERAL'); ?></a>
+                </li>
                 <?php foreach ($languages as $langId => $language) { ?>
-                    <li><a href="javascript:void(0)" class="lang-li" data-id="<?php echo $language['language_id']; ?>" <?php if ($classId > 0) { ?> onclick="langForm(<?php echo $classId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $language['language_name']; ?></a></li>
+                    <li>
+                        <a href="javascript:void(0)" class="lang-li" data-id="<?php echo $language['language_id']; ?>" <?php if ($classId > 0) { ?> onclick="langForm(<?php echo $classId ?>, <?php echo $langId; ?>);" <?php } ?>>
+                            <?php echo $language['language_name']; ?>
+                        </a>
+                    </li>
                 <?php } ?>
             </ul>
-        </div>
+        </nav>
     </div>
-    <div class="facebox-panel__body">
+    <div class="form-edit-body">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHTML('grpcls_id'); ?>
         <?php echo $frm->getFieldHTML('grpcls_offline_module'); ?>
@@ -251,7 +260,7 @@ if ($isofflineEnabled) {
                 </div>
             </div>
         </div>
-        <div class="row form-action-sticky">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">
