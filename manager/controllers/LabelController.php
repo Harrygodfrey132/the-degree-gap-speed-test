@@ -227,7 +227,9 @@ class LabelController extends AdminBaseController
         $langIndexLangIds = [];
         foreach ($firstLineLangArr as $key => $langCode) {
             if (!array_key_exists($langCode, $languages)) {
-                continue;
+                $msg = Label::getLabel('LBL_INVAILD_LANGUAGE_CODE');
+                $msg .= !empty($langCode) ? ' "' . $langCode . '"' : '';
+                FatUtility::dieJsonError($msg);
             }
             $langIndexLangIds[$key] = $languages[$langCode]['language_id'];
         }
