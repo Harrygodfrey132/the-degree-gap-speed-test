@@ -841,6 +841,7 @@ class OrderClass extends MyAppModel
 
         if ($teacherAmount > 0) {
             $this->setFldValue('ordcls_teacher_paid', $teacherAmount);
+            $this->setFldValue('ordcls_commission_amount', $commission);
             $this->setFldValue('ordcls_earnings', $earnings);
             $this->setFldValue('ordcls_updated', date('Y-m-d H:i:s'));
             if (!$this->save()) {

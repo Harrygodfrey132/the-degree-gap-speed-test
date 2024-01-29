@@ -168,7 +168,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <strong><?php echo Label::getLabel('LBL_LESSON_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordles_amount']) . '/' . Label::getLabel('LBL_PER_LESSON'); ?>
                                     </p>
                                     <p>
-                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordles_commission'] . '%'; ?>
+                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordles_commission_amount']); ?>
                                     </p>
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_TEACH_LANGUAGE'); ?> : </strong><?php echo $childeOrderDetails['tlang_name']; ?>
@@ -223,7 +223,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <strong><?php echo Label::getLabel('LBL_CLASS_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_amount']); ?>
                                     </p>
                                     <p>
-                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%'; ?>
+                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_commission_amount']); ?>
                                     </p>
                                     <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
                                         <p>
@@ -267,7 +267,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                         <strong><?php echo Label::getLabel('LBL_PACKAGE_PRICE'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordpkg_amount']); ?>
                                     </p>
                                     <p>
-                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcls_commission'] . '%/' . Label::getLabel('LBL_PER_CLASS'); ?>
+                                        <strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcls_commission_amount']); ?>
                                     </p>
                                     <?php if ($childeOrderDetails['is_offline'] == AppConstant::YES) { ?>
                                         <p>
@@ -328,7 +328,7 @@ $payins[0] = Label::getLabel('LBL_NA');
                                     <p>
                                         <strong><?php echo Label::getLabel('LBL_AMOUNT'); ?> : </strong><?php echo MyUtility::formatMoney($order['ordcrs_amount']); ?>
                                     </p>
-                                    <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?> : </strong><?php echo $childeOrderDetails['ordcrs_commission'] . '%'; ?>
+                                    <p><strong><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?> : </strong><?php echo MyUtility::formatMoney($childeOrderDetails['ordcrs_commission_amount']); ?>
 
                                 <?php break;
                             } ?>

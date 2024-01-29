@@ -59,8 +59,8 @@ $yesNoArr = AppConstant::getYesNoArr();
             <td><?php echo MyUtility::formatMoney($order['ordles_amount']); ?></td>
         </tr>
         <tr>
-            <th><?php echo Label::getLabel('LBL_ADMIN_COMMISSION_(%)'); ?>:</th>
-            <td><?php echo $order['ordles_commission'] . '%'; ?></td>
+            <th><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['ordles_commission_amount']); ?></td>
         </tr>
         <tr>
             <th><?php echo Label::getLabel('LBL_TEACHER_PAID'); ?>:</th>
