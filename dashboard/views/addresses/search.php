@@ -13,11 +13,11 @@
                 <table class="table table--bordered table--responsive">
                     <tr class="title-row">
                         <th><?php echo $lblAddress = Label::getLabel('LBL_Street'); ?></th>
-                        <th><?php echo $lblPhone = Label::getLabel('LBL_Phone'); ?></th>
-                        <th><?php echo $lblZipCode = Label::getLabel('LBL_ZIPCODE'); ?></th>
                         <th><?php echo $lblCITY = Label::getLabel('LBL_CITY'); ?></th>
                         <th><?php echo $lblSTATE = Label::getLabel('LBL_STATE'); ?></th>
+                        <th><?php echo $lblZipCode = Label::getLabel('LBL_ZIPCODE'); ?></th>
                         <th><?php echo $lblCOUNTRY = Label::getLabel('LBL_COUNTRY'); ?></th>
+                        <th><?php echo $lblPhone = Label::getLabel('LBL_Phone'); ?></th>
                         <th><?php echo $lblDefault = Label::getLabel('LBL_IS_DEFAULT'); ?></th>
                         <th width="15%"><?php echo $lblAction = Label::getLabel('LBL_ACTIONS'); ?></th>
                     </tr>
@@ -29,26 +29,6 @@
                                     <div class="flex-cell__content">
                                         <div class="data-group">
                                             <?php echo $address['usradd_address']; ?>
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="flex-cell">
-                                    <div class="flex-cell__label"><?php echo $lblPhone; ?></div>
-                                    <div class="flex-cell__content">
-                                        <div class="data-group">
-                                            <?php echo $address['usradd_phone']; ?>
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="flex-cell">
-                                    <div class="flex-cell__label"><?php echo $lblZipCode; ?></div>
-                                    <div class="flex-cell__content">
-                                        <div class="data-group">
-                                            <?php echo $address['usradd_zipcode']; ?>
                                         </div>
                                     </div>
                                 </div>
@@ -75,10 +55,30 @@
                             </td>
                             <td>
                                 <div class="flex-cell">
+                                    <div class="flex-cell__label"><?php echo $lblZipCode; ?></div>
+                                    <div class="flex-cell__content">
+                                        <div class="data-group">
+                                            <?php echo $address['usradd_zipcode']; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="flex-cell">
                                     <div class="flex-cell__label"><?php echo $lblCOUNTRY; ?></div>
                                     <div class="flex-cell__content">
                                         <div class="data-group">
                                             <?php echo $address['country_name']; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="flex-cell">
+                                    <div class="flex-cell__label"><?php echo $lblPhone; ?></div>
+                                    <div class="flex-cell__content">
+                                        <div class="data-group">
+                                            <?php echo $address['usradd_phone']; ?>
                                         </div>
                                     </div>
                                 </div>
@@ -125,7 +125,7 @@
             </div>
         </div>
         <div class="form__actions">
-            
+
         </div>
     </div>
 </div>
