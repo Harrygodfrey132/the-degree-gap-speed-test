@@ -108,20 +108,20 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
                                     <i class="switch__handle bg-green"></i>
                                 </span>
                                 <span class="switch-group__label free-trial-status-js margin-left-4"><?php echo $autoTranslateFld->getCaption(); ?></span>
-                                
+
                             </label>
                         </div>
                     </div>
                 </div>
             </div>
-    <?php } ?> 
+        <?php } ?>
 
         <div class="row form-action-sticky">
-            <div class="col-sm-12">
+            <div class="col-lg-3 col-sm-6 form-buttons-group">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">
                         <div class="field_cover">
-                            
+
                             <?php echo $submitBtn->getHtml(); ?>
                         </div>
                     </div>

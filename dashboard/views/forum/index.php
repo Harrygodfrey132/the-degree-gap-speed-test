@@ -9,7 +9,8 @@ $fld = $srchFrmObj->getField('btn_clear');
 $fld->setFieldTagAttribute('onClick', 'clearSearch()');
 $srchFrmObj->developerTags['colClassPrefix'] = 'col-sm-';
 $srchFrmObj->developerTags['fld_default_col'] = 3;
-($srchFrmObj->getField('btn_submit'))->developerTags['col'] = 6;
+$fld = $srchFrmObj->getField('btn_submit');
+$fld->setWrapperAttribute('class', 'col-lg-4 col-sm-6 form-buttons-group');
 ?>
 <!-- [ PAGE ========= -->
 <!-- <main class="page"> -->

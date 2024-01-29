@@ -37,14 +37,14 @@ $fld->htmlAfterField .= '<br><span>' . str_replace('{ext}', implode(',', $fileEx
                         <?php if (!empty($image)) { ?>
                             <a class="avatar__cancel" href="javascript:void(0)" onClick="removeProfileImage()">
                                 <svg class="svg" width="12" height="12">
-                                    <use xlink:href="/images/retina/sprite-actions.svg#delete">
+                                    <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>images/retina/sprite-actions.svg#delete">
                                     </use>
                                 </svg>
                             </a>
                         <?php } ?>
                         <span class="avatar__upload">
                             <svg class="svg" width="12" height="12">
-                                <use xlink:href="/images/retina/sprite-actions.svg#edit">
+                                <use xlink:href="<?php echo CONF_WEBROOT_BACKEND ?>images/retina/sprite-actions.svg#edit">
                                 </use>
                             </svg>
                             <?php echo $imgFrm->getFieldHtml('user_profile_image'); ?>

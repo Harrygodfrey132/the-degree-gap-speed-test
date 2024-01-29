@@ -5,13 +5,14 @@ $frm->setFormTagAttribute('onsubmit', 'search(this); return(false);');
 $frm->developerTags['colClassPrefix'] = 'col-sm-';
 $rewardPointType = $frm->getField('repnt_type');
 $submitBtn = $frm->getField('btn_submit');
-$submitBtn->developerTags['col'] = 6;
+$submitBtn->setWrapperAttribute('class', 'form-buttons-group col-lg-4 col-sm-6');
 $btnReset = $frm->getField('btn_reset');
 $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
 $mailFrm->setFormTagAttribute('class', 'form');
 $mailFrm->setFormTagAttribute('onsubmit', 'sendMails(this); return(false);');
 $referralUrl = MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referral=' . $referCode;
 $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL)], Label::getLabel('ASR_SHARE_TEXT'));
+
 ?>
 <!-- [ PAGE ========= -->
 <div class="container container--fixed">

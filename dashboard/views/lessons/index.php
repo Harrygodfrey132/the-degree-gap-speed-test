@@ -144,7 +144,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-4">
+                    <div class="col-lg-4 col-sm-6">
                         <div class="field-set">
                             <div class="caption-wraper">
                                 <label class="field_label">
@@ -161,7 +161,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-4">
+                    <div class="col-lg-4 col-sm-6">
                         <div class="field-set">
                             <div class="caption-wraper">
                                 <label class="field_label">
@@ -178,7 +178,7 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-4  form-buttons-group">
+                    <div class="col-lg-4 col-sm-6  form-buttons-group">
                         <div class="field-set">
                             <div class="caption-wraper"><label class="field_label"></label></div>
                             <div class="field-wraper">
