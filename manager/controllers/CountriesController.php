@@ -104,12 +104,9 @@ class CountriesController extends AdminBaseController
         }
 
         if ($post['country_active'] == AppConstant::NO) {
-            $srch = new SearchBase(UserAddresses::DB_TBL);
-            $srch->addCondition('usradd_country_id', '=', $countryId);
-            $srch->doNotCalculateRecords();
-            $srch->addDirectCondition('usradd_deleted IS NULL');
-            if (FatApp::getDb()->fetch($srch->getResultSet())) {
-                FatUtility::dieJsonError(Label::getLabel('LBL_COUNTRY_ATTACHED_WITH_THE_ADDRESS_CAN_NOT_BE_MARKED_AS_INACTIVE'));
+            $canIanactive = Country::canInactive($countryId);
+            if (!$canIanactive) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_COUNTRY_ATTACHED_WITH_OTHER_RECORDS_CAN_NOT_BE_MARKED_AS_INACTIVE'));
             }
         }
         $country = new Country($countryId);
@@ -213,12 +210,9 @@ class CountriesController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         if ($status == AppConstant::INACTIVE) {
-            $srch = new SearchBase(UserAddresses::DB_TBL);
-            $srch->addCondition('usradd_country_id', '=', $countryId);
-            $srch->addDirectCondition('usradd_deleted IS NULL');
-            $srch->doNotCalculateRecords();
-            if (FatApp::getDb()->fetch($srch->getResultSet())) {
-                FatUtility::dieJsonError(Label::getLabel('LBL_COUNTRY_ATTACHED_WITH_THE_ADDRESS_CAN_NOT_BE_MARKED_AS_INACTIVE'));
+            $canIanactive = Country::canInactive($countryId);
+            if (!$canIanactive) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_COUNTRY_ATTACHED_WITH_OTHER_RECORDS_CAN_NOT_BE_MARKED_AS_INACTIVE'));
             }
         }
         if (!$country->changeStatus($status)) {

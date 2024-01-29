@@ -156,4 +156,32 @@ class Country extends MyAppModel
         return $countries;
     }
 
+    /**
+     * can Inactive a country
+     * 
+     * @param int $countryId
+     * @return bool
+     */
+    public static function canInactive($countryId) : bool {
+        $srch = new SearchBase(UserAddresses::DB_TBL);
+        $srch->addCondition('usradd_country_id', '=', $countryId);
+        $srch->addDirectCondition('usradd_deleted IS NULL');
+        $srch->getResultSet();
+        $belongsToAddr = $srch->recordCount();
+        $srch = new SearchBase(User::DB_TBL);
+        $srch->addCondition('user_country_id', '=', $countryId);
+        $srch->addDirectCondition('user_deleted IS NULL');
+        $srch->getResultSet();
+        $belongsToUser = $srch->recordCount();
+        $siteCountry = FatApp::getConfig('CONF_COUNTRY');
+        $srch = new SearchBase(State::DB_TBL);
+        $srch->addCondition('state_country_id', '=', $countryId);
+        $srch->getResultSet();
+        $belongsToState = $srch->recordCount();
+        if($belongsToState == 0 && $siteCountry != $countryId &&  $belongsToAddr == 0 && $belongsToUser == 0) {
+            return true;
+        }
+        return false;
+    }
+
 }
