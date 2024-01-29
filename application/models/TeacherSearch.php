@@ -301,12 +301,19 @@ class TeacherSearch extends YocoachSearch
         $srch->joinTable(
             Thread::DB_TBL_USERS,
             'INNER JOIN',
-            't1.thusr_thread_id=t2.thusr_thread_id',
+            't1.thusr_thread_id = t2.thusr_thread_id',
             't2'
         );
-        $srch->addMultipleFields(['t2.thusr_user_id', 't2.thusr_thread_id']);
+        $srch->joinTable(
+            Thread::DB_TBL,
+            'INNER JOIN',
+            't1.thusr_thread_id = t3.thread_id',
+            't3'
+        );
+        $srch->addMultipleFields(['t2.thusr_user_id', 't2.thusr_thread_id', 't3.thread_type']);
         $srch->addCondition('t1.thusr_user_id', '=', $userId);
         $srch->addCondition('t2.thusr_user_id', 'IN', $teacherIds);
+        $srch->addCondition('t3.thread_type', '=', Thread::PRIVATE);
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }

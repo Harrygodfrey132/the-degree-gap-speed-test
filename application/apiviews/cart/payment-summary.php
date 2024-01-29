@@ -136,4 +136,5 @@ MyUtility::dieJsonSuccess([
     'addAndPay' => FatUtility::int($addAndPay),
     'addAndPayText' => str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')),
     'appliedCoupon' => (!empty($appliedCoupon)) ? $appliedCoupon : new stdClass(),
+    'minimumRewardPointUsage' => FatUtility::int(FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE'))
 ]);
