@@ -72,19 +72,19 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
         <div class="row">
             <div class="col-md-12">
                 <div class="field-set">
-                   
+
                     <div class="field-wraper">
                         <div class="field_cover">
-                        <?php if ($autoTranslateFld) { ?>
-                            <label class="switch-group d-flex align-items-center">
-                                <span class="switch switch--small">
-                                    <input class="switch__label" type="<?php echo $autoTranslateFld->fldType; ?>" name="<?php echo $autoTranslateFld->getName(); ?>" value="<?php echo $autoTranslateFld->value; ?>" <?php echo ($autoTranslateFld->checked) ? 'checked' : ''; ?>>
-                                    <i class="switch__handle bg-green"></i>
-                                </span>
-                                <span class="switch-group__label free-trial-status-js margin-left-4"><?php echo $autoTranslateFld->getCaption(); ?></span>
-                                
-                            </label>
-                            <?php } ?> 
+                            <?php if ($autoTranslateFld) { ?>
+                                <label class="switch-group d-flex align-items-center">
+                                    <span class="switch switch--small">
+                                        <input class="switch__label" type="<?php echo $autoTranslateFld->fldType; ?>" name="<?php echo $autoTranslateFld->getName(); ?>" value="<?php echo $autoTranslateFld->value; ?>" <?php echo ($autoTranslateFld->checked) ? 'checked' : ''; ?>>
+                                        <i class="switch__handle bg-green"></i>
+                                    </span>
+                                    <span class="switch-group__label free-trial-status-js margin-left-4"><?php echo $autoTranslateFld->getCaption(); ?></span>
+
+                                </label>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>
@@ -92,11 +92,11 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
         </div>
 
         <div class="row form-action-sticky">
-            <div class="col-sm-12">
+            <div class="col-sm-3 form-buttons-group">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">
                         <div class="field_cover">
-                            
+
                             <?php echo $submitBtn->getHtml(); ?>
                         </div>
                     </div>
