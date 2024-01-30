@@ -4,7 +4,7 @@ $(document).ready(function () {
     $("input[name='keyword']").autocomplete({
         'source': function (request, response) {
             fcom.updateWithAjax(fcom.makeUrl('Users', 'AutoCompleteJson'),
-                    {keyword: request}, function (result) {
+                    {keyword: request, user_is_teacher:$("input[name='user_is_teacher']").val()}, function (result) {
                 response($.map(result.data, function (item) {
                     return {
                         label: escapeHtml(item['full_name'] + ' (' + item['user_email'] + ')'),

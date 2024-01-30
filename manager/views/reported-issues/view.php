@@ -11,9 +11,6 @@ $logs = array_reverse($logs);
     <div class="card-head-label">
         <h3 class="card-head-title">
             <?php echo Label::getLabel('LBL_ISSUE_LOGS'); ?>
-            <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
-                <span class="-color-primary color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
-            <?php } ?>
         </h3>
     </div>
     <h6><?php echo Label::getLabel('LBL_ISSUE_STATUS'); ?>:</strong><?php echo Issue::getStatusArr($issue['repiss_status']); ?></h6>
@@ -145,6 +142,13 @@ $logs = array_reverse($logs);
                         ?>
                     </td>
                 </tr>
+
+                <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
+
+                    <tr>
+                        <td colspan="2"><span class="link-primary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span></td>
+                    </tr>
+                <?php } ?>
             </tbody>
         </table>
     </div>

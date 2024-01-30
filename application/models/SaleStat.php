@@ -71,7 +71,7 @@ class SaleStat extends FatModel
     {
         $srch = new SearchBase(Order::DB_TBL, 'orders');
         $srch->joinTable(Order::DB_TBL_LESSON, 'INNER JOIN', 'ordles.ordles_order_id = orders.order_id', 'ordles');
-        $srch->addCondition('mysql_func_DATE(ordles.ordles_updated)', ">=", $date, 'AND', true);
+        $srch->addCondition('ordles.ordles_updated', ">=", $date, 'AND', true);
         $srch->addDirectCondition('((ordles.ordles_status = ' . Lesson::COMPLETED .
                 ' AND ordles_teacher_paid IS NOT NULL) OR ( ordles.ordles_status = ' . Lesson::CANCELLED . ') )');
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
@@ -111,7 +111,7 @@ class SaleStat extends FatModel
         ]);
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_LESSON, Order::TYPE_SUBSCR]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
-        $srch->addCondition('mysql_func_DATE(orders.order_addedon)', ">=", $date, 'AND', true);
+        $srch->addCondition('orders.order_addedon', ">=", $date, 'AND', true);
         $srch->addGroupBy('DATE(orders.order_addedon)');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
@@ -133,7 +133,7 @@ class SaleStat extends FatModel
         $srch = new SearchBase(Order::DB_TBL, 'orders');
         $srch->joinTable(OrderClass::DB_TBL, 'INNER JOIN', 'ordcls.ordcls_order_id = orders.order_id', 'ordcls');
         $srch->joinTable(GroupClass::DB_TBL, 'INNER JOIN', 'grpcls.grpcls_id = ordcls.ordcls_grpcls_id', 'grpcls');
-        $srch->addCondition('mysql_func_DATE(ordcls.ordcls_updated)', ">=", $date, 'AND', true);
+        $srch->addCondition('ordcls.ordcls_updated', ">=", $date, 'AND', true);
         $srch->addDirectCondition('((ordcls.ordcls_status = ' . OrderClass::COMPLETED .
                 ' AND ordcls_teacher_paid IS NOT NULL) OR (ordcls.ordcls_status = ' . OrderClass::CANCELLED . '))');
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
@@ -171,7 +171,7 @@ class SaleStat extends FatModel
         ]);
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_GCLASS, Order::TYPE_PACKGE]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
-        $srch->addCondition('mysql_func_DATE(orders.order_addedon)', ">=", $date, 'AND', true);
+        $srch->addCondition('orders.order_addedon', ">=", $date, 'AND', true);
         $srch->addGroupBy('DATE(orders.order_addedon)');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
@@ -194,7 +194,7 @@ class SaleStat extends FatModel
     {
         $srch = new SearchBase(Order::DB_TBL, 'orders');
         $srch->joinTable(OrderCourse::DB_TBL, 'INNER JOIN', 'ordcrs.ordcrs_order_id = orders.order_id', 'ordcrs');
-        $srch->addCondition('mysql_func_DATE(ordcrs.ordcrs_updated)', ">=", $date, 'AND', true);
+        $srch->addCondition('ordcrs.ordcrs_updated', ">=", $date, 'AND', true);
         $srch->addDirectCondition('ordcrs_teacher_paid IS NOT NULL');
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
         $srch->addMultipleFields([
@@ -231,7 +231,7 @@ class SaleStat extends FatModel
         ]);
         $srch->addCondition('orders.order_type', 'IN', [Order::TYPE_COURSE]);
         $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
-        $srch->addCondition('mysql_func_DATE(orders.order_addedon)', ">=", $date, 'AND', true);
+        $srch->addCondition('orders.order_addedon', ">=", $date, 'AND', true);
         $srch->addGroupBy('DATE(orders.order_addedon)');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();

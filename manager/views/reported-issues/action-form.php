@@ -5,9 +5,6 @@
             <div class="card-head-label">
                 <h3 class="card-head-title"><?php echo Label::getLabel('LBL_Issue_Log'); ?></h3>
             </div>
-            <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
-                <span class="color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
-            <?php } ?>
         </div>
         <div class="card-table">
             <table class="table table-coloum">
@@ -43,23 +40,28 @@
                 </tbody>
             </table>
         </div>
-    </div>
-<?php } ?>
-<?php
-if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
-    $frm->developerTags['colClassPrefix'] = 'col-md-';
-    $frm->developerTags['fld_default_col'] = 12;
-    $frm->setFormTagAttribute('id', 'actionForm');
-    $frm->setFormTagAttribute('class', 'form');
-    $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
-?>
+        <?php  if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
+        <div class="card-footer">
+                <span class="link-primary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
+            </div>
+            <?php  } ?>
+        </div>
+    <?php } ?>
+    <?php
+    if ($issue['repiss_status'] == Issue::STATUS_ESCALATED) {
+        $frm->developerTags['colClassPrefix'] = 'col-md-';
+        $frm->developerTags['fld_default_col'] = 12;
+        $frm->setFormTagAttribute('id', 'actionForm');
+        $frm->setFormTagAttribute('class', 'form');
+        $frm->setFormTagAttribute('onsubmit', 'setupAction(this); return(false);');
+    ?>
 
-    <div class="table-group">
-        <div class="table-group-head">
-            <h6 class="mb-0"><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h6>
+        <div class="table-group">
+            <div class="table-group-head">
+                <h6 class="mb-0"><?php echo Label::getLabel('LBL_ACTION_FORM'); ?></h6>
+            </div>
+            <div class="table-group-body">
+                <?php echo $frm->getFormHtml(); ?>
+            </div>
         </div>
-        <div class="table-group-body">
-            <?php echo $frm->getFormHtml(); ?>
-        </div>
-    </div>
-<?php } ?>
+    <?php } ?>

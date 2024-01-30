@@ -763,7 +763,7 @@ class Issue extends MyAppModel
         $srch->joinTable(Issue::DB_TBL, 'LEFT JOIN', 'repiss.repiss_record_id = ordles.ordles_id AND repiss.repiss_reported_by = orders.order_user_id and repiss_record_type = ' . AppConstant::LESSON, 'repiss');
         $srch->addMultipleFields([
             'ordles.ordles_id', 'ordles.ordles_teacher_paid', 'ordles.ordles_order_id',
-            'ordles.ordles_teacher_id', 'ordles.ordles_amount', 'ordles.ordles_discount', 'ordles.ordles_commission', 'ordles.ordles_reward_discount', 'order_user_id', 'ordles.ordles_type'
+            'ordles.ordles_teacher_id', 'ordles.ordles_amount', 'ordles.ordles_discount', 'ordles.ordles_commission', 'ordles.ordles_reward_discount', 'order_user_id', 'ordles.ordles_type', 'repiss.repiss_id'
         ]);
         $srch->addCondition('ordles.ordles_status', '=', Lesson::COMPLETED);
         $srch->addDirectCondition('DATE_ADD(ordles_lesson_endtime, INTERVAL ' . $hours . ' HOUR) < NOW()', 'AND');
