@@ -208,6 +208,7 @@ class UserAddresses extends MyAppModel
         $srch = new SearchBase(GroupClass::DB_TBL);
         $srch->addCondition('grpcls_address_id', '=', $addressId);
         $srch->addCondition('grpcls_start_datetime', '>', date('Y-m-d H:i:s'));
+        $srch->addCondition('grpcls_status', '!=', GroupClass::CANCELLED);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         if ($db->fetch($srch->getResultSet())) {
