@@ -182,9 +182,9 @@ class StatesController extends AdminBaseController
         $state = new State($post['stlang_state_id']);
         $countryId = $state::getAttributesById($post['stlang_state_id'],['state_country_id'])['state_country_id'];
         $srch = new SearchBase(State::DB_TBL, 's');
-        $srch->joinTable(State::DB_TBL_LANG, 'INNER JOIN', 'S_l.stlang_state_id  = s.state_id and S_l.stlang_lang_id  = ' . $post['stlang_lang_id'], 'S_l');
+        $srch->joinTable(State::DB_TBL_LANG, 'INNER JOIN', 'sl.stlang_state_id  = s.state_id and sl.stlang_lang_id  = ' . $post['stlang_lang_id'], 'sl');
         $srch->addCondition('s.state_country_id', '=', $countryId);
-        $srch->addCondition('s_l.state_name', '=', trim($post['state_name']));
+        $srch->addCondition('sl.state_name', '=', trim($post['state_name']));
         $srch->addCondition('s.state_id', '!=', $post['stlang_state_id']);
         $srch->doNotCalculateRecords();
         if (FatApp::getDb()->fetch($srch->getResultSet())) {
