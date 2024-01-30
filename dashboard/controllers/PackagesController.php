@@ -116,7 +116,7 @@ class PackagesController extends DashboardController
         $form = $this->getForm(true);
         $post = FatApp::getPostedData() + $_FILES;
         $post['grpcls_slug'] = MyUtility::createSlug($post['grpcls_slug']);
-        if (!$post = $form->getFormDataFromArray($post)) {
+        if (!$post = $form->getFormDataFromArray($post, ['grpcls_address_id', 'grpcls_offline'])) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
         $packageId = FatUtility::int($post['grpcls_id']);
@@ -129,13 +129,21 @@ class PackagesController extends DashboardController
         if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
+        if (FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
+            $post['grpcls_address_id'] = $post['grpcls_offline'] = 0;
+        }
+        if ($post['grpcls_address_id'] > 0) {
+            $userAddress = new UserAddresses($this->siteUserId, $post['grpcls_address_id']);
+            if (!$userAddress->getAddressById($this->siteLangId)) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_NOT_FOUND'));
+            }
+        }
         $mindate = MyDate::formatToSystemTimezone(min($post['starttime']));
         if (time() > strtotime($mindate)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_START_TIME_MUST_WE_GRATHER_CURRENT_TIME'));
         }
         $maxdate = MyDate::formatToSystemTimezone(max($post['starttime']));
         $maxdate = strtotime($maxdate . " +" . $post['grpcls_duration'] . ' minutes');
-        $grpclsOffline = ($post['grpcls_offline'] ?? 0);
         $package = array_merge($post, [
             'grpcls_parent' => 0,
             'grpcls_end_datetime' => date("Y-m-d H:i:s", $maxdate),
@@ -144,8 +152,6 @@ class PackagesController extends DashboardController
             'grpcls_type' => GroupClass::TYPE_PACKAGE,
             'grpcls_status' => GroupClass::SCHEDULED,
             'grpcls_teacher_id' => $this->siteUserId,
-            'grpcls_address_id' => ($grpclsOffline == AppConstant::NO) ? 0 : $post['grpcls_address_id'],
-            'grpcls_offline' => $grpclsOffline
         ]);
         /* Insert|Updated Package Data */
         $db = FatApp::getDb();
@@ -201,8 +207,8 @@ class PackagesController extends DashboardController
                 'grpcls_total_seats' => $post['grpcls_total_seats'],
                 'grpcls_entry_fee' => $post['grpcls_entry_fee'] / $classCount,
                 'grpcls_added_on' => date('Y-m-d H:i:s'),
-                'grpcls_offline' => $grpclsOffline,
-                'grpcls_address_id' => ($grpclsOffline == AppConstant::NO) ? 0 : $post['grpcls_address_id'],
+                'grpcls_offline' => $post['grpcls_offline'],
+                'grpcls_address_id' => $post['grpcls_address_id'],
             ];
             if ($packageId > 0) {
                 $class['grpcls_id'] = $key;
