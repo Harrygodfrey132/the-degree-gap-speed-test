@@ -892,3 +892,5 @@ ALTER TABLE `tbl_order_classes` ADD `ordcls_commission_amount` DECIMAL(10,2) NOT
 ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordles_affiliate_commission`;
 
 ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.8.20240130' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

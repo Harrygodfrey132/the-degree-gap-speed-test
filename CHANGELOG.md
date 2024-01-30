@@ -1,3 +1,17 @@
+##  TV-1.0.8.20240130(TV-4.8.5.20240116)
+
+Features:
+ 
+    NA
+
+Enhancements:
+ 
+    NA
+
+Fixes:
+   
+    #079875 - Affiliate Commission on the order detail pages is displayed incorrectly for clubbed orders
+    
 ##  TV-1.0.7.20240124(TV-4.8.5.20240116)
 Features:NA
 
