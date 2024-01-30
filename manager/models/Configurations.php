@@ -26,6 +26,7 @@ class Configurations extends FatModel
     const FORM_DASHBOARD_COURSES = 13;
     const FORM_REFERRAL_SETTINGS = 14;
     const FORM_OFFLINE_SESSIONS_SETTINGS = 15;
+    const FORM_AFFILIATE_SETTINGS = 16;
     const MODERATE = 0;
     const HIGH = 1;
 
@@ -86,6 +87,7 @@ class Configurations extends FatModel
             Configurations::FORM_PWA_SETTINGS => Label::getLabel('MSG_PWA_SETTINGS'),
             Configurations::FORM_REFERRAL_SETTINGS => Label::getLabel('MSG_REFERRAL_SETTINGS'),
             Configurations::FORM_OFFLINE_SESSIONS_SETTINGS => Label::getLabel('MSG_OFFLINE_SESSIONS'),
+            Configurations::FORM_AFFILIATE_SETTINGS => Label::getLabel('MSG_AFFILIATE_SETTINGS'),            
         ];
         if (!Course::isEnabled()) {
             unset($configurationArr[Configurations::FORM_DASHBOARD_COURSES]);
@@ -169,6 +171,31 @@ class Configurations extends FatModel
             $stats['orders'] = $orders['orders'];
             $stats['amount'] = $orders['amount'];
         }
+        return $stats;
+    }
+
+     /**
+     * Check if Affiliate can be disabled
+     *
+     * @return bool
+     */
+    public function getAffiliateStats()
+    {
+        $stats = [];
+        /* get total active affiliates */
+        $srch = new SearchBase(User::DB_TBL);
+        $srch->addFld('COUNT(user_id) as affiliates');
+        $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);  
+        $srch->addCondition('user_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->doNotCalculateRecords();
+        $stats['affiliates'] = FatApp::getDb()->fetch($srch->getResultSet())['affiliates'];
+
+        /* get total affiliate revenue */
+        $srch = new SearchBase(User::DB_TBL_AFFILIATE_STAT);
+        $srch->addMultipleFields(['IFNULL(SUM(afstat_signup_revenue + afstat_order_revenue), 0) as revenue']);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $stats['revenue'] = FatApp::getDb()->fetch($srch->getResultSet())['revenue'];
         return $stats;
     }
 

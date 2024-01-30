@@ -24,7 +24,7 @@ class TeacherReportsController extends DashboardController
         $duration = FatApp::getPostedData('duration', FatUtility::VAR_INT, MyDate::TYPE_TODAY);
         $response = ['earning' => 0, 'sessionCount' => 0, 'graphData' => []];
         $statistics = new Statistics($this->siteUserId);
-        $earningData = $statistics->getEarning($duration, true);
+        $earningData = $statistics->getEarning($duration, Transaction::TYPE_TEACHER_PAYMENT, true);
         $soldSessions = $statistics->getSoldSessions($duration, $this->siteLangId, true);
         $response['earning'] = html_entity_decode(MyUtility::formatMoney($earningData['earning']));
         $response['sessionCount'] = $soldSessions['sessionCount'];

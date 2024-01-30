@@ -31,13 +31,14 @@ class ExtraPage extends MyAppModel
     const BLOCK_LATEST_BLOGS = 16;
     const BLOCK_TOP_COURSE_CATEGORIES = 17;
     const BLOCK_HOW_TO_START_LEARNING = 18;
-
+    const BLOCK_AFFILIATE_REGISTRATION_BANNER = 19;
 
     const TYPE_HOMEPAGE = 1;
     const TYPE_APPLY_TO_TEACH = 2;
     const TYPE_CONTACT_US = 3;
     /* const TYPE_ACCOUNT_SETTINGS = 4; */
     const TYPE_AVAILABILITY = 5;
+    const TYPE_AFFLIATE_REGISTRATION = 6;
 
     private $pageType;
 
@@ -152,6 +153,7 @@ class ExtraPage extends MyAppModel
             static::TYPE_APPLY_TO_TEACH => Label::getLabel('LBL_APPLY_TO_TEACH'),
             static::TYPE_CONTACT_US => Label::getLabel('LBL_CONTACT_US'),
             static::TYPE_AVAILABILITY => Label::getLabel('LBL_AVAILABILITY'),
+            static::TYPE_AFFLIATE_REGISTRATION => Label::getLabel('LBL_AFFILIATE_REGISTRATION'),
         ];
         return AppConstant::returArrValue($arr, $key);
     }

@@ -151,7 +151,7 @@ class GuestUserController extends MyAppController
                 'autoLogin' => $autoLogin
             ]);
         }
-        $redirectUrl = MyUtility::makeFullUrl();
+        $redirectUrl = MyUtility::makeFullUrl('Home');
         $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_YOU_CAN_LOGIN!');
         if (
                 FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
@@ -775,6 +775,85 @@ class GuestUserController extends MyAppController
                     'state' => $_SESSION['appleSignIn']['state'],
                     'scope' => 'name email',
         ]);
+    }
+
+    /**
+     * Register Affiliate Form
+    */
+    public function affiliateSignupForm()
+    {        
+        if(!User::isAffiliateEnabled())
+        {
+            Message::addErrorMessage(Label::getLabel('LBL_AFFILIATE_MODULE_IS_NOT_ENABLED'));
+            FatApp::redirectUser(MyUtility::makeUrl('Home'));
+        }
+        $contentBlocks = ExtraPage::getPageBlocks(ExtraPage::TYPE_AFFLIATE_REGISTRATION, $this->siteLangId);       
+        $termPageId = FatApp::getConfig('CONF_TERMS_AND_CONDITIONS_PAGE', FatUtility::VAR_INT, 0);
+        $policyPageId = FatApp::getConfig('CONF_PRIVACY_POLICY_PAGE', FatUtility::VAR_INT, 0);
+        $privacyPolicyLink = $termsConditionsLink = '';
+        if ($policyPageId > 0) {
+            $privacyPolicyLink = MyUtility::makeUrl('Cms', 'view', [$policyPageId]);
+        }
+        if ($termPageId > 0) {
+            $termsConditionsLink = MyUtility::makeUrl('Cms', 'view', [$termPageId]);
+        }
+        $this->sets([
+            'frm' => $this->getSignupForm(),
+            'privacyPolicyLink' => $privacyPolicyLink,
+            'termsConditionsLink' => $termsConditionsLink,
+            'contentBlocks' => $contentBlocks,
+        ]);
+        $this->_template->render();
+    }
+
+    /**
+     * Register|Signup Form
+    */
+
+    public function affiliateSignupSetup()
+    {          
+        if(!User::isAffiliateEnabled()){
+            MyUtility::dieJsonError(Label::getLabel('LBL_AFFILIATE_MODULE_IS_NOT_ENABLED'));
+        }
+        $frm = $this->getSignupForm();
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+            MyUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $post['user_email'] = trim($post['user_email']);
+        if (!MyUtility::validatePassword($post['user_password'])) {
+            MyUtility::dieJsonError(Label::getLabel('MSG_PASSWORD_MUST_BE_EIGHT_ALPHANUMERIC'));
+        }
+        $auth = new UserAuth();
+        if (!$auth->affiliateSignup($post)) {
+            MyUtility::dieJsonError($auth->getError());
+        }
+        $autoLogin = false;
+        $user = User::getByEmail($post['user_email']);
+        $response = $auth->sendSignupEmails($user);
+        if (!empty($response)) {
+            MyUtility::dieJsonSuccess([
+                'msg' => $response['msg'],
+                'redirectUrl' => $response['url'],
+                'autoLogin' => $autoLogin
+            ]);
+        }
+        $redirectUrl = MyUtility::makeFullUrl('Home');
+        $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_YOU_CAN_LOGIN!');
+        if (
+                FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
+                FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO &&
+                FatApp::getConfig('CONF_AUTO_LOGIN_REGISTRATION') == AppConstant::YES
+        ) {
+            $auth = new UserAuth();
+            if (!$auth->login($post['user_email'], $post['user_password'], MyUtility::getUserIp())) {
+                MyUtility::dieJsonError($auth->getError());
+            }
+            $redirectUrl = MyUtility::makeFullUrl('Account', '', [], CONF_WEBROOT_DASHBOARD);
+            $autoLogin = true;
+            $msg = Label::getLabel('LBL_REGISTERATION_SUCCESSFULL,_PLEASE_WAIT!..');
+        }
+        $response = ['msg' => $msg, 'redirectUrl' => $redirectUrl, 'autoLogin' => $autoLogin];
+        MyUtility::dieJsonSuccess($response);
     }
 
 }

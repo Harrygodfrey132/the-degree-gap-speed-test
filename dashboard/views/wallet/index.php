@@ -22,7 +22,9 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
             <div class="col-sm-auto">
                 <div class="buttons-group d-flex align-items-center">
                     <a href="javascript:void(0)" class="btn btn--secondary slide-toggle-js">
-                        <svg class="icon icon--clock icon--small margin-right-2"><use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use></svg>
+                        <svg class="icon icon--clock icon--small margin-right-2">
+                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+                        </svg>
                         <?php echo Label::getLabel('LBL_Search'); ?>
                     </a>
                 </div>
@@ -111,7 +113,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         <div class="wallet d-flex">
                             <div class="wallet__media">
                                 <svg class="icon icon--wallet icon--large margin-right-4">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#wallet-large'; ?>"></use>
+                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#wallet-large'; ?>"></use>
                                 </svg>
                             </div>
                             <div class="wallet__content">
@@ -122,18 +124,21 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                     </div>
                     <div class="col-xl-auto col-lg-8  col-12">
                         <div class="buttons-group d-flex align-items-center">
-                            <a href="javascript:void(0);" onclick="addMoney();" class="btn btn--transparent color-primary margin-1">
-                                <svg class="icon icon--issue icon--small margin-right-2">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#plus'; ?>"></use>
-                                </svg>
-                                <?php echo Label::getLabel('LBL_RECHARGE_WALLET'); ?>
-                            </a>
-                            <a href="javascript:void(0);" onclick="redeemGiftcardForm();" class="btn btn--transparent color-primary margin-1">
-                                <svg class="icon icon--gift margin-right-1">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#giftcards'; ?>"></use>
-                                </svg>
-                                <?php echo Label::getLabel('LBL_Redeem_Gift_Card'); ?>
-                            </a>
+                            <?php if ($siteUserType != User::AFFILIATE) { ?>
+                                <a href="javascript:void(0);" onclick="addMoney();" class="btn btn--transparent color-primary margin-1">
+                                        <svg class="icon icon--issue icon--small margin-right-2">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#plus'; ?>"></use>
+                                        </svg>
+                                        <?php echo Label::getLabel('LBL_RECHARGE_WALLET'); ?>
+                                    </a>
+                                    <a href="javascript:void(0);" onclick="redeemGiftcardForm();" class="btn btn--transparent color-primary margin-1">
+                                        <svg class="icon icon--gift margin-right-1">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#giftcards'; ?>"></use>
+                                        </svg>
+                                        <?php echo Label::getLabel('LBL_Redeem_Gift_Card'); ?>
+                                    </a>                              
+                            <?php
+                            } ?>
                         </div>
                     </div>
                 </div>
@@ -143,7 +148,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
         <!-- ] -->
     </div>
     <script>
-        jQuery(document).ready(function () {
+        jQuery(document).ready(function() {
             search();
         });
     </script>

@@ -90,6 +90,9 @@ class WalletController extends DashboardController
      */
     public function addMoney()
     {
+        if($this->siteUserType == User::AFFILIATE){
+            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
         $this->set('form', $this->getAddMoneyForm());
         $this->set('currency', MyUtility::getSystemCurrency());
         $this->set('balance', $this->siteUser['user_wallet_balance']);
@@ -100,7 +103,10 @@ class WalletController extends DashboardController
      * Setup Add Money
      */
     public function setupAddMoney()
-    {
+    {   
+        if($this->siteUserType == User::AFFILIATE){
+            MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
         $frm = $this->getAddMoneyForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));

@@ -2,7 +2,6 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $yesNoArr = AppConstant::getYesNoArr();
 ?>
-
 <div class="card-head">
     <div class="card-head-label">
         <h3 class="card-head-title"><?php echo Label::getLabel('LBL_VIEW_LESSON_DETAIL'); ?></h3>
@@ -62,6 +61,12 @@ $yesNoArr = AppConstant::getYesNoArr();
             <th><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?>:</th>
             <td><?php echo MyUtility::formatMoney($order['ordles_commission_amount']); ?></td>
         </tr>
+        <?php if(User::isAffiliateEnabled()) { ?>
+        <tr>
+            <th><?php echo Label::getLabel('LBL_AFFILIATE_COMMISSION'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['ordles_affiliate_commission']); ?></td>
+        </tr>
+        <?php } ?>
         <tr>
             <th><?php echo Label::getLabel('LBL_TEACHER_PAID'); ?>:</th>
             <td><?php echo (empty(FatUtility::float($order['ordles_teacher_paid']))) ? Label::getLabel('LBL_NO') : Label::getLabel('LBL_YES'); ?></td>

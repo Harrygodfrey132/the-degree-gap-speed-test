@@ -82,6 +82,9 @@ class AdminPrivilege
     const SECTION_PAGE_LANG_DATA = 76;
     const SECTION_REPORT_STATS_REGENERATE = 78;
     const SECTION_STATES = 77;
+    const SECTION_AFFILIATE_COMMISSION = 78;
+    const SECTION_AFFILIATE_REPORT = 79;
+
     const PRIVILEGE_NONE = 0;
     const PRIVILEGE_READ = 1;
     const PRIVILEGE_WRITE = 2;
@@ -200,6 +203,7 @@ class AdminPrivilege
             static::SECTION_PAGE_LANG_DATA => Label::getLabel('MSG_PAGE_LANG_DATA', $langId),
             static::SECTION_STATES => Label::getLabel('MSG_STATES', $langId),
             static::SECTION_REPORT_STATS_REGENERATE => Label::getLabel('MSG_REPORT_STATS_REGENERATE', $langId),
+            static::SECTION_STATES => Label::getLabel('MSG_STATES', $langId),           
         ];
         if (Course::isEnabled()) {
             $arr[static::SECTION_CATEGORIES] = Label::getLabel('MSG_CATEGORIES', $langId);
@@ -210,6 +214,10 @@ class AdminPrivilege
             $arr[static::SECTION_COURSE_REVIEWS] = Label::getLabel('MSG_COURSE_REVIEWS', $langId);
             $arr[static::SECTION_COURSE_LANGUAGES] = Label::getLabel('MSG_COURSE_LANGUAGES', $langId);
             $arr[static::SECTION_COURSES_ORDERS] = Label::getLabel('MSG_COURSE_ORDERS', $langId);
+        }
+        if (User::isAffiliateEnabled()) {
+            $arr[static::SECTION_AFFILIATE_COMMISSION] = Label::getLabel('MSG_AFFILIATE_COMMISSION', $langId);
+            $arr[static::SECTION_AFFILIATE_REPORT] = Label::getLabel('MSG_AFFILIATE_REPORT', $langId);
         }
         return $arr;
     }
@@ -1727,5 +1735,38 @@ class AdminPrivilege
     public function canEditReportStatsRegenerate(bool $returnResult = false)
     {
         return $this->checkPermission(static::SECTION_REPORT_STATS_REGENERATE, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
+        /**
+     * Can View Affiliate Commission
+     * 
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewAffiliateCommission(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_AFFILIATE_COMMISSION, static::PRIVILEGE_READ, $returnResult);
+    }
+
+     /**
+     * Can Edit Affiliate Commission
+     * 
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canEditAffiliateCommission(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_AFFILIATE_COMMISSION, static::PRIVILEGE_WRITE, $returnResult);
+    }
+
+     /**
+     * Can View Affiliate Commission
+     * 
+     * @param bool $returnResult
+     * @return type
+     */
+    public function canViewAffiliateReport(bool $returnResult = false)
+    {
+        return $this->checkPermission(static::SECTION_AFFILIATE_REPORT, static::PRIVILEGE_READ, $returnResult);
     }
 }

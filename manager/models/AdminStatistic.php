@@ -55,6 +55,10 @@ class AdminStatistic
             $stats['TM_REFUNDED_COURSES'] = static::getRefundedCourses();
             $stats['ALL_REFUNDED_COURSES'] = static::getRefundedCourses(true);
         }
+        if (User::isAffiliateEnabled()) {
+            $stats['TM_AFFILIATES_TOTAL'] = static::getUsersTotal(false, User::AFFILIATE);
+            $stats['ALL_AFFILIATES_TOTAL'] = static::getUsersTotal(true, User::AFFILIATE);
+        }
         if ($recalculate) {
             $assignValues = ['conf_name' => 'CONF_ADMIN_DASHBOARD_STATS', 'conf_val' => json_encode($stats)];
             if (!FatApp::getDb()->insertFromArray(Configurations::DB_TBL, $assignValues, false, [], $assignValues)) {
@@ -376,7 +380,7 @@ class AdminStatistic
      * @param bool $all
      * @return int
      */
-    private static function getUsersTotal(bool $all = false): int
+    private static function getUsersTotal(bool $all = false, int $type = 0): int
     {
         $srch = new SearchBase(User::DB_TBL, 'user');
         $srch->addDirectCondition('user_deleted IS NULL');
@@ -385,6 +389,11 @@ class AdminStatistic
             $srch->addCondition('user_created', '>=', $datetime['startDate']);
             $srch->addCondition('user_created', '<=', $datetime['endDate']);
         }
+        switch($type){
+            case User::AFFILIATE :
+                $srch->addCondition('user_is_affiliate', '=', AppConstant::YES);
+                break;
+        }       
         $srch->addMultipleFields(['COUNT(user_id) AS totalUser']);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);

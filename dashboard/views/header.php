@@ -83,8 +83,9 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
             });
         </script>
     </head>
+    
     <?php $isPreviewOn = MyUtility::isDemoUrl() ? 'is-preview-on' : ''; ?>
-    <body class="dashboard-<?php echo (($siteUserType == User::TEACHER) ? 'teacher' : 'learner') . ' ' . strtolower($controllerName) . ' ' . strtolower($actionName) . ' ' . $mainDashboardClass . ' ' . $isPreviewOn; ?>">
+    <body class="dashboard-<?php echo (($siteUserType == User::TEACHER) ? 'teacher' : (($siteUserType == User::AFFILIATE) ? 'affiliate' :'learner')) . ' ' . strtolower($controllerName) . ' ' . strtolower($actionName) . ' ' . $mainDashboardClass . ' ' . $isPreviewOn; ?>">
         <?php
         if (MyUtility::isDemoUrl()) {
             include(CONF_INSTALLATION_PATH . 'public/demo-header.php');
@@ -120,6 +121,7 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                     <span class="sr-only"><?php echo Label::getLabel('LBL_HOME'); ?></span>
                                 </a>
                             </li>
+                            <?php if ($siteUserType != User::AFFILIATE) { ?>
                             <li class="menu__item menu__item-messaging  <?php echo ($controllerName == 'Chats') ? 'is-active' : ''; ?>">
                                 <a href="<?php echo MyUtility::makeUrl('Chats'); ?>" class="menu__item-trigger message-badge" title="<?php echo Label::getLabel('LBL_MESSAGING'); ?>">
                                     <!-- add  data-count="{count}" if any unread message -->
@@ -129,6 +131,7 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                     <span class="sr-only"><?php echo Label::getLabel('LBL_MESSAGING'); ?></span>
                                 </a>
                             </li>
+                            <?php } ?>
                             <li class="menu__item menu__item-notifications <?php echo ($controllerName == 'Notifications') ? 'is-active' : ''; ?> ">
                                 <a href="<?php echo MyUtility::makeUrl('Notifications'); ?>" class="menu__item-trigger notification-badge" title="<?php echo Label::getLabel('LBL_NOTIFICATONS'); ?>">
                                     <!-- add  data-count="{count}" if any unread Notificatons -->
@@ -214,7 +217,10 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                         </div>
                                         <div class="profile__details">
                                             <h6 class="profile__title"><?php echo $siteUser['user_first_name'] . ' ' . $siteUser['user_last_name']; ?></h6>
-                                            <?php $loggedAs = ($siteUserType == User::TEACHER) ? 'LBL_LOGGED_IN_AS_A_TEACHER' : 'LBL_LOGGED_IN_AS_A_LEARNER'; ?>
+                                            <?php 
+
+                                            ?>
+                                            <?php $loggedAs = ($siteUserType == User::TEACHER) ? 'LBL_LOGGED_IN_AS_A_TEACHER' : (($siteUserType == User::AFFILIATE) ? 'LBL_LOGGED_IN_AS_A_AFFILIATE' : 'LBL_LOGGED_IN_AS_A_LEARNER'); ?>
                                             <small class="color-black"><?php echo Label::getLabel($loggedAs); ?></small>
                                         </div>
                                     </div>
@@ -268,6 +274,9 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                 if ($siteUserType == User::TEACHER) {
                                     $templateVariable['tpp'] = $siteUser['profile_progress'];
                                     $sidebarMenuLayout = '_partial/teacher-sidebar.php';
+                                }
+                                if ($siteUserType == User::AFFILIATE) {
+                                    $sidebarMenuLayout = '_partial/affiliate-sidebar.php';
                                 }
                                 if (isset($flashcardSrchFrm)) {
                                     $templateVariable['flashcardSrchFrm'] = $flashcardSrchFrm;
