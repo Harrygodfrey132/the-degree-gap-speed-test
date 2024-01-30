@@ -758,3 +758,8 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.5.20240116' WHERE `tbl_conf
 UPDATE `tbl_language_labels` SET `label_caption` = 'One Time Online Trial Lesson' WHERE `label_key` = 'LBL_TRIAL_LESSON_ONE_TIME';
 
 ALTER TABLE `tbl_blog_post_categories` DROP COLUMN `bpcategory_featured`;
+
+ALTER TABLE `tbl_order_classes` ADD `ordcls_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcls_affiliate_commission`;
+ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordles_affiliate_commission`;
+
+ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
