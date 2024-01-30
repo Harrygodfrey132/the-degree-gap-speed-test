@@ -1306,22 +1306,26 @@ class Order extends MyAppModel
         }
         $srch->doNotCalculateRecords();
         $orders = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $lessonCommission = $classCommission = 0;
+        $lessonCommission = $classCommission = $lessonAffComm = $classAffComm = 0;
         foreach ($orders as $key => $order) {
             $orders[$key]['order_addedon'] = MyDate::convert($order['order_addedon']);
             if ($orderType == Order::TYPE_LESSON || $orderType == Order::TYPE_SUBSCR) {
                 $orders[$key]['ordles_lesson_starttime'] = MyDate::convert($order['ordles_lesson_starttime']);
                 $orders[$key]['ordles_lesson_endtime'] = MyDate::convert($order['ordles_lesson_endtime']);
+                $lessonAffComm += $order['ordles_affiliate_commission'];
                 $lessonCommission += $order['ordles_commission_amount'];
             } elseif ($orderType == Order::TYPE_GCLASS || $orderType == Order::TYPE_PACKGE) {
                 $orders[$key]['grpcls_start_datetime'] = MyDate::convert($order['grpcls_start_datetime']);
                 $orders[$key]['grpcls_end_datetime'] = MyDate::convert($order['grpcls_end_datetime']);
                 $classCommission += $order['ordcls_commission_amount'];
+                $classAffComm += $order['ordcls_affiliate_commission'];
             }
         }
         if (isset($orders[0])) {
             $orders[0]['ordles_commission_amount'] = $lessonCommission;
+            $orders[0]['ordles_affiliate_commission'] = $lessonAffComm;
             $orders[0]['ordcls_commission_amount'] = $classCommission;
+            $orders[0]['ordcls_affiliate_commission'] = $classAffComm;
         }
         return $orders;
     }
