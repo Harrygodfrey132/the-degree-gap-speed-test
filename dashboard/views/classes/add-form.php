@@ -28,7 +28,8 @@ $bannerExt = implode(", ", Afile::getAllowedExts(Afile::TYPE_GROUP_CLASS_BANNER)
 $bannerSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_GROUP_CLASS_BANNER)) . ' MB';
 $bannerDimensions = implode('x', (new Afile(Afile::TYPE_GROUP_CLASS_BANNER))->getImageSizes('LARGE'));
 $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
-if ($isofflineEnabled) {
+$fldOffline = $frm->getField('grpcls_offline_module');
+if ($fldOffline->value == AppConstant::YES) {
     $addressFld = $frm->getField('grpcls_address_id');
     $offlineFld = $frm->getField('grpcls_offline');
     $offlineFld->setFieldTagAttribute('onchange', 'showAddresses(this.value);');
@@ -141,7 +142,7 @@ if ($isofflineEnabled) {
                 </div>
             </div>
         </div>
-        <?php if ($isofflineEnabled) { ?>
+        <?php if ($fldOffline->value == AppConstant::YES) { ?>
             <div class="row">
                 <div class="col-md-6">
                     <div class="field-set">

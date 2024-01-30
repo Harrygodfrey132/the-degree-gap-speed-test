@@ -103,7 +103,7 @@ class PackagesController extends DashboardController
             $this->set('banner', $file->getFile($packageId));
             $frm->fill($record);
         }
-        $frm->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS')]);
+        $frm->fill(['grpcls_offline_module' => User::offlineSessionsEnabled($this->siteUserId)]);
         $this->set('frm', $frm);
         $this->set('packageId', $packageId);
         $this->set('isofflineEnabled', User::offlineSessionsEnabled($this->siteUserId));
@@ -126,10 +126,11 @@ class PackagesController extends DashboardController
                 FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
             }
         }
-        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
+        $isOfflineEnabled = User::offlineSessionsEnabled($this->siteUserId);
+        if ($post['grpcls_offline_module'] == AppConstant::YES && $isOfflineEnabled == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
-        if (FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
+        if ($isOfflineEnabled == AppConstant::NO) {
             $post['grpcls_address_id'] = $post['grpcls_offline'] = 0;
         }
         if ($post['grpcls_address_id'] > 0) {

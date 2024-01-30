@@ -423,11 +423,10 @@ class ClassesController extends DashboardController
             $min = max($classData['grpcls_booked_seats'], 1);
             $form->getField('grpcls_total_seats')->requirements()->setRange($min, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS'));
         }
-        $form->fill(['grpcls_offline_module' => FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS')]);
+        $form->fill(['grpcls_offline_module' => User::offlineSessionsEnabled($this->siteUserId)]);
         $this->set('frm', $form);
         $this->set('classId', $classId);
         $this->set('isClassBooked', $isClassBooked);
-        $this->set('isofflineEnabled', User::offlineSessionsEnabled($this->siteUserId));
         $this->set('languages', Language::getAllNames(false));
         $this->_template->render(false, false);
     }
@@ -452,10 +451,11 @@ class ClassesController extends DashboardController
         if (0 >= $post['grpcls_id']) {
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
-        if ($post['grpcls_offline_module'] == AppConstant::YES && FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
+        $isOfflineEnabled = User::offlineSessionsEnabled($this->siteUserId);
+        if ($post['grpcls_offline_module'] == AppConstant::YES && $isOfflineEnabled == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
-        if (FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS') == AppConstant::NO) {
+        if ($isOfflineEnabled == AppConstant::NO) {
             $post['grpcls_address_id'] = $post['grpcls_offline'] = 0;
         }
         if ($post['grpcls_address_id'] > 0) {
