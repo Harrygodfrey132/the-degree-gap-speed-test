@@ -882,7 +882,6 @@ INSERT INTO `tbl_language_labels` ( `label_lang_id`, `label_key`, `label_caption
 (2, 'ASR_AFFILIATE_REFER_FRIEND_INVITE_INFO_TEXT', 'قم بدعوة أصدقائك إلى {website_name}، إذا قاموا بالتسجيل، ستحصل أنت وصديقك على مكافآت وعمولات..!!')
 ON DUPLICATE KEY UPDATE label_caption = VALUES(label_caption);
 
-ALTER TABLE `tbl_order_classes` ADD `ordcls_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcls_affiliate_commission`;
-ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordles_affiliate_commission`;
-
-ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
+ALTER TABLE `tbl_order_classes` ADD `ordcls_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcls_commission`;
+ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordles_commission`;
+ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_commission`;
