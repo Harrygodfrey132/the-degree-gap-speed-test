@@ -53,7 +53,7 @@ foreach ($arrListing as $sn => $row) {
                     $action->addViewBtn(Label::getLabel('LBL_View'), 'view(' . $row['fque_id'] . ')');
                     $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'deleteRecord(' . $row['fque_id'] . ')');
                     if (0 < $row['fstat_comments'] || 1 == $row['fque_comments_allowed']) {
-                        $action->addOtherBtn(Label::getLabel('LBL_View_Comments'), 'viewComments(' . $row['fque_id'] . ')', 'comment');
+                        $action->addOtherBtn(Label::getLabel('LBL_View_Comments'), 'javascript:void(0)', 'comment', MyUtility::makeUrl('Forum', 'Comments', [$row['fque_id']]));
                     }
                 }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
