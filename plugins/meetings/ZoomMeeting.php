@@ -312,12 +312,13 @@ class ZoomMeeting extends AbstractMeeting
         /* Map Zoom User with Users */
         $record = new TableRecord(static::DB_TBL_USERS);
 		
-		$userVerified = $response['verified'] ?? 0;
+		/* $userVerified = $response['verified'] ?? 0; */
         $userStatus = $response['status'] ?? 'pending';
         $zmusrVerified = 0;
-        if ($userVerified == 1 && $userStatus == 'active') {
+        /* if ($userVerified == 1 && $userStatus == 'active') { */
+        if ($userStatus == 'active') {
             $zmusrVerified = 1;
-        }		
+        }
 		
         $record->assignValues([
             'zmusr_user_id' => $user['user_id'],
@@ -334,8 +335,11 @@ class ZoomMeeting extends AbstractMeeting
         $userSettings = new UserSetting($user['user_id']);
 		$userSettings->saveData([
             'user_zoom_status' => $zmusrVerified == 1 ? static::ACC_SYNCED_AND_VERIFIED : static::ACC_SYNCED_NOT_VERIFIED
-        ]);		
-		
+        ]);
+        if ($user['request_type'] == 'verify' && 0 == $zmusrVerified) {
+            $this->error = Label::getLabel('LBL_PLEASE_CHECK_YOUR_EMAIL_TO_VERIFY_YOUR_ZOOM_ACCOUNT');
+            return false;
+        }
         $response = array_merge($response, [
             'zmusr_user_id' => $user['user_id'],
             'zmusr_zoom_type' => $type,
@@ -615,7 +619,7 @@ class ZoomMeeting extends AbstractMeeting
         if (!array_key_exists('meeting_duration', $user)) {
             $user['meeting_duration'] = $this->getFreeMinutes();
         }
-
+        $user['request_type'] = 'create';
         return $this->createUser($user);
     }
 
@@ -623,49 +627,13 @@ class ZoomMeeting extends AbstractMeeting
     public function verifyAccount(array $user)
     {
         $user['meeting_duration'] = $this->getFreeMinutes();
-        $zoomUser = $this->getZoomUser($user['user_email']);
-
-        if (!$zoomUser) {
-            // Send a request to Zoom to create a new user
-            $result = $this->createUser($user);
-            if (!$result) {
-                $this->error = $this->getError();
-                return false;
-            }
-            $this->error = Label::getLabel('LBL_PLEASE_CHECK_YOUR_EMAIL_TO_VERIFY_YOUR_ZOOM_ACCOUNT');
+        $user['request_type'] = 'verify';
+        $result = $this->createUser($user);
+        if (!$result) {
+            $this->error = $this->getError();
             return false;
         }
-
-        $zmusrVerified = 0;
-
-        if ('active' == $zoomUser['status']) {
-            // update the DB with details
-            $record = new TableRecord(static::DB_TBL_USERS);
-            $zmusrVerified = 1;
-
-            $record->assignValues([
-                'zmusr_user_id' => $user['user_id'],
-                'zmusr_zoom_type' => $zoomUser['type'],
-                'zmusr_zoom_id' => $zoomUser['id'],
-                'zmusr_details' => json_encode($zoomUser),
-                'zmusr_verified' => $zmusrVerified
-            ]);
-
-            if (!$record->addNew([], $record->getFlds())) {
-                $this->error = $record->getError();
-                return false;
-            }
-        }
-
-        $userSettings = new UserSetting($user['user_id']);
-        $userSettings->saveData([
-            'user_zoom_status' => $zmusrVerified == 1 ? static::ACC_SYNCED_AND_VERIFIED : static::ACC_SYNCED_NOT_VERIFIED
-        ]);
-        if (1 == $zmusrVerified) {
-            return true;
-        }
-        $this->error = Label::getLabel('LBL_PLEASE_CHECK_YOUR_EMAIL_TO_VERIFY_YOUR_ZOOM_ACCOUNT');
-        return false;
+        return true;
     }
 	
 }

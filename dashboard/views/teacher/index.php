@@ -15,7 +15,7 @@ if ($isCourseEnabled = Course::isEnabled()) {
         <div class="page__body">
             <?php if (!$siteUser['profile_progress']['isProfileCompleted']) { ?>
                 <!-- [ INFO BAR ========= -->
-                <div class="infobar infobar--danger">
+                <div class="infobar infobar--primary">
                     <div class="row justify-content-between align-items-center">
                         <div class="col-sm-8 col-lg-6 col-xl-8">
                             <div class="d-flex">
@@ -30,25 +30,25 @@ if ($isCourseEnabled = Course::isEnabled()) {
                         </div>
                         <div class="col-sm-4 col-lg-3  col-xl-4">
                             <div class="-align-right">
-                                <a href="<?php echo MyUtility::makeUrl('Account', 'ProfileInfo'); ?>" class="btn btn--white"><?php echo Label::getLabel('LBL_COMPLETE_PROFILE') ?></a>
+                                <a href="<?php echo MyUtility::makeUrl('Account', 'ProfileInfo'); ?>" class="btn bg-secondary"><?php echo Label::getLabel('LBL_COMPLETE_PROFILE') ?></a>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- ] -->
             <?php } ?>
-			
+
             <?php if ($zoomVerificationRequired) {
                 $data = [
                     'zoomVerificationStatus' => $zoomVerificationStatus
                 ];
                 $this->includeTemplate('_partial/zoom-verification-bar.php', $data, false);
             } ?>
-			
-			
+
+
             <div class="stats-row align-item-stretch">
                 <div class="row align-items-center">
-                
+
                     <div class="<?php echo $class; ?>">
                         <div class="stat">
                             <div class="stat__amount">
