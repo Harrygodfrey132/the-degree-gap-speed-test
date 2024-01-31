@@ -577,6 +577,8 @@ class LessonSearch extends YocoachSearch
             'learner.user_username' => 'learner_username',
             'learner.user_first_name' => 'learner_first_name',
             'learner.user_last_name' => 'learner_last_name',
+            'orders.order_reward_value' => 'order_reward_value',
+            'orders.order_net_amount'=> 'order_net_amount',
         ];
     }
 
