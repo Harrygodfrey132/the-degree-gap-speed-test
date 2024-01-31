@@ -192,11 +192,14 @@ input[type=file] {
 @media(min-width:theme('breakpoints.sm','value')){
     .form--horizontal .field-set {
         display: flex;align-items:flex-start;
-        width: 100%
+        width: 100%;
+        position: relative;
     }
     .form--horizontal .caption-wraper {
-        padding:12px 0 0;width: 100%;
-        max-width: 40%
+        padding:12px 0 0;
+        width: 100%;
+        max-width: 40%;
+        flex: 0 0 40%;
     }
     .form--horizontal .field_label{margin-bottom: 0;}
     

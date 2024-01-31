@@ -32,6 +32,7 @@ $(function () {
         search(document.orderSearchFrm);
     };
     view = function (orderId, orderType) {
+        $('body').removeClass('is-order-open');
         if ($('.target-data-' + orderId).hasClass('is-active')) {
             $('.target-data-' + orderId).hide().removeClass('is-active').removeClass('is-expanded');
             return;
@@ -40,6 +41,7 @@ $(function () {
             $('.target-data-js').removeClass('is-active').removeClass('is-expanded').hide();
             fcom.ajax(fcom.makeUrl('Orders', 'view'), {orderId: orderId, orderType: orderType}, function (response) {
                 $('.target-data-' + orderId).html(response).addClass('is-active').addClass('is-expanded').show();
+                $('body').addClass('is-order-open');
                 $('html, body').animate({scrollTop: $('.target-data-' + orderId).offset().top - 170}, );
             });
         }

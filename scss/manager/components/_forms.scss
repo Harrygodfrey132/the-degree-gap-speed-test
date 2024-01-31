@@ -211,6 +211,7 @@ select {
     &[type="file"] {
       padding: 7px;
       width: 100%;
+      height:auto;
     }
     &.field--calender,
     &[type="date"] {
@@ -937,3 +938,14 @@ input {
     }
   }
 }
+ 
+// input[type="file"] {
+//   margin-left: -2px !important;
+
+//   &::-webkit-file-upload-button {
+//     display: none;
+//   }
+//   &::file-selector-button {
+//     display: none;
+//   }
+// }

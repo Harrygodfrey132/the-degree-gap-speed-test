@@ -30,8 +30,8 @@ $key = key($blockTypes);
             </div>
             <div class="grid-layout-right">
                 <div class="card">            
-                    <div class="card-body">
-                        <div id="frmBlock" class="mt-3">
+                    <div class="card-table">
+                        <div id="frmBlock">
                             <div class="table-responsive"> </div>
                         </div>
                     </div>
