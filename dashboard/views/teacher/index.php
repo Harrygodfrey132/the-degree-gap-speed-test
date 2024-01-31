@@ -34,6 +34,15 @@ if ($isCourseEnabled = Course::isEnabled()) {
                 </div>
                 <!-- ] -->
             <?php } ?>
+			
+            <?php if ($zoomVerificationRequired) {
+                $data = [
+                    'zoomVerificationStatus' => $zoomVerificationStatus
+                ];
+                $this->includeTemplate('_partial/zoom-verification-bar.php', $data, false);
+            } ?>
+			
+			
             <div class="stats-row align-item-stretch">
                 <div class="row align-items-center">
                 

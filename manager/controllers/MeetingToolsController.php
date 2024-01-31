@@ -115,6 +115,16 @@ class MeetingToolsController extends AdminBaseController
         if ($status == AppConstant::INACTIVE) {
             FatUtility::dieJsonSuccess(Label::getLabel('LBL_INVALID_REQUEST'));
         }
+		
+        $meetTool = MeetingTool::getDetail($id);
+
+        $activatingZoom = false;
+
+        if ($meetTool['metool_code'] == ZoomMeeting::KEY) {
+            $activatingZoom = true;
+        }
+		
+		
         $tool = new MeetingTool($id);
         if (!$tool->updateStatus($status)) {
             FatUtility::dieJsonError($tool->getError());
@@ -126,6 +136,26 @@ class MeetingToolsController extends AdminBaseController
                 )) {
             FatUtility::dieJsonError(FatApp::getDb()->getError());
         }
+		
+		$zUserStatus = AppConstant::INACTIVE;
+        $zUserSettingStatus = AppConstant::INACTIVE;
+        if (true == $activatingZoom) {
+            $zUserStatus = AppConstant::INACTIVE;
+            $zUserSettingStatus = ZoomMeeting::ACC_NOT_SYNCED;
+        }
+
+        FatApp::getDb()->updateFromArray(
+            ZoomMeeting::DB_TBL_USERS,
+            ['zmusr_verified' => $zUserStatus],
+            ['smt' => 'zmusr_verified != ? ', 'vals' => [$zUserStatus]]
+        );
+
+        FatApp::getDb()->updateFromArray(
+            User::DB_TBL_SETTING,
+            ['user_zoom_status' => $zUserSettingStatus],
+            ['smt' => 'user_zoom_status != ? ', 'vals' => [$zUserSettingStatus]]
+        );
+		
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_ACTION_PERFORMED_SUCCESSFULLY'));
     }
 

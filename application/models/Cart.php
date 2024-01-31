@@ -9,14 +9,14 @@
 class Cart extends FatModel
 {
 
-    const DB_TBL = 'tbl_user_cart';
-    const DB_TBL_PREFIX = 'cart_';
+    public const DB_TBL = 'tbl_user_cart';
+    public const DB_TBL_PREFIX = 'cart_';
     /* Item Types */
-    const LESSON = 'LESSON';
-    const SUBSCR = 'SUBSCR';
-    const GCLASS = 'GCLASS';
-    const PACKGE = 'PACKGE';
-    const COURSE = 'COURSE';
+	public const LESSON = 'LESSON';
+    public const SUBSCR = 'SUBSCR';
+    public const GCLASS = 'GCLASS';
+    public const PACKGE = 'PACKGE';
+    public const COURSE = 'COURSE';
 
     private $userId;
     private $langId;
@@ -69,6 +69,12 @@ class Cart extends FatModel
             $this->error = $lessonObj->getError();
             return false;
         }
+		$msg = '';
+        if (!Meeting::zoomVerificationCheck($this->userId, $lesson['ordles_teacher_id'], true, $msg)) {
+            $this->error = $msg;
+            return false;
+        }		
+		
         /* Create Item Unique Key */
         $key = implode('_', [
             $lesson['ordles_teacher_id'], $lesson['ordles_tlang_id'], $lesson['ordles_duration'],
@@ -149,6 +155,13 @@ class Cart extends FatModel
             $this->error = $classObj->getError();
             return false;
         }
+		
+		$msg = '';
+        if (!Meeting::zoomVerificationCheck($this->userId, $class['grpcls_teacher_id'], true, $msg)) {
+            $this->error = $msg;
+            return false;
+        }		
+		
         /* Get Group Class To Book */
         $unpaidOrder = OrderClass::getUnpaidClass($this->userId, $classId);
         if (!empty($unpaidOrder)) {
@@ -203,6 +216,13 @@ class Cart extends FatModel
             $this->error = $packageObj->getError();
             return false;
         }
+		
+        $msg = '';
+        if (!Meeting::zoomVerificationCheck($this->userId, $package['grpcls_teacher_id'], true, $msg)) {
+            $this->error = $msg;
+            return false;
+        }
+		
         /* Get Group Class Package To Book */
         $unpaidOrder = OrderPackage::getUnpaidPackage($this->userId, $packageId);
         if (!empty($unpaidOrder)) {

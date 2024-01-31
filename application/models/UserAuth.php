@@ -348,6 +348,7 @@ class UserAuth extends FatModel
             return false;
         }
         $userId = $user->getMainTableRecordId();
+		$user->setupMeetUser();
         if (!$user->setSettings($userData)) {
             $db->rollbackTransaction();
             $this->error = Label::getLabel('MSG_SETTINGS_COULD_NOT_BE_SET');

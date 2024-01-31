@@ -37,6 +37,7 @@ class LearnerController extends DashboardController
             'totalCourses' => $courseStats['totalCourses'],
             'walletBalance' => User::getWalletBalance($this->siteUserId),
         ]);
+		$this->zoomVerificationCheck();
         if (API_CALL) {
             $this->sets([
                 'topRatedTeachers' => TeacherSearch::getTopRatedTeachers($this->siteLangId, 0),

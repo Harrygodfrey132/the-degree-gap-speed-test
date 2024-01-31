@@ -264,6 +264,11 @@ $frm->getField('btn_clear')->addFieldTagAttribute('onClick', 'clearSearch();');
             <?php echo $frm->getExternalJS(); ?>
         </div>
         <!-- ] ========= -->
+        <?php if (false == $zoomVerificationCheck) {
+            $data = ['zoomVerificationCheck' => $zoomVerificationCheck];
+            $this->includeTemplate('_partial/zoom-status-bar.php', $data, false);
+        } ?>
+
         <!-- [ PAGE PANEL ========= -->
         <div class="page-content" id="listing"></div>
         <!-- ] -->

@@ -169,6 +169,12 @@ class TeacherSearch extends YocoachSearch
         if (!empty($post['user_lastseen'])) {
             $this->addDirectCondition('TIMESTAMPDIFF(SECOND, teacher.user_lastseen, "' . date('Y-m-d H:i:s') . '") <= 60 ');
         }
+        /** Check Zoom */
+        if (!empty($post['verify_zoom']) && $post['verify_zoom'] == 1) {
+            $this->joinSettingTabel();
+            $this->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
+            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);
+        }	
         if (!empty($post['user_offline_sessions'])) {
             $this->addCondition('teacher.user_offline_sessions', '=', AppConstant::YES);
         }
@@ -176,7 +182,6 @@ class TeacherSearch extends YocoachSearch
             $this->addDistanceQuery($post['user_lat'], $post['user_lng']);
         }
     }
-
 
     private function addDistanceQuery($latitude, $longitude)
     {
@@ -186,7 +191,6 @@ class TeacherSearch extends YocoachSearch
         $this->addFld($sqlDistance . ' AS distance');
         $this->addHaving('distance', '<=', $radius);
     }
-
 
     /**
      * Apply Order By
@@ -244,6 +248,7 @@ class TeacherSearch extends YocoachSearch
         $userProfileImages = static::getUserProfileImages($teacherIds);
         $offers = OfferPrice::getOffers($this->userId, $teacherIds);
         $courses = static::getCourses($teacherIds);
+		$freeTrialConf = FatApp::getConfig('CONF_ENABLE_FREE_TRIAL', FatUtility::VAR_INT, 0);
         foreach ($records as $key => $record) {
             $record['uft_id'] = $favorites[$record['user_id']] ?? 0;
             $record['thread_id'] = $threads[$record['user_id']] ?? 0;
@@ -265,6 +270,8 @@ class TeacherSearch extends YocoachSearch
             $record['user_online'] = MyUtility::getOnlineStatus($record['user_lastseen']);
             $record['canBookLesson'] = $this->userId != $record['user_id'];
             $record['testat_ratings'] = round($record['testat_ratings'], 1);
+			$record['freeTrialEnabled'] = ($record['user_trial_enabled'] && $freeTrialConf);
+            $record['isFreeTrailAvailed'] = Lesson::isTrailAvailed($this->userId, $record['user_id']);			
             $records[$key] = $record;
         }
         return $records;

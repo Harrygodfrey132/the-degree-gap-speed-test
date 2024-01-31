@@ -9,16 +9,16 @@
 class GroupClassSearch extends YocoachSearch
 {
 
-    const THIS_WEEK = 1;
-    const NEXT_WEEK = 2;
-    const THIS_MONTH = 3;
-    const NEXT_MONTH = 4;
-    const CUSTOM_DATE = 5;
+    public const THIS_WEEK = 1;
+    public const NEXT_WEEK = 2;
+    public const THIS_MONTH = 3;
+    public const NEXT_MONTH = 4;
+    public const CUSTOM_DATE = 5;
     /* Sort Orders */
-    const SORTBY_TITLE = 1;
-    const SORTBY_TUTOR = 2;
-    const SORTBY_PRICE = 3;
-    const SORTBY_LATEST = 4;
+    public const SORTBY_TITLE = 1;
+    public const SORTBY_TUTOR = 2;
+    public const SORTBY_PRICE = 3;
+    public const SORTBY_LATEST = 4;
 
     /**
      * Initialize roup Class Search
@@ -105,6 +105,12 @@ class GroupClassSearch extends YocoachSearch
                 $this->addCondition('grpcls.grpcls_end_datetime', '<=', $post['grpcls_end_datetime']);
             }
         }
+        /** Check Zoom */
+        if (!empty($post['verify_zoom']) && $post['verify_zoom'] == 1) {
+            $this->joinSettingTable();
+            $cond = $this->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
+            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);
+        }
         if (!empty($post['grpcls_offline'])) {
             $this->addCondition('grpcls.grpcls_offline','=',AppConstant::YES);
         }
@@ -120,6 +126,16 @@ class GroupClassSearch extends YocoachSearch
         $sqlDistance = "(((acos(sin((" . $latitude . "*pi()/180)) * sin((`usradd`.`usradd_latitude`*pi()/180))+cos((" . $latitude . "*pi()/180)) * cos((`usradd`.`usradd_latitude`*pi()/180)) * cos(((" . $longitude . "-`usradd`.`usradd_longitude`)*pi()/180))))*180/pi())*60*1.1515*1.609344)";
         $this->addFld($sqlDistance . ' AS distance');
         $this->addHaving('distance','<',$radius );
+    }
+
+	/**
+     * Join setting Table
+     *
+     * @return void
+     */
+    public function joinSettingTable(): void
+    {
+        $this->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'us.user_id = teacher.user_id', 'us');
     }
 
     /**

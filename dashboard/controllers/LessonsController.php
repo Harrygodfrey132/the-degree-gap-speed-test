@@ -31,7 +31,15 @@ class LessonsController extends DashboardController
             $data['ordles_lesson_starttime'] = '';
         }
         $frm->fill($data);
-        $this->sets(['frm' => $frm]);
+
+		$zoomVerificationCheck = Meeting::zoomVerificationCheck($this->siteUserId, 0, true);
+        $this->sets([
+            'frm' => $frm,
+            'setMonthAndWeekNames' => true,
+            'userType', $this->siteUserType,
+			'zoomVerificationCheck' => $zoomVerificationCheck
+        ]);
+
         $this->_template->addJs([
             'js/jquery.datetimepicker.js',
             'js/jquery.barrating.min.js',
@@ -118,6 +126,7 @@ class LessonsController extends DashboardController
      */
     public function view(int $lessonId, $play = 0)
     {
+		Meeting::zoomVerificationCheck($this->siteUserId);
         $srch = new LessonSearch($this->siteLangId, $this->siteUserId, $this->siteUserType);
         $srch->addCondition('ordles_id', '=', $lessonId);
         $srch->applyPrimaryConditions();

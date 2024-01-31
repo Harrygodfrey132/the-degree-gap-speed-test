@@ -47,6 +47,7 @@ class GroupClassesController extends MyAppController
         if (!$post = $frm->getFormDataFromArray($posts)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
+
         if ($post['grpcls_offline'] && empty($post['user_lat'])) {
             $userAddress = UserAddresses::getDefault($userId, $langId);
             if ($userAddress && $userAddress['usradd_latitude']) {
@@ -84,6 +85,9 @@ class GroupClassesController extends MyAppController
         $srch->addCondition('grpcls.grpcls_slug', '=', $slug);
         $srch->applyOrderBy('grpcls_start_datetime');
         $srch->applyPrimaryConditions();
+		/*$srch->joinSettingTable();
+        $cond = $srch->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
+            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);		*/
         $srch->addSearchDetailFields();
         $srch->setPageNumber(1);
         $srch->setPageSize(1);

@@ -97,5 +97,65 @@ class DashboardController extends MyAppController
             'fields' => $translator->getTranslatedFields()
         ]);
     }
+	
+
+    public function zoomVerificationCheck()
+    {
+        if (1 == FatApp::getConfig('CONF_ZOOM_ISV_ENABLED', 0)) {
+            $this->set('zoomVerificationRequired', false);
+            return true;
+        }
+
+        $meetTool = MeetingTool::getDetail(0);
+        if ($meetTool['metool_code'] != ZoomMeeting::KEY) {
+            $this->set('zoomVerificationRequired', false);
+            return true;
+        }
+
+        $zoomVerificationStatus = ZoomMeeting::ACC_NOT_SYNCED;
+        $zoomVerificationRequired = true;
+
+        $settingData = UserSetting::getSettings($this->siteUserId, ['user_zoom_status']);
+
+        if (is_array($settingData) && count($settingData) > 0) {
+            if (ZoomMeeting::ACC_SYNCED_NOT_VERIFIED == $settingData['user_zoom_status']) {
+                $zoomVerificationStatus = ZoomMeeting::ACC_SYNCED_NOT_VERIFIED;
+            } elseif (ZoomMeeting::ACC_SYNCED_AND_VERIFIED == $settingData['user_zoom_status']) {
+                $zoomVerificationStatus = ZoomMeeting::ACC_SYNCED_AND_VERIFIED;
+            }
+        }
+
+        if (API_CALL) {
+            // need to handle API calls if required
+        }
+        $this->sets([
+            'zoomVerificationRequired' => $zoomVerificationRequired,
+            'zoomVerificationStatus' => $zoomVerificationStatus
+        ]);
+    }
+
+    public function createZoomAccount($actionType = '')
+    {
+        $meetObject = new Meeting($this->siteUserId, $this->siteUserType);
+
+        if (!$meetObject->initMeeting()) {
+            FatUtility::dieJsonError($meetObject->getError());
+        }
+
+        $user['user_email'] = $this->siteUser['user_email'];
+        $user['user_id'] = $this->siteUserId;
+        $user['user_type'] = $this->siteUserType;
+        $user['user_first_name'] = $this->siteUser['user_first_name'];
+        $user['user_last_name'] = $this->siteUser['user_last_name'];
+
+        if (!$meetObject->handleUserAccountRequest($user, $actionType)) {
+            FatUtility::dieJsonError($meetObject->getError());
+        }
+        if ('verify' == $actionType) {
+            FatUtility::dieJsonSuccess(Label::getLabel('LBL_ZOOM_ACCOUNT_VERIFIED'));
+        }
+
+        FatUtility::dieJsonSuccess(Label::getLabel('LBL_ZOOM_USER_CREATED'));
+	}	
 
 }

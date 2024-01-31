@@ -39,6 +39,7 @@ class TeacherController extends DashboardController
             'walletBalance' => User::getWalletBalance($this->siteUserId),
             'courseCount' => $courseStats['totalCourses']
         ]);
+		$this->zoomVerificationCheck();
         $this->_template->addJs([
             'js/moment.min.js', 'js/fullcalendar-luxon.min.js',
             'js/fateventcalendar.js', 'js/app.timer.js',

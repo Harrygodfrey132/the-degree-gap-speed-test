@@ -45,8 +45,8 @@ class User extends MyAppModel
     const AFFILIATE = 5;
 
     /* Device Types */
-    const DEVICE_IOS = 1;
-    const DEVICE_ANDROID = 2;
+    public const DEVICE_IOS = 1;
+    public const DEVICE_ANDROID = 2;
 
     /**
      * Initialize User
@@ -762,6 +762,21 @@ class User extends MyAppModel
     {
         return MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $userId, Afile::SIZE_LARGE], CONF_WEBROOT_FRONT_URL) . '?t=' . time();
     }
+	
+    public function setupMeetUser($userType = self::LEARNER)
+    {
+        $meetObject = new Meeting($this->getMainTableRecordId(), $userType);
+        if (!$meetObject->initMeeting()) {
+            return false;
+        }
+
+        $user = $this->getFlds();
+        $user['user_id'] = $this->getMainTableRecordId();
+        $user['user_type'] = $userType;
+
+        $meetObject->handleUserAccountRequest($user);
+        return true;
+    }	
 
     public static function offlineSessionsEnabled($userId = 0): bool
     {

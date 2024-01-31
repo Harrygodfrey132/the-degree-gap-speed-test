@@ -49,9 +49,12 @@ class ClassesController extends DashboardController
             ]);
         }
         $frm->fill($postData);
+		$zoomVerificationCheck = Meeting::zoomVerificationCheck($this->siteUserId, 0, true);
         $this->sets([
             'frm' => $frm,
-            'upcomingClass' => $this->getUpcomingClass()
+            'setMonthAndWeekNames' => true,
+            'upcomingClass' => $this->getUpcomingClass(),
+			'zoomVerificationCheck' => $zoomVerificationCheck
         ]);
         if (API_CALL) {
             $this->_template->render(false, false);
@@ -99,6 +102,7 @@ class ClassesController extends DashboardController
      */
     public function view($classId, $play = 0)
     {
+		Meeting::zoomVerificationCheck($this->siteUserId);
         $classId = FatUtility::int($classId);
         $condition = ['grpcls_id' => $classId];
         if ($this->siteUserType == User::LEARNER) {
