@@ -601,6 +601,8 @@ class ClassSearch extends YocoachSearch
             'IFNULL(gclang.grpcls_description, grpcls.grpcls_description)' => 'grpcls_description',
             'grpcls.grpcls_address_id' => 'grpcls_address_id',
             'grpcls.grpcls_offline' => 'grpcls_offline',
+            'orders.order_reward_value' => 'order_reward_value',
+            'orders.order_net_amount' => 'order_net_amount',
         ];
     }
 

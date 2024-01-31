@@ -18,7 +18,10 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
                 <tr class="<?php echo ($value['usradd_default'] == AppConstant::YES) ? 'table-secondary' : ''; ?>">
                     <td><?php echo $srn++; ?></td>
                     <td>
-                        <?php echo UserAddresses::format($value); ?>
+                        <?php echo UserAddresses::format($value); 
+                        if(($value['usradd_default'] == AppConstant::YES)) { ?>
+                         <span class="link-primary"> (<?php  echo  Label::getLabel('LBL_DEFAULT_ADDRESS') ?>)</span>
+                         <?php } ?>
                     </td>
                 </tr>
             <?php } ?>

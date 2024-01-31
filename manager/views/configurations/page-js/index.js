@@ -50,6 +50,7 @@ $(document).ready(function () {
         }
         if(frm.elements["form_type"].value == pwaFormType){
             var data = new FormData(frm);
+            data.append('fIsAjax', 1);
             fcom.ajaxMultipart(fcom.makeUrl('Configurations', 'setup'), data, function (res) {
                 res = JSON.parse(res);
                 if (res.frmType > 0) {

@@ -66,6 +66,18 @@ $yesNoArr = AppConstant::getYesNoArr();
             <td><?php echo MyUtility::formatMoney($order['ordcls_amount']); ?></td>
         </tr>
         <tr>
+            <th width="40%"><?php echo Label::getLabel('LBL_ORDER_DISCOUNT_TOTAL'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['order_discount_value']); ?></td>
+        </tr>
+        <tr>
+            <th width="40%"><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['order_reward_value']); ?></td>
+        </tr>
+        <tr>
+            <th width="40%"><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['order_net_amount']); ?></td>
+        </tr>
+        <tr>
             <th><?php echo Label::getLabel('LBL_ADMIN_COMMISSION'); ?>:</th>
             <td><?php echo MyUtility::formatMoney($order['ordcls_commission_amount']); ?></td>
         </tr>
