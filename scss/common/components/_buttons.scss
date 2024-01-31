@@ -102,7 +102,10 @@
     background-color:theme('color.secondary');
     color:theme('color.secondary-inverse');
 }
-
+.btn.btn--white {
+    background-color:#fff;
+    color:#000;
+}
 
 .btn.btn--danger {
     background-color:theme('color.red');

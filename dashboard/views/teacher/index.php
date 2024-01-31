@@ -15,10 +15,13 @@ if ($isCourseEnabled = Course::isEnabled()) {
         <div class="page__body">
             <?php if (!$siteUser['profile_progress']['isProfileCompleted']) { ?>
                 <!-- [ INFO BAR ========= -->
-                <div class="infobar infobar--primary">
+                <div class="infobar infobar--danger">
                     <div class="row justify-content-between align-items-center">
                         <div class="col-sm-8 col-lg-6 col-xl-8">
                             <div class="d-flex">
+                                <div class="infobar__media margin-right-5">
+                                    <div class="infobar__media-icon infobar__media-icon--alert is-profile-complete-js">!</div>
+                                </div>
                                 <div class="infobar__content">
                                     <h6 class="margin-bottom-1"><?php echo str_replace('{user-first-name}', $siteUser['user_first_name'], Label::getLabel('LBL_TEACHER_DASHBOARD_HEADING_{user-first-name}')); ?></h6>
                                     <p class="margin-0"><?php echo Label::getLabel('LBL_TEACHER_DASHBOARD_INFO_TEXT'); ?></p>
@@ -27,7 +30,7 @@ if ($isCourseEnabled = Course::isEnabled()) {
                         </div>
                         <div class="col-sm-4 col-lg-3  col-xl-4">
                             <div class="-align-right">
-                                <a href="<?php echo MyUtility::makeUrl('Account', 'ProfileInfo'); ?>" class="btn bg-secondary"><?php echo Label::getLabel('LBL_COMPLETE_PROFILE') ?></a>
+                                <a href="<?php echo MyUtility::makeUrl('Account', 'ProfileInfo'); ?>" class="btn btn--white"><?php echo Label::getLabel('LBL_COMPLETE_PROFILE') ?></a>
                             </div>
                         </div>
                     </div>
