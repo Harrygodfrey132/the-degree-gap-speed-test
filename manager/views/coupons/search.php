@@ -49,7 +49,7 @@ foreach ($arr_listing as $sn => $row) {
                     $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'form(' . $row['coupon_id'] . ')');
                     $action->addRemoveBtn(Label::getLabel('LBL_Delete'), 'remove(' . $row['coupon_id'] . ')');
                 }
-                $action->addOtherBtn(Label::getLabel('LBL_History'), 'couponHistory(' . $row['coupon_id'] . ')', 'history', 'javascript:void(0)');
+                $action->addOtherBtn(Label::getLabel('LBL_History'), 'javascript:void(0)', 'history', MyUtility::makeUrl('Coupons', 'uses', [$row['coupon_id']]));
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             case 'coupon_title':
