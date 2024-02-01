@@ -70,43 +70,15 @@ class LessonStatsController extends AdminBaseController
     /**
      * View Logs
      */
-    public function viewLogs()
+    public function viewLogs($userId, $lsnStatus)
     {
-        $frm = $this->getSearchForm();
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
-            FatUtility::dieJsonError(current($frm->getValidationErrors()));
-        }
-        $logTypeArr = SessionLog::getLogType();
-        if (!array_key_exists($post['reportType'], $logTypeArr)) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
-        $user = User::getAttributesById($post['user_id'], ['user_first_name', 'user_last_name', 'user_id']);
-        if (empty($user)) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
-        $srch = $this->getSearchObj($post);
-        $srch->joinTable(Lesson::DB_TBL, 'INNER JOIN', 'ordles.ordles_id = sesslog_record_id', 'ordles');
-        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
-        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
-        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = ordles.ordles_teacher_id', 'teacher');
-        $srch->addMultipleFields([
-            'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
-            'teacher.user_first_name as teacher_first_name', 'teacher.user_last_name as teacher_last_name',
-            'sesslog.*', 'ordles_order_id as order_id', 'ordles_id',
-        ]);
-        $srch->setPageSize($post['pagesize']);
-        $srch->setPageNumber($post['pageno']);
-        $srch->addOrder('sesslog_created', 'DESC');
+        $frm = $this->getLogSearchForm();
+        $frm->fill(['user_id' => $userId, 'reportType' => $lsnStatus]);
         $this->sets([
-            'logs' => FatApp::getDb()->fetchAll($srch->getResultSet()),
-            'logTypeLabel' => $logTypeArr[$post['reportType']],
-            'user' => $user,
-            'post' => $post,
-            'page' => $post['pageno'],
-            'recordCount' => $srch->recordCount(),
-            'pageCount' => $srch->pages()
+            'frm' => $frm,
+            'user_id' => $userId, 'reportType' => $lsnStatus
         ]);
-        $this->_template->render(false, false);
+        $this->_template->render();
     }
 
     /**
@@ -216,4 +188,52 @@ class LessonStatsController extends AdminBaseController
         return $srch;
     }
 
+    public function searchLog()  {
+        $frm = $this->getLogSearchForm();
+        $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $logTypeArr = SessionLog::getLogType();
+        if (!array_key_exists($post['reportType'], $logTypeArr)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $user = User::getAttributesById($post['user_id'], ['user_first_name', 'user_last_name', 'user_id']);
+        if (empty($user)) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+        }
+        $srch = $this->getSearchObj($post);
+        $srch->joinTable(Lesson::DB_TBL, 'INNER JOIN', 'ordles.ordles_id = sesslog_record_id', 'ordles');
+        $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = ordles.ordles_teacher_id', 'teacher');
+        $srch->addMultipleFields([
+            'learner.user_first_name as learner_first_name', 'learner.user_last_name as learner_last_name',
+            'teacher.user_first_name as teacher_first_name', 'teacher.user_last_name as teacher_last_name',
+            'sesslog.*', 'ordles_order_id as order_id', 'ordles_id',
+        ]);
+        $srch->setPageSize($pagesize);
+        $srch->setPageNumber($post['page']);
+        $srch->addOrder('sesslog_created', 'DESC');
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $this->sets([
+            'logs' => $records,
+            'logTypeLabel' => $logTypeArr[$post['reportType']],
+            'user' => $user,
+            'post' => $post,
+            'page' => $post['page'],
+            'recordCount' => $srch->recordCount(),
+            'pageCount' => $srch->pages(),
+            'pageSize' => $pagesize
+        ]);
+        $this->_template->render(false, false);
+    }
+
+    private function getLogSearchForm() : Form {
+        $frm = new Form('srchForm');
+        $frm->addHiddenField('', 'user_id');
+        $frm->addHiddenField('', 'reportType');
+        $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
+        return $frm;
+    }
 }
