@@ -17,7 +17,7 @@ $(function () {
     };
     messageForm = function (id) {
         fcom.ajax(fcom.makeUrl('Teachers', 'messageForm', [id]), '', function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res, { 'size': 'modal-lg' });
         });
     };
     messageSetup = function (frm) {
@@ -26,7 +26,7 @@ $(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Teachers', 'messageSetup'), fcom.frmData(frm), function (res) {
             search(document.frmSrch);
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     search(document.frmSrch);

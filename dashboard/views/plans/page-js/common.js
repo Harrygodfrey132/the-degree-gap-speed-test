@@ -3,7 +3,7 @@
     assignPlanToClasses = function (recordId, planId, planType) {
         var data = 'recordId=' + recordId + '&planId=' + planId + '&planType=' + planType;
         fcom.updateWithAjax(fcom.makeUrl('Plans', 'assignPlanToClasses'), data, function (t) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             if (document.frmSearchPaging) {
                 search(document.frmSearchPaging);
                 return;
@@ -14,7 +14,7 @@
     removeAssignedPlan = function (recordId, planType) {
         if (confirm(langLbl.confirmRemove)) {
             fcom.updateWithAjax(fcom.makeUrl('Plans', 'removeAssignedPlan'), 'recordId=' + recordId + '&planType=' + planType, function (t) {
-                $.facebox.close();
+                $.yocoachmodal.close();
                 if (document.frmSearchPaging) {
                     search(document.frmSearchPaging);
                     return;
@@ -25,7 +25,7 @@
     };
     listLessonPlans = function (id, type) {
         fcom.ajax(fcom.makeUrl('plans', 'index', [id, type]), {mainpage: 0}, function (t) {
-            $.facebox(t, 'facebox-large');
+            $.yocoachmodal(t,{ 'size': 'modal-lg' });
             fcom.ajax(fcom.makeUrl('Plans', 'search'), fcom.frmData(document.planSearchFrm), function (res) {
                 $(".plan-listing#listing").html(res);
             });
@@ -33,7 +33,7 @@
     };
     viewAssignedPlan = function (planId, recordId, type) {
         fcom.ajax(fcom.makeUrl('Plans', 'viewAssignedPlan', [planId, recordId, type]), '', function (t) {
-            $.facebox(t, 'facebox-medium');
+            $.yocoachmodal(t);
         });
     };
     searchPlans = function (frm) {
@@ -48,7 +48,7 @@
     };
     form = function (planId) {
         fcom.ajax(fcom.makeUrl('Plans', 'form'), {planId: planId}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res,{ 'size': 'modal-lg' });
         });
     };
     goToPlanSearchPage = function (pageno) {

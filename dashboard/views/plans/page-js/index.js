@@ -16,7 +16,7 @@ $(function () {
     };
     form = function (planId) {
         fcom.ajax(fcom.makeUrl('Plans', 'form'), {planId: planId}, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     setup = function (frm) {
@@ -26,7 +26,7 @@ $(function () {
         var data = new FormData(frm);
         fcom.ajaxMultipart(fcom.makeUrl('Plans', 'setup'), data, function (res) {
             searchPlans(document.frmPlanSearchPaging);
-            $.facebox.close();
+            $.yocoachmodal.close();
         }, {fOutMode: 'json'});
     };
     remove = function (planId) {

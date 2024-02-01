@@ -5,11 +5,10 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
-        <h4><?php echo Label::getLabel('LBL_REQUEST_NEW_TAG'); ?></h4>
-    </div>
-    <div class="facebox-panel__body padding-bottom-0">
-        <?php echo $frm->getFormHtml(); ?>
-    </div>
+<div class="modal-header">
+    <h4><?php echo Label::getLabel('LBL_REQUEST_NEW_TAG'); ?></h4>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body p-1">
+    <?php echo $frm->getFormHtml(); ?>
 </div>

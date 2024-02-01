@@ -8,11 +8,10 @@ if ($course['order_reward_value'] > 0 || $course['ordcrs_discount'] > 0) {
     $frm->getField('comment')->htmlAfterField = '<span class="-color-primary color-secondary">' . Label::getLabel('LBL_COURSE_DISCOUNTS_REFUND_INFO_TEXT') . '</span>';
 }
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
-        <h4><?php echo Label::getLabel('LBL_CANCEL_COURSE'); ?></h4>
-    </div>
-    <div class="facebox-panel__body padding-bottom-0">
-        <?php echo $frm->getFormHtml(); ?>
-    </div>
+<div class="modal-header">
+    <h4><?php echo Label::getLabel('LBL_CANCEL_COURSE'); ?></h4>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body p-1">
+    <?php echo $frm->getFormHtml(); ?>
 </div>

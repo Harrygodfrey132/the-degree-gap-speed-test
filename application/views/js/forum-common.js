@@ -134,7 +134,7 @@ var forum = {
 
     reportQuestion = function (recordId) {
         fcom.ajax(fcom.makeUrl('Forum', 'reportForm'), {recordId: recordId}, function (res) {
-            $.facebox(res, 'facebox-small');
+            $.yocoachmodal(res);
         });
     };
 
@@ -145,7 +145,7 @@ var forum = {
         fcom.updateWithAjax(fcom.makeUrl('Forum', 'setupReportQuestion'), fcom.frmData(frm), function (res) {
             if (1 == res.status) {
                 $('.spam-lnk-js').remove();
-                $.facebox.close();
+                $.yocoachmodal.close();
             }
         });
     };

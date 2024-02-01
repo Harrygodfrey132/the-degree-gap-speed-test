@@ -16,7 +16,7 @@ $(function () {
     };
     cancelForm = function (ordsubId) {
         fcom.ajax(fcom.makeUrl('Subscriptions', 'cancelForm'), { ordsubId: ordsubId }, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     };
     cancelSetup = function (frm) {
@@ -24,7 +24,7 @@ $(function () {
             return;
         }
         fcom.ajax(fcom.makeUrl('Subscriptions', 'cancelSetup'), fcom.frmData(frm), function (response) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             search(document.frmSearchPaging);
         });
     };

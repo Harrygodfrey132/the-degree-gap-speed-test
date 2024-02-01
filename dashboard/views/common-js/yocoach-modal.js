@@ -1,6 +1,6 @@
 var dv;
 var ele = 'yocoachModal';
-var options = {size: '', backdrop : 'static' };
+var options = {size: '', backdrop : 'static', addClass : '' };
 (function ($) {
     $.yocoachmodal = function (data, opts = {}) {
         options = $.extend(options, opts);
@@ -11,7 +11,7 @@ var options = {size: '', backdrop : 'static' };
         $.yocoachmodal.clear();
         
         dv = document.createElement('div');
-        $(dv).addClass('modal fade show ' + options.size).attr({ 'id': ele, 'tabindex': "-1", 'role': "dialog", 'data-bs-backdrop': options.backdrop, 'aria-modal':"true" });
+        $(dv).addClass('modal fade show ' + options.size +' '+ options.addClass).attr({ 'id': ele, 'tabindex': "-1", 'role': "dialog", 'data-bs-backdrop': options.backdrop, 'aria-modal':"true" });
         $('body').append(dv);
     }
     $.extend($.yocoachmodal, {

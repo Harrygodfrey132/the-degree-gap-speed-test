@@ -17,7 +17,7 @@ $(function () {
     };
     offerForm = function (learnerId) {
         fcom.ajax(fcom.makeUrl('Students', 'offerForm'), {learnerId: learnerId}, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     };
     setupOfferPrice = function (frm) {
@@ -26,12 +26,12 @@ $(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Students', 'setupOfferPrice'), fcom.frmData(frm), function (res) {
             search(document.frmSearchPaging);
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     messageForm = function (id) {
         fcom.ajax(fcom.makeUrl('Students', 'messageForm', [id]), '', function (t) {
-            $.facebox(t, 'facebox-medium');
+            $.yocoachmodal(t, { 'size': 'modal-lg' });
         });
     };
     messageSetup = function (frm) {
@@ -40,7 +40,7 @@ $(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Students', 'messageSetup'), fcom.frmData(frm), function (t) {
             search(document.frmSrch);
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     search(document.frmSrch);

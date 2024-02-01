@@ -84,7 +84,7 @@ var isRuningTeacherQualificationFormAjax = false;
     teacherQualificationForm = function (uqualification_id) {
         fcom.process();
         fcom.ajax(fcom.makeUrl('TeacherRequest', 'teacherQualificationForm', []), 'uqualification_id=' + uqualification_id, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res, { 'size': 'modal-lg' })
         });
     };
     setupTeacherQualification = function (frm) {
@@ -104,7 +104,7 @@ var isRuningTeacherQualificationFormAjax = false;
     searchTeacherQualification = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('TeacherRequest', 'searchTeacherQualification'), '', function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             $('#qualification-container').html(res);
         });
     };
@@ -114,7 +114,7 @@ var isRuningTeacherQualificationFormAjax = false;
         }
         fcom.updateWithAjax(fcom.makeUrl('TeacherRequest', 'deleteTeacherQualification'), '&uqualification_id=' + uqualification_id, function () {
             searchTeacherQualification();
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     changeProficiency = function (obj, langId) {
@@ -151,7 +151,7 @@ var isRuningTeacherQualificationFormAjax = false;
             }
             var reader = new FileReader();
             reader.onload = function (e) {
-                $.facebox('<div class="facebox-panel padding-5"><div class="img-container "><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">'+ lblCroperInfoText +'</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + $("#rotate_left").val() + '" data-option="-90" data-method="rotate">' + $("#rotate_left").val() + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + $("#update_profile_img").val() + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + $("#rotate_right").val() + '" data-option="90" data-method="rotate">' + $("#rotate_right").val() + '</a></div></div></div>', '');
+                $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" </div><div class="modal-body p-5"><div class="img-container "><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">'+ lblCroperInfoText +'</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + $("#rotate_left").val() + '" data-option="-90" data-method="rotate">' + $("#rotate_left").val() + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + $("#update_profile_img").val() + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + $("#rotate_right").val() + '" data-option="90" data-method="rotate">' + $("#rotate_right").val() + '</a></div></div></div>', '');
                 $('#new-img').width(wid);
                 cropImage($('#new-img'));
             };
@@ -171,7 +171,7 @@ var isRuningTeacherQualificationFormAjax = false;
                     $image.cropper('destroy');
                     var image = '<img id="user-profile-pic--js" src="' + response.file + '">';
                     $('#avtar-js').html(image);
-                    $(document).trigger('close.facebox');
+                    $.yocoachmodal.close();
                 }, {fOutMode: 'json'});
             }, 'image/jpeg', 0.9);
         }

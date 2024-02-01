@@ -2,7 +2,7 @@
 (function () {
     scheduleForm = function (lessonId) {
         fcom.ajax(fcom.makeUrl('Lessons', 'scheduleForm'), {lessonId: lessonId}, function (response) {
-            $.facebox(response, 'facebox-large');
+            $.yocoachmodal(response,{ 'size': 'modal-lg' });
         });
     };
     scheduleSetup = function (frm) {
@@ -17,13 +17,13 @@
                 } else {
                     reloadPage(0);
                 }
-                $.facebox.close();
+                $.yocoachmodal.close();
             }
         });
     };
     rescheduleForm = function (lessonId) {
         fcom.ajax(fcom.makeUrl('Lessons', 'rescheduleForm'), {lessonId: lessonId}, function (response) {
-            $.facebox(response, 'facebox-large booking-calendar-pop-js');
+            $.yocoachmodal(response, { 'size': 'modal-lg', 'addClass' : 'booking-calendar-pop-js' });
         });
     };
     rescheduleSetup = function (frm) {
@@ -42,13 +42,13 @@
                 } else {
                     reloadPage(1000);
                 }
-                $.facebox.close();
+                $.yocoachmodal.close();
             }
         });
     };
     cancelForm = function (lessonId) {
         fcom.ajax(fcom.makeUrl('Lessons', 'cancelForm'), {lessonId: lessonId}, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response);
         });
     };
     cancelSetup = function (frm) {
@@ -62,13 +62,13 @@
                 } else {
                     reloadPage(1000);
                 }
-                $.facebox.close();
+                $.yocoachmodal.close();
             }
         });
     };
     feedbackForm = function (lessonId) {
         fcom.ajax(fcom.makeUrl('Lessons', 'feedbackForm'), {lessonId: lessonId}, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response);
         });
     };
     feedbackSetup = function (frm) {
@@ -81,7 +81,7 @@
     };
     planListing = function (attachedPlanId) {
         fcom.ajax(fcom.makeUrl('Plans', 'search'), {attachedPlanId: attachedPlanId, listing_type: 1}, function (response) {
-            $.facebox(response, 'facebox-large');
+            $.yocoachmodal(response,{ 'size': 'modal-lg' });
         });
     };
 

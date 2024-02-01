@@ -32,11 +32,11 @@ $.datepicker.setDefaults($.datepicker.regional['']);
         searchWithdrawRequests(document.withdrawSrchFrm);
     };
     closeForm = function () {
-        $(document).trigger('close.facebox');
+        $.yocoachmodal.close();
     }
     withdrwalRequestForm = function (methodId) {
         fcom.ajax(fcom.makeUrl('Wallet', 'requestWithdrawal'), 'methodId=' + methodId, function (response) {
-            $.facebox(response, 'facebox-medium request-Withdrawal-js');
+            $.yocoachmodal(response, { 'size': 'modal-lg','addClass' : 'request-Withdrawal-js' });
         });
     };
     getWithdrwalRequestForm = function (methodId) {
@@ -50,7 +50,7 @@ $.datepicker.setDefaults($.datepicker.regional['']);
         }
         fcom.updateWithAjax(fcom.makeUrl('Wallet', 'setupRequestWithdrawal'), fcom.frmData(frm), function (t) {
             searchWithdrawRequests(document.withdrawSrchFrm);
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
 })();

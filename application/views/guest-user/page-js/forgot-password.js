@@ -3,7 +3,7 @@
 (function () {
     forgotPassword = function () {
         fcom.ajax(fcom.makeUrl('GuestUser', 'forgotPassword'), '', function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res, { 'size': 'modal-lg' });
         });
     };
     forgotPasswordSetup = function (frm) {

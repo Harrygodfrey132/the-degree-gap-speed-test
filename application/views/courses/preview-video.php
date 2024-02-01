@@ -1,10 +1,10 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head padding-bottom-6">
-        <h5><?php echo $course['course_title'] ?></h5>
-    </div>
-    <div class="facebox-panel__body padding-0">
-        <div class="preview-video ratio ratio--16by9">
+<div class="modal-header padding-bottom-6">
+    <h5><?php echo $course['course_title'] ?></h5>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body padding-0">
+<div class="preview-video ratio ratio--16by9">
             <?php $style = 'block;';
             if ($videoUrl) {
                 $style = 'none;';
@@ -20,5 +20,4 @@
                 </div>
             </div>
         </div>
-    </div>
 </div>

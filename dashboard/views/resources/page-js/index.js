@@ -15,7 +15,7 @@ $(function () {
     };
     form = function () {
         fcom.ajax(fcom.makeUrl('Resources', 'form'), '', function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res, { 'size': 'modal-lg' });
         });
     };
     setup = function (frm) {
@@ -24,7 +24,7 @@ $(function () {
         }
         var data = new FormData(frm);
         fcom.ajaxMultipart(fcom.makeUrl('Resources', 'setup'), data, function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             search(document.frmSearch);
         }, { fOutMode: 'json' });
     };

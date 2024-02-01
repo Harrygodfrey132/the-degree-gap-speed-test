@@ -26,7 +26,7 @@ $(function () {
         queId = qId;
         var page = page || 1;
         fcom.ajax(fcom.makeUrl('Forum', 'searchComments'), {que_id: queId, page: page}, function (response) {
-            $.facebox(response, 'facebox-large');
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     };
 

@@ -5,7 +5,7 @@ threadForm = function (id, type) {
             var response = JSON.parse(res);
             loadThread(response);
         } else {
-            $.facebox(res, 'facebox-small');
+            $.yocoachmodal(res);
         }
     });
 };

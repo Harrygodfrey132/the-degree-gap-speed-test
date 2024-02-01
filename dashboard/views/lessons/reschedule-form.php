@@ -15,12 +15,16 @@ $submit->addFieldTagAttribute('class', 'btn btn--secondary btn--small btn--wide'
 if ($siteUserType == User::TEACHER) {
     $form->developerTags['colClassPrefix'] = 'col-md-';
     $form->developerTags['fld_default_col'] = 12;
-    ?>
-    <div class="box -padding-20">
+?>
+    <div class="modal-header">
         <h4><?php echo Label::getLabel('LBL_Request_Reschedule'); ?></h4>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+    </div>
+    <div class="box -padding-20">
+
         <?php echo $form->getFormHtml(); ?>
     </div>
-    <?php
+<?php
     return;
 }
 echo $form->getFormTag();
@@ -28,39 +32,42 @@ echo $form->getFormTag();
 <div id="loaderCalendar" class="calendar-loader" style="display: none;">
     <div class="loader"></div>
 </div>
-<div class="facebox-panel">
-    <div class="facebox-panel__body padding-bottom-5 padding-top-0">
-        <div class="calendar-view scheduled-lesson-popup">
-            <div class="box">
-                <h4><?php echo Label::getLabel('LBL_RESCHEDULE_REASON'); ?><span class="spn_must_field">*</span></h4>
-                <?php echo $commentField->getHTML(); ?>
-            </div>
-            <div class="calendar-view__head">
-                <div class="row ">
-                    <div class="col-sm-5">
-                        <h4><?php echo $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'] . " " . Label::getLabel('LBL_CALENDAR'); ?></h4>
+<div class="modal-header">
+    <h4><?php echo Label::getLabel('LBL_RESCHEDULE_REASON'); ?><span class="spn_must_field">*</span></h4>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body padding-bottom-5 padding-top-0">
+    <div class="calendar-view scheduled-lesson-popup">
+        <div class="box">
+
+            <?php echo $commentField->getHTML(); ?>
+        </div>
+        <div class="calendar-view__head">
+            <div class="row ">
+                <div class="col-sm-5">
+                    <h4><?php echo $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'] . " " . Label::getLabel('LBL_CALENDAR'); ?></h4>
+                </div>
+                <div class="col-sm-7 d-flex align-items-center justify-content-sm-end justify-sm-content-start">
+                    <div class="cal-status">
+                        <span class="ml-0 box-hint disabled-box">&nbsp;</span>
+                        <p><?php echo Label::getLabel('LBL_NOT_AVAILABLE'); ?></p>
                     </div>
-                    <div class="col-sm-7 d-flex align-items-center justify-content-sm-end justify-sm-content-start">
-                        <div class="cal-status">
-                            <span class="ml-0 box-hint disabled-box">&nbsp;</span>
-                            <p><?php echo Label::getLabel('LBL_NOT_AVAILABLE'); ?></p>
-                        </div>
-                        <div class="cal-status">
-                            <span class="box-hint available-box">&nbsp;</span>
-                            <p><?php echo Label::getLabel('LBL_AVAILABLE'); ?></p>
-                        </div>
-                        <div class="cal-status">
-                            <span class="box-hint booked-box">&nbsp;</span>
-                            <p><?php echo Label::getLabel('LBL_BOOKED'); ?></p>
-                        </div>
+                    <div class="cal-status">
+                        <span class="box-hint available-box">&nbsp;</span>
+                        <p><?php echo Label::getLabel('LBL_AVAILABLE'); ?></p>
+                    </div>
+                    <div class="cal-status">
+                        <span class="box-hint booked-box">&nbsp;</span>
+                        <p><?php echo Label::getLabel('LBL_BOOKED'); ?></p>
                     </div>
                 </div>
             </div>
-            <div id='calendar-container'>
-                <div id='d_calendar'></div>
-            </div>
         </div>
-    </div></div>
+        <div id='calendar-container'>
+            <div id='d_calendar'></div>
+        </div>
+    </div>
+</div>
 <div class="tooltipevent-wrapper-js d-none">
     <div class="tooltipevent">
         <div class="booking-view -align-center">

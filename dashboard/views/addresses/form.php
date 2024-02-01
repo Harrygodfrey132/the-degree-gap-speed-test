@@ -17,11 +17,11 @@ $usrAddType = $frm->getField('usradd_type');
 $resetBtn = $frm->getField('btn_reset');
 $submitBtn = $frm->getField('btn_submit');
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
+    <div class="modal-header">
         <h4><?php echo Label::getLabel('LBL_Address'); ?></h4>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
-    <div class="facebox-panel__body">
+    <div class="modal-body p-1">
         <div class="row">
             <div class="col-md-6">
                 <?php echo $frm->getFormTag(); ?>
@@ -162,7 +162,7 @@ $submitBtn = $frm->getField('btn_submit');
                         </div>
                     </div>
                 </div>
-                <div class="row form-action-sticky">
+                <div class="row">
                     <div class="col-sm-12">
                         <div class="field-set margin-bottom-0">
                             <div class="field-wraper">
@@ -192,7 +192,6 @@ $submitBtn = $frm->getField('btn_submit');
                 <div id="map" style="aspect-ratio:1/1"></div>
             </div>
         </div>
-    </div>
     <script>
         var lat = <?php echo empty($usrAddLatitude->value) ? "40.7259931" : $usrAddLatitude->value; ?>;
         var lng = <?php echo empty($usrAddLongitude->value) ? "-74.0019471" : $usrAddLongitude->value; ?>;

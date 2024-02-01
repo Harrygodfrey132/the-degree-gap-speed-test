@@ -34,7 +34,7 @@ $(function () {
         search(document.frmRewardPointSearch);
     };
     closeForm = function () {
-        $(document).trigger('close.facebox');
+        $.yocoachmodal.close()
     };
     sendMails = function (frm) {
         fcom.updateWithAjax(fcom.makeUrl('Refer', 'sendMails'), fcom.frmData(frm), function (response) {

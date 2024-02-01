@@ -282,7 +282,7 @@ $(document).ready(function () {
             return;
         }
         fcom.ajax(fcom.makeUrl('Account', 'deleteAccountForm'), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     setUpGdprDelAcc = function (frm) {
@@ -290,7 +290,7 @@ $(document).ready(function () {
             return false;
         }
         fcom.updateWithAjax(fcom.makeUrl('Account', 'setupGdprDeleteAcc'), fcom.frmData(frm), function (t) {
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     teacherPreferences = function () {
@@ -300,7 +300,7 @@ $(document).ready(function () {
     };
     teacherQualificationForm = function (id) {
         fcom.ajax(fcom.makeUrl('Teacher', 'teacherQualificationForm', [id]), '', function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response);
         });
     };
     setupTeacherQualification = function (frm) {
@@ -310,7 +310,7 @@ $(document).ready(function () {
         var formData = new FormData(frm);
         fcom.ajaxMultipart(fcom.makeUrl('Teacher', 'setupTeacherQualification'), formData, function (res) {
             teacherQualification();
-            $.facebox.close();
+            $.yocoachmodal.close();
         }, { fOutMode: 'json' });
     };
     deleteTeacherQualification = function (id) {
@@ -400,7 +400,7 @@ $(document).ready(function () {
             }
             var reader = new FileReader();
             reader.onload = function (e) {
-                $.facebox('<div class="facebox-panel padding-5"><div class="img-container"><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">' + lblCroperInfoText + '</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + lblRL + '" data-option="-90" data-method="rotate">' + lblRL + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + lblUpdatePic + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + lblRR + '" data-option="90" data-method="rotate">' + lblRR + '</a></div></div></div>', '');
+                $.facebox('<div class="facebox-panel padding-5"><div class="img-container"><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">' + lblCroperInfoText + '</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + lblRL + '" data-option="-90" data-method="rotate">' + lblRL + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + lblUpdatePic + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + lblRR + '" data-option="90" data-method="rotate">' + lblRR + '</a></div></div></div>','');
                 $('#new-img').width(wid);
                 cropImage($('#new-img'));
             };
@@ -470,7 +470,7 @@ $(document).ready(function () {
     };
     addressForm = function (id) {
         fcom.ajax(fcom.makeUrl('Addresses', 'form'), { address_id: id }, function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response);
         });
     };
     setupAddress = function (frm) {
@@ -480,7 +480,7 @@ $(document).ready(function () {
         var data = fcom.frmData(frm);
         fcom.updateWithAjax(fcom.makeUrl('Addresses', 'setup'), data, function (res) {
             addresses();
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
         });
     };
     removeAddress = function (id) {

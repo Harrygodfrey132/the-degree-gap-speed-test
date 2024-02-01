@@ -6,11 +6,11 @@ $frm->setFormTagAttribute('onsubmit', 'escalateSetup(this); return(false);');
 $commentFld = $frm->getField('reislo_comment');
 $submitBtn = $frm->getField('btn_submit');
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
+    <div class="modal-header">
         <h4><?php echo Label::getLabel('LBL_ESCALATE_ISSUE_TO_SUPPORT_TEAM'); ?></h4>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
-    <div class="facebox-panel__body">
+    <div class="modal-body p-1">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHtml('reislo_repiss_id'); ?>
         <div class="row">
@@ -32,7 +32,7 @@ $submitBtn = $frm->getField('btn_submit');
                 </div>
             </div>
         </div>
-        <div class="row form-action-sticky">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">
@@ -46,4 +46,3 @@ $submitBtn = $frm->getField('btn_submit');
         </form>
         <?php echo $frm->getExternalJS(); ?>
     </div>
-</div>

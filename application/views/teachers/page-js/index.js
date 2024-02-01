@@ -328,7 +328,7 @@ $(document).ready(function () {
 
     viewCalendar = function (teacherId) {
         fcom.ajax(fcom.makeUrl('Teachers', 'viewCalendar'), { teacherId: teacherId }, function (response) {
-            $.facebox(response, 'facebox-large');
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     };
 

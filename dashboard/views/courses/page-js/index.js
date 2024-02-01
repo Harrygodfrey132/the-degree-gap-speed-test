@@ -16,7 +16,7 @@ $(function () {
     };
     form = function () {
         fcom.ajax(fcom.makeUrl('Courses', 'form'), '', function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     setup = function (frm) {
@@ -25,7 +25,7 @@ $(function () {
         }
         var data = new FormData(frm);
         fcom.ajaxMultipart(fcom.makeUrl('Courses', 'setup'), data, function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             search(document.frmSearch);
         }, { fOutMode: 'json' });
     };
@@ -38,7 +38,7 @@ $(function () {
     };
     cancelForm = function (ordcrsId) {
         fcom.ajax(fcom.makeUrl('Courses', 'cancelForm'), { 'ordcrs_id': ordcrsId }, function (res) {
-            $.facebox(res);
+            $.yocoachmodal(res);
         });
     };
     cancelSetup = function (frm) {
@@ -46,14 +46,14 @@ $(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Courses', 'cancelSetup'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             search(document.frmSearch);
         });
     };
     search(document.frmSearch);
     feedbackForm = function (ordcrsId) {
         fcom.ajax(fcom.makeUrl('Tutorials', 'feedbackForm'), { 'ordcrs_id': ordcrsId }, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res);
         });
     };
     feedbackSetup = function (frm) {
@@ -61,7 +61,7 @@ $(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Tutorials', 'feedbackSetup'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             search(document.frmSearch);
         });
     };

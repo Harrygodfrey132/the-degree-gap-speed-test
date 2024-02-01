@@ -37,7 +37,7 @@ var cart = {
         cart.prop.ordles_duration = (duration != '') ? duration : parseInt($('input[name="ordles_duration[' + cart.prop.ordles_tlang_id + ']"]:checked').val());
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "langSlots"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
             cart.selectLanguage(cart.prop.ordles_tlang_id);
             callAnalyticsEvent('book_lesson', {});
         });
@@ -50,7 +50,7 @@ var cart = {
         cart.prop.ordles_type = (type != '') ? type : parseInt($('input[name="ordles_type"]:checked').val());
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "priceSlabs"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
             cart.prop.slots = [];
         });
     },
@@ -62,14 +62,14 @@ var cart = {
         cart.prop.ordles_type = type;
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "viewCalendar"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     },
     trailCalendar(teacherId) {
         fcom.process();
         cart.prop.ordles_type = FTRAIL_TYPE;
         fcom.ajax(fcom.makeUrl("Cart", "trailCalendar"), { teacherId: teacherId }, function (response) {
-            $.facebox(response, "facebox-large");
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
             callAnalyticsEvent('book_trial_lesson', {});
         });
     },
@@ -88,7 +88,7 @@ var cart = {
                     cart.confirmOrder(document.checkoutForm);
                 }
             } else {
-                $.facebox(response);
+                $.yocoachmodal(response, { 'size': 'modal-lg' });
             }
         });
     },
@@ -104,27 +104,27 @@ var cart = {
             cart.prop.endTime.push(cart.prop.slots[elements].ordles_endtime);
         }
         fcom.ajax(fcom.makeUrl("Cart", "addSubscription"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     },
     addClass: function (classId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "addClass"), { grpcls_id: classId }, function (response) {
-            $.facebox(response, "facebox-large");
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
             callAnalyticsEvent('book_class', {});
         });
     },
     addPackage: function (packageId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "addPackage"), { packageId: packageId }, function (response) {
-            $.facebox(response, "facebox-large");
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
             callAnalyticsEvent('book_class', {});
         });
     },
     addCourse: function (courseId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "addCourse"), { course_id: courseId }, function (response) {
-            $.facebox(response, "facebox-large");
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
             callAnalyticsEvent('book_course', {});
         });
     },
@@ -143,7 +143,7 @@ var cart = {
         fcom.process();
         var orderType = document.checkoutForm.order_type.value;
         fcom.ajax(fcom.makeUrl("Cart", "paymentSummary", [orderType]), fcom.frmData(document.checkoutForm), function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     },
     confirmOrder: function (form) {
@@ -174,13 +174,13 @@ var cart = {
         }
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "applyCoupon"), fcom.frmData(document.checkoutForm), function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     },
     removeCoupon: function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "removeCoupon"), fcom.frmData(document.checkoutForm), function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     },
     applyRewards: function (cb) {
@@ -198,7 +198,7 @@ var cart = {
                     return;
                 }
             } else {
-                $.facebox(response);
+                $.yocoachmodal(response, { 'size': 'modal-lg' });
             }
         }, {'failed': true});
     },
@@ -286,7 +286,7 @@ var cart = {
         }
     },
 };
-$(document).bind("afterClose.facebox", function () {
+$(document).on("hidden.bs.modal", "#" + ele, function () {
     cart.prop.ordles_teacher_id = 0;
     cart.prop.ordles_tlang_id = 0;
     cart.prop.ordles_duration = 0;

@@ -68,7 +68,7 @@ $(function () {
     getApprovalRequestForm = function ()
     {
         fcom.ajax(fcom.makeUrl('ForumTagRequests', 'form'), {}, function (response) {
-            $.facebox(response, 'facebox-small');
+            $.yocoachmodal(response);
         });
     };
     
@@ -77,7 +77,7 @@ $(function () {
         $(frm.ftagreq_id).val(0);
         fcom.updateWithAjax(fcom.makeUrl('ForumTagRequests', 'setup'), fcom.frmData(frm), function (response) {
             if ('1' == response.status) {
-                $.facebox.close();
+                $.yocoachmodal.close();
             }
         });
     };

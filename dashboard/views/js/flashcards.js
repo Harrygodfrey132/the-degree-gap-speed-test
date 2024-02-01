@@ -39,7 +39,7 @@ $(function () {
         };
         fcom.updateWithAjax(fcom.makeUrl('Flashcards', 'setup'), data, function (res) {
             searchFlashcards(document.searchFlashcardFrm);
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     flashcardCancel = function () {
