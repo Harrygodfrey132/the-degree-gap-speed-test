@@ -10,7 +10,7 @@ $th = $tbl->appendElement('thead')->appendElement('tr');
 foreach ($arr_flds as $val) {
     $e = $th->appendElement('th', [], $val);
 }
-$sr_no = 0;
+$sr_no = $page == 1 ? 0 : $pageSize * ($page - 1);
 foreach ($learners as $sn => $row) {
     $sr_no++;
     $tr = $tbl->appendElement('tr');
@@ -31,8 +31,6 @@ foreach ($learners as $sn => $row) {
 }
 ?>
 
-<div class="form-edit-body p-0">
-    <div class="table-responsive">
         <?php
         if (count($learners) == 0) {
             $tbl->appendElement('tr')->appendElement('td', ['colspan' => count($arr_flds)], Label::getLabel('LBL_NO_RECORDS_FOUND'));
@@ -43,5 +41,3 @@ foreach ($learners as $sn => $row) {
         $pagingArr = ['pageCount' => $pageCount, 'page' => $page, 'pageSize' => $pageSize, 'recordCount' => $recordCount];
         $this->includeTemplate('_partial/pagination.php', $pagingArr, false);
         ?>
-    </div>
-</div>

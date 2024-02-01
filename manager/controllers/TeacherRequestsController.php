@@ -309,10 +309,30 @@ class TeacherRequestsController extends AdminBaseController
      * 
      * @param int $userId
      */
-    public function searchQualifications($userId)
+    public function searchQualifications()
     {
-        $qualification = new UserQualification(0, FatUtility::int($userId));
-        $this->set('arrListing', $qualification->getUQualification(false, true));
+        $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
+        $frmSrch = $this->getQualificationSrchFrm();
+        if (!$post = $frmSrch->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frmSrch->getValidationErrors()));
+        }
+        $page = ($post['page'] > 1) ? $post['page'] : 1;
+        $userId = FatUtility::int($post['user_id']);
+        $srch = new SearchBase(UserQualification::DB_TBL, 'uqualification');
+        $srch->joinTable(Afile::DB_TBL, 'LEFT JOIN', 'file.file_record_id = uqualification.uqualification_id and file.file_type = ' . Afile::TYPE_USER_QUALIFICATION_FILE, 'file');
+        $srch->addFld(['file.file_id', 'file.file_name']);
+        $srch->addCondition('uqualification_user_id', '=', $userId);
+        $srch->setPageSize($pagesize);
+        $srch->setPageNumber($page);
+        $srch->addMultipleFields(['uqualification.*']);
+        $qualification = FatApp::getDb()->fetchAll($srch->getResultSet());
+
+        $this->set('postedData', $post);
+        $this->set('page', $page);
+        $this->set('pageSize', $pagesize);
+        $this->set('pageCount', $srch->pages());
+        $this->set('recordCount', $srch->recordCount());
+        $this->set('arrListing', $qualification);
         $this->_template->render(false, false);
     }
 
@@ -353,4 +373,17 @@ class TeacherRequestsController extends AdminBaseController
         return $frm;
     }
 
+    public function qualifications($id = 0) {
+        $frm = $this->getQualificationSrchFrm();
+        $frm->fill(['user_id' => $id]);
+        $this->set('frm', $frm);
+        $this->_template->render();
+    }
+
+    private function getQualificationSrchFrm() : Form {
+        $frm = new Form('srchForm');
+        $frm->addHiddenField('', 'user_id');
+        $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
+        return $frm;
+    }
 }

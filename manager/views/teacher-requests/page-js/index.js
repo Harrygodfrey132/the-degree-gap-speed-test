@@ -40,11 +40,6 @@ $(document).ready(function () {
             $.yocoachmodal.close();
         });
     };
-    searchQualifications = function (userId) {
-        fcom.ajax(fcom.makeUrl('TeacherRequests', 'searchQualifications', [userId]), '', function (response) {
-            $.yocoachmodal(response);
-        });
-    };
     goToSearchPage = function (page) {
         var frm = document.srchFormPaging;
         $(frm.page).val(page);

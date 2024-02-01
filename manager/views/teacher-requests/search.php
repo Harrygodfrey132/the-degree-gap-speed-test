@@ -43,7 +43,7 @@ foreach ($arrListing as $sn => $row) {
                 if ($canEdit) {
                     $action = new Action($row['tereq_id']);
                     $action->addViewBtn(Label::getLabel('LBL_View'),  'view(' . $row['tereq_id'] . ')');
-                    $action->addOtherBtn(Label::getLabel('LBL_QUALIFICATIONS'),  'searchQualifications(' . $row['tereq_user_id'] . ')', 'qualification');
+                    $action->addOtherBtn(Label::getLabel('LBL_QUALIFICATIONS'), 'javascript:void(0)', 'qualification', MyUtility::makeUrl('TeacherRequests', 'qualifications', [$row['tereq_user_id']]));
                     if (empty($row['user_deleted']) && $row['tereq_status'] == TeacherRequest::STATUS_PENDING) {
                         $action->addOtherBtn(Label::getLabel('LBL_CHANGE_STATUS'),  'changeStatusForm(' . $row['tereq_id'] . ')', 'edit');
                     }
