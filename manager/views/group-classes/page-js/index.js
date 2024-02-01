@@ -6,11 +6,7 @@ $(function () {
             $(dv).html(t);
         });
     };
-    viewLearners = function (id) {
-        fcom.ajax(fcom.makeUrl('GroupClasses', 'learners', [id]), '', function (t) {
-            fcom.updateFaceboxContent(t);
-        });
-    };
+    
     form = function (id) {
         fcom.ajax(fcom.makeUrl('GroupClasses', 'form', [id]), '', function (t) {
             fcom.updateFaceboxContent(t);
