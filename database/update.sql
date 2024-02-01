@@ -910,3 +910,5 @@ DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_DASH_SYNC_ZOOM_ACCOUN
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_DASH_SYNC_ZOOM_ACCOUNT', 'Connect');
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_DASH_VERIFY_ZOOM_ACCOUNT';
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_DASH_VERIFY_ZOOM_ACCOUNT', 'Verify Zoom Account');
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.0.20240201' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

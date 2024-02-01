@@ -1,3 +1,64 @@
+## TV-4.9.0.20240201
+
+Tasks:
+
+    Task-115778 - Zoom Updates
+    Task-117489 - Affiliate Module
+
+Fixes:
+
+    #079903 - The values removed from listings are not coming when viewing the record details
+    #079901 - Instead of a different colour, we can show the default tag with the default address
+    #079896 - Help text is coming along with the heading when admin views the issue detail
+    #079828 - Admin Commission on the order detail pages is displayed in percentage.
+    #079817 - The "Address not found" error occurs when adding a new address
+    #079815 - A fatal error occurs when saving state language data
+    #079812 - Learners are also getting searched in the teacher performance report
+    #079674 - Replacement variable's values are not converting in emails.
+    #079658 - Buttons and fields alignment in dashboard filters are not correct.
+    #079487 - Showing error if teacher name is added in different language.
+    #079350 - To create a separate tab for the featured blogs on the blogs page(Front End)
+    #079339 - Blog listing should be in descending order for Admin under Blog Post section
+    #079041 - The user should not be able to delete the used address
+    #079032 - Admin should not be able to deactivate country and state if it is used anywhere
+    #079031 - State names and codes should not be duplicated on a country basis
+    #079022 - The group chat name is coming which is set in general tab, not changing even after changing the site language
+    #079020 - Warnings are coming on order details if open class and package checkout on different tabs and try to place both types of order
+    #079012 - If the offline module is disabled on runtime by the teacher or admin then the class and package get saved as online and no error message is coming
+    #079002 - The “end lesson duration” setting is accepting negative values
+    #078985 - The footer section dropdown in portrait mode on mobile devices is not displaying the content correctly.
+    #078983 - Availability popup displaying abruptly on the Teacher's detail profile page.
+    #078981 - The address field name is different in the listing and setup form
+    #078980 - There is a slider present on the order detail page which is redundant in the portrait mode in both IOS and Android mobile web browsers
+    #078979 - The zip code is coming incorrect for some addresses
+    #078978 - While in portrait mode, the About Teacher detail section is displayed with an incorrect icon.
+    #078976 - Multiple RTL alignment issues while adding a Group Class and Package Classes.
+    #078962 - Multiple issues related to address on the order detail page for a offline session booking.
+    #078953 - For resolution 1280*800, the calendar Icon and the date are overlapping with no spacing amongst them
+    #078952 - The type of session for free trials is not specified to the leaner.
+    #078948 - The "Select" label while selecting the Class type is not manageable from the Admin Panel as it is for the Address beside it.
+    #078942 - Multiple issues while adding an address of a teacher.
+    #078838 - A fatal error is coming on the class listing after saving the deleted address in the class setup
+    #078827 - In country listing country order is based on name and in states country order is based on identifier
+    #078587 - The user can send a message and delete the attachment if the message thread is open and the learner cancels the class
+    #078553 - The status column value is coming as Yes/No instead of Active/Inactive in the user's exported file
+    #078545 - The success message is coming and no data is getting imported when the English lang code is wrong in the import file
+    #078543 - No need to show the fake path when importing labels and app labels
+    #078511 - The loader, message and pie chart position should be vertically and horizontally centred
+    #078493 - Show a common help text for the discount coupon and reward points on lesson, class and course cancellation
+    #078492 - The date is not changing on the “report generated on” label for the first time
+    #078486 - The top course categories count does not match with records for the "all" filter
+    #078455 - Some of the issues related to UI and UX in admin panel
+    #078449 - The UI while updating the Admin Profile picture is not displayed properly.
+    #078292 - There is a different date search functionality present on the GDPR Requests page compared to other pages on the Admin Panel where Search functionality is available.
+    #078285 - There is no page lang data available for the order detail page
+    #078174 - No warning message is displayed to the Sub-Admin while performing editing permission with read-only permission.
+    #077844 - Multiple issue related to Home Page Slides Module.
+    #077803 - The second level of Blog Category is disapearing from the listing but exists in the platform.
+    #077802 - The style of table is displayed differently on the Content Blocks as compared to the other pages where such functionality is present on the platform
+    #077732 - The alignment of edit, delete, and preview icons is not displaying properly.
+    #076668 - Teacher profile page is loaded partially. 
+
 ## TV-4.8.5.20240116
 
 Tasks:
