@@ -44,19 +44,6 @@ $(document).ready(function () {
         $(frm.pageno).val(pageno);
         getLogData(fcom.frmData(frm));
     };
-    viewLogs = function (userId, reportType, pageno) {
-        let data = fcom.frmData(document.srchFormPaging);
-        data += '&user_id=' + userId + "&reportType=" + reportType + '&pageno=' + pageno;
-        getLogData(data);
-    };
-    getLogData = function (data) {
-        fcom.ajax(fcom.makeUrl('LessonStats', 'viewLogs'), data, function (response) {
-            $.yocoachmodal(response);
-        });
-    };
-    exportReport = function () {
-        document.viewLogPaging.action = fcom.makeUrl('LessonStats', 'exportReport');
-        document.viewLogPaging.method = "post";
-        document.viewLogPaging.submit();
-    };
+
+  
 })();
