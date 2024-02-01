@@ -13108,7 +13108,8 @@ select {
 
 .form input[type="file"] {
   padding: 7px;
-  width: 100%; }
+  width: 100%;
+  height: auto; }
 
 .form input.field--calender, .form input[type="date"] {
   padding-right: 38px !important;

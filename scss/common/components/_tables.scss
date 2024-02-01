@@ -223,7 +223,13 @@ $flex-cell: "flex-cell";
 }
 
 
-
+.table-scroll {
+  overflow: auto;
+  white-space: nowrap;
+  .actions-group{
+    flex-wrap: nowrap;
+  }
+}
 
 @media (max-width:theme('breakpoints.xl','value')) {
     .table-scroll {
@@ -271,4 +277,20 @@ $flex-cell: "flex-cell";
         width: 100%;
         padding-top: 5px
     }
+}
+
+@media (max-width:theme('breakpoints.md','value')) {
+  .mobile-scroll{
+    height: 100vh;
+    overflow: auto;
+    padding-bottom: 4rem;
+    .table-panel table{
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+    }
+  }
+  .is-order-open{
+    overflow: hidden;
+  }
 }

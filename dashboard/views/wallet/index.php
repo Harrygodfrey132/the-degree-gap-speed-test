@@ -34,7 +34,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
         <div class="search-filter slide-target-js">
             <?php echo $frm->getFormTag(); ?>
             <div class="row">
-                <div class="col-lg-5 col-sm-12">
+                <div class="col-lg-6 col-sm-12">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">
@@ -51,7 +51,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-2 col-sm-4">
+                <div class="col-lg-3 col-sm-4">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">
@@ -68,7 +68,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-2 col-sm-4">
+                <div class="col-lg-3 col-sm-4">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">
@@ -85,7 +85,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-4 form-buttons-group">
+                <div class="col-lg-5 col-sm-4 form-buttons-group">
                     <div class="field-set">
                         <div class="caption-wraper"><label class="field_label"></label></div>
                         <div class="field-wraper">

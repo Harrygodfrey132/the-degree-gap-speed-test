@@ -64,6 +64,7 @@ $target-data: "target-data";
 
 $detail-info: "detail-info";
 .#{$detail-info} {
+    white-space: normal;
     @media(max-width:theme('breakpoints.md','value')){
         display: flex;
     }
@@ -75,7 +76,12 @@ $detail-info: "detail-info";
             width: 40%;
         }
     }
-
+    &__listing{
+        @media(max-width:theme('breakpoints.md','value')){
+            flex: 1;
+            padding-#{theme('direction.left','value')}: 1.25rem;
+        }        
+    }
 
     &__row{
         &:not(:last-child){
@@ -118,6 +124,7 @@ $detail-list: "detail-list";
     @media(min-width:theme('breakpoints.md','value')){
         display: flex;
         align-items: flex-start;
+        margin: 0 -15px;
     }
     @media(max-width:theme('breakpoints.md','value')){
         padding: theme('padding.4');
@@ -127,6 +134,7 @@ $detail-list: "detail-list";
         @media(min-width:theme('breakpoints.md','value')){
             flex: 0 0 33.33%;
             max-width: 33.33%;
+            padding: 0 15px;
         }
         @media(max-width:theme('breakpoints.md','value')){
             &:not(:last-child){

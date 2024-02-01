@@ -6703,11 +6703,15 @@ input[type=file] {
     -webkit-box-align: start;
         -ms-flex-align: start;
             align-items: flex-start;
-    width: 100%; }
+    width: 100%;
+    position: relative; }
   .form--horizontal .caption-wraper {
     padding: 12px 0 0;
     width: 100%;
-    max-width: 40%; }
+    max-width: 40%;
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 40%;
+            flex: 0 0 40%; }
   .form--horizontal .field_label {
     margin-bottom: 0; }
   .form--horizontal .field-wraper {
@@ -8884,6 +8888,13 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
     padding-left: 15px;
     width: 25%; } }
 
+.table-scroll {
+  overflow: auto;
+  white-space: nowrap; }
+  .table-scroll .actions-group {
+    -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap; }
+
 @media (max-width: 1199px) {
   .table-scroll {
     overflow: auto;
@@ -8914,6 +8925,18 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
   .table tr td .td__data {
     width: 100%;
     padding-top: 5px; } }
+
+@media (max-width: 767px) {
+  .mobile-scroll {
+    height: 100vh;
+    overflow: auto;
+    padding-bottom: 4rem; }
+    .mobile-scroll .table-panel table {
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0; }
+  .is-order-open {
+    overflow: hidden; } }
 
 .tabs {
   position: relative; }
