@@ -39,7 +39,9 @@ foreach ($arrListing as $sn => $row) {
                 if ($canEdit) {
                     $action->addEditBtn(Label::getLabel('LBL_EDIT'),  'commissionForm(' . $row['comm_id'] . ')');
                 }
-                $action->addOtherBtn(Label::getLabel('LBL_HISTORY'), 'viewHistory(' . $row['user_id'] . ')','history','javascript:void(0)');
+                if(FatUtility::int($row['user_id']) > 0) {
+                    $action->addOtherBtn(Label::getLabel('LBL_HISTORY'), 'javascript:void(0)', 'history', MyUtility::makeUrl('Commission', 'commissionHistory', [FatUtility::int($row['user_id'])]));
+                }
                 $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 break;
             default:

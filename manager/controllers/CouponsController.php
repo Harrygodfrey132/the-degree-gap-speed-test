@@ -362,7 +362,7 @@ class CouponsController extends AdminBaseController
     }
 
     /**
-     * Get Lang Form
+     * Get Coupon search form
      *
      * @return Form
      */
