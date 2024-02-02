@@ -653,6 +653,10 @@ class Availability extends FatModel
             $this->error = Label::getLabel('LBL_SCHEDULED_CLASS_FOR_SAME_TIME');
             return false;
         }
+        if ($this->isGcEventAdded($starttime, $endtime)) {
+            $this->error = Label::getLabel('LBL_EVENT_ADDED_FOR_SAME_TIME');
+            return false;
+        }
         return true;
     }
 
@@ -758,6 +762,20 @@ class Availability extends FatModel
     public function setTimeZone(string $timezone)
     {
         $this->timezone = $timezone;
+    }
+
+    
+    public function isGcEventAdded(string $starttime, string $endtime): bool
+    {
+        $srch = new SearchBase(GoogleCalendarEvent::DB_TBL, 'gocaev');
+        $srch->addCondition('gocaev.gocaev_user_id', '=', $this->userId);
+        $srch->addCondition('gocaev.gocaev_starttime', '<',  $endtime);
+        $srch->addCondition('gocaev.gocaev_endtime', '>',  $starttime);
+        $srch->addFld('count(*) as totalCount');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return ($row['totalCount'] > 0);
     }
 
 }

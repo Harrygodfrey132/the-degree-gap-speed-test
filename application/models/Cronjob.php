@@ -526,7 +526,8 @@ class Cronjob
             'datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '") as dayCount'
         ]);
         $srch->addCondition('user_google_token', '!=', '');
-        $srch->addCondition('datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '")', '<', $days);
+        $cond = $srch->addCondition('datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '")', '<', $days);
+        $cond->attachCondition('user_google_event_sync_date', 'IS', 'mysql_func_NULL', 'OR', true);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(10);
         $resultSet = $srch->getResultSet();

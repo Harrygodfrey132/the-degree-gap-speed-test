@@ -310,13 +310,14 @@ class TeachersController extends MyAppController
         }
         $groupClasses = [];
         $classes = [];
-        $lessons = $this->getScheduledLessons($userIds, $start, $end, $userType);
+        $lessons=  $this->getScheduledLessons($userIds, $start, $end, $userType);
         $classes = $this->getScheduledClasses($userIds, $start, $end, $userType);
         if ($userType != User::LEARNER) {
             $classIds = array_column($classes, 'classId', 'classId');
             $groupClasses = $this->getClasses($userIds, $start, $end, $classIds);
         }
-        FatUtility::dieJsonSuccess(['data' => array_merge($lessons, $classes, $groupClasses)]);
+        $gcEvents = $this->getGoogleCalendarEvents($userIds, $start, $end);
+        FatUtility::dieJsonSuccess(['data' => array_merge($lessons, $classes, $groupClasses, $gcEvents)]);
     }
 
     /**
@@ -586,6 +587,27 @@ class TeachersController extends MyAppController
         if(!$googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token'])) {
             return $googleCalendar->getError();
         };
+    }
+
+    public function getGoogleCalendarEvents(array $userIds, string $startTime, string $endTime)
+    {
+        $srch = new SearchBase(GoogleCalendarEvent::DB_TBL, 'gocaev');
+        $srch->addCondition('gocaev_user_id', 'IN', $userIds);
+        $srch->addCondition('gocaev_starttime', '<', $endTime);
+        $srch->addCondition('gocaev_endtime', '>', $startTime);
+        $srch->addCondition('gocaev_record_type', '=', GoogleCalendarEvent::GOOGLE_EVENTS);
+        $srch->doNotCalculateRecords();
+        $resultSet = $srch->getResultSet();
+        $jsonArr = [];
+        while ($record = FatApp::getDb()->fetch($resultSet)) {
+            array_push($jsonArr, [
+                "title" => '',
+                "start" =>  MyDate::formatDate($record['gocaev_starttime']),
+                "end" => MyDate::formatDate($record['gocaev_endtime']),
+                "className" => "sch_data booked-slot",
+            ]);
+        }
+        return $jsonArr;
     }
 
 }

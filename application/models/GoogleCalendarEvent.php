@@ -42,7 +42,7 @@ class GoogleCalendarEvent extends MyAppModel
      * @param int $syncDays
      * @return bool
      */
-    public function addEventsList(string $token, string $startDate, int $syncDays = 90)
+    public function addEventsList(string $token, string $startDate = null, int $syncDays = 90)
     {
         $googleCalendar = new GoogleCalendar($this->userId);
         if (!$googleCalendar->addGoogleCalendarEvents($token, $startDate, $syncDays)) {
@@ -142,7 +142,7 @@ class GoogleCalendarEvent extends MyAppModel
             'gocaev_starttime' => $startTime,
             'gocaev_endtime' => $endTime
         ]);
-        if (!$this->addNew()) {
+        if (!$this->addNew([],['gocaev_event_id' => $eventId])) {
             $this->error = $this->getError();
             return false;
         }
@@ -311,6 +311,17 @@ class GoogleCalendarEvent extends MyAppModel
         $srch->addCondition('us.user_id', '=', $this->userId);
         $srch->addCondition('grpcls.grpcls_parent', '=', $this->recordId);
         $srch->addCondition('gocaev.gocaev_record_type', '=', $this->recordType);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    public function getEventData(array $userIds, string $startTime, string $endTime): array
+    {
+        $srch = new SearchBase(static::DB_TBL, 'gocaev');
+        $srch->addCondition('gocaev_user_id', 'IN', $userIds);
+        $srch->addCondition('gocaev_starttime', '<', $endTime);
+        $srch->addCondition('gocaev_endtime', '>', $startTime);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());

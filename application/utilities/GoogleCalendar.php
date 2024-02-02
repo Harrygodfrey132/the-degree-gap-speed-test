@@ -167,7 +167,7 @@ class GoogleCalendar extends Google
      * @param int $syncDays
      * @return bool
      */
-    public function addGoogleCalendarEvents(string $token, $startDate = NULL, int $syncDays = 90): bool
+    public function addGoogleCalendarEvents(string $token, string $startDate = NULL, int $syncDays = 90): bool
     {
         if (!$token = $this->getUserToken($token ?? '')) {
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
@@ -206,7 +206,7 @@ class GoogleCalendar extends Google
                 }
                 $nextPageToken = $events->getNextPageToken();
             } while (!empty($nextPageToken));
-            $settingData = ['user_google_event_sync_date' => $endDate];
+            $settingData = ['user_google_event_sync_date' => date('Y-m-d H:i:s', strtotime($endDate))];
             $nextSyncToken = $events->getNextSyncToken();
             if (!empty($nextSyncToken)) {
                 $settingData['user_google_event_sync_token'] = $nextSyncToken;
