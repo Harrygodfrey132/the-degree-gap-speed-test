@@ -105,9 +105,9 @@
                             </li>
                         <?php } ?>
                         <?php if (count($payoutMethods)) { ?>
-                            <?php $paymentFormAction = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : 'paypalEmailAddressForm();'; ?>
+                            <?php //$paymentFormAction = isset($payoutMethods[BankPayout::KEY]) ? 'bankInfoForm();' : 'paypalEmailAddressForm();'; ?>
                             <li class="menu__item">
-                                <a href="javascript:void(0);" class="teacher-bankinfo-js" onClick="<?php echo $paymentFormAction; ?>">
+                                <a href="javascript:void(0);" class="teacher-bankinfo-js" onClick="getPayout();">
                                     <?php echo Label::getLabel('LBL_PAYMENTS'); ?>
                                     <span class="menu__icon"></span>
                                 </a>

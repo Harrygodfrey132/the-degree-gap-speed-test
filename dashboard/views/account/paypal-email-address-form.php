@@ -21,9 +21,9 @@ $ub_paypal_email_address->developerTags['col'] = 8;
             <nav class="tabs tabs--line padding-left-6 padding-right-6">
                 <ul>
                     <?php if (!empty($payoutMethods[BankPayout::KEY])) { ?>
-                        <li><a href="javascript:void(0);" onclick="bankInfoForm();"><?php echo Label::getLabel('LBL_BANK_ACCOUNT'); ?></a></li>
+                        <li><a href="javascript:void(0);" onclick="getPayout('bankPayout');"><?php echo Label::getLabel('LBL_BANK_ACCOUNT'); ?></a></li>
                     <?php } ?>
-                    <li class="is-active"><a href="javascript:void(0);"><?php echo Label::getLabel('LBL_PAYPAL_EMAIL'); ?></a></li>
+                    <li class="is-active"><a href="javascript:void(0);" onclick="getPayout('paypalPayout');"><?php echo Label::getLabel('LBL_PAYPAL_EMAIL'); ?></a></li>
                 </ul>
             </nav>
             <div class="tabs-data">

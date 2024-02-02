@@ -117,23 +117,16 @@ $(document).ready(function () {
             $(dv).html(t);
         });
     };
-    bankInfoForm = function () {
-        fcom.ajax(fcom.makeUrl('Account', 'bankInfoForm'), '', function (t) {
+    getPayout = function (payout = '') {
+        fcom.ajax(fcom.makeUrl('Account', 'getPayoutForm'), {payout}, function (t) {
             $(dv).html(t);
         });
-    };
+    }
     setUpBankInfo = function (frm) {
         if (!$(frm).validate()) {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Account', 'setUpBankInfo'), fcom.frmData(frm), function (t) { });
-    };
-    paypalEmailAddressForm = function () {
-        fcom.ajax(fcom.makeUrl('Account', 'paypalEmailAddressForm'), '', function (t) {
-            $(dv).html(t);
-            $('#innerTabs > li').removeClass('is-active');
-            $('#innerTabs > li:nth-child(2)').addClass('is-active');
-        });
     };
     setupPaypalInfo = function (frm) {
         if (!$(frm).validate()) {

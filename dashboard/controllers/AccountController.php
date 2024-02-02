@@ -674,7 +674,7 @@ class AccountController extends DashboardController
         $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('payoutMethods', $payoutMethods);
-        $this->_template->render(false, false);
+        $this->_template->render(false, false, 'account/paypal-email-address-form.php');
     }
 
     /**
@@ -693,12 +693,37 @@ class AccountController extends DashboardController
         MyUtility::dieJsonSuccess(Label::getLabel('MSG_PAYPAL_DETAIL_SAVED_SUCCESSFULY'));
     }
 
+    public function getPayoutForm()
+    {
+        $payout = FatApp::getPostedData('payout', FatUtility::VAR_STRING, '');
+        $payoutMethods = PaymentMethod::getPayouts();
+        if ((count($payoutMethods) < 1) || ($payout == 'bankPayout' && !isset($payoutMethods[BankPayout::KEY])) || ($payout == 'paypalPayout' && !isset($payoutMethods[PaypalPayout::KEY]))) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_PAYMENT_METHOD_NOT_ACTIVE_YET'));
+        }
+
+        if (!empty($payout)) {
+            if ($payout == 'bankPayout') {
+                $this->bankInfoForm();
+                return;
+            }
+            $this->paypalEmailAddressForm();
+            return;
+        }
+        if (isset($payoutMethods[BankPayout::KEY])) {
+            $this->bankInfoForm();
+            return;
+        }
+        $this->paypalEmailAddressForm();
+        return;
+    }
+
     /**
      * Render Bank Info Form
      */
     public function bankInfoForm()
     {
         $payoutMethods = PaymentMethod::getPayouts();
+        
         if (empty($payoutMethods[BankPayout::KEY])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_PAYMENT_METHOD_NOT_ACTIVE_YET'));
         }
@@ -708,7 +733,7 @@ class AccountController extends DashboardController
         $frm->fill($data);
         $this->set('frm', $frm);
         $this->set('payoutMethods', $payoutMethods);
-        $this->_template->render(false, false);
+        $this->_template->render(false, false, 'account/bank-info-form.php');
     }
 
     /**
