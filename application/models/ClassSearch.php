@@ -71,13 +71,20 @@ class ClassSearch extends YocoachSearch
     {
         if (!empty($post['keyword'])) {
             $keyword = trim($post['keyword']);
-            $cond = $this->addCondition('gclang.grpcls_title', 'LIKE', '%' . $keyword . '%');
-            $cond->attachCondition('grpcls.grpcls_title', 'LIKE', '%' . $keyword . '%');
-            $fullName = 'mysql_func_CONCAT(learner.user_first_name, " ", learner.user_last_name)';
             if ($this->userType === User::LEARNER) {
                 $fullName = 'mysql_func_CONCAT(teacher.user_first_name, " ", teacher.user_last_name)';
+                $cond = $this->addCondition($fullName, 'LIKE', '%' . $keyword . '%', 'AND', true);
+            } elseif ($this->userType === User::TEACHER) {
+                $fullName = 'mysql_func_CONCAT(learner.user_first_name, " ", learner.user_last_name)';
+                $cond = $this->addCondition($fullName, 'LIKE', '%' . $keyword . '%', 'AND', true);
+            } elseif ($this->userType === User::SUPPORT) {
+                $fullName = 'mysql_func_CONCAT(teacher.user_first_name, " ", teacher.user_last_name)';
+                $cond = $this->addCondition($fullName, 'LIKE', '%' . $keyword . '%', 'AND', true);
+                $fullName = 'mysql_func_CONCAT(learner.user_first_name, " ", learner.user_last_name)';
+                $cond->attachCondition($fullName, 'LIKE', '%' . $keyword . '%', 'OR', true);
             }
-            $cond->attachCondition($fullName, 'LIKE', '%' . $keyword . '%', 'OR', true);
+            $cond->attachCondition('grpcls.grpcls_title', 'LIKE', '%' . $keyword . '%');
+            $fullName = 'mysql_func_CONCAT(learner.user_first_name, " ", learner.user_last_name)';
             $orderId = FatUtility::int(str_replace("O", '', $keyword));
             $cond->attachCondition('ordcls.ordcls_id', '=', $orderId);
             $cond->attachCondition('ordcls.ordcls_order_id', '=', $orderId);
@@ -132,7 +139,7 @@ class ClassSearch extends YocoachSearch
             $this->addCondition('orders.order_addedon', '>=', MyDate::formatToSystemTimezone($start));
         }
         if (isset($post['grpcls_offline']) && $post['grpcls_offline'] != '') {
-            $this->addCondition('grpcls.grpcls_offline','=', $post['grpcls_offline']);
+            $this->addCondition('grpcls.grpcls_offline', '=', $post['grpcls_offline']);
         }
         if (!empty($post['order_addedon_till'])) {
             $end = $post['order_addedon_till'] . ' 23:59:59';
