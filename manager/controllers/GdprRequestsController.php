@@ -118,8 +118,8 @@ class GdprRequestsController extends AdminBaseController
         $statuses = GdprRequest::getStatusArr();
         unset($statuses[GdprRequest::STATUS_DELETED_REQUEST]);
         $frm->addSelectBox(Label::getLabel('LBl_Status'), 'status', $statuses, '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addDateField(Label::getLabel('LBl_Added_On_From'), 'added_on_from');
-        $frm->addDateField(Label::getLabel('LBl_Added_On_To'), 'added_on_to');
+        $frm->addDateField(Label::getLabel('LBl_Added_On_From'), 'added_on_from', '', [ 'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBl_Added_On_To'), 'added_on_to', '', [ 'class' => 'small dateTimeFld field--calender']);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $frm->addButton('', 'btn_reset', Label::getLabel('LBL_CLEAR'));
         return $frm;

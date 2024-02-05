@@ -146,8 +146,8 @@ class LessonStatsController extends AdminBaseController
     {
         $frm = new Form('srchForm');
         $frm->addTextBox(Label::getLabel('LBL_USER'), 'user', '', ['id' => 'user', 'autocomplete' => 'off']);
-        $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'fromDate', '', ['readonly' => 'readonly']);
-        $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'toDate', '', ['readonly' => 'readonly']);
+        $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'fromDate', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'toDate', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
         $frm->addHiddenField('', 'user_id')->requirements()->setIntPositive();

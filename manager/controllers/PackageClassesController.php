@@ -113,8 +113,8 @@ class PackageClassesController extends AdminBaseController
         $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
         $frm->addTextBox(Label::getLabel('LBL_SEARCH_BY_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Search_By_Keyword')]);
         $frm->addTextBox(Label::getLabel('LBl_Teacher'), 'teacher');
-        $frm->addDateField(Label::getLabel('LBl_Start_Time'), 'grpcls_start_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
-        $frm->addDateField(Label::getLabel('LBl_End_Time'), 'grpcls_end_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
+        $frm->addDateField(Label::getLabel('LBl_Start_Time'), 'grpcls_start_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off', 'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBl_End_Time'), 'grpcls_end_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off', 'class' => 'small dateTimeFld field--calender']);
         $frm->addSelectBox(Label::getLabel('LBl_Status'), 'grpcls_status', GroupClass::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $btnReset = $frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear'));

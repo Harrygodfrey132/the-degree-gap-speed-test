@@ -225,8 +225,8 @@ class OrdersController extends AdminBaseController
         $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'service_type', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'order_status', Order::getStatusArr(), '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly']);
-        $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_to', '', ['readonly' => 'readonly']);
+        $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_to', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
         $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));

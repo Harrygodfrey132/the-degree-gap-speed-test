@@ -98,8 +98,8 @@ class SubscriptionsController extends AdminBaseController
         $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'ordsub_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_PAYMENT'), 'order_payment_status', Order::getPaymentArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'ordsub_status', Subscription::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addDateField(Label::getLabel('LBL_START_DATE'), 'ordsub_startdate', '', ['readonly' => 'readonly']);
-        $frm->addDateField(Label::getLabel('LBL_END_DATE'), 'ordsub_enddate', '', ['readonly' => 'readonly']);
+        $frm->addDateField(Label::getLabel('LBL_START_DATE'), 'ordsub_startdate', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBL_END_DATE'), 'ordsub_enddate', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
         $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'order_id');

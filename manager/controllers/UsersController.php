@@ -528,8 +528,8 @@ class UsersController extends AdminBaseController
         $frm->addSelectBox(Label::getLabel('LBL_EMAIL_VERIFIED'), 'user_verified', AppConstant::getYesNoArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_FEATURED'), 'user_featured', AppConstant::getYesNoArr(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'user_active', AppConstant::getActiveArr(), '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addDateField(Label::getLabel('LBL_REG_DATE_FROM'), 'user_regdate_from', '', ['readonly' => 'readonly']);
-        $frm->addDateField(Label::getLabel('LBL_REG_DATE_TO'), 'user_regdate_to', '', ['readonly' => 'readonly']);
+        $frm->addDateField(Label::getLabel('LBL_REG_DATE_FROM'), 'user_regdate_from', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBL_REG_DATE_TO'), 'user_regdate_to', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
         $frm->addHiddenField('', 'page', 1);
         $frm->addHiddenField('', 'user_id', '');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));

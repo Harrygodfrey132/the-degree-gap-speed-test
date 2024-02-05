@@ -172,8 +172,8 @@ class GroupClassesController extends AdminBaseController
         $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
         $frm->addTextBox(Label::getLabel('LBL_SEARCH_BY_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_Search_By_Keyword')]);
         $frm->addTextBox(Label::getLabel('LBL_TEACHER'), 'teacher');
-        $frm->addDateField(Label::getLabel('LBL_START_TIME'), 'grpcls_start_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
-        $frm->addDateField(Label::getLabel('LBL_END_TIME'), 'grpcls_end_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off']);
+        $frm->addDateField(Label::getLabel('LBL_START_TIME'), 'grpcls_start_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off',  'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBL_END_TIME'), 'grpcls_end_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off',  'class' => 'small dateTimeFld field--calender']);
         $frm->addSelectBox(Label::getLabel('LBl_CLASS_TYPE'), 'grpcls_type', GroupClass::getClassTypes(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'grpcls_status', GroupClass::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));

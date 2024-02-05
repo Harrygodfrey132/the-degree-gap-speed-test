@@ -157,8 +157,8 @@ class ForumController extends AdminBaseController
         $frm->addTextBox(Label::getLabel('LBL_keyword'), 'keyword', '');
         $frm->addSelectBox(Label::getLabel('LBL_Status'), 'fque_status', ForumQuestion::getQuestionStatusArray(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_Language'), 'lang_id', Language::getAllNames(), '', [], Label::getLabel('LBL_SELECT'));
-        $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly']);
-        $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_till', '', ['readonly' => 'readonly']);
+        $frm->addDateField(Label::getLabel('LBL_DATE_FROM'), 'date_from', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
+        $frm->addDateField(Label::getLabel('LBL_DATE_TO'), 'date_till', '', ['readonly' => 'readonly',  'class' => 'small dateTimeFld field--calender']);
         $fldSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SEARCH'));
         $fldCancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_CLEAR'));
         $fldSubmit->attachField($fldCancel);
