@@ -4,13 +4,13 @@
     cart.selectLanguage(parseInt('<?php echo $tlangId; ?>'));
     cart.selectDuration(parseInt('<?php echo $duration; ?>'));
 </script>
-<div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_SELECT_LANGUAGE_AND_DURATION'); ?></h4>
+<div class="modal-header modal-header--checkout">
+    <h4 class="flex-1 align-center"><?php echo Label::getLabel('LBL_SELECT_LANGUAGE_AND_DURATION'); ?></h4>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body p-0">
     <div class="box box--checkout">
-        <div class="box__head">
+        <div class="box__head border-0">
             <div class="step-nav">
                 <ul>
                     <?php foreach ($steps as $key => $step) { ?>

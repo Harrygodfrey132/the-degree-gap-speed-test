@@ -3,7 +3,7 @@
     <h5><?php echo Label::getLabel('LBL_GROUP_CLASS/PACKAGE_ADDRESS'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body">
     <div id="map" style="aspect-ratio:2/1"></div>
 </div>
 <script>

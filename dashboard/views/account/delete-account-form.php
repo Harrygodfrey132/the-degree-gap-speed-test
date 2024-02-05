@@ -12,7 +12,7 @@ $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
     <h4><?php echo Label::getLabel('LBL_DELETE_ACCOUNT_FORM'); ?></h4>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body">
     <?php echo $frm->getFormTag(); ?>
     <div class="row">
         <div class="col-md-12">

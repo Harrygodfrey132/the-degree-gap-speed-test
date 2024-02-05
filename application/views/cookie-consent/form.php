@@ -29,7 +29,7 @@ $submitButton = $form->getField('btn_submit');
     </div>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body">
     <?php echo $form->getFormTag(); ?>
     <div class="tabs-data">
         <div class="tab-div" data-id="tab_necessary">

@@ -1,16 +1,39 @@
-
+.flex-1{
+    flex: 1;
+}
+.modal-header--checkout{  
+    padding: 2rem !important;  
+    @media(min-width: theme('breakpoints.sm','value')){
+        padding: 2rem !important
+    }  
+    .btn.btn--back{
+        border: none;
+        padding: 0;
+        @media(max-width: theme('breakpoints.sm','value')){
+            font-size: 0;
+        }
+        .icon--back{
+            margin-#{theme('direction.right','value')}: theme('margin.2');
+            @media(max-width: theme('breakpoints.sm','value')){
+                margin-#{theme('direction.right','value')}: 0;
+            }
+        }
+    }
+    .btn.btn--close{padding: 0; width: 40px;}
+}
 .box--checkout {
     border-radius: 0;
     color: theme('color.dark'); position: relative; display: flex;flex-direction: column; max-height: 90vh; transform: translate(0);
     
     @media(min-width: theme('breakpoints.sm','value')){
-        &{max-height:85vh; overflow: hidden;}
+        &{max-height:80vh; overflow: hidden;}
     }
     
     @media(min-width: theme('breakpoints.sm','value')){
-        min-width: 1060px;
-        max-width: 1060px;  
+        // min-width: 1060px;
+        // max-width: 1060px;  
        height:100vh; overflow: auto;
+       box-shadow:none !important;   
     }
   
  
@@ -136,11 +159,18 @@
 }
 
 .step-nav{
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
+    margin: 0 auto;
     z-index: 1;
+    position: relative;
+    &::after{
+        content: "";
+        border-bottom: 1px solid var(--color-gray-200);
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        z-index: -1;
+    }
     ul{
         display: flex;
         align-items: center;

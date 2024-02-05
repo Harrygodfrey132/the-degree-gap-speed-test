@@ -583,6 +583,31 @@ ul {
     background-color: rgba(0, 0, 0, 0.2);
     border-radius: 0; }
 
+.flex-1 {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1; }
+
+.modal-header--checkout {
+  padding: 2rem !important; }
+  @media (min-width: 576px) {
+    .modal-header--checkout {
+      padding: 2rem !important; } }
+  .modal-header--checkout .btn.btn--back {
+    border: none;
+    padding: 0; }
+    @media (max-width: 576px) {
+      .modal-header--checkout .btn.btn--back {
+        font-size: 0; } }
+    .modal-header--checkout .btn.btn--back .icon--back {
+      margin-left: var(--margin-2); }
+      @media (max-width: 576px) {
+        .modal-header--checkout .btn.btn--back .icon--back {
+          margin-left: 0; } }
+  .modal-header--checkout .btn.btn--close {
+    padding: 0;
+    width: 40px; }
+
 .box--checkout {
   border-radius: 0;
   color: var(--color-dark);
@@ -600,14 +625,14 @@ ul {
           transform: translate(0); }
   @media (min-width: 576px) {
     .box--checkout {
-      max-height: 85vh;
+      max-height: 80vh;
       overflow: hidden; } }
   @media (min-width: 576px) {
     .box--checkout {
-      min-width: 1060px;
-      max-width: 1060px;
       height: 100vh;
-      overflow: auto; } }
+      overflow: auto;
+      -webkit-box-shadow: none !important;
+              box-shadow: none !important; } }
   @media (max-width: 991px) {
     .box--checkout {
       height: 100%;
@@ -736,13 +761,17 @@ ul {
   border: none !important; }
 
 .step-nav {
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  -webkit-transform: translateX(-50%);
-      -ms-transform: translateX(-50%);
-          transform: translateX(-50%);
-  z-index: 1; }
+  margin: 0 auto;
+  z-index: 1;
+  position: relative; }
+  .step-nav::after {
+    content: "";
+    border-bottom: 1px solid var(--color-gray-200);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: -1; }
   .step-nav ul {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -10073,6 +10102,13 @@ button.close {
     color: #1dc9b7; }
   .dialogue .icn-danger {
     color: #fd397a; }
+
+.middle-popup .modal-content {
+  max-height: 84vh;
+  overflow: hidden; }
+  .middle-popup .modal-content .modal-body {
+    overflow: hidden;
+    overflow-y: auto; }
 
 .icon {
   display: -webkit-inline-box;

@@ -5,30 +5,29 @@ $price = round($price - (($discount * $price) / 100), 2);
 $min = 1;
 $max = 99;
 ?>
-<div class="modal-header">
+<div class="modal-header modal-header--checkout">
     <a href="javascript:void(0);" onclick="cart.langSlots('<?php echo $teacher['user_id']; ?>', '<?php echo $tlangId; ?>', '<?php echo $duration; ?>');" class="btn btn--bordered color-black btn--back">
         <svg class="icon icon--back">
             <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#back'; ?>"></use>
         </svg>
         <?php echo Label::getLabel('LBL_BACK'); ?>
     </a>
-    <h4><?php echo Label::getLabel('LBL_SELECT_LESSON_QUANTITY'); ?></h4>
-    <div class="step-nav">
-        <ul>
-            <?php foreach ($steps as $key => $step) { ?>
-                <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
-                    <a href="javascript:void(0);"><?php echo $step; ?></a>
-                    <?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
-                </li>
-            <?php } ?>
-        </ul>
-    </div>
+    <h4 class="flex-1 align-center"><?php echo Label::getLabel('LBL_SELECT_LESSON_QUANTITY'); ?></h4>    
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body p-0">
     <div class="box box--checkout">
-        <div class="box__head">
-
+        <div class="box__head border-0">
+            <div class="step-nav">
+                <ul>
+                    <?php foreach ($steps as $key => $step) { ?>
+                        <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
+                            <a href="javascript:void(0);"><?php echo $step; ?></a>
+                            <?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
+                        </li>
+                    <?php } ?>
+                </ul>
+            </div>
         </div>
         <div class="box__body">
             <div class="checkout-title">

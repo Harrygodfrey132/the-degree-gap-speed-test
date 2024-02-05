@@ -100,7 +100,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearPlanSearch()');
 </div>
 <!-- ] ========= -->
 
-<div class="modal-body p-1">
+<div class="modal-body">
     <div class="plan-listing plan-listing-facebox" id="listing"></div>
 </div>
 <?php if (isset($listing_type) && $listing_type) { ?>

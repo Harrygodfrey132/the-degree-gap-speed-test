@@ -23,7 +23,7 @@
         <h4><?php echo Label::getLabel('LBL_SETUP_RESUME'); ?></h4>
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
-    <div class="modal-body p-1">
+    <div class="modal-body">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHtml('uqualification_id'); ?>
         <div class="row">

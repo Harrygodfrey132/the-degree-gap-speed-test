@@ -15,7 +15,7 @@ $submitField->addFieldTagAttribute('class', 'btn btn--primary btn--large btn--bl
     <h4><?php echo Label::getLabel('LBL_PURCHASE_GIFTCARD'); ?></h4>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body">
     <div class="selection selection--checkout selection--payment">
         <?php echo $form->getFormTag(); ?>
         <div class="row justify-content-between">

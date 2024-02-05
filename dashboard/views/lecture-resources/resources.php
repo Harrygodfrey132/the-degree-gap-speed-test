@@ -41,7 +41,7 @@ $keywordFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_KEYWORD'))
     </div>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body">
     <?php
     $resrcFrm->setFormTagAttribute('id', 'frmLectureForm');
     echo $resrcFrm->getFormTag();

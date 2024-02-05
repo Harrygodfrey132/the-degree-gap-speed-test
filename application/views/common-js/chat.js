@@ -5,7 +5,7 @@ threadForm = function (id, type) {
             var response = JSON.parse(res);
             loadThread(response);
         } else {
-            $.yocoachmodal(res);
+            $.yocoachmodal(res,{'size':'modal-md'});
         }
     });
 };

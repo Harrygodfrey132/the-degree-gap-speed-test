@@ -577,3 +577,15 @@ button.close {
     }
   }
 }
+
+
+.middle-popup{
+  .modal-content{
+    max-height: 84vh;
+    overflow: hidden;
+    .modal-body{
+      overflow: hidden;
+      overflow-y:auto;
+    }
+  }
+}

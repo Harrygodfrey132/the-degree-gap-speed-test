@@ -19,33 +19,33 @@ $minimumCreditUseLimit = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
 $disabled = $cartNetAmount == 0 ? 'disabled' : '';
 $steps = Cart::getSteps();
 ?>
-<div class="modal-header">
-    <div class="box__head">
-        <?php if (!empty($cartItems[Cart::LESSON]) || !empty($cartItems[Cart::SUBSCR])) { ?>
-            <a href="javascript:void(0);" class="btn btn--bordered color-black btn--back" onclick="cart.viewCalendar(cart.prop.ordles_teacher_id, cart.prop.ordles_tlang_id, cart.prop.ordles_duration, cart.prop.ordles_quantity, cart.prop.ordles_type);">
-                <svg class="icon icon--back">
-                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#back'; ?>"></use>
-                </svg>
-                <?php echo Label::getLabel('LBL_BACK'); ?>
-            </a>
-        <?php } ?>
-        <h4><?php echo Label::getLabel('LBL_SELECT_PAYMENT_METHOD'); ?></h4>
-        <?php if (!empty($cartItems[Cart::LESSON]) || !empty($cartItems[Cart::SUBSCR])) { ?>
-            <div class="step-nav">
-                <ul>
-                    <?php foreach ($steps as $key => $step) { ?>
-                        <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
-                            <a href="javascript:void(0);"><?php echo $step; ?></a><?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
-                        </li>
-                    <?php } ?>
-                </ul>
-            </div>
-        <?php } ?>
-    </div>
+<div class="modal-header modal-header--checkout">
+    <?php if (!empty($cartItems[Cart::LESSON]) || !empty($cartItems[Cart::SUBSCR])) { ?>
+        <a href="javascript:void(0);" class="btn btn--bordered color-black btn--back" onclick="cart.viewCalendar(cart.prop.ordles_teacher_id, cart.prop.ordles_tlang_id, cart.prop.ordles_duration, cart.prop.ordles_quantity, cart.prop.ordles_type);">
+            <svg class="icon icon--back">
+                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#back'; ?>"></use>
+            </svg>
+            <?php echo Label::getLabel('LBL_BACK'); ?>
+        </a>
+    <?php } ?>
+    <h4 class="flex-1 align-center"><?php echo Label::getLabel('LBL_SELECT_PAYMENT_METHOD'); ?></h4>  
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body p-1">
+<div class="modal-body p-0">
     <div class="box box--checkout">
+        <div class="box__head border-0">
+            <?php if (!empty($cartItems[Cart::LESSON]) || !empty($cartItems[Cart::SUBSCR])) { ?>
+                <div class="step-nav">
+                    <ul>
+                        <?php foreach ($steps as $key => $step) { ?>
+                            <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
+                                <a href="javascript:void(0);"><?php echo $step; ?></a><?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
+                            </li>
+                        <?php } ?>
+                    </ul>
+                </div>
+            <?php } ?>
+        </div>
         <div class="box__body">
             <div class="selection-tabs selection--checkout selection--payment">
                 <?php echo $checkoutForm->getFormTag(); ?>

@@ -470,7 +470,7 @@ $(document).ready(function () {
     };
     addressForm = function (id) {
         fcom.ajax(fcom.makeUrl('Addresses', 'form'), { address_id: id }, function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response, {'size':'modal-lg'});
         });
     };
     setupAddress = function (frm) {

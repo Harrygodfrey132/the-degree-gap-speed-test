@@ -21,7 +21,7 @@ $submitBtn = $frm->getField('btn_submit');
         <h4><?php echo Label::getLabel('LBL_Address'); ?></h4>
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
-    <div class="modal-body p-1">
+    <div class="modal-body">
         <div class="row">
             <div class="col-md-6">
                 <?php echo $frm->getFormTag(); ?>
@@ -192,6 +192,7 @@ $submitBtn = $frm->getField('btn_submit');
                 <div id="map" style="aspect-ratio:1/1"></div>
             </div>
         </div>
+    </div>
     <script>
         var lat = <?php echo empty($usrAddLatitude->value) ? "40.7259931" : $usrAddLatitude->value; ?>;
         var lng = <?php echo empty($usrAddLongitude->value) ? "-74.0019471" : $usrAddLongitude->value; ?>;
