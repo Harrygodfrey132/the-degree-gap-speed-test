@@ -69,10 +69,6 @@ $logs = array_reverse($logs);
                     <td><?php echo $issue['ordles_tlang_name']; ?></td>
                 </tr>
                 <tr>
-                    <th width="40%"><?php echo Label::getLabel('LBL_FREE_TRAIL'); ?>:</th>
-                    <td><?php echo is_null($issue['ordles_tlang_id']) ? Label::getLabel('LBL_YES') : Label::getLabel('LBL_NO'); ?></td>
-                </tr>
-                <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</th>
                     <td><?php echo Order::formatOrderId(FatUtility::int($order['order_id'])); ?></td>
                 </tr>
