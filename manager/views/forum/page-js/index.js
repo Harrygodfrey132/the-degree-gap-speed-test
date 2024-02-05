@@ -52,20 +52,4 @@ $(document).ready(function () {
             reloadList();
         });
     };
-
-    viewComments = function (qId, page)
-    {
-        queId = qId;
-        var page = page || 1;
-        fcom.ajax(fcom.makeUrl('Forum', 'searchComments'), {que_id: queId, page: page}, function (response) {
-            $.yocoachmodal(response);
-        });
-    };
-
-    goToCommentsSearchPage = function (page) {
-        var frm = document.frmUserSearchPaging;
-        $(frm.page).val(page);
-        viewComments(queId, page);
-    };
-
 })();

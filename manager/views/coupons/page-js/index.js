@@ -71,11 +71,7 @@ $(document).delegate('.language-js', 'change', function () {
         search(document.frmCouponSearch);
     };
 
-    couponHistory = function (couponId) {
-        fcom.ajax(fcom.makeUrl('Coupons', 'uses', [couponId]), '', function (t) {
-            $.yocoachmodal(t);
-        });
-    };
+
     toggleMaxDiscount = function (val) {
         if (val == 2) {
             $("#coupon_max_discount_div").hide();

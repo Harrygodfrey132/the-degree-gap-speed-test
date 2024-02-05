@@ -112,16 +112,49 @@ class GroupClassesController extends AdminBaseController
     /**
      * View Class learners
      * 
-     * @param int $classId
      */
-    public function learners($classId)
+    public function searchLearners()
     {
+        $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
+        $frmSrch = $this->getLearnerSearchForm();
+        if (!$post = $frmSrch->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frmSrch->getValidationErrors()));
+        }
+        $page = ($post['page'] > 1)? $post['page'] : 1;
+        $classId = $post['grpcls_id'];
         $classType = GroupClass::getAttributesById($classId, 'grpcls_type');
         if ($classType == GroupClass::TYPE_PACKAGE) {
-            $learners = OrderPackage::getLearners($classId);
+            $srch = new SearchBase(OrderPackage::DB_TBL, 'ordpkg');
+            $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordpkg.ordpkg_order_id', 'orders');
+            $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
+            $srch->addMultipleFields(['user_first_name', 'user_last_name', 'user_email', 'user_gender', 'learner.user_id']);
+            $srch->addCondition('ordpkg.ordpkg_package_id', '=', $classId);
+            $srch->addCondition('ordpkg.ordpkg_status', '!=', OrderPackage::CANCELLED);
+            $srch->addCondition('orders.order_status', '=', Order::STATUS_COMPLETED);
+            $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
+            $srch->addGroupBy('learner.user_id');
+            $srch->setPageSize($pagesize);
+            $srch->setPageNumber($page);
+            $learners =  FatApp::getDb()->fetchAll($srch->getResultSet());
         } else {
-            $learners = OrderClass::getLearners($classId);
+            $srch = new SearchBase(OrderClass::DB_TBL, 'ordcls');
+            $srch->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordcls.ordcls_order_id', 'orders');
+            $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');
+            $srch->addMultipleFields(['user_first_name', 'user_last_name', 'user_email', 'user_gender', 'learner.user_id']);
+            $srch->addCondition('orders.order_status', '=', Order::STATUS_COMPLETED);
+            $srch->addCondition('orders.order_payment_status', '=', Order::ISPAID);
+            $srch->addCondition('ordcls.ordcls_status', '!=', OrderClass::CANCELLED);
+            $srch->addCondition('ordcls.ordcls_grpcls_id', '=', $classId);
+            $srch->addGroupBy('learner.user_id');
+            $srch->setPageSize($pagesize);
+            $srch->setPageNumber($page);
+            $learners = FatApp::getDb()->fetchAll($srch->getResultSet());
         }
+        $this->set('postedData', $post);
+        $this->set('page', $page);
+        $this->set('pageSize', $pagesize);
+        $this->set('pageCount', $srch->pages());
+        $this->set('recordCount', $srch->recordCount());
         $this->set('learners', $learners);
         $this->_template->render(false, false);
     }
@@ -149,4 +182,27 @@ class GroupClassesController extends AdminBaseController
         return $frm;
     }
 
+    /**
+     * Render Search Form for learner
+     * @param int $classId
+     */
+    public function learners($id = 0)
+    {
+        $frm = $this->getLearnerSearchForm();
+        $frm->fill(['grpcls_id' => $id]);
+        $this->set('frmSrch', $frm);
+        $this->_template->render();
+    }
+
+    /**
+     * Get Search Form
+     * 
+     * @return Form
+     */
+    private  function getLearnerSearchForm() : Form {
+        $frm = new Form('srchForm');
+        $frm->addHiddenField('', 'grpcls_id');
+        $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
+        return $frm;
+    }
 }

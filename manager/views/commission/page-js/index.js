@@ -27,11 +27,6 @@ $(document).ready(function () {
             search(document.commSearch);
         });
     };
-    viewHistory = function (userId) {
-        fcom.ajax(fcom.makeUrl('Commission', 'viewHistory', [userId]), '', function (response) {
-            $.yocoachmodal(response);
-        });
-    };
     clearSearch = function () {
         document.commSearch.reset();
         search(document.commSearch);

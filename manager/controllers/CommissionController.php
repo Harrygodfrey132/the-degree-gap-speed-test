@@ -124,9 +124,15 @@ class CommissionController extends AdminBaseController
      * 
      * @param int $userId
      */
-    public function viewHistory($userId = 0)
+    public function searchHistory()
     {
-        $userId = FatUtility::int($userId);
+        $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
+        $frmSrch = $this->getHistorySrchFrm();
+        if (!$post = $frmSrch->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frmSrch->getValidationErrors()));
+        }
+        $page = ($post['page'] > 1) ? $post['page'] : 1;
+        $userId = FatUtility::int($post['user_id']);
         $srch = new SearchBase(Commission::DB_TBL_HISTORY, 'comhis');
         $srch->joinTable(User::DB_TBL, 'LEFT JOIN', 'comhis.comhis_user_id = user.user_id', 'user');
         $srch->addMultipleFields(['comhis_lessons', 'comhis_classes', 'comhis_courses', 'comhis.comhis_created', 
@@ -136,10 +142,15 @@ class CommissionController extends AdminBaseController
         } else {
             $srch->addCondition('comhis.comhis_user_id', '=', $userId);
         }
-        $srch->doNotCalculateRecords();
-        $srch->doNotLimitRecords();
+        $srch->setPageSize($pagesize);
+        $srch->setPageNumber($page);
         $records = FatApp::getDb()->fetchAll($srch->getResultSet());
-        $this->sets(['arrListing' => $records]);
+        $this->sets(['arrListing' => $records,
+            'postedData' => $post,
+            'page' => $page, 
+            'pageSize'=> $pagesize,
+            'pageCount'=> $srch->pages(),
+            'recordCount' => $srch->recordCount()]);
         $this->_template->render(false, false);
     }
 
@@ -233,4 +244,28 @@ class CommissionController extends AdminBaseController
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
+    /**
+     * View Commission History
+     * 
+     * @param int $userId
+     */
+    public function commissionHistory($id) {
+        $frm = $this->getHistorySrchFrm();
+        $frm->fill(['user_id' => $id]);
+        $this->set('frm', $frm);
+        $this->_template->render();
+    }
+
+    /**
+     * Get Commission History search form
+     *
+     * @return Form
+     */
+    private function getHistorySrchFrm(): Form
+    {
+        $frm = new Form('srchForm');
+        $frm->addHiddenField('', 'user_id');
+        $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
+        return $frm;
+    }
 }

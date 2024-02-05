@@ -53,7 +53,7 @@ foreach ($classes as $sn => $row) {
                 break;
             case 'action':
                 $action = new Action($row['grpcls_id']);
-                $action->addViewBtn(Label::getLabel('LBL_View_Learners'),'viewLearners(' . $row['grpcls_id'] . ')');
+                $action->addOtherBtn(Label::getLabel('LBL_View_Learners'), 'javascript:void(0)', 'view', MyUtility::makeUrl('GroupClasses', 'learners', [$row['grpcls_id']]) );
                 if ($row['grpcls_type'] == GroupClass::TYPE_PACKAGE) {
                     $action->addOtherBtn(Label::getLabel('LBL_CLasses'),'javascript:void(0)','classes',MyUtility::makeUrl('PackageClasses') . '?grpcls_parent=' . $row['grpcls_id']);
                 }

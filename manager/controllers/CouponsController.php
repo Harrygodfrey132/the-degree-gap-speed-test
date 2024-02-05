@@ -225,9 +225,15 @@ class CouponsController extends AdminBaseController
      *
      * @param int $couponId
      */
-    public function uses($couponId)
+    public function searchUses()
     {
-        $couponId = FatUtility::int($couponId);
+        $pagesize = FatApp::getConfig('CONF_ADMIN_PAGESIZE', FatUtility::VAR_INT, 10);
+        $frmSrch = $this->getCpnUsesSrchFrm();
+        if (!$post = $frmSrch->getFormDataFromArray(FatApp::getPostedData())) {
+            FatUtility::dieJsonError(current($frmSrch->getValidationErrors()));
+        }
+        $page = ($post['page'] > 1) ? $post['page'] : 1;
+        $couponId = FatUtility::int($post['coupon_id']);
         if (empty($couponId)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
@@ -238,10 +244,15 @@ class CouponsController extends AdminBaseController
             'order_addedon', 'user_first_name', 'user_last_name'
         ]);
         $srch->addOrder('couhis_id', 'DESC');
-        $srch->doNotCalculateRecords();
-        $srch->doNotLimitRecords();
-        $this->set("coupon", Coupon::getAttributesById($couponId));
-        $this->set("records", FatApp::getDb()->fetchAll($srch->getResultSet()));
+        $srch->setPageSize($pagesize);
+        $srch->setPageNumber($page);
+        $records = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $this->set('postedData', $post);
+        $this->set('page', $page);
+        $this->set('pageSize', $pagesize);
+        $this->set('pageCount', $srch->pages());
+        $this->set('recordCount', $srch->recordCount());
+        $this->set("records", $records);
         $this->_template->render(false, false);
     }
 
@@ -334,6 +345,31 @@ class CouponsController extends AdminBaseController
         $frm->addRequiredField(Label::getLabel('LBL_Coupon_title', $langId), 'coupon_title');
         $frm->addTextArea(Label::getLabel('LBL_Description', $langId), 'coupon_description')->requirements()->setLength(0, 250);
         Translator::addTranslatorActions($frm, $langId, $couponId, Coupon::DB_TBL_LANG);
+        return $frm;
+    }
+
+    /**
+     * Get Coupon Uses History
+     *
+     * @param int $couponId
+     */
+
+    public function uses($id) {
+        $frm = $this->getCpnUsesSrchFrm();
+        $frm->fill(['coupon_id' => $id]);
+        $this->set('frm', $frm);
+        $this->_template->render();
+    }
+
+    /**
+     * Get Coupon search form
+     *
+     * @return Form
+     */
+    private function getCpnUsesSrchFrm() : Form {
+        $frm = new Form('srchForm');
+        $frm->addHiddenField('', 'coupon_id');
+        $frm->addHiddenField('', 'page', 1)->requirements()->setIntPositive();
         return $frm;
     }
 }

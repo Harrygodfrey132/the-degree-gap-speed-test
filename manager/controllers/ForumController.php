@@ -108,37 +108,6 @@ class ForumController extends AdminBaseController
     }
 
     /**
-     * View Question Comments
-     *
-     */
-    public function searchComments()
-    {
-        $queId = FatApp::getPostedData('que_id', FatUtility::VAR_INT, 0);
-        $page = FatApp::getPostedData('page', FatUtility::VAR_INT, 1);
-        if (1 > $queId) {
-            FatUtility::dieJsonError(Label::getLabel('ERR_Invalid_Request'));
-        }
-        $srch = new ForumQuestionCommentSearch($queId);
-        $srch->setPageSize(FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
-        $srch->setPageNumber($page);
-        $srch->addMultipleFields([
-            'COALESCE(fstat_views, 0) as fstat_views', 'COALESCE(fstat_dislikes, 0) as fstat_dislikes',
-            'fquecom_id', 'fquecom_comment', 'fquecom_accepted', 'fquecom_added_on', 'fquecom_user_id',
-            'fquecom_status', 'fquecom_deleted', 'fque_id', 'fque_user_id', 'fque_title', 'fque_status',
-            'fque_deleted', 'fque_added_on', 'COALESCE(fstat_likes, 0) as fstat_likes', 'user_id',
-            'user_first_name', 'user_last_name'
-        ]);
-        $srch->addOrder('fquecom_id', 'DESC');
-        $records = $srch->fetchAndFormat();
-        $this->set("records", $records);
-        $this->set('pageCount', $srch->pages());
-        $this->set('recordCount', $srch->recordCount());
-        $this->set('page', $page);
-        $this->set('pageSize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
-        $this->_template->render(false, false, 'forum/comments.php');
-    }
-
-    /**
      * Mark As Archived
      */
     public function markArchived()
@@ -195,6 +164,64 @@ class ForumController extends AdminBaseController
         $fldSubmit->attachField($fldCancel);
         $frm->addHiddenField('', 'pagesize', FatApp::getConfig('CONF_ADMIN_PAGESIZE'))->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
+        return $frm;
+    }
+
+    /**
+     * View Question Comments
+     *
+     */
+    public function Comments($id = 0)
+    {
+        $frm = $this->getCommentSearchForm();
+        $frm->fill(['quesId' => $id]);
+        $this->set('frmSearch', $frm);
+        $this->_template->render();
+    }
+
+    /**
+     * Comments List
+     *
+     */
+    public function searchComment()
+    {
+        
+        $frmSearch = $this->getCommentSearchForm();
+        $post = $frmSearch->getFormDataFromArray(FatApp::getPostedData());
+        $queId = FatUtility::int($post['quesId']);
+        $page = FatApp::getPostedData('pageno', FatUtility::VAR_INT, 1);
+        if (1 > $queId) {
+            FatUtility::dieJsonError(Label::getLabel('ERR_Invalid_Request'));
+        }
+        $srch = new ForumQuestionCommentSearch($queId);
+        $srch->setPageSize(FatApp::getConfig('CONF_ADMIN_PAGESIZE'));
+        $srch->setPageNumber($page);
+        $srch->addMultipleFields([
+            'COALESCE(fstat_views, 0) as fstat_views', 'COALESCE(fstat_dislikes, 0) as fstat_dislikes',
+            'fquecom_id', 'fquecom_comment', 'fquecom_accepted', 'fquecom_added_on', 'fquecom_user_id',
+            'fquecom_status', 'fquecom_deleted', 'fque_id', 'fque_user_id', 'fque_title', 'fque_status',
+            'fque_deleted', 'fque_added_on', 'COALESCE(fstat_likes, 0) as fstat_likes', 'user_id',
+            'user_first_name', 'user_last_name'
+        ]);
+        $srch->addOrder('fquecom_id', 'DESC');
+        $records = $srch->fetchAndFormat();
+        $post['pageno'] = (0 < $page ? $page : 1);
+        $post['pagesize'] = FatApp::getConfig('CONF_ADMIN_PAGESIZE');
+        $post['pageCount'] = $srch->pages();
+        $this->set("records", $records);
+        $this->set('post', $post);
+        $this->set('recordCount', $srch->recordCount());
+        $this->_template->render(false, false, 'forum/comment-search.php');
+    }
+
+    /**
+     * Get Comment Search Form
+     * @return Form
+     */
+    private function getCommentSearchForm(): Form
+    {
+        $frm = new Form('srchForm');
+        $frm->addHiddenField('', 'quesId');
         return $frm;
     }
 
