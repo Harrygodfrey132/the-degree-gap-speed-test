@@ -89,10 +89,7 @@ if (count($allClasses) == 0) {
                             <?php
                             $address = '';
                             if ($class['grpcls_offline'] == AppConstant::YES) {
-                                $clsaddress = $class['grpcls_address'] ?? '';
-                                if (!empty($clsaddress)) {
-                                    $address = $clsaddress['usradd_phone'] . ', ' . $clsaddress['usradd_address'] . ', ' . $clsaddress['state_name'] . ', ' . $clsaddress['country_name'] . ', Zipcode- ' . $clsaddress['usradd_zipcode'];
-                                }
+                                $address = UserAddresses::format($class['grpcls_address']);
                                 ?>
                                 <span title="<?php echo $address; ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>

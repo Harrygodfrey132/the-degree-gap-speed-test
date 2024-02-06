@@ -119,7 +119,12 @@ $steps = Cart::getSteps();
                                 </label>
                             </div>
                         <?php } ?>
-                        <?php foreach ($cartItems[Cart::LESSON] as $key => $value) { ?>
+                        <?php foreach ($cartItems[Cart::LESSON] as $key => $value) {  ?>
+                            <?php if (!empty($value['ordles_address'])) { ?>
+                                <div class="payment__row">
+                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> : <?php echo $value['ordles_address']; ?> </p>
+                                </div>
+                            <?php } ?>
                             <div class="payment__row">
                                 <div>
                                     <p><?php echo str_replace(['{quantity}', '{duration}'], [$value['ordles_quantity'], $value['ordles_duration']], Label::getLabel('LBL_Lesson_Count:_{quantity}_Lesson(s)_Duration:_{duration}_Mins/lesson')); ?></p>
@@ -131,6 +136,11 @@ $steps = Cart::getSteps();
                             </div>
                         <?php } ?>
                         <?php if (!empty($cartItems[Cart::SUBSCR])) { ?>
+                            <?php if (!empty($cartItems[Cart::SUBSCR]['ordles_address'])) { ?>
+                                <div class="payment__row">
+                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> : <?php echo $cartItems[Cart::SUBSCR]['ordles_address']; ?> </p>
+                                </div>
+                            <?php } ?>
                             <div class="payment__row">
                                 <div>
                                     <p><?php echo str_replace(['{quantity}', '{duration}'], [$cartItems[Cart::SUBSCR]['ordles_quantity'], $cartItems[Cart::SUBSCR]['ordles_duration']], Label::getLabel('LBL_Lesson_Count:_{quantity}_Lesson(s)_Duration:_{duration}_Mins/lesson')); ?></p>
@@ -159,7 +169,7 @@ $steps = Cart::getSteps();
                         <?php foreach ($cartItems[Cart::PACKGE] as $key => $package) { ?>
                             <?php if (!empty($package['address'])) { ?>
                                 <div class="payment__row">
-                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> - <?php echo $package['address']['usradd_address']  ?>, <?php echo $package['address']['usradd_phone']  ?>, <?php echo Label::getLabel('LBL_ZIPCODE') ?> - <?php echo $package['address']['usradd_zipcode'] ?>,<?php echo $package['address']['usradd_city'] ?>, <?php echo $package['address']['state_name'] ?>, <?php echo $package['address']['country_name'] ?> </p>
+                                    <p><?php echo Label::getLabel('LBL_ADDRESS') ?> : <?php echo UserAddresses::format($package['address']); ?></p>
                                 </div>
                             <?php } ?>
                             <div class="payment__row">
