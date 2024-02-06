@@ -1,6 +1,6 @@
 var dv;
 var ele = 'yocoachModal';
-var options = {size: '', backdrop : 'static', addClass : '' };
+var options = {size: 'modal-md', backdrop : 'static', addClass : '' };
 (function ($) {
     $.yocoachmodal = function (data, opts = {}) {
         options = $.extend(options, opts);

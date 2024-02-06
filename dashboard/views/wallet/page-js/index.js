@@ -36,12 +36,12 @@ $.datepicker.setDefaults($.datepicker.regional['']);
     }
     redeemGiftcardForm = function () {
         fcom.ajax(fcom.makeUrl('Wallet', 'giftcard-redeem-form'), '', function (res) {
-            $.yocoachmodal(res);
+            $.yocoachmodal(res,{'size':'modal-md'});
         });
     };
     addMoney = function () {
         fcom.ajax(fcom.makeUrl('Wallet', 'addMoney'), '', function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-md'});
         });
     };
     setupAddMoney = function (frm) {

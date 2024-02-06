@@ -175,7 +175,7 @@ $(document).ready(function () {
     signinForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'loginForm'), 'isPopUp=' + 1, function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-md'});
         });
     };
     signinSetup = function (frm) {
@@ -193,7 +193,7 @@ $(document).ready(function () {
     signupForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'signupForm'), '', function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-md'});
         });
     };
     signupSetup = function (frm) {
@@ -406,7 +406,7 @@ $(document).ready(function () {
         });
     });
     $(document).on('click', '.play-video', function () {
-        $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>');
+        $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>',{'size':'modal-lg'});
     });
 
     fatDebounce = function (func, delay) {

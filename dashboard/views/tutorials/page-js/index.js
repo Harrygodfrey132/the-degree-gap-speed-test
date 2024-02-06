@@ -202,7 +202,7 @@ $(function () {
             'lecnote_course_id' : courseId,
             'lecnote_ordcrs_id': ordcrsId,
         }, function (res) {
-            $.yocoachmodal(res);
+            $.yocoachmodal(res,{'size':'modal-lg'});
         });
     };
     $('body').on('input', '#notesKeywordJs', function () {

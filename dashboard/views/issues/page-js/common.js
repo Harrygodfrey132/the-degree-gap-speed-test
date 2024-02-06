@@ -36,7 +36,7 @@ $(function () {
     };
     escalate = function (issueId) {
         fcom.ajax(fcom.makeUrl('Issues', 'escalate'), {issueId: issueId}, function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-md'});
         });
     };
     escalateSetup = function (frm) {

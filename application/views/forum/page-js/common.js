@@ -134,7 +134,7 @@ var forum = {
 
     reportQuestion = function (recordId) {
         fcom.ajax(fcom.makeUrl('Forum', 'reportForm'), {recordId: recordId}, function (res) {
-            $.yocoachmodal(res);
+            $.yocoachmodal(res,{'size':'modal-md'});
         });
     };
 

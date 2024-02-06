@@ -282,7 +282,7 @@ $(document).ready(function () {
             return;
         }
         fcom.ajax(fcom.makeUrl('Account', 'deleteAccountForm'), '', function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-md'});
         });
     };
     setUpGdprDelAcc = function (frm) {
@@ -300,7 +300,7 @@ $(document).ready(function () {
     };
     teacherQualificationForm = function (id) {
         fcom.ajax(fcom.makeUrl('Teacher', 'teacherQualificationForm', [id]), '', function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-lg'});
         });
     };
     setupTeacherQualification = function (frm) {

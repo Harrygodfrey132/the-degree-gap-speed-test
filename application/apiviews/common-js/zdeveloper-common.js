@@ -135,7 +135,7 @@ $(document).ready(function () {
     signinForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'loginForm'), 'isPopUp=' + 1, function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-lg'});
         });
     };
     signinSetup = function (frm) {
@@ -154,7 +154,7 @@ $(document).ready(function () {
     signupForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'signupForm'), '', function (response) {
-            $.yocoachmodal(response);
+            $.yocoachmodal(response,{'size':'modal-lg'});
         });
     };
     signupSetup = function (frm) {

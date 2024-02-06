@@ -1,7 +1,7 @@
 $(document).ready(function () {
     showPreviewVideo = function (courseId) {
         fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function (resp) {
-            $.yocoachmodal(resp);
+            $.yocoachmodal(resp,{'size':'modal-xl'});
         });
     };
     toggleCourseFavorite = function(courseId, el) {
@@ -35,12 +35,11 @@ $(document).ready(function () {
     };
     openMedia = function(rsrcId) {
         fcom.ajax(fcom.makeUrl('Courses', 'resource', [rsrcId]), '', function(resp) {
-            // if ($('#facebox').length > 0 && $('#facebox').is(':visible')) {
-            //     $('#facebox .content').html(resp);
-            // } else {
-            //     $.yocoachmodal(resp);
-            // }
-            $.yocoachmodal(resp);
+            if ($('#yocoachModal').length > 0 && $('#yocoachModal').is(':visible')) {
+                $('#yocoachModal .modal-content').html(resp);
+            } else {
+                $.yocoachmodal(resp,{'size':'modal-xl'});
+            }
         });
     };
     $('.slider-onethird-js').slick({

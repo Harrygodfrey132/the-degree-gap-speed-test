@@ -286,7 +286,7 @@ var cart = {
         }
     },
 };
-$(document).on("hidden.bs.modal", "#" + ele, function () {
+$(document).on("hidden.bs.modal", "#yocoachModal", function () {
     cart.prop.ordles_teacher_id = 0;
     cart.prop.ordles_tlang_id = 0;
     cart.prop.ordles_duration = 0;
