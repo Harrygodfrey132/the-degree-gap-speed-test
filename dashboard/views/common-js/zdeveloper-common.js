@@ -445,8 +445,8 @@ function formatMoneySystem(price) {
 
 $(document).ready(function () {
     var userTimezone = getCookie('CONF_SITE_TIMEZONE');
-    var tz = jstz.determine();
-    var timezone = tz.name() || langLbl.defaultTimeZone;
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    var timezone = tz || langLbl.defaultTimeZone;
     if (userTimezone == '' || userTimezone == null) {
         setCookie('CONF_SITE_TIMEZONE', timezone);
     }
