@@ -49,6 +49,7 @@ class GoogleCalendarEvent extends MyAppModel
             $this->error = $googleCalendar->getError();
             return false;
         }
+        return true;
     }
 
     /**
@@ -142,7 +143,7 @@ class GoogleCalendarEvent extends MyAppModel
             'gocaev_starttime' => $startTime,
             'gocaev_endtime' => $endTime
         ]);
-        if (!$this->addNew([],['gocaev_event_id' => $eventId])) {
+        if (!$this->addNew([],['gocaev_starttime' => $startTime, 'gocaev_endtime' => $endTime])) {
             $this->error = $this->getError();
             return false;
         }

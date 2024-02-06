@@ -92,3 +92,11 @@ DELETE FROM `tbl_attached_files` WHERE file_type = 55 AND file_record_id > (SELE
 ALTER TABLE `tbl_user_settings` ADD `user_google_event_sync_token` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_token`, ADD `user_google_event_sync_date` DATETIME NULL DEFAULT NULL AFTER `user_google_event_sync_token`, ADD `user_google_event_watch_id` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_event_sync_date`, ADD `user_google_event_watch_resource_id` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_event_watch_id`, ADD `user_google_event_watch_expiration` DATETIME NULL DEFAULT NULL AFTER `user_google_event_watch_resource_id`;
 
 ALTER TABLE `tbl_google_calendar_events` ADD `gocaev_starttime` DATETIME NULL DEFAULT NULL AFTER `gocaev_event_id`, ADD `gocaev_endtime` DATETIME NULL DEFAULT NULL AFTER `gocaev_starttime`;
+
+
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Sync Google Calendar Events', 'syncGoogleCalEvents', '1', '1'); 
+
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Watch For Google Calendar Event Updates', 'watchForCalendarChanges', '1', '1');
+
+
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_GOOGLE_CALENDAR_SYNC_DURATION', '7', '0');

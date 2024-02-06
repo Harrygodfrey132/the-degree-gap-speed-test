@@ -535,7 +535,6 @@ class Cronjob
             $syncDays = $days - $user['dayCount'];
             $googleCalendar = new GoogleCalendarEvent($user['user_id']);
             if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'], $syncDays)) {
-                return $googleCalendar->getError();
             }
         }
         return 'Google Calendar Synchronization Success';
