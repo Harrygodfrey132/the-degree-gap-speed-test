@@ -497,7 +497,7 @@ class BlogPostsController extends AdminBaseController
         $frm->addRequiredField(Label::getLabel('LBL_Post_Identifier'), 'post_identifier');
         $fld = $frm->addTextBox(Label::getLabel('LBL_SEO_Friendly_URL'), 'seourl_custom');
         $fld->requirements()->setRequired();
-        $frm->addSelectBox(Label::getLabel('LBL_Post_Status'), 'post_published', BlogPost::getStatuses(), '', ['class' => 'small'], '');
+        $frm->addSelectBox(Label::getLabel('LBL_Post_Status'), 'post_published', BlogPost::getStatuses(), '', [], '');
         $frm->addCheckBox(Label::getLabel('LBL_Comment_Open'), 'post_comment_opened', 1, [], false, 0);
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
         return $frm;
@@ -532,7 +532,7 @@ class BlogPostsController extends AdminBaseController
     {
         $frm = new Form('srchForm', ['id' => 'srchForm']);
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['class' => 'search-input']);
-        $frm->addSelectBox(Label::getLabel('LBL_Post_Status'), 'post_published', BlogPost::getStatuses(), '', ['class' => 'small'], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_Post_Status'), 'post_published', BlogPost::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'page', 1);
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $fld_cancel = $frm->addButton("", "btn_clear", Label::getLabel('LBL_Clear'));

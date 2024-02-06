@@ -184,7 +184,7 @@ class BlogContributionsController extends AdminBaseController
     {
         $frm = new Form('frmBlogContribution', ['id' => 'frmBlogContribution']);
         $frm->addHiddenField('', 'bcontributions_id', FatUtility::int($bcontributions_id));
-        $frm->addSelectBox(Label::getLabel('LBL_Contribution_Status'), 'bcontributions_status', BlogPost::getContriStatuses(), '', ['class' => 'small'], '');
+        $frm->addSelectBox(Label::getLabel('LBL_Contribution_Status'), 'bcontributions_status', BlogPost::getContriStatuses(), '', [], '');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save'));
         return $frm;
     }
@@ -198,7 +198,7 @@ class BlogContributionsController extends AdminBaseController
     {
         $frm = new Form('srchForm', ['id' => 'srchForm']);
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['class' => 'search-input']);
-        $frm->addSelectBox(Label::getLabel('LBL_Contribution_Status'), 'bcontributions_status', BlogPost::getContriStatuses(), '', ['class' => 'small'], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_Contribution_Status'), 'bcontributions_status', BlogPost::getContriStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'page', 1);
         $frm->addHiddenField('', 'bcontributions_id');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
