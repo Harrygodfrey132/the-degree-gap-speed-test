@@ -16,7 +16,7 @@ $(function () {
     };
     form = function (planId) {
         fcom.ajax(fcom.makeUrl('Plans', 'form'), {planId: planId}, function (res) {
-            $.yocoachmodal(res);
+            $.yocoachmodal(res, { 'size': 'modal-lg' });
         });
     };
     setup = function (frm) {

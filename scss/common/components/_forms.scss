@@ -564,3 +564,15 @@ html[dir="rtl"],body[dir="rtl"]{
       padding: 1.5rem 2rem; 
     }
   }
+
+  .form-buttons-group{
+    & .field_cover {
+        width: 100%;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;        
+    }    
+    @media(max-width:theme('breakpoints.sm','value')){
+    & .caption-wraper{display: none;}
+    }
+}

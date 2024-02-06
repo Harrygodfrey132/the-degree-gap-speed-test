@@ -31,214 +31,38 @@ if ($isofflineEnabled) {
 ?>
 <div class="modal-header">
     <h4><?php echo Label::getLabel('LBL_SETUP_CLASS_PACKAGE'); ?></h4>
-    <div class="tabs tabs--line border-bottom-0">
-        <ul>
-            <li class="is-active"><a href="javascript:void(0);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
-            <?php foreach ($languages as $langId => $language) { ?>
-                <li><a href="javascript:void(0)" class="lang-li" data-id="<?php echo $langId; ?>" <?php if ($packageId > 0) { ?> onclick="langForm(<?php echo $packageId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $language; ?></a></li>
-            <?php } ?>
-        </ul>
-        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
-    </div>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body">
-    <?php echo $frm->getFormTag(); ?>
-    <?php echo $frm->getFieldHTML('grpcls_id'); ?>
-    <?php echo $frm->getFieldHTML('grpcls_offline_module'); ?>
-    <div class="row">
-        <div class="col-md-8">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $titleFld->getCaption(); ?>
-                        <?php if ($titleFld->requirement->isRequired()) { ?>
-                            <span class="spn_must_field">*</span>
-                        <?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $titleFld->getHtml(); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $tlangFld->getCaption(); ?>
-                        <?php if ($tlangFld->requirement->isRequired()) { ?>
-                            <span class="spn_must_field">*</span>
-                        <?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $tlangFld->getHtml(); ?>
-                    </div>
-                </div>
-            </div>
+<div class="modal-body p-0">
+    <div class="form-edit-head">
+        <div class="tabs tabs--line border-bottom-0">
+            <ul>
+                <li class="is-active"><a href="javascript:void(0);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
+                <?php foreach ($languages as $langId => $language) { ?>
+                    <li><a href="javascript:void(0)" class="lang-li" data-id="<?php echo $langId; ?>" <?php if ($packageId > 0) { ?> onclick="langForm(<?php echo $packageId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $language; ?></a></li>
+                <?php } ?>
+            </ul>           
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-8">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $slugFld->getCaption(); ?>
-                        <?php if ($slugFld->requirement->isRequired()) { ?>
-                            <span class="spn_must_field">*</span>
-                        <?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $slugFld->getHtml(); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $bannerFld->getCaption(); ?>
-                        <?php if ($bannerFld->requirement->isRequired()) { ?><span class="spn_must_field">*</span><?php } ?>
-                        <?php if (!empty($banner)) { ?><a href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_GROUP_CLASS_BANNER, $packageId], CONF_WEBROOT_FRONT_URL) . '?t=' . time(); ?>" class="color-primary"><?php echo Label::getLabel('LBL_DOWNLOAD'); ?></a><?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $bannerFld->getHtml(); ?>
-                        <small class="margin-0"><?php echo str_replace(['{size}', '{ext}', '{dimensions}'], [$bannerSize, $bannerExt, $bannerDimensions], $bannerInfo); ?></small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $descFld->getCaption(); ?>
-                        <?php if ($descFld->requirement->isRequired()) { ?>
-                            <span class="spn_must_field">*</span>
-                        <?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $descFld->getHtml(); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $totalSeatFld->getCaption(); ?>
-                        <?php if ($totalSeatFld->requirement->isRequired()) { ?>
-                            <span class="spn_must_field">*</span>
-                        <?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $totalSeatFld->getHtml(); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $entryFeeFld->getCaption(); ?>
-                        <?php if ($entryFeeFld->requirement->isRequired()) { ?>
-                            <span class="spn_must_field">*</span>
-                        <?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $entryFeeFld->getHtml(); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="field-set">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <?php echo $slotFld->getCaption(); ?>
-                        <?php if ($slotFld->requirement->isRequired()) { ?>
-                            <span class="spn_must_field">*</span>
-                        <?php } ?>
-                    </label>
-                </div>
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $slotFld->getHtml(); ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <?php if ($isofflineEnabled) { ?>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="field-set">
-                    <div class="caption-wraper">
-                        <label class="field_label">
-                            <?php echo $offlineFld->getCaption(); ?>
-                            <?php if ($offlineFld->requirement->isRequired()) { ?>
-                                <span class="spn_must_field">*</span>
-                            <?php } ?>
-                        </label>
-                    </div>
-                    <div class="field-wraper">
-                        <div class="field_cover">
-                            <?php echo $offlineFld->getHtml(); ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="field-set">
-                    <div class="caption-wraper">
-                        <label class="field_label">
-                            <?php echo $addressFld->getCaption(); ?>
-                            <?php if ($addressFld->requirement->isRequired()) { ?>
-                                <span class="spn_must_field">*</span>
-                            <?php } ?>
-                        </label>
-                    </div>
-                    <div class="field-wraper">
-                        <div class="field_cover">
-                            <?php echo $addressFld->getHtml(); ?>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    <?php } ?>
-    <?php if ($packageId == 0) { ?>
+    <div class="form-edit-body">
+        <?php echo $frm->getFormTag(); ?>
+        <?php echo $frm->getFieldHTML('grpcls_id'); ?>
+        <?php echo $frm->getFieldHTML('grpcls_offline_module'); ?>
         <div class="row">
             <div class="col-md-8">
                 <div class="field-set">
                     <div class="caption-wraper">
                         <label class="field_label">
-                            <?php echo $classTitleFld->getCaption() . '-' . $counter; ?>
-                            <?php if ($classTitleFld->requirement->isRequired()) { ?><span class="spn_must_field">*</span><?php } ?>
+                            <?php echo $titleFld->getCaption(); ?>
+                            <?php if ($titleFld->requirement->isRequired()) { ?>
+                                <span class="spn_must_field">*</span>
+                            <?php } ?>
                         </label>
                     </div>
                     <div class="field-wraper">
-                        <div class="field_cover"><?php echo $classTitleFld->getHtml(); ?></div>
+                        <div class="field_cover">
+                            <?php echo $titleFld->getHtml(); ?>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -246,44 +70,178 @@ if ($isofflineEnabled) {
                 <div class="field-set">
                     <div class="caption-wraper">
                         <label class="field_label">
-                            <?php echo $classStattimeFld->getCaption(); ?>
-                            <?php if ($classStattimeFld->requirement->isRequired()) { ?><span class="spn_must_field">*</span><?php } ?>
+                            <?php echo $tlangFld->getCaption(); ?>
+                            <?php if ($tlangFld->requirement->isRequired()) { ?>
+                                <span class="spn_must_field">*</span>
+                            <?php } ?>
                         </label>
                     </div>
                     <div class="field-wraper">
-                        <div class="field_cover"><?php echo $classStattimeFld->getHtml(); ?></div>
+                        <div class="field_cover">
+                            <?php echo $tlangFld->getHtml(); ?>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="more-container-js"></div>
         <div class="row">
-            <div class="col-md-10"></div>
-            <div class="col-md-2">
-                <div class="caption-wraper">
-                    <label class="field_label">
-                        <a href="javascript:addClassRow()" class="color-secondary"> +<?php echo Label::getLabel('LBL_ADD_MORE'); ?></a>
-                    </label>
+            <div class="col-md-8">
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <?php echo $slugFld->getCaption(); ?>
+                            <?php if ($slugFld->requirement->isRequired()) { ?>
+                                <span class="spn_must_field">*</span>
+                            <?php } ?>
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <?php echo $slugFld->getHtml(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <?php echo $bannerFld->getCaption(); ?>
+                            <?php if ($bannerFld->requirement->isRequired()) { ?><span class="spn_must_field">*</span><?php } ?>
+                            <?php if (!empty($banner)) { ?><a href="<?php echo MyUtility::makeUrl('Image', 'download', [Afile::TYPE_GROUP_CLASS_BANNER, $packageId], CONF_WEBROOT_FRONT_URL) . '?t=' . time(); ?>" class="color-primary"><?php echo Label::getLabel('LBL_DOWNLOAD'); ?></a><?php } ?>
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <?php echo $bannerFld->getHtml(); ?>
+                            <small class="margin-0"><?php echo str_replace(['{size}', '{ext}', '{dimensions}'], [$bannerSize, $bannerExt, $bannerDimensions], $bannerInfo); ?></small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    <?php } else { ?>
-        <?php foreach ($classes as $class) { ?>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <?php echo $descFld->getCaption(); ?>
+                            <?php if ($descFld->requirement->isRequired()) { ?>
+                                <span class="spn_must_field">*</span>
+                            <?php } ?>
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <?php echo $descFld->getHtml(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <?php echo $totalSeatFld->getCaption(); ?>
+                            <?php if ($totalSeatFld->requirement->isRequired()) { ?>
+                                <span class="spn_must_field">*</span>
+                            <?php } ?>
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <?php echo $totalSeatFld->getHtml(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <?php echo $entryFeeFld->getCaption(); ?>
+                            <?php if ($entryFeeFld->requirement->isRequired()) { ?>
+                                <span class="spn_must_field">*</span>
+                            <?php } ?>
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <?php echo $entryFeeFld->getHtml(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <?php echo $slotFld->getCaption(); ?>
+                            <?php if ($slotFld->requirement->isRequired()) { ?>
+                                <span class="spn_must_field">*</span>
+                            <?php } ?>
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <?php echo $slotFld->getHtml(); ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php if ($isofflineEnabled) { ?>
             <div class="row">
-                <div class="col-md-8">
+                <div class="col-md-6">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">
-                                <?php echo $classTitleFld->getCaption() . '-' . $counter; ?>
-                                <?php if ($classTitleFld->requirement->isRequired()) { ?>
+                                <?php echo $offlineFld->getCaption(); ?>
+                                <?php if ($offlineFld->requirement->isRequired()) { ?>
                                     <span class="spn_must_field">*</span>
                                 <?php } ?>
                             </label>
                         </div>
                         <div class="field-wraper">
                             <div class="field_cover">
-                                <input type="text" data-field-caption="<?php echo $classTitleFld->getCaption() . '-' . $counter; ?>" data-fatreq="{&quot;required&quot;:true,&quot;lengthrange&quot;:[10,100]}" name="title[<?php echo $class['grpcls_id']; ?>]" value="<?php echo $class['grpcls_title']; ?>" />
+                                <?php echo $offlineFld->getHtml(); ?>
                             </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="field-set">
+                        <div class="caption-wraper">
+                            <label class="field_label">
+                                <?php echo $addressFld->getCaption(); ?>
+                                <?php if ($addressFld->requirement->isRequired()) { ?>
+                                    <span class="spn_must_field">*</span>
+                                <?php } ?>
+                            </label>
+                        </div>
+                        <div class="field-wraper">
+                            <div class="field_cover">
+                                <?php echo $addressFld->getHtml(); ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php } ?>
+        <?php if ($packageId == 0) { ?>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="field-set">
+                        <div class="caption-wraper">
+                            <label class="field_label">
+                                <?php echo $classTitleFld->getCaption() . '-' . $counter; ?>
+                                <?php if ($classTitleFld->requirement->isRequired()) { ?><span class="spn_must_field">*</span><?php } ?>
+                            </label>
+                        </div>
+                        <div class="field-wraper">
+                            <div class="field_cover"><?php echo $classTitleFld->getHtml(); ?></div>
                         </div>
                     </div>
                 </div>
@@ -292,35 +250,81 @@ if ($isofflineEnabled) {
                         <div class="caption-wraper">
                             <label class="field_label">
                                 <?php echo $classStattimeFld->getCaption(); ?>
-                                <?php if ($classStattimeFld->requirement->isRequired()) { ?>
-                                    <span class="spn_must_field">*</span>
-                                <?php } ?>
+                                <?php if ($classStattimeFld->requirement->isRequired()) { ?><span class="spn_must_field">*</span><?php } ?>
                             </label>
                         </div>
                         <div class="field-wraper">
-                            <div class="field_cover">
-                                <input type="text" class="datetime" readonly="readonly" data-field-caption="<?php echo $classStattimeFld->getCaption(); ?>" data-fatreq="{&quot;required&quot;:true}" name="starttime[<?php echo $class['grpcls_id']; ?>]" value="<?php echo $class['grpcls_start_datetime']; ?>" />
+                            <div class="field_cover"><?php echo $classStattimeFld->getHtml(); ?></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="more-container-js"></div>
+            <div class="row">
+                <div class="col-md-10"></div>
+                <div class="col-md-2">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <a href="javascript:addClassRow()" class="color-secondary"> +<?php echo Label::getLabel('LBL_ADD_MORE'); ?></a>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        <?php } else { ?>
+            <?php foreach ($classes as $class) { ?>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo $classTitleFld->getCaption() . '-' . $counter; ?>
+                                    <?php if ($classTitleFld->requirement->isRequired()) { ?>
+                                        <span class="spn_must_field">*</span>
+                                    <?php } ?>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <input type="text" data-field-caption="<?php echo $classTitleFld->getCaption() . '-' . $counter; ?>" data-fatreq="{&quot;required&quot;:true,&quot;lengthrange&quot;:[10,100]}" name="title[<?php echo $class['grpcls_id']; ?>]" value="<?php echo $class['grpcls_title']; ?>" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="field-set">
+                            <div class="caption-wraper">
+                                <label class="field_label">
+                                    <?php echo $classStattimeFld->getCaption(); ?>
+                                    <?php if ($classStattimeFld->requirement->isRequired()) { ?>
+                                        <span class="spn_must_field">*</span>
+                                    <?php } ?>
+                                </label>
+                            </div>
+                            <div class="field-wraper">
+                                <div class="field_cover">
+                                    <input type="text" class="datetime" readonly="readonly" data-field-caption="<?php echo $classStattimeFld->getCaption(); ?>" data-fatreq="{&quot;required&quot;:true}" name="starttime[<?php echo $class['grpcls_id']; ?>]" value="<?php echo $class['grpcls_start_datetime']; ?>" />
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <?php $counter++; ?>
+                <?php $counter++; ?>
+            <?php } ?>
         <?php } ?>
-    <?php } ?>
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="field-set margin-bottom-0">
-                <div class="field-wraper">
-                    <div class="field_cover">
-                        <?php echo $submitBtn->getHtml(); ?>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="field-set margin-bottom-0">
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <?php echo $submitBtn->getHtml(); ?>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        </form>
+        <?php echo $frm->getExternalJS(); ?>
     </div>
-    </form>
-    <?php echo $frm->getExternalJS(); ?>
 </div>
 <script>
     $(document).ready(function() {

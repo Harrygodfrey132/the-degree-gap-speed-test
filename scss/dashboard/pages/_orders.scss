@@ -254,8 +254,9 @@ $table-panel: "table-panel";
 
 $detail-group-row: "detail-group-row";
 .#{$detail-group-row} {
-    padding: theme('padding.8') theme('padding.10');
+    padding: theme('padding.8') theme('padding.6');
     border-bottom: 1px solid theme('color.gray.300');
+    &:last-child{border: none;}
     @media(max-width:theme('breakpoints.lg','value')){
         padding: theme('padding.5');
     }

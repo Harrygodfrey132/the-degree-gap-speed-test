@@ -380,17 +380,7 @@ $switch-controls: "switch-controls";
     }
 }
 
-.form-buttons-group{
-    & .field_cover {width: 100%;display: flex;
-        gap: 1rem;
-        input{flex: 1;}
-    }
 
-    
-    @media(max-width:theme('breakpoints.sm','value')){
-    & .caption-wraper{display: none;}
-    }
-}
 
 
 
