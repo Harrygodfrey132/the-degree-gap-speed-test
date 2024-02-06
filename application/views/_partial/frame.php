@@ -19,6 +19,7 @@
         </style>
         <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" type="text/css" href="/public/index.php?url=js-css/css&f=css/common-<?php echo $siteLanguage['language_direction']; ?>.css" />
+        <base target="_parent">
     </head>
     <body>
         <div class="editor-content">
