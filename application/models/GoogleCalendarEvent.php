@@ -42,7 +42,7 @@ class GoogleCalendarEvent extends MyAppModel
      * @param int $syncDays
      * @return bool
      */
-    public function addEventsList(string $token, string $startDate = null, int $syncDays = 90)
+    public function addEventsList(string $token, string $startDate = NULL, int $syncDays = 90)
     {
         $googleCalendar = new GoogleCalendar($this->userId);
         if (!$googleCalendar->addGoogleCalendarEvents($token, $startDate, $syncDays)) {
@@ -145,6 +145,24 @@ class GoogleCalendarEvent extends MyAppModel
         ]);
         if (!$this->addNew([],['gocaev_starttime' => $startTime, 'gocaev_endtime' => $endTime])) {
             $this->error = $this->getError();
+            return false;
+        }
+        return true;
+    }
+    
+        /**
+     * Delete Google Calendar Events
+     * 
+     * @param string $eventId
+     * @param string $startTime
+     * @param string $endTime
+     * @return bool
+     */
+    public function deletGoogleCalEvent(string $eventId): bool
+    {
+        $where = ['vals' => [$this->userId, $eventId], 'smt' => 'gocaev_user_id = ? and gocaev_event_id = ?'];
+        if (!FatApp::getDb()->deleteRecords(static::DB_TBL, $where)) {
+            $this->error = FatApp::getDb()->getError();
             return false;
         }
         return true;

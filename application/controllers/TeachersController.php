@@ -561,7 +561,7 @@ class TeachersController extends MyAppController
             exit();
         }
         $headers = FatApp::getApacheRequestHeaders();
-        $channelId = (!empty($headers['X-Goog-Channel-ID'])) ? $headers['X-Goog-Channel-ID'] : '';
+        $channelId = (!empty($headers['X-Goog-Channel-Id'])) ? $headers['X-Goog-Channel-Id'] : '';
         $srch = new SearchBase(UserSetting::DB_TBL, 'us');
         $srch->addMultipleFields([
             'user_google_event_watch_id',
@@ -576,9 +576,6 @@ class TeachersController extends MyAppController
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $settings = FatApp::getDb()->fetch($srch->getResultSet());
-        if (empty($settings)) {
-            exit();
-        }
         $resourceState = (!empty($headers['X-Goog-Resource-State'])) ? $headers['X-Goog-Resource-State'] : '';
         if ($resourceState == 'sync') {
             exit();

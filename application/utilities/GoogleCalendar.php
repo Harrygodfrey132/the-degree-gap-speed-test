@@ -192,7 +192,6 @@ class GoogleCalendar extends Google
                 'timeZone' => MyUtility::getSystemTimezone(), 'timeMin' => $startDate, 'timeMax' => $endDate
             ];
             $nextPageToken = null;
-         
             do {
                 if (!empty($nextPageToken)) {
                     $optParams['pageToken'] = $nextPageToken;
@@ -207,12 +206,10 @@ class GoogleCalendar extends Google
                             $this->error = $googleCalendar->getError();
                             return false;
                         }
-                      
                     }
                 }
                 $nextPageToken = $events->getNextPageToken();
             } while (!empty($nextPageToken));
-            
             $settingData = ['user_google_event_sync_date' => date('Y-m-d H:i:s', strtotime($endDate))];
             $nextSyncToken = $events->getNextSyncToken();
             if (!empty($nextSyncToken)) {
@@ -335,7 +332,7 @@ class GoogleCalendar extends Google
                 foreach ($events->getItems() as $event) {
                     $googleCalendar = new GoogleCalendarEvent($this->userId);
                     if ($event->status == "cancelled") {
-                        if (!$googleCalendar->deletEvent($token,$event->id)) {
+                        if (!$googleCalendar->deletGoogleCalEvent($event->id)) {
                             $this->error = $googleCalendar->getError();
                             return false;
                         }
@@ -367,7 +364,7 @@ class GoogleCalendar extends Google
             return false;
         }
     }
-
+    
     private function setupGoogleCalendarSyncAndWatch(int $userId)
     {   
         $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 0);
@@ -375,11 +372,6 @@ class GoogleCalendar extends Google
         $googleCalendarEvent = new GoogleCalendarEvent($userId);
         if (!$googleCalendarEvent->addEventsList($userSettings['user_google_token'], $userSettings['user_google_event_sync_date'], $syncDays)) {
             $this->error = $googleCalendarEvent->getError();
-            return false;
-        }
-        $googleCalendar = new GoogleCalendar($userId);
-        if (!$googleCalendar->addGoogleWatch($userSettings['user_google_token'])) {
-            $this->error = $googleCalendar->getError();
             return false;
         }
         return true;
