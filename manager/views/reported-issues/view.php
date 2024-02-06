@@ -5,6 +5,21 @@ $statusClsArr = [
     User::SUPPORT =>  ['cls' => 'is-approved', 'html' => '<div class="log-item__media"><span class="log-icon" data-toggle="tooltip"data-placement="top" data-original-title="Approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10,15.172l9.192-9.193,1.415,1.414L10,18,3.636,11.636,5.05,10.222Z"></path></svg></span></div>']
 ];
 $logs = array_reverse($logs);
+
+$orderPrice = 0;
+$discountTotal = 0;
+$rewardDiscount = 0;
+$netAmount = 0;
+if($order['order_type'] == Order::TYPE_LESSON){
+    $orderPrice = $issue['ordles_amount'];
+    $discountTotal = $issue['ordles_discount'];
+    $rewardDiscount = $issue['ordles_reward_discount'];
+} elseif ($order['order_type'] == Order::TYPE_GCLASS || $order['order_type'] == Order::TYPE_PACKGE ) {
+    $orderPrice = $issue['ordcls_amount'];
+    $discountTotal = $issue['ordcls_discount'];
+    $rewardDiscount = $issue['ordcls_reward_discount'];
+}
+$netAmount = $orderPrice - ($discountTotal + $rewardDiscount);
 ?>
 
 <div class="card-head">
@@ -82,19 +97,19 @@ $logs = array_reverse($logs);
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_PRICE'); ?>:</th>
-                    <td><?php echo MyUtility::formatMoney($issue['ordles_amount']); ?></td>
+                    <td><?php echo MyUtility::formatMoney($orderPrice); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_ORDER_DISCOUNT_TOTAL'); ?>:</th>
-                    <td><?php echo MyUtility::formatMoney($order['order_discount_value']); ?></td>
+                    <td><?php echo MyUtility::formatMoney($discountTotal); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?>:</th>
-                    <td><?php echo MyUtility::formatMoney($order['order_reward_value']); ?></td>
+                    <td><?php echo MyUtility::formatMoney($rewardDiscount); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>:</th>
-                    <td><?php echo MyUtility::formatMoney($order['order_net_amount']); ?></td>
+                    <td><?php echo MyUtility::formatMoney($netAmount); ?></td>
                 </tr>
                 <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_Teacher_Name'); ?>:</th>

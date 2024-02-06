@@ -154,7 +154,7 @@ class BlogCommentsController extends AdminBaseController
     {
         $frm = new Form('frmBlogComment', ['id' => 'frmBlogComment']);
         $frm->addHiddenField('', 'bpcomment_id', $commentId);
-        $frm->addSelectBox(Label::getLabel('LBL_Comment_Status'), 'bpcomment_approved', BlogPost::getCommentStatuses(), '', ['class' => 'small'], '');
+        $frm->addSelectBox(Label::getLabel('LBL_Comment_Status'), 'bpcomment_approved', BlogPost::getCommentStatuses(), '', [], '');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
         return $frm;
     }
@@ -168,7 +168,7 @@ class BlogCommentsController extends AdminBaseController
     {
         $frm = new Form('srchForm', ['id' => 'srchForm']);
         $frm->addTextBox(Label::getLabel('LBL_Keyword'), 'keyword', '', ['class' => 'search-input']);
-        $frm->addSelectBox(Label::getLabel('LBL_Comment_Status'), 'bpcomment_approved', BlogPost::getCommentStatuses(), '', ['class' => 'small'], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_Comment_Status'), 'bpcomment_approved', BlogPost::getCommentStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addHiddenField('', 'page', 1);
         $frm->addHiddenField('', 'bpcomment_id');
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
