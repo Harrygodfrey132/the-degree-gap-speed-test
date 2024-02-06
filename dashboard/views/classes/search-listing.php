@@ -85,12 +85,12 @@ if (count($allClasses) == 0) {
                                         <?php echo Label::getLabel('LBL_PLAYBACK'); ?>
                                     </span>
                                 </a>
-                            <?php }?>
+                            <?php } ?>
                             <?php
                             $address = '';
                             if ($class['grpcls_offline'] == AppConstant::YES) {
                                 $address = UserAddresses::format($class['grpcls_address']);
-                                ?>
+                            ?>
                                 <span title="<?php echo $address; ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>
                             <?php if ($siteUserType == User::TEACHER) { ?>
@@ -152,7 +152,7 @@ if (count($allClasses) == 0) {
                                     </a>
                                 <?php } ?>
                                 <?php if ($class['grpcls_offline'] == AppConstant::YES) {; ?>
-                                    <a href="javascript:void(0);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                    <a href="javascript:void(0);" onclick='copyText("<?php echo $address ?>", this);' class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                         <svg class="icon icon--enter icon--18">
                                             <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#address'; ?>"></use>
                                         </svg>

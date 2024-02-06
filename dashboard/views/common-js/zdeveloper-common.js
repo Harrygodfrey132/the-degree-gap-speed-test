@@ -338,6 +338,22 @@ $(document).ready(function () {
             $(frame).parent('.iframe-content').css('height', height + 'px');
         }, 100);
     };
+    copyText = function (text, _obj) {
+        try {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.className = "copiedCode";
+            $(_obj).after(textArea);
+            textArea.focus();
+            textArea.select();
+            document.execCommand('copy');
+            textArea.style.display = "none";
+            $('.copiedCode').remove();
+            fcom.success('copied!');
+        } catch (err) {
+            console.error('Failed to copy: ', err);
+        }
+    }
 })(jQuery);
 function setCookie(key, value) {
     var expires = new Date();
