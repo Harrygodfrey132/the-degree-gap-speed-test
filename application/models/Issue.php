@@ -976,6 +976,7 @@ class Issue extends MyAppModel
             $earnings = $class['ordcls_amount'] - ($class['ordcls_discount'] + $teacherAmount + $class['ordcls_reward_discount'] + $affiliateCommission);
             $record->setFldValue('ordcls_earnings', FatUtility::float($earnings));
             $record->setFldValue('ordcls_affiliate_commission', FatUtility::float($affiliateCommission));
+            $record->setFldValue('ordcls_updated', date('Y-m-d H:i:s'));
             if (!$record->update($whr)) {
                 $this->error = $record->getError();
                 $db->rollbackTransaction();
