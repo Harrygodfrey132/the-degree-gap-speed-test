@@ -87,7 +87,13 @@ class ChatsController extends DashboardController
     {
         $thread = Thread::getAttributesById($threadId, ['thread_type', 'thread_group_id']);
         if ($thread['thread_type'] == Thread::GROUP) {
-            $group = GroupClass::getAttributesById($thread['thread_group_id'], ['grpcls_id', 'grpcls_title', 'grpcls_parent']);
+            $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
+            $srch->addFld('IFNULL(grpclsLang.grpcls_title, grpcls.grpcls_title) AS grpcls_title');
+            $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'grpcls.grpcls_id = grpclsLang.gclang_grpcls_id AND grpclsLang.gclang_lang_id = ' . $this->siteLangId, 'grpclsLang');
+            $srch->addCondition('grpcls_id', '=', $thread['thread_group_id']);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $group = FatApp::getDb()->fetch($srch->getResultSet());
             $image = '';
             $title = $group['grpcls_title'];
         } else {
