@@ -910,3 +910,5 @@ DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_DASH_SYNC_ZOOM_ACCOUN
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_DASH_SYNC_ZOOM_ACCOUNT', 'Connect');
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_DASH_VERIFY_ZOOM_ACCOUNT';
 INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_DASH_VERIFY_ZOOM_ACCOUNT', 'Verify Zoom Account');
+
+ALTER TABLE `tbl_user_settings` CHANGE `user_zoom_status` `user_zoom_status` TINYINT(1) NOT NULL DEFAULT '0'; 

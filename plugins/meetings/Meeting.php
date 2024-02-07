@@ -442,7 +442,10 @@ class Meeting extends FatModel
         if (1 == FatApp::getConfig('CONF_ZOOM_ISV_ENABLED', 0)) {
             return true;
         }
-
+        $meetTool = MeetingTool::getDetail(0);
+        if ($meetTool['metool_code'] != ZoomMeeting::KEY) {
+            return true;
+        }
         $verified = false;
         // student check
         $settingData = UserSetting::getSettings($userId, ['user_zoom_status']);
