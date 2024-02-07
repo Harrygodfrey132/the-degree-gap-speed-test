@@ -100,3 +100,5 @@ INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_
 
 
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_GOOGLE_CALENDAR_SYNC_DURATION', '7', '0');
+
+ALTER TABLE `tbl_google_calendar_events` ADD UNIQUE(`gocaev_event_id`);

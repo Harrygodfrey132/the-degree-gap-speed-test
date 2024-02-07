@@ -557,13 +557,13 @@ class Cronjob
             'user_google_token',
             'us.user_id',
         ]);
-        $cond = $srch->addCondition('user_google_token', '!=', '');
-        $cond1 =  $cond->attachCondition('user_google_event_watch_id', '!=', '', 'AND');
-        $cond1->attachCondition('user_google_event_watch_resource_id', '!=', '','AND');
+        $cond1 = $srch->addCondition('user_google_token', '!=', '');
+        $cond1->attachCondition('user_google_event_sync_token', 'IS NOT', 'mysql_func_NULL', 'AND', true);
+        $cond1->attachCondition('user_google_event_watch_id', '!=', '', 'AND');
         $cond1->attachCondition('user_google_event_watch_expiration', '<=', date("Y-m-d H:i:s", strtotime('+1 hours')), 'AND');
         $cond2 = $srch->addCondition('user_google_token', 'IS NOT', 'mysql_func_NULL', 'OR', true);
+        $cond2->attachCondition('user_google_event_sync_token', 'IS NOT', 'mysql_func_NULL', 'AND', true);
         $cond2->attachCondition('user_google_event_watch_id', 'IS', 'mysql_func_NULL', 'AND', true);
-        $cond2->attachCondition('user_google_event_watch_resource_id', 'IS', 'mysql_func_NULL', 'AND', true);
         $cond2->attachCondition('user_google_event_watch_expiration', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(10);
@@ -574,8 +574,10 @@ class Cronjob
             if (!$googleCalendar->addGoogleWatch($user['user_google_token'])) {
                 return $googleCalendar->getError();
             }
-            if (!$googleCalendar->removeWatch($user['user_google_token'], $user['user_google_event_watch_id'], $user['user_google_event_watch_resource_id'])) {
-                return $googleCalendar->getError();
+            if (!empty($user['user_google_event_watch_id'])) {
+                if (!$googleCalendar->removeWatch($user['user_google_token'], $user['user_google_event_watch_id'], $user['user_google_event_watch_resource_id'])) {
+                    return $googleCalendar->getError();
+                }
             }
         }
     }
