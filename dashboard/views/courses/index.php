@@ -107,7 +107,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                 </div>
                 <?php if ($siteUserType == User::TEACHER) {
                     $status = $frm->getField('course_status');
-                    ?>
+                ?>
                     <div class="col-md-4">
                         <div class="field-set">
                             <div class="caption-wraper">
@@ -124,7 +124,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                     </div>
                 <?php } else {
                     $status = $frm->getField('crspro_status');
-                    ?>
+                ?>
                     <div class="col-md-4">
                         <div class="field-set">
                             <div class="caption-wraper">
@@ -140,7 +140,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         </div>
                     </div>
                 <?php } ?>
-                <div class="col-md-4">
+                <div class="col-md-4 form-buttons-group">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label"></label>
