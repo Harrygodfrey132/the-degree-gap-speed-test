@@ -50,13 +50,13 @@ class BlogPost extends MyAppModel
         return AppConstant::returArrValue($arr, $key);
     }
 
-    public static function getContriStatuses(int $key = null)
+    public static function getContriStatuses(int $key = null, int $langId = 0)
     {
         $arr = [
-            static::CONTRI_PENDING => Label::getLabel('LBL_PENDING'),
-            static::CONTRI_APPROVED => Label::getLabel('LBL_APPROVED'),
-            static::CONTRI_POSTED => Label::getLabel('LBL_POSTED'),
-            static::CONTRI_REJECTED => Label::getLabel('LBL_REJECTED'),
+            static::CONTRI_PENDING => Label::getLabel('LBL_PENDING', $langId),
+            static::CONTRI_APPROVED => Label::getLabel('LBL_APPROVED', $langId),
+            static::CONTRI_POSTED => Label::getLabel('LBL_POSTED', $langId),
+            static::CONTRI_REJECTED => Label::getLabel('LBL_REJECTED', $langId),
         ];
         return AppConstant::returArrValue($arr, $key);
     }

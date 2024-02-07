@@ -271,7 +271,7 @@ class TeacherRequestsController extends AdminBaseController
         }
         $db->commitTransaction();
         $requestRow['tereq_status'] = $post['tereq_status'];
-        $this->sendStatusUpdateEmail($this->siteLangId, $requestRow);
+        $this->sendStatusUpdateEmail($requestRow['user_lang_id'], $requestRow);
         FatUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY'));
     }
 
@@ -293,7 +293,7 @@ class TeacherRequestsController extends AdminBaseController
             '{user_last_name}' => $data['tereq_last_name'],
             '{user_full_name}' => $data['tereq_first_name'] . ' ' . $data['tereq_last_name'],
             '{reference_number}' => $data['tereq_reference'],
-            '{new_request_status}' => TeacherRequest::getStatuses($data['tereq_status']),
+            '{new_request_status}' => TeacherRequest::getStatuses($data['tereq_status'], $langId),
             '{request_comments}' => nl2br($comments)
         ];
         $mail = new FatMailer($langId, 'teacher_request_status_change_learner');

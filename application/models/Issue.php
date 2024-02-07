@@ -101,8 +101,8 @@ class Issue extends MyAppModel
 
     private function sendIssueReportedMailToTeacher(array $data): bool
     {
-        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON') : Label::getLabel('LBL_CLASS');
         $teacherData = User::getAttributesById($data['teacher_id'], ['user_timezone', 'user_email', 'user_lang_id']);
+        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON', $teacherData['user_lang_id']) : Label::getLabel('LBL_CLASS', $teacherData['user_lang_id']);
         $data['ordles_lesson_starttime'] = MyDate::convert($data['ordles_lesson_starttime'], $teacherData['user_timezone']);
         $data['ordles_lesson_endtime'] = MyDate::convert($data['ordles_lesson_endtime'], $teacherData['user_timezone']);
         $vars = [
@@ -128,8 +128,8 @@ class Issue extends MyAppModel
 
     private function sendIssueResolvedMailToLearner(array $data): bool
     {
-        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON') : Label::getLabel('LBL_CLASS');
         $learnerData = User::getAttributesById($data['learner_id'], ['user_timezone', 'user_email', 'user_lang_id']);
+        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON', $learnerData['user_lang_id']) : Label::getLabel('LBL_CLASS', $learnerData['user_lang_id']);
         $data['ordles_lesson_starttime'] = MyDate::convert($data['ordles_lesson_starttime'], $learnerData['user_timezone']);
         $data['ordles_lesson_endtime'] = MyDate::convert($data['ordles_lesson_endtime'], $learnerData['user_timezone']);
 
@@ -144,7 +144,7 @@ class Issue extends MyAppModel
             '{schedule_date}' => MyDate::showDate($data['ordles_lesson_starttime']),
             '{start_time}' => MyDate::showTime($data['ordles_lesson_starttime']),
             '{end_time}' => MyDate::showTime($data['ordles_lesson_endtime']),
-            '{issue_resolve_type}' => self::getActionsArr()[$logs['reislo_action']],
+            '{issue_resolve_type}' => self::getActionsArr($logs['reislo_action'], $learnerData['user_lang_id']),
             '{teacher_comment}' => nl2br($logs['reislo_comment']),
         ];
 
@@ -159,7 +159,8 @@ class Issue extends MyAppModel
 
     private function sendIssueEscalatedMailToAdmin(array $data): bool
     {
-        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON') : Label::getLabel('LBL_CLASS');
+        $langId = MyUtility::getSystemLanguage()['language_id'];
+        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON', $langId) : Label::getLabel('LBL_CLASS', $langId);
         $learnerData = User::getAttributesById($data['learner_id'], ['user_timezone', 'user_lang_id']);
 
         $logs = $this->getLogs();
@@ -178,7 +179,6 @@ class Issue extends MyAppModel
             '{learner_comment}' => nl2br($logs['reislo_comment']),
         ];
 
-        $langId = MyUtility::getSystemLanguage()['language_id'];
         $mail = new FatMailer($langId, 'issue_escalated_to_admin');
         $mail->setVariables($vars);
         if (!$mail->sendMail([FatApp::getConfig('CONF_SITE_OWNER_EMAIL')])) {
@@ -190,7 +190,6 @@ class Issue extends MyAppModel
 
     private function sendIssueClosedMail(array $data): bool
     {
-        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON') : Label::getLabel('LBL_CLASS');
 
         $logs = $this->getLogs();
         $logs = end($logs);
@@ -198,10 +197,11 @@ class Issue extends MyAppModel
         $learnerData = User::getAttributesById($data['learner_id'], ['user_timezone', 'user_email', 'user_lang_id']);
         $learnerLessonStarttime = MyDate::convert($data['ordles_lesson_starttime'], $learnerData['user_timezone']);
         $learnerLessonEndtime = MyDate::convert($data['ordles_lesson_endtime'], $learnerData['user_timezone']);
+        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON', $learnerData['user_lang_id']) : Label::getLabel('LBL_CLASS', $learnerData['user_lang_id']);
         $vars = [
             '{session_type}' => $sessionType,
             '{class_lesson_name}' => $data['ordles_title'],
-            '{resolution_action}' => Issue::getActionsArr()[$logs['reislo_action']],
+            '{resolution_action}' => Issue::getActionsArr($logs['reislo_action'], $learnerData['user_lang_id']),
             '{admin_comment}' => nl2br($logs['reislo_comment']),
             '{schedule_date}' => MyDate::showDate($learnerLessonStarttime),
             '{start_time}' => MyDate::showTime($learnerLessonStarttime),
@@ -221,6 +221,9 @@ class Issue extends MyAppModel
         $teacherLessonStarttime = MyDate::convert($data['ordles_lesson_starttime'], $teacherData['user_timezone']);
         $teacherLessonEndtime = MyDate::convert($data['ordles_lesson_endtime'], $teacherData['user_timezone']);
 
+        $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON', $teacherData['user_lang_id']) : Label::getLabel('LBL_CLASS', $teacherData['user_lang_id']);
+        $vars['{session_type}'] = $sessionType;
+        $vars['{resolution_action}'] = Issue::getActionsArr($logs['reislo_action'], $teacherData['user_lang_id']);
         $vars['{schedule_date}'] = MyDate::showDate($teacherLessonStarttime);
         $vars['{start_time}'] = MyDate::showTime($teacherLessonStarttime);
         $vars['{end_time}'] = MyDate::showTime($teacherLessonEndtime);
@@ -1033,16 +1036,17 @@ class Issue extends MyAppModel
      * Get Actions Array
      * 
      * @param int $key
+     * @param int $langId
      * @return string|array
      */
-    public static function getActionsArr(int $key = null)
+    public static function getActionsArr(int $key = null, int $langId = 0)
     {
         $arr = [
-            static::ACTION_RESET_AND_UNSCHEDULED => Label::getLabel('LBL_RESET_AND_UNSCHEDULED'),
-            static::ACTION_COMPLETE_ZERO_REFUND => Label::getLabel('LBL_COMPLETE_AND_ZERO_REFUND'),
-            static::ACTION_COMPLETE_HALF_REFUND => Label::getLabel('LBL_COMPLETE_AND_50%_REFUND'),
-            static::ACTION_COMPLETE_FULL_REFUND => Label::getLabel('LBL_COMPLETE_AND_100%_REFUND'),
-            static::ACTION_ESCALATE_TO_ADMIN => Label::getLabel('LBL_ESCALATE_TO_SUPPORT_TEAM')
+            static::ACTION_RESET_AND_UNSCHEDULED => Label::getLabel('LBL_RESET_AND_UNSCHEDULED', $langId),
+            static::ACTION_COMPLETE_ZERO_REFUND => Label::getLabel('LBL_COMPLETE_AND_ZERO_REFUND', $langId),
+            static::ACTION_COMPLETE_HALF_REFUND => Label::getLabel('LBL_COMPLETE_AND_50%_REFUND', $langId),
+            static::ACTION_COMPLETE_FULL_REFUND => Label::getLabel('LBL_COMPLETE_AND_100%_REFUND', $langId),
+            static::ACTION_ESCALATE_TO_ADMIN => Label::getLabel('LBL_ESCALATE_TO_SUPPORT_TEAM', $langId)
         ];
         return AppConstant::returArrValue($arr, $key);
     }

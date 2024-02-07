@@ -164,15 +164,17 @@ class BlogContributionsController extends AdminBaseController
         if (empty($data)) {
             return false;
         }
+        $userLangId = User::getAttributesById($data['bcontributions_user_id'], 'user_lang_id');
         $vars = [
             '{user_full_name}' => implode(" ", [$data['bcontributions_author_first_name'], $data['bcontributions_author_last_name']]),
-            '{new_status}' => BlogPost::getContriStatuses($data['bcontributions_status']),
+            '{new_status}' => BlogPost::getContriStatuses($data['bcontributions_status'], $userLangId),
             '{posted_on_datetime}' => MyDate::showDate($data['bcontributions_added_on'], true) . " (" . CONF_SERVER_TIMEZONE . " " . MyDate::getOffset(CONF_SERVER_TIMEZONE) . ")",
         ];
-        $mail = new FatMailer($this->siteLangId, 'blog_contribution_status_changed');
+        $mail = new FatMailer($userLangId, 'blog_contribution_status_changed');
         $mail->setVariables($vars);
         return $mail->sendMail([$data['bcontributions_author_email']]);
     }
+    
 
     /**
      * Get Form
