@@ -400,9 +400,10 @@ $(document).ready(function () {
             }
             var reader = new FileReader();
             reader.onload = function (e) {
-                $.facebox('<div class="facebox-panel padding-5"><div class="img-container"><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">' + lblCroperInfoText + '</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + lblRL + '" data-option="-90" data-method="rotate">' + lblRL + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + lblUpdatePic + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + lblRR + '" data-option="90" data-method="rotate">' + lblRR + '</a></div></div></div>','');
-                $('#new-img').width(wid);
-                cropImage($('#new-img'));
+                $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><div class="img-container"><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">' + lblCroperInfoText + '</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + lblRL + '" data-option="-90" data-method="rotate">' + lblRL + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + lblUpdatePic + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + lblRR + '" data-option="90" data-method="rotate">' + lblRR + '</a></div></div></div>', {'size': 'modal-lg'});
+                setTimeout(function () {
+                    cropImage($('#new-img'));
+                }, 300);
             };
             reader.readAsDataURL(input.files[0]);
         }
