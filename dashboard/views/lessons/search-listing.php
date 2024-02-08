@@ -118,12 +118,13 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                             <div class="actions-group">
                                 <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) {
                                     if ($lesson['ordles_offline'] == AppConstant::YES) {; ?>
-                                        <a href="javascript:void(0);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
+                                        <?php $address = $lesson['ordles_address']; ?>
+                                        <a href="javascript:void(0);" onclick='copyText("<?php echo $address ?>", this);' class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                             <svg class="icon icon--enter icon--18">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#address'; ?>"></use>
                                             </svg>
                                             <div class="tooltip tooltip--top bg-black">
-                                                <?php echo $lesson['ordles_address'] ?>
+                                                <?php echo $address ?>
                                             </div>
                                         </a>
                                     <?php }

@@ -82,9 +82,10 @@ class User extends MyAppModel
      * Get User Types
      * 
      * @param int $key
+     * @param int $langId
      * @return string|array
      */
-    public static function getUserTypes(int $key = null)
+    public static function getUserTypes(int $key = null, int $langId = 0)
     {
         $arr = [
             User::LEARNER => Label::getLabel('LBL_Learner'),

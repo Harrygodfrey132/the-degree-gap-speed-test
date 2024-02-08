@@ -100,10 +100,9 @@ class SalesReportController extends AdminBaseController
     {
         $this->objPrivilege->canEditReportStatsRegenerate();
         $saleStat = new SaleStat();
-        if (!$saleStat->regenerate()) {
+        if (!$date = $saleStat->regenerate()) {
             FatUtility::dieJsonError($saleStat->getError());
         }
-        $date = FatApp::getConfig('CONF_SALES_REPORT_GENERATED_DATE');
         $timezone = Admin::getAttributesById($this->siteAdminId, ['admin_timezone'])['admin_timezone'];
         $datetime = MyDate::convert($date, $timezone);
         FatUtility::dieJsonSuccess([

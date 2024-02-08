@@ -48,13 +48,13 @@ class GdprRequest extends MyAppModel
      * 
      * @return array
      */
-    public static function getStatusArr(int $key = null)
+    public static function getStatusArr(int $key = null, int $langId = 0)
     {
         $arr = [
-            static::STATUS_PENDING => Label::getLabel('LBL_PENDING'),
-            static::STATUS_COMPLETED => Label::getLabel('LBL_COMPLETED'),
-            static::STATUS_DELETED_DATA => Label::getLabel('LBL_DELETE_DATA'),
-            static::STATUS_DELETED_REQUEST => Label::getLabel('LBL_DELETE_REQUEST'),
+            static::STATUS_PENDING => Label::getLabel('LBL_PENDING', $langId),
+            static::STATUS_COMPLETED => Label::getLabel('LBL_COMPLETED', $langId),
+            static::STATUS_DELETED_DATA => Label::getLabel('LBL_DELETE_DATA', $langId),
+            static::STATUS_DELETED_REQUEST => Label::getLabel('LBL_DELETE_REQUEST', $langId),
         ];
         return AppConstant::returArrValue($arr, $key);
     }
@@ -453,10 +453,11 @@ class GdprRequest extends MyAppModel
      */
     public function sendGdprRequestMailToAdmin(int $userId, array $data): bool
     {
+        $langId = MyUtility::getSystemLanguage()['language_id'];
         /* get user details */
         $userData = User::getAttributesById($userId, ['user_first_name', 'user_last_name', 'user_email']);
         $settingData = UserSetting::getSettings($userId, ['user_registered_as']);
-        $userType = User::getUserTypes($settingData['user_registered_as']);
+        $userType = User::getUserTypes($settingData['user_registered_as'], $langId);
 
         $vars = [
             '{username}' => $userData['user_first_name'] . ' ' . $userData['user_last_name'],
@@ -464,7 +465,6 @@ class GdprRequest extends MyAppModel
             '{account_type}' => $userType,
             '{deletion_reason}' => nl2br($data['gdpreq_reason'])
         ];
-        $langId = MyUtility::getSystemLanguage()['language_id'];
         $mail = new FatMailer($langId, 'delete_account_request_email');
         $mail->setVariables($vars);
         if (!$mail->sendMail([FatApp::getConfig('CONF_SITE_OWNER_EMAIL')])) {
@@ -483,15 +483,15 @@ class GdprRequest extends MyAppModel
      */
     private function sendStatusUpdateMailToUser(array $userData, int $status): bool
     {
-        $isDataDeleted = AppConstant::getYesNoArr(AppConstant::YES);
+        $isDataDeleted = AppConstant::getYesNoArr(AppConstant::YES, $userData['user_lang_id']);
         if (static::STATUS_DELETED_DATA !== $status) {
-            $isDataDeleted = AppConstant::getYesNoArr(AppConstant::NO);
+            $isDataDeleted = AppConstant::getYesNoArr(AppConstant::NO, $userData['user_lang_id']);
         }
 
         $vars = [
             '{username}' => $userData['user_first_name'] . ' ' . $userData['user_last_name'],
             '{email}' => $userData['user_email'],
-            '{request_status}' => self::getStatusArr()[$status],
+            '{request_status}' => self::getStatusArr(null, $userData['user_lang_id'])[$status],
             '{data_removal_status}' => $isDataDeleted
         ];
 
