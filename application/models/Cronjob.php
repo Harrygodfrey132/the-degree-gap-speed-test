@@ -580,6 +580,7 @@ class Cronjob
                 }
             }
         }
+        return 'Google Calendar Watch Success';
     }
 
 }

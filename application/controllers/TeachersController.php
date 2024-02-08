@@ -564,6 +564,7 @@ class TeachersController extends MyAppController
         $channelId = (!empty($headers['X-Goog-Channel-Id'])) ? $headers['X-Goog-Channel-Id'] : '';
         $srch = new SearchBase(UserSetting::DB_TBL, 'us');
         $srch->addMultipleFields([
+            'user_google_event_sync_date',
             'user_google_event_watch_id',
             'user_google_event_watch_expiration',
             'user_google_event_sync_token',
@@ -582,8 +583,15 @@ class TeachersController extends MyAppController
         }
         $googleCalendar = new GoogleCalendar($userId);
         if(!$googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token'])) {
-            return $googleCalendar->getError();
-        };
+            $error = json_decode($googleCalendar->getError(), true);
+            if ($error['code'] == 410) {
+                $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 1);
+                if (!$googleCalendar->addGoogleCalendarEvents($settings['user_google_token'], null, $syncDays)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     public function getGoogleCalendarEvents(array $userIds, string $startTime, string $endTime)

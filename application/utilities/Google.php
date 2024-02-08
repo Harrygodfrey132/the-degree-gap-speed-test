@@ -71,6 +71,7 @@ class Google extends FatModel
         }
         $this->client->fetchAccessTokenWithRefreshToken($refreshToken);
         $accessToken = $this->client->getAccessToken();
+        $accessToken['refresh_token'] = $refreshToken;
         if (!empty($accessToken)) {
             $userSetting = new UserSetting($this->userId);
             $userSetting->saveData(['user_google_token' => json_encode($accessToken)]);

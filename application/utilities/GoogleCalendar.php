@@ -360,7 +360,7 @@ class GoogleCalendar extends Google
             }
             return true;
         } catch (Exception $e) {
-            $this->error = $e->getMessage();
+            $this->error = json_encode(['code' => $e->getCode(), 'message' => $e->getMessage()]);
             return false;
         }
     }
