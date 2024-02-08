@@ -143,7 +143,7 @@ class Certificate extends MyAppModel
         }
         $content = $template['certpl_body'];
         $title = $data['course_title'];
-        $title = htmlentities(stripslashes(utf8_encode($data['course_title'])), ENT_QUOTES);
+        $title = htmlentities(stripslashes(mb_convert_encoding($title, 'UTF-8')), ENT_QUOTES);
         $date = MyDate::convert($data['crspro_completed']);
         $content = str_replace(
                 [
