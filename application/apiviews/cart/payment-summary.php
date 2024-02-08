@@ -1,7 +1,6 @@
 <?php
 
 $pmethodField = $checkoutForm->getField('order_pmethod_id');
-$cartNetAmount = $cartTotal - $cartDiscount;
 $summary = [];
 foreach ($cartItems[Cart::LESSON] as $key => $value) {
     $summary = [
@@ -97,10 +96,17 @@ foreach ($cartItems[Cart::PACKGE] as $key => $package) {
     ];
 }
 
+
 if (!empty($appliedCoupon['coupon_id'])) {
     array_push($summary, [
         'title' => Label::getLabel('LBL_COUPON_DISCOUNT'),
         'value' => MyUtility::formatMoney($appliedCoupon['coupon_discount'])
+    ]);
+}
+if ($appliedReward == AppConstant::YES) {
+    array_push($summary, [
+        'title' => Label::getLabel('LBL_REWARD_DISCOUNT'),
+        'value' => MyUtility::formatMoney($rewardDiscount)
     ]);
 }
 if ($addAndPay == AppConstant::YES && $walletBalance > 0 && $walletBalance < $cartNetAmount) {
@@ -127,6 +133,13 @@ foreach ($pmethodField->options as $id => $name) {
         'name' => ($id != $walletPayId) ? $name : str_replace(['{balance}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_WALLET_BALANCE_({balance})'))
     ];
 }
+$rewards = [
+    'rewardBalance' => $rewardBalance,
+    'rewardAmount' => MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance)),
+    'rewardDiscount' => MyUtility::formatMoney($rewardDiscount),
+    'isRewardApplied' => $appliedReward
+];
+
 $paymentNote = str_replace("{currencycode}", $currencyData['currency_code'], Label::getLabel('LBL_ALL_PURCHASES_ARE_IN_{currencycode}'));
 $paymentNote .= ' ' . Label::getLabel('LBL_FOREIGN_TRANSACTION_FEES_MIGHT_APPLY_ACCORDING_TO_YOUR_BANK_POLICIES');
 MyUtility::dieJsonSuccess([
@@ -134,7 +147,6 @@ MyUtility::dieJsonSuccess([
     'summary' => $summary,
     'paymentNote' => $paymentNote,
     'paymentMethods' => $paymentMethods,
-    'walletBalance' => $walletBalance,
     'walletBalance' => $walletBalance,
     'walletPayId' => $walletPayId,
     'availableCoupons' => array_values($availableCoupons),
@@ -144,5 +156,6 @@ MyUtility::dieJsonSuccess([
     'addAndPay' => FatUtility::int($addAndPay),
     'addAndPayText' => str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')),
     'appliedCoupon' => (!empty($appliedCoupon)) ? $appliedCoupon : new stdClass(),
+    'rewards' => $rewards,
     'minimumRewardPointUsage' => FatUtility::int(FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE'))
 ]);
