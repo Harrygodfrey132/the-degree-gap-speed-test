@@ -2,6 +2,8 @@
 
 $pmethodField = $checkoutForm->getField('order_pmethod_id');
 $summary = [];
+print_r($cartItems);
+die();
 foreach ($cartItems[Cart::LESSON] as $key => $value) {
     $summary = [
         [
@@ -63,7 +65,7 @@ foreach ($cartItems[Cart::GCLASS] as $key => $class) {
         ],
         [
             'title' => Label::getLabel('LBL_CLASS_ADDRESS'),
-            'value' => $class['address'] ?? new stdClass()
+            'value' => $class['ordcls_address'] ?? new stdClass()
         ]
     ];
 }

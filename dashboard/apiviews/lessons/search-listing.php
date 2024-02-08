@@ -45,6 +45,8 @@ foreach ($allLessons as $lesson) {
         'canEscalateIssueTill' => 'To be updated',
         'repiss_id' => $lesson['repiss_id'],
         'playback_url' => $lesson['playback_url'],
+        'ordles_address' => $lesson['ordles_address'],
+        'ordles_offline' => $lesson['ordles_offline']
     ]);
 }
 MyUtility::dieJsonSuccess([

@@ -73,7 +73,7 @@ switch ($order['order_type']) {
                 ],
                 [
                     'title' => Label::getLabel('LBL_ADDRESS'),
-                    'value' => $subOrder['teacher_address']??new stdClass,
+                    'value' => $subOrder['teacher_address']??'',
                 ]
         );
         break;
@@ -106,7 +106,7 @@ switch ($order['order_type']) {
                 ],
                 [
                     'title' => Label::getLabel('LBL_ADDRESS'),
-                    'value' => $subOrder['teacher_address'],
+                    'value' => $subOrder['teacher_address']??'',
                 ]
         );
         break;
