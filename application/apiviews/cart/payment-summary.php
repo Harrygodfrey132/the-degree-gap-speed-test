@@ -22,6 +22,10 @@ foreach ($cartItems[Cart::LESSON] as $key => $value) {
             'title' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'value' => $value['ordles_tlang']
         ],
+        [
+            'title' => Label::getLabel('LBL_ADDRESS'),
+            'value' => $value['ordles_address']
+        ]
     ];
 }
 if (!empty($cartItems[Cart::SUBSCR])) {
@@ -43,6 +47,10 @@ if (!empty($cartItems[Cart::SUBSCR])) {
             'title' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'value' => $subscr['ordles_tlang']
         ],
+        [
+            'title' => Label::getLabel('LBL_ADDRESS'),
+            'value' => $value['ordles_address']
+        ]
     ];
 }
 foreach ($cartItems[Cart::GCLASS] as $key => $class) {
@@ -65,7 +73,7 @@ foreach ($cartItems[Cart::GCLASS] as $key => $class) {
         ],
         [
             'title' => Label::getLabel('LBL_CLASS_ADDRESS'),
-            'value' => $class['ordcls_address'] ?? new stdClass()
+            'value' => $class['ordcls_address']
         ]
     ];
 }
@@ -93,7 +101,7 @@ foreach ($cartItems[Cart::PACKGE] as $key => $package) {
         ],
         [
             'title' => Label::getLabel('LBL_PACKAGE_ADDRESS'),
-            'value' => $package['address'] ?? new stdClass()
+            'value' => $package['ordcls_address']
         ]
     ];
 }
