@@ -28,6 +28,8 @@ foreach ($classes as &$class) {
         'bookBeforeTime' => intval($bookingBefore),
         'grpcls_already_booked' => $class['grpcls_already_booked'],
         'canBookClass' => $class['canBookClass'],
+        'offline_session' => $class['grpcls_offline'],
+        'grpcls_address' => $class['grpcls_address']??new stdClass(),
         'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingBefore . ' minute')),
         'offers' => ($class['class_offer'] > 0) ? str_replace(['{duration}', '{percentages}'], [$class['grpcls_duration'], $class['class_offer']], $offerPriceLabel) : '',
     ];

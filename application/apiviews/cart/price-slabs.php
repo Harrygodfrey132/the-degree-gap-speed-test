@@ -9,5 +9,7 @@ MyUtility::dieJsonSuccess([
     'total_price' => MyUtility::formatMoney($totalPrice, false),
     'total_price_display' => MyUtility::formatMoney($totalPrice),
     'subscription_text' => Label::getLabel('LBL_SUBSCRIPTION_HELP_TEXT'),
-    'subscription_weeks' => str_replace('{weeks}', $subWeek, Label::getLabel('LBL_REPEAT_ON_EVERY_{weeks}_WEEKS'))
+    'subscription_weeks' => str_replace('{weeks}', $subWeek, Label::getLabel('LBL_REPEAT_ON_EVERY_{weeks}_WEEKS')),
+    'address' => $address??new stdClass(),
+    'offline_sessions' => (int)User::offlineSessionsEnabled($teacher['user_id'])
 ]);

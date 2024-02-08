@@ -38,6 +38,8 @@ foreach ($allClasses as $class) {
         'canEscalateIssueTill' => 'To be updated',
         'repiss_id' => $class['repiss_id'],
         'playback_url' => $class['playback_url'],
+        'offline_session' => $class['grpcls_offline'],
+        'grpcls_address' => $class['grpcls_address']??new stdClass(),
     ]);
 }
 MyUtility::dieJsonSuccess([

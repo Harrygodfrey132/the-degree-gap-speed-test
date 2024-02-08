@@ -62,6 +62,10 @@ foreach ($cartItems[Cart::GCLASS] as $key => $class) {
             'title' => Label::getLabel('LBL_END_TIME'),
             'value' => MyDate::formatDate($class['grpcls_end_datetime'])
         ],
+        [
+            'title' => Label::getLabel('LBL_CLASS_ADDRESS'),
+            'value' => $class['address'] ?? new stdClass()
+        ]
     ];
 }
 foreach ($cartItems[Cart::PACKGE] as $key => $package) {
@@ -86,6 +90,10 @@ foreach ($cartItems[Cart::PACKGE] as $key => $package) {
             'title' => Label::getLabel('LBL_TOTAL_CLASSES'),
             'value' => count($package['classes'])
         ],
+        [
+            'title' => Label::getLabel('LBL_PACKAGE_ADDRESS'),
+            'value' => $package['address'] ?? new stdClass()
+        ]
     ];
 }
 
