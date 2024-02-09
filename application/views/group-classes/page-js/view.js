@@ -23,7 +23,7 @@ $("document").ready(function () {
 
     viewAddress = function (id) {
         fcom.ajax(fcom.makeUrl('GroupClasses', 'viewAddress'), {id}, function (resp) {
-            $.facebox(resp, 'facebox-medium');
+            $.yocoachmodal(resp, { 'size': 'modal-lg' });
         });
     };
 

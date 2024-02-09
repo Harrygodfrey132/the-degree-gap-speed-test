@@ -32,16 +32,16 @@ $.datepicker.setDefaults($.datepicker.regional['']);
         search(document.txnSrchFrm);
     };
     closeForm = function () {
-        $(document).trigger('close.facebox');
+        $.yocoachmodal.close();
     }
     redeemGiftcardForm = function () {
         fcom.ajax(fcom.makeUrl('Wallet', 'giftcard-redeem-form'), '', function (res) {
-            $.facebox(res, 'facebox-small');
+            $.yocoachmodal(res,{'size':'modal-md'});
         });
     };
     addMoney = function () {
         fcom.ajax(fcom.makeUrl('Wallet', 'addMoney'), '', function (response) {
-            $.facebox(response, 'facebox-small');
+            $.yocoachmodal(response,{'size':'modal-md'});
         });
     };
     setupAddMoney = function (frm) {
@@ -67,7 +67,7 @@ $.datepicker.setDefaults($.datepicker.regional['']);
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Wallet', 'reedemGiftcard'), fcom.frmData(frm), function (res) {
-            $(document).trigger('close.facebox');
+            $.yocoachmodal.close();
             document.location.reload();
         });
     };

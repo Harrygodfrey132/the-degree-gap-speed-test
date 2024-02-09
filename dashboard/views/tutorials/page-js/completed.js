@@ -8,7 +8,7 @@ $(function () {
     };
     feedbackForm = function (ordcrsId) {
         fcom.ajax(fcom.makeUrl('Tutorials', 'feedbackForm'), { 'ordcrs_id': ordcrsId }, function (res) {
-            $.facebox(res);
+            $.yocoachmodal(res);
         });
     };
     feedbackSetup = function (frm) {
@@ -16,7 +16,7 @@ $(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Tutorials', 'feedbackSetup'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             $('.reviewFrmJs').removeAttr('onclick').addClass('btn--disabled');
         });
     };

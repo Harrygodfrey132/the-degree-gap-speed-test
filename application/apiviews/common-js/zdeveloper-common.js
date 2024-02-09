@@ -135,7 +135,7 @@ $(document).ready(function () {
     signinForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'loginForm'), 'isPopUp=' + 1, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response,{'size':'modal-lg'});
         });
     };
     signinSetup = function (frm) {
@@ -154,7 +154,7 @@ $(document).ready(function () {
     signupForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'signupForm'), '', function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response,{'size':'modal-lg'});
         });
     };
     signupSetup = function (frm) {
@@ -162,7 +162,7 @@ $(document).ready(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('GuestUser', 'signupSetup'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             frm.reset();
             setTimeout(function () {
                 (res.redirectUrl) ?  window.location.href = res.redirectUrl :  window.location.reload();  
@@ -247,7 +247,7 @@ $(document).ready(function () {
     cookieConsentForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('CookieConsent', 'form'), '', function (res) {
-            $.facebox(res, 'facebox-medium cookies-popup');
+            $.yocoachmodal(res, { 'size': 'modal-lg', 'addClass': 'cookies-popup' });
         });
     };
     cookieConsentSetup = function (form) {
@@ -256,7 +256,7 @@ $(document).ready(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('CookieConsent', 'setup'), fcom.frmData(form), function (res) {
             $('.cookie-alert').remove();
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     teacherSetup = function (frm) {
@@ -348,7 +348,7 @@ $(document).ready(function () {
     });
 
     $(document).on('click', '.play-video', function () {
-        $.facebox('<iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe>');
+        $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>');
     });
 
 

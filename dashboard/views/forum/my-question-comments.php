@@ -42,10 +42,11 @@ foreach ($records as $sn => $comment) {
 }
 ?>
 
-<div class="facebox-panel">
-    <div class="facebox-panel__body padding-bottom-0">
-<?php echo $tbl->getHtml(); ?>
-    </div>
+<div class="modal-header">
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body">
+    <?php echo $tbl->getHtml(); ?>
 </div>
 <?php
 $postedData['page'] = $page;

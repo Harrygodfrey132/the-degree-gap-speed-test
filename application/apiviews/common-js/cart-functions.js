@@ -38,7 +38,7 @@ var cart = {
         cart.prop.ordles_duration = (duration != '') ? duration : parseInt($('input[name="ordles_duration[' + cart.prop.ordles_tlang_id + ']"]:checked').val());
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "langSlots"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
             cart.selectLanguage(cart.prop.ordles_tlang_id);
         });
     },
@@ -50,7 +50,7 @@ var cart = {
         cart.prop.ordles_type = (type != '') ? type : parseInt($('input[name="ordles_type"]:checked').val());
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "priceSlabs"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
             cart.prop.slots = [];
         });
     },
@@ -62,14 +62,14 @@ var cart = {
         cart.prop.ordles_type = type;
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "viewCalendar"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     trailCalendar(teacherId) {
         fcom.process();
         cart.prop.ordles_type = FTRAIL_TYPE;
         fcom.ajax(fcom.makeUrl("Cart", "trailCalendar"), {teacherId: teacherId}, function (response) {
-            $.facebox(response, "facebox-large");
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     addLesson: function () {
@@ -87,7 +87,7 @@ var cart = {
                     cart.confirmOrder(document.checkoutForm);
                 }
             } else {
-                $.facebox(response);
+                $.yocoachmodal(response, { 'size': 'modal-xl' });
             }
         });
     },
@@ -103,19 +103,19 @@ var cart = {
             cart.prop.endTime.push(cart.prop.slots[elements].ordles_endtime);
         }
         fcom.ajax(fcom.makeUrl("Cart", "addSubscription"), cart.prop, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     addClass: function (classId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "addClass"), {grpcls_id: classId}, function (response) {
-            $.facebox(response, "facebox-large");
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     addPackage: function (packageId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "addPackage"), {packageId: packageId}, function (response) {
-            $.facebox(response, "facebox-large");
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     selectWallet: function (checked) {
@@ -126,7 +126,7 @@ var cart = {
         fcom.process();
         var orderType = document.checkoutForm.order_type.value;
         fcom.ajax(fcom.makeUrl("Cart", "paymentSummary", [orderType]), fcom.frmData(document.checkoutForm), function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     confirmOrder: function (form) {
@@ -156,13 +156,13 @@ var cart = {
         }
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "applyCoupon"), fcom.frmData(document.checkoutForm), function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     removeCoupon: function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl("Cart", "removeCoupon"), fcom.frmData(document.checkoutForm), function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
     toggleLanguage: function () {
@@ -240,7 +240,7 @@ var cart = {
         }
     },
 };
-$(document).bind("afterClose.facebox", function () {
+$(document).on("hidden.bs.modal", "#" + ele, function () {
     cart.prop.ordles_teacher_id = 0;
     cart.prop.ordles_tlang_id = 0;
     cart.prop.ordles_duration = 0;

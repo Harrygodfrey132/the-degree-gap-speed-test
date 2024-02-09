@@ -54,7 +54,7 @@ function reloadPage(time) {
     }
 }
 cancel = function () {
-    $.facebox.close();
+    $.yocoachmodal.close();
 };
 getBadgeCount = function () {
     fcom.updateWithAjax(fcom.makeUrl('Dashboard', 'getBadgeCounts'), '', function (response) {
@@ -80,7 +80,7 @@ cookieConsentForm = function (inFacebox) {
     inFacebox = (inFacebox) ? inFacebox : false;
     fcom.ajax(fcom.makeUrl('CookieConsent', 'form', [], confFrontEndUrl), '', function (res) {
         if (inFacebox) {
-            $.facebox(res, 'facebox-medium cookies-popup');
+            $.yocoachmodal(res, { 'size': 'modal-lg cookies-popup' });
             return;
         }
         $('#formBlock-js').html(res);
@@ -92,7 +92,7 @@ cookieConsentSetup = function (form) {
     }
     fcom.updateWithAjax(fcom.makeUrl('CookieConsent', 'setup', [], confFrontEndUrl), fcom.frmData(form), function (res) {
         $('.cookie-alert').remove();
-        $.facebox.close();
+        $.yocoachmodal.close();
     });
 };
 $(document).ready(function () {
@@ -169,7 +169,7 @@ $(document).ready(function () {
     };
     signinForm = function () {
         fcom.ajax(fcom.makeUrl('GuestUser', 'loginForm', [], confFrontEndUrl), 'isPopUp=' + 1, function (response) {
-            $.facebox(response);
+            $.yocoachmodal(response);
         });
     };
     signinSetup = function (frm) {
@@ -218,7 +218,7 @@ $(document).ready(function () {
             fcom.ajax(fcom.makeUrl('Custom', 'updateUserCookies', [], confFrontEndUrl), '', function (t) {
                 $(".cookie-alert").hide('slow');
                 $(".cookie-alert").remove();
-                $.facebox.close();
+                $.yocoachmodal.close();
             });
         });
         $(".tabs-content-js").hide();

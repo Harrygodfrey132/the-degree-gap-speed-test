@@ -27,15 +27,14 @@ $fldBtnSubmit = $frm->getField('btn_submit');
 $fldBtnSubmit->developerTags['col'] = 6;
 
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
-        <h4><?php
-            $heading = Label::getLabel('LBL_{type}_YOUR_EXPERIENCE');
-            $type = ($qualificationId > 0) ? 'Edit' : 'Add';
-            echo str_replace(['{type}'], [$type], $heading);
-            ?></h4>
-    </div>
-    <div class="facebox-panel__body padding-bottom-5">
-        <?php echo $frm->getFormHtml(); ?>
-    </div>
+<div class="modal-header">
+    <h4><?php
+        $heading = Label::getLabel('LBL_{type}_YOUR_EXPERIENCE');
+        $type = ($qualificationId > 0) ? 'Edit' : 'Add';
+        echo str_replace(['{type}'], [$type], $heading);
+        ?></h4>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body">
+    <?php echo $frm->getFormHtml(); ?>
 </div>

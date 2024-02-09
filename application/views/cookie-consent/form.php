@@ -18,18 +18,22 @@ $statisticsField->developerTags['cbHtmlBeforeCheckbox'] = '<span class="checkbox
 $statisticsField->developerTags['cbHtmlAfterCheckbox'] = '<i class="input-helper"></i></span>';
 $submitButton = $form->getField('btn_submit');
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
-        <h4><?php echo Label::getLabel('LBL_COOKIE_CONSENT_HEADING'); ?></h4>
-        <div class="tabs tabs--line border-bottom-0">
+<div class="modal-header">
+    <h4><?php echo Label::getLabel('LBL_COOKIE_CONSENT_HEADING'); ?></h4>
+
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body">
+    <div class="form-edit-head">
+        <nav class="tabs tabs--line border-bottom-0">
             <ul>
                 <li class="is-active"><a href="javascript:void(0);" class="tab-a" data-id="tab_necessary"><?php echo Label::getLabel('LBL_NECESSARY'); ?></a></li>
                 <li><a href="javascript:void(0);" class="tab-a" data-id="tab_preferences"><?php echo Label::getLabel('LBL_PREFERENCES'); ?></a></li>
                 <li><a href="javascript:void(0);" class="tab-a" data-id="tab_statistics"><?php echo Label::getLabel('LBL_STATISTICS'); ?></a></li>
             </ul>
-        </div>
+        </nav>
     </div>
-    <div class="facebox-panel__body">
+    <div class="form-edit-body">
         <?php echo $form->getFormTag(); ?>
         <div class="tabs-data">
             <div class="tab-div" data-id="tab_necessary">
@@ -66,7 +70,7 @@ $submitButton = $form->getField('btn_submit');
                 </div>
             </div>
         </div>
-        <div class="row form-action-sticky">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">
@@ -78,15 +82,15 @@ $submitButton = $form->getField('btn_submit');
             </div>
         </div>
         </form>
-        <?php echo $form->getExternalJS(); ?>
     </div>
+    <?php echo $form->getExternalJS(); ?>
 </div>
 <!--end of container-->
 <script>
     var necessaryField = '<?php echo CookieConsent::NECESSARY ?>';
-    $(document).ready(function () {
-       
-        $('.tab-a').click(function () {
+    $(document).ready(function() {
+
+        $('.tab-a').click(function() {
             $(".tab-div").addClass('d-none');
             $(".tab-div[data-id='" + $(this).attr('data-id') + "']").removeClass("d-none");
             $(".tab-a").parent().removeClass('is-active');

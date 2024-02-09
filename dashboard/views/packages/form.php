@@ -29,19 +29,22 @@ if ($isofflineEnabled) {
     $offlineFld->setFieldTagAttribute('onchange', 'showAddresses(this.value);');
 }
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
-        <h4><?php echo Label::getLabel('LBL_SETUP_CLASS_PACKAGE'); ?></h4>
+<div class="modal-header">
+    <h4><?php echo Label::getLabel('LBL_SETUP_CLASS_PACKAGE'); ?></h4>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body p-0">
+    <div class="form-edit-head">
         <div class="tabs tabs--line border-bottom-0">
             <ul>
                 <li class="is-active"><a href="javascript:void(0);"><?php echo Label::getLabel('LBL_GENERAL'); ?></a></li>
                 <?php foreach ($languages as $langId => $language) { ?>
                     <li><a href="javascript:void(0)" class="lang-li" data-id="<?php echo $langId; ?>" <?php if ($packageId > 0) { ?> onclick="langForm(<?php echo $packageId ?>, <?php echo $langId; ?>);" <?php } ?>><?php echo $language; ?></a></li>
                 <?php } ?>
-            </ul>
+            </ul>           
         </div>
     </div>
-    <div class="facebox-panel__body">
+    <div class="form-edit-body">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHTML('grpcls_id'); ?>
         <?php echo $frm->getFieldHTML('grpcls_offline_module'); ?>
@@ -308,7 +311,7 @@ if ($isofflineEnabled) {
                 <?php $counter++; ?>
             <?php } ?>
         <?php } ?>
-        <div class="row form-action-sticky">
+        <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">

@@ -6,15 +6,15 @@ threadForm = function (id, type) {
             var response = JSON.parse(res);
             loadThread(response);
         } else {
-            $.facebox(res, 'facebox-small');
+            $.yocoachmodal(res, { 'size': 'modal-md' });
         }
     });
 };
 
-loadThread = function (response){
+loadThread = function (response) {
     var form = document.createElement("form");
     form.setAttribute("method", 'POST');
-    form.setAttribute("action",fcom.makeUrl('Chats', '', [], confWebRootUrl));
+    form.setAttribute("action", fcom.makeUrl('Chats', '', [], confWebRootUrl));
     var hiddenField = document.createElement("input");
     hiddenField.setAttribute("name", 'thread_id');
     hiddenField.setAttribute("value", response.threadId);

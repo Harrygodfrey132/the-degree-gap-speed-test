@@ -3643,21 +3643,6 @@ div.tagsinput div {
 .switch-controls__colum-right {
   margin-left: auto; }
 
-.form-buttons-group .field_cover {
-  width: 100%;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 1rem; }
-  .form-buttons-group .field_cover input {
-    -webkit-box-flex: 1;
-        -ms-flex: 1;
-            flex: 1; }
-
-@media (max-width: 576px) {
-  .form-buttons-group .caption-wraper {
-    display: none; } }
-
 .window {
   position: relative;
   height: calc(100vh - 90px);
@@ -4910,8 +4895,10 @@ div.tagsinput div {
     display: none; } }
 
 .detail-group-row {
-  padding: var(--padding-8) var(--padding-10);
+  padding: var(--padding-8) var(--padding-6);
   border-bottom: 1px solid var(--color-gray-300); }
+  .detail-group-row:last-child {
+    border: none; }
   @media (max-width: 991px) {
     .detail-group-row {
       padding: var(--padding-5); } }

@@ -1,10 +1,10 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
+    <div class="modal-header">
         <h4><?php echo Label::getLabel('LBL_View_Lesson_Plan'); ?></h4>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
     <?php if (!empty($data)) { ?>
-        <div class="facebox-panel__body padding-bottom-5">
+        <div class="modal-body padding-bottom-5">
             <div class="content-repeated-container">
                 <div class="content-repeated">
                     <div class="row">
@@ -71,4 +71,3 @@
             </div>
         </div>
     <?php } ?>
-</div>

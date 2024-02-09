@@ -19,7 +19,7 @@ $(document).ready(function () {
     };
     form = function () {
         fcom.ajax(fcom.makeUrl('Giftcard', 'form'), '', function (response) {
-            $.facebox(response, 'facebox-medium');
+            $.yocoachmodal(response,{ 'size': 'modal-lg' });
         });
     };
     setup = function (frm) {

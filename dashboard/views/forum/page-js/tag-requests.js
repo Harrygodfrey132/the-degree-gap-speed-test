@@ -9,7 +9,7 @@ $(function () {
     edit = function (id)
     {
         fcom.ajax(fcom.makeUrl('ForumTagRequests', 'form', [id]), {}, function (response) {
-            $.facebox(response, 'facebox-small');
+            $.yocoachmodal(response);
         });
     };
 
@@ -17,7 +17,7 @@ $(function () {
     {
         fcom.updateWithAjax(fcom.makeUrl('ForumTagRequests', 'setup'), fcom.frmData(frm), function (response) {
             if ('1' == response.status) {
-                $.facebox.close();
+                $.yocoachmodal.close();
                 search();
             }
         });

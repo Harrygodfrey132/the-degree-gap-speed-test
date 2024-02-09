@@ -16,8 +16,8 @@ $(function () {
         search(document.searchFlashcardFrm);
     };
     form = function (id) {
-        fcom.ajax(fcom.makeUrl('Flashcards', 'form'), {flashcardId: id}, function (res) {
-            $.facebox(res, 'facebox-small');
+        fcom.ajax(fcom.makeUrl('Flashcards', 'form'), { flashcardId: id }, function (res) {
+            $.yocoachmodal(res, { 'size': 'modal-lg' });
         });
     };
     setup = function (frm) {
@@ -26,19 +26,19 @@ $(function () {
         }
         fcom.updateWithAjax(fcom.makeUrl('Flashcards', 'setup'), fcom.frmData(frm), function (res) {
             search(document.searchFlashcardFrm);
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     remove = function (id) {
         if (!confirm(langLbl.confirmRemove)) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('Flashcards', 'remove'), {cardId: id}, function (res) {
+        fcom.updateWithAjax(fcom.makeUrl('Flashcards', 'remove'), { cardId: id }, function (res) {
             search(document.searchFlashcardFrm);
         });
     };
     cancel = function () {
-        $.facebox.close();
+        $.yocoachmodal.close();
     };
     search(document.searchFlashcardFrm);
 });

@@ -252,7 +252,7 @@ $(document).ready(function() {
 
     showPreviewVideo = function (courseId) {
         fcom.ajax(fcom.makeUrl('Courses', 'previewVideo', [courseId]), '', function (resp) {
-            $.facebox(resp, 'facebox-medium');
+            $.yocoachmodal(resp,{ 'size': 'modal-lg' });
         });
     };
     $(document).bind('close.facebox', function() {

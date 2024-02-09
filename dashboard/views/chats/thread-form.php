@@ -14,12 +14,10 @@ $fld = $frm->getField('upload');
 $fld->htmlAfterField = "<small>" . $sizeLabel . ' & ' . $formatsLabel . '</small>';
 
 ?>
-
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
-        <h4><?php echo Label::getLabel('LBL_START_CONVERSATION'); ?></h4>
-    </div>
-    <div class="facebox-panel__body padding-bottom-0">
-        <?php echo $frm->getFormHtml(); ?>
-    </div>
+<div class="modal-header">
+    <h4><?php echo Label::getLabel('LBL_START_CONVERSATION'); ?></h4>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body">
+    <?php echo $frm->getFormHtml(); ?>
 </div>

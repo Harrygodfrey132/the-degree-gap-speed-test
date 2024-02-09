@@ -372,7 +372,7 @@ $(function() {
         var data = new FormData(frm);
         fcom.ajaxMultipart(fcom.makeUrl('LectureResources', 'setup'), data, function(res) {
             lectureResourceForm(res.lectureId, false);
-            $.facebox.close();
+            $.yocoachmodal.close();
         }, { fOutMode: 'json' });
     };
     uploadResource = function(id) {
@@ -388,7 +388,7 @@ $(function() {
     };
     getResources = function(lecId) {
         fcom.ajax(fcom.makeUrl('LectureResources', 'resources', [lecId]), '', function(res) {
-            $.facebox(res, 'facebox-medium padding-0');
+            $.yocoachmodal(res, { 'size': 'modal-lg', 'addClass' : 'padding-0' });
             lectureId = lecId;
             searchResources(document.frmResourceSearch);
         });

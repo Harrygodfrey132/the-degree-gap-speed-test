@@ -18,20 +18,19 @@ $frm->setFormTagAttribute('onsubmit', 'signinSetup(this); return(false);');
 $fld = $frm->getField('btn_submit');
 $fld->setFieldTagAttribute('class', 'btn--block');
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head -align-center">
-        <h4><?php echo Label::getLabel('LBL_LOGIN'); ?></h4>
+<div class="modal-header">
+    <h4><?php echo Label::getLabel('LBL_LOGIN'); ?></h4>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body pb-3">
+    <div>
+        <?php $this->includeTemplate('guest-user/_partial/learner-social-media-signup.php'); ?>
+        <?php echo $frm->getFormHtml(); ?>
     </div>
-    <div class="facebox-panel__body pb-3">
-        <div>
-            <?php $this->includeTemplate('guest-user/_partial/learner-social-media-signup.php'); ?>
-            <?php echo $frm->getFormHtml(); ?>
-        </div>
-        <div class="-align-center">
-            <p><?php echo Label::getLabel('LBL_DO_NOT_HAVE_AN_ACCOUNT?'); ?> <a href="javascript:void(0);" onClick="signupForm()" class="-link-underline link-color"><?php echo Label::getLabel('LBL_REGISTER'); ?></a></p>
-        </div>
-        <div class="-align-center">
-            <a href="<?php echo MyUtility::makeUrl('GuestUser', 'forgotPassword'); ?>" class="-link-underline"><?php echo Label::getLabel('LBL_Forgot_Password?'); ?></a>
-        </div>
+    <div class="-align-center">
+        <p><?php echo Label::getLabel('LBL_DO_NOT_HAVE_AN_ACCOUNT?'); ?> <a href="javascript:void(0);" onClick="signupForm()" class="-link-underline link-color"><?php echo Label::getLabel('LBL_REGISTER'); ?></a></p>
+    </div>
+    <div class="-align-center">
+        <a href="<?php echo MyUtility::makeUrl('GuestUser', 'forgotPassword'); ?>" class="-link-underline"><?php echo Label::getLabel('LBL_Forgot_Password?'); ?></a>
     </div>
 </div>

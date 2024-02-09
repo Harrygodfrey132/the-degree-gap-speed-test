@@ -19,8 +19,7 @@ if ($lastlangId == $tabLangId) {
 }
 $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
 ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
+    <div class="modal-header">
         <h4><?php echo Label::getLabel('LBL_SETUP_CLASS_PACKAGE'); ?></h4>
         <div class="tabs tabs--line border-bottom-0">
             <ul class="lang-list">
@@ -30,8 +29,9 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
                 <?php } ?>
             </ul>
         </div>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
-    <div class="facebox-panel__body">
+    <div class="modal-body">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHTML('gclang_grpcls_id'); ?>
         <?php echo $frm->getFieldHTML('gclang_lang_id'); ?>
@@ -116,7 +116,7 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
             </div>
         <?php } ?>
 
-        <div class="row form-action-sticky">
+        <div class="row">
             <div class="col-lg-3 col-sm-6 form-buttons-group">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">
@@ -131,4 +131,3 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
         </form>
         <?php echo $frm->getExternalJS(); ?>
     </div>
-</div>

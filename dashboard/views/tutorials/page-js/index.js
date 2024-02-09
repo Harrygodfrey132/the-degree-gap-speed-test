@@ -156,7 +156,7 @@ $(function () {
     };
     feedbackForm = function (ordcrsId) {
         fcom.ajax(fcom.makeUrl('Tutorials', 'feedbackForm'), { 'ordcrs_id': ordcrsId }, function (res) {
-            $.facebox(res, 'facebox-medium');
+            $.yocoachmodal(res,  { 'size': 'modal-lg' });
         });
     };
     feedbackSetup = function (frm) {
@@ -164,7 +164,7 @@ $(function () {
             return;
         }
         fcom.updateWithAjax(fcom.makeUrl('Tutorials', 'feedbackSetup'), fcom.frmData(frm), function (res) {
-            $.facebox.close();
+            $.yocoachmodal.close();
             $('.reviewFrmJs').removeAttr('onclick').addClass('btn--disabled');
         });
     };
@@ -202,7 +202,7 @@ $(function () {
             'lecnote_course_id' : courseId,
             'lecnote_ordcrs_id': ordcrsId,
         }, function (res) {
-            $.facebox(res);
+            $.yocoachmodal(res,{'size':'modal-lg'});
         });
     };
     $('body').on('input', '#notesKeywordJs', function () {
@@ -221,7 +221,7 @@ $(function () {
         fcom.updateWithAjax(fcom.makeUrl('LectureNotes', 'setup'), data, function (res) {
             clearNotesSearch();
             notesSearch(document.frmNotesSearch, false);
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     removeNotes = function (id) {

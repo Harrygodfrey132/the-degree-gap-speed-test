@@ -541,3 +541,41 @@ html[dir="rtl"],body[dir="rtl"]{
 
 
 
+.form-edit {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    &-head {
+      padding: 0 1.5rem;
+      border-bottom: 1px solid theme('color.gray.200');
+    }
+    &-body {
+      flex: 1 1 auto;
+      padding: 1.5rem;
+      position: relative;
+      .h3 {
+        font-size: 1rem;
+      }
+    }
+    &-foot {
+      border-top: 1px solid theme('color.gray.200');
+      position: sticky;
+      bottom: 0;
+      z-index: 1025;
+      background-color: #fff;
+      color:#000;
+      padding: 1.5rem 2rem; 
+    }
+  }
+
+  .form-buttons-group{
+    & .field_cover {
+        width: 100%;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;        
+    }    
+    @media(max-width:theme('breakpoints.sm','value')){
+    & .caption-wraper{display: none;}
+    }
+}

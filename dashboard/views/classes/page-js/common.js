@@ -1,8 +1,8 @@
 /* global fcom, langLbl, search */
 (function () {
     cancelForm = function (classId) {
-        fcom.ajax(fcom.makeUrl('Classes', 'cancelForm'), {classId: classId}, function (response) {
-            $.facebox(response, 'facebox-small');
+        fcom.ajax(fcom.makeUrl('Classes', 'cancelForm'), { classId: classId }, function (response) {
+            $.yocoachmodal(response, { 'size': 'modal-sm' });
         });
     };
     cancelSetup = function (form) {
@@ -16,13 +16,13 @@
                 } else {
                     reloadPage(0);
                 }
-                $.facebox.close();
+                $.yocoachmodal.close();
             }
         });
     };
     feedbackForm = function (classId) {
-        fcom.ajax(fcom.makeUrl('Classes', 'feedbackForm'), {classId: classId}, function (response) {
-            $.facebox(response, 'facebox-medium');
+        fcom.ajax(fcom.makeUrl('Classes', 'feedbackForm'), { classId: classId }, function (response) {
+            $.yocoachmodal(response);
         });
     };
     feedbackSetup = function (frm) {

@@ -1,29 +1,29 @@
     <?php
-defined('SYSTEM_INIT') or die('Invalid Usage.');
-$frm->setFormTagAttribute('id', 'experienceFrm');
-$frm->setFormTagAttribute('class', 'form');
-$frm->setFormTagAttribute('onsubmit', 'setupTeacherQualification(this); return(false);');
-$expType = $frm->getField('uqualification_experience_type');
-$institute = $frm->getField('uqualification_institute_name');
-$address = $frm->getField('uqualification_institute_address');
-$description = $frm->getField('uqualification_description');
-$startYear = $frm->getField('uqualification_start_year');
-$endYear = $frm->getField('uqualification_end_year');
-$title = $frm->getField('uqualification_title');
-$certificate = $frm->getField('certificate');
-$exts = implode(", ", Afile::getAllowedExts(Afile::TYPE_USER_QUALIFICATION_FILE));
-$fileSize = Afile::getAllowedUploadSize(Afile::TYPE_USER_QUALIFICATION_FILE);
-$fileSize = MyUtility::convertBitesToMb($fileSize) . ' ' . Label::getLabel('LBL_MB');
-$label = str_replace(['{size}', '{ext}'], [$fileSize, $exts], Label::getLabel('LBL_CERTIFICATE_MAX_SIZE_{size}_AND_ALLOWED_EXT_{ext}'));
-$certificate->htmlAfterField = "<small>" . $label . "</small>";
-$resetBtn = $frm->getField('btn_reset');
-$submitBtn = $frm->getField('btn_submit');
-?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head">
+    defined('SYSTEM_INIT') or die('Invalid Usage.');
+    $frm->setFormTagAttribute('id', 'experienceFrm');
+    $frm->setFormTagAttribute('class', 'form');
+    $frm->setFormTagAttribute('onsubmit', 'setupTeacherQualification(this); return(false);');
+    $expType = $frm->getField('uqualification_experience_type');
+    $institute = $frm->getField('uqualification_institute_name');
+    $address = $frm->getField('uqualification_institute_address');
+    $description = $frm->getField('uqualification_description');
+    $startYear = $frm->getField('uqualification_start_year');
+    $endYear = $frm->getField('uqualification_end_year');
+    $title = $frm->getField('uqualification_title');
+    $certificate = $frm->getField('certificate');
+    $exts = implode(", ", Afile::getAllowedExts(Afile::TYPE_USER_QUALIFICATION_FILE));
+    $fileSize = Afile::getAllowedUploadSize(Afile::TYPE_USER_QUALIFICATION_FILE);
+    $fileSize = MyUtility::convertBitesToMb($fileSize) . ' ' . Label::getLabel('LBL_MB');
+    $label = str_replace(['{size}', '{ext}'], [$fileSize, $exts], Label::getLabel('LBL_CERTIFICATE_MAX_SIZE_{size}_AND_ALLOWED_EXT_{ext}'));
+    $certificate->htmlAfterField = "<small>" . $label . "</small>";
+    $resetBtn = $frm->getField('btn_reset');
+    $submitBtn = $frm->getField('btn_submit');
+    ?>
+    <div class="modal-header">
         <h4><?php echo Label::getLabel('LBL_SETUP_RESUME'); ?></h4>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
-    <div class="facebox-panel__body">
+    <div class="modal-body">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHtml('uqualification_id'); ?>
         <div class="row">
@@ -172,7 +172,7 @@ $submitBtn = $frm->getField('btn_submit');
                 </div>
             </div>
         </div>
-        <div class="row form-action-sticky">
+        <div class="row text-right">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper">
@@ -186,4 +186,3 @@ $submitBtn = $frm->getField('btn_submit');
         </form>
         <?php echo $frm->getExternalJS(); ?>
     </div>
-</div>

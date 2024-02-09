@@ -17,7 +17,7 @@
     };
     form = function (packageId) {
         fcom.ajax(fcom.makeUrl("Packages", "form"), {packageId: packageId}, function (res) {
-            $.facebox(res, "facebox-medium");
+            $.yocoachmodal(res, { 'size': 'modal-lg' });
         });
     };
     setup = function (form, goToLangForm) {
@@ -32,7 +32,7 @@
                 langForm(res.packageId, langId);
                 return;
             }
-            $.facebox.close();
+            $.yocoachmodal.close();
         }, {fOutMode: 'json'});
     };
     showAddresses = function (isOffline) {
@@ -44,7 +44,7 @@
     };
     langForm = function (packageId, langId) {
         fcom.ajax(fcom.makeUrl("Packages", "langForm"), {packageId: packageId, langId: langId}, function (res) {
-            $.facebox(res, "facebox-medium");
+            $.yocoachmodal(res, { 'size': 'modal-lg' });
         });
     };
     langSetup = function (form, goToNext) {
@@ -57,7 +57,7 @@
                 $('.lang-list .is-active').next('li').find('a').trigger('click');
                 return;
             }
-            $.facebox.close();
+            $.yocoachmodal.close();
         });
     };
     cancelSetup = function (packageId) {
@@ -67,7 +67,7 @@
         fcom.updateWithAjax(fcom.makeUrl('Packages', 'cancelSetup'), {packageId: packageId}, function (res) {
             if (res.status == 1) {
                 search(document.frmPackageSearch);
-                $.facebox.close();
+                $.yocoachmodal.close();
             }
         });
     };

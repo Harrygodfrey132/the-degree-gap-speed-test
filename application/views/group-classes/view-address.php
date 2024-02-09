@@ -1,11 +1,10 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="facebox-panel">
-    <div class="facebox-panel__head padding-bottom-6">
-        <h5><?php echo Label::getLabel('LBL_GROUP_CLASS/PACKAGE_ADDRESS'); ?></h5>
-    </div>
-    <div class="facebox-panel__body padding-0">
-        <div id="map" style="aspect-ratio:2/1"></div>
-    </div>
+<div class="modal-header padding-bottom-6">
+    <h5><?php echo Label::getLabel('LBL_GROUP_CLASS/PACKAGE_ADDRESS'); ?></h5>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body">
+    <div id="map" style="aspect-ratio:2/1"></div>
 </div>
 <script>
     var lat = <?php echo $address['usradd_latitude'] ?? 0 ?>;
