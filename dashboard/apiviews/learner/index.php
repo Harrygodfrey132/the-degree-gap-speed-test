@@ -10,7 +10,7 @@ if (!empty($upComingLessons)) {
     $reportIssueDuration = FatApp::getConfig('CONF_REPORT_ISSUE_HOURS_AFTER_COMPLETION');
     $escalateIssueDuration = FatApp::getConfig('CONF_ESCALATED_ISSUE_HOURS_AFTER_RESOLUTION');
     $lessonTitle = Label::getLabel('LBL_{title}_WITH_{name}');
-    foreach ($upComingLessons as $lesson) {
+foreach ($upComingLessons as $lesson) {
         array_push($lessons, [
             'ordles_id' => $lesson['ordles_id'],
             'user_id' => $lesson['user_id'],
@@ -47,7 +47,9 @@ if (!empty($upComingLessons)) {
             'canCancelTill' => date('Y-m-d H:i:s', strtotime($lesson['ordles_lesson_starttime'] . ' - ' . $cancelDuration . ' hour')),
             'canRescheduleTill' => date('Y-m-d H:i:s', strtotime($lesson['ordles_lesson_starttime'] . ' - ' . $rescheduleDuration . ' hour')),
             'canReportIssueTill' => date('Y-m-d H:i:s', strtotime($lesson['ordles_lesson_endtime'] . ' + ' . $reportIssueDuration . ' hour')),
-            'canEscalateIssueTill' => 'To be updated'
+            'canEscalateIssueTill' => 'To be updated',
+            'offline' => $lesson['ordles_offline'],
+            'address' => $lesson['ordles_address'],
         ]);
     }
     $upcomingSession = [
@@ -96,7 +98,9 @@ if (!empty($upComingClasses)) {
             'escalateIssueTime' => $escalateIssueDuration * 60,
             'canCancelTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $cancelDuration . ' hour')),
             'canReportIssueTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_end_datetime'] . ' + ' . $reportIssueDuration . ' hour')),
-            'canEscalateIssueTill' => 'To be updated'
+            'canEscalateIssueTill' => 'To be updated',
+            'offline' => $class['grpcls_offline'],
+            'address' => $class['ordcls_address'],
         ]);
     }
     $classStartUnix = $classes[0]['grpcls_starttime_unix'];

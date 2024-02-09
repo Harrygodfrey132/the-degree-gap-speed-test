@@ -2,8 +2,6 @@
 
 $pmethodField = $checkoutForm->getField('order_pmethod_id');
 $summary = [];
-print_r($cartItems);
-die();
 foreach ($cartItems[Cart::LESSON] as $key => $value) {
     $summary = [
         [
@@ -21,12 +19,15 @@ foreach ($cartItems[Cart::LESSON] as $key => $value) {
         [
             'title' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'value' => $value['ordles_tlang']
-        ],
-        [
+        ]
+
+    ];
+    if ($value['ordles_address_id']) {
+        $summary[] =    [
             'title' => Label::getLabel('LBL_ADDRESS'),
             'value' => $value['ordles_address']
-        ]
-    ];
+        ];
+    }
 }
 if (!empty($cartItems[Cart::SUBSCR])) {
     $subscr = $cartItems[Cart::SUBSCR];
@@ -46,12 +47,14 @@ if (!empty($cartItems[Cart::SUBSCR])) {
         [
             'title' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'value' => $subscr['ordles_tlang']
-        ],
-        [
-            'title' => Label::getLabel('LBL_ADDRESS'),
-            'value' => $value['ordles_address']
         ]
     ];
+    if ($subscr['ordles_address_id']) {
+        $summary[] =    [
+            'title' => Label::getLabel('LBL_ADDRESS'),
+            'value' => $subscr['ordles_address']
+        ];
+    }
 }
 foreach ($cartItems[Cart::GCLASS] as $key => $class) {
     $summary = [
@@ -70,12 +73,14 @@ foreach ($cartItems[Cart::GCLASS] as $key => $class) {
         [
             'title' => Label::getLabel('LBL_END_TIME'),
             'value' => MyDate::formatDate($class['grpcls_end_datetime'])
-        ],
-        [
-            'title' => Label::getLabel('LBL_CLASS_ADDRESS'),
-            'value' => $class['ordcls_address']
         ]
     ];
+    if ($class['grpcls_address_id']) {
+        $summary[] =    [
+            'title' => Label::getLabel('LBL_CLASS_ADDRESS'),
+            'value' => $class['ordcls_address']
+        ];
+    }
 }
 foreach ($cartItems[Cart::PACKGE] as $key => $package) {
     $summary = [
@@ -99,11 +104,14 @@ foreach ($cartItems[Cart::PACKGE] as $key => $package) {
             'title' => Label::getLabel('LBL_TOTAL_CLASSES'),
             'value' => count($package['classes'])
         ],
-        [
+
+    ];
+    if ($class['grpcls_address_id']) {
+        $summary[] =    [
             'title' => Label::getLabel('LBL_PACKAGE_ADDRESS'),
             'value' => $package['ordcls_address']
-        ]
-    ];
+        ];
+    }
 }
 
 
