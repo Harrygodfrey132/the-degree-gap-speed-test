@@ -2,7 +2,7 @@
 (function () {
     cancelForm = function (classId) {
         fcom.ajax(fcom.makeUrl('Classes', 'cancelForm'), { classId: classId }, function (response) {
-            $.yocoachmodal(response, { 'size': 'modal-sm' });
+            $.yocoachmodal(response, { 'size': 'modal-md' });
         });
     };
     cancelSetup = function (form) {

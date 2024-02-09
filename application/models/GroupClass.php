@@ -696,12 +696,12 @@ class GroupClass extends MyAppModel
         }
         $srch->doNotCalculateRecords();
         $class = FatApp::getDb()->fetch($srch->getResultSet(), 'grpcls_id');
-        if ($class['grpcls_offline']) {
-            $class['address'] = $this->getClassAddress($class, $langId);
-        }
         if (empty($class)) {
             $this->error = Label::getLabel('LBL_CLASS_NOT_FOUND');
             return false;
+        }
+        if ($class['grpcls_offline']) {
+            $class['address'] = $this->getClassAddress($class, $langId);
         }
         return $class;
     }
