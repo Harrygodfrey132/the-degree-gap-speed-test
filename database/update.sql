@@ -434,6 +434,22 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Invite your friends to {webs
 UPDATE `tbl_language_labels` SET `label_caption` = 'قم بدعوة أصدقائك إلى {website_name}، إذا قاموا بالتسجيل، فستحصل أنت وصديقك على مكافآت..!!' WHERE `label_key` = 'ASR_REFER_FRIEND_INVITE_INFO_TEXT' and label_lang_id = 2;
 
 
+INSERT INTO `tbl_app_labels` (`applbl_lang_id`, `applbl_key`, `applbl_value`) VALUES
+(1, 'appReferFriend', 'Refer Your Friend & Earn'),
+(1, 'appRedeemNow', 'Redeen Now'),
+(1, 'appRewardsPoint', 'Rewards Points'),
+(2, 'appReferFriend', 'Refer Your Friend & Earn'),
+(2, 'appRedeemNow', 'Redeen Now'),
+(2, 'appRewardsPoint', 'Rewards Points'),
+(1, 'appShareDescription', 'Invite your friends to %s, if they sign-up, you and your friend will get earn rewards..!!'),
+(2, 'appShareDescription', 'قم بدعوة أصدقائك إلى %s، إذا قاموا بالتسجيل، فستحصل أنت وصديقك على مكافآت..!!'),
+(1, 'appShareLink', 'Share the Referral Link'),
+(2, 'appShareLink', 'Share the Referral Link'),
+(1, 'appTrackRewards', 'Track Your Reward Points'),
+(2, 'appTrackRewards', 'Track Your Reward Points'),
+(1, 'appConfirmRedeemRewards', 'Are you sure you want to redeem these points to wallet?'),
+(2, 'appConfirmRedeemRewards', 'Are you sure you want to redeem these points to wallet?');
+
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.8.1.20231109' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 ALTER TABLE `tbl_plan_lessons` DROP PRIMARY KEY;
@@ -761,12 +777,6 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'One Time Online Trial Lesson
 ALTER TABLE `tbl_blog_post_categories` DROP COLUMN `bpcategory_featured`;
 
 
-ALTER TABLE `tbl_order_classes` ADD `ordcls_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcls_affiliate_commission`;
-ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordles_affiliate_commission`;
-
-ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
-
-
 --
 ---- Affiliate Module
 ----
@@ -915,4 +925,9 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.0.20240201' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 ALTER TABLE `tbl_user_settings` CHANGE `user_zoom_status` `user_zoom_status` TINYINT(1) NOT NULL DEFAULT '0'; 
+ALTER TABLE `tbl_order_classes` ADD `ordcls_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcls_affiliate_commission`;
+ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordles_affiliate_commission`;
+
+ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
+
 

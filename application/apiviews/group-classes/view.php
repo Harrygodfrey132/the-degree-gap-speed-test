@@ -38,6 +38,8 @@ $class = [
     'userProfileLink' => MyUtility::makeFullUrl('Teachers', 'view', [$class['user_username']]),
     'groupClassLink' => MyUtility::makeFullUrl('GroupClasses', 'view', [$class['grpcls_slug']]),
     'canBookClass' => $class['canBookClass'],
+    'offline_session' => $class['grpcls_offline'],
+    'grpcls_address' => $class['grpcls_address'] ?? new stdClass(),
     'package_classes' => []
 ];
 foreach ($pkgclses as $pkgcls) {

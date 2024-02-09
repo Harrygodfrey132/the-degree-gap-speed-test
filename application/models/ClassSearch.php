@@ -574,6 +574,7 @@ class ClassSearch extends YocoachSearch
             'ordcls.ordcls_reward_discount' => 'ordcls_reward_discount',
             'ordcls.ordcls_refund' => 'ordcls_refund',
             'ordcls.ordcls_status' => 'ordcls_status',
+            'ordcls.ordcls_address' => 'ordcls_address',
             'ordcls.ordcls_updated' => 'ordcls_updated',
             'ordcls.ordcls_reviewed' => 'ordcls_reviewed',
             'ordcls.ordcls_teacher_paid' => 'ordcls_teacher_paid',

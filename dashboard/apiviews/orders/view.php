@@ -66,6 +66,14 @@ switch ($order['order_type']) {
                 [
                     'title' => Label::getLabel('LBL_PRICE'),
                     'value' => MyUtility::formatMoney($subOrder['ordles_amount']) . '/' . Label::getLabel('LBL_Lesson'),
+                ],
+                [
+                    'title' => Label::getLabel('LBL_LESSON_TYPE'),
+                    'value' => (int)$subOrder['is_offline']?Label::getLabel('LBL_OFFLINE'):'',
+                ],
+                [
+                    'title' => Label::getLabel('LBL_ADDRESS'),
+                    'value' => $subOrder['teacher_address'],
                 ]
         );
         break;
@@ -87,6 +95,14 @@ switch ($order['order_type']) {
                 [
                     'title' => Label::getLabel('LBL_PRICE'),
                     'value' => MyUtility::formatMoney($subOrder['ordcls_amount']) . '/' . Label::getLabel('LBL_CLASS'),
+                ],
+                [
+                    'title' => Label::getLabel('LBL_CLASS_TYPE'),
+                    'value' => (int)$subOrder['is_offline']?Label::getLabel('LBL_OFFLINE'):'',
+                ],
+                [
+                    'title' => Label::getLabel('LBL_ADDRESS'),
+                    'value' => $subOrder['teacher_address'],
                 ]
         );
         break;

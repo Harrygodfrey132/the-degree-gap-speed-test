@@ -1,7 +1,6 @@
 <?php
 
 $pmethodField = $checkoutForm->getField('order_pmethod_id');
-$cartNetAmount = $cartTotal - $cartDiscount;
 $summary = [];
 foreach ($cartItems[Cart::LESSON] as $key => $value) {
     $summary = [
@@ -20,8 +19,15 @@ foreach ($cartItems[Cart::LESSON] as $key => $value) {
         [
             'title' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'value' => $value['ordles_tlang']
-        ],
+        ]
+
     ];
+    if ($value['ordles_address_id']) {
+        $summary[] =    [
+            'title' => Label::getLabel('LBL_ADDRESS'),
+            'value' => $value['ordles_address']
+        ];
+    }
 }
 if (!empty($cartItems[Cart::SUBSCR])) {
     $subscr = $cartItems[Cart::SUBSCR];
@@ -41,8 +47,14 @@ if (!empty($cartItems[Cart::SUBSCR])) {
         [
             'title' => Label::getLabel('LBL_TEACH_LANGUAGE'),
             'value' => $subscr['ordles_tlang']
-        ],
+        ]
     ];
+    if ($subscr['ordles_address_id']) {
+        $summary[] =    [
+            'title' => Label::getLabel('LBL_ADDRESS'),
+            'value' => $subscr['ordles_address']
+        ];
+    }
 }
 foreach ($cartItems[Cart::GCLASS] as $key => $class) {
     $summary = [
@@ -61,8 +73,14 @@ foreach ($cartItems[Cart::GCLASS] as $key => $class) {
         [
             'title' => Label::getLabel('LBL_END_TIME'),
             'value' => MyDate::formatDate($class['grpcls_end_datetime'])
-        ],
+        ]
     ];
+    if ($class['grpcls_address_id']) {
+        $summary[] =    [
+            'title' => Label::getLabel('LBL_CLASS_ADDRESS'),
+            'value' => $class['ordcls_address']
+        ];
+    }
 }
 foreach ($cartItems[Cart::PACKGE] as $key => $package) {
     $summary = [
@@ -86,13 +104,27 @@ foreach ($cartItems[Cart::PACKGE] as $key => $package) {
             'title' => Label::getLabel('LBL_TOTAL_CLASSES'),
             'value' => count($package['classes'])
         ],
+
     ];
+    if ($class['grpcls_address_id']) {
+        $summary[] =    [
+            'title' => Label::getLabel('LBL_PACKAGE_ADDRESS'),
+            'value' => $package['ordcls_address']
+        ];
+    }
 }
+
 
 if (!empty($appliedCoupon['coupon_id'])) {
     array_push($summary, [
         'title' => Label::getLabel('LBL_COUPON_DISCOUNT'),
         'value' => MyUtility::formatMoney($appliedCoupon['coupon_discount'])
+    ]);
+}
+if ($appliedReward == AppConstant::YES) {
+    array_push($summary, [
+        'title' => Label::getLabel('LBL_REWARD_DISCOUNT'),
+        'value' => MyUtility::formatMoney($rewardDiscount)
     ]);
 }
 if ($addAndPay == AppConstant::YES && $walletBalance > 0 && $walletBalance < $cartNetAmount) {
@@ -119,6 +151,13 @@ foreach ($pmethodField->options as $id => $name) {
         'name' => ($id != $walletPayId) ? $name : str_replace(['{balance}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_WALLET_BALANCE_({balance})'))
     ];
 }
+$rewards = [
+    'rewardBalance' => $rewardBalance,
+    'rewardAmount' => MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance)),
+    'rewardDiscount' => MyUtility::formatMoney($rewardDiscount),
+    'isRewardApplied' => $appliedReward
+];
+
 $paymentNote = str_replace("{currencycode}", $currencyData['currency_code'], Label::getLabel('LBL_ALL_PURCHASES_ARE_IN_{currencycode}'));
 $paymentNote .= ' ' . Label::getLabel('LBL_FOREIGN_TRANSACTION_FEES_MIGHT_APPLY_ACCORDING_TO_YOUR_BANK_POLICIES');
 MyUtility::dieJsonSuccess([
@@ -126,7 +165,6 @@ MyUtility::dieJsonSuccess([
     'summary' => $summary,
     'paymentNote' => $paymentNote,
     'paymentMethods' => $paymentMethods,
-    'walletBalance' => $walletBalance,
     'walletBalance' => $walletBalance,
     'walletPayId' => $walletPayId,
     'availableCoupons' => array_values($availableCoupons),
@@ -136,5 +174,6 @@ MyUtility::dieJsonSuccess([
     'addAndPay' => FatUtility::int($addAndPay),
     'addAndPayText' => str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')),
     'appliedCoupon' => (!empty($appliedCoupon)) ? $appliedCoupon : new stdClass(),
+    'rewards' => $rewards,
     'minimumRewardPointUsage' => FatUtility::int(FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE'))
 ]);
