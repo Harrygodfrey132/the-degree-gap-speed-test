@@ -380,7 +380,7 @@ class PackagesController extends DashboardController
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, 9999);
         if (User::offlineSessionsEnabled($this->siteUserId)) {
-            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType());
+            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
             $fld->requirements()->setRequired();
             $usrAddress = new UserAddresses($this->siteUserId);
             $addresses = $usrAddress->getoptions($this->siteLangId);
