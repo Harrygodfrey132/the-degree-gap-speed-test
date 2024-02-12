@@ -79,6 +79,7 @@ class BlogCommentsController extends AdminBaseController
      */
     public function view($commentId)
     {
+        $this->objPrivilege->canEditBlogComments();
         $commentId = FatUtility::int($commentId);
         if ($commentId < 1) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
