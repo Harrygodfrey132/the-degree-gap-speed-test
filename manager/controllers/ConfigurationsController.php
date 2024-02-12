@@ -757,7 +757,7 @@ class ConfigurationsController extends AdminBaseController
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_DEFAULT_RADIUS_SEARCH_INFO") . "</small>";
                 
                 $fld = $frm->addIntegerField(Label::getLabel("LBL_END_SESSION_DURATION(HOURS)"), "CONF_TEACHER_END_SESSION_DURATION");
-                $fld->requirements()->setRange(0, 20);
+                $fld->requirements()->setRange(1, 20);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_TEACHER_SESSION_END_DURATION_INFO") . "</small>";
                 break;
             case Configurations::FORM_AFFILIATE_SETTINGS:
