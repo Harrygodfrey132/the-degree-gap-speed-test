@@ -11,7 +11,7 @@ $fld = $frmSrch->getField('status');
 $fld->setWrapperAttribute('class', 'col-md-12');
 $fld->changeCaption('');
 $submitFld = $frmSrch->getField('btn_submit');
-$submitFld->setWrapperAttribute('class', 'col-md-12');
+$submitFld->setWrapperAttribute('class', 'col-md-12 form-buttons-group');
 ?>
 <!-- [ PAGE ========= -->
 <!-- <main class="page"> -->
