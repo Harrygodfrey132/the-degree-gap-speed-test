@@ -577,15 +577,16 @@ class TeachersController extends MyAppController
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $settings = FatApp::getDb()->fetch($srch->getResultSet());
+
         $resourceState = (!empty($headers['X-Goog-Resource-State'])) ? $headers['X-Goog-Resource-State'] : '';
         if ($resourceState == 'sync') {
             exit();
         }
         $googleCalendar = new GoogleCalendar($userId);
-        if(!$googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token'])) {
+        if (!$googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token'])) {
             $error = json_decode($googleCalendar->getError(), true);
-            if ($error['code'] == 410) {
-                $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 1);
+            if ($error['code'] ?? 0 == 410) {
+                $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
                 if (!$googleCalendar->addGoogleCalendarEvents($settings['user_google_token'], null, $syncDays)) {
                     return false;
                 }

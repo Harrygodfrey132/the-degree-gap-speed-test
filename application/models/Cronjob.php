@@ -513,9 +513,9 @@ class Cronjob
     */
     public function syncGoogleCalEvents()
     {
-        $days = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 1);
-        $srch = new SearchBase(User::DB_TBL, 'user');
-        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.user_id', 'us');
+        $days = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
+        $srch = new SearchBase(User::DB_TBL, 'users');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'users.user_id = us.user_id', 'us');
         $srch->addMultipleFields([
             'user_google_event_watch_id',
             'user_google_event_watch_expiration',
@@ -533,7 +533,7 @@ class Cronjob
         $resultSet = $srch->getResultSet();
         while ($user = FatApp::getDb()->fetch($resultSet)) {
             $syncDays = $days - $user['dayCount'];
-            $googleCalendar = new GoogleCalendarEvent($user['user_id']);
+            $googleCalendar = new GoogleCalendarEvent($user['user_id'], 0, 0);
             if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'], $syncDays)) {
                 return $googleCalendar->getError();
             }
@@ -545,11 +545,11 @@ class Cronjob
      * Watch For Calendar Changes
      * 
      * @return string
-    */
+     */
     public function watchForCalendarChanges()
     {
-        $srch = new SearchBase(User::DB_TBL, 'user');
-        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'user.user_id = us.user_id', 'us');
+        $srch = new SearchBase(User::DB_TBL, 'users');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'users.user_id = us.user_id', 'us');
         $srch->addMultipleFields([
             'user_google_event_watch_id',
             'user_google_event_watch_resource_id',

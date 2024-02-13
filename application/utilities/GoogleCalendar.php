@@ -177,6 +177,7 @@ class GoogleCalendar extends Google
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
+        $syncDays = ($syncDays < 1) ? FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10) : $syncDays;
         try {
             if (!$client = $this->getClient()) {
                 return false;
@@ -201,7 +202,7 @@ class GoogleCalendar extends Google
                     if ($event->status == "confirmed") {
                         $start = $event->getStart();
                         $end = $event->getEnd();
-                        $googleCalendar = new GoogleCalendarEvent($this->userId);
+                        $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
                         if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
                             $this->error = $googleCalendar->getError();
                             return false;
@@ -215,6 +216,7 @@ class GoogleCalendar extends Google
             if (!empty($nextSyncToken)) {
                 $settingData['user_google_event_sync_token'] = $nextSyncToken;
             }
+
             $usrStngObj = new UserSetting($this->userId);
             if (!$usrStngObj->saveData($settingData)) {
                 $this->error = $usrStngObj->getError();
@@ -239,17 +241,18 @@ class GoogleCalendar extends Google
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
+
         try {
             if (!$client = $this->getClient()) {
                 return false;
             }
             $client->refreshToken($token);
             $service = new Calendar($client);
-            $channel =  new Channel($service);
+            $channel =  new Channel($client);
             $channel->setId(uniqid('user_' . $this->userId . '_'));
-            $channel->setType('webhook');
+            $channel->setType('web_hook');
             $channel->setToken(json_encode(['user_id' => $this->userId]));
-            $channel->setAddress(MyUtility::generateFullUrl('Teachers', 'googleEventWatch', [$this->userId], '', false));
+            $channel->setAddress(MyUtility::generateFullUrl('Teachers', 'googleEventWatch', [$this->userId], ''));
             $watch = $service->events->watch('primary', $channel);
             if (!empty($watch)) {
                 $usrStngObj = new UserSetting($this->userId);
@@ -313,6 +316,7 @@ class GoogleCalendar extends Google
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
+
         try {
             if (!$client = $this->getClient()) {
                 return false;
@@ -330,7 +334,7 @@ class GoogleCalendar extends Google
                 }
                 $events = $service->events->listEvents('primary', $optParams);
                 foreach ($events->getItems() as $event) {
-                    $googleCalendar = new GoogleCalendarEvent($this->userId);
+                    $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
                     if ($event->status == "cancelled") {
                         if (!$googleCalendar->deletGoogleCalEvent($event->id)) {
                             $this->error = $googleCalendar->getError();
@@ -341,7 +345,7 @@ class GoogleCalendar extends Google
                     if ($event->status == "confirmed") {
                         $start = $event->getStart();
                         $end = $event->getEnd();
-                        $googleCalendar = new GoogleCalendarEvent($this->userId);
+                        $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
                         if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
                             $this->error = $googleCalendar->getError();
                             return false;
@@ -364,17 +368,16 @@ class GoogleCalendar extends Google
             return false;
         }
     }
-    
+
     private function setupGoogleCalendarSyncAndWatch(int $userId)
-    {   
-        $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 0);
+    {
+        $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
         $userSettings = UserSetting::getSettings($userId);
-        $googleCalendarEvent = new GoogleCalendarEvent($userId);
+        $googleCalendarEvent = new GoogleCalendarEvent($userId, 0, 0);
         if (!$googleCalendarEvent->addEventsList($userSettings['user_google_token'], $userSettings['user_google_event_sync_date'], $syncDays)) {
             $this->error = $googleCalendarEvent->getError();
             return false;
         }
         return true;
     }
-
 }

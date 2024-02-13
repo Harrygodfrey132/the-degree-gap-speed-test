@@ -26,7 +26,7 @@ class GoogleCalendarEvent extends MyAppModel
      * @param int $recordId
      * @param int $recordType
      */
-    public function __construct(int $userId = 0, int $recordId = 0, int $recordType = 0, $id = 0)
+    public function __construct(int $userId, int $recordId, int $recordType, $id = 0)
     {
         parent::__construct(static::DB_TBL, 'gocaev_id', $id);
         $this->userId = $userId;
