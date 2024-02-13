@@ -5,6 +5,7 @@ $arr_flds = [
     'listserial' => Label::getLabel('LBL_SRNO'),
     'grpcls_title' => Label::getLabel('LBL_Class_Title'),
     'grpcls_type' => Label::getLabel('LBL_Type'),
+    'grpcls_offline' => Label::getLabel('LBL_SERVICE_TYPE'),
     'teacher_name' => Label::getLabel('LBL_Teacher'),
     // 'grpcls_total_seats' => Label::getLabel('LBL_MAX_LEARNERS'),
     'grpcls_entry_fee' => Label::getLabel('LBL_Entry_Fee'),
@@ -28,6 +29,10 @@ foreach ($classes as $sn => $row) {
         switch ($key) {
             case 'listserial':
                 $td->appendElement('plaintext', [], $sr_no);
+                break;
+            case 'grpcls_offline':
+                $clsType = ($row['grpcls_offline'] == AppConstant::YES)? Label::getLabel('LBL_OFFLINE'): Label::getLabel('LBL_ONLINE');
+                $td->appendElement('plaintext', [], $clsType);
                 break;
             case 'teacher_name':
                 $td->appendElement('plaintext', [], $row['user_first_name'] . ' ' . $row['user_last_name'], true);

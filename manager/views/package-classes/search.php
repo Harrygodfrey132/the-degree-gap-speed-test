@@ -8,6 +8,7 @@ $arr_flds = [
     'grpcls_start_datetime' => Label::getLabel('LBL_START_TIME'),
     'grpcls_end_datetime' => Label::getLabel('LBL_END_TIME'),
     'grpcls_added_on' => Label::getLabel('LBL_CREATED'),
+    'grpcls_offline' => Label::getLabel('LBL_SERVICE_TYPE'),
     'grpcls_status' => Label::getLabel('LBL_STATUS'),
     'action' => Label::getLabel('LBL_ACTION'),
 ];
@@ -33,6 +34,10 @@ foreach ($classes as $sn => $row) {
             case 'grpcls_start_datetime':
             case 'grpcls_end_datetime':
                 $td->appendElement('plaintext', [], MyDate::formatDate($row[$key]));
+                break;
+            case  'grpcls_offline':
+                $clsType = ($row['grpcls_offline'] == AppConstant::YES) ? Label::getLabel('LBL_OFFLINE') : Label::getLabel('LBL_ONLINE');
+                $td->appendElement('plaintext', [], $clsType);
                 break;
             case 'grpcls_status':
                 $td->appendElement('plaintext', [], GroupClass::getStatuses($row[$key]), true);
