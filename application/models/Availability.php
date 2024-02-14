@@ -653,7 +653,7 @@ class Availability extends FatModel
             $this->error = Label::getLabel('LBL_SCHEDULED_CLASS_FOR_SAME_TIME');
             return false;
         }
-        if ($this->isGcEventAdded($starttime, $endtime)) {
+        if ($this->isGoogleEventAdded($starttime, $endtime, $gclassId)) {
             $this->error = Label::getLabel('LBL_EVENT_ADDED_FOR_SAME_TIME');
             return false;
         }
@@ -764,13 +764,24 @@ class Availability extends FatModel
         $this->timezone = $timezone;
     }
 
-    
-    public function isGcEventAdded(string $starttime, string $endtime): bool
+    /**
+     * An event is present in Google Calendar
+     *
+     * @param string $starttime
+     * @param string $endtime
+     * @param int $gclassId
+     * @return boolean
+     */
+    public function isGoogleEventAdded(string $starttime, string $endtime, int $gclassId = 0): bool
     {
         $srch = new SearchBase(GoogleCalendarEvent::DB_TBL, 'gocaev');
         $srch->addCondition('gocaev.gocaev_user_id', '=', $this->userId);
         $srch->addCondition('gocaev.gocaev_starttime', '<',  $endtime);
         $srch->addCondition('gocaev.gocaev_endtime', '>',  $starttime);
+        if ($gclassId > 0) {
+            $srch->addCondition('gocaev_record_id', '!=', $gclassId);
+            $srch->addCondition('gocaev_record_type', '=', AppConstant::GCLASS);
+        }
         $srch->addFld('count(*) as totalCount');
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
