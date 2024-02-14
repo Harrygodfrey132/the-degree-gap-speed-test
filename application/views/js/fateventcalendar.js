@@ -42,6 +42,7 @@ var FatEventCalendar = function (teacherId, offset) {
                 jQuery("#loaderCalendar").hide();
             }
         },
+        defaultTimedEventDuration: '00:00:00'
     };
     updateTime = function (time, calendarObj) {
         currentTimeStr = moment(time).add(seconds, "seconds").format("YYYY-MM-DD HH:mm:ss");
