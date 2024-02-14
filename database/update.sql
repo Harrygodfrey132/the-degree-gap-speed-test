@@ -931,3 +931,4 @@ ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT
 ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
 
 
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_REFUND_WOULD_BE_{PERCENT}%_PERCENT.';
