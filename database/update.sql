@@ -932,3 +932,4 @@ ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT
 
 
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_REFUND_WOULD_BE_{PERCENT}%_PERCENT.';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_SEARCH_PRICE_OPTIONS';

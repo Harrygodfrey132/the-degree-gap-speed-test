@@ -106,15 +106,6 @@ class TeacherSearch extends YocoachSearch
             $this->joinTable($subTable, 'INNER JOIN', 'utsl.uslang_user_id = teacher.user_id', 'utsl');
         }
         /* Price */
-        if (!empty($post['price']) && is_array($post['price'])) {
-            $pricesql = [];
-            foreach ($post['price'] as $price) {
-                $range = AppConstant::getPriceRange(FatUtility::int($price));
-                array_push($pricesql, '(testat.testat_maxprice >= ' . floatval($range[0] ?? 0) .
-                    ' AND testat.testat_minprice <= ' . floatval($range[1] ?? 0) . ')');
-            }
-            $this->addDirectCondition(' ( ' . implode(' OR ', $pricesql) . ' ) ');
-        }
         if (!empty($post['price_from']) & !empty($post['price_till'])) {
             $this->addCondition('testat.testat_maxprice', '>=', MyUtility::convertToSystemCurrency($post['price_from']));
             $this->addCondition('testat.testat_minprice', '<=', MyUtility::convertToSystemCurrency($post['price_till']));

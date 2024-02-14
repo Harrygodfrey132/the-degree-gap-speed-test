@@ -413,6 +413,27 @@ $(document).ready(function() {
         });
     };
 
+    $("#priceslider").slider({
+        min: 1,
+        max: 500,
+        step: 1,
+        values: [1, 500],
+        slide: function(event, ui) {
+            for (var i = 0; i < ui.values.length; ++i) {
+                if (ui.values['0']> ui.values['1']) {
+                    $("input.priceSliderValue[data-index=0]").val(ui.values['1']);
+                    $("input.priceSliderValue[data-index=1]").val(ui.values['0']);
+                } else {
+                    $("input.priceSliderValue[data-index=" + i + "]").val(ui.values[i]);
+                }
+            }
+        },
+        change: function(event, ui) {
+            searchByPrice();
+        }
+
+    });
+
     searchByCategory(true);
     searchByPrice(true);
     searchByRating(true);

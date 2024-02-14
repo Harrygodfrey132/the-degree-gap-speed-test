@@ -409,38 +409,6 @@ class AppConstant
     }
 
     /**
-     * Get Price Range
-     *
-     * @param int $key
-     * @return type
-     */
-    public static function getPriceRange(int $key = null)
-    {
-        $arr = json_decode(FatApp::getConfig('CONF_SEARCH_PRICE_OPTIONS'), true);
-        return self::returArrValue($arr, $key);
-    }
-
-    /**
-     * Get Price Range Options
-     *
-     * @return string
-     */
-    public static function getPriceRangeOptions()
-    {
-        $arr = static::getPriceRange();
-        $count = 0;
-        foreach ($arr as $key => $item) {
-            if ($count == 0) {
-                $start = MyUtility::formatMoney($item[0]);
-            }
-            $arr[$key] = $start . ' - ' . MyUtility::formatMoney($item[1]);
-            $start = MyUtility::formatMoney($item[1]);
-            $count++;
-        }
-        return $arr;
-    }
-
-    /**
      * Get Homepage Search Filter Types
      *
      * @param integer $key
