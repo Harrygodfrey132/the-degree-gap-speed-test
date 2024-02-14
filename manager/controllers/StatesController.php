@@ -96,10 +96,13 @@ class StatesController extends AdminBaseController
     {
         $this->objPrivilege->canEditStates();
         $frm = $this->getForm();
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData(), ['state_country_id'])) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-
+        $country = Country::getAttributesById($post['state_country_id'], ['country_active']);
+        if($country['country_active'] == AppConstant::NO) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_COUNTRY_IS_INACTIVE', $this->siteLangId));
+        }
         $srch = new SearchBase(State::DB_TBL);
         $srch->addCondition('state_country_id', '=', $post['state_country_id']);
         $srch->addCondition('state_code', '=', $post['state_code']);

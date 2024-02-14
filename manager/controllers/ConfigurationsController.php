@@ -157,7 +157,11 @@ class ConfigurationsController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $frm = $this->getForm($frmType);
-        $post = $frm->getFormDataFromArray($post);
+        $post = $frm->getFormDataFromArray($post, ['CONF_COUNTRY']);
+        $country = Country::getAttributesById($post['CONF_COUNTRY'], ['country_active']);
+        if ($country['country_active'] == AppConstant::NO) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_COUNTRY_IS_INACTIVE', $this->siteLangId));
+        }
         $disableFormType = [Configurations::FORM_THIRD_PARTY_APIS, Configurations::FORM_SEO_AND_GOOGLE_TAGS];
         if (MyUtility::isDemoUrl() && in_array($frmType, $disableFormType)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_YOU_CANNOT_CHANGE_SETTINGS'));
