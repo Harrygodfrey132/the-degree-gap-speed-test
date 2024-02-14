@@ -379,7 +379,7 @@ class BlogPostCategoriesController extends AdminBaseController
         $frm = new Form('frmBlogPostCategory', ['id' => 'frmBlogPostCategory']);
         $frm->addHiddenField('', 'bpcategory_id', 0);
         $frm->addRequiredField(Label::getLabel('LBL_Category_Identifier'), 'bpcategory_identifier');
-        $frm->addSelectBox(Label::getLabel('LBL_Category_Parent'), 'bpcategory_parent', [0 => 'Root Category'] + $categories, '', ['class' => ''], '');
+        $frm->addSelectBox(Label::getLabel('LBL_Category_Parent'), 'bpcategory_parent', [0 => Label::getLabel('LBL_ROOT_CATEGORY')] + $categories, '', ['class' => ''], '');
         $frm->addSelectBox(Label::getLabel('LBL_Category_Status'), 'bpcategory_active', AppConstant::getActiveArr(), '', ['class' => ''], '');
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Save_Changes'));
         return $frm;

@@ -38,9 +38,9 @@ switch ($frmType) {
         $googleClientJson = $frm->getField('CONF_GOOGLE_CLIENT_JSON');
         if ($isGoogleAuthSet) {
             if (empty($accessToken)) {
-                $googleClientJson->htmlAfterField = '<p class="margin-bottom-0 color-secondary">' . Label::getLabel("LBL_GOOGLE_CREDENTIALS_NOT_AUTHORIZED") . ' <a  href="javascript:void(0);" onclick="googleAuthorize();">' . Label::getLabel("LBL_CLICK_HERE_TO_AUTHORIZED") . '</a>' . '</span>';
+                $googleClientJson->htmlAfterField = '<p class="margin-bottom-0 color-secondary">' . Label::getLabel("LBL_GOOGLE_CREDENTIALS_NOT_AUTHORIZED", $lang_id) . ' <a  href="javascript:void(0);" onclick="googleAuthorize();">' . Label::getLabel("LBL_CLICK_HERE_TO_AUTHORIZED") . '</a>' . '</span>';
             } else {
-                $googleClientJson->htmlAfterField = '<p class="margin-bottom-0 color-secondary">' . Label::getLabel('LBL_GOOGLE_CREDENTIALS_ALREADY_AUTHORIZED') . '</span>';
+                $googleClientJson->htmlAfterField = '<p class="margin-bottom-0 color-secondary">' . Label::getLabel('LBL_GOOGLE_CREDENTIALS_ALREADY_AUTHORIZED', $lang_id) . '</span>';
             }
         }
         break;
@@ -53,7 +53,7 @@ switch ($frmType) {
             $frm->getField('icon')->requirement->setRequired();
         } else {
             $icon_img_fld = $frm->getField('icon_img');
-            $icon_img_fld->value = '<img src="' . MyUtility::makeUrl('Image', 'show', [Afile::TYPE_PWA_APP_ICON, 0, Afile::SIZE_SMALL]) . '?' . time() . '" alt="' . Label::getLabel('LBL_App Icon') . '" style="height:80px;border:1px solid #AAA;">';
+            $icon_img_fld->value = '<img src="' . MyUtility::makeUrl('Image', 'show', [Afile::TYPE_PWA_APP_ICON, 0, Afile::SIZE_SMALL]) . '?' . time() . '" alt="' . Label::getLabel('LBL_App Icon', $lang_id) . '" style="height:80px;border:1px solid #AAA;">';
         }
         $frm->setFormTagAttribute('class', 'form form_horizontal');
         $frm->developerTags = ['colClassPrefix' => 'col-md-', 'fld_default_col' => 12];
@@ -110,7 +110,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 <div class="form-group">
                     <h6><?php echo $fronLogo->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo str_replace(['{width}', '{height}'], ['200', '100'], Label::getLabel('LBL_For_best_view_width_{width}px_and_height_{height}px')) ?></span>
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $lang_id) ?>:</strong> <?php echo str_replace(['{width}', '{height}'], ['200', '100'], Label::getLabel('LBL_For_best_view_width_{width}px_and_height_{height}px', $lang_id)) ?></span>
                 </div>
             </div>
             <div class="col-md-6">
@@ -123,7 +123,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
-                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $fronLogo->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $fronLogo->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT', $lang_id); ?>">
                                             <svg class="svg" width="18" height="18">
                                                 <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                 </use>
@@ -132,7 +132,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                     </li>
                                     <?php if (!empty($mediaData[Afile::TYPE_FRONT_LOGO])) { ?>
                                         <li>
-                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_FRONT_LOGO ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_FRONT_LOGO ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE', $lang_id); ?>">
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
                                                     </use>
@@ -158,7 +158,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 <div class="form-group">
                     <h6><?php echo $faviconFld->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo str_replace(['{width}', '{height}'], ['200', '100'], Label::getLabel('LBL_For_best_view_width_{width}px_and_height_{height}px')) ?></span>
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $lang_id) ?>:</strong> <?php echo str_replace(['{width}', '{height}'], ['200', '100'], Label::getLabel('LBL_For_best_view_width_{width}px_and_height_{height}px', $lang_id)) ?></span>
                 </div>
             </div>
             <div class="col-md-6">
@@ -171,7 +171,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
-                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $faviconFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $faviconFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT', $lang_id); ?>">
                                             <svg class="svg" width="18" height="18">
                                                 <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                 </use>
@@ -180,7 +180,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                     </li>
                                     <?php if (!empty($mediaData[Afile::TYPE_FAVICON])) { ?>
                                         <li>
-                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_FAVICON ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_FAVICON ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE', $lang_id); ?>">
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
                                                     </use>
@@ -206,7 +206,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 <div class="form-group">
                     <h6><?php echo $blogImg->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*600'); ?></span>
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $lang_id) ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s', $lang_id), '2000*600'); ?></span>
                 </div>
             </div>
             <div class="col-md-6">
@@ -219,7 +219,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
-                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $blogImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $blogImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT', $lang_id); ?>">
                                             <svg class="svg" width="18" height="18">
                                                 <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                 </use>
@@ -228,7 +228,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                     </li>
                                     <?php if (!empty($mediaData[Afile::TYPE_BLOG_PAGE_IMAGE])) { ?>
                                         <li>
-                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_BLOG_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_BLOG_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE', $lang_id); ?>">
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
                                                     </use>
@@ -254,7 +254,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 <div class="form-group">
                     <h6><?php echo $lessonImg->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*600'); ?></span>
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $lang_id) ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s', $lang_id), '2000*600'); ?></span>
                 </div>
             </div>
             <div class="col-md-6">
@@ -267,7 +267,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
-                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $lessonImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $lessonImg->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT', $lang_id); ?>">
                                             <svg class="svg" width="18" height="18">
                                                 <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                 </use>
@@ -276,7 +276,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                     </li>
                                     <?php if (!empty($mediaData[Afile::TYPE_LESSON_PAGE_IMAGE])) { ?>
                                         <li>
-                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_LESSON_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_LESSON_PAGE_IMAGE ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE', $lang_id); ?>">
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
                                                     </use>
@@ -302,7 +302,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 <div class="form-group">
                     <h6><?php echo $applyToTeachImage->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*900'); ?></span>
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $lang_id) ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s', $lang_id), '2000*900'); ?></span>
                 </div>
             </div>
             <div class="col-md-6">
@@ -315,7 +315,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
-                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $applyToTeachImage->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $applyToTeachImage->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT', $lang_id); ?>">
                                             <svg class="svg" width="18" height="18">
                                                 <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                 </use>
@@ -324,7 +324,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                     </li>
                                     <?php if (!empty($mediaData[Afile::TYPE_APPLY_TO_TEACH_BANNER])) { ?>
                                         <li>
-                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_APPLY_TO_TEACH_BANNER ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_APPLY_TO_TEACH_BANNER ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE', $lang_id); ?>">
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
                                                     </use>
@@ -354,7 +354,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                     <div class="form-group">
                         <h6><?php echo $certLogoFld->getCaption(); ?></h6>
                         <span class="form-text text-muted">
-                            <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '140*47'); ?></span>
+                            <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $lang_id) ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s', $lang_id), '140*47'); ?></span>
                     </div>
                 </div>
                 <div class="col-md-6">
@@ -367,7 +367,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                 <?php if($canEdit) { ?>
                                     <ul class="actions">
                                         <li>
-                                            <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $certLogoFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                            <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $certLogoFld->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT', $lang_id); ?>">
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                     </use>
@@ -376,7 +376,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                         </li>
                                         <?php if (!empty($mediaData[Afile::TYPE_CERTIFICATE_LOGO])) { ?>
                                             <li>
-                                                <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_CERTIFICATE_LOGO ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                                <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_CERTIFICATE_LOGO ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE', $lang_id); ?>">
                                                     <svg class="svg" width="18" height="18">
                                                         <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
                                                         </use>
@@ -405,7 +405,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                 <div class="form-group">
                     <h6><?php echo $affiliateRegisterImage->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER") ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s'), '2000*900'); ?></span>
+                        <strong> <?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $lang_id) ?>:</strong> <?php echo  sprintf(Label::getLabel('LBL_Dimensions_%s', $lang_id), '2000*900'); ?></span>
                 </div>
             </div>
             <div class="col-md-6">
@@ -418,7 +418,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                             <?php if($canEdit) { ?>
                                 <ul class="actions">
                                     <li>
-                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $affiliateRegisterImage->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT'); ?>">
+                                        <a href="javascript:void(0)" class="logoFiles-Js" data-bs-toggle="tooltip" data-placement="top" data-file_type="<?php echo $affiliateRegisterImage->getFieldTagAttribute('data-file_type') ?>" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_EDIT', $lang_id); ?>">
                                             <svg class="svg" width="18" height="18">
                                                 <use xlink:href="/admin/images/retina/sprite-actions.svg#edit">
                                                 </use>
@@ -427,7 +427,7 @@ if ($frmType == Configurations::FORM_MEDIA_AND_LOGOS) {
                                     </li>
                                     <?php if (!empty($mediaData[Afile::TYPE_AFFILIATE_REGISTRATION_BANNER])) { ?>
                                         <li>
-                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_AFFILIATE_REGISTRATION_BANNER ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE'); ?>">
+                                            <a href="javascript:void(0)" onclick="removeMedia('<?php echo Afile::TYPE_AFFILIATE_REGISTRATION_BANNER ?>', '<?php echo $lang_id ?>', this);" data-bs-toggle="tooltip" data-placement="top" title="" data-bs-original-title="<?php echo Label::getLabel('LBL_CLICK_HERE_TO_REMOVE', $lang_id); ?>">
                                                 <svg class="svg" width="18" height="18">
                                                     <use xlink:href="/admin/images/retina/sprite-actions.svg#delete">
                                                     </use>

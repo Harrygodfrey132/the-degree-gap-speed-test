@@ -114,7 +114,7 @@ class SlidesController extends AdminBaseController
         }
         $langId = FatApp::getPostedData('langId', FatUtility::VAR_INT, 0);
         $images = $this->getSliderImages($slideId, $langId);
-        $form = $this->getMediaForm($images);
+        $form = $this->getMediaForm($images, $langId);
         $form->fill(['slide_id' => $slideId, 'lang_id' => $langId]);
         $this->sets([
             'slideId' => $slideId,
@@ -322,7 +322,7 @@ class SlidesController extends AdminBaseController
      * @param int $slide_id
      * @return Form
      */
-    private function getMediaForm(array $images): Form
+    private function getMediaForm(array $images, $langId = 0): Form
     {
         $frm = new Form('frmSlideMedia');
         $frm->addHiddenField('', 'slide_id');
@@ -333,7 +333,7 @@ class SlidesController extends AdminBaseController
                 $fld->requirements()->setRequired();
             }
         }
-        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_UPDATE'));
+        $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_UPDATE', $langId));
         return $frm;
     }
 

@@ -152,7 +152,7 @@ class ForumTagRequestsController extends AdminBaseController
     {
         $frm = new Form('frmftagReqStatus');
         $statusArr = ForumTagRequest::getAllowedStatusArray();
-        $frm->addSelectBox(Label::getLabel('LBL_Request_status'), 'ftagreq_status', $statusArr);
+        $frm->addSelectBox(Label::getLabel('LBL_Request_status'), 'ftagreq_status', $statusArr, '', [], Label::getLabel('LBL_SELECT'));
         $fld_submit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Update'));
         $frm->addHiddenField('', 'ftagreq_id', 0)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'ftagreq_user_id', 0)->requirements()->setIntPositive();

@@ -54,7 +54,7 @@ class Action
         foreach ($this->buttons as $button) {
             $counter++;
             if (count($this->buttons) > 3 && $counter == 3) {
-                $li = $parentUl->appendElement('li', ['class' => 'dropdown dropdown-static', 'data-bs-toggle' => 'tooltip', 'data-placement' => 'top', 'title' => 'Actions']);
+                $li = $parentUl->appendElement('li', ['class' => 'dropdown dropdown-static', 'data-bs-toggle' => 'tooltip', 'data-placement' => 'top', 'title' => Label::getLabel('LBL_ACTIONS')]);
                 $li->appendElement('a', array('href' => 'javascript:void(0)', 'data-bs-toggle' => 'dropdown', 'aria-haspopup' => 'true', 'aria-expanded' => 'false'), '<svg class="svg"><use xlink:href="' . CONF_WEBROOT_URL . 'images/sprite-actions.svg#more-dots"></use></svg>', true);
                 $li = $li->appendElement('div', array('class' => 'dropdown-menu dropdown-menu-fit dropdown-menu-right dropdown-menu-anim'));
             }
