@@ -42,7 +42,9 @@ $upcomingLesson = current($allLessons);
                         <div class="timer__controls timer-js style colorDefinition size_sm" id="lessonStartTimer" timestamp="<?php echo $upcomingLesson['ordles_lesson_starttime_utc']; ?>">00:00:00:00</div>
                     </div>
                 </div>
+                <?php if($upcomingLesson['ordles_offline'] == AppConstant::NO) { ?>
                 <a href="<?php echo MyUtility::makeUrl('Lessons', 'view', [$upcomingLesson['ordles_id']]); ?>" class="btn bg-secondary"><?php echo Label::getLabel('LBL_ENTER_CLASSROOM') ?></a>
+                <?php } ?>
             </div>
         </div>
     </div>
