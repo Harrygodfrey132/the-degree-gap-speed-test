@@ -57,9 +57,16 @@ class GoogleCalendar extends Google
         } catch (Exception $exc) {
             $this->error = $exc->getMessage();
             return false;
+        } 
+        $data = [
+            'user_google_token' => json_encode($this->client->getAccessToken()),
+        ];
+        $refreshToken = $this->client->getRefreshToken();
+        if (!empty($refreshToken)) {
+            $data['user_google_refresh_token'] = $refreshToken;
         }
         $userSetting = new UserSetting($this->userId);
-        if (!$userSetting->saveData(['user_google_token' => json_encode($this->client->getAccessToken())])) {
+        if (!$userSetting->saveData($data)) {
             $this->error = $userSetting->getError();
             return false;
         }
@@ -189,7 +196,8 @@ class GoogleCalendar extends Google
             $endDate = date('c', $endDate);
             $optParams = [
                 'singleEvents' => true, 'showDeleted' => false,
-                'timeZone' => MyUtility::getSystemTimezone(), 'timeMin' => $startDate, 'timeMax' => $endDate
+                'timeZone' => MyUtility::getSystemTimezone(), 'timeMin' => $startDate, 'timeMax' => $endDate,
+                'eventTypes' => ['default', 'outOfOffice', 'workingLocation'],
             ];
             $nextPageToken = null;
             do {
@@ -223,7 +231,11 @@ class GoogleCalendar extends Google
             }
             return true;
         } catch (Exception $e) {
-            $this->error = $e->getMessage();
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
             return false;
         }
     }
@@ -266,7 +278,11 @@ class GoogleCalendar extends Google
             }
             return true;
         } catch (Exception $e) {
-            $this->error = $e->getMessage();
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
             return false;
         }
     }
@@ -297,7 +313,11 @@ class GoogleCalendar extends Google
             $service->channels->stop($channel);
             return true;
         } catch (Exception $e) {
-            $this->error = $e->getMessage();
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
             return false;
         }
     }
@@ -324,7 +344,8 @@ class GoogleCalendar extends Google
             $service = new Calendar($client);
             $optParams = [
                 'syncToken' => $syncToken,
-                'timeZone' => MyUtility::getSystemTimezone()
+                'timeZone' => MyUtility::getSystemTimezone(),
+                'eventTypes' => ['default', 'outOfOffice', 'workingLocation'],
             ];
             $nextPageToken = null;
             do {
@@ -363,7 +384,18 @@ class GoogleCalendar extends Google
             }
             return true;
         } catch (Exception $e) {
-            $this->error = json_encode(['code' => $e->getCode(), 'message' => $e->getMessage()]);
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
+            if ($errorCode == 410) {
+                $googleCalendar = new GoogleCalendar($this->userId);
+                $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
+                if (!$googleCalendar->addGoogleCalendarEvents($token, null, $syncDays)) {
+                    return false;
+                }
+            }
             return false;
         }
     }

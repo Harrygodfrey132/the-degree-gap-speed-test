@@ -62,6 +62,12 @@ class Google extends FatModel
         if (!$this->getClient()) {
             return false;
         }
+        if (empty($accessToken['refresh_token'])) {
+            $token = (new UserSetting($this->userId))->getGoogleRefreshToken();
+        }
+        if (!empty($token)) {
+            $accessToken['refresh_token'] = $token;
+        }
         $this->client->setAccessToken($accessToken);
         if (!$this->client->isAccessTokenExpired()) {
             return $this->client->getAccessToken()['access_token'];
@@ -71,7 +77,6 @@ class Google extends FatModel
         }
         $this->client->fetchAccessTokenWithRefreshToken($refreshToken);
         $accessToken = $this->client->getAccessToken();
-        $accessToken['refresh_token'] = $refreshToken;
         if (!empty($accessToken)) {
             $userSetting = new UserSetting($this->userId);
             $userSetting->saveData(['user_google_token' => json_encode($accessToken)]);

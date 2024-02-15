@@ -73,6 +73,21 @@ class UserSetting extends FatModel
     }
 
     /**
+     * Get Google Refresh Token
+     * 
+     * @return string
+     */
+    public function getGoogleRefreshToken(): string
+    {
+        $srch = new SearchBase(UserSetting::DB_TBL);
+        $srch->addCondition('user_id', '=', $this->userId);
+        $srch->addFld('user_google_refresh_token');
+        $srch->doNotCalculateRecords();
+        $record = FatApp::getDb()->fetch($srch->getResultSet());
+        return $record['user_google_refresh_token'] ?? '';
+    }
+
+    /**
      * validate Booking Before function
      *
      * @param string $startTime
@@ -164,5 +179,24 @@ class UserSetting extends FatModel
         $srch->addFld('count(*) as count');
         $record = FatApp::getDb()->fetch($srch->getResultSet());
         return $record['count'] > 0 ? true : false;
+    }
+    
+    public function removeGoogleCalendarData()
+    {
+        $settingData = [
+            'user_google_token' => NULL,
+            'user_google_refresh_token' => NULL,
+            'user_google_event_sync_token' => NULL,
+            'user_google_event_sync_date' => NULL,
+            'user_google_event_watch_id' => NULL,
+            'user_google_event_watch_expiration' => NULL,
+            'user_google_event_watch_resource_id' => NULL,
+        ];
+        $usrStngObj = new UserSetting($this->userId);
+        if (!$usrStngObj->saveData($settingData)) {
+            $this->error = $usrStngObj->getError();
+            return false;
+        }
+        return true;
     }
 }
