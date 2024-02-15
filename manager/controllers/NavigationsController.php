@@ -470,7 +470,7 @@ class NavigationsController extends AdminBaseController
         $frm->addHiddenField('', 'nav_id');
         $frm->addHiddenField('', 'nlink_id');
         $frm->addHiddenField('', 'lang_id', $langId);
-        $frm->addRequiredField(Label::getLabel('LBL_Caption'), 'nlink_caption');
+        $frm->addRequiredField(Label::getLabel('LBL_Caption', $langId), 'nlink_caption');
         Translator::addTranslatorActions($frm, $langId, $linkId, NavigationLinks::DB_TBL_LANG);
         return $frm;
     }

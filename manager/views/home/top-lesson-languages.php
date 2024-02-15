@@ -9,7 +9,7 @@ if (empty($statsInfo)) {
     <ul class="list list--table">
         <?php
         foreach ($statsInfo as $row) {
-            echo '<li>' . $row['language'] . ' <span class="count">' . $row['totalsold'] . ' sold</span></li>';
+            echo '<li>' . $row['language'] . ' <span class="count">' . $row['totalsold'] . Label::getLabel('LBL_SOLD').' </span></li>';
         }
         ?>
     </ul>

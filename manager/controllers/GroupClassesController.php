@@ -52,13 +52,14 @@ class GroupClassesController extends AdminBaseController
             'grpcls_end_datetime', 'grpcls_teacher_starttime', 'grpcls_teacher_endtime', 'grpcls_total_seats',
             'grpcls_entry_fee', 'grpcls_added_on', 'grpcls_status', 'grpcls_parent',
             'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as grpcls_title',
-            'IFNULL(gclang.grpcls_description, grpcls.grpcls_description) as grpcls_description']);
+            'IFNULL(gclang.grpcls_description, grpcls.grpcls_description) as grpcls_description', 'grpcls.grpcls_offline']);
         $keyword = trim(FatApp::getPostedData('keyword', null, ''));
         if (!empty($keyword)) {
             $fullname = 'mysql_func_CONCAT(teacher.user_first_name, " ", teacher.user_last_name)';
             $cnd = $srch->addCondition($fullname, 'like', '%' . $keyword . '%', 'AND', true);
             $cnd->attachCondition('teacher.user_username', 'like', '%' . $keyword . '%');
             $cnd->attachCondition('teacher.user_email', 'like', '%' . $keyword . '%');
+            $cnd =  $srch->addCondition('gclang.grpcls_title', 'like', '%' . $keyword . '%', 'OR', true);
             $cnd->attachCondition('grpcls.grpcls_title', 'like', '%' . $keyword . '%');
         }
         if (!empty($post['teacher_id'])) {
@@ -88,6 +89,9 @@ class GroupClassesController extends AdminBaseController
         }
         if (!empty($post['grpcls_status'])) {
             $srch->addCondition('grpcls.grpcls_status', '=', $post['grpcls_status']);
+        }
+        if (isset($post['grpcls_offline'])  && ($post['grpcls_offline'] || $post['grpcls_offline'] == 0)) {
+            $srch->addCondition('grpcls.grpcls_offline', '=', $post['grpcls_offline']);
         }
         $page = $post['page'];
         $srch->addCondition('grpcls_type', '=', GroupClass::TYPE_REGULAR);
@@ -175,6 +179,7 @@ class GroupClassesController extends AdminBaseController
         $frm->addDateField(Label::getLabel('LBL_START_TIME'), 'grpcls_start_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off',  'class' => 'small dateTimeFld field--calender']);
         $frm->addDateField(Label::getLabel('LBL_END_TIME'), 'grpcls_end_datetime', '', ['readonly' => 'readonly', 'autocomplete' => 'off',  'class' => 'small dateTimeFld field--calender']);
         $frm->addSelectBox(Label::getLabel('LBl_CLASS_TYPE'), 'grpcls_type', GroupClass::getClassTypes(), '', [], Label::getLabel('LBL_SELECT'));
+        $frm->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
         $frm->addSelectBox(Label::getLabel('LBL_STATUS'), 'grpcls_status', GroupClass::getStatuses(), '', [], Label::getLabel('LBL_SELECT'));
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
         $btnReset = $frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear'));

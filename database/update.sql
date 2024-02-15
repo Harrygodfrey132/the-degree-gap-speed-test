@@ -931,7 +931,8 @@ ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT
 
 ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
 
-
+DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_REFUND_WOULD_BE_{PERCENT}%_PERCENT.';
+DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_SEARCH_PRICE_OPTIONS';
 
 -- ---------------------------------
 -- task-116974-google-calendar-two-way-synchronization
@@ -957,4 +958,5 @@ UPDATE `tbl_configurations` SET `conf_val` = '90' WHERE `conf_name` = 'CONF_GOOG
 
 UPDATE `tbl_cron_schedules` SET `cron_duration` = '1' WHERE `cron_command` = 'syncGoogleCalEvents';
 ALTER TABLE `tbl_user_settings` ADD `user_google_refresh_token` VARCHAR(255) DEFAULT NULL AFTER `user_google_token`;
+
 

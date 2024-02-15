@@ -500,7 +500,7 @@ class LessonsController extends DashboardController
         $comment->requirements()->setRequired();
         $frm->addHiddenField('', 'ordles_id')->requirements()->setRequired();
         if ($refundPercentage >= 0) {
-            $frm->addHtml('', 'note_text', '<spam class="-color-primary">' . str_replace('{percent}', $refundPercentage, Label::getLabel('LBL_Refund_Would_Be_{percent}%_Percent.')) . '</spam>');
+            $frm->addHtml('', 'note_text', '<spam class="-color-primary">' . str_replace('{percent}', $refundPercentage, Label::getLabel('LBL_Refund_Would_Be_{percent}%.')) . '</spam>');
         }
         $frm->addSubmitButton('', 'submit', Label::getLabel('LBL_SUBMIT'));
         return $frm;

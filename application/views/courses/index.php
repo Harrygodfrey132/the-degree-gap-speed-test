@@ -8,7 +8,6 @@ $category = $srchFrm->getField('course_cate_id');
 $level = $srchFrm->getField('course_level');
 $ratings = $srchFrm->getField('course_ratings');
 $language = $srchFrm->getField('course_clang_id');
-$price = $srchFrm->getField('price');
 $priceFrom = $srchFrm->getField('price_from');
 $priceFrom->setFieldTagAttribute('placeholder', Label::getLabel('LBL_PRICE_FROM'));
 $priceFrom->setFieldTagAttribute('class', 'price-from-js');
@@ -161,54 +160,7 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                                     </div>
                                 </div>
                                 <div class="filter-item__target filter-item__target-js" style="display: none;">
-                                    <div class="filter-dropdown">
-                                        <div class="filter-dropdown__head d-block d-sm-none">
-                                            <div class="d-flex align-items-center justify-content-between">
-                                                <div>
-                                                    <h5><?php echo Label::getLabel('LBL_SELECT_PRICE'); ?></h5>
-                                                </div>
-                                                <div>
-                                                    <a href="javascript:clearPrice(1);" class="clear-link bold-600 color-primary underline">
-                                                        <?php echo Label::getLabel('LBL_CLEAR'); ?>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="filter-dropdown__body">
-                                            <div class="padding-top-4 padding-bottom-4 border-bottom">
-                                                <div class="d-flex justify-content-between">
-                                                    <div class="col-6">
-                                                        <?php echo $priceFrom->getHtml(); ?>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <?php echo $priceTill->getHtml(); ?>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="select-list select-list--vertical select-list--scroll">
-                                                <ul class="priceSelectJs">
-                                                    <?php foreach ($price->options as $id => $name) { ?>
-                                                        <li>
-                                                            <label class="select-option">
-                                                                <input class="select-option__input price-filter-js" type="checkbox" name="price[]" value="<?php echo $id; ?>" <?php echo in_array($id, $price->value) ? 'checked' : ''; ?> />
-                                                                <span class="select-option__item"><?php echo $name; ?></span>
-                                                            </label>
-                                                        </li>
-                                                    <?php } ?>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <div class="filter-dropdown__footer d-none d-sm-block">
-                                            <div class="filter-actions">
-                                                <a href="javascript:clearPrice();" class="btn btn--gray">
-                                                    <?php echo Label::getLabel('LBL_CLEAR'); ?>
-                                                </a>
-                                                <a href="javascript:searchByPrice();" class="btn btn--secondary margin-left-4">
-                                                    <?php echo Label::getLabel('LBL_APPLY'); ?>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <div id="priceslider"></div>
                                 </div>
                             </div>
                         </div>
@@ -452,6 +404,8 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                 </div>
             </div>
             <input type="hidden" name="price_sorting" value="<?php echo $priceSorting->value; ?>" />
+            <input type="hidden" class="priceSliderValue" name="price_from" data-index="0" />
+            <input type="hidden" class="priceSliderValue" name="price_till" data-index="1" />
             <?php echo $srchFrm->getFieldHtml('record_id'); ?>
             <?php echo $srchFrm->getFieldHtml('type'); ?>
             <?php echo $srchFrm->getFieldHtml('search_keyword'); ?>

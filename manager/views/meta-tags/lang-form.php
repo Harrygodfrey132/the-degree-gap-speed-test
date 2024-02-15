@@ -9,7 +9,7 @@ $otherMetatagsFld->htmlAfterField = '<small>' . htmlentities(stripslashes(Label:
 $fld1 = $langFrm->getField('open_graph_image');
 if (!in_array($metaType, [MetaTag::META_GROUP_GRP_CLASS, MetaTag::META_GROUP_TEACHER, MetaTag::META_GROUP_COURSE])) {
     $fld1->addFieldTagAttribute('class', 'btn btn--primary btn--sm');
-    $htmlAfterField = '<div style="margin-top:15px;" class="preferredDimensions-js">' . sprintf(Label::getLabel('LBL_Preferred_Dimensions_%s'), '1200 x 627') . '</div>';
+    $htmlAfterField = '<div style="margin-top:15px;" class="preferredDimensions-js">' . sprintf(Label::getLabel('LBL_Preferred_Dimensions_%s', $langId), '1200 x 627') . '</div>';
     $htmlAfterField .= '<div id="image-listing"></div>';
     $fld1->htmlAfterField = $htmlAfterField;
 } else {

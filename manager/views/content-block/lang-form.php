@@ -5,7 +5,7 @@ $blockLangFrm->setFormTagAttribute('onsubmit', 'setupBlockLang(this); return(fal
 $blockLangFrm->developerTags['colClassPrefix'] = 'col-md-';
 $blockLangFrm->developerTags['fld_default_col'] = 12;
 $edFld = $blockLangFrm->getField('epage_content');
-$edFld->htmlBeforeField = '<br/><a class="btn btn-primary btn-outline-brand" onClick="resetToDefaultContent();" href="javascript:void(0)">' . Label::getLabel('LBL_Reset_Editor_Content_to_default') . '</a>';
+$edFld->htmlBeforeField = '<br/><a class="btn btn-primary btn-outline-brand" onClick="resetToDefaultContent();" href="javascript:void(0)">' . Label::getLabel('LBL_Reset_Editor_Content_to_default', $epage_lang_id) . '</a>';
 ?>
 <!-- editor's default content[ -->
 <div id="editor_default_content" style="display:none;">

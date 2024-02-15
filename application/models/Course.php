@@ -271,6 +271,14 @@ class Course extends MyAppModel
             $this->error = Label::getLabel('LBL_COURSE_DETAILS_ARE_INCOMPLETE._CATEGORY,_SUBCATEGORY_OR_LANGUAGE_NOT_AVAILABLE.');
             return false;
         }
+        $srch = new SearchBase(self::DB_TBL_APPROVAL_REQUEST);
+        $srch->addCondition('coapre_id', '=', $requestId);
+        $srch->addCondition('coapre_status', '=', static::REQUEST_PENDING);
+        $srch->doNotCalculateRecords();
+        if (!FatApp::getDb()->fetch($srch->getResultSet())) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
         $db = FatApp::getDb();
         if (!$db->startTransaction()) {
             $this->error = $db->getError();
@@ -351,6 +359,7 @@ class Course extends MyAppModel
         $srch->applySearchConditions(['corere_id' => $requestId]);
         $srch->addSearchListingFields();
         $srch->addFld('user_lang_id');
+        $srch->addCondition('corere.corere_status', '=', self::REQUEST_PENDING);
         if (!$request = FatApp::getDb()->fetch($srch->getResultSet())) {
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;

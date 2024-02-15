@@ -162,12 +162,7 @@ class CourseSearch extends YocoachSearch
             $this->addCondition('clanglang.clang_name', 'LIKE', '%' . trim($post['course_clang']) . '%');
         }
         $pricesql = [];
-        if (isset($post['price']) && count($post['price'])) {
-            foreach ($post['price'] as $price) {
-                $range = AppConstant::getPriceRange(FatUtility::int($price));
-                array_push($pricesql, '(ROUND(course.course_price, 2) >= ' . $range[0] . ' AND ROUND(course.course_price, 2) <= ' . $range[1] . ')');
-            }
-        }
+      
         $customPriceSql = [];
         if (isset($post['price_from']) && $post['price_from'] !== '') {
             $priceFrom = FatUtility::float($post['price_from']);
@@ -317,7 +312,6 @@ class CourseSearch extends YocoachSearch
         $frm->addCheckBoxes(Label::getLabel('LBL_DIFFICULTY'), 'course_level', Course::getCourseLevels());
         $frm->addRadioButtons(Label::getLabel('LBL_RATING'), 'course_ratings', Course::getRatingFilters());
         $frm->addCheckBoxes(Label::getLabel('LBL_LANGUAGES'), 'course_clang_id', (new CourseLanguage())->getAllLangs($langId, true));
-        $frm->addCheckBoxes(Label::getLabel('LBL_PRICE'), 'price', AppConstant::getPriceRangeOptions());
         $frm->addTextBox(Label::getLabel('LBL_PRICE_FROM'), 'price_from', '')->requirements()->setFloat();
         $frm->addTextBox(Label::getLabel('LBL_PRICE_TILL'), 'price_till', '')->requirements()->setFloat();
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
