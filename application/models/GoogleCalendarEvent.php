@@ -39,13 +39,12 @@ class GoogleCalendarEvent extends MyAppModel
      * 
      * @param string $token
      * @param string $startDate
-     * @param int $syncDays
      * @return bool
      */
-    public function addEventsList(string $token, string $startDate = NULL, int $syncDays = 90)
+    public function addEventsList(string $token, string $startDate = NULL)
     {
         $googleCalendar = new GoogleCalendar($this->userId);
-        if (!$googleCalendar->addGoogleCalendarEvents($token, $startDate, $syncDays)) {
+        if (!$googleCalendar->addGoogleCalendarEvents($token, $startDate)) {
             $this->error = $googleCalendar->getError();
             return false;
         }

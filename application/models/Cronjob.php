@@ -513,7 +513,6 @@ class Cronjob
     */
     public function syncGoogleCalEvents()
     {
-        $days = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
         $srch = new SearchBase(User::DB_TBL, 'users');
         $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'users.user_id = us.user_id', 'us');
         $srch->addMultipleFields([
@@ -526,15 +525,16 @@ class Cronjob
             'datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '") as dayCount'
         ]);
         $srch->addCondition('user_google_token', '!=', '');
-        $cond = $srch->addCondition('datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '")', '<', $days);
+
+        /* sync after one week only */
+        $cond = $srch->addCondition('datediff("' . date('Y-m-d H:i:s') . '", `user_google_event_sync_date`)', '>=', 7);
         $cond->attachCondition('user_google_event_sync_date', 'IS', 'mysql_func_NULL', 'OR', true);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(10);
         $resultSet = $srch->getResultSet();
         while ($user = FatApp::getDb()->fetch($resultSet)) {
-            $syncDays = $days - $user['dayCount'];
             $googleCalendar = new GoogleCalendarEvent($user['user_id'], 0, 0);
-            if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'], $syncDays)) {
+            if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'])) {
                 return $googleCalendar->getError();
             }
         }

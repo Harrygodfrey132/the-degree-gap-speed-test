@@ -106,4 +106,4 @@ ALTER TABLE `tbl_google_calendar_events` DROP INDEX `gocaev_event_id`;
 ALTER TABLE `tbl_google_calendar_events` ADD UNIQUE (`gocaev_user_id`, `gocaev_event_id`); 
 
 UPDATE `tbl_configurations` SET `conf_val` = '90' WHERE `conf_name` = 'CONF_GOOGLE_CALENDAR_SYNC_DURATION';
-UPDATE `tbl_cron_schedules` SET `cron_duration` = '10080' WHERE `cron_command` = 'syncGoogleCalEvents';
+UPDATE `tbl_cron_schedules` SET `cron_duration` = '1' WHERE `cron_command` = 'syncGoogleCalEvents';

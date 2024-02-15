@@ -171,22 +171,21 @@ class GoogleCalendar extends Google
      * @param int $syncDays
      * @return bool
      */
-    public function addGoogleCalendarEvents(string $token, string $startDate = NULL, int $syncDays = 90): bool
+    public function addGoogleCalendarEvents(string $token, string $startDate = NULL): bool
     {
         if (!$token = $this->getUserToken($token ?? '')) {
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
-        $syncDays = ($syncDays < 1) ? FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10) : $syncDays;
+        $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
         try {
             if (!$client = $this->getClient()) {
                 return false;
             }
             $client->refreshToken($token);
             $service = new Calendar($client);
-            $startDate = (empty($startDate)) ? date('c', strtotime('today midnight')) : date('c', strtotime($startDate));
-            $endDate = strtotime($startDate . ' +' . $syncDays . ' days');
-            $endDate = strtotime($startDate . ' +' . $syncDays . ' days');
+            $startDate = (empty($startDate)) ? date('c', strtotime('today midnight')) : date('c', strtotime($startDate . ' +' . $syncDays . ' days'));
+            $endDate = strtotime(date('Y-m-d') . ' +' . $syncDays . ' days');
             $endDate = date('c', $endDate);
             $optParams = [
                 'singleEvents' => true, 'showDeleted' => false,
@@ -211,7 +210,7 @@ class GoogleCalendar extends Google
                 }
                 $nextPageToken = $events->getNextPageToken();
             } while (!empty($nextPageToken));
-            $settingData = ['user_google_event_sync_date' => date('Y-m-d H:i:s', strtotime($endDate))];
+            $settingData = ['user_google_event_sync_date' => date('Y-m-d H:i:s')];
             $nextSyncToken = $events->getNextSyncToken();
             if (!empty($nextSyncToken)) {
                 $settingData['user_google_event_sync_token'] = $nextSyncToken;
@@ -371,10 +370,9 @@ class GoogleCalendar extends Google
 
     private function setupGoogleCalendarSyncAndWatch(int $userId)
     {
-        $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
         $userSettings = UserSetting::getSettings($userId);
         $googleCalendarEvent = new GoogleCalendarEvent($userId, 0, 0);
-        if (!$googleCalendarEvent->addEventsList($userSettings['user_google_token'], $userSettings['user_google_event_sync_date'], $syncDays)) {
+        if (!$googleCalendarEvent->addEventsList($userSettings['user_google_token'], $userSettings['user_google_event_sync_date'])) {
             $this->error = $googleCalendarEvent->getError();
             return false;
         }

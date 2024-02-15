@@ -586,8 +586,7 @@ class TeachersController extends MyAppController
         if (!$googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token'])) {
             $error = json_decode($googleCalendar->getError(), true);
             if ($error['code'] ?? 0 == 410) {
-                $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
-                if (!$googleCalendar->addGoogleCalendarEvents($settings['user_google_token'], null, $syncDays)) {
+                if (!$googleCalendar->addGoogleCalendarEvents($settings['user_google_token'])) {
                     return false;
                 }
             }
