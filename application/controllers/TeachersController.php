@@ -583,14 +583,7 @@ class TeachersController extends MyAppController
             exit();
         }
         $googleCalendar = new GoogleCalendar($userId);
-        if (!$googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token'])) {
-            $error = json_decode($googleCalendar->getError(), true);
-            if ($error['code'] ?? 0 == 410) {
-                if (!$googleCalendar->addGoogleCalendarEvents($settings['user_google_token'])) {
-                    return false;
-                }
-            }
-        }
+        $googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token']);
         return true;
     }
 
