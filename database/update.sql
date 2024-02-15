@@ -107,3 +107,5 @@ ALTER TABLE `tbl_google_calendar_events` ADD UNIQUE (`gocaev_user_id`, `gocaev_e
 
 UPDATE `tbl_configurations` SET `conf_val` = '90' WHERE `conf_name` = 'CONF_GOOGLE_CALENDAR_SYNC_DURATION';
 UPDATE `tbl_cron_schedules` SET `cron_duration` = '10080' WHERE `cron_command` = 'syncGoogleCalEvents';
+
+ALTER TABLE `tbl_user_settings` ADD `user_google_refresh_token` VARCHAR(255) DEFAULT NULL AFTER `user_google_token`;

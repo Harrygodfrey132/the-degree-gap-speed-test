@@ -73,6 +73,21 @@ class UserSetting extends FatModel
     }
 
     /**
+     * Get Google Refresh Token
+     * 
+     * @return string
+     */
+    public function getGoogleRefreshToken(): string
+    {
+        $srch = new SearchBase(UserSetting::DB_TBL);
+        $srch->addCondition('user_id', '=', $this->userId);
+        $srch->addFld('user_google_refresh_token');
+        $srch->doNotCalculateRecords();
+        $record = FatApp::getDb()->fetch($srch->getResultSet());
+        return $record['user_google_refresh_token'] ?? '';
+    }
+
+    /**
      * validate Booking Before function
      *
      * @param string $startTime

@@ -57,9 +57,16 @@ class GoogleCalendar extends Google
         } catch (Exception $exc) {
             $this->error = $exc->getMessage();
             return false;
+        } 
+        $data = [
+            'user_google_token' => json_encode($this->client->getAccessToken()),
+        ];
+        $refreshToken = $this->client->getRefreshToken();
+        if (!empty($refreshToken)) {
+            $data['user_google_refresh_token'] = $refreshToken;
         }
         $userSetting = new UserSetting($this->userId);
-        if (!$userSetting->saveData(['user_google_token' => json_encode($this->client->getAccessToken())])) {
+        if (!$userSetting->saveData($data)) {
             $this->error = $userSetting->getError();
             return false;
         }
