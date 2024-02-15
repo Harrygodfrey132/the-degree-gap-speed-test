@@ -197,7 +197,8 @@ class GoogleCalendar extends Google
             $endDate = date('c', $endDate);
             $optParams = [
                 'singleEvents' => true, 'showDeleted' => false,
-                'timeZone' => MyUtility::getSystemTimezone(), 'timeMin' => $startDate, 'timeMax' => $endDate
+                'timeZone' => MyUtility::getSystemTimezone(), 'timeMin' => $startDate, 'timeMax' => $endDate,
+                'eventTypes' => ['default', 'outOfOffice', 'workingLocation'],
             ];
             $nextPageToken = null;
             do {
@@ -332,7 +333,8 @@ class GoogleCalendar extends Google
             $service = new Calendar($client);
             $optParams = [
                 'syncToken' => $syncToken,
-                'timeZone' => MyUtility::getSystemTimezone()
+                'timeZone' => MyUtility::getSystemTimezone(),
+                'eventTypes' => ['default', 'outOfOffice', 'workingLocation'],
             ];
             $nextPageToken = null;
             do {
