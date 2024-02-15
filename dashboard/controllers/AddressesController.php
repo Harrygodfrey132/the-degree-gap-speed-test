@@ -62,8 +62,12 @@ class AddressesController extends DashboardController
     public function setup()
     {
         $frm = $this->getForm();
-        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
+        if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData(), ['usradd_state_id'])) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
+        $state = State::getAttributesById($post['usradd_state_id'], ['state_active']);
+        if ($state['state_active'] == AppConstant::NO) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_STATE_IS_INACTIVE', $this->siteLangId));
         }
         if (empty($post['usradd_latitude']) || empty($post['usradd_longitude'])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_PLEASE_SELECT_LOCATION'));
