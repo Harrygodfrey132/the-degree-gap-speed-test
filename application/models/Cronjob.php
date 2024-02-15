@@ -535,7 +535,7 @@ class Cronjob
             $syncDays = $days - $user['dayCount'];
             $googleCalendar = new GoogleCalendarEvent($user['user_id'], 0, 0);
             if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'], $syncDays)) {
-                return $googleCalendar->getError();
+                continue;
             }
         }
         return 'Google Calendar Synchronization Success';
@@ -572,11 +572,11 @@ class Cronjob
         foreach ($users as $user) {
             $googleCalendar = new GoogleCalendar($user['user_id']);
             if (!$googleCalendar->addGoogleWatch($user['user_google_token'])) {
-                return $googleCalendar->getError();
+                continue;
             }
             if (!empty($user['user_google_event_watch_id'])) {
                 if (!$googleCalendar->removeWatch($user['user_google_token'], $user['user_google_event_watch_id'], $user['user_google_event_watch_resource_id'])) {
-                    return $googleCalendar->getError();
+                    continue;
                 }
             }
         }

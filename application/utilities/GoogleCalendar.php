@@ -232,7 +232,11 @@ class GoogleCalendar extends Google
             }
             return true;
         } catch (Exception $e) {
-            $this->error = $e->getMessage();
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
             return false;
         }
     }
@@ -275,7 +279,11 @@ class GoogleCalendar extends Google
             }
             return true;
         } catch (Exception $e) {
-            $this->error = $e->getMessage();
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
             return false;
         }
     }
@@ -306,7 +314,11 @@ class GoogleCalendar extends Google
             $service->channels->stop($channel);
             return true;
         } catch (Exception $e) {
-            $this->error = $e->getMessage();
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
             return false;
         }
     }
@@ -373,7 +385,18 @@ class GoogleCalendar extends Google
             }
             return true;
         } catch (Exception $e) {
-            $this->error = json_encode(['code' => $e->getCode(), 'message' => $e->getMessage()]);
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
+            if ($errorCode == 410) {
+                $googleCalendar = new GoogleCalendar($this->userId);
+                $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
+                if (!$googleCalendar->addGoogleCalendarEvents($token, null, $syncDays)) {
+                    return false;
+                }
+            }
             return false;
         }
     }

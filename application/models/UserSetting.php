@@ -180,4 +180,23 @@ class UserSetting extends FatModel
         $record = FatApp::getDb()->fetch($srch->getResultSet());
         return $record['count'] > 0 ? true : false;
     }
+    
+    public function removeGoogleCalendarData()
+    {
+        $settingData = [
+            'user_google_token' => NULL,
+            'user_google_refresh_token' => NULL,
+            'user_google_event_sync_token' => NULL,
+            'user_google_event_sync_date' => NULL,
+            'user_google_event_watch_id' => NULL,
+            'user_google_event_watch_expiration' => NULL,
+            'user_google_event_watch_resource_id' => NULL,
+        ];
+        $usrStngObj = new UserSetting($this->userId);
+        if (!$usrStngObj->saveData($settingData)) {
+            $this->error = $usrStngObj->getError();
+            return false;
+        }
+        return true;
+    }
 }
