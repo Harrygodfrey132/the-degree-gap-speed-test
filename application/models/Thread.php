@@ -380,7 +380,8 @@ class Thread extends MyAppModel
      */
     public static function getUserThreads(int $userId, array $post): array
     {
-        $srch = new ThreadSearch($userId);
+        $user = User::getAttributesById($userId, ['user_lang_id']);
+        $srch = new ThreadSearch($userId, $user['user_lang_id']);
         $srch->applyPrimaryConditions();
         $srch->applySearchConditions($post);
         $srch->addSearchListingFields();
