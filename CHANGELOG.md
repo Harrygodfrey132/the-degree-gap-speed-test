@@ -1,3 +1,54 @@
+## TV-4.9.1.20240215
+
+Tasks:
+
+    Task-116783 - Two Way Syncing Google Calendar
+    Task-116974 - 2-way Syncing - Development task
+
+Fixes:
+
+    #080377 - 2-way synching cron should be modified
+    #080376 - A meeting slot is not shown to the learner on our platform if he creates a meeting on Google Calendar
+    #080271 - Admin can change the course refund request status multiple times
+    #080267 - There is no gap between the buttons in the message page search form
+    #080265 - A warning is coming when the learner trying to book a cancelled class/package
+    #080248 - Google meeting slot is not creating on the user calendar, earlier it was working
+    #080246 - Google Calendar got unsynced by default and Google Meeting is not created after the booking of lesson and class due to this
+    #080245 - The teacher is unable to edit the class and package without changing the datetime
+    #080240 - Getting Grabbled words on the certificate in case of emojis and Chinese letters
+    #080222 - Set the "end session duration" setting minimum value to 1
+    #080212 - Update the label as "percent" term is coming twice and "miles" text not coming in another label
+    #080188 - Dashboard pages showing 404 with lang code settings.
+    #080177 - The select box texts on the admin panel do not have an identical style and format of the texts throughout the platform.
+    #080158 - The Settlements page, Admin Earnings page and Admin Earning stats on the Admin Dashboard are displaying incorrect data
+    #080110 - Affiliate user type is coming learner in the exported file of users
+    #080029 - The price and net amount are different in issue detail if a single order has multiple items
+    #080022 - There should be an option to copy the address on the user lesson/class pages
+    #080021 - The address format is different on the user class, lesson listing and package checkout popup
+    #080009 - Teacher-based search is not working in the class orders
+    #079994 - The calendar icon is not present on all the search sections where date selection functionality is present throughout the platform consistently.
+    #079989 - (1) The count of lessons, classes, and courses sold has the word "sold" which is not manageable from the admin panel.
+    #079970 - For a Group Class/Package Classes having their name different from that of an identifier, the keyword search is not displaying the details on the Admin Panel.
+    #079966 - There is no information displayed along with the Group Classes/Package Classes regarding the session type that can be Online/Offline.
+    #079903 - The values removed from listings are not coming when viewing the record details
+    #079900 - A warning is coming when the teacher is adding/editing a class and his offline module is inactive due to no address
+    #079658 - Buttons and fields alignment in dashboard filters are not correct.
+    #079032 - Admin should not be able to deactivate country and state if it is used anywhere
+    #079022 - The group chat name is coming which is set in general tab, not changing even after changing the site language
+    #079014 - Learners and teachers can access lesson and class meeting pages from notifications and emails
+    #078960 - Close icons for the popups are not displayed in the landscape view. The same in the Ipad also
+    #078948 - The "Select" label while selecting the Class type is not manageable from the Admin Panel as it is for the Address beside it.
+    #078944 - Multiple issues related to RTL with respect to calendars on the front end.
+    #078835 - The next button on addresses is not working correctly on run time when the bank payout is inactive
+    #078587 - The user can send a message and delete the attachment if the message thread is open and the learner cancels the class
+    #078492 - The date is not changing on the “report generated on” label for the first time
+    #078449 - The UI while updating the Admin Profile picture is not displayed properly.
+    #078131 - On settlement reward points should not go to the referrer and referee if an issue is reported on the referee's first lesson/class
+    #077939 - The alignment of the detailed view of the question asked on the Discussion Forum page is improper.
+    #077535 - Timezone undefined
+    #076807 - The youtube video it is not working properly / not optimized for the mobile devices.
+    #076217 - Need to fix the 'Enter' functionality in the messaging module 
+
 ## TV-4.9.0.20240201
 
 Tasks:

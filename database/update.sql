@@ -960,3 +960,4 @@ UPDATE `tbl_cron_schedules` SET `cron_duration` = '1' WHERE `cron_command` = 'sy
 ALTER TABLE `tbl_user_settings` ADD `user_google_refresh_token` VARCHAR(255) DEFAULT NULL AFTER `user_google_token`;
 
 
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.1.20240215' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
