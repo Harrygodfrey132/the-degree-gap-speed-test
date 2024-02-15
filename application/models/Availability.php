@@ -779,8 +779,7 @@ class Availability extends FatModel
         $srch->addCondition('gocaev.gocaev_starttime', '<',  $endtime);
         $srch->addCondition('gocaev.gocaev_endtime', '>',  $starttime);
         if ($gclassId > 0) {
-            $srch->addCondition('gocaev_record_id', '!=', $gclassId);
-            $srch->addCondition('gocaev_record_type', '=', AppConstant::GCLASS);
+            $srch->addDirectCondition("((gocaev_record_id != '" . $gclassId . "' AND `gocaev_record_type` = '" . AppConstant::GCLASS . "') OR gocaev_record_type != '" . AppConstant::GCLASS . "')");
         }
         $srch->addFld('count(*) as totalCount');
         $srch->doNotCalculateRecords();
