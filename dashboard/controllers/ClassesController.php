@@ -124,7 +124,8 @@ class ClassesController extends DashboardController
         $learners = [];
         if ($this->siteUserType == User::TEACHER) {
             if (empty($class['grpcls_booked_seats'])) {
-                FatUtility::exitWithErrorCode(404);
+                Message::addErrorMessage(Label::getLabel('LBL_MEETING_PAGE_CANNOT_BE_ACCESSED_WITHOUT_BOOKINGS'));
+                FatApp::redirectUser(MyUtility::generateUrl('Classes'));
             }
             $learners = OrderClass::getOrdClsByGroupId($classId, [], [OrderClass::SCHEDULED, OrderClass::COMPLETED]);
         }

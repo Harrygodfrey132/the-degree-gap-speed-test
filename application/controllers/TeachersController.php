@@ -320,13 +320,14 @@ class TeachersController extends MyAppController
         }
         $groupClasses = [];
         $classes = [];
-        $lessons = $this->getScheduledLessons($userIds, $start, $end, $userType);
+        $lessons=  $this->getScheduledLessons($userIds, $start, $end, $userType);
         $classes = $this->getScheduledClasses($userIds, $start, $end, $userType);
         if ($userType != User::LEARNER) {
             $classIds = array_column($classes, 'classId', 'classId');
             $groupClasses = $this->getClasses($userIds, $start, $end, $classIds);
         }
-        FatUtility::dieJsonSuccess(['data' => array_merge($lessons, $classes, $groupClasses)]);
+        $gcEvents = $this->getGoogleCalendarEvents($userIds, $start, $end);
+        FatUtility::dieJsonSuccess(['data' => array_merge($lessons, $classes, $groupClasses, $gcEvents)]);
     }
 
     /**
@@ -565,4 +566,65 @@ class TeachersController extends MyAppController
         $endFld->requirements()->setCompareWith('start', 'gt', Label::getLabel('LBL_START_TIME'));
         return $frm;
     }
+
+    /**
+     * Google Events Watch Webhook
+     * 
+     * @param int $userId
+     */
+    public function googleEventWatch($userId)
+    {
+        $userId = FatUtility::int($userId);
+        $userData = User::getAttributesById($userId, ['user_id']);
+        if (empty($userData)) {
+            exit();
+        }
+        $headers = FatApp::getApacheRequestHeaders();
+        $channelId = (!empty($headers['X-Goog-Channel-Id'])) ? $headers['X-Goog-Channel-Id'] : '';
+        $srch = new SearchBase(UserSetting::DB_TBL, 'us');
+        $srch->addMultipleFields([
+            'user_google_event_sync_date',
+            'user_google_event_watch_id',
+            'user_google_event_watch_expiration',
+            'user_google_event_sync_token',
+            'user_google_token'
+        ]);
+        $srch->addCondition('user_id', '=', $userId);
+        $srch->addCondition('user_google_token', '!=', '');
+        $srch->addCondition('user_google_event_sync_token', '!=', '');
+        $srch->addCondition('user_google_event_watch_id', '=', $channelId);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $settings = FatApp::getDb()->fetch($srch->getResultSet());
+
+        $resourceState = (!empty($headers['X-Goog-Resource-State'])) ? $headers['X-Goog-Resource-State'] : '';
+        if ($resourceState == 'sync') {
+            exit();
+        }
+        $googleCalendar = new GoogleCalendar($userId);
+        $googleCalendar->incrementalSync($settings['user_google_token'], $settings['user_google_event_sync_token']);
+        return true;
+    }
+
+    public function getGoogleCalendarEvents(array $userIds, string $startTime, string $endTime)
+    {
+        $srch = new SearchBase(GoogleCalendarEvent::DB_TBL, 'gocaev');
+        $srch->addCondition('gocaev_user_id', 'IN', $userIds);
+        $srch->addCondition('gocaev_starttime', '<', $endTime);
+        $srch->addCondition('gocaev_endtime', '>', $startTime);
+        $srch->addCondition('gocaev_record_type', '=', GoogleCalendarEvent::GOOGLE_EVENTS);
+        $srch->doNotCalculateRecords();
+        $resultSet = $srch->getResultSet();
+        $jsonArr = [];
+        while ($record = FatApp::getDb()->fetch($resultSet)) {
+            array_push($jsonArr, [
+                "title" => '',
+                "start" =>  MyDate::formatDate($record['gocaev_starttime']),
+                "end" => MyDate::formatDate($record['gocaev_endtime']),
+                "className" => "sch_data booked-slot",
+            ]);
+        }
+        return $jsonArr;
+    }
+
 }

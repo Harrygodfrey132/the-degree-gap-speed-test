@@ -601,4 +601,82 @@ class Cronjob
         }
         return 'Classes Marked Completed Successfully!';
     }
+
+    /**
+     * Synchronize Google Calendar Events
+     * 
+     * @return string
+    */
+    public function syncGoogleCalEvents()
+    {
+        $srch = new SearchBase(User::DB_TBL, 'users');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'users.user_id = us.user_id', 'us');
+        $srch->addMultipleFields([
+            'user_google_event_watch_id',
+            'user_google_event_watch_expiration',
+            'user_google_event_sync_token',
+            'user_google_token',
+            'us.user_id',
+            'user_google_event_sync_date',
+            'datediff(`user_google_event_sync_date`, "' . date('Y-m-d H:i:s') . '") as dayCount'
+        ]);
+        $srch->addCondition('user_google_token', '!=', '');
+
+        /* sync after one week only */
+        $cond = $srch->addCondition('datediff("' . date('Y-m-d H:i:s') . '", `user_google_event_sync_date`)', '>=', 7);
+        $cond->attachCondition('user_google_event_sync_date', 'IS', 'mysql_func_NULL', 'OR', true);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(10);
+        $resultSet = $srch->getResultSet();
+        while ($user = FatApp::getDb()->fetch($resultSet)) {
+            $googleCalendar = new GoogleCalendarEvent($user['user_id'], 0, 0);
+            if (!$googleCalendar->addEventsList($user['user_google_token'], $user['user_google_event_sync_date'])) {
+                continue;
+            }
+        }
+        return 'Google Calendar Synchronization Success';
+    }
+
+    /**
+     * Watch For Calendar Changes
+     * 
+     * @return string
+     */
+    public function watchForCalendarChanges()
+    {
+        $srch = new SearchBase(User::DB_TBL, 'users');
+        $srch->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'users.user_id = us.user_id', 'us');
+        $srch->addMultipleFields([
+            'user_google_event_watch_id',
+            'user_google_event_watch_resource_id',
+            'user_google_event_watch_expiration',
+            'user_google_token',
+            'us.user_id',
+        ]);
+        $cond1 = $srch->addCondition('user_google_token', '!=', '');
+        $cond1->attachCondition('user_google_event_sync_token', 'IS NOT', 'mysql_func_NULL', 'AND', true);
+        $cond1->attachCondition('user_google_event_watch_id', '!=', '', 'AND');
+        $cond1->attachCondition('user_google_event_watch_expiration', '<=', date("Y-m-d H:i:s", strtotime('+1 hours')), 'AND');
+        $cond2 = $srch->addCondition('user_google_token', 'IS NOT', 'mysql_func_NULL', 'OR', true);
+        $cond2->attachCondition('user_google_event_sync_token', 'IS NOT', 'mysql_func_NULL', 'AND', true);
+        $cond2->attachCondition('user_google_event_watch_id', 'IS', 'mysql_func_NULL', 'AND', true);
+        $cond2->attachCondition('user_google_event_watch_expiration', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(10);
+        $resultSet = $srch->getResultSet();
+        $users = FatApp::getDb()->fetchAll($resultSet);
+        foreach ($users as $user) {
+            $googleCalendar = new GoogleCalendar($user['user_id']);
+            if (!$googleCalendar->addGoogleWatch($user['user_google_token'])) {
+                continue;
+            }
+            if (!empty($user['user_google_event_watch_id'])) {
+                if (!$googleCalendar->removeWatch($user['user_google_token'], $user['user_google_event_watch_id'], $user['user_google_event_watch_resource_id'])) {
+                    continue;
+                }
+            }
+        }
+        return 'Google Calendar Watch Success';
+    }
+
 }

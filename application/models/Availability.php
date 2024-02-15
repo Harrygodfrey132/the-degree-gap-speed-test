@@ -653,6 +653,10 @@ class Availability extends FatModel
             $this->error = Label::getLabel('LBL_SCHEDULED_CLASS_FOR_SAME_TIME');
             return false;
         }
+        if ($this->isGoogleEventAdded($starttime, $endtime, $gclassId)) {
+            $this->error = Label::getLabel('LBL_EVENT_ADDED_FOR_SAME_TIME');
+            return false;
+        }
         return true;
     }
 
@@ -758,6 +762,30 @@ class Availability extends FatModel
     public function setTimeZone(string $timezone)
     {
         $this->timezone = $timezone;
+    }
+
+    /**
+     * An event is present in Google Calendar
+     *
+     * @param string $starttime
+     * @param string $endtime
+     * @param int $gclassId
+     * @return boolean
+     */
+    public function isGoogleEventAdded(string $starttime, string $endtime, int $gclassId = 0): bool
+    {
+        $srch = new SearchBase(GoogleCalendarEvent::DB_TBL, 'gocaev');
+        $srch->addCondition('gocaev.gocaev_user_id', '=', $this->userId);
+        $srch->addCondition('gocaev.gocaev_starttime', '<',  $endtime);
+        $srch->addCondition('gocaev.gocaev_endtime', '>',  $starttime);
+        if ($gclassId > 0) {
+            $srch->addDirectCondition("((gocaev_record_id != '" . $gclassId . "' AND `gocaev_record_type` = '" . AppConstant::GCLASS . "') OR gocaev_record_type != '" . AppConstant::GCLASS . "')");
+        }
+        $srch->addFld('count(*) as totalCount');
+        $srch->doNotCalculateRecords();
+        $srch->setPageSize(1);
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return ($row['totalCount'] > 0);
     }
 
 }

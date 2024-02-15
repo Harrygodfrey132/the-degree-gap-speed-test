@@ -12,6 +12,9 @@ class GoogleCalendarEvent extends MyAppModel
     const DB_TBL = 'tbl_google_calendar_events';
     const DB_TBL_PREFIX = 'gocaev_';
 
+    /* Entity Type */
+    const GOOGLE_EVENTS = 4;
+
     private $userId;
     private $recordId;
     private $recordType;
@@ -29,6 +32,23 @@ class GoogleCalendarEvent extends MyAppModel
         $this->userId = $userId;
         $this->recordId = $recordId;
         $this->recordType = $recordType;
+    }
+
+    /**
+     * Add Google Events List
+     * 
+     * @param string $token
+     * @param string $startDate
+     * @return bool
+     */
+    public function addEventsList(string $token, string $startDate = NULL)
+    {
+        $googleCalendar = new GoogleCalendar($this->userId);
+        if (!$googleCalendar->addGoogleCalendarEvents($token, $startDate)) {
+            $this->error = $googleCalendar->getError();
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -100,6 +120,49 @@ class GoogleCalendarEvent extends MyAppModel
         ]);
         if (!$this->addNew()) {
             $this->error = $this->getError();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Add Google Calendar Events
+     * 
+     * @param string $eventId
+     * @param string $startTime
+     * @param string $endTime
+     * @return bool
+     */
+    public function addGoogleCalEvent(string $eventId, string $startTime, string $endTime): bool
+    {
+        $this->assignValues([
+            'gocaev_event_id' => $eventId,
+            'gocaev_user_id' => $this->userId,
+            'gocaev_record_id' => 0,
+            'gocaev_record_type' => self::GOOGLE_EVENTS,
+            'gocaev_starttime' => $startTime,
+            'gocaev_endtime' => $endTime
+        ]);
+        if (!$this->addNew([],['gocaev_starttime' => $startTime, 'gocaev_endtime' => $endTime])) {
+            $this->error = $this->getError();
+            return false;
+        }
+        return true;
+    }
+    
+        /**
+     * Delete Google Calendar Events
+     * 
+     * @param string $eventId
+     * @param string $startTime
+     * @param string $endTime
+     * @return bool
+     */
+    public function deletGoogleCalEvent(string $eventId): bool
+    {
+        $where = ['vals' => [$this->userId, $eventId], 'smt' => 'gocaev_user_id = ? and gocaev_event_id = ?'];
+        if (!FatApp::getDb()->deleteRecords(static::DB_TBL, $where)) {
+            $this->error = FatApp::getDb()->getError();
             return false;
         }
         return true;
@@ -267,6 +330,17 @@ class GoogleCalendarEvent extends MyAppModel
         $srch->addCondition('us.user_id', '=', $this->userId);
         $srch->addCondition('grpcls.grpcls_parent', '=', $this->recordId);
         $srch->addCondition('gocaev.gocaev_record_type', '=', $this->recordType);
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        return FatApp::getDb()->fetchAll($srch->getResultSet());
+    }
+
+    public function getEventData(array $userIds, string $startTime, string $endTime): array
+    {
+        $srch = new SearchBase(static::DB_TBL, 'gocaev');
+        $srch->addCondition('gocaev_user_id', 'IN', $userIds);
+        $srch->addCondition('gocaev_starttime', '<', $endTime);
+        $srch->addCondition('gocaev_endtime', '>', $startTime);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         return FatApp::getDb()->fetchAll($srch->getResultSet());

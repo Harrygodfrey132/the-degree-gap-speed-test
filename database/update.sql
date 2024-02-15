@@ -764,6 +764,7 @@ DELETE FROM `tbl_attached_files` WHERE file_type = 55 AND file_record_id > (SELE
 
 
 
+
 DELETE From `tbl_language_labels` WHERE `label_key` = 'LBL_ENABLE_OFFLINE_CLASS';
 DELETE From `tbl_language_labels` WHERE `label_key` = 'LBL_ENABLE_OFFLINE_LESSON';
 DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_OFFLINE_CLASS';
@@ -778,8 +779,8 @@ ALTER TABLE `tbl_blog_post_categories` DROP COLUMN `bpcategory_featured`;
 
 
 --
----- Affiliate Module
-----
+-- -- Affiliate Module
+-- --
 
 
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
@@ -930,4 +931,30 @@ ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT
 
 ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
 
+
+
+-- ---------------------------------
+-- task-116974-google-calendar-two-way-synchronization
+-- ---------------------------------
+
+ALTER TABLE `tbl_user_settings` ADD `user_google_event_sync_token` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_token`, ADD `user_google_event_sync_date` DATETIME NULL DEFAULT NULL AFTER `user_google_event_sync_token`, ADD `user_google_event_watch_id` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_event_sync_date`, ADD `user_google_event_watch_resource_id` VARCHAR(255) NULL DEFAULT NULL AFTER `user_google_event_watch_id`, ADD `user_google_event_watch_expiration` DATETIME NULL DEFAULT NULL AFTER `user_google_event_watch_resource_id`;
+
+ALTER TABLE `tbl_google_calendar_events` ADD `gocaev_starttime` DATETIME NULL DEFAULT NULL AFTER `gocaev_event_id`, ADD `gocaev_endtime` DATETIME NULL DEFAULT NULL AFTER `gocaev_starttime`;
+
+
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Sync Google Calendar Events', 'syncGoogleCalEvents', '1', '1'); 
+
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Watch For Google Calendar Event Updates', 'watchForCalendarChanges', '1', '1');
+
+
+INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_GOOGLE_CALENDAR_SYNC_DURATION', '7', '10');
+
+ALTER TABLE `tbl_google_calendar_events` ADD UNIQUE(`gocaev_event_id`);
+ALTER TABLE `tbl_google_calendar_events` DROP INDEX `gocaev_event_id`;
+ALTER TABLE `tbl_google_calendar_events` ADD UNIQUE (`gocaev_user_id`, `gocaev_event_id`); 
+
+UPDATE `tbl_configurations` SET `conf_val` = '90' WHERE `conf_name` = 'CONF_GOOGLE_CALENDAR_SYNC_DURATION';
+
+UPDATE `tbl_cron_schedules` SET `cron_duration` = '1' WHERE `cron_command` = 'syncGoogleCalEvents';
+ALTER TABLE `tbl_user_settings` ADD `user_google_refresh_token` VARCHAR(255) DEFAULT NULL AFTER `user_google_token`;
 

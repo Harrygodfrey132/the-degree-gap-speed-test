@@ -2,6 +2,7 @@
 
 use Google\Service\Calendar;
 use Google\Service\Calendar\Event;
+use Google\Service\Calendar\Channel;
 
 /**
  * A Common Google Calendar Utility  
@@ -56,9 +57,20 @@ class GoogleCalendar extends Google
         } catch (Exception $exc) {
             $this->error = $exc->getMessage();
             return false;
+        } 
+        $data = [
+            'user_google_token' => json_encode($this->client->getAccessToken()),
+        ];
+        $refreshToken = $this->client->getRefreshToken();
+        if (!empty($refreshToken)) {
+            $data['user_google_refresh_token'] = $refreshToken;
         }
         $userSetting = new UserSetting($this->userId);
-        if (!$userSetting->saveData(['user_google_token' => json_encode($this->client->getAccessToken())])) {
+        if (!$userSetting->saveData($data)) {
+            $this->error = $userSetting->getError();
+            return false;
+        }
+        if (!$this->setupGoogleCalendarSyncAndWatch($this->userId)) {
             $this->error = $userSetting->getError();
             return false;
         }
@@ -158,4 +170,244 @@ class GoogleCalendar extends Google
         return true;
     }
 
+    /**
+     * Add Google Calendar Events
+     * 
+     * @param string $token
+     * @param $startDate
+     * @param int $syncDays
+     * @return bool
+     */
+    public function addGoogleCalendarEvents(string $token, string $startDate = NULL): bool
+    {
+        if (!$token = $this->getUserToken($token ?? '')) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+        $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
+        try {
+            if (!$client = $this->getClient()) {
+                return false;
+            }
+            $client->refreshToken($token);
+            $service = new Calendar($client);
+            $startDate = (empty($startDate)) ? date('c', strtotime('today midnight')) : date('c', strtotime($startDate . ' +' . $syncDays . ' days'));
+            $endDate = strtotime(date('Y-m-d') . ' +' . $syncDays . ' days');
+            $endDate = date('c', $endDate);
+            $optParams = [
+                'singleEvents' => true, 'showDeleted' => false,
+                'timeZone' => MyUtility::getSystemTimezone(), 'timeMin' => $startDate, 'timeMax' => $endDate,
+                'eventTypes' => ['default', 'outOfOffice', 'workingLocation'],
+            ];
+            $nextPageToken = null;
+            do {
+                if (!empty($nextPageToken)) {
+                    $optParams['pageToken'] = $nextPageToken;
+                }
+                $events = $service->events->listEvents('primary', $optParams);
+                foreach ($events->getItems() as $event) {
+                    if ($event->status == "confirmed") {
+                        $start = $event->getStart();
+                        $end = $event->getEnd();
+                        $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
+                        if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
+                            $this->error = $googleCalendar->getError();
+                            return false;
+                        }
+                    }
+                }
+                $nextPageToken = $events->getNextPageToken();
+            } while (!empty($nextPageToken));
+            $settingData = ['user_google_event_sync_date' => date('Y-m-d H:i:s')];
+            $nextSyncToken = $events->getNextSyncToken();
+            if (!empty($nextSyncToken)) {
+                $settingData['user_google_event_sync_token'] = $nextSyncToken;
+            }
+
+            $usrStngObj = new UserSetting($this->userId);
+            if (!$usrStngObj->saveData($settingData)) {
+                $this->error = $usrStngObj->getError();
+                return false;
+            }
+            return true;
+        } catch (Exception $e) {
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
+            return false;
+        }
+    }
+
+    /**
+     * Watch Changes In Google Calendar Events
+     * 
+     * @param string $token
+     * @return bool
+     */
+    public function addGoogleWatch(string $token): bool
+    {
+        if (!$token = $this->getUserToken($token ?? '')) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+
+        try {
+            if (!$client = $this->getClient()) {
+                return false;
+            }
+            $client->refreshToken($token);
+            $service = new Calendar($client);
+            $channel =  new Channel($client);
+            $channel->setId(uniqid('user_' . $this->userId . '_'));
+            $channel->setType('web_hook');
+            $channel->setToken(json_encode(['user_id' => $this->userId]));
+            $channel->setAddress(MyUtility::generateFullUrl('Teachers', 'googleEventWatch', [$this->userId], ''));
+            $watch = $service->events->watch('primary', $channel);
+            if (!empty($watch)) {
+                $usrStngObj = new UserSetting($this->userId);
+                if (!$usrStngObj->saveData([
+                    'user_google_event_watch_id' => $watch->id,
+                    'user_google_event_watch_resource_id' => $watch->resourceId,
+                    'user_google_event_watch_expiration' => date('Y-m-d H:i:s', ($watch->expiration / 1000))
+                ])) {
+                    $this->error = $usrStngObj->getError();
+                    return false;
+                }
+            }
+            return true;
+        } catch (Exception $e) {
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
+            return false;
+        }
+    }
+
+    /**
+     * Remove watch
+     * 
+     * @param string $token
+     * @param string $channelId
+     * @param string $resourceId
+     * @return bool
+     */
+    public function removeWatch(string $token, string $channelId, string $resourceId): bool
+    {
+        if (!$token = $this->getUserToken($token ?? '')) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+        try {
+            if (!$client = $this->getClient()) {
+                return false;
+            }
+            $client->refreshToken($token);
+            $service = new Calendar($client);
+            $channel =  new Channel($service);
+            $channel->setId($channelId);
+            $channel->setResourceId($resourceId);
+            $service->channels->stop($channel);
+            return true;
+        } catch (Exception $e) {
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
+            return false;
+        }
+    }
+
+    /**
+     * Incremental Synchronization
+     * 
+     * @param string $token
+     * @param string $syncToken
+     * @return bool
+     */
+    public function incrementalSync(string $token, string $syncToken): bool
+    {
+        if (!$token = $this->getUserToken($token ?? '')) {
+            $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+            return false;
+        }
+
+        try {
+            if (!$client = $this->getClient()) {
+                return false;
+            }
+            $client->refreshToken($token);
+            $service = new Calendar($client);
+            $optParams = [
+                'syncToken' => $syncToken,
+                'timeZone' => MyUtility::getSystemTimezone(),
+                'eventTypes' => ['default', 'outOfOffice', 'workingLocation'],
+            ];
+            $nextPageToken = null;
+            do {
+                if (!empty($nextPageToken)) {
+                    $optParams['pageToken'] = $nextPageToken;
+                }
+                $events = $service->events->listEvents('primary', $optParams);
+                foreach ($events->getItems() as $event) {
+                    $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
+                    if ($event->status == "cancelled") {
+                        if (!$googleCalendar->deletGoogleCalEvent($event->id)) {
+                            $this->error = $googleCalendar->getError();
+                            return false;
+                        }
+                        continue;
+                    }
+                    if ($event->status == "confirmed") {
+                        $start = $event->getStart();
+                        $end = $event->getEnd();
+                        $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
+                        if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
+                            $this->error = $googleCalendar->getError();
+                            return false;
+                        }
+                    }
+                }
+                $nextPageToken = $events->getNextPageToken();
+            } while (!empty($nextPageToken));
+            $nextSyncToken = $events->getNextSyncToken();
+            if (!empty($nextSyncToken) && $nextSyncToken != $syncToken) {
+                $usrStngObj = new UserSetting($this->userId);
+                if (!$usrStngObj->saveData(['user_google_event_sync_token' => $nextSyncToken])) {
+                    $this->error = $usrStngObj->getError();
+                    return false;
+                }
+            }
+            return true;
+        } catch (Exception $e) {
+            $errorCode = $e->getCode();
+            if (in_array($errorCode, [400, 401])) {
+                $userSetting = new UserSetting($this->userId);
+                $userSetting->removeGoogleCalendarData();
+            }
+            if ($errorCode == 410) {
+                $googleCalendar = new GoogleCalendar($this->userId);
+                $syncDays = FatApp::getConfig('CONF_GOOGLE_CALENDAR_SYNC_DURATION', FatUtility::VAR_INT, 10);
+                if (!$googleCalendar->addGoogleCalendarEvents($token, null, $syncDays)) {
+                    return false;
+                }
+            }
+            return false;
+        }
+    }
+
+    private function setupGoogleCalendarSyncAndWatch(int $userId)
+    {
+        $userSettings = UserSetting::getSettings($userId);
+        $googleCalendarEvent = new GoogleCalendarEvent($userId, 0, 0);
+        if (!$googleCalendarEvent->addEventsList($userSettings['user_google_token'], $userSettings['user_google_event_sync_date'])) {
+            $this->error = $googleCalendarEvent->getError();
+            return false;
+        }
+        return true;
+    }
 }
