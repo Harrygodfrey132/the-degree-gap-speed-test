@@ -55,16 +55,16 @@
 <script>
     $(".faq__trigger-js").click(function(e) {
         e.preventDefault();
-        if ($(this).parents('.faq-group-js').hasClass('is-active')) {
-            $(this).siblings('.faq__target-js').slideUp();
-            $('.faq-group-js').removeClass('is-active');
-        } else {
-            $('.faq-group-js').removeClass('is-active');
-            $(this).parents('.faq-group-js').addClass('is-active');
-            $('.faq__target-js').slideUp();
-            $(this).siblings('.faq__target-js').slideDown(0);
-        }
         resetIframe($(this).siblings('.faq__target-js').children('iframe'));
+        if ($(this).parents('.faq-group-js').children('div.faq__target-js').is(':visible')) {
+            $(this).siblings('.faq__target-js').slideUp();
+            //$('.faq-group-js').removeClass('is-active');
+        } else {
+            // $('.faq-group-js').removeClass('is-active');
+            // $(this).parents('.faq-group-js').addClass('is-active');
+            $('.faq__target-js').slideUp();
+            $(this).siblings('.faq__target-js').slideDown();
+        }
     });
 
     $(".faq-panel-js").click(function() {
