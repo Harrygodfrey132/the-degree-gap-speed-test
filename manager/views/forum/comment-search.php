@@ -35,6 +35,7 @@ foreach ($records as $sn => $row) {
             
             case 'user_name':
                 $td->appendElement('plaintext', [], $row['user_first_name'] . ' ' . $row['user_last_name']);
+                break;
             case 'fquecom_comment':
                 $td->appendElement('div', [], $row['fquecom_comment'], true);
                 break;
