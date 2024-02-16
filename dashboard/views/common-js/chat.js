@@ -14,7 +14,7 @@ threadForm = function (id, type) {
 loadThread = function (response) {
     var form = document.createElement("form");
     form.setAttribute("method", 'POST');
-    form.setAttribute("action", fcom.makeUrl('Chats', '', [], confWebRootUrl));
+    form.setAttribute("action", fcom.makeUrl('Chats', '', [response.threadId], confWebRootUrl));
     var hiddenField = document.createElement("input");
     hiddenField.setAttribute("name", 'thread_id');
     hiddenField.setAttribute("value", response.threadId);
