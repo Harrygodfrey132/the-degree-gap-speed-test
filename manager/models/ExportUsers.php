@@ -35,12 +35,17 @@ class ExportUsers extends Export
         $ccode = Country::getDialCodes();
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
+            if (FatUtility::int($row['user_is_affiliate'])) {
+                $userType = Label::getLabel('LBL_AFFILIATE');
+            } else {
+                $userType =  FatUtility::int($row['user_is_teacher']) ?  Label::getLabel('LBL_LEARNER') .' | '. Label::getLabel('LBL_TEACHER') : Label::getLabel('LBL_LEARNER');
+            }
             fputcsv($fh, [
                 'user_id' => $row['user_id'],
                 'user_full_name' => $row['user_full_name'],
                 'user_email' => $row['user_email'],
                 'user_phone_number' => ($ccode[$row['user_phone_code']] ?? '') . ' ' . $row['user_phone_number'],
-                'user_is_teacher' => FatUtility::int($row['user_is_teacher']) ?  Label::getLabel('LBL_LEARNER') .' | '. Label::getLabel('LBL_TEACHER').(FatUtility::int($row['user_is_affiliate']) ? ' | '. Label::getLabel('LBL_AFFILIATE'):''): Label::getLabel('LBL_LEARNER').(FatUtility::int($row['user_is_affiliate']) ? ' | '. Label::getLabel('LBL_AFFILIATE'):''),
+                'user_is_teacher' => $userType,
                 'user_created' => MyDate::formatDate($row['user_created']),
                 'user_featured' => AppConstant::getYesNoArr(FatUtility::int($row['user_featured'])),
                 'user_verified' => $row['user_verified'] ? Label::getLabel('LBL_YES') : Label::getLabel('LBL_NO'),
