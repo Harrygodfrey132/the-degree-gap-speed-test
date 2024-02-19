@@ -105,13 +105,18 @@ class StatesController extends AdminBaseController
         }
         $srch = new SearchBase(State::DB_TBL);
         $srch->addCondition('state_country_id', '=', $post['state_country_id']);
-        $srch->addCondition('state_code', '=', $post['state_code']);
         $srch->addCondition('state_id', '!=', $post['state_id']);
-        $srch->doNotCalculateRecords();
-        if (FatApp::getDb()->fetch($srch->getResultSet()) && $post['state_code'] != '') {
-            FatUtility::dieJsonError(Label::getLabel('LBL_STATE_CODE_IS_ALREADY_IN_USE', $this->siteLangId));
+        if ($post['state_code'] != '') {
+            $srch->addCondition('mysql_func_LOWER(state_code)', '=', strtolower(trim($post['state_code'])), 'AND', true);
+            $srch->doNotCalculateRecords();
+            $statecode = FatApp::getDb()->fetch($srch->getResultSet()) ;
+            ($statecode) ? FatUtility::dieJsonError(Label::getLabel('LBL_STATE_CODE_IS_ALREADY_IN_USE', $this->siteLangId)) : '';
         }
-
+        $srch->addCondition('mysql_func_LOWER(state_identifier)', '=', strtolower(trim($post['state_identifier'])), 'AND', true);
+        $srch->doNotCalculateRecords();
+        if (FatApp::getDb()->fetch($srch->getResultSet())) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_STATE_INDENTIFIER_IS_ALREADY_IN_USE', $this->siteLangId));
+        }
         if ($post['state_active'] == AppConstant::NO) {
             $srch = new SearchBase(UserAddresses::DB_TBL);
             $srch->addCondition('usradd_state_id', '=', $post['state_id']);
