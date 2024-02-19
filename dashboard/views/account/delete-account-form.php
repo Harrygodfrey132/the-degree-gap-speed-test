@@ -36,7 +36,7 @@ $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
     <div class="row">
         <div class="col-sm-12">
             <div class="field-set margin-bottom-0">
-                <div class="field-wraper">
+                <div class="field-wraper form-buttons-group">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHTML('btn_submit'); ?>
                     </div>

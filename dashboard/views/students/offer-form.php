@@ -65,7 +65,7 @@ $frm->setFormTagAttribute('onsubmit', 'setupOfferPrice(this); return(false);');
         <div class="row">
             <div class="fld_wrapper-js col-md-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
+                    <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
                             <?php echo $frm->getFieldHtml('btn_submit'); ?>
                         </div>

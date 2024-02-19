@@ -15,7 +15,7 @@ $(function () {
     };
     form = function () {
         fcom.ajax(fcom.makeUrl('Resources', 'form'), '', function (res) {
-            $.yocoachmodal(res, { 'size': 'modal-lg' });
+            $.yocoachmodal(res, { 'size': 'modal-md' });
         });
     };
     setup = function (frm) {

@@ -17,7 +17,7 @@ $cancelBtn->addFieldTagAttribute('onClick', 'cancel();');
 <div class="modal-body">
     <?php echo $frm->getFormTag(); ?>
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-md-12">
             <div class="field-set">
                 <div class="caption-wraper">
                     <label class="field_label">
@@ -39,7 +39,7 @@ $cancelBtn->addFieldTagAttribute('onClick', 'cancel();');
     <div class="row">
         <div class="col-sm-12">
             <div class="field-set margin-bottom-0">
-                <div class="field-wraper">
+                <div class="field-wraper form-buttons-group">
                     <div class="field_cover">
                         <?php echo $cancelBtn->getHtml(); ?>
                         <?php echo $frm->getFieldHtml('btn_submit'); ?>
