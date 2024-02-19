@@ -961,3 +961,5 @@ ALTER TABLE `tbl_user_settings` ADD `user_google_refresh_token` VARCHAR(255) DEF
 
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.1.20240215' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+ALTER TABLE `tbl_languages` CHANGE `language_code` `language_code` VARCHAR(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL; 
