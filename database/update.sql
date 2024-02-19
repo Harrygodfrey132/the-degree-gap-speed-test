@@ -962,4 +962,14 @@ ALTER TABLE `tbl_user_settings` ADD `user_google_refresh_token` VARCHAR(255) DEF
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.1.20240215' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
+
 ALTER TABLE `tbl_languages` CHANGE `language_code` `language_code` VARCHAR(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL; 
+
+UPDATE `tbl_language_labels` SET `label_caption` =  'Comment By' WHERE `label_key` = 'LBL_Forum_commented_by';
+UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Accepted' WHERE `label_key` = 'LBL_Forum_comment_Accepted';
+UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Added on' WHERE `label_key` = 'LBL_Forum_Comment_Added_on';
+UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Likes' WHERE `label_key` = 'LBL_Forum_Comment_likes';
+UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Disikes' WHERE `label_key` = 'LBL_Forum_Comment_dislikes';
+
+UPDATE `tbl_language_labels` SET `label_caption` = 'Comment' WHERE `label_key` = 'LBL_Forum_Comment';
+

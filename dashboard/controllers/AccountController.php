@@ -311,12 +311,18 @@ class AccountController extends DashboardController
             $post['user_username'] = MyUtility::createSlug($post['user_username']);
         }
         $frm = $this->getProfileInfoForm($isTeacher, true);
-        if (!$post = $frm->getFormDataFromArray($post, ['user_country_id'])) {
+        if (!$post = $frm->getFormDataFromArray($post, ['user_country_id', 'user_phone_code'])) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         $country = Country::getAttributesById($post['user_country_id'], ['country_active']);
         if ($country['country_active'] == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_COUNTRY_IS_INACTIVE', $this->siteLangId));
+        }
+        if ($post['user_phone_code'] != $post['user_country_id']) {
+            $country = Country::getAttributesById($post['user_phone_code'], ['country_active']);
+            if ($country['country_active'] == AppConstant::NO) {
+                FatUtility::dieJsonError(Label::getLabel('LBL_PHONE_CODE_COUNTRY_IS_INACTIVE', $this->siteLangId));
+            }
         }
         
         if (isset($post['user_offline_sessions']) && $post['user_offline_sessions'] == AppConstant::YES) {
