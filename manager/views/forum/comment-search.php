@@ -9,9 +9,9 @@ $arrFlds['listserial'] = Label::getLabel('LBL_SR_NO');
 $arrFlds['fquecom_comment'] = Label::getLabel('LBL_Forum_Comment');
 $arrFlds['user_name'] = Label::getLabel('LBL_Forum_commented_by');
 $arrFlds['fquecom_accepted'] = Label::getLabel('LBL_Forum_comment_Accepted');
-$arrFlds['fquecom_added_on'] = Label::getLabel('LBL_Forum_Comment_Added_on');
 $arrFlds['fstat_likes'] = Label::getLabel('LBL_Forum_Comment_likes');
 $arrFlds['fstat_dislikes'] = Label::getLabel('LBL_Forum_Comment_dislikes');
+$arrFlds['fquecom_added_on'] = Label::getLabel('LBL_Forum_Comment_Added_on');
 
 $tbl = new HtmlElement('table', ['width' => '100%', 'class' => 'table table--hovered table-dragable', 'id' => 'teachingLangages']);
 $th = $tbl->appendElement('thead')->appendElement('tr');
