@@ -959,7 +959,9 @@ UPDATE `tbl_language_labels` SET `label_caption` =  'Comment By' WHERE `label_ke
 UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Accepted' WHERE `label_key` = 'LBL_Forum_comment_Accepted';
 UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Added on' WHERE `label_key` = 'LBL_Forum_Comment_Added_on';
 UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Likes' WHERE `label_key` = 'LBL_Forum_Comment_likes';
-UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Disikes' WHERE `label_key` = 'LBL_Forum_Comment_dislikes';
-
+UPDATE `tbl_language_labels` SET `label_caption` =  'Comment Disikes' WHERE `label_key` = 'LBL_Forum_Comment_dislikes'
 UPDATE `tbl_language_labels` SET `label_caption` = 'Comment' WHERE `label_key` = 'LBL_Forum_Comment';
+
+UPDATE `tbl_language_labels` SET `label_caption` =  'Net Amount' WHERE `label_key` = 'LBL_ORDER_NET_AMOUNT';
+UPDATE `tbl_language_labels` SET `label_caption` =  'Discount' WHERE `label_key` = 'LBL_ORDER_DISCOUNT_TOTAL';
 

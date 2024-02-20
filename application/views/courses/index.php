@@ -160,7 +160,10 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                                     </div>
                                 </div>
                                 <div class="filter-item__target filter-item__target-js" style="display: none;">
-                                    <div id="priceslider"></div>
+                                    <div>
+                                        <div> <span class="priceslider-ranges"></span></div>
+                                        <div><span class="priceslider-min"></span><div id="priceslider"></div> <span class="priceslider-max"></span></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
