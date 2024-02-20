@@ -10550,8 +10550,7 @@ textarea.form-control-lg {
   padding: 1rem 0;
   margin: 0;
   background-size: cover;
-  background-position: center center;
-  text-align: center; }
+  background-position: center center; }
   @media (max-width: 767.98px) {
     .footer {
       padding-bottom: 2rem; } }

@@ -25,7 +25,7 @@
     };
     listLessonPlans = function (id, type) {
         fcom.ajax(fcom.makeUrl('plans', 'index', [id, type]), {mainpage: 0}, function (t) {
-            $.yocoachmodal(t,{ 'size': 'modal-lg' });
+            $.yocoachmodal(t,{ 'size': 'modal-xl' });
             fcom.ajax(fcom.makeUrl('Plans', 'search'), fcom.frmData(document.planSearchFrm), function (res) {
                 $(".plan-listing#listing").html(res);
             });

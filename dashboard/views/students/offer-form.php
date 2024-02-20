@@ -8,9 +8,10 @@ $frm->setFormTagAttribute('onsubmit', 'setupOfferPrice(this); return(false);');
 
 
     <div class="modal-header">
-        <h4 class="page-heading">
-            <?php echo sprintf(Label::getLabel("LBL_OFFER_PERCENTAGE_FOR_%s"), ucfirst($offers['user_first_name'] . ' ' . $offers['user_last_name'])) ?></h4>
-            <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+        <h5 class="page-heading">
+            <?php echo sprintf(Label::getLabel("LBL_OFFER_PERCENTAGE_FOR_%s"), ucfirst($offers['user_first_name'] . ' ' . $offers['user_last_name'])) ?>
+        </h5>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
 
     <div class="modal-body">

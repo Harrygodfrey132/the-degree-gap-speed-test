@@ -11,33 +11,30 @@ $btnReset->addFieldTagAttribute('onclick', 'clearPlanSearch()');
 ?>
 <!-- [ PAGE ========= -->
 <!-- <main class="page"> -->
-<div class="modal-header padding-bottom-6">
-    <div class="row align-items-center justify-content-between">
-        <div class="col-sm-6">
-            <h4 class="padding-bottom-0"><?php echo Label::getLabel('LBL_Attach_Lessons_Plans'); ?></h4>
-        </div>
-        <div class="col-sm-auto">
-            <div class="buttons-group d-flex align-items-center">
-                <a href="javascript:void(0)" class="btn btn--secondary btn--block-mobile slide-toggle-js">
-                    <svg class="icon icon--search icon--small margin-right-2">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
-                    </svg>
-                    <?php echo Label::getLabel('LBL_SEARCH'); ?>
-                </a>
-                <?php if (!isset($listing_type)) { ?>
-                    <a href="javascript:void(0);" onclick="form(0);" class="btn color-secondary btn--bordered margin-left-4">
-                        <svg class="icon icon--add icon--small margin-right-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-                            <path d="M11 11V7h2v4h4v2h-4v4h-2v-4H7v-2h4zm1 11C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path>
-                        </svg>
-                        <?php echo Label::getLabel('LBL_ADD_PLAN'); ?>
-                    </a>
-                <?php } ?>
-            </div>
-        </div>
-    </div>
+<div class="modal-header">
+    <h5 class="flex-1"><?php echo Label::getLabel('LBL_Attach_Lessons_Plans'); ?></h5>
+    <div class="buttons-group d-flex align-items-center mr-5">
+        <a href="javascript:void(0)" class="btn btn--secondary btn--block-mobile slide-toggle-js">
+            <svg class="icon icon--search icon--small margin-right-2">
+                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>
+            </svg>
+            <?php echo Label::getLabel('LBL_SEARCH'); ?>
+        </a>
+        <?php if (!isset($listing_type)) { ?>
+            <a href="javascript:void(0);" onclick="form(0);" class="btn color-secondary btn--bordered margin-left-4">
+                <svg class="icon icon--add icon--small margin-right-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+                    <path d="M11 11V7h2v4h4v2h-4v4h-2v-4H7v-2h4zm1 11C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"></path>
+                </svg>
+                <?php echo Label::getLabel('LBL_ADD_PLAN'); ?>
+            </a>
+        <?php } ?>
+    </div>    
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<!-- ] ========= -->
 
-    <!-- [ FILTERS ========= -->
-    <div id="plan-search" class="search-filter slide-target-js">
+<div class="modal-body">
+    <div id="plan-search" class="slide-target-js mb-4" style="display: none;">
         <?php echo $frm->getFormTag(); ?>
         <div class="row">
             <div class="col-lg-4 col-sm-6">
@@ -74,7 +71,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearPlanSearch()');
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-sm-6">
+            <div class="col-lg-auto col-sm-6">
                 <div class="field-set">
                     <div class="caption-wraper"><label class="field_label"></label></div>
                     <div class="field-wraper form-buttons-group">
@@ -96,11 +93,6 @@ $btnReset->addFieldTagAttribute('onclick', 'clearPlanSearch()');
         </form>
         <?php echo $frm->getExternalJS(); ?>
     </div>
-    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
-</div>
-<!-- ] ========= -->
-
-<div class="modal-body">
     <div class="plan-listing plan-listing-facebox" id="listing"></div>
 </div>
 <?php if (isset($listing_type) && $listing_type) { ?>

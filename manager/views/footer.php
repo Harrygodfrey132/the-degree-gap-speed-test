@@ -4,7 +4,7 @@
 <!--footer start here-->
 <footer id="footer" class="footer">
     <div class="container">
-        <div class="row">
+        <div class="row justify-content-between">
             <?php if (MyUtility::isDemoUrl() || true == WHITE_LABELED) { ?>
                 <?php
                 $url = (false == WHITE_LABELED) ? '<a target="_blank"  href="http://yo-coach.com">' . FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach') . '</a>' : FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach');
@@ -22,7 +22,7 @@
                         <?php echo " " . FatApp::getConfig("CONF_YOCOACH_VERSION", FatUtility::VAR_STRING, 'V1.0') ?>
                     </div>
                 </div>
-                <div class="col text-md-end">
+                <div class="col-auto">
                     <?php
                     if (false == WHITE_LABELED) {
                         echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_DEVELOPED_BY_TEXT', $siteLangId), $replacements);
@@ -41,7 +41,7 @@
                         <?php echo " " . FatApp::getConfig("CONF_YOCOACH_VERSION", FatUtility::VAR_STRING, 'V1.0') ?>
                     </div>
                 </div>
-                <div class="col text-md-end">
+                <div class="col-auto">
                     Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>
                 </div>
             <?php } ?>

@@ -18,7 +18,7 @@ $resetBtn = $frm->getField('btn_reset');
 $submitBtn = $frm->getField('btn_submit');
 ?>
     <div class="modal-header">
-        <h4><?php echo Label::getLabel('LBL_Address'); ?></h4>
+        <h5><?php echo Label::getLabel('LBL_Address'); ?></h5>
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
     <div class="modal-body">
