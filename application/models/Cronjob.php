@@ -427,10 +427,10 @@ class Cronjob
         $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = grpcls.grpcls_teacher_id', 'teacher');
         $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'gclang.gclang_grpcls_id = '
-            . 'grpcls.grpcls_id and gclang.gclang_lang_id = teacher.user_lang_id', 'gclang');
+        . 'grpcls.grpcls_id and gclang.gclang_lang_id = teacher.user_lang_id', 'gclang');
         $srch->addMultipleFields([
             'user_first_name', 'user_last_name',
-            'user_lang_id', 'grpcls_id', 'user_email',
+            'user_lang_id', 'grpcls_id', 'user_email', 'teacher.user_id',
             'IFNULL(gclang.grpcls_title,grpcls.grpcls_title) as grpcls_title'
         ]);
         $srch->addCondition('grpcls.grpcls_status', '=', GroupClass::SCHEDULED);
@@ -450,6 +450,9 @@ class Cronjob
                 return $record->getError();
             }
 
+            $googleCalendar = new GoogleCalendarEvent($row['user_id'], $row['grpcls_id'], AppConstant::GCLASS);
+            $googleCalendar->removeClassEvents();
+            
             $threadId = Thread::getIdByGroupId($row['grpcls_id']);
             if ($threadId) {
                 $thread = new Thread($threadId);
