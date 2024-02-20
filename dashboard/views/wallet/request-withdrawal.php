@@ -19,6 +19,7 @@ $submitBtnFld = $frm->getField('btn_submit');
 $cancelBtnFld = $frm->getField('btn_cancel');
 $cancelBtnFld->setFieldTagAttribute('onClick', 'closeForm()');
 ?>
+
 <div class="modal-header">
     <h5><?php echo Label::getLabel('LBL_REQUEST_WITHDRAWAL'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
