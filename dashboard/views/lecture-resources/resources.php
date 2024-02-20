@@ -5,21 +5,18 @@ $frm->setFormTagAttribute('onsubmit', 'searchResources(this); return(false);');
 $keywordFld = $frm->getField('keyword');
 $keywordFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_KEYWORD'));
 ?>
-<div class="modal-header padding-bottom-6">
-    <div class="d-flex align-items-center justify-content-between">
-        <div>
-            <h6><?php echo Label::getLabel('LBL_ATTACH_COURSE_RESOURCES'); ?></h6>
-        </div>
-        <div>
-            <a href="javascript:void(0);" onclick="uploadResource('frmLectureForm');" class="btn btn--bordered color-secondary">
-                <svg class="icon">
-                    <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#plus-more"></use>
-                </svg>
-                <?php echo Label::getLabel('LBL_ATTACH'); ?>
-            </a>
-        </div>
-    </div>
-    <div class="form-search margin-top-6">
+<div class="modal-header">
+    <h5 class="flex-1"><?php echo Label::getLabel('LBL_ATTACH_COURSE_RESOURCES'); ?></h5>   
+    <a href="javascript:void(0);" onclick="uploadResource('frmLectureForm');" class="btn btn--bordered color-secondary mr-4">
+        <svg class="icon">
+            <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#plus-more"></use>
+        </svg>
+        <?php echo Label::getLabel('LBL_ATTACH'); ?>
+    </a>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+</div>
+<div class="modal-body">
+    <div class="form-search">
         <?php echo $frm->getFormTag(); ?>
         <div class="form-search__field">
             <?php echo $keywordFld->getHtml(); ?>
@@ -39,9 +36,6 @@ $keywordFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_KEYWORD'))
         </form>
         <?php echo $frm->getExternalJs(); ?>
     </div>
-    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
-</div>
-<div class="modal-body">
     <?php
     $resrcFrm->setFormTagAttribute('id', 'frmLectureForm');
     echo $resrcFrm->getFormTag();

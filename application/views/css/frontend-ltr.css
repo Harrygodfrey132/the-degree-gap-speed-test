@@ -9652,8 +9652,7 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
         -ms-flex-pack: justify;
             justify-content: space-between; }
   .block-content .list-inline label {
-    width: 100%;
-    border-radius: 0; }
+    width: 100%; }
   .block-content .block-content__foot .submit-row {
     -webkit-box-pack: end;
         -ms-flex-pack: end;
@@ -9695,10 +9694,6 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
 
 .block-content__foot .form__actions {
   width: 100%; }
-  .block-content__foot .form__actions input[type="button"] {
-    border-radius: 0; }
-  .block-content__foot .form__actions input[type="submit"] {
-    border-radius: 0; }
 
 @media (min-width: 767px) {
   .colum-layout {

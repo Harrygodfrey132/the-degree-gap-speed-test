@@ -12,10 +12,11 @@ $formatsLabel = str_replace('{file-formats}', implode(', ', Afile::getAllowedExt
 
 $fld = $frm->getField('upload');
 $fld->htmlAfterField = "<small>" . $sizeLabel . ' & ' . $formatsLabel . '</small>';
-
+$fld = $frm->getField('btn_submit');
+$fld->setWrapperAttribute('class', 'form-buttons-group');
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_START_CONVERSATION'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_START_CONVERSATION'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">

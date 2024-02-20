@@ -628,3 +628,14 @@ $aside--progress--menu: "aside--progress--menu";
         }
     }
 }
+.profileinfo{
+    .cookie-consent{
+        .btn-close{display: none;} 
+    }
+}
+#reschedule{
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    overflow: hidden; 
+}

@@ -11,7 +11,6 @@ $submit->addFieldTagAttribute('class', 'btn btn--secondary btn--small btn--wide'
 <div id="loaderCalendar" class="calendar-loader" style="display: none;">
     <div class="loader"></div>
 </div>
-
 <div class="modal-header">
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>

@@ -9,7 +9,7 @@ $submitBtn = $frm->getField('btn_submit');
 $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_DELETE_ACCOUNT_FORM'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_DELETE_ACCOUNT_FORM'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">
@@ -36,7 +36,7 @@ $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
     <div class="row">
         <div class="col-sm-12">
             <div class="field-set margin-bottom-0">
-                <div class="field-wraper">
+                <div class="field-wraper form-buttons-group">
                     <div class="field_cover">
                         <?php echo $frm->getFieldHTML('btn_submit'); ?>
                     </div>

@@ -140,7 +140,7 @@ $jslabels = json_encode([
                                     </div>
                                 </div>
                                 <div class="filter-item__target filter-item__target-js" style="display: none;">
-                                    <div>
+                                    <div class="filter-dropdown p-5">
                                         <div> <span class="priceslider-ranges"></span></div>
                                         <div><span class="priceslider-min"></span>
                                             <div id="priceslider"></div> <span class="priceslider-max"></span>

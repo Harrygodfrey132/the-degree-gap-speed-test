@@ -309,7 +309,7 @@ $teacherrequest-form: 'teacherrequest-form';
     .list-inline{
         label{
             width: 100%;
-            border-radius: 0;
+            //border-radius: 0;
             .radio{
                 // .input-helper{
                 //     border-radius: 0;
@@ -374,12 +374,12 @@ $teacherrequest-form: 'teacherrequest-form';
 .block-content__foot{
     .form__actions{
         width: 100%;
-        input[type="button"]{
-            border-radius: 0;
-        }
-        input[type="submit"]{
-            border-radius: 0;
-        }
+        // input[type="button"]{
+        //     border-radius: 0;
+        // }
+        // input[type="submit"]{
+        //     border-radius: 0;
+        // }
     }
 }
 

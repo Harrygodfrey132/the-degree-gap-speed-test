@@ -84,10 +84,10 @@ $labels = [
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6 form-buttons-group">
+                    <div class="col-lg-12">
                         <div class="field-set">
                             <div class="caption-wraper"><label class="field_label"></label></div>
-                            <div class="field-wraper">
+                            <div class="field-wraper form-buttons-group">
                                 <div class="field_cover">
                                     <?php echo $frm->getFieldHtml('pageno'); ?>
                                     <?php echo $frm->getFieldHtml('pagesize'); ?>

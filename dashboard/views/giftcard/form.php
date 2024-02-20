@@ -12,7 +12,7 @@ $submitField->addFieldTagAttribute('class', 'btn btn--primary btn--large btn--bl
 ?>
 
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_PURCHASE_GIFTCARD'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_PURCHASE_GIFTCARD'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">

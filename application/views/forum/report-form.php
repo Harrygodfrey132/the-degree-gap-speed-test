@@ -9,7 +9,7 @@ $frm->developerTags['colClassPrefix'] = 'col-md-';
 $frm->developerTags['fld_default_col'] = 12;
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_Forum_Report_Question_As_Spam'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_Forum_Report_Question_As_Spam'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">

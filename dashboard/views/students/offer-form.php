@@ -8,9 +8,10 @@ $frm->setFormTagAttribute('onsubmit', 'setupOfferPrice(this); return(false);');
 
 
     <div class="modal-header">
-        <h4 class="page-heading">
-            <?php echo sprintf(Label::getLabel("LBL_OFFER_PERCENTAGE_FOR_%s"), ucfirst($offers['user_first_name'] . ' ' . $offers['user_last_name'])) ?></h4>
-            <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+        <h5 class="page-heading">
+            <?php echo sprintf(Label::getLabel("LBL_OFFER_PERCENTAGE_FOR_%s"), ucfirst($offers['user_first_name'] . ' ' . $offers['user_last_name'])) ?>
+        </h5>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
 
     <div class="modal-body">
@@ -65,7 +66,7 @@ $frm->setFormTagAttribute('onsubmit', 'setupOfferPrice(this); return(false);');
         <div class="row">
             <div class="fld_wrapper-js col-md-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
+                    <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
                             <?php echo $frm->getFieldHtml('btn_submit'); ?>
                         </div>

@@ -101,11 +101,10 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
         </div>
 
         <div class="row">
-            <div class="col-sm-3 form-buttons-group">
+            <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
+                    <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
-
                             <?php echo $submitBtn->getHtml(); ?>
                         </div>
                     </div>

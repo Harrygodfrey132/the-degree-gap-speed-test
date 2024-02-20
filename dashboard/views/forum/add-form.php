@@ -212,17 +212,17 @@ $slugFld->setFieldTagAttribute('onchange', 'formatSlug(this);');
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-6">
+                <div class="row justify-content-end">
+                    <div class="col-auto">
                         <div class="field-set">
-                            <div class="caption-wraper">
-                                <label class="field_label">
+                            <div class="field-wraper form-buttons-group">
+                                <div class="field_cover">
                                     <?php
                                     echo $frm->getFieldHtml('fque_id');
                                     echo $frm->getFieldHtml('fque_sel_tags');
                                     echo $frm->getFieldHtml('btn_submit');
                                     ?>
-                                </label>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -1,9 +1,9 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_ISSUE_DETAIL'); ?></h4>
+    <h5 class="mr-4"><?php echo Label::getLabel('LBL_ISSUE_DETAIL'); ?></h5>
     <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
-        <span class="-color-primary color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
+        <span class="-color-primary color-secondary ms-4"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
     <?php } ?>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>

@@ -30,7 +30,7 @@ if ($isofflineEnabled) {
 }
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_SETUP_CLASS_PACKAGE'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_SETUP_CLASS_PACKAGE'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body p-0">
@@ -314,7 +314,7 @@ if ($isofflineEnabled) {
         <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
+                    <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
                             <?php echo $submitBtn->getHtml(); ?>
                         </div>

@@ -7,7 +7,7 @@ $commentFld = $frm->getField('reislo_comment');
 $submitBtn = $frm->getField('btn_submit');
 ?>
     <div class="modal-header">
-        <h4><?php echo Label::getLabel('LBL_ESCALATE_ISSUE_TO_SUPPORT_TEAM'); ?></h4>
+        <h5><?php echo Label::getLabel('LBL_ESCALATE_ISSUE_TO_SUPPORT_TEAM'); ?></h5>
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
     <div class="modal-body">
@@ -35,7 +35,7 @@ $submitBtn = $frm->getField('btn_submit');
         <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
+                    <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
                             <?php echo $submitBtn->getHtml(); ?>
                         </div>

@@ -8,13 +8,13 @@ $commentFld = $frm->getField('reislo_comment');
 $submitBtn = $frm->getField('btn_submit');
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_ISSUE_DETAIL'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_ISSUE_DETAIL'); ?></h5>
     <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
         <span class="-color-primary color-secondary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
     <?php } ?>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body">
+<div class="modal-body p-0">
     <div class="detail-group-row">
         <div class="detail-row">
             <div class="detail-row__primary">
@@ -81,7 +81,7 @@ $submitBtn = $frm->getField('btn_submit');
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="field-set margin-bottom-0">
-                                <div class="field-wraper">
+                                <div class="field-wraper form-buttons-group">
                                     <div class="field_cover">
                                         <?php echo $submitBtn->getHtml(); ?>
                                     </div>

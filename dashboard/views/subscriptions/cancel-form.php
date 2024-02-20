@@ -8,8 +8,13 @@ if ($siteUserType == User::LEARNER && ($lesson['order_discount_value'] > 0 || $l
     $noteFld = $frm->getField('comment');
     $noteFld->htmlAfterField = '<span class="-color-primary color-secondary">' . Label::getLabel('LBL_NOTE_CANCEL_LESSON_DISCOUNT_ORDER_TEXT') . '</span>';
 }
+$fld = $frm->getField('submit');
+$fld->setWrapperAttribute('class', 'form-buttons-group');
 ?>
-<div class="box -padding-20">
-    <h4><?php echo Label::getLabel('LBL_CANCEL_SUBSCRIPTION'); ?></h4>
+<div class="modal-header">
+    <h5><?php echo Label::getLabel('LBL_CANCEL_SUBSCRIPTION'); ?></h5>
+    <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button> 
+</div>
+<div class="modal-body">
     <?php echo $frm->getFormHtml(); ?>
 </div>

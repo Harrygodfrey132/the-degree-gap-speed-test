@@ -8,7 +8,7 @@ $btnCancel = $frm->getField('btn_cancel');
 $btnCancel->addFieldTagAttribute('onclick', 'cancel();');
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_REDEEM_GIFTCARD'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_REDEEM_GIFTCARD'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">
@@ -34,24 +34,16 @@ $btnCancel->addFieldTagAttribute('onclick', 'cancel();');
             </div>
         </div>
         <div class="row">
-            <div class="col-sm-6">
+            <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
+                    <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
-                            <div><?php echo $btnCancel->getHtml(); ?></div>
+                            <?php echo $btnCancel->getHtml(); ?>
+                            <?php echo $btnSubmit->getHtml(); ?>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-sm-6">
-                <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
-                        <div class="field_cover">
-                            <div><?php echo $btnSubmit->getHtml(); ?></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </div>           
         </div>
     </form>
     <?php echo $frm->getExternalJS(); ?>

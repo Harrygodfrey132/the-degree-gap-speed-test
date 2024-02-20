@@ -39,7 +39,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
         <div class="search-filter slide-target-js">
             <?php echo $frm->getFormTag(); ?>
             <div class="row">
-                <div class="col-lg-6 col-sm-12">
+                <div class="col-lg-4 col-sm-6">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">
@@ -56,7 +56,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-4">
+                <div class="col-lg-4 col-sm-6">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">
@@ -73,7 +73,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-4">
+                <div class="col-lg-4 col-sm-6">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">
@@ -90,10 +90,10 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-sm-4 form-buttons-group">
+                <div class="col-lg-4 col-sm-6">
                     <div class="field-set">
                         <div class="caption-wraper"><label class="field_label"></label></div>
-                        <div class="field-wraper">
+                        <div class="field-wraper form-buttons-group">
                             <div class="field_cover">
                                 <?php echo $frm->getFieldHtml('pageno'); ?>
                                 <?php echo $frm->getFieldHtml('pagesize'); ?>

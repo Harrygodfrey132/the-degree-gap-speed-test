@@ -4,7 +4,7 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->setFormTagAttribute('onsubmit', 'setupNotes(this); return(false);');
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_NOTES'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_NOTES'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">
@@ -29,10 +29,10 @@ $frm->setFormTagAttribute('onsubmit', 'setupNotes(this); return(false);');
             </div>
         </div>
     </div>
-    <div class="row form-action-sticky">
+    <div class="row">
         <div class="col-sm-12">
             <div class="field-set margin-bottom-0">
-                <div class="field-wraper">
+                <div class="field-wraper form-buttons-group">
                     <div class="field_cover">
                         <?php
                         $fld = $frm->getField('btn_cancel');

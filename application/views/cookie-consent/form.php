@@ -18,12 +18,11 @@ $statisticsField->developerTags['cbHtmlBeforeCheckbox'] = '<span class="checkbox
 $statisticsField->developerTags['cbHtmlAfterCheckbox'] = '<i class="input-helper"></i></span>';
 $submitButton = $form->getField('btn_submit');
 ?>
-<div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_COOKIE_CONSENT_HEADING'); ?></h4>
-
+<div class="modal-header cookie-consent">
+    <h5><?php echo Label::getLabel('LBL_COOKIE_CONSENT_HEADING'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body">
+<div class="modal-body p-0">
     <div class="form-edit-head">
         <nav class="tabs tabs--line border-bottom-0">
             <ul>
@@ -73,7 +72,7 @@ $submitButton = $form->getField('btn_submit');
         <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper">
+                    <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
                             <?php echo $form->getFieldHtml('btn_submit'); ?>
                         </div>
