@@ -182,3 +182,10 @@ input.btn--block {width: 100%;}
   margin: 0;
   padding: 2px 8px;
 }
+.calendar-wrapper{
+  .modal-header{
+      .btn-close{
+          display: none; 
+      }
+  }
+}

@@ -6508,6 +6508,9 @@ input.btn--block {
   margin: 0;
   padding: 2px 8px; }
 
+.calendar-wrapper .modal-header .btn-close {
+  display: none; }
+
 /*cookies*/
 .cc-window {
   background-color: rgba(0, 0, 0, 0.75);
