@@ -25,7 +25,7 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.3.4.20230518' WHERE `tbl_conf
 -- After Version RV-4.1
 -- ----------------------------------------------------------------------
 --
---task_104935_group_chat 23-01-2023
+-- task_104935_group_chat 23-01-2023
 --
 ALTER TABLE `tbl_threads` CHANGE `thread_start_date` `thread_created` DATETIME NOT NULL;
 ALTER TABLE `tbl_threads` ADD `thread_type` TINYINT(4) NULL DEFAULT NULL AFTER `thread_id`, ADD `thread_user_id` INT(11) NOT NULL DEFAULT '0' AFTER `thread_type`, ADD `thread_group_id` INT(11) NULL DEFAULT NULL AFTER `thread_user_id`;
@@ -197,16 +197,8 @@ UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.1.1' WHERE `tbl_configuration
 -- ---------------------------------
 -- task-112329-video-cipher-and-jisti-meeting
 -- ---------------------------------
-INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_API_KEY', '', '0');
-INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_API_KEY_MESSAGE', 'VdoCipher Api key for uploading videos on third party.');
-ALTER TABLE `tbl_courses` ADD `course_video_ready` TINYINT NOT NULL AFTER `course_preview_video`; 
-ALTER TABLE `tbl_lectures_resources` ADD `lecsrc_link_name` VARCHAR(150) NOT NULL AFTER `lecsrc_link`; 
 INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_ENABLE_LIVE_VIDEO_CIPHER', '0', '0');
 
-INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES ('CONF_VIDEO_CIPHER_FOLDER_ID', '', '0');
-INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_FOLDER_ID_MESSAGE', 'Unique folder id to be retrieved from VdoCipher account where videos will be uploaded. Leave blank for root folder.');
-INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER_FOLDER_ID', 'VdoCipher Folder Id');
-INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `label_caption`) VALUES (NULL, '1', 'LBL_VIDEO_CIPHER', 'VdoCipher');
 UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Api Key' WHERE `label_key` = 'LBL_VIDEO_CIPHER_API_KEY';
 UPDATE `tbl_language_labels` SET `label_caption` = 'VdoCipher Live' WHERE `label_key` = 'LBL_Video_Cipher_Live';
 
@@ -219,6 +211,7 @@ INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_
 ALTER TABLE `tbl_sales_stats` ADD `slstat_crs_credit_discount` DECIMAL(10,2) NULL DEFAULT NULL AFTER `slstat_crs_earnings`;
 
 ALTER TABLE `tbl_rating_reviews` CHANGE `ratrev_overall` `ratrev_overall` FLOAT(4,1) NULL DEFAULT NULL;
+DELETE FROM `tbl_meeting_tools` WHERE `metool_code` = 'JitsiMeeting';
 INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `metool_iframe`, `metool_settings`, `metool_info`) VALUES
 (null, 'JitsiMeeting', 0, 1, '[{\"app_id\":{\"type\":\"text\",\"label\":\"LBL_APP/Tenant_ID\",\"value\":\"app id\",\"options\":[],\"helptext\":\"APP/Tenant ID\",\"placeholder\":\"APP/Tenant ID\"}},{\"api_key\":{\"type\":\"text\",\"label\":\"LBL_API_KEY\",\"value\":\"app key\",\"options\":[],\"helptext\":\"API Key\",\"placeholder\":\"API Key\"}},{\"private_key\":{\"type\":\"textarea\",\"label\":\"LBL_Private_Key\",\"value\":\"private key\",\"options\":[],\"helptext\":\"Private Key\",\"placeholder\":\"Private Key\"}}]', 'Jitsi as a Service (JaaS) enables you to develop and integrate Jitsi Meetings functionality into your web applications. The JaaS integration incorporates the extensive functionality of the 8x8 Jitsi Platform so you can host meetings that leverage the distributed Meetings infrastructure from datacenters around the world.');
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.7.0.20230824' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
@@ -926,10 +919,7 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.0.20240201' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 ALTER TABLE `tbl_user_settings` CHANGE `user_zoom_status` `user_zoom_status` TINYINT(1) NOT NULL DEFAULT '0'; 
-ALTER TABLE `tbl_order_classes` ADD `ordcls_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcls_affiliate_commission`;
-ALTER TABLE `tbl_order_lessons` ADD `ordles_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordles_affiliate_commission`;
 
-ALTER TABLE `tbl_order_courses` ADD `ordcrs_commission_amount` DECIMAL(10,2) NOT NULL AFTER `ordcrs_affiliate_commission`;
 
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_REFUND_WOULD_BE_{PERCENT}%_PERCENT.';
 DELETE FROM `tbl_configurations` WHERE `tbl_configurations`.`conf_name` = 'CONF_SEARCH_PRICE_OPTIONS';
