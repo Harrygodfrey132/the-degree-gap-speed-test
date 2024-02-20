@@ -325,11 +325,12 @@ class Course extends MyAppModel
      */
     private function sendRequestUpdateMailToTeacher(array $data)
     {
-        $mail = new FatMailer($this->langId, 'course_request_update_email_to_teacher');
+        $usrDtl = User::getAttributesById($data['user_id'], ['user_lang_id']);
+        $mail = new FatMailer($usrDtl['user_lang_id'], 'course_request_update_email_to_teacher');
         $vars = [
             '{username}' => ucwords($data['user_first_name'] . ' ' . $data['user_last_name']),
             '{course_title}' => ucwords($data['coapre_title']),
-            '{request_status}' => static::getRequestStatuses($data['coapre_status'], $this->langId),
+            '{request_status}' => static::getRequestStatuses($data['coapre_status'], $usrDtl['user_lang_id']),
             '{admin_comment}' => empty($data['coapre_remark']) ? Label::getLabel('LBL_NA') : nl2br($data['coapre_remark']),
         ];
         $mail->setVariables($vars);
