@@ -71,7 +71,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearPlanSearch()');
                     </div>
                 </div>
             </div>
-            <div class="col-lg-auto col-sm-6">
+            <div class="col-auto">
                 <div class="field-set">
                     <div class="caption-wraper"><label class="field_label"></label></div>
                     <div class="field-wraper form-buttons-group">

@@ -16,7 +16,7 @@ var options = {size: 'modal-md', backdrop : 'static', addClass : '' };
     }
     $.extend($.yocoachmodal, {
         reveal: function (content) {
-            $(dv).html('<div class="modal-dialog modal-dialog-centered modal-dialog-vertical " role="document"><div class="modal-content contentBodyJs">' + content + '</div></div>');
+            $(dv).html('<div class="modal-dialog modal-dialog-centered modal-dialog-vertical modal-dialog-scrollable " role="document"><div class="modal-content contentBodyJs">' + content + '</div></div>');
             $.yocoachmodal.show();
         },
         close: function () {

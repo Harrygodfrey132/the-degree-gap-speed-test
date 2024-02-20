@@ -41,7 +41,7 @@ $.datepicker.setDefaults($.datepicker.regional['']);
     };
     getWithdrwalRequestForm = function (methodId) {
         fcom.ajax(fcom.makeUrl('Wallet', 'requestWithdrawal'), 'methodId=' + methodId, function (response) {
-            $('.request-Withdrawal-js').html(response);
+            $.yocoachmodal(response, { 'size': 'modal-lg','addClass' : 'request-Withdrawal-js' });
         });
     };
     setupWithdrawalReq = function (frm) {

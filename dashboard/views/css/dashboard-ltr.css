@@ -2910,6 +2910,20 @@ div.tagsinput div {
       font-size: 18px;
       display: block; }
 
+.profileinfo .cookie-consent .btn-close {
+  display: none; }
+
+#reschedule {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  max-height: 100%;
+  overflow: hidden; }
+
 .list-container {
   position: relative; }
 

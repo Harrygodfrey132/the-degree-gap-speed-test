@@ -19,7 +19,7 @@ $fld = $frm->getField('btn_submit');
 $fld->setFieldTagAttribute('class', 'btn--block');
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_LOGIN'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_LOGIN'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body pb-3">

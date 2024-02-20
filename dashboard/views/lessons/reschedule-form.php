@@ -17,11 +17,10 @@ if ($siteUserType == User::TEACHER) {
     $form->developerTags['fld_default_col'] = 12;
 ?>
     <div class="modal-header">
-        <h4><?php echo Label::getLabel('LBL_Request_Reschedule'); ?></h4>
+        <h5><?php echo Label::getLabel('LBL_Request_Reschedule'); ?></h5>
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
-    <div class="box -padding-20">
-
+    <div class="modal-body">
         <?php echo $form->getFormHtml(); ?>
     </div>
 <?php
@@ -33,10 +32,10 @@ echo $form->getFormTag();
     <div class="loader"></div>
 </div>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_RESCHEDULE_REASON'); ?><span class="spn_must_field">*</span></h4>
+    <h5><?php echo Label::getLabel('LBL_RESCHEDULE_REASON'); ?><span class="spn_must_field">*</span></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body padding-bottom-5 padding-top-0">
+<div class="modal-body">
     <div class="calendar-view scheduled-lesson-popup">
         <div class="box">
 

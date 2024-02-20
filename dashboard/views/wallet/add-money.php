@@ -8,7 +8,7 @@ $submitField = $form->getField('submit');
 $submitField->addFieldTagAttribute('class', 'btn btn--primary btn--large btn--block color-white');
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_ADD_MONEY_TO_WALLET'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_ADD_MONEY_TO_WALLET'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body padding-bottom-5">

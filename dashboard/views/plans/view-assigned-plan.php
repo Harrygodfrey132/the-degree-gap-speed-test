@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
     <div class="modal-header">
-        <h4><?php echo Label::getLabel('LBL_View_Lesson_Plan'); ?></h4>
+        <h5><?php echo Label::getLabel('LBL_View_Lesson_Plan'); ?></h5>
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
     <?php if (!empty($data)) { ?>

@@ -30,7 +30,7 @@ $cancelBtn = $frm->getField('btn_cancel');
 $cancelBtn->addFieldTagAttribute('onClick', 'cancel();');
 ?>
 <div class="modal-header">
-    <h4><?php echo Label::getLabel('LBL_SETUP_LESSON_PLAN'); ?></h4>
+    <h5><?php echo Label::getLabel('LBL_SETUP_LESSON_PLAN'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">
