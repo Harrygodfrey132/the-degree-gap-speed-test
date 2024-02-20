@@ -198,7 +198,7 @@ class ForumReportedQuestionsController extends AdminBaseController
         $frm = new Form('actionFrm');
         $options = ForumQuestion::getReportStatusArray();
         unset($options[ForumQuestion::QUEST_REPORTED_PENDING]);
-        $frm->addSelectBox(Label::getLabel('LBL_TAKE_ACTION'), 'fquerep_status', $options)->requirements()->setRequired();
+        $frm->addSelectBox(Label::getLabel('LBL_TAKE_ACTION'), 'fquerep_status', $options, '', [], Label::getLabel('LBL_SELECT'))->requirements()->setRequired();
         $comment = $frm->addTextArea(Label::getLabel('LBL_ADMIN_COMMENT'), 'fquerep_admin_comments', '');
         $comment->requirements()->setRequired();
         $comment->requirements()->setLength(10, 2000);
