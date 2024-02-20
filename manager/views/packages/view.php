@@ -51,6 +51,18 @@ $yesNoArr = AppConstant::getYesNoArr();
             <td><?php echo MyUtility::formatMoney($order['ordpkg_amount']); ?></td>
         </tr>
         <tr>
+            <th width="40%"><?php echo Label::getLabel('LBL_ORDER_DISCOUNT_TOTAL'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['ordpkg_discount']); ?></td>
+        </tr>
+        <tr>
+            <th width="40%"><?php echo Label::getLabel('LBL_REWARD_DISCOUNT'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney($order['ordpkg_reward_discount']); ?></td>
+        </tr>
+        <tr>
+            <th width="40%"><?php echo Label::getLabel('LBL_ORDER_NET_AMOUNT'); ?>:</th>
+            <td><?php echo MyUtility::formatMoney(($order['ordpkg_amount'] - ($order['ordpkg_reward_discount'] + $order['ordpkg_discount']))); ?></td>
+        </tr>
+        <tr>
             <th><?php echo Label::getLabel('LBL_ORDER_ID'); ?>:</th>
             <td><a class="link-text link-underline" target="_blank" href="<?php echo MyUtility::makeUrl('Orders', 'view', [$order['order_id']]); ?>"><?php echo Label::getLabel('LBL_VIEW') . ' ' . Order::formatOrderId(FatUtility::int($order['order_id'])); ?> </a></td>
         </tr>
