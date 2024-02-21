@@ -432,6 +432,9 @@ class Cronjob
         $srch->doNotLimitRecords();
         $classes = $db->fetchAll($srch->getResultSet(), 'grpcls_id');
         $groupClsIds = array_keys($classes);
+        if (empty($groupClsIds)) {
+            return 'cancel not booked classes successfully';
+        }
 
         $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = grpcls.grpcls_teacher_id', 'teacher');
