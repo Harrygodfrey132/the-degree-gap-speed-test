@@ -541,8 +541,9 @@ class Cronjob
         ]);
         $srch->addCondition('user_google_token', '!=', '');
 
-        /* sync after one week only */
-        $cond = $srch->addCondition('datediff("' . date('Y-m-d H:i:s') . '", `user_google_event_sync_date`)', '>=', 7);
+        /* sync after a particular days */
+        $days = FatApp::getConfig('CONF_CALENDAR_SYNC_EXECUTION_DURATION', FatUtility::VAR_INT, 7);
+        $cond = $srch->addCondition('datediff("' . date('Y-m-d H:i:s') . '", `user_google_event_sync_date`)', '>=', $days);
         $cond->attachCondition('user_google_event_sync_date', 'IS', 'mysql_func_NULL', 'OR', true);
         $srch->doNotCalculateRecords();
         $srch->setPageSize(10);
