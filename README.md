@@ -107,7 +107,7 @@ The following technical requirements are needed to set up Yo!Coach:
 
 4. **Install Fatbit Library**
 
-    Download and install Fatbit library and unzip to library directory and then remove `core.zip`.
+    Download and install Fatbit library and unzip to library/core directory and then remove `core.zip`.
 
 		wget http://fatlib.4livedemo.com/download/v2.4/core.zip
 		unzip core.zip -d library
