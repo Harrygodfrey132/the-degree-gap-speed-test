@@ -433,7 +433,6 @@ class Cronjob
         $srch->addCondition('grpcls.grpcls_status', '=', GroupClass::SCHEDULED);
         $srch->addCondition('grpcls.grpcls_booked_seats', '=', 0);
         $srch->addCondition('grpcls.grpcls_start_datetime', '<', date('Y-m-d H:i:s'));
-        $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
@@ -447,6 +446,7 @@ class Cronjob
 
             $googleCalendar = new GoogleCalendarEvent($row['user_id'], $row['grpcls_id'], AppConstant::GCLASS);
             $googleCalendar->removeClassEvents();
+
 
             $vars = ['{teacher_name}' => $row['user_first_name'] . ' ' . $row['user_last_name'], '{title}' => $row['grpcls_title'],];
             $mail = new FatMailer($row['user_lang_id'], 'no_booking_class_or_package_cancelled');
