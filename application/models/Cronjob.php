@@ -421,6 +421,18 @@ class Cronjob
 
     public function cancelNotBookedClasses(): string
     {
+        $db = FatApp::getDb();
+        $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
+        $srch->addCondition('grpcls.grpcls_status', '=', GroupClass::SCHEDULED);
+        $srch->addCondition('grpcls.grpcls_booked_seats', '=', 0);
+        $srch->addCondition('grpcls.grpcls_start_datetime', '<', date('Y-m-d H:i:s'));
+        $srch->addCondition('grpcls.grpcls_parent', '=', 0);
+        $srch->addFld('grpcls_id');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $classes = $db->fetchAll($srch->getResultSet(), 'grpcls_id');
+        $groupClsIds = array_keys($classes);
+
         $srch = new SearchBase(GroupClass::DB_TBL, 'grpcls');
         $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'teacher.user_id = grpcls.grpcls_teacher_id', 'teacher');
         $srch->joinTable(GroupClass::DB_TBL_LANG, 'LEFT JOIN', 'gclang.gclang_grpcls_id = '
@@ -428,15 +440,13 @@ class Cronjob
         $srch->addMultipleFields([
             'user_first_name', 'user_last_name',
             'user_lang_id', 'grpcls_id', 'user_email', 'teacher.user_id',
-            'IFNULL(gclang.grpcls_title,grpcls.grpcls_title) as grpcls_title'
+            'IFNULL(gclang.grpcls_title,grpcls.grpcls_title) as grpcls_title', 'grpcls_parent'
         ]);
-        $srch->addCondition('grpcls.grpcls_status', '=', GroupClass::SCHEDULED);
-        $srch->addCondition('grpcls.grpcls_booked_seats', '=', 0);
-        $srch->addCondition('grpcls.grpcls_start_datetime', '<', date('Y-m-d H:i:s'));
+        $srch->addDirectCondition('grpcls.grpcls_parent IN ('.implode(',', $groupClsIds).') OR grpcls.grpcls_id IN (' . implode(',', $groupClsIds) . ')');
         $srch->setPageSize(10);
         $srch->doNotCalculateRecords();
         $resultSet = $srch->getResultSet();
-        $db = FatApp::getDb();
+        
         while ($row = $db->fetch($resultSet)) {
             $record = new TableRecord(GroupClass::DB_TBL);
             $record->setFldValue('grpcls_status', GroupClass::CANCELLED);
@@ -447,11 +457,12 @@ class Cronjob
             $googleCalendar = new GoogleCalendarEvent($row['user_id'], $row['grpcls_id'], AppConstant::GCLASS);
             $googleCalendar->removeClassEvents();
 
-
-            $vars = ['{teacher_name}' => $row['user_first_name'] . ' ' . $row['user_last_name'], '{title}' => $row['grpcls_title'],];
-            $mail = new FatMailer($row['user_lang_id'], 'no_booking_class_or_package_cancelled');
-            $mail->setVariables($vars);
-            $mail->sendMail([$row['user_email']]);
+            if ($row['grpcls_parent'] == 0) {
+                $vars = ['{teacher_name}' => $row['user_first_name'] . ' ' . $row['user_last_name'], '{title}' => $row['grpcls_title'],];
+                $mail = new FatMailer($row['user_lang_id'], 'no_booking_class_or_package_cancelled');
+                $mail->setVariables($vars);
+                $mail->sendMail([$row['user_email']]);
+            }
         }
         return 'cancel not booked classes successfully';
     }
