@@ -571,6 +571,7 @@ class GroupClass extends MyAppModel
         $srch->addCondition('grpcls.grpcls_parent', '=', 0);
         $srch->addCondition('grpcls.grpcls_type', '=', static::TYPE_PACKAGE);
         $srch->addCondition('grpcls.grpcls_id', '=', $this->mainTableRecordId);
+        $srch->addCondition('grpcls.grpcls_start_datetime', '>', MyDate::formatDate(date('Y-m-d H:i:s')));
         return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
