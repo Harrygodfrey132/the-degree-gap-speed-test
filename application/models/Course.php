@@ -331,7 +331,7 @@ class Course extends MyAppModel
             '{username}' => ucwords($data['user_first_name'] . ' ' . $data['user_last_name']),
             '{course_title}' => ucwords($data['coapre_title']),
             '{request_status}' => static::getRequestStatuses($data['coapre_status'], $usrDtl['user_lang_id']),
-            '{admin_comment}' => empty($data['coapre_remark']) ? Label::getLabel('LBL_NA') : nl2br($data['coapre_remark']),
+            '{admin_comment}' => empty($data['coapre_remark']) ? Label::getLabel('LBL_NA', $usrDtl['user_lang_id']) : nl2br($data['coapre_remark']),
         ];
         $mail->setVariables($vars);
         if (!$mail->sendMail([$data['user_email']])) {
