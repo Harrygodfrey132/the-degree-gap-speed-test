@@ -36,7 +36,7 @@ $netAmount = $orderPrice - ($discountTotal + $rewardDiscount);
             <div class="log-item <?php echo $statusClsArr[$log['reislo_added_by_type']]['cls']; ?>">
                 <?php echo $statusClsArr[$log['reislo_added_by_type']]['html']; ?>
                 <div class="log-item__content">
-                    <span class="log-date"><?php echo MyDate::formatDate($log['reislo_added_on'], 'd M Y'); ?></span>
+                    <span class="log-date"><?php echo MyDate::formatDate($log['reislo_added_on']); ?></span>
                     <span class="log-title">
                         <span class="log-author"> <?php echo $log['user_fullname']; ?> <?php echo '(' . Issue::getUserTypeArr($log['reislo_added_by_type']) . ')'; ?></span><span class="log-message"> <?php echo $actionArr[$log['reislo_action']]; ?></span>
                     </span>
@@ -55,7 +55,7 @@ $netAmount = $orderPrice - ($discountTotal + $rewardDiscount);
         <div class="log-item <?php echo $statusClsArr[User::LEARNER]['cls']; ?>">
             <?php echo $statusClsArr[User::LEARNER]['html']; ?>
             <div class="log-item__content">
-                <span class="log-date"><?php echo MyDate::formatDate($issue['repiss_reported_on'], 'd M Y'); ?></span>
+                <span class="log-date"><?php echo MyDate::formatDate($issue['repiss_reported_on']); ?></span>
                 <span class="log-title">
                     <span class="log-author"> <?php echo $issue['learner_full_name'];; ?> <?php echo '(' . Issue::getUserTypeArr(User::LEARNER) . ')'; ?></span><span class="log-message"> <?php echo $issue['repiss_title']; ?></span>
                 </span>

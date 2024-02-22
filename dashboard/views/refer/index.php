@@ -13,8 +13,8 @@ $mailFrm->setFormTagAttribute('onsubmit', 'sendMails(this); return(false);');
 $referralUrl = MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referral=' . $referCode;
 $refMsg = Label::getLabel('ASR_SHARE_TEXT');
 $refInviteInfo = Label::getLabel('ASR_REFER_FRIEND_INVITE_INFO_TEXT');
-if($siteUserType == User::AFFILIATE){
-    $refMsg = Label::getLabel('ASR_AFFILIATE_SHARE_TEXT');    
+if ($siteUserType == User::AFFILIATE) {
+    $refMsg = Label::getLabel('ASR_AFFILIATE_SHARE_TEXT');
     $refInviteInfo = Label::getLabel('ASR_AFFILIATE_REFER_FRIEND_INVITE_INFO_TEXT');
 }
 $searchTitle =  ($siteUserType == User::AFFILIATE) ?  Label::getLabel('LBL_YOUR_REFEREES') : Label::getLabel('LBL_TRACK_YOUR_REWARD_POINTS');
@@ -26,7 +26,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
     <div class="page__head">
         <div class="row align-items-center justify-content-between">
             <div class="col-sm-6">
-            <?php if ($creditBalance > 0) { ?>  <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1> <?php } ?>
+                <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> <?php if ($creditBalance > 0) { ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1> <?php } ?>
             </div>
             <div class="col-sm-auto">
                 <?php if ($creditBalance > 0) { ?>

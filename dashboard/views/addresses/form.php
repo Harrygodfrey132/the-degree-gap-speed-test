@@ -200,7 +200,7 @@ $submitBtn = $frm->getField('btn_submit');
         var address = '<?php echo $usrAddresses->value; ?>';
         var marker = null;
         var infowindow = null;
-
+                   
         function initMap() {
             var latlng = new google.maps.LatLng(lat, lng);
             const input = document.getElementById("google-autocomplete");
@@ -210,16 +210,21 @@ $submitBtn = $frm->getField('btn_submit');
             };
 
             $('#map').html('');
-            const map = new google.maps.Map(document.getElementById("map"), {
+            var mapOpt = (address ==  ''  || address == null) ? {
+                scrollwheel: false,
+                navigationControl: false,
+                mapTypeControl: false,
+                scaleControl: false,
+                draggable: false,
+            } : {
                 center: {
                     lat: lat,
                     lng: lng
                 },
                 zoom: 20,
                 mapTypeControl: true,
-
-            });
-
+            };
+            const map = new google.maps.Map(document.getElementById("map"), mapOpt);
             marker = new google.maps.Marker({
                 map: map,
                 draggable: true,

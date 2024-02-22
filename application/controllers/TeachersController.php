@@ -76,6 +76,9 @@ class TeachersController extends MyAppController
         if (isset($post['user_offline_sessions']) && $post['user_offline_sessions'] && empty($post['user_lat'])) {
             $userAddress = UserAddresses::getDefault($userId, $langId);
             if ($userAddress && $userAddress['usradd_latitude']) {
+                if ($post['user_lat'] != '' && $post['user_lng'] != '') {
+                    $post['formatted_address'] = UserAddresses::format($userAddress);
+                }
                 $post['user_lat'] = $userAddress['usradd_latitude'];
                 $post['user_lng']  = $userAddress['usradd_longitude'];
             }
@@ -85,7 +88,6 @@ class TeachersController extends MyAppController
         $srch->applyPrimaryConditions();
 		$srch->joinSettingTabel();
         /*$post['verify_zoom'] = 1;*/	
-		
         $srch->applySearchConditions($post);
         $srch->applyOrderBy($post['sorting']);
         $srch->setPageSize($post['pagesize']);
