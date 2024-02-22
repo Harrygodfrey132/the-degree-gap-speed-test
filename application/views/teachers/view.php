@@ -313,7 +313,7 @@ $isCourseEnabled = Course::isEnabled();
                         <div class="panel-cover__body panel__body-target panel__body-target-js">
                             <div class="rating-details">
                                 <div class="rating__count">
-                                    <h1><?php echo FatUtility::convertToType($teacher['testat_ratings'], FatUtility::VAR_FLOAT); ?></h1>
+                                    <h1><?php echo $teacher['testat_ratings']; ?></h1>
                                 </div>
                                 <div class="rating__info">
                                     <b><?php echo Label::getLabel('LBL_OVERALL_RATINGS'); ?></b>

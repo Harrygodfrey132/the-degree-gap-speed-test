@@ -207,7 +207,7 @@ $isCourseEnabled = Course::isEnabled();
                                             <svg class="icon icon--rating">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#rating'; ?>"></use>
                                             </svg>
-                                            <span class="value"><?php echo FatUtility::convertToType($teacher['testat_ratings'], FatUtility::VAR_FLOAT); ?></span>
+                                            <span class="value"><?php echo $teacher['testat_ratings']; ?></span>
                                             <span class="count">(<?php echo $teacher['testat_reviewes']; ?>)</span>
                                         </div>
                                         <div class="info-tag list-count">

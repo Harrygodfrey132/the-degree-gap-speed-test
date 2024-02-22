@@ -219,8 +219,6 @@ class TeacherSearch extends YocoachSearch
      */
     public function fetchAndFormat(bool $viewPage = false): array
     {
-        // print_r($this->getQuery());
-        // die();
         $records = FatApp::getDb()->fetchAll($this->getResultSet());
         if (count($records) == 0) {
             return [];
@@ -260,7 +258,7 @@ class TeacherSearch extends YocoachSearch
             $record['user_photo_id'] = $userProfileImages[$record['user_id']]['file_id'] ?? 0;
             $record['user_online'] = MyUtility::getOnlineStatus($record['user_lastseen']);
             $record['canBookLesson'] = $this->userId != $record['user_id'];
-            $record['testat_ratings'] = round($record['testat_ratings'], 1);
+            $record['testat_ratings'] = $record['testat_ratings'];
 			$record['freeTrialEnabled'] = ($record['user_trial_enabled'] && $freeTrialConf);
             $record['isFreeTrailAvailed'] = Lesson::isTrailAvailed($this->userId, $record['user_id']);			
             $records[$key] = $record;
