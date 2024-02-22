@@ -210,15 +210,26 @@ $submitBtn = $frm->getField('btn_submit');
             };
 
             $('#map').html('');
-            const map = new google.maps.Map(document.getElementById("map"), {
-                center: {
-                    lat: lat,
-                    lng: lng
-                },
-                zoom: 20,
-                mapTypeControl: true,
+            if(address ==  ''  || address == null) { 
+                var map = new google.maps.Map(document.getElementById("map"), {
+                    scrollwheel: false,
+                    navigationControl: false,
+                    mapTypeControl: false,
+                    scaleControl: false,
+                    draggable: false,
 
-            });
+                });
+            } else {
+                var map = new google.maps.Map(document.getElementById("map"), {
+                    center: {
+                        lat: lat,
+                        lng: lng
+                    },
+                    zoom: 20,
+                    mapTypeControl: true,
+
+                });
+            }
 
             marker = new google.maps.Marker({
                 map: map,
