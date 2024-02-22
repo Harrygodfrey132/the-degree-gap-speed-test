@@ -1,3 +1,35 @@
+## TV-4.9.2.20240222
+
+Tasks:
+
+    NA
+
+Fixes:
+
+    #080599 - Show time along with the date when admin views the reported issue detail
+    #080591 - An error message is coming if the offline module is disabled on runtime by the teacher or admin and the teacher saves the class/package as online
+    #080588 - If the user has 0 reward points then the page heading is not coming
+    #080562 - There is extra spacing while selecting a course category as the root category in the side action window.
+    #080377 - 2-way synching cron should be modified
+    #080267 - There is no gap between the buttons in the message page search form
+    #080265 - A warning is coming when the learner trying to book a cancelled class/package
+    #080223 - The border-radius is not correct on some fields and buttons in teacher registration
+    #080221 - Default pin related functionality should be improved on the Google Map
+    #080211 - Show the learner default address in the address field if it's added by the learner
+    #080141 - After clicking the message icon respective chat is not open by default if the language code is coming in the URL
+    #080110 - Affiliate user type is coming learner in the exported file of users
+    #080012 - The link opens in the iframe if add a link in faq content and its target is the same page
+    #079985 - Fatbit company details are not aligned as per the RTL orientation.
+    #079903 - The values removed from listings are not coming when viewing the record details
+    #079674 - Replacement variable's values are not converting in emails.
+    #079658 - Buttons and fields alignment in dashboard filters are not correct.
+    #079032 - Admin should not be able to deactivate country and state if it is used anywhere
+    #078959 - Unnecessary spacing for FAQs in IOS devices.
+    #078714 - The keyword filter is not working based on the state name
+    #078452 - A deleted user rating is not considered in the teacher's average rating in his profile
+    #077939 - The alignment of the detailed view of the question asked on the Discussion Forum page is improper.
+    #076807 - The youtube video it is not working properly / not optimized for the mobile devices.
+
 ## TV-4.9.1.20240215
 
 Tasks:

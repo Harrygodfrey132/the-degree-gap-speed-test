@@ -965,3 +965,5 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Comment' WHERE `label_key` =
 UPDATE `tbl_language_labels` SET `label_caption` =  'Net Amount' WHERE `label_key` = 'LBL_ORDER_NET_AMOUNT';
 UPDATE `tbl_language_labels` SET `label_caption` =  'Discount' WHERE `label_key` = 'LBL_ORDER_DISCOUNT_TOTAL';
 
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.2.20240222' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
