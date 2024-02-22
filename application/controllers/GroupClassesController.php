@@ -51,6 +51,9 @@ class GroupClassesController extends MyAppController
         if ($post['grpcls_offline'] && empty($post['user_lat'])) {
             $userAddress = UserAddresses::getDefault($userId, $langId);
             if ($userAddress && $userAddress['usradd_latitude']) {
+                if($post['user_lat'] != '' && $post['user_lng'] != '') {
+                    $post['formatted_address'] = UserAddresses::format($userAddress);
+                }
                 $post['user_lat'] = $userAddress['usradd_latitude'];
                 $post['user_lng']  = $userAddress['usradd_longitude'];
             }
