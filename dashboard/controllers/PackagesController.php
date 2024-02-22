@@ -103,7 +103,6 @@ class PackagesController extends DashboardController
             $this->set('banner', $file->getFile($packageId));
             $frm->fill($record);
         }
-        $frm->fill(['grpcls_offline_module' => User::offlineSessionsEnabled($this->siteUserId)]);
         $this->set('frm', $frm);
         $this->set('packageId', $packageId);
         $this->set('isofflineEnabled', User::offlineSessionsEnabled($this->siteUserId));
@@ -127,7 +126,7 @@ class PackagesController extends DashboardController
             }
         }
         $isOfflineEnabled = User::offlineSessionsEnabled($this->siteUserId);
-        if ($post['grpcls_offline_module'] == AppConstant::YES && $isOfflineEnabled == AppConstant::NO) {
+        if ($post['grpcls_offline'] == AppConstant::YES && $isOfflineEnabled == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
         if ($isOfflineEnabled == AppConstant::NO) {
@@ -356,7 +355,6 @@ class PackagesController extends DashboardController
         $teachLangData = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
         $form = new Form('frmPackage');
         $form->addHiddenField('', 'grpcls_id')->requirements()->setIntPositive();
-        $form->addHiddenField('', 'grpcls_offline_module');
         $fld = $form->addRequiredField(Label::getLabel('LBL_TITLE'), 'grpcls_title');
         $fld->requirements()->setLength(10, 100);
         $fld = $form->addTextBox(Label::getLabel('LBL_SLUG'), 'grpcls_slug');
@@ -380,7 +378,7 @@ class PackagesController extends DashboardController
         $fld->requirements()->setRequired(true);
         $fld->requirements()->setRange(1, 9999);
         if (User::offlineSessionsEnabled($this->siteUserId)) {
-            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(), '', [], Label::getLabel('LBL_SELECT'));
+            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(), '', [], '');
             $fld->requirements()->setRequired();
             $usrAddress = new UserAddresses($this->siteUserId);
             $addresses = $usrAddress->getoptions($this->siteLangId);
@@ -391,6 +389,8 @@ class PackagesController extends DashboardController
             $addressFieldRequire->setRequired(true);
             $fld->requirements()->addOnChangerequirementUpdate(AppConstant::NO, 'eq', $addressField->getName(), $addressFieldOptional);
             $fld->requirements()->addOnChangerequirementUpdate(AppConstant::YES, 'eq', $addressField->getName(), $addressFieldRequire);
+        } else {
+            $form->addHiddenField('', 'grpcls_offline', AppConstant::NO);
         }
         $fld = $form->addSelectBox(Label::getLabel('LBL_EACH_CLASS_(MINUTES)'), 'grpcls_duration', AppConstant::fromatClassSlots(), '', [], Label::getLabel('LBL_SELECT'));
         $fld->requirements()->setRequired(true);

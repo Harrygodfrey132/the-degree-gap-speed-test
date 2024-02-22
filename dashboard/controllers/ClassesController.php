@@ -428,8 +428,8 @@ class ClassesController extends DashboardController
             $min = max($classData['grpcls_booked_seats'], 1);
             $form->getField('grpcls_total_seats')->requirements()->setRange($min, FatApp::getConfig('CONF_GROUP_CLASS_MAX_LEARNERS'));
         }
-        $form->fill(['grpcls_offline_module' => User::offlineSessionsEnabled($this->siteUserId)]);
         $this->set('frm', $form);
+        $this->set('isOfflineEnabled', User::offlineSessionsEnabled($this->siteUserId));
         $this->set('classId', $classId);
         $this->set('isClassBooked', $isClassBooked);
         $this->set('languages', Language::getAllNames(false));
@@ -457,7 +457,7 @@ class ClassesController extends DashboardController
             $post['grpcls_status'] = GroupClass::SCHEDULED;
         }
         $isOfflineEnabled = User::offlineSessionsEnabled($this->siteUserId);
-        if ($post['grpcls_offline_module'] == AppConstant::YES && $isOfflineEnabled == AppConstant::NO) {
+        if ($post['grpcls_offline'] == AppConstant::YES && $isOfflineEnabled == AppConstant::NO) {
             FatUtility::dieJsonError(Label::getLabel('LBL_OFFLINE_CLASSES_MODULE_HAS_BEEN_DISABLED'));
         }
         if ($isOfflineEnabled == AppConstant::NO) {
@@ -548,8 +548,6 @@ class ClassesController extends DashboardController
         $form = new Form('classesForm');
         $fld = $form->addHiddenField('', 'grpcls_id');
         $fld->requirements()->setIntPositive(true);
-        $fld = $form->addHiddenField('', 'grpcls_offline_module');
-        $fld->requirements()->setIntPositive(true);
         $fld = $form->addRequiredField(Label::getLabel('LBL_Title'), 'grpcls_title');
         $fld->requirements()->setLength(10, 100);
         $fld = $form->addTextBox(Label::getLabel('LBL_SLUG'), 'grpcls_slug');
@@ -569,7 +567,7 @@ class ClassesController extends DashboardController
         if (User::offlineSessionsEnabled($this->siteUserId)) {
             $usrAddress = new UserAddresses($this->siteUserId);
             $addresses = $usrAddress->getoptions($this->siteLangId);
-            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(),'', [], Label::getLabel('LBL_SELECT'));
+            $fld = $form->addSelectBox(Label::getLabel('LBL_SERVICE_TYPE'), 'grpcls_offline', AppConstant::getServiceType(),'', [], '');
             $fld->requirements()->setRequired();
             $addressField = $form->addSelectBox(Label::getLabel('LBL_ADDRESSES'), 'grpcls_address_id', $addresses, '', [], Label::getLabel('LBL_SELECT'));
             $addressFieldOptional = new FormFieldRequirement($addressField->getName(), $addressField->getCaption());
@@ -578,6 +576,8 @@ class ClassesController extends DashboardController
             $addressFieldRequire->setRequired(true);
             $fld->requirements()->addOnChangerequirementUpdate(AppConstant::NO, 'eq', $addressField->getName(), $addressFieldOptional);
             $fld->requirements()->addOnChangerequirementUpdate(AppConstant::YES, 'eq', $addressField->getName(), $addressFieldRequire);
+        } else {
+            $fld = $form->addHiddenField('', 'grpcls_offline', AppConstant::NO);
         }
         
         $currencyCode = MyUtility::getSystemCurrency()['currency_code'];

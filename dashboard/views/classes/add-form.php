@@ -28,10 +28,9 @@ $bannerExt = implode(", ", Afile::getAllowedExts(Afile::TYPE_GROUP_CLASS_BANNER)
 $bannerSize = MyUtility::convertBitesToMb(Afile::getAllowedUploadSize(Afile::TYPE_GROUP_CLASS_BANNER)) . ' MB';
 $bannerDimensions = implode('x', (new Afile(Afile::TYPE_GROUP_CLASS_BANNER))->getImageSizes('LARGE'));
 $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
-$fldOffline = $frm->getField('grpcls_offline_module');
-if ($fldOffline->value == AppConstant::YES) {
+$offlineFld = $frm->getField('grpcls_offline');
+if ($isOfflineEnabled == AppConstant::YES) {
     $addressFld = $frm->getField('grpcls_address_id');
-    $offlineFld = $frm->getField('grpcls_offline');
     $offlineFld->setFieldTagAttribute('onchange', 'showAddresses(this.value);');
 }
 ?>
@@ -59,7 +58,6 @@ if ($fldOffline->value == AppConstant::YES) {
     <div class="form-edit-body">
         <?php echo $frm->getFormTag(); ?>
         <?php echo $frm->getFieldHTML('grpcls_id'); ?>
-        <?php echo $frm->getFieldHTML('grpcls_offline_module'); ?>
         <div class="row">
             <div class="col-md-8">
                 <div class="field-set">
@@ -151,7 +149,7 @@ if ($fldOffline->value == AppConstant::YES) {
                 </div>
             </div>
         </div>
-        <?php if ($fldOffline->value == AppConstant::YES) { ?>
+        <?php if ($isOfflineEnabled == AppConstant::YES) { ?>
             <div class="row">
                 <div class="col-md-6">
                     <div class="field-set">
@@ -188,7 +186,9 @@ if ($fldOffline->value == AppConstant::YES) {
                     </div>
                 </div>
             </div>
-        <?php } ?>
+        <?php } else {
+            echo $offlineFld->getHtml();
+        } ?>
         <div class="row">
             <div class="col-md-6">
                 <div class="field-set">
