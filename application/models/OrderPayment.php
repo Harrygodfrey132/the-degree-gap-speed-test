@@ -679,7 +679,8 @@ class OrderPayment extends FatModel
      */
     private function updateWalletData(): bool
     {
-        $reason = Label::getLabel('LBL_WALLET_MONEY_ADDED');
+        $langId = User::getAttributesById($this->order['order_user_id'], 'user_lang_id');
+        $reason = Label::getLabel('LBL_WALLET_MONEY_ADDED', $langId);
         $txn = new Transaction($this->order['order_user_id'], Transaction::TYPE_MONEY_DEPOSIT);
         if (!$txn->credit($this->order['order_net_amount'], $reason)) {
             $this->error = $txn->getError();

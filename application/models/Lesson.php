@@ -1248,7 +1248,7 @@ class Lesson extends MyAppModel
         }
         
         if ($refund > 0) {
-            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $lesson['learner_lang_id'] ?? 0)];
             $notifi = new Notification($lesson['order_user_id'], Notification::TYPE_WALLET_CREDIT);
             $notifi->sendNotification($notifiVar);
         }
@@ -1492,7 +1492,7 @@ class Lesson extends MyAppModel
             if (!$this->save()) {
                 return false;
             }
-            $comment = str_replace('{lessonid}', $lesson['ordles_id'], Label::getLabel('LBL_PAYMENT_ON_CANCELLED_LESSON_{lessonid}'));
+            $comment = str_replace('{lessonid}', $lesson['ordles_id'], Label::getLabel('LBL_PAYMENT_ON_CANCELLED_LESSON_{lessonid}', $lesson['teacher_lang_id'] ?? 0));
             $txn = new Transaction($lesson['ordles_teacher_id'], Transaction::TYPE_TEACHER_PAYMENT);
             if (!$txn->credit($teacherAmount, $comment)) {
                 $this->error = $txn->getError();
@@ -1500,7 +1500,7 @@ class Lesson extends MyAppModel
             }
             $txn->sendEmail();
 
-            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($teacherAmount)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($teacherAmount)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $lesson['teacher_lang_id'] ?? 0)];
             $notifi = new Notification($lesson['ordles_teacher_id'], Notification::TYPE_WALLET_CREDIT);
             $notifi->sendNotification($notifiVar);
         }

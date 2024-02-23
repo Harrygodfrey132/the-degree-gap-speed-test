@@ -302,14 +302,14 @@ class OrderClass extends MyAppModel
             }
             if ($refund > 0) {
                 $txn = new Transaction($value['order_user_id'], Transaction::TYPE_LEARNER_REFUND);
-                $comment = Label::getLabel('LBL_{refund}%_CANCEL_REFUND_ON_CLASS_{classid}');
+                $comment = Label::getLabel('LBL_{refund}%_CANCEL_REFUND_ON_CLASS_{classid}', $value['learner_lang_id'] ?? 0);
                 $comment = str_replace(['{refund}', '{classid}'], [$refundPercent, $value['ordcls_id']], $comment);
                 if (!$txn->credit($refund, $comment)) {
                     $this->error = $txn->getError();
                     return false;
                 }
                 $txn->sendEmail();
-                $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+                $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $value['learner_lang_id'] ?? 0)];
                 $notifi = new Notification($value['order_user_id'], Notification::TYPE_WALLET_CREDIT);
                 $notifi->sendNotification($notifiVar);
             }
@@ -465,6 +465,7 @@ class OrderClass extends MyAppModel
             'grpcls.grpcls_id', 'teacher.user_id as teacher_id',
             'learner.user_first_name as learner_first_name',
             'learner.user_last_name as learner_last_name',
+            'learner.user_lang_id as learner_lang_id',
             'teacher.user_first_name as teacher_first_name',
             'teacher.user_last_name as teacher_last_name',
             'teacher.user_email as teacher_email',
@@ -854,7 +855,7 @@ class OrderClass extends MyAppModel
                 return false;
             }
             $txn->sendEmail();
-            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($teacherAmount)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT')];
+            $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($teacherAmount)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $class["teacher_lang_id"] ?? 0)];
             $notifi = new Notification($class['teacher_id'], Notification::TYPE_WALLET_CREDIT);
             $notifi->sendNotification($notifiVar);
         }

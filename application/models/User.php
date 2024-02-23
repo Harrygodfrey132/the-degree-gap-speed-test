@@ -821,7 +821,7 @@ class User extends MyAppModel
             return false;
         }
         $notifi = new Notification($user['user_referred_by'], Notification::TYPE_SIGNUP_COMMISSSION_CREDIT_TO_AFFILIATE);
-        $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
+        $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}', $affiliate['user_lang_id'] ?? 0));
         $vars = ['{rewards}' => $affCommisssion, '{message}' => $comment];
         if (!$notifi->sendNotification($vars)) {
             return false;
