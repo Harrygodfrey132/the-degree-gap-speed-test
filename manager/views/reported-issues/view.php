@@ -154,10 +154,9 @@ $netAmount = $orderPrice - ($discountTotal + $rewardDiscount);
                     </td>
                 </tr>
 
-                <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
-
+                <?php if ($order['order_discount_value'] > 0 || $order['order_reward_value'] > 0) { ?>
                     <tr>
-                        <td colspan="2"><span class="link-primary"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span></td>
+                        <td colspan="2"><span class="link-primary"><?php echo Label::getLabel('LBL_NOTE_REFUND_WITH_DISCOUNT_OR_REWARDS'); ?></span></td>
                     </tr>
                 <?php } ?>
             </tbody>
