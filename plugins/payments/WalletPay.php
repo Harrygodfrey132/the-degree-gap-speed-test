@@ -111,7 +111,7 @@ class WalletPay extends Payment implements PaymentInterface
         
         $notifiVar = [
             '{amount}' => MyUtility::formatMoney(abs($amount)), 
-            '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $this->order['user_lang_id'] ?? 0)
+            '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $this->order['user_lang_id'])
         ];
 
         $notifi = new Notification($this->order['order_user_id'], Notification::TYPE_WALLET_DEBIT);

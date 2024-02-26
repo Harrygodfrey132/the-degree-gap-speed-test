@@ -302,14 +302,14 @@ class OrderClass extends MyAppModel
             }
             if ($refund > 0) {
                 $txn = new Transaction($value['order_user_id'], Transaction::TYPE_LEARNER_REFUND);
-                $comment = Label::getLabel('LBL_{refund}%_CANCEL_REFUND_ON_CLASS_{classid}', $value['learner_lang_id'] ?? 0);
+                $comment = Label::getLabel('LBL_{refund}%_CANCEL_REFUND_ON_CLASS_{classid}', $value['learner_lang_id']);
                 $comment = str_replace(['{refund}', '{classid}'], [$refundPercent, $value['ordcls_id']], $comment);
                 if (!$txn->credit($refund, $comment)) {
                     $this->error = $txn->getError();
                     return false;
                 }
                 $txn->sendEmail();
-                $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $value['learner_lang_id'] ?? 0)];
+                $notifiVar = ['{amount}' => MyUtility::formatMoney(abs($refund)), '{reason}' => Label::getLabel('LBL_WALLET_ORDER_PAYMENT', $value['learner_lang_id'])];
                 $notifi = new Notification($value['order_user_id'], Notification::TYPE_WALLET_CREDIT);
                 $notifi->sendNotification($notifiVar);
             }

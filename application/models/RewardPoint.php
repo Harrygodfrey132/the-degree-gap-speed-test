@@ -63,7 +63,7 @@ class RewardPoint extends MyAppModel
                     return false;
                 }
                 $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
-                $comment = Label::getLabel('LBL_REGISTRATION', $user['user_lang_id'] ?? 0);
+                $comment = Label::getLabel('LBL_REGISTRATION', $user['user_lang_id']);
                 $vars = ['{rewards}' => $rewards, '{message}' => $comment];
                 if (!$notifi->sendNotification($vars)) {
                     return false;
@@ -80,7 +80,7 @@ class RewardPoint extends MyAppModel
                 return false;
             }
             $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
-            $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}', $user['user_lang_id'] ?? 0));
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}', $user['user_lang_id']));
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             if (!$notifi->sendNotification($vars)) {
                 return false;
@@ -118,7 +118,7 @@ class RewardPoint extends MyAppModel
                 return false;
             }
             $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
-            $comment = Label::getLabel('LBL_FIRST_PURCHASE', $user['user_lang_id'] ?? 0);
+            $comment = Label::getLabel('LBL_FIRST_PURCHASE', $user['user_lang_id']);
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             $notifi->sendNotification($vars);
         }
@@ -132,7 +132,7 @@ class RewardPoint extends MyAppModel
                 return false;
             }
             $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
-            $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}', $user['user_lang_id'] ?? 0));
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}', $user['user_lang_id']));
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             $notifi->sendNotification($vars);
         }
