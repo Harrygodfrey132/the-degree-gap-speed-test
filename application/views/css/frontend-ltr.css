@@ -5713,6 +5713,10 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
 
 .price-filter {
   padding: 1rem 1rem; }
+  .price-filter .ui-widget-content {
+    border: none !important; }
+  .price-filter .ui-slider .ui-slider-range {
+    background: var(--color-primary) !important; }
 
 @media (min-width: 1199px) {
   .filter--group .filter--search {

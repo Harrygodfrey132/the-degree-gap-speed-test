@@ -606,3 +606,18 @@ html[dir="rtl"],body[dir="rtl"]{
         }
     }
 }
+
+.modal{
+    .form--ltr{
+        .form-buttons-group{
+            & .field_cover {
+                input{
+                    ~ input{
+                        margin-#{theme('direction.right','value')}: auto;  
+                        margin-#{theme('direction.left','value')}: 0;  
+                    }
+                }
+            }  
+        }
+    }
+}

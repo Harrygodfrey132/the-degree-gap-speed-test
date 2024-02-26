@@ -7068,6 +7068,10 @@ html[dir="rtl"] .fld-date, html[dir="rtl"] #grpcls_start_datetime, html[dir="rtl
   margin-right: auto;
   margin-left: 0; }
 
+.modal .form--ltr .form-buttons-group .field_cover input ~ input {
+  margin-right: auto;
+  margin-left: 0; }
+
 .label {
   color: #fff;
   display: inline;

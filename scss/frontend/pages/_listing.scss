@@ -1906,4 +1906,10 @@ $box-responsive: "box-responsive";
 .panel-content.video{margin-top:0!important;}
 .price-filter{
     padding:1rem 1rem;
+    .ui-widget-content{
+        border: none !important;
+    }
+    .ui-slider .ui-slider-range{
+        background: theme('color.primary') !important;
+    }
 }
