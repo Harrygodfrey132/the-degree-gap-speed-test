@@ -1,6 +1,5 @@
 /* global fcom, langLbl, range, LABELS */
 const priceRangeMin = 1;
-const priceRangeMax = 500;
 $(document).ready(function () {
 
     $('input[name="keyword"]').on('keyup', function (event) {
@@ -409,13 +408,11 @@ $(document).ready(function () {
         });
     }
     
-    $('.priceslider-min').html(priceRangeMin);
-    $('.priceslider-max').html(priceRangeMax);
     $("#priceslider").slider({
         min: priceRangeMin,
-        max: priceRangeMax,
+        max: $('input[name="maxPrice"]').val(),
         step: 1,
-        values: [priceRangeMin, priceRangeMax],
+        values: [priceRangeMin, $('input[name="maxPrice"]').val()],
         slide: function(event, ui) {
             for (var i = 0; i < ui.values.length; ++i) {
                 if (ui.values['0']> ui.values['1']) {
