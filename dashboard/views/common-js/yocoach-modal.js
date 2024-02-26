@@ -8,7 +8,7 @@ var options = {size: 'modal-md', backdrop : 'static', addClass : '' };
         $.yocoachmodal.reveal(data);
     };
     function init() {
-        $.yocoachmodal.clear();
+        $.yocoachmodal.close();
         
         dv = document.createElement('div');
         $(dv).addClass('modal fade show ' + options.size +' '+ options.addClass).attr({ 'id': ele, 'tabindex': "-1", 'role': "dialog", 'data-bs-backdrop': options.backdrop, 'aria-modal':"true" });
