@@ -63,7 +63,7 @@ class RewardPoint extends MyAppModel
                     return false;
                 }
                 $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
-                $comment = Label::getLabel('LBL_REGISTRATION');
+                $comment = Label::getLabel('LBL_REGISTRATION', $user['user_lang_id']);
                 $vars = ['{rewards}' => $rewards, '{message}' => $comment];
                 if (!$notifi->sendNotification($vars)) {
                     return false;
@@ -80,7 +80,7 @@ class RewardPoint extends MyAppModel
                 return false;
             }
             $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
-            $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}'));
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_REGISTRATION_BY_{user}', $user['user_lang_id']));
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             if (!$notifi->sendNotification($vars)) {
                 return false;
@@ -118,7 +118,7 @@ class RewardPoint extends MyAppModel
                 return false;
             }
             $notifi = new Notification($this->userId, Notification::TYPE_REWARD_POINT_CREDIT);
-            $comment = Label::getLabel('LBL_FIRST_PURCHASE');
+            $comment = Label::getLabel('LBL_FIRST_PURCHASE', $user['user_lang_id']);
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             $notifi->sendNotification($vars);
         }
@@ -132,7 +132,7 @@ class RewardPoint extends MyAppModel
                 return false;
             }
             $notifi = new Notification($refById, Notification::TYPE_REWARD_POINT_CREDIT);
-            $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}'));
+            $comment = str_replace('{user}', $username, Label::getLabel('LBL_PURCHASE_BY_{user}', $user['user_lang_id']));
             $vars = ['{rewards}' => $rewards, '{message}' => $comment];
             $notifi->sendNotification($vars);
         }
@@ -353,6 +353,7 @@ class RewardPoint extends MyAppModel
      */
     public function redeemPointsToWallet()
     {
+        $langId = User::getAttributesById($this->userId, 'user_lang_id');
         $points = User::getRewardBalance($this->userId);
         if ($points <= 0) {
             $this->error = Label::getLabel('LBL_YOU_HAVE_ALREADY_REDEEMED_POINTS');
@@ -376,7 +377,7 @@ class RewardPoint extends MyAppModel
         $notifi = new Notification($this->userId, Notification::TYPE_WALLET_CREDIT);
         $notifiVar = [
             '{amount}' => MyUtility::formatMoney($points),
-            '{reason}' => strip_tags(Label::getLabel('LBL_REWARD_POINTS_REDEEMED_TO_WALLET'))
+            '{reason}' => strip_tags(Label::getLabel('LBL_REWARD_POINTS_REDEEMED_TO_WALLET', $langId))
         ];
         if (!$notifi->sendNotification($notifiVar)) {
             $db->rollbackTransaction();

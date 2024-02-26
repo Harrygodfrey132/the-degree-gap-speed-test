@@ -120,10 +120,10 @@ class WithdrawRequest extends MyAppModel
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
-        $status = Label::getLabel('LBL_APPROVED');
+        $status = Label::getLabel('LBL_APPROVED', $data['user_lang_id']);
         $template = 'approved_withdrawal_request_mail_to_user';
         if ($data['withdrawal_status'] == WithdrawRequest::STATUS_DECLINED) {
-            $status = Label::getLabel('LBL_DECLINED');
+            $status = Label::getLabel('LBL_DECLINED', $data['user_lang_id']);
             $template = 'declined_withdrawal_request_mail_to_user';
         }
         $data['withdrawal_request_date'] = MyDate::convert($data['withdrawal_request_date'], $data['user_timezone']);

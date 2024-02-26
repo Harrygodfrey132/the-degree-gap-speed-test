@@ -1122,10 +1122,11 @@ class Issue extends MyAppModel
     public function setupAffiliateSessionCommission(array $data, float $amount, float &$affiliateCommission)
     {  
         foreach($data as $data){
-            $msg = Label::getLabel('LBL_PURCHASE_COMMISSION_RECEIVED_ON_REFERAL_{referral}');       
+            $langId = User::getAttributesById($data['affiliate_id'], 'user_lang_id');
+            $msg = Label::getLabel('LBL_PURCHASE_COMMISSION_RECEIVED_ON_REFERAL_{referral}', $langId);       
             $comment = str_replace(['{referral}'], [$data['user_name']], $msg);
             $commission = ($data['afcomm_commission'] / 100) *  $amount; 
-                  
+
             $txn = new Transaction($data['affiliate_id'], Transaction::TYPE_REFERRAL_ORDER_COMMISSION);
             if (!$txn->credit($commission, $comment)) {
                 $this->error = $txn->getError();
@@ -1136,7 +1137,7 @@ class Issue extends MyAppModel
                 return false;
             }
             $notifi = new Notification($data['affiliate_id'], Notification::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE);
-            $comment = str_replace(['{user}','{rewards}'], [$data['user_name'], $commission], Label::getLabel('LBL_PURCHASE_COMMISSION_{rewards}_RECEIVED_ON_REFERAL_{user}'));
+            $comment = str_replace(['{user}','{rewards}'], [$data['user_name'], $commission], Label::getLabel('LBL_PURCHASE_COMMISSION_{rewards}_RECEIVED_ON_REFERAL_{user}', $langId));
             $vars = ['{message}' => $comment ];
             if (!$notifi->sendNotification($vars)) {
                 $this->error = $notifi->getError();
