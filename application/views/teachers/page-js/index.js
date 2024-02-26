@@ -427,9 +427,6 @@ $(document).ready(function () {
                     $('.priceslider-ranges').html(ui.values['0'] +' - '+ui.values['1']);
                 }
             }
-        },
-        change: function(event, ui) {
-            searchPrice();
         }
 
     });
