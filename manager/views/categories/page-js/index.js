@@ -140,6 +140,7 @@ $(document).ready(function () {
         });
     };
     updateFeatured = function(value) {
+        $('.fldFeaturedJs').find('.caption-wraper').hide();
         if (value > 0) {
             $('.fldFeaturedJs').parent().hide();
             $('.fldFeaturedJs').find('input[name="cate_featured"]').attr('checked', false);

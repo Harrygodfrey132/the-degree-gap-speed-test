@@ -160,9 +160,46 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                                     </div>
                                 </div>
                                 <div class="filter-item__target filter-item__target-js" style="display: none;">
-                                    <div class="filter-dropdown p-5">
-                                        <div> <span class="priceslider-ranges"></span></div>
-                                        <div><span class="priceslider-min"></span><div id="priceslider"></div> <span class="priceslider-max"></span></div>
+                                    <div class="filter-dropdown">
+                                        <div class="filter-dropdown__head d-block d-sm-none">
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <div>
+                                                    <h5><?php echo Label::getLabel('LBL_SELECT_PRICE'); ?></h5>
+                                                </div>
+                                                <div><a href="javascript:clearMore('teachs[]');" class="clear-link bold-600 color-primary underline"><?php echo Label::getLabel('LBL_CLEAR'); ?></a></div>
+                                            </div>
+                                        </div>
+                                        <div class="filter-dropdown__body"> 
+                                            <div class="price-filter">                                      
+                                                <div class="price-filter__form">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="field-set">
+                                                                <label class="form-label mb-2">Min. ($)</label>
+                                                                <input type="text" class="priceSliderValue" name="price_from" data-index="0" placeholder="<?php echo Label::getLabel('LBL_PRICE_FROM'); ?>" />
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="field-set">
+                                                                <label class="form-label mb-2">Max. ($)</label>
+                                                                <input type="text" class="priceSliderValue" name="price_till" data-index="1" placeholder="<?php echo Label::getLabel('LBL_PRICE_TILL'); ?>" />
+                                                            </div>                                                      
+                                                        </div>
+                                                    </div>  
+                                                </div>  
+                                                <div class="price-filter__slider">
+                                                    <!-- <span class="priceslider-min"></span> -->
+                                                    <div id="priceslider"></div> 
+                                                    <!-- <span class="priceslider-max"></span> -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="filter-dropdown__footer d-none d-sm-block">
+                                            <div class="filter-actions">
+                                                <a href="javascript:clearPrice();" class="btn btn--gray"><?php echo Label::getLabel('LBL_CLEAR'); ?></a>
+                                                <a href="javascript:searchByPrice();" class="btn btn--secondary margin-left-4"><?php echo Label::getLabel('LBL_APPLY'); ?></a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -407,8 +444,7 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                 </div>
             </div>
             <input type="hidden" name="price_sorting" value="<?php echo $priceSorting->value; ?>" />
-            <input type="hidden" class="priceSliderValue" name="price_from" data-index="0" />
-            <input type="hidden" class="priceSliderValue" name="price_till" data-index="1" />
+            <input type="hidden" name="maxPrice" value="<?php echo round(MyUtility::formatMoney($maxPrice['maxPrice'], false), -1) ?>" />
             <?php echo $srchFrm->getFieldHtml('record_id'); ?>
             <?php echo $srchFrm->getFieldHtml('type'); ?>
             <?php echo $srchFrm->getFieldHtml('search_keyword'); ?>

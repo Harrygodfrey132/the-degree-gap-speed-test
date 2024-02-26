@@ -36,6 +36,13 @@ class TeachersController extends MyAppController
         $srchFrm = TeacherSearch::getSearchForm($this->siteLangId);
         $srchFrm->fill($postedData + $searchSession);
         unset($_SESSION[AppConstant::SEARCH_SESSION]);
+
+        $srch = new SearchBase(TeacherStat::DB_TBL);
+        $srch->addFld('MAX(testat_maxprice) as maxPrice');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $priceRange = FatApp::getDb()->fetch($srch->getResultSet());
+        $this->set('maxPrice', $priceRange);
         $this->set('srchFrm', $srchFrm);
         $this->set('languages', TeachLanguage::getAllLangs($this->siteLangId, true));
         $this->_template->addJs([
