@@ -5711,6 +5711,9 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
 .panel-content.video {
   margin-top: 0 !important; }
 
+.price-filter {
+  padding: 1rem 1rem; }
+
 @media (min-width: 1199px) {
   .filter--group .filter--search {
     width: calc(100% - 200px); } }
@@ -11854,3 +11857,16 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
 @media (min-width: 576px) {
   .home.home-index .hero + .section {
     padding-top: calc(2rem + 1vw); } }
+
+.videowrap {
+  padding-bottom: 56.25%;
+  display: block;
+  position: relative; }
+  .videowrap iframe {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%; }

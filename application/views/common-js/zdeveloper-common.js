@@ -410,7 +410,7 @@ $(document).ready(function () {
         });
     });
     $(document).on('click', '.play-video', function () {
-        $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>',{'size':'modal-lg'});
+        $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><div class="videowrap"><iframe id="ytplayer" type="text/html" width="100%" height="100%" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div></div>',{'size':'modal-lg'});
     });
 
     fatDebounce = function (func, delay) {

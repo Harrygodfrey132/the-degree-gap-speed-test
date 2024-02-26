@@ -140,7 +140,7 @@ $jslabels = json_encode([
                                     </div>
                                 </div>
                                 <div class="filter-item__target filter-item__target-js" style="display: none;">
-                                    <div class="filter-dropdown p-5">
+                                    <div class="filter-dropdown">
                                         <div class="filter-dropdown__head d-block d-sm-none">
                                             <div class="d-flex align-items-center justify-content-between">
                                                 <div>
@@ -150,25 +150,29 @@ $jslabels = json_encode([
                                             </div>
                                         </div>
                                         <div class="filter-dropdown__body">
-                                            <div class="search-form-cover">
-                                                <div class="search-form">
-                                                    <div class="search-form__field">
-                                                        <div class="row">
-                                                            <div class="col-md-6">
+                                            <div class="price-filter">
+                                                <div class="price-filter__form">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="field-set">
+                                                                <label class="form-label mb-2">Min. ($)</label>
                                                                 <input type="text" class="priceSliderValue" name="price_from" data-index="0" placeholder="<?php echo Label::getLabel('LBL_PRICE_FROM'); ?>" />
-                                                            </div>
-                                                            <div class="col-md-6">
-                                                                <input type="text" class="priceSliderValue" name="price_till" data-index="1" placeholder="<?php echo Label::getLabel('LBL_PRICE_TILL'); ?>" />
-                                                            </div>
+                                                            </div>                                                      
                                                         </div>
-                                                    </div>
+                                                        <div class="col-md-6">
+                                                             <div class="field-set">
+                                                                <label class="form-label mb-2">Max. ($)</label>
+                                                                <input type="text" class="priceSliderValue" name="price_till" data-index="1" placeholder="<?php echo Label::getLabel('LBL_PRICE_TILL'); ?>" />
+                                                            </div>                                                      
+                                                        </div>
+                                                    </div>                                                   
                                                 </div>
-                                            </div>
-                                            <div class="select-list select-list--vertical ">
-                                                <div><span class="priceslider-min"></span>
-                                                    <div id="priceslider"></div> <span class="priceslider-max"></span>
+                                                <div class="price-filter__slider">             
+                                                <!-- <span class="priceslider-min"></span> -->
+                                                    <div id="priceslider"></div> 
+                                                    <!-- <span class="priceslider-max"></span> -->
                                                 </div>
-                                            </div>
+                                            </div>                                            
                                         </div>
                                         <div class="filter-dropdown__footer d-none d-sm-block">
                                             <div class="filter-actions">
