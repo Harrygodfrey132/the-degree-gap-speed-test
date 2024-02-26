@@ -32,8 +32,17 @@ class CoursesController extends MyAppController
         $srchFrm = CourseSearch::getSearchForm($this->siteLangId);
         $srchFrm->fill($data + $searchSession);
         unset($_SESSION[AppConstant::SEARCH_SESSION]);
+
+        $srch = new SearchBase(Course::DB_TBL);
+        $srch->addCondition('course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
+        $srch->addCondition('course_active','=', AppConstant::YES);
+        $srch->addFld('MAX(course_price) as maxPrice');
+        $srch->doNotCalculateRecords();
+        $srch->doNotLimitRecords();
+        $priceRange = FatApp::getDb()->fetch($srch->getResultSet());
         $this->set('srchFrm', $srchFrm);
         $this->set('filterTypes', Course::getFilterTypes());
+        $this->set('maxPrice', $priceRange);
         $this->_template->render();
     }
 

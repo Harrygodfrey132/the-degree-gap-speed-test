@@ -608,6 +608,7 @@ $jslabels = json_encode([
         </div>
         <input type="hidden" name="user_lastseen" value="<?php echo $lastseen->value; ?>" />
         <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value ?? 0; ?>" />
+        <input type="hidden" name="maxPrice" value="<?php echo round(MyUtility::formatMoney($maxPrice['maxPrice'], false), -1) ?>" />
         <input type="hidden" name="user_lat" value="<?php echo $lat->value; ?>" />
         <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />

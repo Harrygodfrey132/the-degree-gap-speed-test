@@ -197,7 +197,7 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                                         <div class="filter-dropdown__footer d-none d-sm-block">
                                             <div class="filter-actions">
                                                 <a href="javascript:clearPrice();" class="btn btn--gray"><?php echo Label::getLabel('LBL_CLEAR'); ?></a>
-                                                <a href="javascript:searchPrice();" class="btn btn--secondary margin-left-4"><?php echo Label::getLabel('LBL_APPLY'); ?></a>
+                                                <a href="javascript:searchByPrice();" class="btn btn--secondary margin-left-4"><?php echo Label::getLabel('LBL_APPLY'); ?></a>
                                             </div>
                                         </div>
                                     </div>
@@ -444,6 +444,7 @@ $priceTill->setFieldTagAttribute('class', 'price-till-js');
                 </div>
             </div>
             <input type="hidden" name="price_sorting" value="<?php echo $priceSorting->value; ?>" />
+            <input type="hidden" name="maxPrice" value="<?php echo round(MyUtility::formatMoney($maxPrice['maxPrice'], false), -1) ?>" />
             <?php echo $srchFrm->getFieldHtml('record_id'); ?>
             <?php echo $srchFrm->getFieldHtml('type'); ?>
             <?php echo $srchFrm->getFieldHtml('search_keyword'); ?>
