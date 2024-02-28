@@ -967,3 +967,4 @@ UPDATE `tbl_language_labels` SET `label_caption` =  'Discount' WHERE `label_key`
 
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.2.20240222' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_language_labels` SET `label_caption` =  'This order has discount or rewards applied' WHERE `label_key` = 'LBL_NOTE_REFUND_WITH_DISCOUNT_OR_REWARDS';

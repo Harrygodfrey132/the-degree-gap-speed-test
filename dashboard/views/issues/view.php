@@ -2,8 +2,8 @@
 
 <div class="modal-header">
     <h5 class="mr-4"><?php echo Label::getLabel('LBL_ISSUE_DETAIL'); ?></h5>
-    <?php if ($issue['repiss_record_type'] == AppConstant::LESSON && $order['order_discount_value'] > 0) { ?>
-        <span class="-color-primary color-secondary ms-4"><?php echo Label::getLabel('LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT'); ?></span>
+    <?php if ($order['order_discount_value'] > 0 || $order['order_reward_value'] > 0) { ?>
+        <span class="-color-primary color-secondary ms-4"><?php echo Label::getLabel('LBL_NOTE_REFUND_WITH_DISCOUNT_OR_REWARDS'); ?></span>
     <?php } ?>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
