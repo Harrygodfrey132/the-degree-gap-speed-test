@@ -381,7 +381,7 @@ class LessonsController extends DashboardController
             FatUtility::dieJsonError($lesson->getError());
         }
         $refundPercentage = 0;
-        if (FatUtility::float($record['order_total_amount']) > 0) {
+        if (FatUtility::float($record['order_net_amount']) > 0) {
             $refundPercentage = $lesson->getRefundPercentage($record['ordles_status'], $record['ordles_lesson_starttime']);
         }
         $frm = $this->getCancelForm($refundPercentage);
