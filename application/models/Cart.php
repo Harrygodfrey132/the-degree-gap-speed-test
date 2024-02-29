@@ -69,11 +69,6 @@ class Cart extends FatModel
             $this->error = $lessonObj->getError();
             return false;
         }
-		$msg = '';
-        if (!Meeting::zoomVerificationCheck($this->userId, $lesson['ordles_teacher_id'], true, $msg)) {
-            $this->error = $msg;
-            return false;
-        }		
 		
         /* Create Item Unique Key */
         $key = implode('_', [
@@ -156,12 +151,6 @@ class Cart extends FatModel
             return false;
         }
 		
-		$msg = '';
-        if (!Meeting::zoomVerificationCheck($this->userId, $class['grpcls_teacher_id'], true, $msg)) {
-            $this->error = $msg;
-            return false;
-        }		
-		
         /* Get Group Class To Book */
         $unpaidOrder = OrderClass::getUnpaidClass($this->userId, $classId);
         if (!empty($unpaidOrder)) {
@@ -214,12 +203,6 @@ class Cart extends FatModel
         $packageObj = new GroupClass($packageId, $this->userId, User::LEARNER);
         if (!$package = $packageObj->getPackageToBook($this->langId)) {
             $this->error = $packageObj->getError();
-            return false;
-        }
-		
-        $msg = '';
-        if (!Meeting::zoomVerificationCheck($this->userId, $package['grpcls_teacher_id'], true, $msg)) {
-            $this->error = $msg;
             return false;
         }
 		

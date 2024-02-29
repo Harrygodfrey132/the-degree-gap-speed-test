@@ -71,6 +71,7 @@ class Order extends MyAppModel
             $this->error = Label::getLabel('LBL_CART_IS_EMPTY');
             return false;
         }
+        
         foreach ($lessons as $lesson) {
             $lessonObj = new Lesson(0, $this->userId, User::LEARNER);
             if (!$lesson = $lessonObj->getLessonPrice($lesson)) {
@@ -84,7 +85,10 @@ class Order extends MyAppModel
                 if (!$usrAddres->getAddressById(0)) {
                     FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_FOR_OFFLINE_LESSON_NOT_AVAILABLE'));
                 }
+            } else {
+                Meeting::zoomVerificationCheck($this->userId, $lesson['ordles_teacher_id']);
             }
+                
             $comm = Commission::getCommission($lesson['ordles_teacher_id']);
             $lessonData = [
                 'ordles_type' => $lesson['ordles_type'],
@@ -137,6 +141,8 @@ class Order extends MyAppModel
             if (!$usrAddres->getAddressById(0)) {
                 FatUtility::dieJsonError(Label::getLabel('LBL_ADDRESS_FOR_OFFLINE_LESSON_NOT_AVAILABLE'));
             }
+        } else {
+            Meeting::zoomVerificationCheck($this->userId, $subscription['ordles_teacher_id']);
         }
         $lessonAmount = OfferPrice::applyLessonOffer($this->userId, $subscription);
         $comm = Commission::getCommission($subscription['ordles_teacher_id']);
@@ -194,8 +200,12 @@ class Order extends MyAppModel
                 $this->error = Label::getLabel('LBL_PROCESSING_CLASS_ORDER_TEXT');
                 return false;
             }
-            if (isset($value['grpcls_offline']) && $value['grpcls_offline'] == AppConstant::YES && $class['grpcls_offline'] == AppConstant::NO) {
-                FatUtility::dieJsonError(Label::getLabel('LBL_CLASS_NOT_AVAILABLE_AS_OFFLINE._PLEASE_TRY_AGAIN'));
+            if (isset($value['grpcls_offline']) && $value['grpcls_offline'] == AppConstant::YES) {
+                if ($class['grpcls_offline'] == AppConstant::NO) {
+                    FatUtility::dieJsonError(Label::getLabel('LBL_CLASS_NOT_AVAILABLE_AS_OFFLINE._PLEASE_TRY_AGAIN'));
+                }
+            } else {
+                Meeting::zoomVerificationCheck($this->userId, $class['grpcls_teacher_id']);
             }
             $amount = OfferPrice::applyClassOffer($this->userId, $class);
             $comm = Commission::getCommission($class['grpcls_teacher_id']);
@@ -237,8 +247,12 @@ class Order extends MyAppModel
                 $this->error = Label::getLabel('LBL_PROCESSING_PACKAGE_ORDER_TEXT');
                 return false;
             }
-            if (isset($value['grpcls_offline']) && $value['grpcls_offline'] == AppConstant::YES && $package['grpcls_offline'] == AppConstant::NO) {
-                FatUtility::dieJsonError(Label::getLabel('LBL_PACKAGE_NOT_AVAILABLE_AS_OFFLINE._PLEASE_TRY_AGAIN'));
+            if (isset($value['grpcls_offline']) && $value['grpcls_offline'] == AppConstant::YES) {
+                if ($package['grpcls_offline'] == AppConstant::NO) {
+                    FatUtility::dieJsonError(Label::getLabel('LBL_PACKAGE_NOT_AVAILABLE_AS_OFFLINE._PLEASE_TRY_AGAIN'));
+                }
+            } else {
+                Meeting::zoomVerificationCheck($this->userId, $package['grpcls_teacher_id']);
             }
             /* Check Learner Availability */
             $avail = new Availability($this->userId);
