@@ -13,21 +13,19 @@ $steps = Cart::getSteps();
     </a>
     <h4 class="flex-1 align-center"><?php echo Label::getLabel('LBL_SCHEDULE_YOUR_LESSONS'); ?></h4>    
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+    <div class="step-nav">
+        <ul>
+            <?php foreach ($steps as $key => $step) { ?>
+                <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
+                    <a href="javascript:void(0);"><?php echo $step; ?></a>
+                    <?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
+                </li>
+            <?php } ?>
+        </ul>
+    </div>
 </div>
 <div class="modal-body p-0">
-    <div class="box box--checkout">
-        <div class="box__head border-0">
-            <div class="step-nav">
-                <ul>
-                    <?php foreach ($steps as $key => $step) { ?>
-                        <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
-                            <a href="javascript:void(0);"><?php echo $step; ?></a>
-                            <?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
-                        </li>
-                    <?php } ?>
-                </ul>
-            </div>
-        </div>
+    <div class="box box--checkout">        
         <div class="box__body">
             <div id="loaderCalendar" class="calendar-loader" style="display: none;">
                 <div class="loader"></div>

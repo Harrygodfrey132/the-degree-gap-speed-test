@@ -14,27 +14,25 @@ $max = 99;
     </a>
     <h4 class="flex-1 align-center"><?php echo Label::getLabel('LBL_SELECT_LESSON_QUANTITY'); ?></h4>    
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+    <div class="step-nav">
+        <ul>
+            <?php foreach ($steps as $key => $step) { ?>
+                <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
+                    <a href="javascript:void(0);"><?php echo $step; ?></a>
+                    <?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
+                </li>
+            <?php } ?>
+        </ul>
+    </div>
 </div>
 <div class="modal-body p-0">
-    <div class="box box--checkout">
-        <div class="box__head border-0">
-            <div class="step-nav">
-                <ul>
-                    <?php foreach ($steps as $key => $step) { ?>
-                        <li class="step-nav_item <?php echo in_array($key, $stepProcessing) ? 'is-process' : ''; ?> <?php echo in_array($key, $stepCompleted) ? 'is-completed' : ''; ?> ">
-                            <a href="javascript:void(0);"><?php echo $step; ?></a>
-                            <?php if (in_array($key, $stepCompleted)) { ?><span class="step-icon"></span><?php } ?>
-                        </li>
-                    <?php } ?>
-                </ul>
-            </div>
-        </div>
+    <div class="box box--checkout">        
         <div class="box__body">
             <div class="checkout-title">
                 <p><?php echo Label::getLabel('LBL_CHECKOUT_SLAB_TITLE'); ?></p>
             </div>
             <div class="d-flex justify-content-center">
-                <div class="col-lg-4 col-sm-6">
+                <div class="col-lg-6 col-md-10 col-xl-4">
                     <div class="total-price">
                         <?php if (User::offlineSessionsEnabled($teacher['user_id'])) { ?>
                             <div class="selector-switch  margin-bottom-12">
