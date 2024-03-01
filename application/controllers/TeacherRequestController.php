@@ -415,7 +415,7 @@ class TeacherRequestController extends MyAppController
         if (!$record->update(['smt' => 'tereq_id = ?', 'vals' => [$request['tereq_id']]])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_SOMETHING_WENT_WRONG_PLEASE_TRY_AGAIN'));
         }
-        $mail = new FatMailer($this->siteLangId, 'teacher_request_received');
+        $mail = new FatMailer(FatApp::getConfig("CONF_DEFAULT_LANG"), 'teacher_request_received');
         $request['tereq_phone_code'] = Country::getAttributesById($request['tereq_phone_code'], 'country_dial_code');
         $vars = [
             '{refnum}' => $request['tereq_reference'],

@@ -63,7 +63,7 @@ class ContactController extends MyAppController
             '{message}' => nl2br($post['message'])
         ];
         $contactEmails = explode(',', FatApp::getConfig("CONF_CONTACT_EMAIL"));
-        $mail = new FatMailer($this->siteLangId, 'contact_us');
+        $mail = new FatMailer(FatApp::getConfig("CONF_DEFAULT_LANG"), 'contact_us');
         $mail->setVariables($vars);
         if (!$mail->sendMail($contactEmails)) {
             FatUtility::dieJsonError(Label::getLabel('MSG_EMAIL_NOT_SENT_SERVER_ISSUE'));
