@@ -47,12 +47,14 @@ class ThreadMessage extends MyAppModel
             $this->error = Label::getLabel('LBL_INVALID_REQUEST');
             return false;
         }
-        if($userType == User::TEACHER) {
+        if ($userType == User::TEACHER) {
             $groupId = Thread::getAttributesById($this->threadId, ['thread_group_id'])['thread_group_id'];
-            $bookedSeats = GroupClass::getAttributesById($groupId, ['grpcls_booked_seats'])['grpcls_booked_seats'];
-            if($bookedSeats == 0) {
-                $this->error = Label::getLabel('LBL_INVALID_REQUEST');
-                return false;
+            if ($groupId) {
+                $bookedSeats = GroupClass::getAttributesById($groupId, ['grpcls_booked_seats'])['grpcls_booked_seats'];
+                if ($bookedSeats == 0) {
+                    $this->error = Label::getLabel('LBL_INVALID_REQUEST');
+                    return false;
+                }
             }
         }
 
@@ -227,5 +229,4 @@ class ThreadMessage extends MyAppModel
         }
         return true;
     }
-
 }
