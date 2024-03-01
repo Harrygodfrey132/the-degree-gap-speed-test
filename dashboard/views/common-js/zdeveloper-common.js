@@ -349,7 +349,7 @@ $(document).ready(function () {
             document.execCommand('copy');
             textArea.style.display = "none";
             $('.copiedCode').remove();
-            fcom.success('copied!');
+            fcom.success(langLbl.copied);
         } catch (err) {
             console.error('Failed to copy: ', err);
         }
