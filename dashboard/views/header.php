@@ -133,12 +133,12 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                             </li>
                             <?php } ?>
                             <li class="menu__item menu__item-notifications <?php echo ($controllerName == 'Notifications') ? 'is-active' : ''; ?> ">
-                                <a href="<?php echo MyUtility::makeUrl('Notifications'); ?>" class="menu__item-trigger notification-badge" title="<?php echo Label::getLabel('LBL_NOTIFICATONS'); ?>">
+                                <a href="<?php echo MyUtility::makeUrl('Notifications'); ?>" class="menu__item-trigger notification-badge" title="<?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?>">
                                     <!-- add  data-count="{count}" if any unread Notificatons -->
                                     <svg class="icon icon--notificatons">
                                     <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#notification'; ?>"></use>
                                     </svg>
-                                    <span class="sr-only"><?php echo Label::getLabel('LBL_NOTIFICATONS'); ?></span>
+                                    <span class="sr-only"><?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?></span>
                                 </a>
                             </li>
                             <?php if (!empty($siteLanguages) || !empty($siteCurrencies)) { ?>

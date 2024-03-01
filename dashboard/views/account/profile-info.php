@@ -98,7 +98,7 @@
                             </li>
                         <?php } ?>
                         <?php if (User::offlineSessionsEnabled() && $siteUserType != User::AFFILIATE) { ?>
-                            <li class="menu__item profile--progress--menu">
+                            <li class="menu__item">
                                 <a href="javascript:void(0);" class="address-form-js" onClick="addresses();">
                                     <?php echo Label::getLabel('LBL_ADDRESSES'); ?>
                                 </a>

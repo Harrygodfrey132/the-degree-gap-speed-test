@@ -35,8 +35,6 @@ class CartController extends LoggedUserController
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
 		
-		Meeting::zoomVerificationCheck($this->siteUserId, $teacherId);
-		 
         $user = new User($teacherId);
         if (!$teacher = $user->validateTeacher($this->siteLangId, $this->siteUserId)) {
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
@@ -61,7 +59,6 @@ class CartController extends LoggedUserController
     public function priceSlabs()
     {
         $teacherId = FatApp::getPostedData('ordles_teacher_id', FatUtility::VAR_INT, 0);
-		Meeting::zoomVerificationCheck($this->siteUserId, $teacherId);
 		 
         $tlangId = FatApp::getPostedData('ordles_tlang_id', FatUtility::VAR_INT, 0);
         $duration = FatApp::getPostedData('ordles_duration', FatUtility::VAR_INT, 0);
@@ -108,7 +105,6 @@ class CartController extends LoggedUserController
     public function viewCalendar()
     {
         $teacherId = FatApp::getPostedData('ordles_teacher_id', FatUtility::VAR_INT, 0);
-		Meeting::zoomVerificationCheck($this->siteUserId, $teacherId);
         $tlangId = FatApp::getPostedData('ordles_tlang_id', FatUtility::VAR_INT, 0);
         $duration = FatApp::getPostedData('ordles_duration', FatUtility::VAR_INT, 0);
         $quantity = FatApp::getPostedData('ordles_quantity', FatUtility::VAR_INT, 0);
@@ -322,11 +318,7 @@ class CartController extends LoggedUserController
      * @param $orderType
      */
     public function paymentSummary($orderType)
-    {
-        if (in_array($orderType, [Lesson::TYPE_FTRAIL, Order::TYPE_GCLASS, Order::TYPE_LESSON, Order::TYPE_PACKGE])) {
-            Meeting::zoomVerificationCheck($this->siteUserId);
-        }
-		
+    {	
         if ($orderType == Order::TYPE_COURSE && !Course::isEnabled()) {
             MyUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
         }
@@ -379,10 +371,6 @@ class CartController extends LoggedUserController
     public function confirmOrder()
     {
         $orderType = FatApp::getPostedData('order_type', FatUtility::VAR_INT, 0);
-        if (in_array($orderType, [Lesson::TYPE_FTRAIL, Order::TYPE_GCLASS, Order::TYPE_LESSON, Order::TYPE_PACKGE])) {
-            Meeting::zoomVerificationCheck($this->siteUserId);
-        }
-		
         if ($orderType == Order::TYPE_COURSE && !Course::isEnabled()) {
             MyUtility::dieJsonError(Label::getLabel('LBL_COURSE_MODULE_NOT_AVAILABLE'));
         }
