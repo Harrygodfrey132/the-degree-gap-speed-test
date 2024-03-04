@@ -357,7 +357,7 @@ class WalletController extends DashboardController
         ];
         $to = FatApp::getConfig('CONF_SITE_OWNER_EMAIL');
         if (!empty($to)) {
-            $mail = new FatMailer($this->siteLangId, 'new_withdrawal_request_mail_to_admin');
+            $mail = new FatMailer(FatApp::getConfig("CONF_DEFAULT_LANG"), 'new_withdrawal_request_mail_to_admin');
             $mail->setVariables($vars);
             $mail->sendMail([$to]);
         }

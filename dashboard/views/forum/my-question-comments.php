@@ -1,8 +1,11 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-if (0 == count($records)) {
-    $this->includeTemplate('_partial/no-record-found.php');
-    return;
+if (0 != count($records)) { ?>
+    <div class="modal-header">
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+    </div>
+    <?php $this->includeTemplate('_partial/no-record-found.php'); ?>
+<?php return;
 }
 $arrFields = [
     'user_detail' => Label::getLabel('LBL_Comment_basic_info'),

@@ -54,9 +54,6 @@ $frm->getField('agree')->htmlAfterField = $terms_caption;
                 <div class="affiliate-slogan-txt-container">                   
                     <div class="box__body -padding-40">
                         <?php echo FatUtility::decodeHtmlEntities($contentBlocks[ExtraPage::BLOCK_AFFILIATE_REGISTRATION_BANNER]['epage_content']); ?>
-                        <div class="-align-center">
-                            <p><?php echo Label::getLabel('LBL_ALREADY_HAVE_AN_ACCOUNT?'); ?> <a href="javascript:void(0);" onClick="signinForm()" class="-link-underline link-color"><?php echo Label::getLabel('LBL_Sign_In'); ?></a></p>
-                        </div>
                     </div>
                 </div>
             </div>

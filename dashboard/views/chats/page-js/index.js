@@ -86,8 +86,10 @@ function getThread(id, page) {
         }
         $("#unread-thread-" + id).remove();
         getMessageCount();
+        $('#message').unbind();
     });
     $('html').addClass('show-message-details');
+    
 }
 
 function sendThreadMessage(frm) {
@@ -144,3 +146,4 @@ function deleteAttachment(msgId) {
         return;
     });
 }
+$('#message').unbind();
