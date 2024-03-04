@@ -18,8 +18,8 @@ $frm->setFormTagAttribute('onsubmit', 'signinSetup(this); return(false);');
 $fld = $frm->getField('btn_submit');
 $fld->setFieldTagAttribute('class', 'btn--block');
 ?>
-<div class="modal-header">
-    <h5><?php echo Label::getLabel('LBL_LOGIN'); ?></h5>
+<div class="modal-header form-popup-header">
+    <h3 class="flex-1 text-center"><?php echo Label::getLabel('LBL_LOGIN'); ?></h3>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body pb-3">
