@@ -25,12 +25,12 @@ $table: "table";
         @media (min-width:theme('breakpoints.sm','value')){
           & tr{transition: all 0.4s;}
           & td{background-color:theme('color.white'); box-shadow: 0 4px 6px -4px rgba(0,0,0,0.1); vertical-align: middle;
-            &:first-child{border-top-left-radius:theme('radius.0');border-bottom-left-radius:theme('radius.0');}
-            &:last-child{border-top-right-radius:theme('radius.0');border-bottom-right-radius:theme('radius.0');}
+            &:first-child{border-top-#{theme('direction.left','value')}-radius:theme('radius.0');border-bottom-#{theme('direction.left','value')}-radius:theme('radius.0');}
+            &:last-child{border-top-#{theme('direction.right','value')}-radius:theme('radius.0');border-bottom-#{theme('direction.right','value')}-radius:theme('radius.0');}
           }
           & th{position: sticky; top: 0;z-index: 1;
-            &:first-child{border-top-left-radius:theme('radius.0');border-bottom-left-radius:theme('radius.0');}
-            &:last-child{border-top-right-radius:theme('radius.0');border-bottom-right-radius:theme('radius.0');}
+            &:first-child{border-top-#{theme('direction.left','value')}-radius:theme('radius.0');border-bottom-#{theme('direction.left','value')}-radius:theme('radius.0');}
+            &:last-child{border-top-#{theme('direction.right','value')}-radius:theme('radius.0');border-bottom-#{theme('direction.right','value')}-radius:theme('radius.0');}
           }
           & > tbody > tr:hover:not(.title-row){box-shadow: theme('boxShadow.vertical');}
         }

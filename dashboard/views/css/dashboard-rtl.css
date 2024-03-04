@@ -2924,6 +2924,10 @@ div.tagsinput div {
   max-height: 100%;
   overflow: hidden; }
 
+.form .field_label {
+  display: block;
+  width: 100%; }
+
 .list-container {
   position: relative; }
 
@@ -3104,6 +3108,9 @@ div.tagsinput div {
     margin-bottom: 20px; } }
 
 /* notification page */
+.controls .btn .tooltip {
+  white-space: nowrap; }
+
 .page-controls {
   background-color: var(--color-white);
   border-radius: var(--radius-1);

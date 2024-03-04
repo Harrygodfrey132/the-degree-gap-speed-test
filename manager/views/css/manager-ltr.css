@@ -28488,7 +28488,8 @@ SWITCH 1 - ROUND
     display: flex;
     -webkit-box-align: center;
         -ms-flex-align: center;
-            align-items: center; }
+            align-items: center;
+    width: 100%; }
   .graph-data-1 .ct-series-a .ct-slice-pie {
     fill: #55d8fe; }
   .graph-data-1 .ct-series-b .ct-slice-pie {

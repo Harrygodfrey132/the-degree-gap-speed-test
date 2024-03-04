@@ -191,7 +191,13 @@
 }
 
 /* notification page */
-
+.controls {
+    .btn{
+        .tooltip{
+            white-space: nowrap;
+        }
+    }
+}
 .page-controls{background-color:theme('color.white'); border-radius: theme('radius.1'); box-shadow: theme('boxShadow.all'); margin-top: theme('margin.6');z-index: 2; padding: theme('padding.5');
     @media (min-width:theme('breakpoints.xl','value')){
         &{position: sticky; top: 0;}
