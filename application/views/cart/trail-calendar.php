@@ -1,33 +1,37 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div id="loaderCalendar" class="calendar-loader" style="display: none;">
-    <div class="loader"></div>
-</div>
-<div class="modal-header">
+<div class="modal-header modal-header--checkout">
+    <h5><?php echo $teacher['user_first_name'] . " " . $teacher['user_last_name'] . " " . Label::getLabel('LBL_CALENDAR'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body">
-    <div class="calendar-view">
-        <div class="calendar-view__head">
-            <div class="row">
-                <div class="col-sm-5">
-                    <h4><?php echo $teacher['user_first_name'] . " " . $teacher['user_last_name'] . " " . Label::getLabel('LBL_CALENDAR'); ?></h4>
-                </div>
-                <div class="col-sm-7">
-                    <div class="cal-status"><span class="ml-0 box-hint disabled-box">&nbsp;</span>
-                        <p><?php echo Label::getLabel('LBL_NOT_AVAILABLE'); ?></p>
-                    </div>
-                    <div class="cal-status"><span class="box-hint available-box">&nbsp;</span>
-                        <p><?php echo Label::getLabel('LBL_AVAILABLE'); ?></p>
-                    </div>
-                    <div class="cal-status"><span class="box-hint booked-box">&nbsp;</span>
-                        <p><?php echo Label::getLabel('LBL_BOOKED'); ?></p>
-                    </div>
-                </div>
+<div class="modal-body p-0">
+<div class="box box--checkout">        
+        <div class="box__body">
+            <div id="loaderCalendar" class="calendar-loader" style="display: none;">
+                <div class="loader"></div>
             </div>
-        </div>
-        <div class="calendar-view__body">
-            <div id='calendar-container'>
-                <div id='d_calendarfree_trial'></div>
+            <div class="calendar-view">
+                <div class="calendar-view__head">
+                    <div class="row">
+                        <div class="col-sm-5">
+                        </div>
+                        <div class="col-sm-7">
+                            <div class="cal-status"><span class="ml-0 box-hint disabled-box">&nbsp;</span>
+                                <p><?php echo Label::getLabel('LBL_NOT_AVAILABLE'); ?></p>
+                            </div>
+                            <div class="cal-status"><span class="box-hint available-box">&nbsp;</span>
+                                <p><?php echo Label::getLabel('LBL_AVAILABLE'); ?></p>
+                            </div>
+                            <div class="cal-status"><span class="box-hint booked-box">&nbsp;</span>
+                                <p><?php echo Label::getLabel('LBL_BOOKED'); ?></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="calendar-view__body">
+                    <div id='calendar-container'>
+                        <div id='d_calendarfree_trial'></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
