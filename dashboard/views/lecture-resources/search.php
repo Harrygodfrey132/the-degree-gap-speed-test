@@ -3,7 +3,7 @@
 if (count($resources) == 0) {
 ?>
     <tr>
-        <td colspan="4">
+        <td colspan="4" class="-no-shadow">
             <?php $this->includeTemplate('_partial/no-record-found.php'); ?>
         </td>
     </tr>

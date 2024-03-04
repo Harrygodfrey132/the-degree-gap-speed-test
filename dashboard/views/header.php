@@ -85,7 +85,15 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
     </head>
     
     <?php $isPreviewOn = MyUtility::isDemoUrl() ? 'is-preview-on' : ''; ?>
-    <body class="dashboard-<?php echo (($siteUserType == User::TEACHER) ? 'teacher' : (($siteUserType == User::AFFILIATE) ? 'affiliate' :'learner')) . ' ' . strtolower($controllerName) . ' ' . strtolower($actionName) . ' ' . $mainDashboardClass . ' ' . $isPreviewOn; ?>">
+    <?php
+    $dashboadClass = 'dashboard-learner';
+    if ($siteUserType == User::TEACHER) {
+        $dashboadClass = 'dashboard-teacher';
+    } elseif ($siteUserType == User::AFFILIATE) {
+        $dashboadClass = 'dashboard-affiliate';
+    }
+    ?>
+    <body class="<?php echo $dashboadClass . ' ' . strtolower($controllerName) . ' ' . $mainDashboardClass . ' ' . $isPreviewOn; ?>">
         <?php
         if (MyUtility::isDemoUrl()) {
             include(CONF_INSTALLATION_PATH . 'public/demo-header.php');
