@@ -18,6 +18,14 @@ $rewardField->addFieldTagAttribute('onclick', 'cart.applyRewards(this);');
 $minimumCreditUseLimit = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
 $disabled = $cartNetAmount == 0 ? 'disabled' : '';
 $steps = Cart::getSteps();
+$disabledReward = false;
+if (!empty($appliedCoupon['coupon_id'])) { 
+    if ($cartTotal == $appliedCoupon['coupon_discount']) {
+      $appliedReward = 0;
+      $disabledReward = true;
+    }
+ } 
+
 ?>
 <div class="modal-header modal-header--checkout">
     <?php if (!empty($cartItems[Cart::LESSON]) || !empty($cartItems[Cart::SUBSCR])) { ?>
@@ -98,10 +106,10 @@ $steps = Cart::getSteps();
                             <p><?php echo Label::getLabel('LBL_SUMMARY'); ?></p>
                         </div>
                         <div class="payment-summary">
-                            <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit) { ?>
+                            <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit ) { ?>
                                 <div class="payment__row">
                                     <label class="checkbox">
-                                        <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?> />
+                                        <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?> <?php  echo ($disabledReward == 1) ? 'disabled' : ''; ?> />
                                         <i class="input-helper"></i>
                                         <?php
                                         $rewardBalanceValue = MyUtility::formatMoney(RewardPoint::convertToValue($rewardBalance));
