@@ -90,8 +90,6 @@ class ThreadSearch extends SearchBase
     {
         $this->setPageNumber(1);
         $this->setPageSize(10000);
-        print_r($this->getQuery());
-        die();
         $records = FatApp::getDb()->fetchAll($this->getResultSet());
         if (empty($records)) {
             return [];
