@@ -63,7 +63,7 @@ class ThreadSearch extends SearchBase
         /* Keyword */
         $keyword = trim($post['keyword']);
         if (!empty($keyword)) {
-            $this->addDirectCondition('(grpcls.grpcls_title LIKE "%' . $keyword . '%" OR ' .
+            $this->addDirectCondition('(grpcls.grpcls_title LIKE "%' . $keyword . '%" OR ' .       'grpclsLang.grpcls_title LIKE "%' . $keyword . '%" OR '.
                     ' CONCAT(ouser.user_first_name, " ", ouser.user_last_name) LIKE "%' . $keyword . '%")');
         }
     }
@@ -90,6 +90,8 @@ class ThreadSearch extends SearchBase
     {
         $this->setPageNumber(1);
         $this->setPageSize(10000);
+        print_r($this->getQuery());
+        die();
         $records = FatApp::getDb()->fetchAll($this->getResultSet());
         if (empty($records)) {
             return [];
