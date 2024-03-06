@@ -888,6 +888,14 @@ class User extends MyAppModel
             $this->error = $record->getError();
             return false;
         }
+        if( $type == Transaction::TYPE_REFERRAL_ORDER_COMMISSION ) {
+            $query = "UPDATE " . User::DB_TBL_AFFILIATE_STAT . " SET `afstat_referee_sessions` = `afstat_referee_sessions` + 
+                1 WHERE `afstat_user_id` = " .  $userId;
+            if (!FatApp::getDb()->query($query)) {
+                $this->error = FatApp::getDb()->getError();
+                return false;
+            }
+        }
         return true;
     }
 
