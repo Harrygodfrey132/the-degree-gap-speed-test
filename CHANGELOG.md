@@ -1,3 +1,57 @@
+## TV-4.9.3.20240306
+
+Tasks:
+
+    NA
+
+Fixes:
+
+    #080887 - “Already Have An Account? Sign In” The Same text is displayed 2 times on the Become an Affiliate page.
+    #080884 - The help text position is not correct in the reported issue detail and resolution popup
+    #080883 - Teacher calendar date row position is not correct
+    #080880 - The meeting page link is coming on the offline lesson on the teacher dashboard
+    #080878 - Improve the design of the popup when attaching lecture resources
+    #080877 - The popup size is big when booking a free trial. There is no gap from the top and bottom
+    #080874 - The cross icon size is bigger in the address field in the teacher and class listing
+    #080872 - The login and registration popup heading is not coming in the center
+    #080871 - The previous style popup comes when the user uploads a profile picture
+    #080863 - There is no option to close the popup of question comments if no record is found
+    #080862 - Tooltips are not coming properly on the notifications page
+    #080831 - Search and clear buttons should come along with search fields on the learner/teacher packages page
+    #080804 - A) For an affiliate user, the Fatbit Company details and copyright claim is displayed on the dashboard page. (B) The background color for the affiliate user profile is not consistent as for other frontend users.
+    #080799 - The reward points checkbox remains selected if a discount coupon is applied after the reward points
+    #080798 - For an affiliate user, a 404 error is displayed on the Apply to Teach page.
+    #080793 - Profile picture upload functionality is not working correctly on teacher registration steps
+    #080791 - A warning is coming when a user sends a message to a specific user
+    #080790 - The save button position is incorrect in the address setup form
+    #080730 - Order discount label is not coming on the issue detail of package and normal class
+    #080722 - Unable to scroll classes and packages pages after switching to lang tabs in the setup form
+    #080717 - Selected site language is not coming active/selected in the admin panel
+    #080699 - The background UI of the Affiliate user's dashboard is not consistent as for other front-end users which are learners and teachers.
+    #080609 - Change the "refer and earn" menu icon in the user and affiliate panel
+    #080598 - The session count on the Affiliate report is not updating.
+    #080590 - The loader is not coming in the Google Analytics section, earlier it was coming
+    #080585 - For a Package, if no learner has booked the package and the start time has passed but the package page is opened for the teacher with an edit button displayed on the page, the teacher can edit and save the package with a different time and date.
+    #080584 - Learners can place lesson and class orders with Zoom unverified teacher
+    #080582 - The notification sent to the base user who shared the referral code is in the language selected as the platform language by the second user,
+    #080567 - The group chat search is not working for the names specified on the language pages as it is working for the identifiers on the general tab.
+    #080562 - There is extra spacing while selecting a course category as the root category in the side action window.
+    #080558 - The UI involving curved boundaries of the table listing is distorted for the Arabic language selection.
+    #080554 - (1) The suggested text for the Notifications icon is not displayed in the Arabic language. (2) The success message that is displayed to the user after copying the address, affiliate referral code, and the refer and earn code is not manageable from the adm
+    #080381 - Home Page Slider Language Specific Image removed when All Languages Image is changed
+    #080377 - 2-way synching cron should be modified
+    #080349 - The existing user is not getting a Zoom verification email when he try to connect with zoom from his dashboard
+    #080346 - The learner is unable to book an offline lesson, subscription, class or package with Zoom tool
+    #080343 - Newly registered learners are unable to book lessons/classes even though the selected meeting tool is other than Zoom
+    #080213 - Need to change the price filter logic on teacher and course listing in frontend
+    #080210 - Teacher and admin are getting an amount on learner class cancellation when a class is purchased with 0 amount using a reward discount
+    #079674 - Replacement variable's values are not converting in emails.
+    #078833 - The colour of the addresses tab text should be grey in the account settings
+    #078714 - The keyword filter is not working based on the state name
+    #077939 - The alignment of the detailed view of the question asked on the Discussion Forum page is improper.
+    #076807 - The youtube video it is not working properly / not optimized for the mobile devices.
+    #076217 - Need to fix the 'Enter' functionality in the messaging module 
+
 ## TV-4.9.2.20240222
 
 Tasks:

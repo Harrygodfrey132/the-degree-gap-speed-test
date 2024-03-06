@@ -971,3 +971,5 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.2.20240222' WHERE `tbl_conf
 UPDATE `tbl_language_labels` SET `label_caption` =  'This order has discount or rewards applied' WHERE `label_key` = 'LBL_NOTE_REFUND_WITH_DISCOUNT_OR_REWARDS';
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_NOTE_REFUND_LESSON_DISCOUNT_ORDER_TEXT';
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_NOTIFICATONS';
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.3.20240306' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
