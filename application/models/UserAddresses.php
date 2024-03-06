@@ -71,7 +71,7 @@ class UserAddresses extends MyAppModel
     public function getAll(int $langId, $addresses = [], $deleted = false): array
     {
         $srch = new SearchBase(UserAddresses::DB_TBL, 'usradd');
-        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_id', 'usr');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_user_id', 'usr');
         $srch->joinTable(Country::DB_TBL, 'INNER JOIN', 'c.country_id = usradd.usradd_country_id', 'c');
         $on = 'clang.countrylang_country_id = c.country_id AND clang.countrylang_lang_id = ' . $langId;
         $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', $on, 'clang');
@@ -145,7 +145,7 @@ class UserAddresses extends MyAppModel
     public static function getDefault($userId, $langId)
     {
         $srch = new SearchBase(static::DB_TBL, 'usradd');
-        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_id', 'usr');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'usr.user_id = usradd.usradd_user_id', 'usr');
         $srch->joinTable(Country::DB_TBL, 'INNER JOIN', 'c.country_id = usradd.usradd_country_id', 'c');
         $on = 'clang.countrylang_country_id = c.country_id AND clang.countrylang_lang_id = ' . $langId;
         $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', $on, 'clang');
