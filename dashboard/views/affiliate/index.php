@@ -16,7 +16,7 @@ defined('SYSTEM_INIT') or die('Invalid Usage.');
                                             <span><?php echo Label::getLabel('LBL_TOTAL_REFEREES'); ?></span>
                                             <h5><?php echo $referralsCount; ?></h5>
                                         </div>
-                                        <div class="stat__media bg-yellow">
+                                        <div class="stat__media bg-secondary">
                                             <svg class="icon icon--money icon--40 color-white">
                                                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#user'; ?>"></use>
                                             </svg>

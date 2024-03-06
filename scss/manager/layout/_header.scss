@@ -910,7 +910,15 @@ $mykart: "mykart";
     }
   }
 }
-
+.nav.nav--header-account,
+.nav.nav--header-language{
+  .is--active{
+    a{
+      background-color: rgba(245, 248, 250, 0.8);
+      color: $brand-color;
+    }
+  }
+}
 .nav.nav--header-account,
 .nav.nav--header-language {
   font-size: 0.875rem;
