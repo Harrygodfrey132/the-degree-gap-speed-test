@@ -834,7 +834,8 @@ class Order extends MyAppModel
             return true;
         }
         $rewards = new RewardPoint($this->userId);
-        if (!$rewards->validate()) {
+        $requiredPoints = RewardPoint::convertToPoints($this->getNetAmount());
+        if (!$rewards->validate($requiredPoints)) {
             $this->error = $rewards->getError();
             return false;
         }

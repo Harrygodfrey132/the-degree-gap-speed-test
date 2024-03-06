@@ -431,7 +431,8 @@ class Cart extends FatModel
     public function applyReward(int $status): bool
     {
         $rewards = new RewardPoint($this->userId);
-        if ($status == 1 && !$rewards->validate()) {
+        $requiredPoints = RewardPoint::convertToPoints($this->getNetAmount());
+        if ($status == 1 && !$rewards->validate($requiredPoints)) {
             $this->error = $rewards->getError();
             return false;
         }
