@@ -126,7 +126,9 @@ class NotificationsController extends DashboardController
         if (!$notifi->$updateFunction($notificationIds)) {
             MyUtility::dieJsonError($notifi->getError());
         }
-        MyUtility::dieJsonSuccess(Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY!'));
+        $notiCount = $notifi->getUnreadCount($this->siteUserType);
+        $messCount = ThreadMessage::getUnreadCount($this->siteUserId);
+        MyUtility::dieJsonSuccess(['notifications' => $notiCount, 'messages' => $messCount, 'message' => Label::getLabel('LBL_STATUS_UPDATED_SUCCESSFULLY!')]);
     }
 
     /**
