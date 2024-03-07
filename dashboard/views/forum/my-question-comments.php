@@ -1,6 +1,6 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-if (0 != count($records)) { ?>
+if (0 == count($records)) { ?>
     <div class="modal-header">
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
