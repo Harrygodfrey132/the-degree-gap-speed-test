@@ -164,7 +164,7 @@ $submitBtn = $frm->getField('btn_submit');
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <div class="field-set margin-bottom-0">
+                        <div class="field-set">
                             <div class="field-wraper form-buttons-group">
                                 <div>
                                     <?php echo $submitBtn->getHtml(); ?>
