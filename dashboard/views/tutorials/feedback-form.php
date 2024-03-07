@@ -16,9 +16,9 @@ $fld->setWrapperAttribute('class', 'form-buttons-group');
 </div>
 <script>
     $(document).ready(function () {
-        $('.star-rating').barrating({showSelectedRating: false});
-        $('select.star-rating').each(function () {
-            $(this).before($(this).next());
+        $('.star-rating').barrating({
+            showSelectedRating: false, 
+            deselectable: false
         });
     });
 </script>
