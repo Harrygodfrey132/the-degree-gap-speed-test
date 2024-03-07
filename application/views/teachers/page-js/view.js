@@ -74,6 +74,7 @@ $("document").ready(function () {
 function viewCalendar(teacherId) {
     fcom.ajax(fcom.makeUrl('Teachers', 'viewCalendar', [1]), {teacherId: teacherId}, function (response) {
         $('#availbility').html(response);
+        $('.modal-header').remove();
     });
 }
 loadOneThirdSlick = function () {
