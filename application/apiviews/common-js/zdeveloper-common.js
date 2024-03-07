@@ -142,14 +142,15 @@ $(document).ready(function () {
         if (!$(frm).validate()) {
             return;
         }
-        fcom.updateWithAjax(fcom.makeUrl('GuestUser', 'signinSetup'), fcom.frmData(frm), function (res) {
-            if (res.redirectUrl) {
-                setTimeout(() => {
-                    window.location.href = res.redirectUrl;
-                }, 1000);
-                return;
-            }
-        });
+        fcom.process();
+        // fcom.updateWithAjax(fcom.makeUrl('GuestUser', 'signinSetup'), fcom.frmData(frm), function (res) {
+        //     if (res.redirectUrl) {
+        //         setTimeout(() => {
+        //             window.location.href = res.redirectUrl;
+        //         }, 1000);
+        //         return;
+        //     }
+        // });
     };
     signupForm = function () {
         fcom.process();
