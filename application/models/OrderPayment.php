@@ -352,31 +352,38 @@ class OrderPayment extends FatModel
             $this->error = $offerPrice->getError();
             return false;
         }
-        $tlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['learner_lang_id']);
+        $teacherTlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['teacher_lang_id']);
+        $learnerTlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['learner_lang_id']);
         if ($subOrder['ordles_type'] != Lesson::TYPE_FTRAIL) {
-            $tlanguageNames = TeachLanguage::getNames($subOrder['learner_lang_id'], [$subOrder['ordles_tlang_id']]);
-            $tlangName = $tlanguageNames[$subOrder['ordles_tlang_id']] ?? '';
+            $tlanguageNames = TeachLanguage::getNamesByLangIds([$subOrder['learner_lang_id'], $subOrder['teacher_lang_id']], [$subOrder['ordles_tlang_id']]);
+            $teacherTlangName = $tlanguageNames[$subOrder['ordles_tlang_id']][$subOrder['teacher_lang_id']];
+            $learnerTlangName = $tlanguageNames[$subOrder['ordles_tlang_id']][$subOrder['learner_lang_id']];
         }
         $vars = [
             '{learner_name}' => $subOrder['learner_first_name'] . ' ' . $subOrder['learner_last_name'],
             '{teacher_name}' => $subOrder['teacher_first_name'] . ' ' . $subOrder['teacher_last_name'],
-            '{tlang_name}' => $tlangName,
+            '{tlang_name}' => $learnerTlangName,
             '{lesson_url}' => MyUtility::makeFullUrl('Lessons', 'index', [], CONF_WEBROOT_DASHBOARD) . '?order_id=' . $this->orderId,
         ];
-        $mail = new FatMailer($subOrder['teacher_lang_id'], 'teacher_lesson_book_email');
-        $mail->setVariables($vars);
-        $mail->sendMail([$subOrder['teacher_email']]);
         $mail = new FatMailer($subOrder['learner_lang_id'], 'learner_lesson_book_email');
         $mail->setVariables($vars);
         $mail->sendMail([$subOrder['learner_email']]);
 
+        
+        $mail = new FatMailer($subOrder['teacher_lang_id'], 'teacher_lesson_book_email');
+        $vars['{tlang_name}'] = $teacherTlangName;
+        $mail->setVariables($vars);
+        $mail->sendMail([$subOrder['teacher_email']]);
+
         $lesson = new Lesson($subOrder['ordles_id'], User::LEARNER, $subOrder['learner_lang_id']);
         foreach ($subOrders as $key=>$subOrder) {
-            $subOrders[$key]['tlang_name'] = $tlangName;
+            $subOrders[$key]['teacher_tlang_name'] = $teacherTlangName;
+            $subOrders[$key]['tlang_name'] = $teacherTlangName;
+            $subOrders[$key]['learner_tlang_name'] = $learnerTlangName;
         }
         $lesson->sendScheduledMail($subOrders);
 
-        $this->addLessonEvent($subOrders, $tlangName);
+        $this->addLessonEvent($subOrders);
         $this->checkMeetingLicense($subOrders);
         return true;
     }
@@ -400,7 +407,7 @@ class OrderPayment extends FatModel
         $subOrderObj->joinTable(UserSetting::DB_TBL, 'INNER JOIN', 'tsetting.user_id = teacher.user_id', 'tsetting');
         $subOrderObj->addCondition('ordsub_order_id', '=', $this->orderId);
         $subOrderObj->addMultipleFields([
-            'ordles_teacher_id', 'ordles_tlang_id', 'ordles_id',
+            'ordles_teacher_id', 'ordles_tlang_id', 'ordles_id', 'ordles_type',
             'IFNULL(lsetting.user_google_token,"") as learner_google_token',
             'IFNULL(tsetting.user_google_token,"") as teacher_google_token',
             'ordles_status',
@@ -421,11 +428,20 @@ class OrderPayment extends FatModel
             return false;
         }
         $subOrder = current($subOrders);
-        $tlanguageNames = TeachLanguage::getNames($subOrder['learner_lang_id'], [$subOrder['ordles_tlang_id']]);
-        $tlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['learner_lang_id']);
+        $teacherTlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['teacher_lang_id']);
+        $learnerTlangName = Label::getLabel('LBL_FREE_TRIAL', $subOrder['learner_lang_id']);
+        if ($subOrder['ordles_type'] != Lesson::TYPE_FTRAIL) {
+            $tlanguageNames = TeachLanguage::getNamesByLangIds([$subOrder['learner_lang_id'], $subOrder['teacher_lang_id']], [$subOrder['ordles_tlang_id']]);
+            $teacherTlangName = $tlanguageNames[$subOrder['ordles_tlang_id']][$subOrder['teacher_lang_id']];
+            $learnerTlangName = $tlanguageNames[$subOrder['ordles_tlang_id']][$subOrder['learner_lang_id']];
+        }
+
+
         $lesson = new Lesson($subOrder['ordles_id'], User::LEARNER, $subOrder['learner_lang_id']);
         foreach ($subOrders as $key=>$subOrder) {
-            $subOrders[$key]['tlang_name'] = $tlanguageNames[$subOrder['ordles_tlang_id']] ?? $tlangName;
+            $subOrders[$key]['tlang_name'] = $teacherTlangName;
+            $subOrders[$key]['teacher_tlang_name'] = $teacherTlangName;
+            $subOrders[$key]['learner_tlang_name'] = $learnerTlangName;
         }
         $lesson->sendScheduledMail($subOrders);
         $teacherId = FatUtility::int($subOrder['ordles_teacher_id']);
@@ -441,21 +457,23 @@ class OrderPayment extends FatModel
             $this->error = $teacherStat->getError();
             return false;
         }
-        $tlanguageNames = TeachLanguage::getNames($subOrder['learner_lang_id'], [$subOrder['ordles_tlang_id']]);
-        $tlangName = $tlanguageNames[$subOrder['ordles_tlang_id']] ?? '';
         $vars = [
             '{learner_name}' => $subOrder['learner_first_name'] . ' ' . $subOrder['learner_last_name'],
             '{teacher_name}' => $subOrder['teacher_first_name'] . ' ' . $subOrder['teacher_last_name'],
-            '{tlang_name}' => $tlangName,
+            '{tlang_name}' => $learnerTlangName,
             '{lesson_url}' => MyUtility::makeFullUrl('Lessons', 'index', [], CONF_WEBROOT_DASHBOARD) . '?order_id=' . $this->orderId,
         ];
-        $mail = new FatMailer($subOrder['teacher_lang_id'], 'teacher_lesson_book_email');
-        $mail->setVariables($vars);
-        $mail->sendMail([$subOrder['teacher_email']]);
+
         $mail = new FatMailer($subOrder['learner_lang_id'], 'learner_lesson_book_email');
         $mail->setVariables($vars);
         $mail->sendMail([$subOrder['learner_email']]);
-        $this->addLessonEvent($subOrders, $tlangName);
+
+        $mail = new FatMailer($subOrder['teacher_lang_id'], 'teacher_lesson_book_email');
+        $vars['{tlang_name}'] = $teacherTlangName;
+        $mail->setVariables($vars);
+        $mail->sendMail([$subOrder['teacher_email']]);
+
+        $this->addLessonEvent($subOrders);
         $this->checkMeetingLicense($subOrders);
         return true;
     }
@@ -728,20 +746,21 @@ class OrderPayment extends FatModel
      * @param string $tlangName
      * @return bool
      */
-    private function addLessonEvent(array $subOrders, string $tlangName = ''): bool
+    private function addLessonEvent(array $subOrders): bool
     {
         foreach ($subOrders as $lesson) {
             if ($lesson['ordles_status'] != Lesson::SCHEDULED) {
                 continue;
             }
-            $lesson['tlang_name'] = $tlangName;
             if (!empty($lesson['learner_google_token'])) {
+                $lesson['tlang_name'] = $lesson['learner_tlang_name'];
                 $lesson['google_token'] = $lesson['learner_google_token'];
                 $lesson['lang_id'] = $lesson['learner_lang_id'];
                 $googleCalendar = new GoogleCalendarEvent($this->order['order_user_id'], $lesson['ordles_id'], AppConstant::LESSON);
                 $googleCalendar->addLessonEvent($lesson);
             }
             if (!empty($lesson['teacher_google_token'])) {
+                $lesson['tlang_name'] = $lesson['teacher_tlang_name'];
                 $lesson['google_token'] = $lesson['teacher_google_token'];
                 $lesson['lang_id'] = $lesson['teacher_lang_id'];
                 $googleCalendar = new GoogleCalendarEvent($lesson['ordles_teacher_id'], $lesson['ordles_id'], AppConstant::LESSON);

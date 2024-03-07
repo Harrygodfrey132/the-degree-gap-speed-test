@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
-<div class="modal-header -align-center">
-    <h4><?php echo Label::getLabel('LBL_REGISTER'); ?></h4>
+<div class="modal-header form-popup-header">
+    <h3 class="text-center flex-1"><?php echo Label::getLabel('LBL_REGISTER'); ?></h3>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body pb-3">

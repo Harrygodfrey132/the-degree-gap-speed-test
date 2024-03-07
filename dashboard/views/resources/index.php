@@ -39,7 +39,7 @@ $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
         <div class="search-filter slide-target-js" style="display: none;">
             <?php echo $frm->getFormTag(); ?>
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-lg-4 col-sm-6">
                     <div class="field-set">
                         <div class="caption-wraper">
                             <label class="field_label">

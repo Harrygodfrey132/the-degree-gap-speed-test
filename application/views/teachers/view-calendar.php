@@ -5,7 +5,7 @@
 <div class="modal-header">
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body">
+<div class="modal-body pt-0">
     <div class="calendar-view">
         <div class="calendar-view__head">
             <div class="row">

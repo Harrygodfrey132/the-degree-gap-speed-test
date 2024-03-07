@@ -5,9 +5,6 @@
 </div>
 <div class="modal-body">
     <div class="video-preview">
-        <div class="video-preview__head">
-
-        </div>
         <div class="video-preview__body">
             <div class="video-preview__large">
                 <div class="preview-video ratio ratio--16by9">

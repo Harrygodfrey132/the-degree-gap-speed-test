@@ -639,4 +639,7 @@ $aside--progress--menu: "aside--progress--menu";
     max-height: 100%;
     overflow: hidden; 
 }
- 
+.form .field_label {
+    display: block;
+    width: 100%;
+}

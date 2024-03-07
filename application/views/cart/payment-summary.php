@@ -106,7 +106,7 @@ if (!empty($appliedCoupon['coupon_id'])) {
                             <p><?php echo Label::getLabel('LBL_SUMMARY'); ?></p>
                         </div>
                         <div class="payment-summary">
-                            <?php if (FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit ) { ?>
+                            <?php if ((FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS') && $rewardBalance >= $minimumCreditUseLimit && RewardPoint::convertToPoints($cartNetAmount) >= $minimumCreditUseLimit) || $appliedReward == 1) { ?>
                                 <div class="payment__row">
                                     <label class="checkbox">
                                         <input type="checkbox" name="apply_reward" id="apply_reward" onclick="cart.applyRewards(this);" value="1" <?php echo ($appliedReward == 1) ? 'checked="checked"' : ''; ?> <?php  echo ($disabledReward == 1) ? 'disabled' : ''; ?> />

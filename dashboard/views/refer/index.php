@@ -2,10 +2,10 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->setFormTagAttribute('class', 'form form--small');
 $frm->setFormTagAttribute('onsubmit', 'search(this); return(false);');
-$frm->developerTags['colClassPrefix'] = 'col-sm-';
+$frm->developerTags['colClassPrefix'] = 'col-lg-4 col-sm-6';
 $rewardPointType = $frm->getField('repnt_type');
 $submitBtn = $frm->getField('btn_submit');
-$submitBtn->setWrapperAttribute('class', 'form-buttons-group col-lg-4 col-sm-6');
+$submitBtn->setWrapperAttribute('class', 'form-buttons-group col-lg-3 col-sm-6');
 $btnReset = $frm->getField('btn_reset');
 $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
 $mailFrm->setFormTagAttribute('class', 'form');
@@ -115,7 +115,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
             <!-- ] -->
             <!-- [ PAGE PANEL ========= -->
             <div class="page-view">
-                <div class="page-view__head padding-bottom-5">
+                <div class="page-view__head pb-5">
                     <div class="row align-items-center justify-content-between">
                         <div class="col-sm-6">
                             <h3><?php echo $searchTitle; ?></h3>

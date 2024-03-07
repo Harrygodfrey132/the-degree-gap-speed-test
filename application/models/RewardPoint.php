@@ -391,16 +391,18 @@ class RewardPoint extends MyAppModel
     /**
      * Validate Reward Points
      *
+     * @param integer $points
      * @return bool
      */
-    public function validate(): bool
+    
+    public function validate(int $points = 0): bool
     {
         if (empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) {
             $this->error = Label::getLabel('LBL_REWARDS_NOT_AVAILABLE');
             return false;
         }
         $minPoints = FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE');
-        if (User::getRewardBalance($this->userId) < $minPoints) {
+        if (User::getRewardBalance($this->userId) < $minPoints || $points < $minPoints) {
             $msg = Label::getLabel('LBL_MINIMUM_{rewards}_REWARDS_CAN_BE_APPLIED');
             $this->error = str_replace('{rewards}', $minPoints, $msg);
             return false;

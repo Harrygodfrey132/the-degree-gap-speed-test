@@ -126,6 +126,9 @@
       box-shadow: 0 0 5px 1px rgba(0, 0, 0, .08);
     }
   }
+  .btn-close{
+    background: none;
+  }
   .btn-detect {
     // position: absolute;
     // #{theme('direction.right','value')}: 10px;
@@ -188,4 +191,9 @@ input.btn--block {width: 100%;}
           display: none; 
       }
   }
+}
+.form-popup-header{
+  h3{
+    font-size: 1.5rem;
+  }  
 }

@@ -9576,6 +9576,11 @@ textarea.form-control-lg {
     color: rgba(0, 0, 0, 0.67);
     font-size: 12px; }
 
+.nav.nav--header-account .is--active a,
+.nav.nav--header-language .is--active a {
+  background-color: rgba(245, 248, 250, 0.8);
+  color: #0037B4; }
+
 .nav.nav--header-account,
 .nav.nav--header-language {
   font-size: 0.875rem;
@@ -28488,7 +28493,8 @@ SWITCH 1 - ROUND
     display: flex;
     -webkit-box-align: center;
         -ms-flex-align: center;
-            align-items: center; }
+            align-items: center;
+    width: 100%; }
   .graph-data-1 .ct-series-a .ct-slice-pie {
     fill: #55d8fe; }
   .graph-data-1 .ct-series-b .ct-slice-pie {
