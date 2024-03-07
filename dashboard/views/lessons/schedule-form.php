@@ -12,6 +12,7 @@ $submit->addFieldTagAttribute('class', 'btn btn--secondary btn--small btn--wide'
     <div class="loader"></div>
 </div>
 <div class="modal-header">
+    <h5><?php echo Label::getLabel('LBL_Schedule_Lesson'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body padding-bottom-5 padding-top-0">
