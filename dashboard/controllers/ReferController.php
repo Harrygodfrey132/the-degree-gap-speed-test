@@ -25,6 +25,9 @@ class ReferController extends DashboardController
     public function index()
     {   
         if(!$this->validateReferRequest()){
+            if (API_CALL) {
+                MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_MODULE_DISBALE_BY_ADMIN'));
+            }
             FatUtility::exitWithErrorCode(404);
         }
 
