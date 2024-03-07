@@ -12,6 +12,9 @@
                     }
                     ?>
                 </p>
+                <div class="text-right">
+                    Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>
+                </div>
             </div>
         </div>
     </div>
