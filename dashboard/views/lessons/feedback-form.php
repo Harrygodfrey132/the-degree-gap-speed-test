@@ -13,13 +13,12 @@ $frm->developerTags['fld_default_col'] = 12;
     <?php echo $frm->getFormHtml(); ?>
 </div>
 <div class="gap"></div>
+
 <script>
     $(document).ready(function() {
         $('.star-rating').barrating({
-            showSelectedRating: false
-        });
-        $('select.star-rating').each(function() {
-            $(this).before($(this).next());
+            showSelectedRating: false,
+            deselectable: false
         });
     });
 </script>
