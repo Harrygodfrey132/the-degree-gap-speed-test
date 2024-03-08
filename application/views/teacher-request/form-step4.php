@@ -56,10 +56,8 @@ $frm->setFormTagAttribute('onsubmit', 'setupStep4(this, true); return(false);');
                     <div class="block-content__foot">
                         <div class="form__actions">
                             <div class="d-flex align-items-center justify-content-between">
-                                <div><input type="button" name="back" onclick="getform(3);" value="<?php echo Label::getLabel('LBL_Back'); ?>"></div>
-                                <div>
-                                    <input type="submit" name="save" value="<?php echo Label::getLabel('LBL_SUBMIT'); ?>" />
-                                </div>
+                                     <input type="button" name="back" onclick="getform(3);" value="<?php echo Label::getLabel('LBL_Back'); ?>">                                
+                                    <input type="submit" name="save" value="<?php echo Label::getLabel('LBL_SUBMIT'); ?>" />                               
                             </div>
                         </div>
                     </div>

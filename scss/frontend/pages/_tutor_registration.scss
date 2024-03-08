@@ -639,3 +639,13 @@ $profile-media: "profile-media";
     }
     
 }
+.section-copyright{
+    @media(max-width:theme('breakpoints.md','value')){
+        text-align: center;
+    }
+}
+.copyright{
+    @media(max-width:theme('breakpoints.md','value')){
+        padding-bottom: 1rem;
+    }
+}

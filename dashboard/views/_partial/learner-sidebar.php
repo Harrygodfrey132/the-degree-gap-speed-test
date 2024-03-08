@@ -143,8 +143,8 @@
             <?php if (!empty(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))) { ?>
                 <li class="menu__item <?php echo ($controllerName == "Refer") ? 'is-active' : ''; ?>">
                     <a href="<?php echo MyUtility::makeUrl('refer'); ?>">
-                        <svg class="icon icon--gifts-cards margin-right-2">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#giftcards'; ?>"></use>
+                        <svg class="icon icon--refer-earn margin-right-2">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#refer-earn'; ?>"></use>
                         </svg>
                         <span><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?></span>
                     </a>

@@ -135,7 +135,7 @@
 
 
 .blog .banner--main .form__element,.blog .banner--main{position:relative;}
-.blog .banner--main .banner__media{position:relative;
+.blog .banner--main .banner__media{position:relative;overflow:hidden;
     &{
         &:before{display: block; padding-bottom: 30%;content: "";}
         & > img{position: absolute;left: 0;right: 0;top: 0; bottom: 0; margin: auto;}

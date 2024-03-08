@@ -2004,10 +2004,8 @@ iframe#st_gdpr_iframe {
 .pricing-panel {
   position: relative; }
   @media (min-width: 576px) {
-    .pricing-panel {
-      min-height: 40rem; }
-      .pricing-panel__action {
-        padding: var(--padding-3) 0; } }
+    .pricing-panel__action {
+      padding: var(--padding-3) 0; } }
 
 .selection .select2-selection.select2-selection--single {
   border-radius: var(--radius-1) !important; }
@@ -2930,6 +2928,41 @@ div.tagsinput div {
 .form .field_label {
   display: block;
   width: 100%; }
+
+.address-group {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 1rem; }
+  .address-group__content {
+    -webkit-box-flex: 1;
+        -ms-flex: 1;
+            flex: 1; }
+  .address-group__icon {
+    width: 48px;
+    height: 48px;
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 48px;
+            flex: 0 0 48px;
+    max-width: 48px;
+    background-color: #e9ecef;
+    border-radius: 10px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center; }
+
+@media (max-width: 767px) {
+  .actions-group--address {
+    margin-right: 60px; } }
+
+.gap-2 {
+  gap: 1rem; }
 
 .list-container {
   position: relative; }
@@ -4340,6 +4373,11 @@ div.tagsinput div {
   @media (max-width: 991px) {
     .session-infobar {
       padding: var(--padding-5); } }
+  @media (max-width: 576px) {
+    .session-infobar .session-infobar__middle {
+      margin-bottom: var(--margin-3);
+      padding-bottom: var(--padding-3);
+      border-bottom: 1px solid var(--color-gray-300); } }
   .session-infobar .session-infobar__top {
     display: -webkit-box;
     display: -ms-flexbox;

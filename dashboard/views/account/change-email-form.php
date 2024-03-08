@@ -98,9 +98,8 @@ $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
             </div>
         </div>
         <div class="form__actions">
-            <div class="d-flex align-items-center justify-content-between">
-                <div></div>
-                <div><?php echo $frm->getFieldHTML('btn_submit'); ?></div>
+            <div class="d-flex justify-content-end">
+                <?php echo $frm->getFieldHTML('btn_submit'); ?>
             </div>
         </div>
     </div>

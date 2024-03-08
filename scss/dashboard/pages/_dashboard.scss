@@ -643,3 +643,25 @@ $aside--progress--menu: "aside--progress--menu";
     display: block;
     width: 100%;
 }
+.address-group{
+    display: flex;
+    gap: 1rem;
+    &__content{flex: 1;}
+    &__icon{
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        max-width: 48px;
+        background-color: #e9ecef;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;    
+    }
+}
+.actions-group--address{
+    @media (max-width:theme('breakpoints.md','value')) {
+        margin-#{theme('direction.left','value')}: 60px;
+    }
+}
+.gap-2{gap: 1rem;}

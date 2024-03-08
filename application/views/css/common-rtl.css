@@ -773,7 +773,7 @@ ul {
     @media (max-width: 576px) {
       .box--checkout .box-foot {
         width: 100%; } }
-    @media (max-width: 767px) {
+    @media (max-width: 1199px) {
       .box--checkout .box-foot {
         margin-top: auto;
         position: fixed;
@@ -980,7 +980,7 @@ ul {
             -ms-transform: translateY(-50%);
                 transform: translateY(-50%); }
 
-@media (max-width: 576px) {
+@media (max-width: 1199px) {
   .step-breadcrumb {
     position: absolute;
     bottom: 80px;
@@ -7108,6 +7108,19 @@ html[dir="rtl"] .fld-date, html[dir="rtl"] #grpcls_start_datetime, html[dir="rtl
 .modal .form--ltr .form-buttons-group .field_cover input ~ input {
   margin-left: auto;
   margin-right: 0; }
+
+.submit-row .field_cover {
+  width: 100%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 1rem; }
+  .submit-row .field_cover input ~ input {
+    margin-right: auto; }
+    .submit-row .field_cover input ~ input ~ input {
+      margin: 0; }
 
 .label {
   color: #fff;

@@ -65,7 +65,7 @@ $autoTranslateFld = $form->getField('update_langs_data') ?? null;
 
         <div class="row submit-row submit-row-lang">
             
-            <div class="col-sm-auto">
+            <div class="col-sm-12">
                 <div class="field-set">
                     <div class="field-wraper">
                         <div class="field_cover">

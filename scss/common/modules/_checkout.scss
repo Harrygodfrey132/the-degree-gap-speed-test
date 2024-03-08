@@ -163,7 +163,7 @@
             
             width: 100%;
         }
-        @media(max-width: theme('breakpoints.md','value')){
+        @media(max-width: theme('breakpoints.xl','value')){
             
             margin-top: auto;
             position: fixed;bottom: 0; z-index: 1;
@@ -389,7 +389,7 @@
     }
 }
 
-@media(max-width: theme('breakpoints.sm','value')){
+@media(max-width: theme('breakpoints.xl','value')){
     .step-breadcrumb {
         position: absolute;
         bottom: 80px;

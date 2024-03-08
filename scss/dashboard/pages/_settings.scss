@@ -733,7 +733,7 @@ $pricing-panel: 'pricing-panel';
 .#{$pricing-panel} {position: relative;
 
     @media(min-width:theme('breakpoints.sm','value')){
-        &{min-height: 40rem;
+        &{//min-height: 40rem;
             &__action{ padding: theme('padding.3') 0;}
         }
     }

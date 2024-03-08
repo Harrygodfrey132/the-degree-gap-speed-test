@@ -87,7 +87,7 @@ $fileSize = MyUtility::convertBitesToMb($fileSize) . ' MB';
                 </div>
             </div>
             <div class="row submit-row">
-                <div class="col-sm-auto">
+                <div class="col-sm-12">
                     <div class="field-set">
                         <div class="field-wraper">
                             <div class="field_cover">

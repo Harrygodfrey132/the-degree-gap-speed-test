@@ -621,3 +621,17 @@ html[dir="rtl"],body[dir="rtl"]{
         }
     }
 }
+.submit-row{
+    .field_cover {
+        width: 100%;
+        display: flex;
+        flex-wrap:wrap; 
+        gap: 1rem; 
+        input{
+            ~ input{
+                margin-#{theme('direction.left','value')}: auto;  
+                ~ input{margin: 0;} 
+            }
+        }
+    }  
+}

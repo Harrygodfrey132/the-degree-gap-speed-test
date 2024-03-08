@@ -11,12 +11,12 @@
             <div class="form__body">
                 <div class="account-deactivation-info">
                     <h6 class="margin-bottom-2"><?php echo Label::getLabel('LBL_DELETE_ACCOUNT_CONFIRMATION'); ?></h6>
-                    <p><?php echo Label::getLabel('LBL_DELETE_ACCOUNT_DESCRIPTION') ?></p>				 
-                    <span class="-gap"></span>
-                    <div class="btns-group">
+                    <p><?php echo Label::getLabel('LBL_DELETE_ACCOUNT_DESCRIPTION') ?></p>			 
+             
+                    <div class="d-flex justify-content-end pt-4">
                         <a href="javascript:void(0)" onclick="deleteAccount();" class="btn btn--primary"><?php echo Label::getLabel('LBL_DELETE_MY_ACCOUNT'); ?></a>
                     </div>
-                    <span class="-gap"></span>
+                  
                 </div>
             </div>		
         </div>	
