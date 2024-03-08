@@ -185,13 +185,6 @@ $isCourseEnabled = Course::isEnabled();
                     </div>
                 </div>
 
-
-                <div class="pricing-panel">
-                    <div class="table-controls">
-
-                    </div>
-                </div>
-
                 <div class="panel-cover panel--calendar">
                     <div class="panel-cover__head panel__head-trigger panel__head-trigger-js calendar--trigger-js">
                         <h3><?php echo Label::getLabel('LBL_Schedule') ?></h3>
