@@ -35,7 +35,7 @@ if ($isOfflineEnabled == AppConstant::YES) {
 }
 ?>
 <div class="modal-header">
-    <h5><?php echo Label::getLabel('LBL_ADD_GROUP_CLASS'); ?></h5>
+    <h5><?php echo Label::getLabel('LBL_SETUP_GROUP_CLASS'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body p-0">
@@ -47,7 +47,7 @@ if ($isOfflineEnabled == AppConstant::YES) {
                 </li>
                 <?php foreach ($languages as $langId => $language) { ?>
                     <li>
-                        <a href="javascript:void(0)" class="lang-li" data-id="<?php echo $language['language_id']; ?>" <?php if ($classId > 0) { ?> onclick="langForm(<?php echo $classId ?>, <?php echo $langId; ?>);" <?php } ?>>
+                        <a href="javascript:void(0)" class="lang-li <?php echo ($classId < 1) ? 'selection-disabled' : '' ?>" data-id="<?php echo $language['language_id']; ?>" <?php if ($classId > 0) { ?> onclick="langForm(<?php echo $classId ?>, <?php echo $langId; ?>);" <?php } ?>>
                             <?php echo $language['language_name']; ?>
                         </a>
                     </li>

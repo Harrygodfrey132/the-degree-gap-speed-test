@@ -15,7 +15,7 @@ if ($lastlangId == $langId) {
 $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
 ?>
 <div class="modal-header">
-    <h5><?php echo Label::getLabel('LBL_ADD_GROUP_CLASS'); ?></h5>
+    <h5><?php echo Label::getLabel('LBL_SETUP_GROUP_CLASS'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body p-0">
