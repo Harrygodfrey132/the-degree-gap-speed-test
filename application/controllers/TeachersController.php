@@ -86,8 +86,10 @@ class TeachersController extends MyAppController
                 if ($post['user_lat'] != '' && $post['user_lng'] != '') {
                     $post['formatted_address'] = UserAddresses::format($userAddress);
                 }
-                $post['user_lat'] = $userAddress['usradd_latitude'];
-                $post['user_lng']  = $userAddress['usradd_longitude'];
+                if ( $post['user_lat'] == 0 ) {
+                    $post['user_lat'] = $userAddress['usradd_latitude'];
+                    $post['user_lng']  = $userAddress['usradd_longitude'];
+                }  
             }
         }
         $srch = new TeacherSearch($langId, $userId, $userType);

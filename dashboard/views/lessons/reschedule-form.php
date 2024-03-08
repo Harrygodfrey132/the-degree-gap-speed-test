@@ -32,7 +32,7 @@ echo $form->getFormTag();
     <div class="loader"></div>
 </div>
 <div class="modal-header">
-    <h5><?php echo Label::getLabel('LBL_RESCHEDULE_REASON'); ?><span class="spn_must_field">*</span></h5>
+    <h5><?php echo Label::getLabel('LBL_RESCHEDULE_LESSON'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">
