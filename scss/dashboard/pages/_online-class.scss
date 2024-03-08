@@ -95,7 +95,15 @@ $session-infobar: "session-infobar";
     @media (max-width:theme('breakpoints.lg','value')) {
         padding: theme('padding.5');
     }
-
+    .session-infobar__middle{
+        @media (max-width:theme('breakpoints.sm','value')) {
+            &{
+                margin-bottom: theme('margin.3');
+                padding-bottom: theme('padding.3');
+                border-bottom: 1px solid theme('color.gray.300');
+            }
+        }
+    }
     .session-infobar__top{
         display: flex;
         align-items: center;

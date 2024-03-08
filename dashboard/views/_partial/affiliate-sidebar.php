@@ -27,8 +27,8 @@
         <ul>
             <li class="menu__item <?php echo ($controllerName == "Wallet" && $action == "withdrawRequests") ? 'is-active' : ''; ?>">
             <a href="<?php echo MyUtility::makeUrl('Refer'); ?>">
-                    <svg class="icon icon--trophy margin-right-2">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#trophy'; ?>"></use>
+                    <svg class="icon icon--refer-earn margin-right-2">
+                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#refer-earn'; ?>"></use>
                     </svg>
                     <span><?php echo Label::getLabel('LBL_REFER_&_EARN'); ?></span>
                 </a>

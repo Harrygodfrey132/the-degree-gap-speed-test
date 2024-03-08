@@ -47,15 +47,17 @@
                             echo ' <span class="color-primary">' . $class['statusText'] . '</span> ';
                             echo (!empty($class['user_id'])) ? Label::getLabel('LBL_WITH') : ' ';
                             ?>
-                        </h4>
+                        </h4>                        
+                    </div>
+                    <div class="session-infobar__middle margin-top-3 d-flex align-items-center gap-2">
                         <div class="profile-meta">
                             <div class="profile-meta__media">
-                                <span class="avtar avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
+                                <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
                                     <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
                                 </span>
                             </div>
                             <div class="profile-meta__details">
-                                <h4 class="bold-600"><?php echo $class['first_name'] . ' ' . $class['last_name']; ?></h4>
+                                <h6 class="bold-600"><?php echo $class['first_name'] . ' ' . $class['last_name']; ?></h6>
                             </div>
                         </div>
                         <?php if (count($learners) > 1) { ?>

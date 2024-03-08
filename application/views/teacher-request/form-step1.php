@@ -153,12 +153,9 @@ if (MyUtility::getLayoutDirection() == 'rtl') {
                     </div>
                     <div class="block-content__foot">
                         <div class="form__actions">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div></div>
-                                <div>
+                            <div class="d-flex align-items-center justify-content-between">                             
                                     <input type="submit" name="save" value="<?php echo Label::getLabel('LBL_SAVE'); ?>" />
-                                    <input type="button" name="next" onclick="setupStep1(document.frmFormStep1, true)" value="<?php echo Label::getLabel('LBL_NEXT'); ?>" />
-                                </div>
+                                    <input type="button" name="next" onclick="setupStep1(document.frmFormStep1, true)" value="<?php echo Label::getLabel('LBL_NEXT'); ?>" />                               
                             </div>
                         </div>
                     </div>

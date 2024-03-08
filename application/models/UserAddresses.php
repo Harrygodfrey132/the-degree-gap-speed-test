@@ -32,13 +32,14 @@ class UserAddresses extends MyAppModel
     }
 
 
-    public static function getAddressTypes()
+    public static function getAddressTypes(int $key = null, int $langId = 0)
     {
-        return [
-            static::TYPE_HOME => Label::getLabel('LBL_HOME'),
-            static::TYPE_OFFICE => Label::getLabel('LBL_OFFICE'),
-            static::TYPE_OTHER => Label::getLabel('LBL_OTHER'),
+        $arr = [
+            static::TYPE_HOME => Label::getLabel('LBL_HOME', $langId),
+            static::TYPE_OFFICE => Label::getLabel('LBL_OFFICE', $langId),
+            static::TYPE_OTHER => Label::getLabel('LBL_OTHER', $langId),
         ];
+        return AppConstant::returArrValue($arr, $key);
     }
 
     public function saveRecord($post)

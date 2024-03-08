@@ -6597,7 +6597,8 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
   position: relative; }
 
 .blog .banner--main .banner__media {
-  position: relative; }
+  position: relative;
+  overflow: hidden; }
   .blog .banner--main .banner__media:before {
     display: block;
     padding-bottom: 30%;
@@ -9947,6 +9948,14 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
     .section--registration .header {
       background: transparent;
       border: none; } }
+
+@media (max-width: 767px) {
+  .section-copyright {
+    text-align: center; } }
+
+@media (max-width: 767px) {
+  .copyright {
+    padding-bottom: 1rem; } }
 
 .form-register .form {
   margin-bottom: var(--margin-4); }
