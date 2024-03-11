@@ -137,7 +137,8 @@ class LessonsController extends DashboardController
         }
         $lesson = current($lessons);
         if ($lesson['ordles_offline'] == AppConstant::YES) {
-            FatUtility::exitWithErrorCode(404);
+            Message::addErrorMessage(Label::getLabel('LBL_MEETING_PAGE_CANNOT_BE_ACCESSED_WITH_OFFLINE_LESSONS'));
+            FatApp::redirectUser(MyUtility::generateUrl('Lessons'));
         }
         $this->sets(['lesson' => $lesson, 'play' => $play]);
         $this->set('joinFromApp', MeetingTool::canJoinFromApp($lesson['ordles_metool_id']));
