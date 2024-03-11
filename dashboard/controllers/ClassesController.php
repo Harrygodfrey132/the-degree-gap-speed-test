@@ -119,7 +119,8 @@ class ClassesController extends DashboardController
         }
         $class = current($classes);
         if ($class['grpcls_offline'] == AppConstant::YES) {
-            FatUtility::exitWithErrorCode(404);
+            Message::addErrorMessage(Label::getLabel('LBL_MEETING_PAGE_CANNOT_BE_ACCESSED_WITH_OFFLINE_CLASSES'));
+            FatApp::redirectUser(MyUtility::generateUrl('Classes'));
         }
         $learners = [];
         if ($this->siteUserType == User::TEACHER) {

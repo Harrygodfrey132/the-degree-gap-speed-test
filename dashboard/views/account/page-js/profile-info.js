@@ -118,7 +118,7 @@ $(document).ready(function () {
         });
     };
     getPayout = function (payout = '') {
-        fcom.ajax(fcom.makeUrl('Account', 'getPayoutForm'), {payout}, function (t) {
+        fcom.ajax(fcom.makeUrl('Account', 'getPayoutForm'), { payout }, function (t) {
             $(dv).html(t);
         });
     }
@@ -275,7 +275,7 @@ $(document).ready(function () {
             return;
         }
         fcom.ajax(fcom.makeUrl('Account', 'deleteAccountForm'), '', function (response) {
-            $.yocoachmodal(response,{'size':'modal-md'});
+            $.yocoachmodal(response, { 'size': 'modal-md' });
         });
     };
     setUpGdprDelAcc = function (frm) {
@@ -293,7 +293,7 @@ $(document).ready(function () {
     };
     teacherQualificationForm = function (id) {
         fcom.ajax(fcom.makeUrl('Teacher', 'teacherQualificationForm', [id]), '', function (response) {
-            $.yocoachmodal(response,{'size':'modal-lg'});
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     };
     setupTeacherQualification = function (frm) {
@@ -347,6 +347,7 @@ $(document).ready(function () {
                     profileImageForm();
                     $.facebox.close();
                     $image.cropper('destroy');
+                    $.yocoachmodal.close();
                 }, { fOutMode: 'json' });
             }, 'image/jpeg', 0.9);
         }
@@ -384,8 +385,8 @@ $(document).ready(function () {
         if (input.files && input.files[0]) {
             // Allowing file type
             var allowedExtensions =
-                    /(\.jpg|\.jpeg|\.png|\.gif)$/i;
-             
+                /(\.jpg|\.jpeg|\.png|\.gif)$/i;
+
             if (!allowedExtensions.exec(input.value)) {
                 input.value = '';
                 fcom.error(langLbl.invalidExtension);
@@ -393,7 +394,7 @@ $(document).ready(function () {
             }
             var reader = new FileReader();
             reader.onload = function (e) {
-                $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><div class="img-container"><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">' + lblCroperInfoText + '</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + lblRL + '" data-option="-90" data-method="rotate">' + lblRL + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + lblUpdatePic + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + lblRR + '" data-option="90" data-method="rotate">' + lblRR + '</a></div></div></div>', {'size': 'modal-lg'});
+                $.yocoachmodal('<div class="modal-header"><h5>' + langLbl.profileImageHeading + '</h5><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><div class="img-container"><img alt="Picture" src="' + e.target.result + '" class="img_responsive" id="new-img" /></div><div class="img-description"><div class="rotator-info">' + lblCroperInfoText + '</div><div class="-align-center rotator-actions"><a href="javascript:void(0)" class="btn btn--primary btn--sm" title="' + lblRL + '" data-option="-90" data-method="rotate">' + lblRL + '</a>&nbsp;<a onclick="sumbmitProfileImage();" href="javascript:void(0)" class="btn btn--secondary btn--sm">' + lblUpdatePic + '</a>&nbsp;<a href="javascript:void(0)" class="btn btn--primary btn--sm rotate-right" title="' + lblRR + '" data-option="90" data-method="rotate">' + lblRR + '</a></div></div></div>', { 'size': 'modal-lg' });
                 setTimeout(function () {
                     cropImage($('#new-img'));
                 }, 300);
@@ -464,7 +465,7 @@ $(document).ready(function () {
     };
     addressForm = function (id) {
         fcom.ajax(fcom.makeUrl('Addresses', 'form'), { address_id: id }, function (response) {
-            $.yocoachmodal(response, {'size':'modal-lg'});
+            $.yocoachmodal(response, { 'size': 'modal-lg' });
         });
     };
     setupAddress = function (frm) {
