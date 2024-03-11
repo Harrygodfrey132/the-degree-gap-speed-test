@@ -3,6 +3,7 @@
     <div class="loader"></div>
 </div>
 <div class="modal-header">
+    <h5><?php echo Label::getLabel('LBL_AVAILABILITY_CALENDER'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body pt-0">
