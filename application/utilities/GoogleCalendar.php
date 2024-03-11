@@ -209,10 +209,12 @@ class GoogleCalendar extends Google
                     if ($event->status == "confirmed") {
                         $start = $event->getStart();
                         $end = $event->getEnd();
-                        $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
-                        if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
-                            $this->error = $googleCalendar->getError();
-                            return false;
+                        if (!empty($start->dateTime) && !empty($end->dateTime)) {
+                            $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
+                            if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
+                                $this->error = $googleCalendar->getError();
+                                return false;
+                            }
                         }
                     }
                 }
