@@ -160,7 +160,7 @@ class GoogleCalendarEvent extends MyAppModel
      */
     public function deletGoogleCalEvent(string $eventId): bool
     {
-        $where = ['vals' => [$this->userId, $eventId], 'smt' => 'gocaev_user_id = ? and gocaev_event_id = ?'];
+        $where = ['vals' => [$this->userId, '%' . $eventId . '%'], 'smt' => "gocaev_user_id = ? and gocaev_event_id LIKE ?"];
         if (!FatApp::getDb()->deleteRecords(static::DB_TBL, $where)) {
             $this->error = FatApp::getDb()->getError();
             return false;
