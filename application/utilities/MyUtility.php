@@ -461,7 +461,8 @@ class MyUtility extends FatUtility
             'confirmUnsubscribeAllTags' => Label::getLabel('LBL_ARE_YOU_SURE_TO_UNSUBSCRIBE_ALL'),
             'invalidExtension' => Label::getLabel('LBL_INVALID_EXTENSION'),
             'defaultTimeZone' => self::getSystemTimezone(),
-            'copied' => Label::getLabel('LBL_COPIED!')
+            'copied' => Label::getLabel('LBL_COPIED!'),
+            'profileImageHeading' => Label::getLabel('LBL_SETUP_PROFILE_IMAGE')
         ];
         foreach ($siteLanguages as $val) {
             $jsVariables['language' . $val['language_id']] = $val['language_direction'];
