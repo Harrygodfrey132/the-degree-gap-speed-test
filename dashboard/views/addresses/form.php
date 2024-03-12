@@ -197,7 +197,7 @@ $submitBtn = $frm->getField('btn_submit');
         var lat = <?php echo empty($usrAddLatitude->value) ? "40.7259931" : $usrAddLatitude->value; ?>;
         var lng = <?php echo empty($usrAddLongitude->value) ? "-74.0019471" : $usrAddLongitude->value; ?>;
         var name = '<?php echo $usrAddPlaceName->value; ?>';
-        var address = '<?php echo $usrAddresses->value; ?>';
+        var address = '<?php echo htmlspecialchars($usrAddresses->value, ENT_QUOTES); ?>';
         var marker = null;
         var infowindow = null;
                    
