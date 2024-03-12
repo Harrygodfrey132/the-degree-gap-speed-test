@@ -760,13 +760,13 @@ $page-listing: "page-listing";
 .#{$page-listing}{
     @media (min-width:theme('breakpoints.xl','value')){
         &__head{padding: theme('padding.14') 0 theme('padding.5'); 
-            h4{font-weight: normal;}
+           
         }
     }
 
     @media (max-width:theme('breakpoints.xl','value')){
         &__head{padding:2rem 0;
-            h4{font-size: 1.3rem; font-weight: normal;}
+            h4{font-size: 1.3rem; }
         }
     }
 
@@ -806,7 +806,7 @@ $sorting-options: "sorting-options";
     }
 
     @media (max-width:theme('breakpoints.sm','value')){
-        &{background-color: theme('color.secondary'); display: flex; align-items: center; border-radius: theme('radius.round');  position: fixed; left:15px; right: 15px;  bottom: 80px;z-index: 1; max-width: 400px; margin: 0 auto;
+        &{background-color: theme('color.secondary');color:#fff; display: flex; align-items: center; border-radius: theme('radius.round');  position: fixed; left:15px; right: 15px;  bottom: 80px;z-index: 1; max-width: 400px; margin: 0 auto;
             &__item{flex: 1;
                 &:first-child{border-right: 1px solid theme('color.gray.100');}
             
@@ -834,7 +834,9 @@ $sorting-action: "sorting-action";
     @media (min-width:theme('breakpoints.sm','value')){
         &{position: relative;}
     }
-
+    &__value{
+    white-space: nowrap;
+    }
     &__label{padding:0 theme('padding.1'); font-weight: theme('font.weight.medium');
     
         @media (max-width:theme('breakpoints.sm','value')){
@@ -847,7 +849,7 @@ $sorting-action: "sorting-action";
 
 
         @media (max-width:theme('breakpoints.sm','value')){
-            &{width: 100%; padding: theme('padding.4') theme('padding.3'); display: flex; align-items: center; color: theme('color.white'); font-size: 12px; font-weight: theme('font.weight.medium'); justify-content: center;
+            &{width: 100%; padding: theme('padding.4') theme('padding.3'); display: flex; align-items: center; font-size: 12px; font-weight: theme('font.weight.medium'); justify-content: center;
                 & .svg-icon{width: 20px; height: 20px; fill:currentColor;}
             }
         }
@@ -1021,18 +1023,21 @@ $filters-count: "filters-count";
 $switch-options: "switch-options";
 
 .#{$switch-options}{
-    &{display: flex; align-items: center;position: relative; flex-wrap: wrap;
+    &{display: flex; align-items: center;position: relative; gap: 1rem;justify-content: center; 
 
-    @media (min-width:theme('breakpoints.lg','value')){
-        &{margin-#{theme('direction.right','value')}:1rem; 
-            &:after{position: absolute; #{theme('direction.right','value')}: 0;top: 1px; height:20px;width: 1px; background-color: #999;content: "";pointer-events: none;}
+    @media (max-width:theme('breakpoints.xl','value')){
+        flex-wrap: wrap;
+        gap: 1rem;
+        &{
+            // margin-#{theme('direction.right','value')}:1rem; 
+            // &:after{position: absolute; #{theme('direction.right','value')}: 0;top: 1px; height:20px;width: 1px; background-color: #999;content: "";pointer-events: none;}
            
         }
     }
 
-    @media (min-width:theme('breakpoints.sm','value')){
-        &__item{margin-#{theme('direction.right','value')}: 2rem;}
-    }
+    // @media (min-width:theme('breakpoints.sm','value')){
+    //     &__item{margin-#{theme('direction.right','value')}: 1rem;}
+    // }
 
     @media (max-width:theme('breakpoints.sm','value')){
         &{
@@ -1051,6 +1056,9 @@ $switch-options: "switch-options";
         @media (max-width:theme('breakpoints.sm','value')){
             &{background-color: #fff; border: 1px solid #ddd;padding: 10px; border-radius: theme('radius.round');}
         }
+        &-label{
+            white-space: nowrap;
+        }
 
     }
     & .tooltip{font-size: 12px;
@@ -1059,3 +1067,23 @@ $switch-options: "switch-options";
     }
 
 }
+.switch-filter{
+    box-shadow: 0px 0px 6px #00000029;
+    border-radius: 6px; 
+    padding: .5rem 1rem;
+    min-height: 40px;
+    background-color: #fff;
+    &.sorting-action__trigger{
+        @media (min-width:theme('breakpoints.sm','value')){
+         padding-#{theme('direction.right','value')}: theme('padding.10');
+        }
+        @media (max-width:theme('breakpoints.sm','value')){
+            background-color: transparent;
+            color: currentColor;
+        }
+        &::before{
+            #{theme('direction.right','value')}:1rem;
+        }
+    }
+}
+
