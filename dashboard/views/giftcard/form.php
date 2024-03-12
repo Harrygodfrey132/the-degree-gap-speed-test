@@ -16,7 +16,7 @@ $submitField->addFieldTagAttribute('class', 'btn btn--primary btn--large btn--bl
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">
-    <div class="selection selection--checkout selection--payment">
+    <div class="selection--checkout selection--payment">
         <?php echo $form->getFormTag(); ?>
         <div class="row justify-content-between">
             <div class="col-md-6 col-xl-6">
