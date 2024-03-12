@@ -332,10 +332,10 @@
 }
 
 
-@media (max-width:theme('breakpoints.xl','value')){
-    .btn--filters{display: inline-block;}
+// @media (max-width:theme('breakpoints.xl','value')){
+//     .btn--filters{display: inline-block;}
 
-}
+// }
 @media (max-width:theme('breakpoints.md','value')){
     .btn.btn--large {
         padding: 0 20px
