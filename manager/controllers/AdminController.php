@@ -42,6 +42,7 @@ class AdminController extends FatController
             'actionName' => $this->_actionName,
             'layoutDirection' => $this->layoutDirection,
             'controllerName' => str_replace('Controller', '', $this->_controllerName),
+            'messageData' => Message::getData(),
         ]);
         if (!FatUtility::isAjaxCall()) {
             $this->set('jsVariables', $this->getJsVariables($siteLanguages));
