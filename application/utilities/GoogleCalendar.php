@@ -367,10 +367,26 @@ class GoogleCalendar extends Google
                     if ($event->status == "confirmed") {
                         $start = $event->getStart();
                         $end = $event->getEnd();
-                        $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
-                        if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
-                            $this->error = $googleCalendar->getError();
-                            return false;
+                        if (!empty($event->recurrence)) {
+                            /**
+                             * For recurring events, google only send one event details
+                             * So, calling syncing with current date to fetch all events.
+                             */
+                            $userToken = UserSetting::getSettings($this->userId, ['user_google_token']);
+                            $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
+                            if (!$googleCalendar->addEventsList($userToken['user_google_token'])) {
+                                $this->error = $googleCalendar->getError();
+                                return false;
+                            }
+                            continue;
+                        }
+                        /* create single event */
+                        if (!empty($start->dateTime) && !empty($end->dateTime)) {
+                            $googleCalendar = new GoogleCalendarEvent($this->userId, 0, 0);
+                            if (!$googleCalendar->addGoogleCalEvent($event->id, $start->dateTime, $end->dateTime)) {
+                                $this->error = $googleCalendar->getError();
+                                return false;
+                            }
                         }
                     }
                 }
