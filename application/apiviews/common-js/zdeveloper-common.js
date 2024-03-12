@@ -349,7 +349,7 @@ $(document).ready(function () {
     });
 
     $(document).on('click', '.play-video', function () {
-        $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>');
+        $.yocoachmodal('<div class="modal-header"><h5>' + langLbl.infoVideo + '</h5><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><iframe id="ytplayer" type="text/html" width="1000" height="460" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div>');
     });
 
 

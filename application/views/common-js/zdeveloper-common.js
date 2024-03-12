@@ -75,7 +75,7 @@ $(document).ready(function () {
                     let messages = (response.messages > 99) ? '99+' : response.messages;
                     $('.message-count-js').addClass('head-count').text(messages);
                 }
-            }, {fOutMode: 'json'});
+            }, { fOutMode: 'json' });
         }, ALERT_CLOSE_TIME * 1000);
     };
     setUpGoToTop = function () {
@@ -175,7 +175,7 @@ $(document).ready(function () {
     signinForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'loginForm'), 'isPopUp=' + 1, function (response) {
-            $.yocoachmodal(response,{'size':'modal-md'});
+            $.yocoachmodal(response, { 'size': 'modal-md' });
         });
     };
     signinSetup = function (frm) {
@@ -193,7 +193,7 @@ $(document).ready(function () {
     signupForm = function () {
         fcom.process();
         fcom.ajax(fcom.makeUrl('GuestUser', 'signupForm'), '', function (response) {
-            $.yocoachmodal(response,{'size':'modal-md'});
+            $.yocoachmodal(response, { 'size': 'modal-md' });
         });
     };
     signupSetup = function (frm) {
@@ -204,7 +204,7 @@ $(document).ready(function () {
             $.yocoachmodal.close();
             frm.reset();
             setTimeout(function () {
-                (res.redirectUrl) ?  window.location.href = res.redirectUrl :  window.location.reload();            
+                (res.redirectUrl) ? window.location.href = res.redirectUrl : window.location.reload();
             }, ALERT_CLOSE_TIME * 1000);
         });
     };
@@ -226,7 +226,7 @@ $(document).ready(function () {
         });
     };
     setSiteLanguage = function (langId) {
-        var data = {langId: langId, url: window.location.pathname};
+        var data = { langId: langId, url: window.location.pathname };
         fcom.updateWithAjax(fcom.makeUrl('CookieConsent', 'setSiteLanguage'), data, function (res) {
             window.location.href = res.url;
         });
@@ -329,7 +329,7 @@ $(document).ready(function () {
                 form.reset();
             }
             newsletterAjaxRuning = false;
-        }, {fOutMode: 'json', failed: true});
+        }, { fOutMode: 'json', failed: true });
     };
     resetDeviceIframe = function (frame) {
         if ($(window).width() < 576) {
@@ -347,11 +347,11 @@ $(document).ready(function () {
     resetIframes = function () {
         $('.iframe-content').each(function () {
             var iframe = $(this).children('iframe');
-			
-			var height = iframe.contents().height();
-            iframe.css({height: height + 'px'});
-            $(this).css('height', height + 'px');			
-			
+
+            var height = iframe.contents().height();
+            iframe.css({ height: height + 'px' });
+            $(this).css('height', height + 'px');
+
         });
     };
 
@@ -385,7 +385,7 @@ function decodeHtmlCharCodes(str) {
 $(document).ready(function () {
     var userTimezone = getCookie('CONF_SITE_TIMEZONE');
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    var timezone = tz  || langLbl.defaultTimeZone;
+    var timezone = tz || langLbl.defaultTimeZone;
     if (userTimezone == '' || userTimezone == null) {
         setCookie('CONF_SITE_TIMEZONE', timezone);
     }
@@ -410,7 +410,7 @@ $(document).ready(function () {
         });
     });
     $(document).on('click', '.play-video', function () {
-        $.yocoachmodal('<div class="modal-header"><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><div class="videowrap"><iframe id="ytplayer" type="text/html" width="100%" height="100%" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div></div>',{'size':'modal-lg'});
+        $.yocoachmodal('<div class="modal-header"><h5>' + langLbl.infoVideo + '</h5><button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button></div><div class="modal-body"><div class="videowrap"><iframe id="ytplayer" type="text/html" width="100%" height="100%" src="' + $(this).attr('data-src') + '" frameborder="2"></iframe></div></div>', { 'size': 'modal-lg' });
     });
 
     fatDebounce = function (func, delay) {

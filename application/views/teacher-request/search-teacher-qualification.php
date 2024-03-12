@@ -80,7 +80,7 @@
     </div>
     <script> $('.qualification-add-js').removeClass('d-none');</script>
 <?php } else { ?>
-    <div class="message-display message--resume">
+    <div class="message-display">
         <div class="message-display__icon">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160">
             <defs>

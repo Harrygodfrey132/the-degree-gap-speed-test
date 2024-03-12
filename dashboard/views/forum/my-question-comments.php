@@ -2,6 +2,7 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 if (0 == count($records)) { ?>
     <div class="modal-header">
+        <h5><?php echo Label::getLabel('LBL_QUESTION_COMMENTS'); ?></h5>
         <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
     </div>
     <?php $this->includeTemplate('_partial/no-record-found.php'); ?>
@@ -46,6 +47,7 @@ foreach ($records as $sn => $comment) {
 ?>
 
 <div class="modal-header">
+    <h5><?php echo Label::getLabel('LBL_QUESTION_COMMENTS'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">
