@@ -973,3 +973,4 @@ DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_NOTE_REFUND_LESSON_DI
 DELETE FROM `tbl_language_labels` WHERE `label_key` = 'LBL_NOTIFICATONS';
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.3.20240306' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.4.20240312' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

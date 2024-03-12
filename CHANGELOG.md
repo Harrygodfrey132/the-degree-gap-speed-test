@@ -1,3 +1,50 @@
+## TV-4.9.4.20240312
+
+Tasks:
+
+    NA
+
+Fixes:
+
+    #081213 - The edit button is not working for an address containing the" ' " Character in it. 
+    #080993 - The submit button position is not on the right side when providing a lesson rating
+    #080992 - Search should work without the address after removing the address from the cross icon
+    #080989 - Repeat event meetings are not removed from the user calendar upon changing the ownership
+    #080988 - The rescheduling lesson popup heading is not correct and in some cases heading is not available
+    #080986 - Design issues on 1440*900, 1366*768, and 1280*800 resolutions
+    #080985 - The design is not correct on the lesson/class meeting page on 1440*900, 1366*768, and 1280*800 resolutions
+    #080984 - Show an error message when the user opens the offline lesson/class meeting source
+    #080982 - The map zoom level should be the same when adding and editing an address
+    #080979 - The button overlaps over the sidebar in the teacher's biography
+    #080978 - The bottom border is coming on some of the popups
+    #080977 - There is extra space on the top section in lesson/class/course checkout popup
+    #080974 - Reduce the minimum height if there are fewer languages in the price setup
+    #080973 - The technology partner label is not coming on the teacher registration steps page
+    #080972 - Lang tabs should be disabled when adding class and package
+    #080970 - The lesson plan view popup size changes to bigger when opening after attaching/changing the lesson plan
+    #080962 - Add loader when doing learner/teacher registration and login
+    #080946 - Design-related issues in the mobile portrait and landscape mode in the lesson booking process
+    #080941 - Extra space is coming due to the header in the schedule section on the teacher detail page
+    #080939 - Spacing is not equal from heading top and bottom in the course notes popup
+    #080868 - The lecture preview popup design is not correct
+    #080864 - The search fields size is not the same as other search forms in the refer and earn page
+    #080863 - There is no option to close the popup of question comments if no record is found
+    #080803 - The language name is not coming as per the notification language in the Google meeting for the teacher
+    #080800 - The learner can place the order if the reward points min value is greater and the learner applies less than this reward points on the order whole amount
+    #080790 - The save button position is incorrect in the address setup form
+    #080722 - Unable to scroll classes and packages pages after switching to lang tabs in the setup form
+    #080720 - A fatal error occurs when a new user tries to synch the Google Calendar
+    #080609 - Change the "refer and earn" menu icon in the user and affiliate panel
+    #080598 - The session count on the Affiliate report is not updating.
+    #080594 - A horizontal scrollbar is coming on the user addresses tab
+    #080582 - The notification sent to the base user who shared the referral code is in the language selected as the platform language by the second user,
+    #080567 - The group chat search is not working for the names specified on the language pages as it is working for the identifiers on the general tab.
+    #080554 - (1) The suggested text for the Notifications icon is not displayed in the Arabic language. (2) The success message that is displayed to the user after copying the address, affiliate referral code, and the refer and earn code is not manageable from the adm
+    #080377 - 2-way synching cron should be modified
+    #080210 - Teacher and admin are getting an amount on learner class cancellation when a class is purchased with 0 amount using a reward discount
+    #078977 - While giving a rating in the RTL, the star count is displayed incorrectly.
+
+
 ## TV-4.9.3.20240306
 
 Tasks:
