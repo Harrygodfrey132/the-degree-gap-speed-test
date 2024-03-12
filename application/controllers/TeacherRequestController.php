@@ -20,13 +20,13 @@ class TeacherRequestController extends MyAppController
     public function __construct(string $action)
     {
         parent::__construct($action);
-        if($this->siteUserType == user::AFFILIATE){
+        if ($this->siteUserType == user::AFFILIATE) {
             Message::addErrorMessage(Label::getLabel("LBL_YOU_ARE_ALREADY_LOGIN_AS_AFFILATE"));
             FatApp::redirectUser(MyUtility::makeUrl('Home', '', [], CONF_WEBROOT_FRONTEND));
         }
         MyUtility::setUserType(User::LEARNER);
         $this->userId = 0;
-        if ($this->siteUserId > 0) {           
+        if ($this->siteUserId > 0) {
             $this->userId = $this->siteUserId;
         } elseif (TeacherRequest::getSession('user_id')) {
             $this->userId = TeacherRequest::getSession('user_id');
@@ -421,7 +421,7 @@ class TeacherRequestController extends MyAppController
             '{refnum}' => $request['tereq_reference'],
             '{name}' => $request['tereq_first_name'] . ' ' . $request['tereq_last_name'],
             '{phone}' => $request['tereq_phone_code'] . ' ' . $request['tereq_phone_number'],
-            '{request_date}' => MyDate::showDate(MyDate::convert($request['tereq_date']), true)
+            '{request_date}' => MyDate::formatDate($request['tereq_date'], 'Y-m-d H:i:s', MyUtility::getSuperAdminTimeZone(), true)
         ];
         $mail->setVariables($vars);
         $mail->sendMail([FatApp::getConfig('CONF_SITE_OWNER_EMAIL')]);
@@ -683,14 +683,14 @@ class TeacherRequestController extends MyAppController
             'user_timezone' => MyUtility::getSiteTimezone(),
         ]);
 
-        $refUserId = User::getReferrerId(UserAuth::getReferal()); 
+        $refUserId = User::getReferrerId(UserAuth::getReferal());
 
-        if($refUserId > 0){
+        if ($refUserId > 0) {
             $isAffiliate = User::isAffilate($refUserId);
             if (($isAffiliate && FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE')) ||
                 (!$isAffiliate &&  FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))
             ) {
-                $userData['user_referred_by'] = $refUserId;   
+                $userData['user_referred_by'] = $refUserId;
             }
         }
 
@@ -708,7 +708,7 @@ class TeacherRequestController extends MyAppController
         }
 
         $userId = $user->getMainTableRecordId();
-		$user->setupMeetUser();		
+        $user->setupMeetUser();
 
         if (!$user->setSettings($userData)) {
             $db->rollbackTransaction();
@@ -718,34 +718,34 @@ class TeacherRequestController extends MyAppController
             $db->rollbackTransaction();
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }
-        if($refUserId > 0){
-            if(!$isAffiliate){
+        if ($refUserId > 0) {
+            if (!$isAffiliate) {
                 $record = new RewardPoint($userId);
                 if (!$record->registerRewards()) {
                     $db->rollbackTransaction();
                     FatUtility::dieJsonError(Label::getLabel("MSG_REWARDS_COULD_NOT_BE_SET"));
                 }
-            }else{
+            } else {
                 $record = new User($userId);
                 if (!$record->settleAffiliateSignupCommission()) {
                     $db->rollbackTransaction();
                     FatUtility::dieJsonError(Label::getLabel('MSG_AFFILIATE_COMMISSION_COULD_NOT_BE_SET'));
                 }
-            } 
+            }
         }
         if (!$db->commitTransaction()) {
             FatUtility::dieJsonError(Label::getLabel("MSG_USER_COULD_NOT_BE_SET"));
         }
-        
+
         UserAuth::resetReferal();
 
         $userData['user_id'] = $user->getMainTableRecordId();
         $auth = new UserAuth();
         $res = $auth->sendSignupEmails($userData);
         if (
-                FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
-                FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO &&
-                FatApp::getConfig('CONF_AUTO_LOGIN_REGISTRATION') == AppConstant::YES
+            FatApp::getConfig('CONF_ADMIN_APPROVAL_REGISTRATION') == AppConstant::NO &&
+            FatApp::getConfig('CONF_EMAIL_VERIFICATION_REGISTRATION') == AppConstant::NO &&
+            FatApp::getConfig('CONF_AUTO_LOGIN_REGISTRATION') == AppConstant::YES
         ) {
             if (!$auth->login($userData['user_email'], $userData['user_password'], MyUtility::getUserIp())) {
                 FatUtility::dieJsonError($auth->getError());
@@ -753,7 +753,7 @@ class TeacherRequestController extends MyAppController
         } else {
             TeacherRequest::startSession($userData);
         }
-       
+
         FatUtility::dieJsonSuccess([
             'msg' => $res['msg'] ?? Label::getLabel('LBL_REGISTERATION_SUCCESSFULL'),
             'redirectUrl' => MyUtility::makeUrl('TeacherRequest', 'form')
@@ -785,5 +785,4 @@ class TeacherRequestController extends MyAppController
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Register'));
         return $frm;
     }
-
 }
