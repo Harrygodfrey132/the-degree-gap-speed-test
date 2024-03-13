@@ -36,6 +36,7 @@ class ChatsController extends DashboardController
         $srch->applySearchConditions($post);
         $srch->addSearchListingFields();
         $srch->addOrder('thread_updated', 'DESC');
+        $srch->addOrder('thread_id', 'DESC');
         $this->set('threads', $srch->fetchAndFormat());
         $this->set('threadId', $post['thread_id']);
         $this->_template->render(false, false);
