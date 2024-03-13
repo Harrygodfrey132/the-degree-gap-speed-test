@@ -2,14 +2,34 @@
 defined('SYSTEM_INIT') or die('Invalid Usage.');
 $frm->setFormTagAttribute('class', 'form form--small');
 $frm->setFormTagAttribute('onsubmit', 'search(this); return(false);');
-$frm->developerTags['colClassPrefix'] = 'col-lg-4 col-sm-6';
-$rewardPointType = $frm->getField('repnt_type');
+$frm->developerTags['colClassPrefix'] = 'col-sm-6 col-lg-';
+$frm->developerTags['fld_default_col'] = 4;
+
+if ($siteUserType == USER::AFFILIATE) {
+    ($frm->getField('keyword'))->setFieldTagAttribute('placeholder', Label::getLabel('LBL_USER'));
+    
+    $fld = $frm->getField('date_from');
+    $fld->setFieldTagAttribute('placeholder', Label::getLabel('LBL_FROM_DATE'));
+    $fld->setFieldTagAttribute('readonly', 'readonly');
+    $fld->setFieldTagAttribute('class', 'field--calender');
+    
+    $fld = $frm->getField('date_to');
+    $fld->setFieldTagAttribute('placeholder', Label::getLabel('LBL_TO_DATE'));
+    $fld->setFieldTagAttribute('readonly', 'readonly');
+    $fld->setFieldTagAttribute('class', 'field--calender');
+} else {
+    $fld = $frm->getField('repnt_comment');
+    $fld->setFieldTagAttribute('placeholder', Label::getLabel('LBL_KEYWORD'));
+}
+
 $submitBtn = $frm->getField('btn_submit');
 $submitBtn->setWrapperAttribute('class', 'form-buttons-group col-lg-3 col-sm-6');
 $btnReset = $frm->getField('btn_reset');
 $btnReset->addFieldTagAttribute('onclick', 'clearSearch()');
+
 $mailFrm->setFormTagAttribute('class', 'form');
 $mailFrm->setFormTagAttribute('onsubmit', 'sendMails(this); return(false);');
+
 $referralUrl = MyUtility::makeFullUrl('', '', [], CONF_WEBROOT_FRONT_URL) . '?referral=' . $referCode;
 $refMsg = Label::getLabel('ASR_SHARE_TEXT');
 $refInviteInfo = Label::getLabel('ASR_REFER_FRIEND_INVITE_INFO_TEXT');

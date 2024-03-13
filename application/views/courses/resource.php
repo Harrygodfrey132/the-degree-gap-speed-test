@@ -3,7 +3,7 @@
     <h5><?php echo $resource['lecture_title'] ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body">
+<div class="modal-body p-0">
     <div class="video-preview">
         <div class="video-preview__body">
             <div class="video-preview__large">

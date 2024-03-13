@@ -7,7 +7,8 @@ $fld = $srchFrmObj->getField('keyword');
 $fld->addFieldTagAttribute('placeholder', $fld->getCaption());
 $fld = $srchFrmObj->getField('btn_clear');
 $fld->setFieldTagAttribute('onClick', 'clearSearch()');
-$srchFrmObj->developerTags['colClassPrefix'] = 'col-lg-4 col-sm-6';
+$srchFrmObj->developerTags['colClassPrefix'] = 'col-sm-6 col-lg-';
+$srchFrmObj->developerTags['fld_default_col'] = 4;
 $fld = $srchFrmObj->getField('btn_submit');
 $fld->setWrapperAttribute('class', 'col-lg-4 col-sm-6 form-buttons-group');
 ?>

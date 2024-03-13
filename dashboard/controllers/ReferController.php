@@ -167,13 +167,12 @@ class ReferController extends DashboardController
     private function getSearchForm()
     {
         $frm = new Form('frmRewardPointSearch');
-        if($this->siteUserType == user::AFFILIATE){
-            $frm->addTextBox(Label::getLabel('LBL_NAME'), 'keyword');
-            $frm->addDateField(Label::getLabel('LBL_Date_From'), 'date_from', '', ['readonly' => 'readonly', 'class' => 'field--calender']);
-            $frm->addDateField(Label::getLabel('LBL_Date_To'), 'date_to', '', ['readonly' => 'readonly', 'class' => 'field--calender']);          
-        }
-        else{
-            $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'repnt_comment', '', ['placeholder' => Label::getLabel('LBL_KEYWORD')], Label::getLabel('LBL_Keyword'));      
+        if ($this->siteUserType == USER::AFFILIATE) {
+            $frm->addTextBox(Label::getLabel('LBL_USER'), 'keyword', '');
+            $frm->addDateField(Label::getLabel('LBL_Date_From'), 'date_from', '');
+            $frm->addDateField(Label::getLabel('LBL_Date_To'), 'date_to', '');          
+        } else {
+            $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'repnt_comment', '');      
             $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'repnt_type', RewardPoint::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));           
         }
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
