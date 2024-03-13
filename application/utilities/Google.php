@@ -91,9 +91,9 @@ class Google extends FatModel
      * 
      * @return string
      */
-    public function getAnalyticsToken(): string
+    public function getGoogleAuthToken(): string
     {
-        $token = FatApp::getConfig('ANALYTICS_GOOGLE_TOKEN', FatUtility::VAR_STRING, '');
+        $token = FatApp::getConfig('GOOGLE_AUTH_TOKEN', FatUtility::VAR_STRING, '');
         $accessToken = (!empty($token)) ? json_decode($token, true) : [];
         if (empty($accessToken)) {
             return '';
@@ -110,7 +110,7 @@ class Google extends FatModel
         $this->client->fetchAccessTokenWithRefreshToken($refreshToken);
         $accessToken = $this->client->getAccessToken();
         if (!empty($accessToken)) {
-            (new Configurations())->updateConf('ANALYTICS_GOOGLE_TOKEN', json_encode($accessToken));
+            (new Configurations())->updateConf('GOOGLE_AUTH_TOKEN', json_encode($accessToken));
             return $accessToken['access_token'];
         }
         return '';

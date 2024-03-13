@@ -7,15 +7,12 @@ $colorClass = [1 => 'cell-green-40', 2 => 'cell-green-60', 3 => 'cell-green-80',
 $isCourseEnabled = Course::isEnabled();
 ?>
 <div class="page-listing__head">
-    <div class="row justify-content-between align-items-center">
-        <div class="col-lg-auto">
-            <h4><?php echo str_replace('{recordcount}', $recordCount, Label::getLabel('LBL_FOUND_THE_BEST_{recordcount}_TEACHERS_FOR_YOU')) ?></h4>
-        </div>
-        <div class="col-lg-auto">
-            <div class="d-sm-flex align-items-center justify-content-between">
+    <div class="row justify-content-between align-items-center">        
+        <div class="col-lg-12">
+            <div class="d-sm-flex align-items-center justify-content-center">
                 <div class="switch-options">
                     <div class="switch-options__item">
-                        <label class="switch-action is-hover">
+                        <label class="switch-action is-hover switch-filter">
                             <span class="switch switch--small">
                                 <input class="switch__label" type="checkbox" onclick="searchOnline(this.checked);" <?php echo empty($post['user_lastseen'] ?? '') ? '' : 'checked'; ?> />
                                 <i class="switch__handle bg-green"></i>
@@ -28,7 +25,7 @@ $isCourseEnabled = Course::isEnabled();
                     </div>
                     <?php if (User::offlineSessionsEnabled()) { ?>
                         <div class="switch-options__item">
-                            <label class="switch-action is-hover">
+                            <label class="switch-action is-hover switch-filter">
                                 <span class="switch switch--small">
                                     <input class="switch__label" type="checkbox" onclick="searchOfflineSessions(this.checked);" <?php echo empty($post['user_offline_sessions'] ?? '') ? '' : 'checked'; ?> />
                                     <i class="switch__handle bg-green"></i>
@@ -39,9 +36,23 @@ $isCourseEnabled = Course::isEnabled();
                                 </span>
                             </label>
                         </div>
+                        <div class="geo-location_body switch-options__item" style="display: none;">                         
+                            <div class="geo-location">
+                                <div class="geo-location-wrap">
+                                    <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
+                                    <span class="close btn-close" id="btnCloseJs" onclick="clearLocation();" style="display:<?php echo empty($post['formatted_address']) ? 'none' : 'block' ?>"></span>
+                                    <button class="btn-detect" type="button" onclick="getLocation();">
+                                        <svg class="svg" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M3.05492878,13 L1,13 L1,11 L3.05492878,11 C3.5160776,6.82838339 6.82838339,3.5160776 11,3.05492878 L11,1 L13,1 L13,3.05492878 C17.1716166,3.5160776 20.4839224,6.82838339 20.9450712,11 L23,11 L23,13 L20.9450712,13 C20.4839224,17.1716166 17.1716166,20.4839224 13,20.9450712 L13,23 L11,23 L11,20.9450712 C6.82838339,20.4839224 3.5160776,17.1716166 3.05492878,13 Z M12,5 C8.13400675,5 5,8.13400675 5,12 C5,15.8659932 8.13400675,19 12,19 C15.8659932,19 19,15.8659932 19,12 C19,8.13400675 15.8659932,5 12,5 Z M12,8 C14.209139,8 16,9.790861 16,12 C16,14.209139 14.209139,16 12,16 C9.790861,16 8,14.209139 8,12 C8,9.790861 9.790861,8 12,8 Z M12,10 C10.8954305,10 10,10.8954305 10,12 C10,13.1045695 10.8954305,14 12,14 C13.1045695,14 14,13.1045695 14,12 C14,10.8954305 13.1045695,10 12,10 Z" />
+                                        </svg>
+                                        <span class="btn-detect-txt"> <?php echo Label::getLabel('LBL_DETECT_MY_LOCATION'); ?></span>
+                                    </button>
+                                </div>
+                            </div>                          
+                        </div>
                     <?php } ?>
                     <div class="switch-options__item">
-                        <label class="switch-action is-hover">
+                        <label class="switch-action is-hover switch-filter">
                             <span class="switch switch--small">
                                 <input class="switch__label" type="checkbox" onclick="searchFeatured(this.checked);" <?php echo empty($post['user_featured'] ?? '') ? '' : 'checked'; ?> />
                                 <i class="switch__handle bg-green"></i>
@@ -52,84 +63,64 @@ $isCourseEnabled = Course::isEnabled();
                             </span>
                         </label>
                     </div>
-                </div>
-                <div class="sorting-options">
-                    <div class="sorting-options__item">
-                        <div class="sorting-action">
-                            <div class="sorting-action__trigger sort-trigger-js" onclick="toggleSort();">
-                                <svg class="svg-icon" viewBox="0 0 16 12.632">
-                                    <path d="M7.579 9.263v1.684H0V9.263zm1.684-4.211v1.684H0V5.053zM7.579.842v1.684H0V.842zM13.474 12.632l-2.527-3.789H16z"></path>
-                                    <path d="M12.632 2.105h1.684v7.579h-1.684z"></path>
-                                    <path d="M13.473 0L16 3.789h-5.053z"></path>
-                                </svg>
-                                <span class="sorting-action__label"><?php echo Label::getLabel('LBL_SORT'); ?>:</span>
-                                <span class="sorting-action__value"><?php echo $sorting[$post['sorting']]; ?></span>
-                            </div>
-                            <div class="sorting-action__target sort-target-js" style="display: none;">
-                                <div class="filter-dropdown">
-                                    <div class="select-list select-list--vertical select-list--scroll">
-                                        <ul>
-                                            <?php foreach ($sorting as $id => $name) { ?>
-                                                <li>
-                                                    <label class="select-option">
-                                                        <input class="select-option__input" type="radio" name="sorts" value="<?php echo $id; ?>" <?php echo ($id == $post['sorting']) ? 'checked' : ''; ?> onclick="sortsearch(this.value);" />
-                                                        <span class="select-option__item"><?php echo $name; ?></span>
-                                                    </label>
-                                                </li>
-                                            <?php } ?>
-                                        </ul>
+                    <div class="sorting-options">
+                        <div class="sorting-options__item">                        
+                            <div class="sorting-action">
+                                <div class="sorting-action__trigger sort-trigger-js switch-filter" onclick="toggleSort();">                              
+                                    <span class="sorting-action__label"><?php echo Label::getLabel('LBL_SORT'); ?>:</span>
+                                    <span class="sorting-action__value"><?php echo $sorting[$post['sorting']]; ?></span>
+                                </div>
+                                <div class="sorting-action__target sort-target-js" style="display: none;">
+                                    <div class="filter-dropdown">
+                                        <div class="select-list select-list--vertical select-list--scroll">
+                                            <ul>
+                                                <?php foreach ($sorting as $id => $name) { ?>
+                                                    <li>
+                                                        <label class="select-option">
+                                                            <input class="select-option__input" type="radio" name="sorts" value="<?php echo $id; ?>" <?php echo ($id == $post['sorting']) ? 'checked' : ''; ?> onclick="sortsearch(this.value);" />
+                                                            <span class="select-option__item"><?php echo $name; ?></span>
+                                                        </label>
+                                                    </li>
+                                                <?php } ?>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="sorting-options__item">
-                        <div class="btn btn--filters" onclick="openFilter()">
-                            <span class="svg-icon">
-                                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 402.577 402.577" style="enable-background:new 0 0 402.577 402.577;" xml:space="preserve">
-                                    <g>
-                                        <path d="M400.858,11.427c-3.241-7.421-8.85-11.132-16.854-11.136H18.564c-7.993,0-13.61,3.715-16.846,11.136
-                                      c-3.234,7.801-1.903,14.467,3.999,19.985l140.757,140.753v138.755c0,4.955,1.809,9.232,5.424,12.854l73.085,73.083
-                                      c3.429,3.614,7.71,5.428,12.851,5.428c2.282,0,4.66-0.479,7.135-1.43c7.426-3.238,11.14-8.851,11.14-16.845V172.166L396.861,31.413
-                                      C402.765,25.895,404.093,19.231,400.858,11.427z"></path>
-                                    </g>
-                                </svg>
-                            </span>
-                            <?php echo Label::getLabel('LBL_FILTERS'); ?>
-                            <?php
-                            $count = 0;
-                            foreach ($post as $field) {
-                                if (is_array($field)) {
-                                    $count += count($field);
+                        <div class="sorting-options__item">
+                            <div class="btn btn--filters" onclick="openFilter()">
+                                <span class="svg-icon">
+                                    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 402.577 402.577" style="enable-background:new 0 0 402.577 402.577;" xml:space="preserve">
+                                        <g>
+                                            <path d="M400.858,11.427c-3.241-7.421-8.85-11.132-16.854-11.136H18.564c-7.993,0-13.61,3.715-16.846,11.136
+                                            c-3.234,7.801-1.903,14.467,3.999,19.985l140.757,140.753v138.755c0,4.955,1.809,9.232,5.424,12.854l73.085,73.083
+                                            c3.429,3.614,7.71,5.428,12.851,5.428c2.282,0,4.66-0.479,7.135-1.43c7.426-3.238,11.14-8.851,11.14-16.845V172.166L396.861,31.413
+                                            C402.765,25.895,404.093,19.231,400.858,11.427z"></path>
+                                        </g>
+                                    </svg>
+                                </span>
+                                <?php echo Label::getLabel('LBL_FILTERS'); ?>
+                                <?php
+                                $count = 0;
+                                foreach ($post as $field) {
+                                    if (is_array($field)) {
+                                        $count += count($field);
+                                    }
                                 }
-                            }
-                            if ($count > 0) {
-                            ?>
-                                <span class="filters-count"><?php echo $count; ?></span>
-                            <?php } ?>
+                                if ($count > 0) {
+                                ?>
+                                    <span class="filters-count"><?php echo $count; ?></span>
+                                <?php } ?>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </div>               
             </div>
-        </div>
-        <div class="col-12">
-            <div class="geo-location_body row mt-4" style="display: none;">
-                <div class="col-lg-7">
-                    <div class="geo-location">
-                        <div class="geo-location-wrap">
-                            <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
-                            <span class="close btn-close" id="btnCloseJs" onclick="clearLocation();" style="display:<?php echo empty($post['formatted_address']) ? 'none' : 'block' ?>"></span>
-                            <button class="btn-detect" type="button" onclick="getLocation();">
-                                <svg class="svg" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3.05492878,13 L1,13 L1,11 L3.05492878,11 C3.5160776,6.82838339 6.82838339,3.5160776 11,3.05492878 L11,1 L13,1 L13,3.05492878 C17.1716166,3.5160776 20.4839224,6.82838339 20.9450712,11 L23,11 L23,13 L20.9450712,13 C20.4839224,17.1716166 17.1716166,20.4839224 13,20.9450712 L13,23 L11,23 L11,20.9450712 C6.82838339,20.4839224 3.5160776,17.1716166 3.05492878,13 Z M12,5 C8.13400675,5 5,8.13400675 5,12 C5,15.8659932 8.13400675,19 12,19 C15.8659932,19 19,15.8659932 19,12 C19,8.13400675 15.8659932,5 12,5 Z M12,8 C14.209139,8 16,9.790861 16,12 C16,14.209139 14.209139,16 12,16 C9.790861,16 8,14.209139 8,12 C8,9.790861 9.790861,8 12,8 Z M12,10 C10.8954305,10 10,10.8954305 10,12 C10,13.1045695 10.8954305,14 12,14 C13.1045695,14 14,13.1045695 14,12 C14,10.8954305 13.1045695,10 12,10 Z" />
-                                </svg>
-                                <span class="btn-detect-txt"> <?php echo Label::getLabel('LBL_DETECT_MY_LOCATION'); ?></span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </div>        
+    </div>
+    <div class="search-result text-center pt-4 mt-3">
+        <h4><?php echo str_replace('{recordcount}', $recordCount, Label::getLabel('LBL_FOUND_THE_BEST_{recordcount}_TEACHERS_FOR_YOU')) ?></h4>
     </div>
 </div>
 <?php if (count($teachers)) { ?>

@@ -76,7 +76,7 @@ class ConfigurationsController extends AdminBaseController
         if ($frmType == Configurations::FORM_THIRD_PARTY_APIS) {
             $google = new Google();
             $this->sets([
-                'accessToken' => $google->getAnalyticsToken(),
+                'accessToken' => $google->getGoogleAuthToken(),
                 'isGoogleAuthSet' => ($google->getClient() !== false)
             ]);
         }
@@ -388,22 +388,22 @@ class ConfigurationsController extends AdminBaseController
         if (!empty($error)) {
             FatApp::redirectUser(MyUtility::makeUrl('Configurations') . '?tab=' . Configurations::FORM_THIRD_PARTY_APIS);
         }
-        $googleAnalytics = new GoogleAnalytics();
-        $authorize = $googleAnalytics->authorize($code);
-        $redirectUrl = $googleAnalytics->getRedirectUrl();
-        $msg = $googleAnalytics->getError();
+        $googleAnalytics = new GoogleCalendar();
+        $authorize = $googleAnalytics->authorize($code, true);
         if (!$authorize) {
+            $msg = $googleAnalytics->getError();
+            $redirectUrl = $googleAnalytics->getRedirectUrl();
             if (empty($code)) {
                 FatUtility::dieJsonError(['msg' => $msg, 'redirectUrl' => $redirectUrl]);
             }
             Message::addErrorMessage($msg);
-            FatApp::redirectUser($redirectUrl);
+            FatApp::redirectUser(MyUtility::makeUrl('Configurations'));
         }
         if (empty($code)) {
             FatUtility::dieJsonSuccess(['redirectUrl' => $googleAnalytics->getRedirectUrl()]);
         }
-        Message::addMessage(Label::getLabel('LBL_GOOGLE_AUTHORIZE_SCCESSFULY'));
-        FatApp::redirectUser($redirectUrl);
+        Message::addMessage(Label::getLabel('LBL_GOOGLE_AUTHORIZATION_SUCCESSFUL'));
+        FatApp::redirectUser(MyUtility::makeUrl('Configurations'));
     }
 
     /**

@@ -32,8 +32,14 @@ class GoogleCalendar extends Google
      * @param string $code
      * @return bool
      */
-    public function authorize(string $code = null): bool
+    public function authorize(string $code = null, bool $isAdmin = false): bool
     {
+        $authRedirectUri = MyUtility::makeFullUrl('Configurations', 'googleAuthorize', [], CONF_WEBROOT_BACKEND);
+        $redirectUrl = MyUtility::makeUrl('Configurations', '', [], CONF_WEBROOT_BACKEND);
+        if ($isAdmin == false) {
+            $authRedirectUri = MyUtility::makeFullUrl('Account', 'GoogleCalendarAuthorize', [], CONF_WEBROOT_DASHBOARD);
+            $redirectUrl = MyUtility::makeUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD);
+        }
         try {
             if (!$this->getClient()) {
                 return false;
@@ -42,7 +48,7 @@ class GoogleCalendar extends Google
             $this->client->setScopes([Calendar::CALENDAR, Calendar::CALENDAR_EVENTS]);
             $this->client->setAccessType("offline");
             $this->client->setApprovalPrompt("force");
-            $this->client->setRedirectUri(MyUtility::makeFullUrl('Account', 'GoogleCalendarAuthorize', [], CONF_WEBROOT_DASHBOARD));
+            $this->client->setRedirectUri($authRedirectUri);
             if (empty($code)) {
                 $this->redirect = $this->client->createAuthUrl();
                 return true;
@@ -50,8 +56,12 @@ class GoogleCalendar extends Google
             $accessToken = $this->client->fetchAccessTokenWithAuthCode($code);
             if (array_key_exists('error', $accessToken)) {
                 $this->error = Label::getLabel('LBL_SOMETHING_WENT_WRONG_PLEASE_TRY_AGAIN_LATER');
-                $this->redirect = MyUtility::makeUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD);
+                $this->redirect = $redirectUrl;
                 return false;
+            }
+            if ($isAdmin == true) {
+                (new Configurations())->updateConf('GOOGLE_AUTH_TOKEN', json_encode($accessToken));
+                return true;
             }
             $this->client->setAccessToken($accessToken);
         } catch (Exception $exc) {
@@ -74,7 +84,7 @@ class GoogleCalendar extends Google
             $this->error = $userSetting->getError();
             return false;
         }
-        $this->redirect = MyUtility::makeUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD);
+        $this->redirect = $redirectUrl;
         return true;
     }
 

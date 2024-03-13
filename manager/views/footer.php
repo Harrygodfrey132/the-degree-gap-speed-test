@@ -53,7 +53,22 @@
 
 <!-- Custom Loader -->
 <div id="app-alert" class="alert-position alert-position--bottom-center fadeInDown animated"></div>
-
+<script>
+var eMsg = "<?php echo $messageData['errs'][0] ?? ''; ?>";
+var sMsg = "<?php echo $messageData['msgs'][0] ?? ''; ?>";
+var wMsg = "<?php echo $messageData['dialog'][0] ?? ''; ?>";
+$(document).ready(function () {
+    if (sMsg != '') {
+        fcom.success(sMsg);
+    }
+    if (eMsg != '') {
+        fcom.error(eMsg);
+    }
+    if (wMsg != '') {
+        fcom.warning(wMsg);
+    }
+});
+</script>
 <?php
 if (AdminAuth::isAdminLogged()) {
 ?>
