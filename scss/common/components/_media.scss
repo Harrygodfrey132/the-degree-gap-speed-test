@@ -7,11 +7,11 @@
 }
 
 .media-group .media img {
-    position: absolute;
-    left: 0;
+    position: absolute;   
     top: 0;
     bottom: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     margin: auto;
     width: 100%;
 }
@@ -25,12 +25,12 @@
 
 .media-group .media.media--small {
     width: 70%;
-    right: -20%;
+    #{theme('direction.right','value')}: -20%;
     top: 45%;
     position: absolute;
 }
 
 .section--content .row:nth-child(even) .media-group .media.media--small {
-    right: auto;
-    left: -20%;
+    #{theme('direction.right','value')}: auto;
+    #{theme('direction.left','value')}: -20%;
 }

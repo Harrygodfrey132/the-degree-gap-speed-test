@@ -1,6 +1,12 @@
 .flex-1{
     flex: 1;
 }
+.checkout--modal .modal-dialog{
+    @media(max-width: theme('breakpoints.lg','value')){
+        max-width: 95% !important;
+        width: 100%; 
+    }
+}
 .modal-header--checkout{  
     padding: 2rem !important; 
     position:relative; 
@@ -136,10 +142,10 @@
             height: calc(100% - 150px); 
             overflow-y: auto;
             overflow-x: hidden; 
-            
+            padding-bottom: 3rem;            
         }
         @media(max-width: theme('breakpoints.md','value')){
-            min-height:75vh; max-height:75vh; padding-bottom: 12rem;
+            min-height:75vh; max-height:75vh; padding-bottom: 3.5rem;
         }
     }
 
@@ -166,7 +172,8 @@
         @media(max-width: theme('breakpoints.xl','value')){
             
             margin-top: auto;
-            position: fixed;bottom: 0; z-index: 1;
+           // position: fixed;
+            bottom: 0; z-index: 1;
             width: 100%;
         }
     }
@@ -185,7 +192,7 @@
     margin: 0 auto;
     z-index: 1;
     position: absolute;
-    left: 50%;
+    #{theme('direction.left','value')}: 50%;
     transform: translateX(-50%);
     bottom: -10px;
     &::after{
@@ -193,8 +200,8 @@
         border-bottom: 1px solid var(--color-gray-200);
         position: absolute;
         top: 50%;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         z-index: -1;
     }
     ul{
@@ -238,8 +245,8 @@
                     height: 6px;
                     position: absolute;
                     top: 47%;
-                    left: 40%;
-                    border-left: 2px solid theme('color.white');
+                    #{theme('direction.left','value')}: 40%;
+                    border-#{theme('direction.left','value')}: 2px solid theme('color.white');
                     border-bottom: 2px solid theme('color.white');
                     content: "";
                     transform: rotate(-45deg) translate(0, -78%);
@@ -410,7 +417,7 @@
         width: calc(100% - 108px);
         height: 50px;
         text-align: center; font-size: 16px;color: theme('color.black');
-        border:none; border-left: 1px solid theme('color.gray.300');border-right: 1px solid theme('color.gray.300');
+        border:none; border-#{theme('direction.left','value')}: 1px solid theme('color.gray.300');border-#{theme('direction.right','value')}: 1px solid theme('color.gray.300');
         &:focus{box-shadow: none;}
     }
     .btn--count {
@@ -785,8 +792,8 @@
 
     &::before{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         bottom: 0;
         top: 0;
         content: "";
@@ -796,7 +803,7 @@
     }
 
     .coupon-code {
-        margin-right: theme('padding.2');
+        margin-#{theme('direction.right','value')}: theme('padding.2');
     }
     .coupon-type{
         display: flex;
@@ -842,7 +849,7 @@ $drop-action: "drop-action";
         
     }
     &__trigger{position: relative; padding: theme('padding.3') theme('padding.6'); padding-#{theme('direction.right','value')}: theme('padding.16');  border: 1px solid theme('color.gray.200'); cursor: pointer;display: flex; align-items: center; border-radius: theme('radius.1');color: theme('color.secondary'); 
-    &:before{position: absolute;#{theme('direction.right','value')}:1.6rem;top: 50%; width:8px; height:8px; content: "";border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
+    &:before{position: absolute;#{theme('direction.right','value')}:1.6rem;top: 50%; width:8px; height:8px; content: "";border-#{theme('direction.right','value')}: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
 
 
         @media (max-width:theme('breakpoints.sm','value')){
@@ -861,7 +868,7 @@ $drop-action: "drop-action";
         &{
             position: absolute; top: 100%; #{theme('direction.right','value')}:0;  z-index: 12; 
             @media (min-width:theme('breakpoints.sm','value')){
-                &:before{position: absolute; #{theme('direction.right','value')}: 1rem; top: -8px; content: ""; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;z-index: 1;}
+                &:before{position: absolute; #{theme('direction.right','value')}: 1rem; top: -8px; content: ""; border-#{theme('direction.left','value')}: 12px solid transparent; border-#{theme('direction.right','value')}: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;z-index: 1;}
             }
               
 
@@ -1002,7 +1009,7 @@ $select-element: "select-element";
 
 .#{$select-element}{position: relative; margin-bottom: theme('margin.6'); 
     &__trigger{position: relative; border: 1px solid theme('color.gray.300'); padding: theme('padding.6'); min-height: 60px; display: block;background-color:#fff;
-        &:before{position: absolute;#{theme('direction.right','value')}:2rem;top: 50%; width:8px; height:8px; content: "";border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
+        &:before{position: absolute;#{theme('direction.right','value')}:2rem;top: 50%; width:8px; height:8px; content: "";border-#{theme('direction.right','value')}: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
     }
     &__target{position: absolute; #{theme('direction.left','value')}: 0;top: 100%; background-color: #fff; box-shadow: 0 2px 30px 0 rgba(0,0,0,.15); border-radius: 10px;padding: theme('padding.4');z-index: 2; width: 100%; 
 
@@ -1025,7 +1032,7 @@ $select-dropdown: "select-dropdown";
 .#{$select-dropdown}{position: relative; margin-bottom: theme('margin.12');
     &__trigger{border:1px solid theme('color.gray.200'); position: relative; padding: theme('padding.8'); padding-#{theme('direction.right','value')}: 4rem; display: flex; align-items: center; font-weight: theme('font.weight.medium');
         
-        &:before{position: absolute; #{theme('direction.right','value')}:2rem;top: 2.6rem; width:8px; height:8px; content: "";border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform:rotate(-45deg); pointer-events: none;}
+        &:before{position: absolute; #{theme('direction.right','value')}:2rem;top: 2.6rem; width:8px; height:8px; content: "";border-#{theme('direction.left','value')}: 2px solid currentColor; border-bottom: 2px solid currentColor; transform:rotate(-45deg); pointer-events: none;}
 
         &-label{transition: all 0.4s; padding: theme('padding.1') theme('padding.3'); position: absolute; #{theme('direction.left','value')}: theme('margin.16');}
         &-media{width: 24px;align-self: flex-start;}
@@ -1151,7 +1158,7 @@ $offers-box: "offers-box";
 
 
 .#{$offers-box}{ border: 1px dashed theme('color.third');padding: theme('padding.4') theme('padding.5'); max-width: 360px; margin: 1rem auto 0; position: relative;
-    &:before{background-color:theme('color.third'); position: absolute; left: 0; right: 0;top: 0; bottom: 0;content: ""; opacity: 0.1;pointer-events: none;z-index: 0;}
+    &:before{background-color:theme('color.third'); position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0;content: ""; opacity: 0.1;pointer-events: none;z-index: 0;}
     &__item{ display: flex; align-items: center; font-size: 0.95rem; min-height: 26px;
         &-media{position: relative; top: 1px;
             .icon{fill:theme('color.third');}

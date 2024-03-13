@@ -15,7 +15,7 @@
             position: absolute;
             width: 8px;
             height: 8px;
-            border-left: 2px solid currentColor;
+            border-#{theme('direction.left','value')}: 2px solid currentColor;
             border-bottom: 2px solid currentColor;
             #{theme('direction.right','value')}: 18px;
             top: 14px;
@@ -215,7 +215,7 @@ $social-actions: "social-actions";
 
 .#{$social-actions}{
     & ul{display: flex;
-        & li{ margin-left: theme('margin-1');
+        & li{ margin-#{theme('direction.left','value')}: theme('margin-1');
             & a{width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: theme('radius.1');opacity: 0.7; 
                 & .icon{width: 20px; height: 20px;}
                 @media(min-width: theme('breakpoints.xl','value')){
@@ -265,7 +265,7 @@ $footer-colum: "footer-colum";
                 width: 10px;
                 height: 10px;
                 content: "";
-                border-left: 2px solid theme('color.dark-blue-inverse'); 
+                border-#{theme('direction.left','value')}: 2px solid theme('color.dark-blue-inverse'); 
                 border-bottom: 2px solid theme('color.dark-blue-inverse'); 
                 transform: rotate( -45deg);
                 transition: 0.3s all ease-in-out;

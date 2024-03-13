@@ -31,7 +31,7 @@ $menu: "menu";
      margin-#{theme('direction.left','value')}: theme('margin.1');}
 
 .header-dropdown.header-dropdown--arrow{
-    @media(min-width: theme('breakpoints.sm','value')){
+    @media(min-width: theme('breakpoints.md','value')){
         &{display: none;}
     }
 }
@@ -68,7 +68,7 @@ $hero: "hero";
         }
 
         @media(min-width: theme('breakpoints.sm','value')){
-            &{max-width: 1000px;position: absolute; bottom: -35px; left: 0;right: 0;margin: 0 auto;z-index: 2;
+            &{max-width: 1000px;position: absolute; bottom: -35px; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;margin: 0 auto;z-index: 2;
                 & hgroup{color: theme('color.white');
                     & p{font-size: 1.4rem; font-style: italic; color: inherit; font-weight:500; margin: 0;}
                     & h1{font-size: 3.4rem; font-weight: theme('font.weight.bold'); text-shadow: 0px 1px 2px rgba(0,0,0,0.5);}
@@ -92,7 +92,7 @@ $hero: "hero";
     }
 
     &-slider{position: relative;
-        &:before{pointer-events: none; position: absolute; left: 0;right: 0;bottom: 0;content: "";   height:70%;z-index: 1; opacity: 0.9;
+        &:before{pointer-events: none; position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;bottom: 0;content: "";   height:70%;z-index: 1; opacity: 0.9;
             background: -moz-linear-gradient(top,  rgba(0,0,0,0) 0%, rgba(0,0,0,1) 100%); /* FF3.6-15 */
             background: -webkit-linear-gradient(top,  rgba(0,0,0,0) 0%,rgba(0,0,0,1) 100%); /* Chrome10-25,Safari5.1-6 */
             background: linear-gradient(to bottom,  rgba(0,0,0,0) 0%,rgba(0,0,0,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
@@ -149,7 +149,7 @@ $site-search: "site-search";
         &:focus{box-shadow: none;}
     }
 
-    &__target{position: absolute; left: 0;right: 0;top: 100%; background-color: theme('color.white');  z-index: 1; border-radius:0 0 theme('radius.2') theme('radius.2');
+    &__target{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 100%; background-color: theme('color.white');  z-index: 1; border-radius:0 0 theme('radius.2') theme('radius.2');
          box-shadow: 0px 30px 30px rgba(0,0,0,0.1); padding:theme('padding.4') theme('padding.1'); display: none; border-top: 1px solid theme('color.gray.300');
          
          @media(max-width: theme('breakpoints.sm','value')){
@@ -196,7 +196,7 @@ $search-dropdown: "search-dropdown";
     }
    
 
-        &:after{position: absolute; #{theme('direction.right','value')}:1.4rem;top: 50%;margin-top: -6px; content: ""; width:8px; height: 8px; pointer-events: none; border-right:2px solid #333;border-bottom: 2px solid #333; transform: rotate(45deg);}
+        &:after{position: absolute; #{theme('direction.right','value')}:1.4rem;top: 50%;margin-top: -6px; content: ""; width:8px; height: 8px; pointer-events: none; border-#{theme('direction.right','value')}:2px solid #333;border-bottom: 2px solid #333; transform: rotate(45deg);}
 
 
         @media(min-width: theme('breakpoints.sm','value')){
@@ -236,7 +236,7 @@ $selection-listing: "selection-listing";
     &{border-top-#{theme('direction.left','value')}-radius: 0; border-radius: theme('radius.2');box-shadow: 0px 10px 30px rgba(0,0,0,0.1); border: none;  }
 }
   
-    // &:before{content: "";border-right: 9px solid transparent; border-left: 9px solid transparent; border-bottom: 9px solid #fff; top: -9px; #{theme('direction.right','value')}: 28px;    position: absolute;    pointer-events: none;}
+    
     & ul{
         & a{display: block;padding: 0.8rem  0;
             &:hover{ 
@@ -379,7 +379,7 @@ $inline-content: "inline-content";
 
 .#{$inline-content}{
 
-    &:not(.visible){position: absolute;top: 0;left: 0;right: 0;bottom: 0;opacity: 0;visibility: hidden;pointer-events: none;}
+    &:not(.visible){position: absolute;top: 0;#{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;bottom: 0;opacity: 0;visibility: hidden;pointer-events: none;}
 
    & .flag-wrapper{
         @media(min-width: theme('breakpoints.xl','value')){
@@ -425,7 +425,7 @@ $section: "section";
 
 .#{$section}{
     &--random{position: relative;min-height:400px;
-        &:before{position: absolute; left: 0;right: 0;top: 0; bottom: 0; background-color: theme('color.primary'); pointer-events: none; opacity: 0.05; content: "";}
+        &:before{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; background-color: theme('color.primary'); pointer-events: none; opacity: 0.05; content: "";}
     }
    
 }
@@ -436,7 +436,7 @@ $short-card: "short-card";
     &__body{padding: theme('padding.5');}
     &__title{min-height: 45px; line-height: 1.5;}
     &__footer{padding: theme('padding.5');}
-    &__elements{display: flex; justify-content:space-between; flex-wrap: wrap;align-items: center; position: absolute; left: 1rem;right:1rem;top:1rem;}
+    &__elements{display: flex; justify-content:space-between; flex-wrap: wrap;align-items: center; position: absolute; #{theme('direction.left','value')}: 1rem;#{theme('direction.right','value')}:1rem;top:1rem;}
 
     &__media{
         &{overflow: hidden;
@@ -553,7 +553,7 @@ $tile: "tile";
     &__body{
 
         @media(min-width: theme('breakpoints.xl','value')){
-            &{padding-left: 0; padding-right: 0; padding-top: 0;}
+            &{padding-#{theme('direction.left','value')}: 0; padding-#{theme('direction.right','value')}: 0; padding-top: 0;}
         }
 
         .#{$tile}{
@@ -586,7 +586,7 @@ $vcheck-list: 'vcheck-list';
     & ul{
         & li{position: relative; padding-#{theme('direction.left','value')}: theme('padding.10');margin: theme('margin.6') 0; font-size: 1.1rem;
             &:before{width: 20px; height: 20px; border-radius: theme('radius.round'); background-color: theme('color.dark-blue');content: ""; position: absolute; #{theme('direction.left','value')}: 0;top: 0;}
-            &:after{width: 10px; height: 6px; content: ""; position: absolute; #{theme('direction.left','value')}:5px;top: 5px; border-left: 2px solid theme('color.secondary-inverse');border-bottom: 2px solid theme('color.secondary-inverse'); transform: rotate(-40deg);}
+            &:after{width: 10px; height: 6px; content: ""; position: absolute; #{theme('direction.left','value')}:5px;top: 5px; border-#{theme('direction.left','value')}: 2px solid theme('color.secondary-inverse');border-bottom: 2px solid theme('color.secondary-inverse'); transform: rotate(-40deg);}
         }
     }
 }
@@ -599,7 +599,7 @@ $auto-suggest: "auto-suggest";
 
 .#{$auto-suggest}{position: relative; max-height: 320px; overflow: auto;
    &__item{padding: theme('padding.2') theme('padding.4'); display: flex; flex-wrap: nowrap; align-items: center; cursor: pointer; position: relative;transition: all 0.4s;
-        &:before{position: absolute; left: 0;top: 0; bottom: 0; right: 0; content: ""; background-color: theme('color.primary'); border-radius: theme('radius.1'); pointer-events: none; display: none; opacity: 0.06; }
+        &:before{position: absolute; top: 0; bottom: 0; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; content: ""; background-color: theme('color.primary'); border-radius: theme('radius.1'); pointer-events: none; display: none; opacity: 0.06; }
         @media(min-width: theme('breakpoints.xl','value')){
             &:hover{color:theme('color.primary'); 
                 &:before{display: block;}
@@ -634,8 +634,8 @@ $auto-suggest: "auto-suggest";
         position: relative;
         iframe{
             position: absolute;
-            left: 0;
-            right: 0;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
             top: 0;
             bottom: 0;
             width: 100%;

@@ -17,11 +17,9 @@ $avtar: "avtar";
 
   &:before{
      position: absolute;
-     left: 50%;
+     #{theme('direction.left','value')}: 50%;
      top: 50%;
      transform: translate(-50%,-50%);
-     -webkit-transform: translate(-50%,-50%);
-     -ms-transform: translate(-50%,-50%);
      pointer-events: none;
      content: attr(data-title);
      color: theme('color.primary-inverse');

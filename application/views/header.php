@@ -205,22 +205,22 @@
                                         <?php } ?>
                                     </div>
                                     <?php if ($siteUserId > 0) { ?>
-                                        <div class="header-controls__item header--notification">
+                                        <div class="header-controls__item header--notification d-md-block">
                                             <a href="<?php echo MyUtility::makeUrl('Notifications', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?>">
                                                 <span class="notification-count-js"></span>
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
                                                 <path d="M20 17h2v2H2v-2h2v-7a8 8 0 1 1 16 0v7zm-2 0v-7a6 6 0 1 0-12 0v7h12zm-9 4h6v2H9v-2z" />
                                                 </svg>
-                                                <span class="mobile-action-label d-sm-none d-block"><?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?></span>
+                                                <span class="mobile-action-label d-md-none d-block"><?php echo Label::getLabel('LBL_NOTIFICATIONS'); ?></span>
                                             </a>
                                         </div>
-                                        <div class="header-controls__item header--message">
+                                        <div class="header-controls__item header--message d-md-block">
                                             <a href="<?php echo MyUtility::makeUrl('Chats', '', [], CONF_WEBROOT_DASHBOARD); ?>" class="header-controls__action mobile-action" title="<?php echo Label::getLabel('LBL_MESSAGES'); ?>">
                                                 <span class="message-count-js"></span>
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
                                                 <path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm17 4.238l-7.928 7.1L4 7.216V19h16V7.238zM4.511 5l7.55 6.662L19.502 5H4.511z" />
                                                 </svg>
-                                                <span class="mobile-action-label d-sm-none d-block"><?php echo Label::getLabel('LBL_MESSAGES'); ?></span>
+                                                <span class="mobile-action-label d-md-none d-block"><?php echo Label::getLabel('LBL_MESSAGES'); ?></span>
                                             </a>
                                         </div>
                                         <div class="header-dropdown header-dropwown--profile">

@@ -365,8 +365,8 @@ img {
     -webkit-transform: rotate(45deg);
     transform: rotate(45deg);
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     margin: auto;
@@ -407,7 +407,7 @@ img {
     margin-top: -6px; margin-#{theme('direction.left','value')}: -6px;
     position: absolute;
     content: "";
-    border-left: 3px solid theme('color.primary-inverse');
+    border-#{theme('direction.left','value')}: 3px solid theme('color.primary-inverse');
     border-bottom: 3px solid theme('color.primary-inverse');
     transform: rotate(135deg);
     -webkit-transform: rotate(135deg);
@@ -594,8 +594,8 @@ img {
 
 .overlay {
     position: fixed;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.8);
@@ -687,8 +687,8 @@ $note: "note";
     &::before{
         content: "";
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
         opacity: 0.05;
@@ -739,8 +739,8 @@ $note: "note";
 
 .overlay {
     position: fixed;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.8);
@@ -777,7 +777,7 @@ $note: "note";
 
 $close: "close";
 .#{$close}{width: 3rem; height: 3rem;position: relative; color:inherit;font-size: theme('font.size.xxxl'); line-height: 40px; display: flex; align-items: center; justify-content: center; background-color: transparent;border:none; cursor: pointer;
-    &:before{position: absolute; left: 0;right: 0; top: 0; bottom: 0; margin: auto;content: "+"; transform: rotate(45deg); text-align: center;}
+    &:before{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0; bottom: 0; margin: auto;content: "+"; transform: rotate(45deg); text-align: center;}
     &--small{width:24px; height: 24px;line-height: 20px;font-size: theme('font.size.xl');}
 }
 

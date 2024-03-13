@@ -434,10 +434,10 @@ $section--value: 'section--value';
         margin-#{theme('direction.right','value')}: theme('margin.6');
         border-radius: 50%;
         &.next-slide{
-            &:before{margin-left: -10px;}
+            &:before{margin-#{theme('direction.left','value')}: -10px;}
         }
         &.prev-slide{
-            &:before{margin-left: -4px;}
+            &:before{margin-#{theme('direction.left','value')}: -4px;}
         }
 
       
@@ -467,10 +467,10 @@ body[dir="rtl"]{
     .slider-nav {
         .slick-arrow{
             &.prev-slide{
-                &:before{margin-left: -10px;}
+                &:before{margin-#{theme('direction.left','value')}: -10px;}
             }
             &.next-slide{
-                &:before{margin-left: -4px;}
+                &:before{margin-#{theme('direction.left','value')}: -4px;}
             }
         }
     }

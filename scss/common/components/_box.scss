@@ -132,8 +132,8 @@
 
 .box__tabs li a:after {
     position: absolute;
-    left: 5px;
-    right: 5px;
+    #{theme('direction.left','value')}: 5px;
+    #{theme('direction.right','value')}: 5px;
     bottom: -5px;
     content: "";
     height: 2px;
@@ -200,13 +200,13 @@
         text-align: center;
     }
     .box-list__head .ratings {
-        margin-left: theme('margin.0');
+        margin-#{theme('direction.left','value')}: theme('margin.0');
         width: 100%;
         padding: var(--padding-3) 0;
         margin: var(--margin-3) 0;
         border: 1px solid #ddd;
-        border-right: 0;
-        border-left: 0;
+        border-#{theme('direction.right','value')}: 0;
+        border-#{theme('direction.left','value')}: 0;
     }
     .box-list .box__price {
         margin-bottom: theme('margin.3');
@@ -215,7 +215,7 @@
         font-size: 0;
     }
     .box-list .box-list__head .btn .svg-icon {
-        margin-right: 0;
+        margin-#{theme('direction.right','value')}: 0;
     }
     .box-list .box-list__head .btn--fav {
         font-size: 0;
@@ -245,7 +245,7 @@
 
 @media (max-width:theme('breakpoints.xl','value')){
     .box-list .grid-group .grid{
-        padding-left: theme('padding.0');
+        padding-#{theme('direction.left','value')}: theme('padding.0');
         padding-bottom: theme('padding.1');
     }
 }

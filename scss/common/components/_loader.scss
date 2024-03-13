@@ -51,16 +51,16 @@
     top: 0;
     z-index: 1000;
     bottom: 0;
-    left: 0;
-    right: 0; }
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0; }
 .loading-wrapper .loading {
     width: 100px;
     height: 80px;
     position: fixed;
     top: 50%;
-    left: 50%;
+    #{theme('direction.left','value')}: 50%;
     margin-top: -40px;
-    margin-left: -50px; 
+    margin-#{theme('direction.left','value')}: -50px; 
 }
 .loading-wrapper .loading .inner {
     -webkit-animation: rotate 0.8s linear infinite;
@@ -72,20 +72,20 @@
     position: absolute;
 }
 .loading-wrapper .loading .rotate-one {
-    left: 50%;
-    margin-left: -25px;
+    #{theme('direction.left','value')}: 50%;
+    margin-#{theme('direction.left','value')}: -25px;
     border-top: 2px solid #fff; 
 }
 .loading-wrapper .loading .rotate-two {
     top: -10px;
-    left: 30px;
-    border-left: 2px solid #fff;
+    #{theme('direction.left','value')}: 30px;
+    border-#{theme('direction.left','value')}: 2px solid #fff;
 }
 .loading-wrapper .loading .rotate-three 
 {
     top: -10px;
-    right: 30px;
-    border-right: 2px solid #fff; 
+    #{theme('direction.right','value')}: 30px;
+    border-#{theme('direction.right','value')}: 2px solid #fff; 
 }
 
 @-webkit-keyframes rotate {

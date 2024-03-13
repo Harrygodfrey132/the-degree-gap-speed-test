@@ -18,11 +18,11 @@ $arrow-icon: "arrow-icon";
     background-color: theme('color.white');
     &::before{
         position: absolute;
-        left: 50%;
+        #{theme('direction.left','value')}: 50%;
         top: 50%;
         content: "";
-        border-left: 4px solid transparent;
-        border-right: 4px solid transparent;
+        border-#{theme('direction.left','value')}: 4px solid transparent;
+        border-#{theme('direction.right','value')}: 4px solid transparent;
         border-top: 7px solid currentColor;
         transform: translate(-50%,-50%); 
     }
@@ -195,8 +195,8 @@ $target-data: "target-data";
     @media(max-width:theme('breakpoints.md','value')){
         &.is-expanded{
             position: fixed;
-            left: 0;
-            right: 0;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
             top: 0;
             background: theme('color.white');
             z-index: 11;

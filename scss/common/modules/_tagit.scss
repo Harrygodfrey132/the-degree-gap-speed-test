@@ -4,8 +4,8 @@ $tagit: 'tagit';
 .#{$tagit} {
    &{box-shadow: none!important; border: 1px solid theme('color.gray.300')!important;padding: 1px 5px;
     overflow: auto;
-    margin-left: inherit;
-    margin-right: inherit;
+    margin-#{theme('direction.left','value')}: inherit;
+    margin-#{theme('direction.right','value')}: inherit;
     &.ui-widget-content{border: 1px solid theme('color.gray.300')!important;}
         .tagit-choice{box-shadow: none!important;}
         & .tagit-close{width: 36px; height: 36px; position: absolute; #{theme('direction.right','value')}: 0;top: 0; text-align: center; color: theme('color.black'); cursor: pointer;
@@ -14,8 +14,8 @@ $tagit: 'tagit';
                 -webkit-transform: rotate(45deg);
                 transform: rotate(45deg);
                 position: absolute;
-                left: 0;
-                right: 0;
+                #{theme('direction.left','value')}: 0;
+                #{theme('direction.right','value')}: 0;
                 top: 0;
                 bottom: 0;
                 margin: auto;

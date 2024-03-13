@@ -150,9 +150,8 @@ $chat: "chat";
 
 .#{$chat}{display:flex; flex-wrap: wrap;padding:theme('padding.6') ;width: 100%;
     &--info{position: relative; text-align: center; font-size: 12px; font-style: italic; color: theme('colors.gray.900'); font-weight: 500; margin: theme('margin.1') 0;
-        &:before{position: absolute; left: 0; right: 0; top: 50%; transform: translate(0,-50%); content: ""; background: rgba(0,0,0,0.08);height: 1px;pointer-events: none;}
-        // &:after{position: absolute; left: 50%; transform: translate(-50%,0); content: attr(data-label);top:-2px; background-color: #eee;padding:theme('padding.1') theme('padding.2'); border-radius: theme('radius.curve');}
-        & .span{position: absolute; left: 50%; transform: translate(-50%,-50%);top:50%; background: theme('color.gray.100'); padding:theme('padding.1') theme('padding.2'); border-radius: theme('radius.curve');}
+        &:before{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 50%; transform: translate(0,-50%); content: ""; background: rgba(0,0,0,0.08);height: 1px;pointer-events: none;}    
+        & .span{position: absolute; #{theme('direction.left','value')}: 50%; transform: translate(-50%,-50%);top:50%; background: theme('color.gray.100'); padding:theme('padding.1') theme('padding.2'); border-radius: theme('radius.curve');}
     }
 
     &__user{line-height: 1;}
@@ -188,7 +187,7 @@ $chat: "chat";
     flex-wrap: nowrap; align-items: center;
     position: relative;
     padding:theme('padding.4') theme('padding.4'); overflow: hidden; border-bottom: 1px solid theme('color.gray.200'); border-#{theme('direction.left','value')}: 3px solid transparent;
-    &:before{position: absolute; left: 0;right: 0;top: 0; bottom: 0;content: "";background-color: theme('color.primary'); pointer-events: none; opacity: 0;}
+    &:before{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0;content: "";background-color: theme('color.primary'); pointer-events: none; opacity: 0;}
 
 }
 
@@ -211,8 +210,8 @@ $chat: "chat";
 
 .msg-list__action {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     display: block;
@@ -263,8 +262,8 @@ $chat: "chat";
     position: absolute; background-color: theme('color.white'); border-top-#{theme('direction.right','value')}-radius: theme('radius.1');border-bottom-#{theme('direction.right','value')}-radius: theme('radius.1');
     width: 100%;
 
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     /*display: none*/
@@ -295,7 +294,7 @@ $chat: "chat";
 
 .message-display--positioned.message-display {
     position: absolute;
-    left: 50%;
+    #{theme('direction.left','value')}: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
     width: 100%; box-shadow: none;min-height: 20rem;
@@ -313,8 +312,8 @@ $chat: "chat";
 
 .window__search-form {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     background: #fff;
     box-shadow: 0 10px 10px 0 rgba(0, 0, 0, 0.1);
@@ -367,8 +366,8 @@ $chat: "chat";
 
     html.show-message-details {
         position: fixed;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
         overflow: hidden;
@@ -385,8 +384,8 @@ $chat: "chat";
 
     .message-head {
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         background: #fff;
         z-index: 10;
@@ -394,8 +393,8 @@ $chat: "chat";
 
     .message-reply {
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         bottom: 0;
         background: #fff;
         z-index: 10;
@@ -470,7 +469,7 @@ $chat-attachment: "chat-attachment";
 .msg-meta {
     & .msg-date {
         order: 2;
-        margin-left: auto;
+        margin-#{theme('direction.left','value')}: auto;
         font-size: 11px;
         opacity: 0.7;
         white-space:nowrap;

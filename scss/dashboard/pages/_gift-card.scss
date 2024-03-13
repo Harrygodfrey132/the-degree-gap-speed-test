@@ -13,8 +13,8 @@ $gift-card: "gift-card";
 
     .gift-card__body{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top:0;
         bottom: 0;
         background: theme('color.primary');
@@ -31,7 +31,7 @@ $gift-card: "gift-card";
             content: "";
             pointer-events: none;
             top: -21px;
-            left: -53px;
+            #{theme('direction.left','value')}: -53px;
             width: 220px;
             height: 220px;
             border-radius: 70% 30% 30% 70% / 60% 40% 60% 40%;

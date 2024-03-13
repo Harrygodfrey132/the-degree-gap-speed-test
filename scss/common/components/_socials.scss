@@ -200,8 +200,8 @@ $social-button: "social-button";
     position: absolute;
     opacity: 0;
     z-index: 1;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
 }
@@ -351,8 +351,8 @@ $share: 'share';
                 &{
                     &.is-active:after{
                         position: fixed;
-                        left: 0;
-                        right: 0;
+                        #{theme('direction.left','value')}: 0;
+                        #{theme('direction.right','value')}: 0;
                         top: 0;
                         bottom: 0;
                         content: "";
@@ -396,8 +396,8 @@ $share: 'share';
                     #{theme('direction.right','value')}:1rem;
                     top: -12px;
                     content: "";
-                    border-left: 12px solid transparent;
-                    border-right: 12px solid transparent;
+                    border-#{theme('direction.left','value')}: 12px solid transparent;
+                    border-#{theme('direction.right','value')}: 12px solid transparent;
                     border-bottom: 12px solid theme('color.gray.200');
                     pointer-events: none;
                     z-index: 1;
@@ -408,8 +408,8 @@ $share: 'share';
                     #{theme('direction.right','value')}:1rem;
                     top: -10px;
                     content: "";
-                    border-left: 12px solid transparent;
-                    border-right: 12px solid transparent;
+                    border-#{theme('direction.left','value')}: 12px solid transparent;
+                    border-#{theme('direction.right','value')}: 12px solid transparent;
                     border-bottom: 12px solid #fff;
                     pointer-events: none;
                     z-index: 1;
@@ -419,7 +419,7 @@ $share: 'share';
 
             @media (max-width: theme("breakpoints.xl","value")) {
                 &{
-                    left:50%;
+                    #{theme('direction.left','value')}:50%;
                     top: 50%;
                     position: fixed;
                     max-width: 350px;
@@ -432,7 +432,7 @@ $share: 'share';
                     visibility: hidden;
                     &:after{
                         position: absolute;
-                        right: 0;
+                        #{theme('direction.right','value')}: 0;
                         top: -40px;
                         width: 40px;
                         height: 40px;
@@ -457,8 +457,8 @@ $share: 'share';
                     #{theme('direction.right','value')}:1rem;
                     top: -10px;
                     content: "";
-                    border-left: 12px solid transparent;
-                    border-right: 12px solid transparent;
+                    border-#{theme('direction.left','value')}: 12px solid transparent;
+                    border-#{theme('direction.right','value')}: 12px solid transparent;
                     border-bottom: 12px solid #fff;
                     pointer-events: none;
                     z-index: 1;
@@ -469,7 +469,7 @@ $share: 'share';
 
             @media (max-width: theme("breakpoints.xl","value")) {
                 &{
-                    left:50%;
+                    #{theme('direction.left','value')}:50%;
                     top: 50%;
                     position: fixed;
                     max-width: 350px;
@@ -482,7 +482,7 @@ $share: 'share';
                     visibility: hidden;
                     &:after{
                         position: absolute;
-                        right: 0;
+                        #{theme('direction.right','value')}: 0;
                         top: -40px;
                         width: 40px;
                         height: 40px;

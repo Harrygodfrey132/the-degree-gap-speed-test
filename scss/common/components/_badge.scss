@@ -36,8 +36,8 @@ $badge: "badge";
     min-width: 1.5em;
     height: 1.5em;
     border-radius: 1.5em;
-    padding-left: theme('padding.5');
-    padding-right: theme('padding.5');
+    padding-#{theme('direction.left','value')}: theme('padding.5');
+    padding-#{theme('direction.right','value')}: theme('padding.5');
     margin-#{theme('direction.left','value')}: theme('margin.2');
     content: attr(data-count);
     font-size: theme('font.size.p');
@@ -47,7 +47,7 @@ $badge: "badge";
     pointer-events: none;
   }
   &:not(:first-child){margin-#{theme('direction.right','value')}: theme('margin.1')}
-  &:before{background-color: currentColor; position: absolute; left: 0; right: 0; top: 0; bottom: 0;content: ""; pointer-events: none;opacity: 0.15;transition: all 0.4s;}
+  &:before{background-color: currentColor; position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0; bottom: 0;content: ""; pointer-events: none;opacity: 0.15;transition: all 0.4s;}
   @media (min-width: theme("breakpoints.sm","value")) {
     &:hover:before{opacity: 0.14;}
   }

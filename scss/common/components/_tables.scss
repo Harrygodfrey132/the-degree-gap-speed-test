@@ -225,7 +225,7 @@ $flex-cell: "flex-cell";
 
 .table-scroll {
   overflow: auto;
-  white-space: nowrap;
+  //white-space: nowrap;
   .actions-group{
     flex-wrap: nowrap;
   }
@@ -286,8 +286,8 @@ $flex-cell: "flex-cell";
     padding-bottom: 4rem;
     .table-panel table{
       border-radius: 0;
-      border-left: 0;
-      border-right: 0;
+      border-#{theme('direction.left','value')}: 0;
+      border-#{theme('direction.right','value')}: 0;
     }
   }
   .is-order-open{

@@ -28,7 +28,6 @@
 <div class="session">
     <div class="session__head">
         <div class="session-infobar">
-
             <div class="d-block d-sm-none">
                 <a href="<?php echo MyUtility::makeUrl('Classes'); ?>" class="page-back d-inline-block padding-top-1 padding-bottom-3">
                     <svg class="icon icon--back margin-right-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -37,56 +36,55 @@
 
                     <?php echo Label::getLabel('LBL_Back_to_My_Classes'); ?></a>
             </div>
-
-            <div class="row justify-content-between align-items-center">
-                <div class="col-xl-8 col-lg-8 col-sm-12">
-                    <div class="session-infobar__top">
-                        <h4>
-                            <?php
-                            echo $class['grpcls_title'];
-                            echo ' <span class="color-primary">' . $class['statusText'] . '</span> ';
-                            echo (!empty($class['user_id'])) ? Label::getLabel('LBL_WITH') : ' ';
-                            ?>
-                        </h4>                        
-                    </div>
-                    <div class="session-infobar__middle margin-top-3 d-flex align-items-center gap-2">
-                        <div class="profile-meta">
-                            <div class="profile-meta__media">
-                                <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
-                                    <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                </span>
-                            </div>
-                            <div class="profile-meta__details">
-                                <h6 class="bold-600"><?php echo $class['first_name'] . ' ' . $class['last_name']; ?></h6>
-                            </div>
+            <div class="session-infobar__top gap-2">
+                <h4>
+                    <?php
+                    echo $class['grpcls_title'];
+                    echo ' <span class="color-primary">' . $class['statusText'] . '</span> ';
+                    echo (!empty($class['user_id'])) ? Label::getLabel('LBL_WITH') : ' ';
+                    ?>
+                </h4> 
+                <div class="d-flex align-items-center ">
+                    <div class="profile-meta flex-nowrap">
+                        <div class="profile-meta__media">
+                            <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
+                                <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                            </span>
                         </div>
-                        <?php if (count($learners) > 1) { ?>
-                            <div class="more-dropdown">
-                                <a class="menu__item-trigger trigger-js color-secondary" href="#more-stud">&nbsp;<?php echo ' +' . (count($learners) - 1) . ' ' . Label::getLabel('LBL_More'); ?></a>
-                                <ul class="menu__dropdown more--dropdown" id="more-stud">
-                                    <?php
-                                    foreach ($learners as $learner) {
-                                        if ($learner['user_id'] == $class['order_user_id']) {
-                                            continue;
-                                        }
-                                    ?>
-                                        <li>
-                                            <div class="profile-meta">
-                                                <div class="profile-meta__media">
-                                                    <span class="avtar avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
-                                                        <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                                    </span>
-                                                </div>
-                                                <div class="profile-meta__details">
-                                                    <h4 class="bold-600"><?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?></h4>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    <?php } ?>
-                                </ul>
-                            </div>
-                        <?php } ?>
+                        <div class="profile-meta__details">
+                            <h6 class="bold-600"><?php echo $class['first_name'] . ' ' . $class['last_name']; ?></h6>
+                        </div>
                     </div>
+                    <?php if (count($learners) > 1) { ?>
+                        <div class="more-dropdown">
+                            <a class="menu__item-trigger trigger-js color-secondary" href="#more-stud">&nbsp;<?php echo ' +' . (count($learners) - 1) . ' ' . Label::getLabel('LBL_More'); ?></a>
+                            <ul class="menu__dropdown more--dropdown" id="more-stud">
+                                <?php
+                                foreach ($learners as $learner) {
+                                    if ($learner['user_id'] == $class['order_user_id']) {
+                                        continue;
+                                    }
+                                ?>
+                                    <li>
+                                        <div class="profile-meta">
+                                            <div class="profile-meta__media">
+                                                <span class="avtar avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
+                                                    <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                                </span>
+                                            </div>
+                                            <div class="profile-meta__details">
+                                                <h4 class="bold-600"><?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?></h4>
+                                            </div>
+                                        </div>
+                                    </li>
+                                <?php } ?>
+                            </ul>
+                        </div>
+                    <?php } ?>
+                </div>                       
+            </div>      
+            <div class="row justify-content-between align-items-center margin-top-4">
+                <div class="col-xl-8 col-lg-8 col-sm-12">                                 
                     <div class="session-infobar__bottom">
                         <?php if (!empty($class['grpcls_starttime_unix'])) { ?>
                             <div class="session-time">
