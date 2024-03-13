@@ -661,7 +661,6 @@ ul {
       overflow: hidden; } }
   @media (min-width: 576px) {
     .box--checkout {
-      height: 100vh;
       overflow: auto;
       -webkit-box-shadow: none !important;
               box-shadow: none !important; } }
