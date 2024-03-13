@@ -221,7 +221,7 @@ $submitBtn = $frm->getField('btn_submit');
                     lat: lat,
                     lng: lng
                 },
-                zoom: 17,
+                zoom: 16,
                 mapTypeControl: true,
             };
             const map = new google.maps.Map(document.getElementById("map"), mapOpt);
