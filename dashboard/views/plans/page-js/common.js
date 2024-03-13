@@ -33,7 +33,7 @@
     };
     viewAssignedPlan = function (planId, recordId, type) {
         fcom.ajax(fcom.makeUrl('Plans', 'viewAssignedPlan', [planId, recordId, type]), '', function (t) {
-            $.yocoachmodal(t,{ 'size': 'modal-xl' });
+            $.yocoachmodal(t,{ 'size': 'modal-md' });
         });
     };
     searchPlans = function (frm) {
