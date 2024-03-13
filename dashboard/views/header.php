@@ -24,7 +24,7 @@ $stickyDemoHeader = MyUtility::isDemoUrl() ? 'sticky-demo-header' : '';
         $jsVariables = CommonHelper::htmlEntitiesDecode($jsVariables);
         $sslUsed = (FatApp::getConfig('CONF_USE_SSL', FatUtility::VAR_BOOLEAN, false)) ? 1 : 0;
         $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '');
-        $mainDashboardClass = (($controllerName == 'Teacher' || $controllerName == 'Learner') && $actionName == "index") ? "main-dashboard" : '';
+        $mainDashboardClass = (($controllerName == 'Teacher' || $controllerName == 'Learner' || $controllerName == 'Affiliate') && $actionName == "index") ? "main-dashboard" : '';
         ?>
         <script type="text/javascript">
             const LEARNER = <?php echo User::LEARNER; ?>;
