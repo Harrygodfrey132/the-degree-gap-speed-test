@@ -179,6 +179,7 @@ $(document).ready(function () {
         });
     };
     signinSetup = function (frm) {
+        fcom.process();
         if (!$(frm).validate()) {
             return;
         }
@@ -197,6 +198,7 @@ $(document).ready(function () {
         });
     };
     signupSetup = function (frm) {
+        fcom.process();
         if (!$(frm).validate()) {
             return;
         }

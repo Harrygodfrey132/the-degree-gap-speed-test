@@ -173,6 +173,7 @@ $(document).ready(function () {
         });
     };
     signinSetup = function (frm) {
+        fcom.process();
         if (!$(frm).validate()) {
             return;
         }
