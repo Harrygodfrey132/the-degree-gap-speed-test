@@ -78,7 +78,7 @@ body.payment{background-color: theme('color.gray.100');}
 }
 .payment-from .siteForm input.ccCvvBox {
 	width: 119px;
-	margin-right: 10px;
+	margin-#{theme('direction.right','value')}: 10px;
 	float: #{theme('direction.left','value')};
 }
 .total-pay {
@@ -183,8 +183,8 @@ body.payment{background-color: theme('color.gray.100');}
 
 .payments-container-inactive:before {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     background: rgba(255, 255, 255, 0.9);

@@ -35,10 +35,9 @@ echo $form->getFormTag();
     <h5><?php echo Label::getLabel('LBL_RESCHEDULE_LESSON'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
-<div class="modal-body">
+<div class="modal-body padding-bottom-5 padding-top-0">
     <div class="calendar-view scheduled-lesson-popup">
-        <div class="box">
-
+        <div class="box mt-4">
             <?php echo $commentField->getHTML(); ?>
         </div>
         <div class="calendar-view__head">

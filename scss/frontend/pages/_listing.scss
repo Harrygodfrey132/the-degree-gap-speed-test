@@ -220,7 +220,7 @@ $filter-form: "filter-form";
             height: 8px;
             width: 8px;
             background: transparent;
-            border-right: 2px solid theme('color.black');
+            border-#{theme('direction.right','value')}: 2px solid theme('color.black');
             border-bottom: 2px solid theme('color.black');
             transform: translateY(-60%) rotate(45deg);
             #{theme('direction.right','value')}: 15px;
@@ -374,7 +374,7 @@ $filter-form: "filter-form";
 
 .show-filters-js {
     @media(max-width: theme('breakpoints.md','value')){
-        &{position: fixed; left: 0; right: 0; bottom: 0; top: 0;}
+        &{position: fixed; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; bottom: 0; top: 0;}
     }
     .#{$filter-form}{
         @media(max-width: theme('breakpoints.md','value')){
@@ -558,7 +558,7 @@ $filter-secondary: "filter-secondary";
             height: 8px;
             width: 8px;
             background: transparent;
-            border-right: 2px solid theme('color.gray.500');
+            border-#{theme('direction.right','value')}: 2px solid theme('color.gray.500');
             border-bottom: 2px solid theme('color.gray.500');
             transform: translateY(-50%) rotate(45deg);
             #{theme('direction.right','value')}: 24px;
@@ -596,7 +596,7 @@ $filter-secondary: "filter-secondary";
     .filter__body {
         position: absolute;
         top: 100%;
-        left: 0px;
+        #{theme('direction.left','value')}: 0px;
         background: #fff;
         box-shadow: 0 5px 7px rgba(0,0,0,0.08);
         z-index: 1;
@@ -732,7 +732,7 @@ $filter-secondary: "filter-secondary";
                 height: 8px;
                 width: 8px;
                 background: transparent;
-                border-right: 2px solid theme('color.dark');
+                border-#{theme('direction.right','value')}: 2px solid theme('color.dark');
                 border-bottom: 2px solid theme('color.dark');
                 transform:translateY(-60%) rotate(45deg);
                 #{theme('direction.right','value')}: 5px;
@@ -856,7 +856,7 @@ $filter-secondary: "filter-secondary";
             height: 8px;
             width: 8px;
             background: transparent;
-            border-right: 2px solid theme('color.dark');
+            border-#{theme('direction.right','value')}: 2px solid theme('color.dark');
             border-bottom: 2px solid theme('color.dark');
             transform: rotate(45deg);
             #{theme('direction.right','value')}: 15px;
@@ -875,7 +875,7 @@ $filter-secondary: "filter-secondary";
             position: relative;
             b{
                 white-space: nowrap;
-                margin-right: theme('margin.1');
+                margin-#{theme('direction.right','value')}: theme('margin.1');
             }
         }
         &{
@@ -977,8 +977,8 @@ $box__primary: "box__primary";
         &:after{
             content:"";
             position: absolute;
-            left: 0;
-            right: 0;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
             top: 0;
             bottom: 0;
             background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 5%, rgba(255, 255, 255, 0) 60%);
@@ -1232,7 +1232,7 @@ $offers-ui: "offers-ui";
         visibility: hidden;
         position: absolute;
         bottom: -27px;
-        left: 50%;
+        #{theme('direction.left','value')}: 50%;
         transform: translatex(-50%);
     }
 
@@ -1383,7 +1383,7 @@ $offers-ui: "offers-ui";
                     height: 2px;
                     background: theme('color.primary');
                     bottom: 0;
-                    left: 50%;
+                    #{theme('direction.left','value')}: 50%;
                     transform: translateX(-50%);
                 }
             }
@@ -1612,7 +1612,7 @@ $offers-ui: "offers-ui";
 }
 
 .btn--filters-js.is-active{
-    &::after{position: fixed; left: 0; right: 0; top: 0; bottom: 0; content: ""; background-color: rgba(0,0,0,0.8);z-index: 12;}
+    &::after{position: fixed; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0; bottom: 0; content: ""; background-color: rgba(0,0,0,0.8);z-index: 12;}
 }
 
 
@@ -1675,7 +1675,7 @@ $offers-ui: "offers-ui";
 .search-field{
     position: relative;
     .input-search{
-        padding-left: theme('padding.12');
+        padding-#{theme('direction.left','value')}: theme('padding.12');
         margin-bottom: theme('margin.4');
         border-radius: 0;
     }
@@ -1683,7 +1683,7 @@ $offers-ui: "offers-ui";
         width: 20px;
         height: 20px;
         position: absolute;
-        left: 12px;
+        #{theme('direction.left','value')}: 12px;
         top: 10px;
         fill: theme('color.gray.600');
     }
@@ -1733,7 +1733,7 @@ $offers-ui: "offers-ui";
     &{position: relative; display: inline-flex; align-items: center;
       &__trigger{display: flex; align-items: center; color: theme('color.third'); font-weight: theme('font.weight.medium');text-decoration:underline; text-decoration-style: dashed; text-underline-offset: 3px; cursor: pointer; padding: theme('padding.2');
                  @media(max-width: theme('breakpoints.xl','value')){
-                     &.is-active:after{position: fixed; left: 0;right: 0; top: 0; bottom: 0; background-color: rgba(0,0,0,0.8); content: "";z-index: 100;}
+                     &.is-active:after{position: fixed; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0; bottom: 0; background-color: rgba(0,0,0,0.8); content: "";z-index: 100;}
                  }
 
 
@@ -1745,8 +1745,8 @@ $offers-ui: "offers-ui";
 
 
                 @media(max-width: theme('breakpoints.xl','value')){
-                    &{position: fixed; left:50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000; width: auto;
-                      &:before{position: absolute; right: 0;top: -50px; width: 40px; height: 40px; content: "+"; transform: rotate(45deg); color: #fff; font-size: 2.4rem; text-align: center; pointer-events: none;}
+                    &{position: fixed; #{theme('direction.left','value')}:50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000; width: auto;
+                      &:before{position: absolute; #{theme('direction.right','value')}: 0;top: -50px; width: 40px; height: 40px; content: "+"; transform: rotate(45deg); color: #fff; font-size: 2.4rem; text-align: center; pointer-events: none;}
                     }
                 }
 
@@ -1789,7 +1789,7 @@ $status: "status";
             &__badge{background-color: theme('color.green');
                 &:before{content: "";
                     top: -10px;
-                    left: -10px;bottom:-10px; right:-10px;
+                    #{theme('direction.left','value')}: -10px;bottom:-10px; #{theme('direction.right','value')}:-10px;
                     background-color:theme('color.green');
                     border-radius: 100%;
                     animation-fill-mode: both;

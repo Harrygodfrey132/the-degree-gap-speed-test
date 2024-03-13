@@ -1378,29 +1378,23 @@ p {
 .selection--select .selection__trigger {
   pointer-events: none; }
 
-.submit-row {
-  -webkit-box-pack: end;
-      -ms-flex-pack: end;
-          justify-content: flex-end; }
+.submit-row .field_cover {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 1rem; }
+
+@media (max-width: 576px) {
   .submit-row .field_cover {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
     -ms-flex-wrap: wrap;
-        flex-wrap: wrap;
-    gap: 1rem; }
-  @media (max-width: 576px) {
-    .submit-row .field_cover {
-      display: -webkit-box;
-      display: -ms-flexbox;
-      display: flex;
-      -webkit-box-pack: justify;
-          -ms-flex-pack: justify;
-              justify-content: space-between;
-      -ms-flex-wrap: wrap;
-          flex-wrap: wrap; }
-      .submit-row .field_cover input {
-        width: auto; } }
+        flex-wrap: wrap; }
+    .submit-row .field_cover input {
+      width: auto; } }
 
 .profile-media .avtar {
   border: 1px solid var(--color-gray-200); }
@@ -2156,9 +2150,9 @@ iframe#st_gdpr_iframe {
 
 .screen-chat {
   position: absolute;
-  left: 0;
   top: 0;
   bottom: 0;
+  left: 0;
   right: 0;
   z-index: 1000;
   background: #fff; }
@@ -2177,9 +2171,9 @@ iframe#st_gdpr_iframe {
 
 .chat-container {
   position: absolute;
-  left: 0;
   top: 0;
   bottom: 0;
+  left: 0;
   right: 0; }
 
 .chat-container:before {
@@ -2200,8 +2194,8 @@ iframe#st_gdpr_iframe {
 
 body.is-screen-on {
   position: fixed;
-  left: 0;
   top: 0;
+  left: 0;
   right: 0;
   bottom: 0; }
 
@@ -2271,9 +2265,9 @@ div.tagsinput div {
 
 .screen {
   position: fixed;
-  left: 0;
   top: 91px;
   bottom: 0;
+  left: 0;
   right: 0;
   z-index: 10;
   background: #fff; }
@@ -2291,9 +2285,9 @@ div.tagsinput div {
 
 .screen .screen__left:before {
   position: absolute;
-  left: 0;
   top: 0;
   bottom: 0;
+  left: 0;
   right: 0;
   content: "";
   background: rgba(0, 0, 0, 0.6); }
@@ -2425,7 +2419,8 @@ div.tagsinput div {
       right: 0;
       z-index: 3;
       height: 100vh;
-      width: 100%; } }
+      width: 100%;
+      min-width: 0; } }
 
 .status-bar {
   border-radius: var(--radius-0);
@@ -2963,6 +2958,26 @@ div.tagsinput div {
 
 .gap-2 {
   gap: 1rem; }
+
+.img-description {
+  display: inline-block;
+  padding: 20px;
+  background: #fff;
+  width: 100%;
+  text-align: center; }
+
+.img-description .btn {
+  margin: 5px; }
+
+.rotator-info {
+  display: inline-block;
+  width: 100%;
+  padding: 0 0 20px 0; }
+
+.rotator-actions {
+  display: inline-block;
+  background: #fff;
+  width: 100%; }
 
 .list-container {
   position: relative; }
@@ -4365,7 +4380,14 @@ div.tagsinput div {
               flex-direction: column-reverse; } }
   @media (min-width: 576px) {
     .session {
-      height: 100vh; } }
+      min-height: 100vh;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+          -ms-flex-direction: column;
+              flex-direction: column; } }
 
 .session-infobar {
   padding: var(--padding-4) 0;
@@ -4483,26 +4505,19 @@ div.tagsinput div {
       margin: 0; } }
 
 .sesson-window {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center top;
   border-radius: var(--radius-2);
   overflow: hidden; }
-  @media (min-width: 576px) {
-    .sesson-window {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0; } }
-  @media (max-width: 576px) {
-    .sesson-window {
-      height: 100%; } }
   .sesson-window::before {
     position: absolute;
-    left: 0;
     top: 0;
     bottom: 0;
+    left: 0;
     right: 0;
     content: "";
     -webkit-backdrop-filter: blur(10px);
@@ -4587,10 +4602,16 @@ div.tagsinput div {
 .session__body {
   position: relative;
   width: 100%;
-  height: calc(100% - 90px); }
-  @media (max-width: 991px) {
-    .session__body {
-      height: calc(100% - 150px); } }
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column; }
   @media (max-width: 576px) {
     .session__body {
       height: 80vh; } }

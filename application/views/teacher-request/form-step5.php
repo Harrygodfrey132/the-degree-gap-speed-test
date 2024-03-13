@@ -42,7 +42,7 @@
                 </div>
             <?php } ?>
             <div class="block-content__body">
-                <div class="message-display message--resume message--confirmetion">
+                <div class="message-display message--resume message--confirmetion m-4">
                     <div class="message-display__icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160">
                         <defs>

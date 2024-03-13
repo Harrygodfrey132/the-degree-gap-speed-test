@@ -154,7 +154,7 @@ $filter-item: "filter-item";
     }
     &__select{position: relative; height: 30px; line-height: 30px;font-weight: theme('font.weight.normal');
         &--arrow{ padding-#{theme('direction.right','value')}: theme('padding.5');
-            &:after{position: absolute;#{theme('direction.right','value')}:0;top:48%; width:8px; height:8px; content: "";border-right: 1px solid #999; border-bottom: 1px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
+            &:after{position: absolute;#{theme('direction.right','value')}:0;top:48%; width:8px; height:8px; content: "";border-#{theme('direction.right','value')}: 1px solid #999; border-bottom: 1px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
         }
     }
    
@@ -164,8 +164,8 @@ $filter-item: "filter-item";
        
         @media (min-width:theme('breakpoints.sm','value')){
             &{
-                    top: 100%;left:0; right:0; z-index: 2; padding-top:theme('padding.6'); 
-                    &:before{position: absolute; #{theme('direction.left','value')}: 1rem; top: 10px; content: ""; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;}
+                    top: 100%;#{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; z-index: 2; padding-top:theme('padding.6'); 
+                    &:before{position: absolute; #{theme('direction.left','value')}: 1rem; top: 10px; content: ""; border-#{theme('direction.left','value')}: 12px solid transparent; border-#{theme('direction.right','value')}: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;}
 
                 }
             }
@@ -314,7 +314,7 @@ $filters-layout: "filters-layout";
     
     @media (max-width:theme('breakpoints.sm','value')){
 
-        &__item-first{ position: absolute; left: 0;right: 0;top: 0; border-bottom: 1px solid theme('color.gray.200'); background-color: #fff;z-index: 1;max-width: 100%;
+        &__item-first{ position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; border-bottom: 1px solid theme('color.gray.200'); background-color: #fff;z-index: 1;max-width: 100%;
         }  
 
         &__item-fifth{
@@ -376,7 +376,7 @@ $select-option: "select-option";
      color: theme('color.gray.600');border: 1px solid theme('color.gray.200');text-transform: capitalize;
 
     
-        &:after{position: absolute; #{theme('direction.right','value')}: 1rem; top:50%; content: "";height: 12px; width: 6px; border-right: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: translateY(-65%) rotate(45deg); pointer-events: none;}
+        &:after{position: absolute; #{theme('direction.right','value')}: 1rem; top:50%; content: "";height: 12px; width: 6px; border-#{theme('direction.right','value')}: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: translateY(-65%) rotate(45deg); pointer-events: none;}
     
 
         @media(max-width:theme('breakpoints.sm','value')){
@@ -596,8 +596,8 @@ $filter-actions: "filter-actions";
     height: 46px; overflow: hidden;
     &:before{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         bottom: 0;
         top: 0;
         content: "";
@@ -693,7 +693,7 @@ $filters-more: "filters-more";
                             & .#{$filter-item}{ 
                                 &__label{font-weight: theme('font.weight.medium'); color: theme('color.primary');}
                             }
-                            &:after{position: absolute; top: 0; bottom: 0; right: 0; content: ""; background-color:  theme('color.white');width: 5px; pointer-events: none;z-index: 1;}
+                            &:after{position: absolute; top: 0; bottom: 0; #{theme('direction.right','value')}: 0; content: ""; background-color:  theme('color.white');width: 5px; pointer-events: none;z-index: 1;}
                         }
                 }
 
@@ -806,9 +806,9 @@ $sorting-options: "sorting-options";
     }
 
     @media (max-width:theme('breakpoints.sm','value')){
-        &{background-color: theme('color.secondary');color:#fff; display: flex; align-items: center; border-radius: theme('radius.round');  position: fixed; left:15px; right: 15px;  bottom: 80px;z-index: 1; max-width: 400px; margin: 0 auto;
+        &{background-color: theme('color.secondary');color:#fff; display: flex; align-items: center; border-radius: theme('radius.round');  position: fixed; #{theme('direction.left','value')}:15px; #{theme('direction.right','value')}: 15px;  bottom: 80px;z-index: 1; max-width: 400px; margin: 0 auto;
             &__item{flex: 1;
-                &:first-child{border-right: 1px solid theme('color.gray.100');}
+                &:first-child{border-#{theme('direction.right','value')}: 1px solid theme('color.gray.100');}
             
                 & .btn.btn--filters{width: 100%; display: flex; align-items: center; background:none; color: theme('color.white'); font-size: 13px; font-weight: theme('font.weight.medium');padding: theme('padding.4') theme('padding.3');
                     
@@ -855,7 +855,7 @@ $sorting-action: "sorting-action";
         }
 
         @media (min-width:theme('breakpoints.sm','value')){
-            &:before{position: absolute;#{theme('direction.right','value')}:0.5rem;top: 50%; width:8px; height:8px; content: "";border-right: 2px solid #999; border-bottom: 2px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
+            &:before{position: absolute;#{theme('direction.right','value')}:0.5rem;top: 50%; width:8px; height:8px; content: "";border-#{theme('direction.right','value')}: 2px solid #999; border-bottom: 2px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
         }
         &.is-active:after{position: fixed; inset: 0; background-color: rgba(0,0,0,0.5);content: "";z-index: 11;}
     }
@@ -863,7 +863,7 @@ $sorting-action: "sorting-action";
         &{
             position: absolute; top: 100%; #{theme('direction.right','value')}:0; padding-top:theme('padding.6'); z-index: 12;
             @media (min-width:theme('breakpoints.sm','value')){
-                &:before{position: absolute; #{theme('direction.right','value')}: 1rem; top: 10px; content: ""; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;z-index: 1;}
+                &:before{position: absolute; #{theme('direction.right','value')}: 1rem; top: 10px; content: ""; border-#{theme('direction.left','value')}: 12px solid transparent; border-#{theme('direction.right','value')}: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;z-index: 1;}
             }
               
 
@@ -883,7 +883,7 @@ $sorting-action: "sorting-action";
     }
 }
 
-body.sort-active{position: fixed; left: 0; right: 0; top: 0;bottom: 0; overflow: hidden;
+body.sort-active{position: fixed; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0;bottom: 0; overflow: hidden;
     .header{z-index: inherit;}
 }
 
@@ -906,7 +906,7 @@ body.sort-active{position: fixed; left: 0; right: 0; top: 0;bottom: 0; overflow:
             &{background-color:transparent; position: static; 
                 
                & > .filter-dropdown__body{padding: 0;}
-               & > .filter-dropdown__footer{position: fixed; left: 0;right: 0; bottom: 0;background-color: #fff;z-index: 1;}
+               & > .filter-dropdown__footer{position: fixed; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; bottom: 0;background-color: #fff;z-index: 1;}
             }
         }
 
@@ -919,7 +919,7 @@ $filter-panel: "filter-panel";
 .#{$filter-panel}{
 
     
-    &__footer{position: absolute; left: 0;right: 0; bottom: 0; background-color: #fff; padding: theme('padding.4');z-index: 1; border-top: 1px solid theme('color.gray.200');}
+    &__footer{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; bottom: 0; background-color: #fff; padding: theme('padding.4');z-index: 1; border-top: 1px solid theme('color.gray.200');}
         
             
  
@@ -935,7 +935,7 @@ $filter-panel: "filter-panel";
                 &:after{pointer-events: none; position: absolute; #{theme('direction.left','value')}: 200px;top: 0; bottom: 0; background-color: #eee; content: ""; width: 1px;}
                 &:before{pointer-events: none; position: absolute; #{theme('direction.left','value')}: 0;top: 0; bottom: 0; background-color: #F9F9F9; content: ""; width:200px;z-index: 0;}
             }
-            position: fixed; left: 50%;top: 50%; z-index: 1000; background-color: #fff; transform: translate3d(0, 100%, 0px) translate(-50%, -50%); transition: all 0.3s;
+            position: fixed; #{theme('direction.left','value')}: 50%;top: 50%; z-index: 1000; background-color: #fff; transform: translate3d(0, 100%, 0px) translate(-50%, -50%); transition: all 0.3s;
             max-width: 800px; max-height: 80px; width: 100%; opacity: 0; visibility: hidden; min-height: 84%;z-index: 10;
             &__head{display: flex; align-items: center; justify-content: space-between;padding: theme('padding.4') theme('padding.4') 0; height: 52px;position: relative; background-color: #fff;z-index: 1;}
             &__body{height: calc(100% - 52px); position: relative; padding-bottom: 60px; padding-top:70px; overflow: auto;position: relative;
@@ -954,7 +954,7 @@ $filter-panel: "filter-panel";
                 &:after{pointer-events: none; position: absolute; #{theme('direction.left','value')}: 150px;top: 0; bottom: 0; background-color: #eee; content: ""; width: 1px;}
                 &:before{pointer-events: none; position: absolute; #{theme('direction.left','value')}: 0;top: 0; bottom: 0; background-color: #F9F9F9; content: ""; width:150px;z-index: 0;}
 
-                left: 0; right: 0;top: 0; bottom: 0; min-height: 1%; max-width: 100%; max-height: 100%;transform: translate3d(0, 100%, 0px) translate(0, 0);
+                #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; min-height: 1%; max-width: 100%; max-height: 100%;transform: translate3d(0, 100%, 0px) translate(0, 0);
 
             }
 

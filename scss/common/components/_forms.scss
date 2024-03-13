@@ -337,13 +337,13 @@ input[type=file] {
 .checkbox .input-helper:before, .checkbox .input-helper:after {
     content: "";
     position: absolute;
-    left: 8px;
+    #{theme('direction.left','value')}: 8px;
     bottom: 5px;
     width: 0;
     height: 2px;
     background: var(--color-secondary);
     border-radius: 3px;
-    transform-origin: center left;
+    transform-origin: center #{theme('direction.left','value')};
     transition: width 200ms ease;
 }
 
@@ -355,7 +355,7 @@ input[type=file] {
 
 .checkbox .input-helper:before{
     transform: rotate(42deg);
-    left: 5px;
+    #{theme('direction.left','value')}: 5px;
     bottom: 9.1px;
     transition-delay: 180ms;
     border-radius: 3px 0 0 3px;
@@ -484,11 +484,11 @@ textarea[disabled] {
 .checkbox{
     .input-helper{
         &::before{
-            left: 3px;
+            #{theme('direction.left','value')}: 3px;
             bottom: 6.1px;
         }
         &::after{
-           left: 6px;
+            #{theme('direction.left','value')}: 6px;
             bottom: 3px;
         }
     }
@@ -579,59 +579,62 @@ html[dir="rtl"],body[dir="rtl"]{
      & .caption-wraper{display: none;}
     }
 }
-.modal{
-    .form-buttons-group{
-        & .field_cover {
-            justify-content: end;
-            input{
-                ~ input{
-                    margin-#{theme('direction.left','value')}: auto;  
-                }
-            }
-        }  
-    }   
-}
+// .modal{
+//     .form-buttons-group{
+//         & .field_cover {
+//             justify-content: end;
+//             input{
+//                 ~ input{
+//                     margin-#{theme('direction.left','value')}: auto;  
+//                 }
+//             }
+//         }  
+//     }   
+// }
 
-.modal{
-    .form--rtl{
-        .form-buttons-group{
-            & .field_cover {
-                input{
-                    ~ input{
-                        margin-#{theme('direction.right','value')}: auto;  
-                        margin-#{theme('direction.left','value')}: 0;  
-                    }
-                }
-            }  
-        }
-    }
-}
+// .modal{
+//     .form--rtl{
+//         .form-buttons-group{
+//             & .field_cover {
+//                 input{
+//                     ~ input{
+//                         margin-#{theme('direction.right','value')}: auto;  
+//                         margin-#{theme('direction.left','value')}: 0;  
+//                     }
+//                 }
+//             }  
+//         }
+//     }
+// }
 
-.modal{
-    .form--ltr{
-        .form-buttons-group{
-            & .field_cover {
-                input{
-                    ~ input{
-                        margin-#{theme('direction.right','value')}: auto;  
-                        margin-#{theme('direction.left','value')}: 0;  
-                    }
-                }
-            }  
-        }
-    }
-}
+// .modal{
+//     .form--ltr{
+//         .form-buttons-group{
+//             & .field_cover {
+//                 input{
+//                     ~ input{
+//                         margin-#{theme('direction.right','value')}: auto;  
+//                         margin-#{theme('direction.left','value')}: 0;  
+//                     }
+//                 }
+//             }  
+//         }
+//     }
+// }
 .submit-row{
     .field_cover {
         width: 100%;
         display: flex;
         flex-wrap:wrap; 
         gap: 1rem; 
-        input{
-            ~ input{
-                margin-#{theme('direction.left','value')}: auto;  
-                ~ input{margin: 0;} 
-            }
-        }
+        // input{
+        //     ~ input{
+        //         margin-#{theme('direction.left','value')}: auto;  
+        //         ~ input{margin: 0;} 
+        //     }
+        // }
     }  
+}
+.gap-1{
+    gap: 1rem;
 }

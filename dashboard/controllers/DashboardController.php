@@ -31,6 +31,7 @@ class DashboardController extends MyAppController
             FatApp::redirectUser(MyUtility::makeUrl('TeacherRequest', 'form', [], CONF_WEBROOT_FRONTEND));
         }
         if ($this->siteUserType == User::AFFILIATE) {
+            MyUtility::setUserType(User::AFFILIATE);
             if(!User::isAffiliateEnabled()){
                 FatUtility::exitWithErrorCode(404);
             }
@@ -41,9 +42,22 @@ class DashboardController extends MyAppController
                 if (FatUtility::isAjaxCall()) {
                     FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
                 }
-                FatUtility::exitWithErrorCode(404);
+                Message::addErrorMessage(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+                FatApp::redirectUser(MyUtility::makeUrl('Affiliate'));
             }
         }
+        
+    }
+
+    public function switchProfile()
+    {
+        if ($this->siteUserType == User::AFFILIATE) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+        }
+        $userType = FatApp::getPostedData('user_type', FatUtility::VAR_STRING, User::LEARNER);
+        MyUtility::setUserType($userType);
+        $controller = ($userType == User::LEARNER) ? 'Learner' : 'Teacher';
+        FatUtility::dieJsonSuccess(['msg' => '', 'url' => MyUtility::makeUrl($controller)]);
     }
 
     /**

@@ -2,10 +2,10 @@
 
 .screen-chat {
     position: absolute;
-    left: 0;
     top: 0;
     bottom: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     z-index: 1000;
     background: #fff;
 }
@@ -25,10 +25,10 @@
 
 .chat-container {
     position: absolute;
-    left: 0;
     top: 0;
     bottom: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
 }
 
 .chat-container:before {
@@ -40,8 +40,8 @@
 
 .chat-container .cometChatBox {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
 }
@@ -52,9 +52,9 @@
 
 body.is-screen-on {
     position: fixed;
-    left: 0;
     top: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
 }
 
@@ -105,8 +105,8 @@ div.tagsinput div {
 }
 
 .form-search.form-search--single input {
-    border-left-color: transparent;
-    border-right-color: transparent;
+    border-#{theme('direction.left','value')}-color: transparent;
+    border-#{theme('direction.right','value')}-color: transparent;
     height: 60px;
 }
 
@@ -129,8 +129,8 @@ div.tagsinput div {
     width: 16px;
     height: 16px;
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     margin: auto;
@@ -138,10 +138,10 @@ div.tagsinput div {
 
 .screen {
     position: fixed;
-    left: 0;
     top: 91px;
     bottom: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     z-index: 10;
     background: #fff;
 }
@@ -160,10 +160,10 @@ div.tagsinput div {
 
 .screen .screen__left:before {
     position: absolute;
-    left: 0;
     top: 0;
     bottom: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     content: "";
     background: rgba(0, 0, 0, 0.6);
 }
@@ -242,15 +242,15 @@ div.tagsinput div {
         top: auto;
         position: relative;
         bottom: auto;
-        left: auto;
-        right: auto;
+        #{theme('direction.left','value')}: auto;
+        #{theme('direction.right','value')}: auto;
     }
 
     .screen .screen__left {
         position: relative;
         height: 740px;
-        right: auto;
-        left: auto;
+        #{theme('direction.right','value')}: auto;
+        #{theme('direction.left','value')}: auto;
         top: auto;
         bottom: auto;
     }
@@ -260,8 +260,8 @@ div.tagsinput div {
         width: 100%;
         top: auto;
         bottom: auto;
-        left: auto;
-        right: auto;
+        #{theme('direction.left','value')}: auto;
+        #{theme('direction.right','value')}: auto;
         border: none;
         padding: 0 0;
         margin: 20px 0 0;

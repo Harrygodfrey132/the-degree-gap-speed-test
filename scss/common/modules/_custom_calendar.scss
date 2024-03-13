@@ -445,8 +445,8 @@ $dashboard-calendar: "dashboard-calendar";
                            }
                            &::before{
                                position: absolute;
-                               left: 0;
-                               right: 0;
+                               #{theme('direction.left','value')}: 0;
+                               #{theme('direction.right','value')}: 0;
                                bottom: 0;
                                top: 0;
                                content: "";
@@ -463,8 +463,8 @@ $dashboard-calendar: "dashboard-calendar";
                            background: transparent;
                            &::before{
                                position: absolute;
-                               left: 0;
-                               right: 0;
+                               #{theme('direction.left','value')}: 0;
+                               #{theme('direction.right','value')}: 0;
                                bottom: 0;
                                top: 0;
                                content: "";

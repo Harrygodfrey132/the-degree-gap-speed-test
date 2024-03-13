@@ -18,7 +18,7 @@ class CartController extends LoggedUserController
     {
 
         parent::__construct($action);
-        if($this->siteUserType == user::AFFILIATE){
+        if($this->siteUserType == USER::AFFILIATE){
             MyUtility::dieJsonError(Label::getLabel('LBL_PLEASE_LOGIN_AS_LEARNER'));
         }
     }

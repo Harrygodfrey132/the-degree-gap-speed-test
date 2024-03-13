@@ -17,8 +17,8 @@
 .video iframe,
 .video .video__enlarge .svg-icon svg {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     margin: auto;
@@ -38,8 +38,8 @@
     width: 26px;
     height: 26px;
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     margin: auto;
@@ -205,8 +205,8 @@
     #{theme('direction.right','value')}: 15px;
     top: 50%;
     content: "";
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
+    border-#{theme('direction.left','value')}: 5px solid transparent;
+    border-#{theme('direction.right','value')}: 5px solid transparent;
     border-top: 5px solid #999;
     margin: -2px 0 0;
 }
@@ -468,10 +468,10 @@
 
     .video iframe {
         position: relative;
-        left: auto;
+        #{theme('direction.left','value')}: auto;
         top: auto;
         bottom: auto;
-        right: auto;
+        #{theme('direction.right','value')}: auto;
     }
 }
 
@@ -549,12 +549,12 @@
     .slick-arrow{top: calc(50% - 160px);
         &.slick-next{#{theme('direction.right','value')}:1.2rem;
             &:before{border-color: #000;}
-            &:after{width: 24px;height: 24px;position: absolute;left: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-#{theme('direction.right','value')}: 2px solid #fff; margin-#{theme('direction.left','value')}:-15px; transform: rotate(-45deg);}
+            &:after{width: 24px;height: 24px;position: absolute;#{theme('direction.left','value')}: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-#{theme('direction.right','value')}: 2px solid #fff; margin-#{theme('direction.left','value')}:-15px; transform: rotate(-45deg);}
             
         }
         &.slick-prev{#{theme('direction.left','value')}:1.2rem;
             &:before{border-color: #000;}
-            &:after{width: 24px;height: 24px;position: absolute;left: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-#{theme('direction.right','value')}: 2px solid #fff; margin-#{theme('direction.left','value')}:-3px; transform: rotate(135deg );}
+            &:after{width: 24px;height: 24px;position: absolute;#{theme('direction.left','value')}: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-#{theme('direction.right','value')}: 2px solid #fff; margin-#{theme('direction.left','value')}:-3px; transform: rotate(135deg );}
         }
     }
 
@@ -565,10 +565,10 @@ body[dir="rtl"]{
     .author-slider{
         .slick-arrow{
             &.slick-next{
-              &:after{transform: rotate(45deg);margin-left:-3px;}
+              &:after{transform: rotate(45deg);margin-#{theme('direction.left','value')}:-3px;}
             }
             &.slick-prev{
-               &:after{ transform: rotate(-135deg);margin-left:-15px;}
+               &:after{ transform: rotate(-135deg);margin-#{theme('direction.left','value')}:-15px;}
             }
         }
     
@@ -918,7 +918,7 @@ body[dir="rtl"]{
     display: flex;
     align-items: center;
     .calendar-actions{
-        margin-left: theme('margin.8');
+        margin-#{theme('direction.left','value')}: theme('margin.8');
         display: flex;
         .btn{
             border-color: theme('color.gray.300');
@@ -937,7 +937,7 @@ body[dir="rtl"]{
     margin-#{theme('direction.left','value')}: theme('margin.3');
     .btn{
         &:first-child{
-            border-right: transparent;
+            border-#{theme('direction.right','value')}: transparent;
         }
     }
 }
@@ -1044,7 +1044,7 @@ body[dir="rtl"]{
         li{
             flex: 0 0 25%;
             max-width: 25%;
-            padding-left: theme('padding.8');
+            padding-#{theme('direction.left','value')}: theme('padding.8');
 
             @media(max-width: theme('breakpoints.xl','value')){
                 flex: 0 0 33.33%;
@@ -1057,7 +1057,7 @@ body[dir="rtl"]{
             &:before{
                 width: 15px;
                 height: 2px;
-                border-left: unset;
+                border-#{theme('direction.left','value')}: unset;
                 border-bottom: 2px solid theme('color.primary');
                 transform: unset;
                 top: 7px;
@@ -1159,8 +1159,8 @@ body[dir="rtl"]{
             select {
                 border: none;
                 background-image: none;
-                padding-left: 30px;
-                padding-right: 30px;
+                padding-#{theme('direction.left','value')}: 30px;
+                padding-#{theme('direction.right','value')}: 30px;
                 color: inherit;
                 background-color: transparent;
                 &:focus{
@@ -1172,7 +1172,7 @@ body[dir="rtl"]{
                 position: absolute;
                 width: 7px;
                 height: 7px;
-                border-left: 2px solid theme('color.dark');
+                border-#{theme('direction.left','value')}: 2px solid theme('color.dark');
                 border-bottom: 2px solid theme('color.dark');
                 #{theme('direction.right','value')}: 9px;
                 top: 15px;
@@ -1322,7 +1322,7 @@ body[dir="rtl"]{
         height: 8px;
         width: 8px;
         background: transparent;
-        border-right: 2px solid theme('color.dark');
+        border-#{theme('direction.right','value')}: 2px solid theme('color.dark');
         border-bottom: 2px solid theme('color.dark');
         transform: rotate(45deg);
         #{theme('direction.right','value')}: 15px;

@@ -24,7 +24,7 @@ $stickyDemoHeader = MyUtility::isDemoUrl() ? 'sticky-demo-header' : '';
         $jsVariables = CommonHelper::htmlEntitiesDecode($jsVariables);
         $sslUsed = (FatApp::getConfig('CONF_USE_SSL', FatUtility::VAR_BOOLEAN, false)) ? 1 : 0;
         $websiteName = FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '');
-        $mainDashboardClass = (($controllerName == 'Teacher' || $controllerName == 'Learner') && $actionName == "index") ? "main-dashboard" : '';
+        $mainDashboardClass = (($controllerName == 'Teacher' || $controllerName == 'Learner' || $controllerName == 'Affiliate') && $actionName == "index") ? "main-dashboard" : '';
         ?>
         <script type="text/javascript">
             const LEARNER = <?php echo User::LEARNER; ?>;
@@ -256,12 +256,12 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                                 <?php if (!empty($profileProgress['isProfileCompleted'])) { ?>
                                                     <a href="<?php echo MyUtility::makeFullUrl('teachers', 'view', [$siteUser['user_username']], CONF_WEBROOT_FRONTEND); ?>" class="btn btn--bordered color-third btn--block margin-top-2"><?php echo label::getLabel('LBL_View_Public_Profile'); ?></a>
                                                 <?php } ?>
-                                                <a href="<?php echo MyUtility::makeUrl('Learner'); ?>" class="btn btn--third btn--block margin-top-4"><?php echo label::getLabel('LBL_Switch_to_Learner_Profile'); ?></a>
+                                                <a href="javascript:void(0);" onclick="switchProfile('<?php echo User::LEARNER ?>');" class="btn btn--third btn--block margin-top-4"><?php echo label::getLabel('LBL_Switch_to_Learner_Profile'); ?></a>
                                                 <?php
                                             }
                                             if ($siteUserType == User::LEARNER && ($siteUser['user_is_teacher'] == AppConstant::YES || $siteUser['user_registered_as'] == User::TEACHER)) {
                                                 ?>
-                                                <a href="<?php echo MyUtility::makeUrl('Teacher'); ?>" class="btn btn--third btn--block margin-top-4"><?php echo label::getLabel('LBL_Switch_to_Teacher_Profile'); ?></a>
+                                                <a href="javascript:void(0);" onclick="switchProfile('<?php echo User::TEACHER ?>');" class="btn btn--third btn--block margin-top-4"><?php echo label::getLabel('LBL_Switch_to_Teacher_Profile'); ?></a>
                                             <?php }
                                             ?>
                                         </div>

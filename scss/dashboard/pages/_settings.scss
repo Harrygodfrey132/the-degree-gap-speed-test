@@ -4,7 +4,7 @@ $infobar: "infobar";
     background-color: theme('color.white'); position: relative;  border-radius: theme('radius.0'); box-shadow: theme('boxShadow.all'); padding: theme('padding-6'); margin-bottom: theme('margin-4'); 
     &__media{
         &-icon{width: 3.5rem; height: 3.5rem; border-radius: theme('radius.round');display: flex; align-items: center; justify-content: center;overflow: hidden; position: relative;z-index: 1;
-            &:before{position: absolute; left: 0; right: 0; top: 0; bottom: 0; content: "";z-index: -1;}
+            &:before{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0; bottom: 0; content: "";z-index: -1;}
         }
         &-icon--alert{color:theme('color.black'); font-size: theme('font.size.xxxl'); font-weight: 700;
             &:before{ background-color: theme('color.yellow');}
@@ -38,7 +38,7 @@ $infobar: "infobar";
         }
         }
         &-icon--tick{color:theme('color.primary');
-            &:before{position: absolute; left: 0; right: 0; top: 0; bottom: 0; content: "";opacity: 0.1;background-color: currentColor;}
+            &:before{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0; bottom: 0; content: "";opacity: 0.1;background-color: currentColor;}
         }
     }
     @media(max-width:theme('breakpoints.sm','value')){
@@ -73,7 +73,7 @@ $infobar__media-icon--tick: "infobar__media-icon--tick";
         height: 17px;
         width: 9px;
         border-bottom: 2px solid currentColor;
-        border-right: 2px solid currentColor;
+        border-#{theme('direction.right','value')}: 2px solid currentColor;
         #{theme('direction.left','value')}: 20px;
         top: 13px;
     }
@@ -157,7 +157,7 @@ $selection: "selection";
      &-input, input{position: absolute; opacity: 0;}
      &-action{display: flex;align-items: center; justify-content: space-between; width: 100%;color: theme('color.gray.800');}
      &-icon{position: relative;width: 16px; height: 16px;display: block; border-radius: theme('radius.round'); background-color: currentColor; opacity: 0.3;
-        &:before{width:9px; height: 5px; position: absolute;top:48%; left:38%; border-left:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
+        &:before{width:9px; height: 5px; position: absolute;top:48%; #{theme('direction.left','value')}:38%; border-#{theme('direction.left','value')}:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
      }
 
     &-input:checked ~ &-action{color: theme('color.secondary'); font-weight: 600;}
@@ -179,7 +179,7 @@ $selection: "selection";
 
 $submit-row: "submit-row";
 .#{$submit-row}{
-    justify-content: flex-end;
+    //justify-content: flex-end;
     .field_cover{
         display: flex;
         flex-wrap: wrap;
@@ -187,7 +187,8 @@ $submit-row: "submit-row";
     }
     @media(max-width:theme('breakpoints.sm','value')){
         &{
-            .field_cover{display: flex; justify-content: space-between; flex-wrap: wrap;
+            .field_cover{display: flex;  flex-wrap: wrap;
+                // justify-content: space-between;
                 & input{width:auto;}
             }
         }
@@ -448,8 +449,8 @@ $sale-stat__count: "sale-stat__count";
 .select__dropdown {
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
     width: 100%;
     border: none;
@@ -656,7 +657,7 @@ $table-sticky-scroll: 'table-sticky-scroll';
         th{padding: theme('padding.4') theme('padding.4');font-weight: theme('font.weight.medium');background-color: theme('color.white')!important; 
             box-shadow:inset 0 1px 0 0 rgba(0, 0, 0, 0.1);}
         td{padding: theme('padding.1')  theme('padding.4'); border: none;background-color: theme('color.white');}
-        & .first-child{ position: sticky; left: 0; z-index: 2; top: 0; width: 100px; min-width: 100px; text-align: #{theme('direction.left','value')};}
+        & .first-child{ position: sticky; #{theme('direction.left','value')}: 0; z-index: 2; top: 0; width: 100px; min-width: 100px; text-align: #{theme('direction.left','value')};}
         tbody tr:first-child td{padding-top: theme('padding.8'); box-shadow:inset 0 1px 0 0 rgba(0, 0, 0, 0.1);}
         tbody tr:last-child td{padding-bottom: theme('padding.8');box-shadow:inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);}
 

@@ -39,8 +39,8 @@
 
 .list-container .list .list__action {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     display: block;
@@ -112,12 +112,12 @@
       &{border-spacing: 0 theme('padding.4');border-collapse: separate;
       
         & td{ box-shadow: 0 4px 6px -4px rgba(0,0,0,0.1);
-          &:first-child{border-top-left-radius:theme('radius.1');border-bottom-left-radius:theme('radius.1');}
-          &:last-child{border-top-right-radius:theme('radius.1');border-bottom-right-radius:theme('radius.1');}
+          &:first-child{border-top-#{theme('direction.left','value')}-radius:theme('radius.1');border-bottom-#{theme('direction.left','value')}-radius:theme('radius.1');}
+          &:last-child{border-top-#{theme('direction.right','value')}-radius:theme('radius.1');border-bottom-#{theme('direction.right','value')}-radius:theme('radius.1');}
         }
         & th{
-          &:first-child{border-top-left-radius:theme('radius.1');border-bottom-left-radius:theme('radius.1');}
-          &:last-child{border-top-right-radius:theme('radius.1');border-bottom-right-radius:theme('radius.1');}
+          &:first-child{border-top-#{theme('direction.left','value')}-radius:theme('radius.1');border-bottom-#{theme('direction.left','value')}-radius:theme('radius.1');}
+          &:last-child{border-top-#{theme('direction.right','value')}-radius:theme('radius.1');border-bottom-#{theme('direction.right','value')}-radius:theme('radius.1');}
         }
       
       }
@@ -177,7 +177,7 @@
     .table-listing tr{display: inline-block;width: 100%;background: #fff;margin: 0 0 10px 0;}
 .table-listing td{display: inline-block;width: 100%;padding:15px; font-size: 14px;}   
 .table-listing .listing__desc{ line-height: 1.6;}
-.table-listing td.td--check{width: auto;padding-right: 0;padding-bottom: 0;}
+.table-listing td.td--check{width: auto;padding-#{theme('direction.right','value')}: 0;padding-bottom: 0;}
 .table-listing td.td--avtar{width: auto;padding-bottom: 0;}  
 .controls li a, .controls li > span{padding: 12px;} 
 
@@ -219,7 +219,7 @@
 .controls li {
     display: inline-block;
     vertical-align: top;
-    border-right: 1px solid #e9e8eb;
+    border-#{theme('direction.right','value')}: 1px solid #e9e8eb;
 }
 
 .controls li:last-child {

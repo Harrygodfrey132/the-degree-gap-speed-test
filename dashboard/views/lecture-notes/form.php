@@ -4,7 +4,7 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->setFormTagAttribute('onsubmit', 'setupNotes(this); return(false);');
 ?>
 <div class="modal-header">
-    <h5 class="mr-4"><?php echo Label::getLabel('LBL_SETUP_NOTES'); ?></h5>
+    <h5 class="mb-0"><?php echo Label::getLabel('LBL_SETUP_NOTES'); ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
 </div>
 <div class="modal-body">

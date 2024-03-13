@@ -2,7 +2,7 @@
 (function () {
     scheduleForm = function (lessonId) {
         fcom.ajax(fcom.makeUrl('Lessons', 'scheduleForm'), {lessonId: lessonId}, function (response) {
-            $.yocoachmodal(response,{ 'size': 'modal-xl' });
+            $.yocoachmodal(response,{ 'size': 'modal-xl'});
         });
     };
     scheduleSetup = function (frm) {

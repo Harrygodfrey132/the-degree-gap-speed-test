@@ -48,12 +48,8 @@ $ub_paypal_email_address->developerTags['col'] = 8;
             </div>
         </div>
         <div class="form__actions">
-            <div class="d-flex align-items-center justify-content-between">
-                <div>
-                </div>
-                <div>
+            <div class="d-flex align-items-center gap-1">
                     <?php echo $frm->getFieldHTML('btn_submit'); ?>
-                </div>
             </div>
         </div>
         </form>

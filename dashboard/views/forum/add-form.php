@@ -212,7 +212,7 @@ $slugFld->setFieldTagAttribute('onchange', 'formatSlug(this);');
                         </div>
                     </div>
                 </div>
-                <div class="row justify-content-end">
+                <div class="row">
                     <div class="col-auto">
                         <div class="field-set">
                             <div class="field-wraper form-buttons-group">

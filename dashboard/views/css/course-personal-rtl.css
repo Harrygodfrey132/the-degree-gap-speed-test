@@ -20,8 +20,8 @@
           box-shadow: 0px 3px 3px #0000000f; }
   @media (min-width: 1199px) {
     .header-primary {
-      padding-left: var(--padding-10);
-      padding-right: var(--padding-10); }
+      padding-right: var(--padding-10);
+      padding-left: var(--padding-10); }
       .header-primary__left {
         width: 70%; }
         .header-primary__left .page-title {
@@ -65,7 +65,7 @@
   @media (max-width: 576px) {
     .header-logo {
       top: 1.2rem;
-      left: 1rem; } }
+      right: 1rem; } }
   .header-logo img {
     position: absolute;
     right: 0;
@@ -98,7 +98,7 @@
         stroke: var(--color-green); }
   .percent__media {
     position: absolute;
-    left: 50%;
+    right: 50%;
     top: 50%;
     -webkit-transform: translate(-50%, -50%);
         -ms-transform: translate(-50%, -50%);
@@ -108,8 +108,8 @@
 @media (max-width: 1199px) {
   html.is-toggle {
     position: fixed;
-    left: 0;
     right: 0;
+    left: 0;
     top: 0;
     bottom: 0;
     overflow: hidden; } }
@@ -127,10 +127,10 @@
 .course-progress.is-completed .course-progress__content h6 {
   display: inline-block;
   position: relative;
-  padding-right: var(--padding-4); }
+  padding-left: var(--padding-4); }
   .course-progress.is-completed .course-progress__content h6:after {
     position: absolute;
-    right: 0;
+    left: 0;
     top: 6px;
     content: "";
     width: 5px;
@@ -138,7 +138,7 @@
     -webkit-transform: rotate(45deg);
         -ms-transform: rotate(45deg);
             transform: rotate(45deg);
-    border-right: 1px solid currentColor;
+    border-left: 1px solid currentColor;
     border-bottom: 1px solid currentColor; }
 
 .course-progress.is-completed .percent__media {
@@ -174,8 +174,8 @@
   @media (max-width: 1199px) {
     .course-progress__trigger.is-active:after {
       position: fixed;
-      left: 0;
       right: 0;
+      left: 0;
       top: 0;
       bottom: 0;
       content: "";
@@ -211,8 +211,8 @@
       left: 1rem;
       top: -12px;
       content: "";
-      border-left: 12px solid transparent;
       border-right: 12px solid transparent;
+      border-left: 12px solid transparent;
       border-bottom: 12px solid var(--color-gray-200);
       pointer-events: none;
       z-index: 1; }
@@ -221,15 +221,15 @@
       left: 1rem;
       top: -10px;
       content: "";
-      border-left: 12px solid transparent;
       border-right: 12px solid transparent;
+      border-left: 12px solid transparent;
       border-bottom: 12px solid #fff;
       pointer-events: none;
       z-index: 1; } }
 
 @media (max-width: 1199px) {
   .course-progress__target {
-    left: 50%;
+    right: 50%;
     top: 50%;
     position: fixed;
     max-width: 400px;
@@ -244,7 +244,7 @@
     visibility: hidden; }
     .course-progress__target:after {
       position: absolute;
-      right: 0;
+      left: 0;
       top: -40px;
       width: 40px;
       height: 40px;
@@ -271,8 +271,8 @@
     @media (max-width: 1199px) {
       .account__trigger.is-active:after {
         position: fixed;
-        left: 0;
         right: 0;
+        left: 0;
         top: 0;
         bottom: 0;
         content: "";
@@ -296,8 +296,8 @@
       left: 0.6rem;
       top: -8px;
       content: "";
-      border-left: 12px solid transparent;
       border-right: 12px solid transparent;
+      border-left: 12px solid transparent;
       border-bottom: 12px solid #fff;
       pointer-events: none;
       z-index: 1; }
@@ -501,7 +501,7 @@ p {
       pointer-events: none;
       width: 8px;
       height: 8px;
-      border-right: 2px solid currentColor;
+      border-left: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       -webkit-transform: rotate(45deg);
           -ms-transform: rotate(45deg);
@@ -546,22 +546,22 @@ p {
       border: 1px solid transparent;
       border-radius: var(--radius-round);
       position: absolute;
-      left: -4px;
+      right: -4px;
       top: -4px;
       bottom: -4px;
-      right: -4px;
+      left: -4px;
       content: "";
       -webkit-transition: all 0.4s;
       transition: all 0.4s;
       pointer-events: none; }
     .lecture-checkbox__view:after {
       position: absolute;
-      left: 6px;
+      right: 6px;
       top: 1px;
       content: "";
       width: 5px;
       height: 10px;
-      border-right: 1px solid var(--color-white);
+      border-left: 1px solid var(--color-white);
       border-bottom: 1px solid var(--color-white);
       -webkit-transform: rotate(45deg);
           -ms-transform: rotate(45deg);
@@ -612,8 +612,8 @@ p {
       margin: 0; }
   .lecture.is-active:after {
     position: absolute;
-    left: 0;
     right: 0;
+    left: 0;
     top: 0;
     bottom: 0;
     content: "";
@@ -783,11 +783,11 @@ p {
     border-left: 0; }
     .directions-next__control:before {
       position: absolute;
-      left: 50%;
+      right: 50%;
       top: 50%;
       width: 12px;
       height: 12px;
-      border-right: 2px solid currentColor;
+      border-left: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       -webkit-transform: translate(-50%, -50%) rotate(-45deg);
           -ms-transform: translate(-50%, -50%) rotate(-45deg);
@@ -829,11 +829,11 @@ p {
     border-right: 0; }
     .directions-prev__control:before {
       position: absolute;
-      left: 50%;
+      right: 50%;
       top: 50%;
       width: 12px;
       height: 12px;
-      border-left: 2px solid currentColor;
+      border-right: 2px solid currentColor;
       border-top: 2px solid currentColor;
       -webkit-transform: translate(-50%, -50%) rotate(-45deg);
           -ms-transform: translate(-50%, -50%) rotate(-45deg);
@@ -997,8 +997,8 @@ p {
     cursor: pointer; }
     .form-search .form-reset:before {
       position: absolute;
-      left: 0;
       right: 0;
+      left: 0;
       top: 0;
       bottom: 0;
       margin: auto;
@@ -1121,7 +1121,7 @@ p {
   .teaches__media {
     width: 24px; }
   .teaches__content {
-    width: calc(100% - 30px); }
+    width: calc(100% - 150px); }
 
 .footer {
   display: block; }

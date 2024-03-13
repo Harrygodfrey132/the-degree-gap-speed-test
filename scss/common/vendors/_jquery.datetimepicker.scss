@@ -170,8 +170,8 @@
 	margin-top: 0;
 	&:before{
 		position: absolute; #{theme('direction.left','value')}:50%; top:0; content: ""; pointer-events: none; 
-            border-left: 5px solid transparent;
-            border-right: 5px solid transparent; 
+            border-#{theme('direction.left','value')}: 5px solid transparent;
+            border-#{theme('direction.right','value')}: 5px solid transparent; 
             
             border-bottom:7px solid #666;margin-top: -1px;
 	}
@@ -184,8 +184,8 @@
 
 	&:before{
 		position: absolute; #{theme('direction.left','value')}:50%; top:0; content: ""; pointer-events: none; 
-            border-left: 5px solid transparent;
-            border-right: 5px solid transparent; 
+            border-#{theme('direction.left','value')}: 5px solid transparent;
+            border-#{theme('direction.right','value')}: 5px solid transparent; 
             
             border-top:7px solid #666;margin-top: 5px;
 	}
@@ -272,8 +272,8 @@
 	min-width:75px; border: 1px solid theme('color.gray.300'); margin:0 5px;height: 34px; border-radius: theme('radius.1');
 	& > span{ display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative;
 		&:after{position: absolute; #{theme('direction.right','value')}: 0;top: 50%; content: ""; margin-top: -2px;
-			border-left: 5px solid transparent;
-            border-right: 5px solid transparent; 
+			border-#{theme('direction.left','value')}: 5px solid transparent;
+            border-#{theme('direction.right','value')}: 5px solid transparent; 
             
             border-top:6px solid #999;}
 	}
@@ -285,8 +285,8 @@
 	min-width:75px; border: 1px solid theme('color.gray.300'); margin:0 5px; height: 34px; border-radius: theme('radius.1');
 	& > span{ display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative;
 		&:after{position: absolute; #{theme('direction.right','value')}: 0;top: 50%; content: ""; margin-top: -2px;
-			border-left: 5px solid transparent;
-            border-right: 5px solid transparent; 
+			border-#{theme('direction.left','value')}: 5px solid transparent;
+            border-#{theme('direction.right','value')}: 5px solid transparent; 
             
             border-top:6px solid #999;}
 	}

@@ -34,7 +34,7 @@ class ReferController extends DashboardController
         $frm = $this->getSearchForm();
         $creditBalance = User::getRewardBalance($this->siteUserId);               
       
-        if($this->siteUserType == user::AFFILIATE){
+        if($this->siteUserType == USER::AFFILIATE){
             $creditBalance = 0;
         }
        
@@ -102,7 +102,7 @@ class ReferController extends DashboardController
         if (!$post = $frm->getFormDataFromArray($post)) {
             MyUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        if($this->siteUserType == user::AFFILIATE){
+        if($this->siteUserType == USER::AFFILIATE){
             $html =  'refer/search-referees.php';
 
             $srch = new SearchBase(User::DB_TBL, 'user');
@@ -139,7 +139,7 @@ class ReferController extends DashboardController
         $srch->setPageSize(AppConstant::PAGESIZE);
         $this->sets([
             'frm' => $frm,
-            'records' => ($this->siteUserType == user::AFFILIATE)? FatApp::getDb()->fetchAll($srch->getResultSet()) : $srch->fetchAndFormat(),
+            'records' => ($this->siteUserType == USER::AFFILIATE)? FatApp::getDb()->fetchAll($srch->getResultSet()) : $srch->fetchAndFormat(),
             'recordCount' => $srch->recordCount(),
             'post' => $post
         ]);
@@ -149,7 +149,7 @@ class ReferController extends DashboardController
    
     public function redeemPoints()
     {
-        if($this->siteUserType == user::AFFILIATE){
+        if($this->siteUserType == USER::AFFILIATE){
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $rewardPoints = new RewardPoint($this->siteUserId);
@@ -167,13 +167,12 @@ class ReferController extends DashboardController
     private function getSearchForm()
     {
         $frm = new Form('frmRewardPointSearch');
-        if($this->siteUserType == user::AFFILIATE){
-            $frm->addTextBox(Label::getLabel('LBL_NAME'), 'keyword');
-            $frm->addDateField(Label::getLabel('LBL_Date_From'), 'date_from', '', ['readonly' => 'readonly', 'class' => 'field--calender']);
-            $frm->addDateField(Label::getLabel('LBL_Date_To'), 'date_to', '', ['readonly' => 'readonly', 'class' => 'field--calender']);          
-        }
-        else{
-            $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'repnt_comment', '', ['placeholder' => Label::getLabel('LBL_KEYWORD')], Label::getLabel('LBL_Keyword'));      
+        if ($this->siteUserType == USER::AFFILIATE) {
+            $frm->addTextBox(Label::getLabel('LBL_USER'), 'keyword', '');
+            $frm->addDateField(Label::getLabel('LBL_Date_From'), 'date_from', '');
+            $frm->addDateField(Label::getLabel('LBL_Date_To'), 'date_to', '');          
+        } else {
+            $frm->addTextBox(Label::getLabel('LBL_KEYWORD'), 'repnt_comment', '');      
             $frm->addSelectBox(Label::getLabel('LBL_TYPE'), 'repnt_type', RewardPoint::getTypes(), '', [], Label::getLabel('LBL_SELECT_TYPE'));           
         }
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
@@ -201,7 +200,7 @@ class ReferController extends DashboardController
     private function validateReferRequest()
     {
         switch($this->siteUserType){
-            case user::AFFILIATE:
+            case USER::AFFILIATE:
                     return FatApp::getConfig('CONF_ENABLE_AFFILIATE_MODULE' , FatUtility::VAR_INT, 0) ;
                 break;
             default:

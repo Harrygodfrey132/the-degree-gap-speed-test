@@ -58,8 +58,8 @@ $nav: "nav";
                 #{theme('direction.right','value')}:1.5rem;
                 top: 50%;
                 content: "";
-                border-left: 4px solid transparent;
-                border-right: 4px solid transparent;
+                border-#{theme('direction.left','value')}: 4px solid transparent;
+                border-#{theme('direction.right','value')}: 4px solid transparent;
                 border-top: 5px solid currentColor; margin-top: -2px;
             }
            
@@ -86,8 +86,8 @@ $nav: "nav";
 
                 & .svg-icon{
                     position: absolute;
-                    left: 0;
-                    right: 0;
+                    #{theme('direction.left','value')}: 0;
+                    #{theme('direction.right','value')}: 0;
                     top: 0;
                     bottom: 0;
                     margin: auto;
@@ -180,8 +180,8 @@ $nav: "nav";
  
 
     .nav.nav--primary > ul > li.nav__dropdown.nav__dropdown--account .nav__dropdown-target {
-        right: 0;
-        left: auto;
+        #{theme('direction.left','value')}: auto;
+        #{theme('direction.right','value')}: 0;
 
     }
 }
@@ -234,8 +234,8 @@ $nav: "nav";
 
     html.show-nav-js, html.show-dashboard-js {
         position: fixed;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
     }
@@ -290,8 +290,8 @@ $nav: "nav";
 
     .nav.nav--actions > ul > li > a img {
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
         margin: auto;
@@ -318,8 +318,8 @@ $nav: "nav";
     }
 
     .nav.nav--actions > ul > li .nav__dropdown-target {
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         position: fixed;
         top: 0;
         bottom: 0;
@@ -332,8 +332,8 @@ $nav: "nav";
 
     html.show-dropdown-js {
         position: fixed;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
         overflow: hidden;

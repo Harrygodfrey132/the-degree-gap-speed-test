@@ -165,7 +165,7 @@ $toggle-control: 'toggle-control';
 
     &__action{padding: theme('padding.5'); padding-#{theme('direction.right','value')}: theme('padding.12'); position: relative; min-height: 60px; cursor: pointer;
         &:after{position: absolute; #{theme('direction.right','value')}: theme('margin.6'); top: theme('margin.6'); content: ""; pointer-events: none; width:8px; height: 8px;
-             border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);}
+             border-#{theme('direction.right','value')}: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);}
              & h6{margin: 0 0 8px;
                 @media(max-width: theme('breakpoints.xl','value')){
                     &{font-size: 13px;}
@@ -196,8 +196,8 @@ $lecture-checkbox: 'lecture-checkbox';
     &{position: relative; cursor: pointer;
        
         &__view{position: relative;width:18px; height:18px; display: block;border: 1px solid theme('color.gray.300');  border-radius: theme('radius.round'); transition: all 0.4s; background-color: theme('color.white'); z-index: 1;
-            &:before{border: 1px solid transparent; border-radius: theme('radius.round'); position: absolute; left: -4px; top: -4px; bottom: -4px; right: -4px; content: "";transition: all 0.4s;pointer-events: none;}
-            &:after{position: absolute; left:6px; top:1px;  content: ""; width:5px; height: 10px; border-right: 1px solid theme('color.white');border-bottom: 1px solid theme('color.white'); transform: rotate(45deg); visibility: hidden; opacity: 0;transition: all 0.4s;pointer-events: none;}
+            &:before{border: 1px solid transparent; border-radius: theme('radius.round'); position: absolute; #{theme('direction.left','value')}: -4px; top: -4px; bottom: -4px; #{theme('direction.right','value')}: -4px; content: "";transition: all 0.4s;pointer-events: none;}
+            &:after{position: absolute; #{theme('direction.left','value')}:6px; top:1px;  content: ""; width:5px; height: 10px; border-#{theme('direction.right','value')}: 1px solid theme('color.white');border-bottom: 1px solid theme('color.white'); transform: rotate(45deg); visibility: hidden; opacity: 0;transition: all 0.4s;pointer-events: none;}
         }
 
 
@@ -230,7 +230,7 @@ $lecture: 'lecture';
             & p{margin: 0;}
         }
         &.is-active{
-            &:after{position: absolute; left: 0;right: 0;top: 0; bottom: 0;content: ""; pointer-events: none; background-color: theme('color.primary'); opacity: 0.05;}
+            &:after{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0;content: ""; pointer-events: none; background-color: theme('color.primary'); opacity: 0.05;}
         }
         
 
@@ -393,7 +393,7 @@ $directions: 'directions';
 
     &-next{position: absolute; #{theme('direction.right','value')}: 0; top: 50%; transform: translateY(-50%); color: theme('color.white'); display: flex; align-items: center;z-index: 1;
         &__control{width: 40px;height: 50px; position: relative; display: block; border: 1px solid theme('color.gray.800'); background-color:rgba(0,0,0,0.6); border-#{theme('direction.right','value')}: 0; 
-            &:before{position: absolute;left: 50%; top: 50%; width: 12px; height: 12px; border-right: 2px solid currentColor;border-bottom: 2px solid currentColor; transform: translate(-50%,-50%) rotate(-45deg);content: "";}
+            &:before{position: absolute;#{theme('direction.left','value')}: 50%; top: 50%; width: 12px; height: 12px; border-#{theme('direction.right','value')}: 2px solid currentColor;border-bottom: 2px solid currentColor; transform: translate(-50%,-50%) rotate(-45deg);content: "";}
         }
         @media(min-width:theme('breakpoints.xl','value')){
             &:hover{background-color:rgba(0,0,0,1);
@@ -412,7 +412,7 @@ $directions: 'directions';
 
     &-prev{z-index: 1;position: absolute; #{theme('direction.left','value')}: 0; top: 50%; transform: translateY(-50%); color: theme('color.white');display: flex; align-items: center;
         &__control{width: 40px;height: 50px; position: relative; display: block; border: 1px solid theme('color.gray.800'); background-color:rgba(0,0,0,0.6); border-#{theme('direction.left','value')}: 0; 
-            &:before{position: absolute;left: 50%; top: 50%; width: 12px; height: 12px; border-left: 2px solid currentColor;border-top: 2px solid currentColor; transform: translate(-50%,-50%) rotate(-45deg);content: "";}
+            &:before{position: absolute;#{theme('direction.left','value')}: 50%; top: 50%; width: 12px; height: 12px; border-#{theme('direction.left','value')}: 2px solid currentColor;border-top: 2px solid currentColor; transform: translate(-50%,-50%) rotate(-45deg);content: "";}
         }
         @media(min-width:theme('breakpoints.xl','value')){
             &:hover{background-color:rgba(0,0,0,1);
@@ -543,7 +543,8 @@ $form-search: "form-search";
             
             $form-reset: "form-reset";
             .#{$form-reset}{width: 3rem; height: 3rem;position: relative; color:inherit;font-size: theme('font.size.xxxl'); line-height: 40px; display: flex; align-items: center; justify-content: center; background-color: transparent;border:none; cursor: pointer;
-                &:before{position: absolute; left: 0;right: 0; top: 0; bottom: 0; margin: auto;content: "+"; transform: rotate(45deg); text-align: center;}
+                &:before{position: absolute;     #{theme('direction.left','value')}: 0;
+                #{theme('direction.right','value')}: 0; top: 0; bottom: 0; margin: auto;content: "+"; transform: rotate(45deg); text-align: center;}
                 &--small{width:24px; height: 24px;line-height: 20px;font-size: theme('font.size.xl');}
             }
 
@@ -640,6 +641,6 @@ $teaches: "teaches";
 .#{$teaches}{ 
     &{display: flex; align-items: flex-start; justify-content: space-between;
         &__media{width: 24px;}
-        &__content{width: calc(100% - 30px);}
+        &__content{width: calc(100% - 150px);}
     }
 }

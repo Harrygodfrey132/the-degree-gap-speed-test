@@ -89,16 +89,12 @@ $this->includeTemplate('teacher-request/_partial/leftPanel.php', ['step' => 2]);
                             </div>
                         </div>
                     </div>
-                    <div class="block-content__foot">
-                        <div class="form__actions">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div><input type="button" name="back" onclick="getform(1);" value="<?php echo Label::getLabel('LBL_Back'); ?>"></div>
-                                <div>
-                                    <input type="submit" name="save" value="<?php echo Label::getLabel('LBL_SAVE'); ?>" />
-                                    <input type="button" name="next" onclick="setupStep2(document.frmFormStep2, true)" value="<?php echo Label::getLabel('LBL_NEXT'); ?>" />
-                                </div>
-                            </div>
-                        </div>
+                    <div class="block-content__foot"> 
+                        <div class="form__actions">                                               
+                                <input type="button" name="back" onclick="getform(1);" value="<?php echo Label::getLabel('LBL_Back'); ?>">                              
+                                <input type="submit" name="save" value="<?php echo Label::getLabel('LBL_SAVE'); ?>" />
+                                <input type="button" name="next" onclick="setupStep2(document.frmFormStep2, true)" value="<?php echo Label::getLabel('LBL_NEXT'); ?>" />      
+                        </div>                
                     </div>
                 </div>
             </div>

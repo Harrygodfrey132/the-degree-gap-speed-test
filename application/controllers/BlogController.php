@@ -170,6 +170,9 @@ class BlogController extends MyAppController
 
     public function setupPostComment()
     {
+        if ($this->siteUserType == User::AFFILIATE) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+        }
         if (1 > $this->siteUserId) {
             FatUtility::dieJsonError(Label::getLabel('MSG_USER_NOT_LOGGED'));
         }
@@ -255,6 +258,9 @@ class BlogController extends MyAppController
 
     public function setupContribution()
     {
+        if ($this->siteUserType == User::AFFILIATE) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+        }
         $frm = $this->getContributionForm();
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData() + $_FILES)) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));

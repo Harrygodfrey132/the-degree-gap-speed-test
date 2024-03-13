@@ -69,8 +69,8 @@
 
 .section.section--caraousel:before {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
     content: "";
     background: #fff;
@@ -131,8 +131,8 @@
 
 .section--content .icon img {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
     top: 0;
     margin: auto;
@@ -166,8 +166,8 @@
 .section--hiw .media img,
 .section--slider .media img {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     margin: auto;
@@ -213,8 +213,8 @@
 }
 
 .section--slider .slick-dots {
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     text-align: center;
     bottom: -80px;
     position: absolute;
@@ -226,8 +226,8 @@
     opacity: 0.05;
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 40%;
 }
@@ -285,8 +285,8 @@
 
 .section--centered .icon img {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
     top: 0;
     margin: auto;
@@ -323,8 +323,8 @@
 
 .section--icons .icon img {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
     top: 0;
     margin: auto;
@@ -354,8 +354,8 @@
 
 .section--offset .icon img {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
     top: 0;
     margin: auto;
@@ -393,10 +393,7 @@
     }
 
     .is-landing .section--gray [class*="col-"].col__content {
-        padding-#{theme('direction.right','value')}: 15px;
-        /*pading changes done here*/
-        /*Took default column padding*/
-        /*To overwrite property of padding-right for home page tabs section, mentioned in above*/
+        padding-#{theme('direction.right','value')}: 15px;       
     }
 
     .section--search,

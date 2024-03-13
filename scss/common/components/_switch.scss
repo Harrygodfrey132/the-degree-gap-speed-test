@@ -4,7 +4,7 @@ $switch: "switch";
 
     &__label {
         position: absolute;
-        margin-left: -9999px;
+        margin-#{theme('direction.left','value')}: -9999px;
         visibility: hidden;
         }
         
@@ -37,7 +37,8 @@ $switch: "switch";
         content: "";
         }
         &__label + &__handle:before {
-        right:0;left: 0;
+          #{theme('direction.left','value')}: 0;
+          #{theme('direction.right','value')}: 0;
         background-color: #d8d8d9;
         border-radius: 60px;
         -webkit-transition: background 0.4s;

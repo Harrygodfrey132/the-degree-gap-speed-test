@@ -132,9 +132,9 @@ $page-flex: 'page-flex';
 $course-preview: 'course-preview';
 
 .#{$course-preview} {position: relative; width:100%;border-radius: theme('radius.0'); overflow: hidden;
-    &__action{ position: absolute; left: 0;right: 0;top: 0; bottom: 0; background-color: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;
+    &__action{ position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; background-color: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center;
         & span{width: 90px; height: 65px; background-color: rgba(255,255,255,0.7); border-radius: theme('radius.2'); display: block; margin: auto; transition: all 0.4s;
-            &:before{position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); border-top: 12px solid transparent;border-bottom: 12px solid transparent; content: ""; border-left: 18px solid theme('color.primary');}
+            &:before{position: absolute; #{theme('direction.left','value')}: 50%; top: 50%; transform: translate(-50%,-50%); border-top: 12px solid transparent;border-bottom: 12px solid transparent; content: ""; border-#{theme('direction.left','value')}: 18px solid theme('color.primary');}
         }
 
         @media(min-width: theme('breakpoints.xl','value')){
@@ -170,7 +170,7 @@ $panel-content: 'panel-content';
                 width: 10px;
                 height: 10px;
                 content: "";
-                border-left: 2px solid currentColor;
+                border-#{theme('direction.left','value')}: 2px solid currentColor;
                 border-bottom: 2px solid currentColor;
 
                 transform: rotate(-45deg);
@@ -230,7 +230,7 @@ $check-list: 'check-list';
                 &{ margin-bottom: theme('margin.6'); }
             }
 
-            &:before{position: absolute; #{theme('direction.left','value')}:5px;top: 0.4rem; content: ""; width: 8px; height: 14px; border-bottom: 0.12rem solid theme('color.primary'); border-right: 0.12rem solid theme('color.primary'); transform: rotate(45deg);}
+            &:before{position: absolute; #{theme('direction.left','value')}:5px;top: 0.4rem; content: ""; width: 8px; height: 14px; border-bottom: 0.12rem solid theme('color.primary'); border-#{theme('direction.right','value')}: 0.12rem solid theme('color.primary'); transform: rotate(45deg);}
         }
     }
     &--half{
@@ -307,7 +307,7 @@ $course-trigger: 'course-trigger';
 
 .#{$course-trigger} {
     &{color: theme('color.primary'); font-weight: theme('font.weight.medium'); position: relative; padding: theme('padding.4'); padding-#{theme('direction.right','value')}: theme('padding.6');
-        &:after{position: absolute; #{theme('direction.right','value')}: 0; top: 1.24rem; content: ""; border-right: 2px solid currentColor;border-bottom: 2px solid currentColor; transform: rotate(45deg);width: 8px; height: 8px;}
+        &:after{position: absolute; #{theme('direction.right','value')}: 0; top: 1.24rem; content: ""; border-#{theme('direction.right','value')}: 2px solid currentColor;border-bottom: 2px solid currentColor; transform: rotate(45deg);width: 8px; height: 8px;}
         &.is-active:after{ transform: rotate(-135deg); top: 1.55rem;}
     }
 }
@@ -604,7 +604,7 @@ $card-tile: "card-tile";
 
 
         .#{$course-tag} {
-            &{background-color: theme('color.white'); border-radius: theme('radius.round'); padding: theme('padding.1') theme('padding.3'); padding-right: theme('padding.4'); font-size: 12px;}
+            &{background-color: theme('color.white'); border-radius: theme('radius.round'); padding: theme('padding.1') theme('padding.3'); padding-#{theme('direction.right','value')}: theme('padding.4'); font-size: 12px;}
         }
 
     }

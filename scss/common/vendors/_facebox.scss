@@ -2,8 +2,8 @@
     position: fixed;
     z-index: 999; 
     top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
+    #{theme('direction.left','value')}: 0 !important;
+    #{theme('direction.right','value')}: 0 !important;
     bottom: 0 !important;
      transition: transform .5s ease-out; 
     
@@ -232,10 +232,10 @@
 @media(max-width:theme('breakpoints.xl','value')){
     .calendar-facebox{
         &{
-            position: fixed; left: 0;right: 0; top: 0; bottom: 0; overflow: hidden;
+            position: fixed; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 0; bottom: 0; overflow: hidden;
         }
         #facebox{
-            left: 5%!important; right:5%!important; top: 5%!important; bottom: 5%!important;
+            #{theme('direction.left','value')}: 5%!important; #{theme('direction.right','value')}:5%!important; top: 5%!important; bottom: 5%!important;
             & .popup, .content, .calendar-view, #calendar-container{height: 100%;}
             & .content{max-height: 100%!important;}
             & #calendar-container{height:calc(100% - 65px);
@@ -243,7 +243,7 @@
             }
         }
 
-        & .tooltipevent{left: 50%!important; top: 50%!important; transform: translate(-50%,-50%)!important;}
+        & .tooltipevent{#{theme('direction.left','value')}: 50%!important; top: 50%!important; transform: translate(-50%,-50%)!important;}
 
     }
 }
@@ -251,7 +251,7 @@
 @media(max-width:theme('breakpoints.md','value')){
     .calendar-facebox{
         #facebox{
-            left:0%!important; right:0%!important; top:0%!important; bottom:0%!important;
+            #{theme('direction.left','value')}:0%!important; #{theme('direction.right','value')}:0%!important; top:0%!important; bottom:0%!important;
             & .calendar-view__head > .row{margin: 0;}
         }
 
@@ -321,11 +321,11 @@ $facebox-panel: "facebox-panel";
 
     .field_cover{
         display: flex;
-        justify-content: space-between;
-        input[type="submit"]{
-            margin-#{theme('direction.right','value')}: 0 !important;
-            margin-#{theme('direction.left','value')}: auto; order: 2;
-        }
+        // justify-content: space-between;
+        // input[type="submit"]{
+        //     margin-#{theme('direction.right','value')}: 0 !important;
+        //     margin-#{theme('direction.left','value')}: auto; order: 2;
+        // }
 
         .btn-primary.btn-primary-bordered{order: 1;}
 

@@ -109,7 +109,7 @@ $ubBankAddress = $frm->getField('ub_bank_address');
             </div>
         </div>
         <div class="form__actions">
-            <div class="d-flex justify-content-end">
+            <div class="d-flex">
                 <?php echo $frm->getFieldHTML('btn_submit'); ?>
             </div>
         </div>

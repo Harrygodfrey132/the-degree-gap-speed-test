@@ -73,7 +73,7 @@
     $page: "page";
 
     .#{$page}{
-        &__footer{padding-left:theme('padding.10');padding-right:theme('padding.10');}
+        &__footer{padding-#{theme('direction.left','value')}:theme('padding.10');padding-#{theme('direction.right','value')}:theme('padding.10');}
     }
 
 }
@@ -83,7 +83,7 @@
     $page: "page";
 
     .#{$page}{
-        &__footer{padding-left:theme('padding.10');padding-right:theme('padding.10');}
+        &__footer{padding-#{theme('direction.left','value')}:theme('padding.10');padding-#{theme('direction.right','value')}:theme('padding.10');}
     }
 
 }

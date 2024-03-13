@@ -157,7 +157,7 @@
 .selection-list ul li .selection .radio {
     vertical-align: top;
     position: absolute;
-    left: 10px;
+    #{theme('direction.left','value')}: 10px;
     top: 12px;
 }
 
@@ -175,7 +175,7 @@
 }
 
 .list-repeated .avtar {
-    float: left;
+    float: #{theme('direction.left','value')};
     margin: 0 0 0;
     width: 40px;
     height: 40px;
@@ -183,8 +183,8 @@
 
 .list-repeated .list-repeated__content {
     width: calc(100% - 40px);
-    padding-left: 20px;
-    float: left;
+    padding-#{theme('direction.left','value')}: 20px;
+    float: #{theme('direction.left','value')};
 }
 
 .list-repeated p {

@@ -282,7 +282,7 @@ $filter-responsive: "filter-responsive";
 .#{$filter-responsive}{
 
         @media(max-width:theme('breakpoints.xl','value')){
-            &{position:absolute; left: 0;right: 0; top: 90%; background-color:theme('color.white'); padding: theme('padding.4');box-shadow: theme('boxShadow.vertical');z-index: 2;
+            &{position:absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; top: 90%; background-color:theme('color.white'); padding: theme('padding.4');box-shadow: theme('boxShadow.vertical');z-index: 2;
                 border-radius:theme('radius.1'); display: none;}
         }
    

@@ -591,6 +591,11 @@ ul {
       -ms-flex: 1;
           flex: 1; }
 
+@media (max-width: 991px) {
+  .checkout--modal .modal-dialog {
+    max-width: 95% !important;
+    width: 100%; } }
+
 .modal-header--checkout {
   padding: 2rem !important;
   position: relative; }
@@ -745,12 +750,13 @@ ul {
       .box--checkout .box__body {
         height: calc(100% - 150px);
         overflow-y: auto;
-        overflow-x: hidden; } }
+        overflow-x: hidden;
+        padding-bottom: 3rem; } }
     @media (max-width: 767px) {
       .box--checkout .box__body {
         min-height: 75vh;
         max-height: 75vh;
-        padding-bottom: 12rem; } }
+        padding-bottom: 3.5rem; } }
   .box--checkout .box-foot {
     margin-top: auto;
     padding: var(--padding-6);
@@ -776,7 +782,6 @@ ul {
     @media (max-width: 1199px) {
       .box--checkout .box-foot {
         margin-top: auto;
-        position: fixed;
         bottom: 0;
         z-index: 1;
         width: 100%; } }
@@ -5463,9 +5468,9 @@ img {
     position: absolute;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%);
     -webkit-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+            transform: translate(-50%, -50%);
     pointer-events: none;
     content: attr(data-title);
     color: var(--color-primary-inverse); }
@@ -6491,7 +6496,10 @@ img {
       -webkit-box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.08);
               box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.08); }
   .geo-location .btn-close {
-    background: none; }
+    background: none;
+    padding: 0; }
+    .geo-location .btn-close::before {
+      line-height: 1; }
   .geo-location .btn-detect {
     display: -webkit-inline-box;
     display: -ms-inline-flexbox;
@@ -7103,21 +7111,6 @@ html[dir="rtl"] .fld-date, html[dir="rtl"] #grpcls_start_datetime, html[dir="rtl
   .form-buttons-group .caption-wraper {
     display: none; } }
 
-.modal .form-buttons-group .field_cover {
-  -webkit-box-pack: end;
-      -ms-flex-pack: end;
-          justify-content: end; }
-  .modal .form-buttons-group .field_cover input ~ input {
-    margin-left: auto; }
-
-.modal .form--rtl .form-buttons-group .field_cover input ~ input {
-  margin-right: auto;
-  margin-left: 0; }
-
-.modal .form--ltr .form-buttons-group .field_cover input ~ input {
-  margin-right: auto;
-  margin-left: 0; }
-
 .submit-row .field_cover {
   width: 100%;
   display: -webkit-box;
@@ -7126,10 +7119,9 @@ html[dir="rtl"] .fld-date, html[dir="rtl"] #grpcls_start_datetime, html[dir="rtl
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
   gap: 1rem; }
-  .submit-row .field_cover input ~ input {
-    margin-left: auto; }
-    .submit-row .field_cover input ~ input ~ input {
-      margin: 0; }
+
+.gap-1 {
+  gap: 1rem; }
 
 .label {
   color: #fff;
@@ -7491,9 +7483,9 @@ html[dir="rtl"] .fld-date, html[dir="rtl"] #grpcls_start_datetime, html[dir="rtl
 
 .media-group .media img {
   position: absolute;
-  left: 0;
   top: 0;
   bottom: 0;
+  left: 0;
   right: 0;
   margin: auto;
   width: 100%; }
@@ -8136,10 +8128,7 @@ html[dir="rtl"] .fld-date, html[dir="rtl"] #grpcls_start_datetime, html[dir="rtl
   .is-landing .section--gray [class*="col-"]:last-child {
     padding-right: 150px; }
   .is-landing .section--gray [class*="col-"].col__content {
-    padding-right: 15px;
-    /*pading changes done here*/
-    /*Took default column padding*/
-    /*To overwrite property of padding-right for home page tabs section, mentioned in above*/ }
+    padding-right: 15px; }
   .section--search,
   .section--listing {
     padding: 20px 0; }
@@ -9037,8 +9026,7 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
     width: 25%; } }
 
 .table-scroll {
-  overflow: auto;
-  white-space: nowrap; }
+  overflow: auto; }
   .table-scroll .actions-group {
     -ms-flex-wrap: nowrap;
         flex-wrap: nowrap; }
@@ -10294,8 +10282,8 @@ button.close {
     bottom: 0;
     content: ""; }
   .switch__label + .switch__handle:before {
-    right: 0;
     left: 0;
+    right: 0;
     background-color: #d8d8d9;
     border-radius: 60px;
     -webkit-transition: background 0.4s;
@@ -12391,9 +12379,9 @@ button.close {
 .cropper-modal {
   position: absolute;
   top: 0;
+  left: 0;
   right: 0;
-  bottom: 0;
-  left: 0; }
+  bottom: 0; }
 
 .cropper-drag-box {
   background-color: #fff;
@@ -12893,16 +12881,7 @@ button.close {
   .form-action-sticky .field_cover {
     display: -webkit-box;
     display: -ms-flexbox;
-    display: flex;
-    -webkit-box-pack: justify;
-        -ms-flex-pack: justify;
-            justify-content: space-between; }
-    .form-action-sticky .field_cover input[type="submit"] {
-      margin-right: 0 !important;
-      margin-left: auto;
-      -webkit-box-ordinal-group: 3;
-          -ms-flex-order: 2;
-              order: 2; }
+    display: flex; }
     .form-action-sticky .field_cover .btn-primary.btn-primary-bordered {
       -webkit-box-ordinal-group: 2;
           -ms-flex-order: 1;
@@ -17939,9 +17918,6 @@ input[name=teach_language_name].ui-autocomplete-loading {
 
 .actions li a svg path {
   fill: #fff; }
-
-.profile-progress {
-  /*padding-right: 10px;*/ }
 
 .search-lesson-listing {
   padding-bottom: 10px; }
