@@ -173,10 +173,10 @@ $(document).ready(function () {
         });
     };
     signinSetup = function (frm) {
-        fcom.process();
         if (!$(frm).validate()) {
             return;
         }
+        fcom.process();
         fcom.updateWithAjax(fcom.makeUrl('GuestUser', 'signinSetup', [], confFrontEndUrl), fcom.frmData(frm), function (res) {
             window.location.reload();
         });

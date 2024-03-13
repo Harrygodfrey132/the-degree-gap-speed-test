@@ -179,10 +179,10 @@ $(document).ready(function () {
         });
     };
     signinSetup = function (frm) {
-        fcom.process();
         if (!$(frm).validate()) {
             return;
         }
+        fcom.process();
         var data = fcom.frmData(frm);
         if (document.frmSearchPaging) {
             data += '&' + fcom.frmData(document.frmSearchPaging);
@@ -198,10 +198,10 @@ $(document).ready(function () {
         });
     };
     signupSetup = function (frm) {
-        fcom.process();
         if (!$(frm).validate()) {
             return;
         }
+        fcom.process();
         fcom.updateWithAjax(fcom.makeUrl('GuestUser', 'signupSetup'), fcom.frmData(frm), function (res) {
             $.yocoachmodal.close();
             frm.reset();
