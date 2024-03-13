@@ -49,12 +49,22 @@ class DashboardController extends MyAppController
         
     }
 
+    public function switchProfile()
+    {
+        if ($this->siteUserType == User::AFFILIATE) {
+            FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+        }
+        $userType = FatApp::getPostedData('user_type', FatUtility::VAR_STRING, User::LEARNER);
+        MyUtility::setUserType($userType);
+        $controller = ($userType == User::LEARNER) ? 'Learner' : 'Teacher';
+        FatUtility::dieJsonSuccess(['msg' => '', 'url' => MyUtility::makeUrl($controller)]);
+    }
+
     /**
      * Get Badge Counts
      */
     public function getBadgeCounts()
     {
-        
         $notiCount = (new Notification($this->siteUserId))->getUnreadCount($this->siteUserType);
         $messCount = ThreadMessage::getUnreadCount($this->siteUserId);
         FatUtility::dieJsonSuccess(['notifications' => $notiCount, 'messages' => $messCount]);

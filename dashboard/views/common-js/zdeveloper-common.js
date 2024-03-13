@@ -467,3 +467,8 @@ const createZoomAccount = (actionType = '') => {
     });
 }
 
+function switchProfile(userType) {
+    fcom.updateWithAjax(fcom.makeUrl('Dashboard', 'switchProfile', [], confWebRootUrl), {'user_type': userType}, function (res) {
+        window.location = res.url;
+    });
+}

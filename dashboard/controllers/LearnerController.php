@@ -18,7 +18,6 @@ class LearnerController extends DashboardController
     {
         parent::__construct($action);
         MyUtility::setUserType(User::LEARNER);
-        
     }
 
     /**
