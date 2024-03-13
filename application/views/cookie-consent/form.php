@@ -72,8 +72,8 @@ $submitButton = $form->getField('btn_submit');
         <div class="row">
             <div class="col-sm-12">
                 <div class="field-set margin-bottom-0">
-                    <div class="field-wraper form-buttons-group">
-                        <div class="field_cover justify-content-end">
+                    <div class="field-wraper">
+                        <div class="field_cover">
                             <?php echo $form->getFieldHtml('btn_submit'); ?>
                         </div>
                     </div>

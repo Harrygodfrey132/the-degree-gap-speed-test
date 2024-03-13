@@ -29,7 +29,7 @@ $header-primary: "header-primary";
     box-shadow: 0px 3px 3px #0000000f;
 
     @media (min-width: theme("breakpoints.xl","value")) {
-        &{padding-left:theme("padding.10");padding-right:theme("padding.10");
+        &{padding-#{theme('direction.left','value')}:theme("padding.10");padding-#{theme('direction.right','value')}:theme("padding.10");
             &__left{width: 70%;
                 & .page-title{width: calc(100% - 140px);}
             }
@@ -67,7 +67,7 @@ $header-logo: "header-logo";
     }
 
     @media (max-width: theme("breakpoints.sm","value")) {
-        &{top: 1.2rem; left: 1rem;
+        &{top: 1.2rem; #{theme('direction.left','value')}: 1rem;
            
         }
     }
@@ -113,13 +113,16 @@ $percent: "percent";
         }
 
 
-        &__media{position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); fill:theme('color.gray.400');}
+        &__media{position: absolute; #{theme('direction.left','value')}: 50%; top: 50%; transform: translate(-50%,-50%); fill:theme('color.gray.400');}
 
     }
 }
 
 @media (max-width: theme("breakpoints.xl","value")) {
-    html.is-toggle{position: fixed; left: 0;right: 0;top: 0; bottom: 0;overflow: hidden;}
+    html.is-toggle{position: fixed; 
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
+        top: 0; bottom: 0;overflow: hidden;}
 }
 
 
@@ -147,8 +150,8 @@ $course-progress: "course-progress";
     &.is-completed{
         .#{$course-progress} {
            &__content{
-                & h6{display: inline-block; position: relative;padding-right: theme('padding.4');
-                    &:after{position: absolute; right:0;top: 6px;content: ""; width: 5px; height: 5px; transform: rotate(45deg); border-right: 1px solid currentColor;border-bottom: 1px solid currentColor;}
+                & h6{display: inline-block; position: relative;padding-#{theme('direction.right','value')}: theme('padding.4');
+                    &:after{position: absolute; #{theme('direction.right','value')}: 0;top: 6px;content: ""; width: 5px; height: 5px; transform: rotate(45deg); border-#{theme('direction.right','value')}: 1px solid currentColor;border-bottom: 1px solid currentColor;}
                 }
                
             }
@@ -180,7 +183,10 @@ $course-progress: "course-progress";
         & small{display: block;}
         & small{font-size: 12px; line-height: 1; opacity: 0.8;}
         @media (max-width: theme("breakpoints.xl","value")) {
-            &.is-active:after{position: fixed; left: 0;right: 0;top: 0;bottom: 0;content: ""; background-color: rgba(0,0,0,0.8);z-index: 2;}
+            &.is-active:after{position: fixed;
+                #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
+            top: 0;bottom: 0;content: ""; background-color: rgba(0,0,0,0.8);z-index: 2;}
         }
     }
 
@@ -200,8 +206,8 @@ $course-progress: "course-progress";
             #{theme('direction.right','value')}:1rem;
             top: -12px;
             content: "";
-            border-left: 12px solid transparent;
-            border-right: 12px solid transparent;
+            border-#{theme('direction.left','value')}: 12px solid transparent;
+            border-#{theme('direction.right','value')}: 12px solid transparent;
             border-bottom: 12px solid theme('color.gray.200');
             pointer-events: none;
             z-index: 1;}
@@ -209,8 +215,8 @@ $course-progress: "course-progress";
                 #{theme('direction.right','value')}:1rem;
                 top: -10px;
                 content: "";
-                border-left: 12px solid transparent;
-                border-right: 12px solid transparent;
+                border-#{theme('direction.left','value')}: 12px solid transparent;
+                border-#{theme('direction.right','value')}: 12px solid transparent;
                 border-bottom: 12px solid #fff;
                 pointer-events: none;
                 z-index: 1;}
@@ -218,8 +224,8 @@ $course-progress: "course-progress";
       
 
                 @media (max-width: theme("breakpoints.xl","value")) {
-                    &{left:50%; top: 50%; position: fixed; max-width: 400px; transform: translate(-50%, -50%); width: 90%; background-color: theme('color.white'); z-index: 2;padding:theme('padding.6'); opacity: 0; visibility: hidden;
-                        &:after{position: absolute; right: 0; top: -40px; width: 40px; height: 40px; content: "+"; font-size:2rem;color: theme('color.white'); transform: rotate(45deg); text-align: center; line-height: 40px; pointer-events: none;
+                    &{#{theme('direction.left','value')}:50%; top: 50%; position: fixed; max-width: 400px; transform: translate(-50%, -50%); width: 90%; background-color: theme('color.white'); z-index: 2;padding:theme('padding.6'); opacity: 0; visibility: hidden;
+                        &:after{position: absolute; #{theme('direction.right','value')}: 0; top: -40px; width: 40px; height: 40px; content: "+"; font-size:2rem;color: theme('color.white'); transform: rotate(45deg); text-align: center; line-height: 40px; pointer-events: none;
                         }
                     }
                 }
@@ -238,7 +244,7 @@ $account: "account";
 .#{$account} {position: relative;
     &__trigger{position: relative; margin: 0; cursor: pointer;
         @media (max-width: theme("breakpoints.xl","value")) {
-            &.is-active:after{position: fixed; left: 0;right: 0;top: 0;bottom: 0;content: ""; background-color: rgba(0,0,0,0.8);z-index: 1;}
+            &.is-active:after{position: fixed; #{theme('direction.left','value')}: 0;#{theme('direction.right','value')}: 0;top: 0;bottom: 0;content: ""; background-color: rgba(0,0,0,0.8);z-index: 1;}
         }
     }
     &__target{position: absolute; #{theme('direction.right','value')}: 0; top: 160%; background-color: theme('color.white'); min-width: 200px; z-index:2;
@@ -247,8 +253,8 @@ $account: "account";
             #{theme('direction.right','value')}: 0.6rem;
             top: -8px;
             content: "";
-            border-left: 12px solid transparent;
-            border-right: 12px solid transparent;
+            border-#{theme('direction.left','value')}: 12px solid transparent;
+            border-#{theme('direction.right','value')}: 12px solid transparent;
             border-bottom: 12px solid #fff;
             pointer-events: none;
             z-index: 1;}

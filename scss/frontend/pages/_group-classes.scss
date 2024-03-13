@@ -232,7 +232,7 @@
          svg{
             fill: theme('color.primary');
             width: 18px;
-            margin-right: theme('margin.2');
+            margin-#{theme('direction.right','value')}: theme('margin.2');
         }
         .icon--email_1 {
             width: 28px;
@@ -352,7 +352,7 @@ $card-class: 'card-class';
         
     }
 
-    &__elements{position: absolute; left: 1.4rem; right: 1.4rem; top: 1.4rem; display: flex; align-items: center;
+    &__elements{position: absolute; #{theme('direction.left','value')}: 1.4rem; #{theme('direction.right','value')}: 1.4rem; top: 1.4rem; display: flex; align-items: center;
     
         .#{$offers-ui}{
             &{ background-color: theme('color.white'); border-radius:theme('radius.round'); box-shadow: theme('boxShadow.all'); margin-#{theme('direction.left','value')}: 0.6rem;;position: static;
@@ -360,7 +360,7 @@ $card-class: 'card-class';
                 &__target{
                 
                     &{
-                        @media(min-width: theme('breakpoints.xl','value')){left: 0; right: 0;}
+                        @media(min-width: theme('breakpoints.xl','value')){#{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;}
                     }
                 }  
             }
@@ -439,7 +439,7 @@ $card-class-cover: 'card-class-cover';
 
 .#{$card-class-cover} {padding:0 theme('padding.4') theme('padding.10');
     @media(max-width: theme('breakpoints.sm','value')){
-        &{padding-left: 0; padding-right: 0;}
+        &{padding-#{theme('direction.left','value')}: 0; padding-#{theme('direction.right','value')}: 0;}
     }
 
 }
@@ -527,7 +527,7 @@ $view-box: 'view-box';
         .#{$offers-ui}{width: 100%; justify-content: center;
             &__item{width: 100%;}
             &__trigger{justify-content: center; padding: theme('padding.4'); border: 1px dashed theme('color.third'); margin-bottom: theme('margin.3');width: 100%; position: relative; border-radius: theme('radius.1'); overflow: hidden;
-                &:before{background-color:theme('color.third'); position: absolute; left: 0; right: 0;top: 0; bottom: 0;content: ""; opacity: 0.1;pointer-events: none;z-index: 0; border-radius: theme('radius.1');}
+                &:before{background-color:theme('color.third'); position: absolute;#{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0;content: ""; opacity: 0.1;pointer-events: none;z-index: 0; border-radius: theme('radius.1');}
             }
             &__target{}
                

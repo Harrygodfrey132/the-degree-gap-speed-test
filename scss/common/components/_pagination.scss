@@ -27,34 +27,28 @@ $pagination: "pagination";
       &:hover{background-color: transparent;}
     }
     &.is-prev{
-      &:before{position: absolute;left: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.right','value')}: 5px solid #000;
-        margin-top: -5px; margin-left: -5px;}
+      &:before{position: absolute;#{theme('direction.left','value')}: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.right','value')}: 5px solid #000;
+        margin-top: -5px; margin-#{theme('direction.left','value')}: -5px;}
     }
     &.is-next{
-      &:before{position: absolute;left: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.left','value')}: 5px solid #000;margin-top: -5px;
-         margin-left: -3px;}
+      &:before{position: absolute;#{theme('direction.left','value')}: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.left','value')}: 5px solid #000;margin-top: -5px;
+         margin-#{theme('direction.left','value')}: -3px;}
     }
 
     &.is-backward{
-      &:before{position: absolute;left: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.right','value')}: 5px solid #000;margin-top: -5px; 
-        margin-left: -1px;}
-      &:after{position: absolute;left: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.right','value')}: 5px solid #000;margin-top: -5px; 
-        margin-left: -6px;}
+      &:before{position: absolute;#{theme('direction.left','value')}: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.right','value')}: 5px solid #000;margin-top: -5px; 
+        margin-#{theme('direction.left','value')}: -1px;}
+      &:after{position: absolute;#{theme('direction.left','value')}: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.right','value')}: 5px solid #000;margin-top: -5px; 
+        margin-#{theme('direction.left','value')}: -6px;}
     }
 
     &.is-forward{
-      &:before{position: absolute;left: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.left','value')}: 5px solid #000;margin-top: -5px; 
-        margin-right: -1px;}
-      &:after{position: absolute;left: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.left','value')}: 5px solid #000;margin-top: -5px;
-         margin-left: -6px;}
+      &:before{position: absolute;#{theme('direction.left','value')}: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.left','value')}: 5px solid #000;margin-top: -5px; 
+        margin-#{theme('direction.right','value')}: -1px;}
+      &:after{position: absolute;#{theme('direction.left','value')}: 50%;top: 50%; content: "";border-top: 5px solid transparent;border-bottom: 5px solid transparent;border-#{theme('direction.left','value')}: 5px solid #000;margin-top: -5px;
+         margin-#{theme('direction.left','value')}: -6px;}
     }
-
-    // &:first-child:not(.prev){
-    //   margin-left: auto;
-    // }
-    // &:last-child:not(.next){
-    //   margin-right: auto;
-    // }
+   
   }
 
 

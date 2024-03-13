@@ -1,5 +1,5 @@
 <div class="page__footer">
-    <div class="container container--fluid">
+    <div class="container">
         <div class="row">
             <?php if (MyUtility::isDemoUrl() || true == WHITE_LABELED) { ?>
                 <?php

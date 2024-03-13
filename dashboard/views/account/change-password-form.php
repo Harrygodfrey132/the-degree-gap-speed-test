@@ -36,14 +36,15 @@ $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
                     <div class="row">
                         <div class="col-md-6">
                             <div class="field-set">
-                                <div class="caption-wraper">
+                                <div class="caption-wraper d-flex align-items-center">
                                     <label class="field_label">
                                         <?php echo $currentPassword->getCaption(); ?>
                                         <?php if ($currentPassword->requirement->isRequired()) { ?>
                                             <span class="spn_must_field">*</span>
                                         <?php } ?>
+                                        <a onClick="toggleChangePassword(this, 'current_password')" href="javascript:void(0)" class="-link-underline -float-right link-color" data-show-caption="<?php echo Label::getLabel('LBL_Show_Password'); ?>" data-hide-caption="<?php echo Label::getLabel('LBL_Hide_Password'); ?>"><?php echo Label::getLabel('LBL_Show_Password'); ?></a>
                                     </label>
-                                    <a onClick="toggleChangePassword(this, 'current_password')" href="javascript:void(0)" class="-link-underline -float-right link-color" data-show-caption="<?php echo Label::getLabel('LBL_Show_Password'); ?>" data-hide-caption="<?php echo Label::getLabel('LBL_Hide_Password'); ?>"><?php echo Label::getLabel('LBL_Show_Password'); ?></a>
+                                    
                                 </div>
                                 <div class="field-wraper">
                                     <div class="field_cover">
@@ -62,8 +63,8 @@ $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
                                         <?php if ($newPassword->requirement->isRequired()) { ?>
                                             <span class="spn_must_field">*</span>
                                         <?php } ?>
-                                    </label>
-                                    <a onClick="toggleChangePassword(this, 'new_password')" href="javascript:void(0)" class="-link-underline -float-right link-color" data-show-caption="<?php echo Label::getLabel('LBL_Show_Password'); ?>" data-hide-caption="<?php echo Label::getLabel('LBL_Hide_Password'); ?>"><?php echo Label::getLabel('LBL_Show_Password'); ?></a>
+                                        <a onClick="toggleChangePassword(this, 'new_password')" href="javascript:void(0)" class="-link-underline -float-right link-color" data-show-caption="<?php echo Label::getLabel('LBL_Show_Password'); ?>" data-hide-caption="<?php echo Label::getLabel('LBL_Hide_Password'); ?>"><?php echo Label::getLabel('LBL_Show_Password'); ?></a>
+                                    </label>                                    
                                 </div>
                                 <div class="field-wraper">
                                     <div class="field_cover">
@@ -98,9 +99,8 @@ $submitBtn->setFieldTagAttribute('form', $frm->getFormTagAttribute('id'));
             </div>
         </div>
         <div class="form__actions">
-            <div class="d-flex align-items-center justify-content-between">
-                <div></div>
-                <div><?php echo $frm->getFieldHTML('btn_submit'); ?></div>
+            <div class="d-flex align-items-center">              
+                <?php echo $frm->getFieldHTML('btn_submit'); ?>
             </div>
         </div>
     </div>

@@ -25,7 +25,7 @@ $teacherrequest-form: 'teacherrequest-form';
                 
             }
             @media(min-width: theme('breakpoints.lg','value')) {
-                padding-left: theme('padding.16');
+                padding-#{theme('direction.left','value')}: theme('padding.16');
             }
 
             .header__right{
@@ -94,7 +94,7 @@ $teacherrequest-form: 'teacherrequest-form';
     @media(min-width: theme('breakpoints.lg','value')) {
         min-width: 357px;
         padding: theme('padding.16');
-        border-right: 1px solid theme('color.gray.400');
+        border-#{theme('direction.right','value')}: 1px solid theme('color.gray.400');
     }
 
     @media(min-width: theme('breakpoints.md','value')) {
@@ -108,7 +108,7 @@ $teacherrequest-form: 'teacherrequest-form';
     
     @media(min-width: theme('breakpoints.md','value')) and (max-width: theme('breakpoints.lg','value')){
         width: 220px;
-        border-right: 1px solid theme('color.gray.400');
+        border-#{theme('direction.right','value')}: 1px solid theme('color.gray.400');
     }
 
     .steps--vertical{
@@ -217,8 +217,8 @@ $teacherrequest-form: 'teacherrequest-form';
                     height: 7px;
                     position: absolute;
                     top: 47%;
-                    left: 40%;
-                    border-left: 2px solid theme('color.white');
+                    #{theme('direction.left','value')}: 40%;
+                    border-#{theme('direction.left','value')}: 2px solid theme('color.white');
                     border-bottom: 2px solid theme('color.white');
                     content: "";
                     transform: rotate(-45deg) translate(0, -78%)
@@ -283,7 +283,7 @@ $teacherrequest-form: 'teacherrequest-form';
         .phone--number{
             input{
                 &:first-child{
-                    border-right: none;
+                    border-#{theme('direction.right','value')}: none;
                 }
             }
         }
@@ -374,6 +374,9 @@ $teacherrequest-form: 'teacherrequest-form';
 .block-content__foot{
     .form__actions{
         width: 100%;
+        display:flex;
+        flex-wrap:wrap;
+        gap:1rem;
         // input[type="button"]{
         //     border-radius: 0;
         // }
@@ -412,7 +415,7 @@ $selection: "selection";
      &-input, input{position: absolute; opacity: 0;}
      &-action{display: flex;align-items: center; justify-content: space-between; width: 100%;color: theme('color.gray.800');}
      &-icon{position: relative;width: 16px; height: 16px;display: block; border-radius: theme('radius.round'); background-color: currentColor; opacity: 0.3;
-        &:before{width:9px; height: 5px; position: absolute;top:48%; left:38%; border-left:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
+        &:before{width:9px; height: 5px; position: absolute;top:48%; #{theme('direction.left','value')}:38%; border-#{theme('direction.left','value')}:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
      }
      &-label{width:80%;}
 
@@ -439,7 +442,8 @@ $submit-row: "submit-row";
 
     @media(max-width:theme('breakpoints.sm','value')){
         &{
-            .field_cover{display: flex; justify-content: space-between;
+            .field_cover{display: flex; 
+                // justify-content: space-between;
                 & input{width:auto;}
             }
         }
@@ -468,8 +472,8 @@ $profile-media: "profile-media";
 .select__dropdown {
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     bottom: 0;
     width: 100%;
     border: none;
@@ -576,6 +580,7 @@ $profile-media: "profile-media";
 .message--confirmetion{
     background-color: transparent;
     padding: 0;
+    box-shadow: none;
 }
 
 .form--register{

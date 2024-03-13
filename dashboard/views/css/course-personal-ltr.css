@@ -1121,7 +1121,7 @@ p {
   .teaches__media {
     width: 24px; }
   .teaches__content {
-    width: calc(100% - 30px); }
+    width: calc(100% - 150px); }
 
 .footer {
   display: block; }

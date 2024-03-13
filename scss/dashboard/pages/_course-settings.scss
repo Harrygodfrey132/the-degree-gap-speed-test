@@ -92,7 +92,7 @@ $page-steps: "page-steps";
                             &:before{
                                 content: "";
                                 position: absolute; #{theme('direction.left','value')}:6px;top: 3px;
-                                width: 5px; height: 9px; border-right: 2px solid #fff;border-bottom: 2px solid #fff;
+                                width: 5px; height: 9px; border-#{theme('direction.right','value')}: 2px solid #fff;border-bottom: 2px solid #fff;
                                 transform: rotate(45deg);
                             }
                         }
@@ -332,7 +332,7 @@ $card-options: "card-options";
             &--positioned{position: absolute; #{theme('direction.right','value')}: theme('margin.6');top: theme('margin.6');
             
                 @media (max-width:theme('breakpoints.sm','value')){
-                    &{right: theme('margin.3');top: theme('margin.3');}
+                    &{#{theme('direction.right','value')}: theme('margin.3');top: theme('margin.3');}
                 }
             }
 
@@ -341,7 +341,7 @@ $card-options: "card-options";
                     position: absolute; top: 100%; #{theme('direction.right','value')}:0;  z-index: 12; background-color: #fff; box-shadow: 0 2px 30px 0 rgba(0,0,0,.15); min-width:250px;  padding: theme('padding.4') 0;
 
                     @media (min-width:theme('breakpoints.sm','value')){
-                        &:before{position: absolute; #{theme('direction.right','value')}: 0.6rem; top: -10px; content: ""; border-left: 12px solid transparent; border-right: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;z-index: 1;}
+                        &:before{position: absolute; #{theme('direction.right','value')}: 0.6rem; top: -10px; content: ""; border-#{theme('direction.left','value')}: 12px solid transparent; border-#{theme('direction.right','value')}: 12px solid transparent; border-bottom: 12px solid #fff; pointer-events: none;z-index: 1;}
                     }
                 }
         
@@ -490,7 +490,7 @@ $card-title: "card-title";
 $card-toggle: "card-toggle";
 
 .#{$card-toggle}{position: relative;
-    &:after{position: absolute; left: 50%; top: 50%; border-right: 2px solid currentColor;border-bottom: 2px solid currentColor;content: ""; transform: rotate(45deg);
+    &:after{position: absolute; #{theme('direction.left','value')}: 50%; top: 50%; border-#{theme('direction.right','value')}: 2px solid currentColor;border-bottom: 2px solid currentColor;content: ""; transform: rotate(45deg);
         width:10px; height: 10px; margin-top: -7px; margin-#{theme('direction.left','value')}: -5px;}
 }
 
@@ -528,7 +528,7 @@ $card-box: "card-box";
         .#{$card-options}{
              &--positioned{position: absolute; #{theme('direction.right','value')}: theme('margin.3');top: theme('margin.3');
                     @media(max-width:theme('breakpoints.sm','value')){
-                        &{right: theme('margin.2');top: theme('margin.2');}
+                        &{#{theme('direction.right','value')}: theme('margin.2');top: theme('margin.2');}
                     }
                 }
             }
@@ -542,13 +542,13 @@ $card-box: "card-box";
         
     .#{$table}{ border-spacing: 0;border-collapse: collapse;
         & th{background-color: theme('color.white'); padding: theme('padding.3');border-bottom: 1px solid theme('color.gray.200'); position: inherit;
-            &:first-child{padding-left: 0;}
-            &:last-child{padding-right: 0;}
+            &:first-child{padding-#{theme('direction.left','value')}: 0;}
+            &:last-child{padding-#{theme('direction.right','value')}: 0;}
         }
         & td{background-color: theme('color.white'); padding: theme('padding.3'); box-shadow: none;border-bottom: 1px solid theme('color.gray.200');
         
-            &:first-child{padding-left: 0;}
-            &:last-child{padding-right: 0;}
+            &:first-child{padding-#{theme('direction.left','value')}: 0;}
+            &:last-child{padding-#{theme('direction.right','value')}: 0;}
         }
         & tr:last-child{
             & td{border-bottom: none;}
@@ -585,7 +585,7 @@ $card-controls: "card-controls";
                         &{padding: theme('padding.4') theme('padding.5');}
                     }
 
-                    &:after{position: absolute; left: 0; right: 0; bottom: -1px; content: ""; height: 3px; background-color: #fff; pointer-events: none; display: none;}
+                    &:after{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0; bottom: -1px; content: ""; height: 3px; background-color: #fff; pointer-events: none; display: none;}
                 }
                 &.is-active{
                     & a{color: theme('color.black'); font-weight: theme('font.weight.medium');
@@ -610,7 +610,7 @@ $card-controls: "card-controls";
         @media (max-width:theme('breakpoints.sm','value')){
            &{padding:theme('padding.4') theme('padding.3') 0;
                 
-                & .table.table--responsive tr{padding-left: 0; padding-right: 0;}
+                & .table.table--responsive tr{padding-#{theme('direction.left','value')}: 0; padding-#{theme('direction.right','value')}: 0;}
             } 
         }
     }
@@ -638,7 +638,7 @@ $file-uploader: "file-uploader";
 .#{$file-uploader}{position: relative;
     &__action{position: relative; background-color:#F9F9FB; border: 1px dashed #C6CCD6; padding: theme('padding.6'); width: 100%; text-align: center; cursor: pointer;}
     &__media{width:6rem; height:6rem;margin: auto; fill:#C6CCD6;}
-    &__field{position: absolute; left: 0;right: 0;top: 0; bottom: 0;opacity: 0;cursor: pointer;}
+    &__field{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0;opacity: 0;cursor: pointer;}
 }
 
 
@@ -660,7 +660,7 @@ $file-attachment: "file-attachment";
     &__progress{ margin-#{theme('direction.left','value')}: auto; margin-#{theme('direction.right','value')}: theme('margin.2'); display: flex; align-items: center;
         .progress{min-width:200px;}
     }
-    &__action{ margin-left: auto;}
+    &__action{ margin-#{theme('direction.left','value')}: auto;}
         @media(max-width:theme('breakpoints.sm','value')){
             & p{line-height:1.4;}
         }
@@ -971,7 +971,7 @@ $form-search: "form-search";
             
             $form-reset: "form-reset";
             .#{$form-reset}{width: 3rem; height: 3rem;position: relative; color:inherit;font-size: theme('font.size.xxxl'); line-height: 40px; display: flex; align-items: center; justify-content: center; background-color: transparent;border:none; cursor: pointer;
-                &:before{position: absolute; left: 0;right: 0; top: 0; bottom: 0; margin: auto;content: "+"; transform: rotate(45deg); text-align: center;}
+                &:before{position: absolute; #{theme('direction.left','value')}: 0;#{theme('direction.right','value')}: 0; top: 0; bottom: 0; margin: auto;content: "+"; transform: rotate(45deg); text-align: center;}
                 &--small{width:24px; height: 24px;line-height: 20px;font-size: theme('font.size.xl');}
             }
 

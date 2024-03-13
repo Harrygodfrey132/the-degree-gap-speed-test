@@ -78,7 +78,9 @@ $session: "session";
     }
 
     @media (min-width:theme('breakpoints.sm','value')) {
-        height: 100vh;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
     }
 
 }
@@ -269,18 +271,17 @@ $sesson-window: "sesson-window";
 
 .#{&sesson-window} {
 
-    @media (min-width:theme('breakpoints.sm','value')) {
-        position: absolute;
-        #{theme('direction.left','value')}: 0;
-        #{theme('direction.right','value')}: 0;
-        top: 0;
-        bottom: 0;
-    }
-    @media (max-width:theme('breakpoints.sm','value')) {
-        &{height: 100%;}
-    }
-
-   
+    // @media (min-width:theme('breakpoints.sm','value')) {
+    //     position: absolute;
+    //     #{theme('direction.left','value')}: 0;
+    //     #{theme('direction.right','value')}: 0;
+    //     top: 0;
+    //     bottom: 0;
+    // }
+    // @media (max-width:theme('breakpoints.sm','value')) {
+    //     &{height: 100%;}
+    // }
+    flex: 1;   
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center top;
@@ -289,10 +290,10 @@ $sesson-window: "sesson-window";
 
     &::before{
         position: absolute;
-        left: 0;
         top: 0;
         bottom: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         content: "";
         backdrop-filter: blur(10px);
         background-color: rgba(0,0,0,0.4);
@@ -300,7 +301,7 @@ $sesson-window: "sesson-window";
 
     .sesson-window__content{
         position: absolute;
-        left: 50%;
+        #{theme('direction.left','value')}: 50%;
         top: 50%;
         transform: translate(-50%, -50%);   
         text-align: center;
@@ -325,8 +326,8 @@ $sesson-window: "sesson-window";
     @media (min-width:theme('breakpoints.sm','value')) {
         .session-window__frame{
             position: absolute;
-            left: 0;
-            right: 0;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
             top: 0;
             bottom: 0;
             background-color: #fff;
@@ -339,8 +340,8 @@ $sesson-window: "sesson-window";
 
     iframe{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
     }
@@ -397,13 +398,16 @@ $session__body: "session__body";
 .#{&session__body} {
     position: relative;
     width: 100%;
-    height: calc(100% - 90px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    // height: calc(100% - 150px);
 
-    @media (max-width:theme('breakpoints.lg','value')) {
-        &{
-            height: calc(100% - 150px);
-        }
-    }
+    // @media (max-width:theme('breakpoints.lg','value')) {
+    //     &{
+    //         height: calc(100% - 150px);
+    //     }
+    // }
 
     @media (max-width:theme('breakpoints.sm','value')) {
         &{height: 80vh;}

@@ -16,11 +16,6 @@
     }
 }
 
-// @media  (max-width:1599px) {
-//     .container--fixed {
-//         max-width: 1260px
-//     }
-// }
 
 .container--narrow {
     max-width: 1240px
@@ -32,8 +27,6 @@
 }
 
 .row {
-    display: -webkit-box;
-    display: -ms-flexbox;
     display: flex;
     -ms-flex-wrap: wrap;
     flex-wrap: wrap;

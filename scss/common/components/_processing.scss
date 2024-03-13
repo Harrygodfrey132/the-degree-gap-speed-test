@@ -6,8 +6,8 @@
 
 .form--processing:after {
     position: absolute;
-    left: 0;
-    right: 0;
+    #{theme('direction.left','value')}: 0;
+    #{theme('direction.right','value')}: 0;
     top: 0;
     bottom: 0;
     content: "";
@@ -27,7 +27,7 @@
     border-top: 3px solid rgba(0, 0, 0, 0.2);
     content: "";
     border-radius: theme('radius.round');
-    border-right: 3px solid rgba(0, 0, 0, 0.2);
+    border-#{theme('direction.right','value')}: 3px solid rgba(0, 0, 0, 0.2);
     border-bottom: 3px solid rgba(0, 0, 0, 0.2);
     border-#{theme('direction.left','value')}: 3px solid #000;
     -webkit-transform: translateZ(0);

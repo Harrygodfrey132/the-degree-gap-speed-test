@@ -39,25 +39,22 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
                     </svg>
                     <?php echo Label::getLabel('LBL_Back_to_My_Lessons'); ?></a>
             </div>
-            <div class="row justify-content-between align-items-center">
-                <div class="col-xl-8 col-lg-8 col-sm-12">
-                    <div class="session-infobar__top">
-                        <h4><?php echo $lesson['lessonTitle'] . ' ' . '<span class="color-primary">' . Lesson::getStatuses($lesson['ordles_status']) . '</span>' . ' ' . Label::getLabel('LBL_WITH'); ?></h4>
-                       
+            <div class="session-infobar__top gap-2">
+                <h4><?php echo $lesson['lessonTitle'] . ' ' . '<span class="color-primary">' . Lesson::getStatuses($lesson['ordles_status']) . '</span>' . ' ' . Label::getLabel('LBL_WITH'); ?></h4>  
+                <div class="profile-meta flex-nowrap">
+                    <div class="profile-meta__media">
+                        <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($lesson['first_name']); ?>">
+                            <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $lesson['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                        </span>
                     </div>
-                    <div class="session-infobar__middle margin-top-3 d-flex align-items-center gap-2">
-                         <div class="profile-meta">
-                            <div class="profile-meta__media">
-                                <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($lesson['first_name']); ?>">
-                                    <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $lesson['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                </span>
-                            </div>
-                            <div class="profile-meta__details">
-                                <h6 class="bold-600"><?php echo $lesson['first_name'] . ' ' . $lesson['last_name']; ?></h6>
-                            </div>
-                        </div>
+                    <div class="profile-meta__details">
+                        <h6 class="bold-600"><?php echo $lesson['first_name'] . ' ' . $lesson['last_name']; ?></h6>
                     </div>
-                    <div class="session-infobar__bottom margin-top-2">
+                </div>                     
+            </div>     
+            <div class="row justify-content-between align-items-center margin-top-4">
+                <div class="col-xl-8 col-lg-8 col-sm-12">                                  
+                    <div class="session-infobar__bottom">
                         <?php if (!empty($lesson['ordles_starttime_unix'])) { ?>
                             <div class="session-time">
                                 <p>

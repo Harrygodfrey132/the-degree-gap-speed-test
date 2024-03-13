@@ -47,6 +47,7 @@ $dashboard: "dashboard";
                 z-index: 3;
                 height: 100vh;
                 width: 100%;
+                min-width: 0;
             }
         }
 
@@ -175,7 +176,7 @@ $lesson-list: "lesson-list";
         content: "";
         width: 7px;
         height: 7px;
-        border-right: 1px solid theme('color.dark');
+        border-#{theme('direction.right','value')}: 1px solid theme('color.dark');
         border-bottom: 1px solid theme('color.dark');
         transform: rotate(-45deg) translate(0, -100%);
         pointer-events: none;
@@ -208,7 +209,7 @@ $lesson-list: "lesson-list";
             line-height: 20px;
             span{
                 color: theme('color.primary');;
-                margin-right: 3px;
+                margin-#{theme('direction.right','value')}: 3px;
             }
 
             @media(max-width:theme('breakpoints.sm','value')){
@@ -225,8 +226,8 @@ $lesson-list: "lesson-list";
 
     .lesson-list__action{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
         display: block;
@@ -278,8 +279,8 @@ $stat: "stat";
     }
     .stat__action{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         top: 0;
         bottom: 0;
         display: block;
@@ -288,8 +289,8 @@ $stat: "stat";
     @media(min-width:theme('breakpoints.xl','value')){
         &:hover{
             box-shadow: theme('boxShadow.vertical');
-            margin-left: -5px;
-            margin-right: -5px;
+            margin-#{theme('direction.left','value')}: -5px;
+            margin-#{theme('direction.right','value')}: -5px;
         }
     }
 
@@ -360,8 +361,8 @@ $sale-stat: "sale-stat";
     color: theme('color.third');
     &:before{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         bottom: 0;
         top: 0;
         content: "";
@@ -374,8 +375,8 @@ $sale-stat: "sale-stat";
     color: #48C5D2;
     &:before{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         bottom: 0;
         top: 0;
         content: "";
@@ -439,7 +440,7 @@ $margin-bottom-6: "margin-bottom-6";
             line-height: 38px !important;
             padding: 0 theme('padding.4') !important;
             //color: #999 !important;
-            padding-right: 30px !important;
+            padding-#{theme('direction.right','value')}: 30px !important;
         }
         .select2-selection__arrow{
             display: flex;
@@ -447,7 +448,7 @@ $margin-bottom-6: "margin-bottom-6";
             align-items: center;
             height: 40px !important;
             top: 0 !important;
-            right: 5px !important;
+            #{theme('direction.right','value')}: 5px !important;
             b{
                 border-width: 6px 5px 0 5px !important;
             }
@@ -461,7 +462,7 @@ $margin-bottom-6: "margin-bottom-6";
     align-items: center;
 
     .my_teacher_lang_heading {
-        margin-right: 4px;
+        margin-#{theme('direction.right','value')}: 4px;
     }
     
     .btn--equal{
@@ -561,7 +562,7 @@ $aside--progress--menu: "aside--progress--menu";
             }
             &::before{
                 position: absolute;
-                left: 0.43rem;
+                #{theme('direction.left','value')}: 0.43rem;
                 font-weight: 600;
                 content: "!";
                 color: #fff;
@@ -665,3 +666,26 @@ $aside--progress--menu: "aside--progress--menu";
     }
 }
 .gap-2{gap: 1rem;}
+.img-description {
+    display: inline-block;
+    padding: 20px;
+    background: #fff;
+    width: 100%;
+    text-align: center;
+}
+
+.img-description .btn {
+    margin: 5px;
+}
+
+.rotator-info {
+    display: inline-block;
+    width: 100%;
+    padding: 0 0 20px 0;
+}
+
+.rotator-actions {
+    display: inline-block;
+    background: #fff; 
+    width: 100%;
+}

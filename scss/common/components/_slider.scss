@@ -46,8 +46,8 @@
     top: 0;
     #{theme('direction.left','value')}: 0;
     display: block;
-    margin-left: auto;
-    margin-right: auto;
+    margin-#{theme('direction.left','value')}: auto;
+    margin-#{theme('direction.right','value')}: auto;
 }
 
 .slick-track:before,
@@ -124,7 +124,7 @@
     width: 24px;
     height: 24px;
     position: absolute;
-    left: 50%;
+    #{theme('direction.left','value')}: 50%;
     top: 50%;
     margin: -7px 0 0 0; 
     content: "";
@@ -181,7 +181,7 @@ body[dir="rtl"]{
 
 .slick-dots {
     position: absolute;
-    left: 50%;
+    #{theme('direction.left','value')}: 50%;
     transform: translateX(-50%); width: 100%;
     button{
         width:10px;

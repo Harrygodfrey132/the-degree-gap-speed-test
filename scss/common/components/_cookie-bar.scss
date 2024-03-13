@@ -4,11 +4,10 @@
 .cc-window {
     background-color: rgba(0, 0, 0, 0.75);
     bottom: 0;
-    left: 0;
+    #{theme('direction.left','value')}: 0;
     opacity: 1;
     position: fixed;
-    right: 0;
-    -webkit-transition: all 0.3s ease 0s;
+    #{theme('direction.right','value')}: 0;
     transition: all 0.3s ease 0s;
     width: 100%;
     z-index: 1000;
@@ -35,7 +34,7 @@
     font-weight: bold;
     height: 25px;
     line-height: 25px;
-    margin-left: 10px;
+    margin-#{theme('direction.left','value')}: 10px;
     padding: 0 10px;
     -webkit-transition: all 0.3s ease-in-out 0s;
     transition: all 0.3s ease-in-out 0s;

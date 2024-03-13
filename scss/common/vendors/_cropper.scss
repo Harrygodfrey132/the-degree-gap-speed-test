@@ -38,9 +38,9 @@
 .cropper-modal {
   position: absolute;
   top: 0;
-  right: 0;
+  #{theme('direction.left','value')}: 0;
+  #{theme('direction.right','value')}: 0;
   bottom: 0;
-  left: 0;
 }
 .cropper-drag-box {
   background-color: #fff;

@@ -28,7 +28,7 @@ $slideshow: "slideshow";
 
 .slick-dots {
     position: absolute;
-    left: 50%;
+    #{theme('direction.left','value')}: 50%;
     transform: translateX(-50%);
     button{
         width: 10px;
@@ -132,7 +132,7 @@ $slideshow: "slideshow";
             height: 8px;
             width: 8px;
             background: transparent;
-            border-right: 2px solid;
+            border-#{theme('direction.right','value')}: 2px solid;
             border-bottom: 2px solid;
             transform: translateY(-50%) rotate(45deg);
             #{theme('direction.right','value')}: 24px;
@@ -297,8 +297,8 @@ $service: 'service';
         color: theme('color.primary'); border-radius: theme('radius.1'); overflow: hidden;
         &::before{
             position: absolute;
-            left: 0;
-            right: 0;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
             bottom: 0;
             top: 0;
             content: "";
@@ -451,8 +451,8 @@ $flag-wrapper: 'flag-wrapper';
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 0;
-            right: 0;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
         }
 
         @media(min-width: theme('breakpoints.xl', 'value')) {
@@ -510,17 +510,17 @@ $tutor-card: 'tutor-card';
         opacity: 0;
         visibility: hidden;
         position: absolute;
-        padding-left: theme('padding.8');
-        padding-right: theme('padding.8');
+        padding-#{theme('direction.left','value')}: theme('padding.8');
+        padding-#{theme('direction.right','value')}: theme('padding.8');
         bottom: 0;
-        left: 0;
+        #{theme('direction.left','value')}: 0;
         transition: all 0.3s;
         padding: 0 theme('padding.8') theme('padding.8');
         color: inherit;
         &::before{
             position: absolute;
-            left: 0;
-            right: 0;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
             bottom: 0;
             top: 0;
             content: "";
@@ -559,8 +559,8 @@ $tile: 'tile';
     }
     .card__row--action {
         padding: 0;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         color: unset;
         @media(min-width: theme('breakpoints.xl','value')){
             padding: 0 theme('padding.5');
@@ -733,8 +733,8 @@ $section--cta: 'section--cta';
         pointer-events: none;
         top: 0;
         bottom: 0;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
     }
     
     @media(max-width: theme('breakpoints.md','value')){
@@ -866,8 +866,8 @@ $card: 'card';
 
     &::before{
         position: absolute;
-        left: 0;
-        right: 0;
+        #{theme('direction.left','value')}: 0;
+        #{theme('direction.right','value')}: 0;
         bottom: 0;
         top: 0;
         content: "";
@@ -1000,7 +1000,7 @@ $card: 'card';
         .quote__media {
             position: relative; width: 280px; height: 280px;
          
-            & img{position: absolute; left: 0;right: 0;top: 0; bottom: 0; margin: auto;max-width: 100%; max-height: 100%;border-radius: theme('radius.2');}
+            & img{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; margin: auto;max-width: 100%; max-height: 100%;border-radius: theme('radius.2');}
 
            
 
@@ -1192,9 +1192,9 @@ $card: 'card';
             position: absolute;
             border-top: 5px solid transparent;
             border-bottom: 5px solid transparent;
-            border-left: 6px solid theme('color.white');
+            border-#{theme('direction.left','value')}: 6px solid theme('color.white');
             top: 50%;
-            left: 50%;
+            #{theme('direction.left','value')}: 50%;
             transform: translate(-34%, -50%);
             pointer-events: none;
         }
@@ -1372,8 +1372,9 @@ $card: 'card';
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 0;
-            right: 0;z-index: 1;
+            #{theme('direction.left','value')}: 0;
+            #{theme('direction.right','value')}: 0;
+            z-index: 1;
         }
     }
 }
@@ -1560,7 +1561,7 @@ $subject: 'subject';
             &{ width:40px; height: 40px; overflow: hidden; display: flex; justify-content: center; align-items: center;  background: #fff;  margin: 0 auto; margin-bottom: theme('margin.2');  }
         }
     }
-    &__action{position: absolute; left: 0;right: 0;top: 0; bottom: 0;display: block;}
+    &__action{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0;display: block;}
 
    & .subject-title {display: block; font-weight: theme('font.weight.medium');}
    & .subject-count {display: block; margin-top: 8px; font-size: 12px; font-weight: normal; color: theme('color.gray.1000');
@@ -1599,10 +1600,11 @@ $profile-tile: 'profile-tile';
                 opacity: 0;
                 visibility: hidden;
                 position: absolute;
-                padding-left: theme('padding.8');
-                padding-right: theme('padding.8');
+                padding-#{theme('direction.left','value')}: theme('padding.8');
+                padding-#{theme('direction.right','value')}: theme('padding.8');
                 bottom: 65px;
-                left: 0; right: 0;
+                #{theme('direction.left','value')}: 0;
+                #{theme('direction.right','value')}: 0;
                 transition: all 0.3s;
                 padding: 0 theme('padding.8') theme('padding.8');
                 color: inherit;

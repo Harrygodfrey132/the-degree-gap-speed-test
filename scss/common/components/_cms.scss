@@ -60,7 +60,7 @@
 }
 .container--cms ul li:before {
   position: absolute;
-  left: 8px;
+  #{theme('direction.left','value')}: 8px;
   top: 4px;
   content: "";
   width: 3px;
@@ -70,7 +70,7 @@
 }
 .container--cms ul li:after {
   position: absolute;
-  left: 2px;
+  #{theme('direction.left','value')}: 2px;
   top: 8px;
   content: "";
   width: 3px;
@@ -137,6 +137,8 @@
   }
   .btn-close{
     background: none;
+    padding: 0;
+    &::before{line-height: 1;}
   }
   .btn-detect {
     display: inline-flex;

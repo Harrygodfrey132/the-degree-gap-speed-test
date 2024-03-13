@@ -3,7 +3,7 @@
     scheduleForm = function (lessonId) {
         fcom.process();
         fcom.ajax(fcom.makeUrl('Lessons', 'scheduleForm', '', confWebDashUrl), { lessonId: lessonId }, function (response) {
-            $.yocoachmodal(response, { 'size': 'modal-xl'});
+            $.yocoachmodal(response, { 'size': 'modal-xl', 'addClass' : 'middle-popup'});
         });
     };
     scheduleSetup = function (frm) {

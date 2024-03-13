@@ -88,7 +88,7 @@ dt {
 
 dd {
     margin-bottom: .5rem;
-    margin-left: 0
+    margin-#{theme('direction.left','value')}: 0
 }
 
 blockquote {
@@ -372,12 +372,12 @@ mark {
 }
 
 .list-unstyled {
-    padding-left: 0;
+    padding-#{theme('direction.left','value')}: 0;
     list-style: none
 }
 
 .list-inline {
-    padding-left: 0;
+    padding-#{theme('direction.left','value')}: 0;
     list-style: none
 }
 
@@ -386,7 +386,7 @@ mark {
 }
 
 .list-inline-item:not(:last-child) {
-    margin-right: .5rem
+    margin-#{theme('direction.right','value')}: .5rem
 }
 
 .initialism {
