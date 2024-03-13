@@ -176,6 +176,7 @@ $(document).ready(function () {
         if (!$(frm).validate()) {
             return;
         }
+        fcom.process();
         fcom.updateWithAjax(fcom.makeUrl('GuestUser', 'signinSetup', [], confFrontEndUrl), fcom.frmData(frm), function (res) {
             window.location.reload();
         });

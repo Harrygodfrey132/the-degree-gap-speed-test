@@ -90,7 +90,7 @@ class WalletController extends DashboardController
      */
     public function addMoney()
     {
-        if($this->siteUserType == User::AFFILIATE){
+        if ($this->siteUserType == User::AFFILIATE) {
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $this->set('form', $this->getAddMoneyForm());
@@ -103,8 +103,8 @@ class WalletController extends DashboardController
      * Setup Add Money
      */
     public function setupAddMoney()
-    {   
-        if($this->siteUserType == User::AFFILIATE){
+    {
+        if ($this->siteUserType == User::AFFILIATE) {
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $frm = $this->getAddMoneyForm();
@@ -349,8 +349,8 @@ class WalletController extends DashboardController
             '{user_first_name}' => $data['user_first_name'],
             '{user_last_name}' => $data['user_last_name'],
             '{payout_type}' => $data['payout_type'],
-            '{request_date}' => $data['withdrawal_request_date'],
-            '{withdrawal_amount}' => MyUtility::formatMoney($data['withdrawal_amount']),
+            '{request_date}' =>  MyDate::formatDate($data['withdrawal_request_date'], 'Y-m-d H:i:s', MyUtility::getSuperAdminTimeZone(), true),
+            '{withdrawal_amount}' =>  MyUtility::formatMoney($data['withdrawal_amount']),
             '{other_details}' => $data['other_details'],
             '{time_offset}' => "(" . CONF_SERVER_TIMEZONE . " " . MyDate::getOffset(CONF_SERVER_TIMEZONE) . ")",
             '{withdrawal_comment}' => nl2br($data['withdrawal_comments'] ?? '')
@@ -447,5 +447,4 @@ class WalletController extends DashboardController
         $frm->addResetButton('', 'btn_reset', Label::getLabel('LBL_Clear'));
         return $frm;
     }
-
 }

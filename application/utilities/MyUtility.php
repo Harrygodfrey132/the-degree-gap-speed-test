@@ -464,7 +464,7 @@ class MyUtility extends FatUtility
             'copied' => Label::getLabel('LBL_COPIED!'),
             'profileImageHeading' => Label::getLabel('LBL_SETUP_PROFILE_IMAGE'),
             //kept info video label for home page video section
-            'infoVideo' => Label::getLabel('LBL_INFO_VIDEO'), 
+            'infoVideo' => Label::getLabel('LBL_INFO_VIDEO'),
         ];
         foreach ($siteLanguages as $val) {
             $jsVariables['language' . $val['language_id']] = $val['language_direction'];
@@ -1077,5 +1077,15 @@ class MyUtility extends FatUtility
         } else {
             return FatApp::getDb()->fetchAll($srch->getResultSet());
         }
+    }
+
+    public static  function getSuperAdminTimeZone()
+    {
+        $srch = new SearchBase(Admin::DB_TBL);
+        $srch->addCondition('admin_id', '=', 1);
+        $srch->doNotCalculateRecords();
+        $srch->addFld('admin_timezone');
+        $row = FatApp::getDb()->fetch($srch->getResultSet());
+        return $row['admin_timezone']??'UTC';
     }
 }

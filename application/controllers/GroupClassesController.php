@@ -51,11 +51,13 @@ class GroupClassesController extends MyAppController
         if ($post['grpcls_offline'] && empty($post['user_lat'])) {
             $userAddress = UserAddresses::getDefault($userId, $langId);
             if ($userAddress && $userAddress['usradd_latitude']) {
-                if($post['user_lat'] != '' && $post['user_lng'] != '') {
+                if ($post['user_lat'] != '' && $post['user_lng'] != '') {
                     $post['formatted_address'] = UserAddresses::format($userAddress);
                 }
-                $post['user_lat'] = $userAddress['usradd_latitude'];
-                $post['user_lng']  = $userAddress['usradd_longitude'];
+                if ($post['user_lat'] == 0) {
+                    $post['user_lat'] = $userAddress['usradd_latitude'];
+                    $post['user_lng']  = $userAddress['usradd_longitude'];
+                }
             }
         }
         $srch = new GroupClassSearch($langId, $userId, $userType);
@@ -88,7 +90,7 @@ class GroupClassesController extends MyAppController
         $srch->addCondition('grpcls.grpcls_slug', '=', $slug);
         $srch->applyOrderBy('grpcls_start_datetime');
         $srch->applyPrimaryConditions();
-		/*$srch->joinSettingTable();
+        /*$srch->joinSettingTable();
         $cond = $srch->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
             ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);		*/
         $srch->addSearchDetailFields();

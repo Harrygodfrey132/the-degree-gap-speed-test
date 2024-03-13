@@ -142,7 +142,7 @@ class MyDate extends FatDate
      * @param string $userTimezome
      * @return string
      */
-    public static function formatDate(string $date = null, string $format = 'Y-m-d H:i:s', string $userTimezome = null): string
+    public static function formatDate(string $date = null, string $format = 'Y-m-d H:i:s', string $userTimezome = null, bool $timeZoneStr = false): string
     {
         if (is_null($date)) {
             return '--';
@@ -152,7 +152,7 @@ class MyDate extends FatDate
         }
         $userTimezome = is_null($userTimezome) ? MyUtility::getSiteTimezone() : $userTimezome;
         $date = FatDate::changeDateTimezone($date, MyUtility::getSystemTimezone(), $userTimezome);
-        return date($format, strtotime($date));
+        return date($format, strtotime($date)).($timeZoneStr?' (' . $userTimezome . ')':'');
     }
 
     /**

@@ -165,20 +165,17 @@ class Issue extends MyAppModel
 
         $logs = $this->getLogs();
         $logs = end($logs);
-        $data['ordles_lesson_starttime'] = MyDate::convert($data['ordles_lesson_starttime'], $learnerData['user_timezone']);
-        $data['ordles_lesson_endtime'] = MyDate::convert($data['ordles_lesson_endtime'], $learnerData['user_timezone']);
         $vars = [
             '{teacher_name}' => ucwords($data['teacher_first_name'] . ' ' . $data['teacher_last_name']),
             '{learner_name}' => ucwords($data['learner_full_name']),
             '{session_type}' => $sessionType,
             '{class_lesson_name}' => $data['ordles_title'],
-            '{schedule_date}' => MyDate::showDate($data['ordles_lesson_starttime']),
-            '{start_time}' => MyDate::showTime($data['ordles_lesson_starttime']),
-            '{end_time}' => MyDate::showTime($data['ordles_lesson_endtime']),
+            '{schedule_date}' =>  MyDate::formatDate($data['ordles_lesson_starttime'], 'Y-m-d', MyUtility::getSuperAdminTimeZone(),true),
+            '{start_time}' =>   MyDate::formatDate($data['ordles_lesson_starttime'], 'H:i', MyUtility::getSuperAdminTimeZone()),
+            '{end_time}' => MyDate::formatDate($data['ordles_lesson_endtime'], 'H:i', MyUtility::getSuperAdminTimeZone()),
             '{time_offset}' => "(" . CONF_SERVER_TIMEZONE . " " . MyDate::getOffset(CONF_SERVER_TIMEZONE) . ")",
             '{learner_comment}' => nl2br($logs['reislo_comment']),
         ];
-
         $mail = new FatMailer($langId, 'issue_escalated_to_admin');
         $mail->setVariables($vars);
         if (!$mail->sendMail([FatApp::getConfig('CONF_SITE_OWNER_EMAIL')])) {
