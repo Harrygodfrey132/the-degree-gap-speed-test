@@ -771,7 +771,8 @@ ul {
             justify-content: space-between;
     position: relative;
     background-color: #fff;
-    position: sticky; }
+    position: sticky;
+    gap: 1rem; }
     .box--checkout .box-foot .btn {
       width: 120px;
       height: 40px; }
