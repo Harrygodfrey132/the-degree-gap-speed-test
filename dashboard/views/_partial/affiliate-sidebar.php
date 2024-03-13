@@ -25,7 +25,7 @@
     <h6 class="heading-6"><?php echo Label::getLabel('LBL_REFERRALS'); ?></h6>
     <nav class="menu menu--primary">
         <ul>
-            <li class="menu__item <?php echo ($controllerName == "Wallet" && $action == "withdrawRequests") ? 'is-active' : ''; ?>">
+            <li class="menu__item <?php echo ($controllerName == "Refer") ? 'is-active' : ''; ?>">
             <a href="<?php echo MyUtility::makeUrl('Refer'); ?>">
                     <svg class="icon icon--refer-earn margin-right-2">
                         <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#refer-earn'; ?>"></use>

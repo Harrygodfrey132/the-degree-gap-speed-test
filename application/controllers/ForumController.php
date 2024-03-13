@@ -11,15 +11,16 @@ class ForumController extends MyAppController
     public function __construct(string $action)
     {
         parent::__construct($action);
-        if (in_array($action, ['addComment', 'markComment', 'upVote', 'downVote', 'addReaction', 'reportForm', 'setupReportQuestion']) && empty($this->siteUserId)) {
-            http_response_code(401);
-            FatUtility::dieJsonError(Label::getLabel('LBL_SESSION_EXPIRED'));
-        }
-        if (in_array($action, ['addComment', 'markComment', 'upVote', 'downVote', 'addReaction', 'reportForm', 'setupReportQuestion']) && empty($this->siteUserId)) {
-            if (FatUtility::isAjaxCall()) {
-                FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+        if (in_array($action, ['addComment', 'markComment', 'upVote', 'downVote', 'addReaction', 'reportForm', 'setupReportQuestion'])) {
+            if(empty($this->siteUserId)) {
+                $msg = Label::getLabel('LBL_SESSION_EXPIRED');
+            } elseif ($this->siteUserType == User::AFFILIATE) {
+                $msg = Label::getLabel('LBL_UNAUTHORIZED_ACCESS');
             }
-            FatUtility::exitWithErrorCode(404);
+            if (!FatUtility::isAjaxCall()) {
+                http_response_code(401);
+            }
+            FatUtility::dieJsonError($msg);
         }
     }
 

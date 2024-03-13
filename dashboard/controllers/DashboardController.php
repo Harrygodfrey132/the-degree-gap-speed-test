@@ -31,6 +31,7 @@ class DashboardController extends MyAppController
             FatApp::redirectUser(MyUtility::makeUrl('TeacherRequest', 'form', [], CONF_WEBROOT_FRONTEND));
         }
         if ($this->siteUserType == User::AFFILIATE) {
+            MyUtility::setUserType(User::AFFILIATE);
             if(!User::isAffiliateEnabled()){
                 FatUtility::exitWithErrorCode(404);
             }
@@ -41,9 +42,11 @@ class DashboardController extends MyAppController
                 if (FatUtility::isAjaxCall()) {
                     FatUtility::dieJsonError(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
                 }
-                FatUtility::exitWithErrorCode(404);
+                Message::addErrorMessage(Label::getLabel('LBL_UNAUTHORIZED_ACCESS'));
+                FatApp::redirectUser(MyUtility::makeUrl('Affiliate'));
             }
         }
+        
     }
 
     /**
@@ -51,6 +54,7 @@ class DashboardController extends MyAppController
      */
     public function getBadgeCounts()
     {
+        
         $notiCount = (new Notification($this->siteUserId))->getUnreadCount($this->siteUserType);
         $messCount = ThreadMessage::getUnreadCount($this->siteUserId);
         FatUtility::dieJsonSuccess(['notifications' => $notiCount, 'messages' => $messCount]);

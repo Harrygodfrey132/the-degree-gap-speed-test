@@ -21,7 +21,7 @@ class TeacherRequestController extends MyAppController
     {
         parent::__construct($action);
         if($this->siteUserType == user::AFFILIATE){
-            Message::addErrorMessage(Label::getLabel("LBL_YOU_ARE_ALREADY_LOGIN_AS_AFFILATE"));
+            Message::addErrorMessage(Label::getLabel("LBL_YOU_ARE_ALREADY_LOGIN_AS_AFFILIATE"));
             FatApp::redirectUser(MyUtility::makeUrl('Home', '', [], CONF_WEBROOT_FRONTEND));
         }
         MyUtility::setUserType(User::LEARNER);

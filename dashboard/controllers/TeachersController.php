@@ -16,8 +16,8 @@ class TeachersController extends DashboardController
      */
     public function __construct(string $action)
     {
-        MyUtility::setUserType(User::LEARNER);
         parent::__construct($action);
+        MyUtility::setUserType(User::LEARNER);
     }
 
     public function index()

@@ -16,8 +16,9 @@ class LearnerController extends DashboardController
      */
     public function __construct(string $action)
     {
-        MyUtility::setUserType(User::LEARNER);
         parent::__construct($action);
+        MyUtility::setUserType(User::LEARNER);
+        
     }
 
     /**
@@ -65,6 +66,7 @@ class LearnerController extends DashboardController
      */
     public function toggleTeacherFavorite()
     {
+        
         $teacherId = FatApp::getPostedData('teacher_id', FatUtility::VAR_INT, 0);
         if ($teacherId == $this->siteUserId) {
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));

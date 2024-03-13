@@ -27,8 +27,10 @@ class MyAppController extends FatController
     public function __construct(string $action)
     {
         parent::__construct($action);
+        
         $this->checkMaintenance();
         $this->setLoggedUser();
+        
         $this->setSiteLanguage();
         $this->setSiteCurrency();
         $this->setSiteTimezone();
@@ -135,7 +137,9 @@ class MyAppController extends FatController
         if ($this->siteUser['user_is_teacher'] == AppConstant::YES) {
             $this->siteUserType = User::TEACHER;
             $this->siteUser['profile_progress'] = User::getProfileProgress($this->siteUserId);
-        }        
+        } elseif ($this->siteUser['user_is_affiliate'] == AppConstant::YES) {
+            $this->siteUserType = User::AFFILIATE;
+        }
         if (!empty(MyUtility::getUserType())) {
             $this->siteUserType = MyUtility::getUserType();
         }
