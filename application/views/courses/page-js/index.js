@@ -123,6 +123,7 @@ $(document).ready(function() {
         $('.pricePlaceholderJs').html(priceLbl);
         searchByFilters(close);
         countPriceFilters();
+        resetSlider();
     };
     /* ] */
 
@@ -415,26 +416,35 @@ $(document).ready(function() {
     };
 
 
-    $("#priceslider").slider({
-        min: priceRangeMin,
-        max: $('input[name="maxPrice"]').val(),
-        step: 1,
-        range :true,
-        values: [priceRangeMin, $('input[name="maxPrice"]').val()],
-        slide: function(event, ui) {
-            for (var i = 0; i < ui.values.length; ++i) {
-                if (ui.values['0']> ui.values['1']) {
-                    $("input.priceSliderValue[data-index=0]").val(ui.values['1']);
-                    $("input.priceSliderValue[data-index=1]").val(ui.values['0']);
-                    $('.priceslider-ranges').html(ui.values['1'] +' - '+ui.values['0']);
-                } else {
-                    $("input.priceSliderValue[data-index=" + i + "]").val(ui.values[i]);
-                    $('.priceslider-ranges').html(ui.values['0'] +' - '+ui.values['1']);
+    function initSlider() {
+        $("#priceslider").slider({
+            min: parseInt($('input[name="minPrice"]').val()),
+            max: parseInt($('input[name="maxPrice"]').val()),
+            step: 1,
+            range :true,
+            values: [priceRangeMin, $('input[name="maxPrice"]').val()],
+            slide: function(event, ui) {
+                for (var i = 0; i < ui.values.length; ++i) {
+                    if (ui.values['0']> ui.values['1']) {
+                        $("input.priceSliderValue[data-index=0]").val(ui.values['1']);
+                        $("input.priceSliderValue[data-index=1]").val(ui.values['0']);
+                        $('.priceslider-ranges').html(ui.values['1'] +' - '+ui.values['0']);
+                    } else {
+                        $("input.priceSliderValue[data-index=" + i + "]").val(ui.values[i]);
+                        $('.priceslider-ranges').html(ui.values['0'] +' - '+ui.values['1']);
+                    }
                 }
             }
-        }
+    
+        });
+    }
+    
+   
 
-    });
+    function resetSlider() {
+         $("#priceslider").slider('destroy');
+         initSlider();
+      }
 
     searchByCategory(true);
     searchByPrice(true);
@@ -443,4 +453,5 @@ $(document).ready(function() {
     searchByKeyword();
     searchByFilters();
     shrinkFilters();
+    initSlider();
 });

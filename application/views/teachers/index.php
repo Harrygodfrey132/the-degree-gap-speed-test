@@ -26,6 +26,8 @@ $jslabels = json_encode([
     'selectTiming' => Label::getLabel('LBL_SELECT_TIMING'),
     'allPrices' => Label::getLabel('LBL_ALL_PRICES'),
 ]);
+$maxPrice = ceil(MyUtility::formatMoney($priceRange['maxPrice'], false));
+$minPrice = floor(MyUtility::formatMoney($priceRange['minPrice'], false));
 ?>
 <script>
     LABELS = <?php echo $jslabels; ?>;
@@ -155,24 +157,26 @@ $jslabels = json_encode([
                                                     <div class="row">
                                                         <div class="col-md-6">
                                                             <div class="field-set">
-                                                                <label class="form-label mb-2">Min. ($)</label>
                                                                 <input type="text" class="priceSliderValue" name="price_from" data-index="0" placeholder="<?php echo Label::getLabel('LBL_PRICE_FROM'); ?>" />
-                                                            </div>                                                      
+                                                            </div>
                                                         </div>
                                                         <div class="col-md-6">
-                                                             <div class="field-set">
-                                                                <label class="form-label mb-2">Max. ($)</label>
+                                                            <div class="field-set">
                                                                 <input type="text" class="priceSliderValue" name="price_till" data-index="1" placeholder="<?php echo Label::getLabel('LBL_PRICE_TILL'); ?>" />
-                                                            </div>                                                      
+                                                            </div>
                                                         </div>
-                                                    </div>                                                   
+                                                    </div>
                                                 </div>
-                                                <div class="price-filter__slider">             
-                                                <!-- <span class="priceslider-min"></span> -->
-                                                    <div id="priceslider"></div> 
+                                                <div class="price-filter__slider">
+                                                    <!-- <span class="priceslider-min"></span> -->
+                                                    <div id="priceslider"></div>
+                                                    <div class="d-flex gap-1 justify-content-between margin-top-3">
+                                                        <label class="form-label mb-2">(<?php echo MyUtility::formatMoney(floor(FatUtility::int($priceRange['minPrice'])), true, 0); ?>)</label>
+                                                        <label class="form-label mb-2">(<?php echo MyUtility::formatMoney(ceil(FatUtility::int($priceRange['maxPrice'])), true, 0); ?>)</label>
+                                                    </div>
                                                     <!-- <span class="priceslider-max"></span> -->
                                                 </div>
-                                            </div>                                            
+                                            </div>
                                         </div>
                                         <div class="filter-dropdown__footer d-none d-sm-block">
                                             <div class="filter-actions">
@@ -608,7 +612,8 @@ $jslabels = json_encode([
         </div>
         <input type="hidden" name="user_lastseen" value="<?php echo $lastseen->value; ?>" />
         <input type="hidden" name="user_offline_sessions" value="<?php echo $offlineSessions->value ?? 0; ?>" />
-        <input type="hidden" name="maxPrice" value="<?php echo round(MyUtility::formatMoney($maxPrice['maxPrice'], false), -1) ?>" />
+        <input type="hidden" name="maxPrice" value="<?php echo $maxPrice; ?>" />
+        <input type="hidden" name="minPrice" value="<?php echo $minPrice; ?>" />
         <input type="hidden" name="user_lat" value="<?php echo $lat->value; ?>" />
         <input type="hidden" name="user_lng" value="<?php echo $lng->value; ?>" />
         <input type="hidden" name="user_featured" value="<?php echo $featured->value; ?>" />

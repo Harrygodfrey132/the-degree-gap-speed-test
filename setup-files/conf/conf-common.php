@@ -1,6 +1,6 @@
 <?php
 
-define('CONF_DEVELOPMENT_MODE', false);
+define('CONF_DEVELOPMENT_MODE', true);
 define('CONF_LIB_HALDLE_ERROR_IN_PRODUCTION', true);
 define('CONF_URL_REWRITING_ENABLED', true);
 define('PASSWORD_SALT', 'ewgfhgfhgfhgkuyajflfdsaf');

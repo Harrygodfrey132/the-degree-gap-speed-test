@@ -312,8 +312,8 @@ class CourseSearch extends YocoachSearch
         $frm->addCheckBoxes(Label::getLabel('LBL_DIFFICULTY'), 'course_level', Course::getCourseLevels());
         $frm->addRadioButtons(Label::getLabel('LBL_RATING'), 'course_ratings', Course::getRatingFilters());
         $frm->addCheckBoxes(Label::getLabel('LBL_LANGUAGES'), 'course_clang_id', (new CourseLanguage())->getAllLangs($langId, true));
-        $frm->addTextBox(Label::getLabel('LBL_PRICE_FROM'), 'price_from', '')->requirements()->setFloat();
-        $frm->addTextBox(Label::getLabel('LBL_PRICE_TILL'), 'price_till', '')->requirements()->setFloat();
+        $frm->addTextBox(Label::getLabel('LBL_PRICE_FROM'), 'price_from', '')->requirements()->setIntPositive();
+        $frm->addTextBox(Label::getLabel('LBL_PRICE_TILL'), 'price_till', '')->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pagesize', AppConstant::PAGESIZE)->requirements()->setIntPositive();
         $frm->addHiddenField('', 'pageno', 1)->requirements()->setIntPositive();
         $btnSubmit = $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_Search'));
