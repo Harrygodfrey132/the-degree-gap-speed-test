@@ -544,15 +544,18 @@ $status: "status";
 $avatar-cover: "avatar-cover";
 $avatar: "avatar";
 $avatar-group: "avatar-group";
-
+.avatar {
+    overflow:hidden;  
+}
 .#{$avatar-group} {
   display: inline-flex;
   flex-wrap: wrap;
-
+  .#{$avatar}{
+    width: 48px;
+  }
   &-item {
     position: relative;
     margin-#{theme('direction.right','value')}: -15px;
-    border-radius:300px;
     transition: all 0.1s;
 
     & .#{$avatar},
@@ -608,8 +611,19 @@ $avatar-meta: "avatar-meta";
     font-weight: 500;
     font-size: 1.1rem;
   }
-
-  & .rating {
-    margin-#{theme('direction.left','value')}: -5px;
-  }
+  
 }
+
+.session-userlisting{
+    max-height: 400px;
+    overflow: auto;
+    .avatar-group-item{
+        margin: 0;
+    }
+    .avatarprofile{
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+}
+

@@ -499,8 +499,6 @@ p {
         .profile__target-details .btns-group .btn {
           margin: 5px !important; } }
     @media (max-width: 576px) {
-      .profile__target-details {
-        margin-top: 5rem; }
       .profile__target-details .btns-group {
         display: block; }
         .profile__target-details .btns-group .btn {
@@ -4744,16 +4742,20 @@ div.tagsinput div {
       flex-wrap: wrap;
   gap: .75rem; }
 
+.avatar {
+  overflow: hidden; }
+
 .avatar-group {
   display: -webkit-inline-box;
   display: -ms-inline-flexbox;
   display: inline-flex;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap; }
+  .avatar-group .avatar {
+    width: 48px; }
   .avatar-group-item {
     position: relative;
     margin-left: -15px;
-    border-radius: 300px;
     -webkit-transition: all 0.1s;
     transition: all 0.1s; }
     .avatar-group-item .avatar,
@@ -4803,8 +4805,19 @@ div.tagsinput div {
   font-weight: 500;
   font-size: 1.1rem; }
 
-.avatar-meta .rating {
-  margin-right: -5px; }
+.session-userlisting {
+  max-height: 400px;
+  overflow: auto; }
+  .session-userlisting .avatar-group-item {
+    margin: 0; }
+  .session-userlisting .avatarprofile {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 1rem; }
 
 .gift-card {
   position: relative;

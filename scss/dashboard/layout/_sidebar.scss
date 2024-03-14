@@ -196,7 +196,7 @@ $profile: "profile";
            
         }
         @media(max-width:theme('breakpoints.sm','value')){
-            &{margin-top: 5rem; }
+            // &{margin-top: 5rem; }
             &{
                 .btns-group{display: block;
                    .btn{margin: 5px 0!important;}

@@ -73,17 +73,18 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
                         <div class="session-infobar__middle">
                             <h4><?php echo $lesson['lessonTitle'] . ' ' . '<span class="color-primary badge badge--round badge--small margin-0">' . Lesson::getStatuses($lesson['ordles_status']) . '</span>' . ' ' . Label::getLabel('LBL_WITH'); ?></h4>                                          
                         </div> 
-                        <div class="session-infobar__bottom gap-2">                  
-                            <div class="profile-meta flex-nowrap">
-                                <div class="profile-meta__media">
-                                    <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($lesson['first_name']); ?>">
+                        <div class="session-infobar__bottom">                          
+                             <div class="avatar-group">
+                                <div class="avatar-group-item is-hover">
+                                    <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($lesson['first_name']); ?>">
                                         <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $lesson['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                    </span>
-                                </div>
-                                <div class="profile-meta__details">
-                                    <h6 class="bold-600"><?php echo $lesson['first_name'] . ' ' . $lesson['last_name']; ?></h6>
-                                </div>
-                            </div>                     
+                                    </figure>
+                                    <span class="tooltip tooltip--top bg-black">
+                                        <?php echo $lesson['first_name'] . ' ' . $lesson['last_name']; ?>
+                                    </span>                                    
+                                </div>                                                                         
+                            </div>
+                                                 
                         </div>
                     </div>
                 </div>

@@ -94,51 +94,56 @@
                             </h4>                                             
                         </div>
                         <div class="session-infobar__bottom gap-2">
-
-
-
-                        <div class="avatar-group">
-                            <div class="avatar-group-item is-hover">
-                                <figure class="avtar avtar--round avatar--48" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
-                                    <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                </figure>
-                                <span class="tooltip tooltip--top bg-black">
-                                    <?php echo $class['first_name'] . ' ' . $class['last_name']; ?>
-                                </span>
-                            </div> 
-                            <div class="avatar-group-item">                               
-                                <?php if (count($learners) > 1) { ?>
-                                    <div class="more-dropdown">
-                                        <a class="menu__item-trigger trigger-js color-secondary" href="#more-stud">&nbsp;<?php echo ' +' . (count($learners) - 1) . ' ' . Label::getLabel('LBL_More'); ?></a>
-                                        <ul class="menu__dropdown more--dropdown" id="more-stud">
-                                            <?php
-                                            foreach ($learners as $learner) {
-                                                if ($learner['user_id'] == $class['order_user_id']) {
-                                                    continue;
-                                                }
-                                            ?>
-                                                <li>
-                                                    <div class="profile-meta">
-                                                        <div class="profile-meta__media">
-                                                            <span class="avtar avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
-                                                                <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                                            </span>
-                                                        </div>
-                                                        <div class="profile-meta__details">
-                                                            <h4 class="bold-600"><?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?></h4>
-                                                        </div>
-                                                    </div>
-                                                </li>
-                                            <?php } ?>
-                                        </ul>
-                                    </div>
+                            <div class="avatar-group">
+                                    <?php //print_r($class); ?>
+                                    <?php //print_r($learners); ?>
+                                <div class="avatar-group-item is-hover">
+                                    <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
+                                        <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                    </figure>
+                                    <span class="tooltip tooltip--top bg-black">
+                                        <?php echo $class['first_name'] . ' ' . $class['last_name']; ?>
+                                    </span>
+                                </div> 
+                                <?php
+                                $userCount = 1;
+                                $userList = $learners;
+                                if (count($learners) > 1) {
+                                    foreach ($learners as $key => $learner) {
+                                        unset($userList[$key]);
+                                        if ($learner['user_id'] == $class['order_user_id']) {
+                                            continue;
+                                        }
+                                        ?>
+                                        <div class="avatar-group-item is-hover">
+                                            <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
+                                            <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                            </figure>
+                                            <span class="tooltip tooltip--top bg-black">
+                                            <?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?>
+                                            </span>
+                                        </div> 
+                                        <?php
+                                        $userCount++;
+                                        if ($userCount == 3) {
+                                            break;
+                                        }
+                                        ?>
+                                    <?php } ?>
                                 <?php } ?>
+                                <div class="avatar-group-item is-hover">                               
+                                    <?php if (count($userList) > 0) { ?>
+                                        <a class="btn btn-equal btn-round btn-brand-alpha" href="javascript:void(0);" onclick="showUsers();">
+                                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="flex: 0 0 24px;">
+                                                <path d="M5 10C3.9 10 3 10.9 3 12C3 13.1 3.9 14 5 14C6.1 14 7 13.1 7 12C7 10.9 6.1 10 5 10ZM19 10C17.9 10 17 10.9 17 12C17 13.1 17.9 14 19 14C20.1 14 21 13.1 21 12C21 10.9 20.1 10 19 10ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z"></path>
+                                            </svg>
+                                        </a>
+                                        <span class="tooltip tooltip--top bg-black">
+                                            More users
+                                        </span>
+                                    <?php } ?>
+                                </div>                                           
                             </div>
-                                           
-                        </div>
-
-
-                            
                         </div>
                     </div>
                 </div>
@@ -215,7 +220,36 @@
         </div>
     </div>
 </div>
+<div class="usersContentJs" style="display:none;">
+    <div class="modal-header">
+        <h5><?php echo Label::getLabel('LBL_USERS'); ?></h5>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+    </div>
+    <div class="modal-body">
+        <div class="session-userlisting">
+            <div class="avatar-group flex-column gap-1">
+                <?php
+                foreach ($userList as $key => $learner) {
+                    ?>
+                    <div class="avatar-group-item">
+                        <div class="avatarprofile">
+                            <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
+                            <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                            </figure>
+                            <h6>
+                                <?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?>
+                            </h6>
+                        </div>
+                    </div> 
+                <?php } ?>    
+            </div>
+        </div>
+    </div>
+</div>
 <script>
+    function showUsers() {
+        $.yocoachmodal($('.usersContentJs').html());
+    }
     $(document).ready(function() {
         <?php if ($class['showTimer']) { ?>
             $("#classStartTimer").yocoachTimer({
