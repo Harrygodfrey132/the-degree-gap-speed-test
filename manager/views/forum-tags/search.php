@@ -67,7 +67,7 @@ foreach ($arrListing as $sn => $row) {
                         $action->addEditBtn(Label::getLabel('LBL_Edit'),  'form(' . $row['ftag_id'] . ')');
                         $action->addRemoveBtn(Label::getLabel('LBL_Delete'),  'deleteRecord(' . $row['ftag_id'] . ')');
                     } elseif (1 == $row['ftag_deleted']) {
-                        $action->addOtherBtn(Label::getLabel('LBL_Restore_Tag'),  'restoreTag(' . $row['ftag_id'] . ')', 'restore');
+                        $action->addOtherBtn(Label::getLabel('LBL_Restore_Tag'),  'restoreTag(' . $row['ftag_id'] . ')', 'icon-restore');
                     }
                     $td->appendElement('plaintext', ['class' => 'align-right'], $action->renderHtml(), true);
                 }
