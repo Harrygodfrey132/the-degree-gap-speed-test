@@ -193,16 +193,18 @@ class OrderClass extends MyAppModel
         if (!$this->save()) {
             return false;
         }
-        $refundPercent = static::getRefundPercentage(User::LEARNER, $class['grpcls_start_datetime']);
-        if (!$this->refundToLearner([$class], $refundPercent)) {
-            $db->rollbackTransaction();
-            return false;
-        }
-        $remainingPercent = (100 - $refundPercent);
-        if ($remainingPercent > 0) {
-            if (!$this->paidToTeacher($class, $remainingPercent)) {
+        if (FatUtility::float($class['order_net_amount']) > 0) {
+            $refundPercent = static::getRefundPercentage(User::LEARNER, $class['grpcls_start_datetime']);
+            if (!$this->refundToLearner([$class], $refundPercent)) {
                 $db->rollbackTransaction();
                 return false;
+            }
+            $remainingPercent = (100 - $refundPercent);
+            if ($remainingPercent > 0) {
+                if (!$this->paidToTeacher($class, $remainingPercent)) {
+                    $db->rollbackTransaction();
+                    return false;
+                }
             }
         }
         $sessionLog = new SessionLog($this->getMainTableRecordId(), AppConstant::GCLASS);

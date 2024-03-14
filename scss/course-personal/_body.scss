@@ -333,7 +333,7 @@ $section-layout: 'section-layout';
         }
        
     }
-    &__footer{text-align: center; border-top: 1px solid theme('color.gray.200'); padding: theme('padding.4') 0;
+    &__footer{border-top: 1px solid theme('color.gray.200'); padding: theme('padding.4') 0;
         & p{margin-bottom: 0;}
     }
 }
@@ -641,6 +641,6 @@ $teaches: "teaches";
 .#{$teaches}{ 
     &{display: flex; align-items: flex-start; justify-content: space-between;
         &__media{width: 24px;}
-        &__content{width: calc(100% - 150px);}
+        &__content{width: calc(100% - 30px);}
     }
 }

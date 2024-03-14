@@ -92,9 +92,9 @@ $proficiencyField = $frm->getField('tereq_slang_proficiency[]');
                     </div>
                     <div class="block-content__foot">    
                         <div class="form__actions">                                          
-                                <input type="button" name="back" onclick="getform(2);" value="<?php echo Label::getLabel('LBL_Back'); ?>">                                
-                                <input type="submit" name="save" value="<?php echo Label::getLabel('LBL_SAVE'); ?>" />
-                                <input type="button" name="next" onclick="setupStep3(document.frmFormStep3, true)" value="<?php echo Label::getLabel('LBL_NEXT'); ?>" />
+                            <input type="submit" name="save" value="<?php echo Label::getLabel('LBL_SAVE'); ?>" />
+                            <input type="button" name="back" onclick="getform(2);" value="<?php echo Label::getLabel('LBL_Back'); ?>">                                
+                            <input type="button" name="next" onclick="setupStep3(document.frmFormStep3, true)" value="<?php echo Label::getLabel('LBL_NEXT'); ?>" />
                         </div> 
                      
                     </div>

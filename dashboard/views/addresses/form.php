@@ -23,6 +23,21 @@ $submitBtn = $frm->getField('btn_submit');
     </div>
     <div class="modal-body">
         <div class="row">
+            <div class="col-md-6 order-md-2">
+                <div class="field-set">
+                    <div class="caption-wraper">
+                        <label class="field_label">
+                            <?php echo Label::getLabel('LBL_ENTER_A_LOCATION'); ?><span class="spn_must_field">*</span>
+                        </label>
+                    </div>
+                    <div class="field-wraper">
+                        <div class="field_cover">
+                            <input id="google-autocomplete" type="text" value="" placeholder="<?php echo Label::getLabel('LBL_ENTER_A_LOCATION'); ?>" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div id="map" class="margin-bottom-5" style="aspect-ratio:1/1"></div>
+            </div>
             <div class="col-md-6">
                 <?php echo $frm->getFormTag(); ?>
                 <?php echo $frm->getFieldHtml('usradd_id'); ?>
@@ -176,21 +191,7 @@ $submitBtn = $frm->getField('btn_submit');
                 </form>
                 <?php echo $frm->getExternalJS(); ?>
             </div>
-            <div class="col-md-6">
-                <div class="field-set">
-                    <div class="caption-wraper">
-                        <label class="field_label">
-                            <?php echo Label::getLabel('LBL_ENTER_A_LOCATION'); ?><span class="spn_must_field">*</span>
-                        </label>
-                    </div>
-                    <div class="field-wraper">
-                        <div class="field_cover">
-                            <input id="google-autocomplete" type="text" value="" placeholder="<?php echo Label::getLabel('LBL_ENTER_A_LOCATION'); ?>" autocomplete="off">
-                        </div>
-                    </div>
-                </div>
-                <div id="map" style="aspect-ratio:1/1"></div>
-            </div>
+
         </div>
     </div>
     <script>
