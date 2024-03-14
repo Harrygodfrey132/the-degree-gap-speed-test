@@ -39,10 +39,11 @@ class TeachersController extends MyAppController
 
         $srch = new SearchBase(TeacherStat::DB_TBL);
         $srch->addFld('MAX(testat_maxprice) as maxPrice');
+        $srch->addFld('MIN(testat_minprice) as minPrice');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $priceRange = FatApp::getDb()->fetch($srch->getResultSet());
-        $this->set('maxPrice', $priceRange);
+        $this->set('priceRange', $priceRange);
         $this->set('srchFrm', $srchFrm);
         $this->set('languages', TeachLanguage::getAllLangs($this->siteLangId, true));
         $this->_template->addJs([

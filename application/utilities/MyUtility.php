@@ -587,15 +587,15 @@ class MyUtility extends FatUtility
      * @param float $value
      * @return string
      */
-    public static function formatMoney($value, bool $addsymbol = true): string
+    public static function formatMoney($value, bool $addsymbol = true, $decimalPlace = 2): string
     {
         $value = static::convertToSiteCurrency(static::float($value));
         if (!$addsymbol) {
             return $value;
         }
         $format = (0 > $value) ? self::$siteCurrency['currency_negative_format'] : self::$siteCurrency['currency_positive_format'];
-        $value = round(abs($value), 2);
-        $value = number_format($value, 2, self::$siteCurrency['currency_decimal_symbol'], self::$siteCurrency['currency_grouping_symbol']);
+        $value = round(abs($value), $decimalPlace);
+        $value = number_format($value, $decimalPlace, self::$siteCurrency['currency_decimal_symbol'], self::$siteCurrency['currency_grouping_symbol']);
         return Currency::format($format, $value, self::$siteCurrency['currency_symbol']);
     }
 

@@ -37,12 +37,13 @@ class CoursesController extends MyAppController
         $srch->addCondition('course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addCondition('course_active','=', AppConstant::YES);
         $srch->addFld('MAX(course_price) as maxPrice');
+        $srch->addFld('MIN(course_price) as minPrice');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $priceRange = FatApp::getDb()->fetch($srch->getResultSet());
         $this->set('srchFrm', $srchFrm);
         $this->set('filterTypes', Course::getFilterTypes());
-        $this->set('maxPrice', $priceRange);
+        $this->set('priceRange', $priceRange);
         $this->_template->render();
     }
 

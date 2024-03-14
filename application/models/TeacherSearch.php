@@ -624,8 +624,10 @@ class TeacherSearch extends YocoachSearch
         $frm = new Form('frmSearch');
         $frm->addTextBox(Label::getLabel('LBL_SEARCH_KEYWORD'), 'keyword', '', ['placeholder' => Label::getLabel('LBL_BY_TEACHER_NAME')]);
         $frm->addCheckBoxes(Label::getLabel('LBL_TEACH_LANGUAGES'), 'teachs', TeachLanguage::getAllLangs($langId, true));
-        $frm->addTextBox(Label::getLabel('LBL_PRICE_FROM'), 'price_from', '', ['placeholder' => Label::getLabel('LBL_FROM')]);
-        $frm->addTextBox(Label::getLabel('LBL_PRICE_TILL'), 'price_till', '', ['placeholder' => Label::getLabel('LBL_TILL')]);
+        $fld = $frm->addTextBox(Label::getLabel('LBL_PRICE_FROM'), 'price_from', '', ['placeholder' => Label::getLabel('LBL_FROM')]);
+        $fld->requirements()->setIntPositive();
+        $fld = $frm->addTextBox(Label::getLabel('LBL_PRICE_TILL'), 'price_till', '', ['placeholder' => Label::getLabel('LBL_TILL')]);
+        $fld->requirements()->setIntPositive();
         $frm->addCheckBoxes(Label::getLabel('LBL_WEEK_DAYS'), 'days', AppConstant::getWeekDays());
         $frm->addCheckBoxes(Label::getLabel('LBL_DAY_SLOTS'), 'slots', MyUtility::timeSlotArr());
         $frm->addCheckBoxes(Label::getLabel('LBL_LOCATION'), 'locations', Country::getNames($langId));
