@@ -661,7 +661,6 @@ ul {
       overflow: hidden; } }
   @media (min-width: 576px) {
     .box--checkout {
-      height: 100vh;
       overflow: auto;
       -webkit-box-shadow: none !important;
               box-shadow: none !important; } }
@@ -772,7 +771,8 @@ ul {
             justify-content: space-between;
     position: relative;
     background-color: #fff;
-    position: sticky; }
+    position: sticky;
+    gap: 1rem; }
     .box--checkout .box-foot .btn {
       width: 120px;
       height: 40px; }

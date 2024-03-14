@@ -33,54 +33,59 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
     <div class="session__head">
         <div class="session-infobar">
             <div class="d-block d-sm-none">
-                <a href="<?php echo MyUtility::makeUrl('Lessons'); ?>" class="page-back d-inline-block padding-top-1 padding-bottom-3">
+                <a href="<?php echo MyUtility::makeUrl('Lessons'); ?>" class="page-back d-inline-block padding-top-1 padding-bottom-3 margin-0">
                     <svg class="icon icon--back margin-right-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                         <path d="M7.828,11H20v2H7.828l5.364,5.364-1.414,1.414L4,12l7.778-7.778,1.414,1.414Z"></path>
                     </svg>
                     <?php echo Label::getLabel('LBL_Back_to_My_Lessons'); ?></a>
-            </div>
-            <div class="session-infobar__top gap-2">
-                <h4><?php echo $lesson['lessonTitle'] . ' ' . '<span class="color-primary">' . Lesson::getStatuses($lesson['ordles_status']) . '</span>' . ' ' . Label::getLabel('LBL_WITH'); ?></h4>  
-                <div class="profile-meta flex-nowrap">
-                    <div class="profile-meta__media">
-                        <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($lesson['first_name']); ?>">
-                            <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $lesson['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                        </span>
-                    </div>
-                    <div class="profile-meta__details">
-                        <h6 class="bold-600"><?php echo $lesson['first_name'] . ' ' . $lesson['last_name']; ?></h6>
-                    </div>
-                </div>                     
-            </div>     
-            <div class="row justify-content-between align-items-center margin-top-4">
-                <div class="col-xl-8 col-lg-8 col-sm-12">                                  
-                    <div class="session-infobar__bottom">
-                        <?php if (!empty($lesson['ordles_starttime_unix'])) { ?>
-                            <div class="session-time">
-                                <p>
-                                    <span><?php echo date('H:i', $lesson['ordles_starttime_unix']) . ' - ' . date('H:i', $lesson['ordles_endtime_unix']); ?>,</span>
-                                    <?php echo date('M d, Y', $lesson['ordles_starttime_unix']); ?>
-                                </p>
+            </div>                 
+            <div class="row justify-content-between align-items-center">
+                <div class="col-xl-8 col-lg-8 col-sm-12">
+                    <div class="session-infobar-flex">
+                        <div class="session-infobar__top">
+                            <?php if (!empty($lesson['ordles_starttime_unix'])) { ?>
+                                <div class="session-time">
+                                    <p>
+                                        <span><?php echo date('H:i', $lesson['ordles_starttime_unix']) . ' - ' . date('H:i', $lesson['ordles_endtime_unix']); ?>,</span>
+                                        <?php echo date('M d, Y', $lesson['ordles_starttime_unix']); ?>
+                                    </p>
+                                </div>
+                            <?php } ?>
+                            <?php if ($lesson['ordles_status'] != Lesson::CANCELLED && $lesson['plan']['plan_id'] > 0) { ?>
+                                <div class="session-resource">
+                                    <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan']['plan_id']; ?>', '<?php echo $lesson['plan']['planles_id']; ?>', '<?php echo AppConstant::LESSON; ?>')" class="attachment-file">
+                                        <svg class="icon icon--issue icon--attachement icon--xsmall color-black">
+                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use>
+                                        </svg>
+                                        <?php echo $lesson['plan']['plan_title'] ?>
+                                    </a>
+                                    <?php if ($siteUserType == User::TEACHER && ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix'] || $lesson['ordles_endtime_unix'] < $lesson['ordles_currenttime_unix'])) { ?>
+                                        <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline attachment-file"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>
+                                        <a href="javascript:void(0);" onclick="removeAssignedPlan('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline attachment-file"><?php echo Label::getLabel('LBL_REMOVE'); ?></a>
+                                    <?php } ?>
+                                </div>
+                            <?php } else if ($siteUserType == User::TEACHER && $lesson['ordles_status'] != Lesson::CANCELLED && ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix'] || $lesson['ordles_endtime_unix'] < $lesson['ordles_currenttime_unix'])) { ?>
+                                <div class="session-resource">
+                                    <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="btn btn--transparent btn--addition color-black"><?php echo Label::getLabel('LBL_ATTACH_LESSON_PLAN'); ?></a>
+                                </div>
+                            <?php } ?>
+                        </div>   
+                        <div class="session-infobar__middle">
+                            <h4><?php echo $lesson['lessonTitle'] . ' ' . '<span class="color-primary badge badge--round badge--small margin-0">' . Lesson::getStatuses($lesson['ordles_status']) . '</span>' . ' ' . Label::getLabel('LBL_WITH'); ?></h4>                                          
+                        </div> 
+                        <div class="session-infobar__bottom">                          
+                             <div class="avatar-group">
+                                <div class="avatar-group-item is-hover">
+                                    <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($lesson['first_name']); ?>">
+                                        <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $lesson['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                    </figure>
+                                    <span class="tooltip tooltip--top bg-black">
+                                        <?php echo $lesson['first_name'] . ' ' . $lesson['last_name']; ?>
+                                    </span>                                    
+                                </div>                                                                         
                             </div>
-                        <?php } ?>
-                        <?php if ($lesson['ordles_status'] != Lesson::CANCELLED && $lesson['plan']['plan_id'] > 0) { ?>
-                            <div class="session-resource">
-                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $lesson['plan']['plan_id']; ?>', '<?php echo $lesson['plan']['planles_id']; ?>', '<?php echo AppConstant::LESSON; ?>')" class="attachment-file padding-2">
-                                    <svg class="icon icon--issue icon--attachement icon--xsmall color-black">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use>
-                                    </svg>
-                                    <?php echo $lesson['plan']['plan_title'] ?>
-                                </a>
-                                <?php if ($siteUserType == User::TEACHER && ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix'] || $lesson['ordles_endtime_unix'] < $lesson['ordles_currenttime_unix'])) { ?>
-                                    <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline attachment-file padding-2"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>
-                                    <a href="javascript:void(0);" onclick="removeAssignedPlan('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="underline attachment-file padding-2"><?php echo Label::getLabel('LBL_REMOVE'); ?></a>
-                                <?php } ?>
-                            </div>
-                        <?php } else if ($siteUserType == User::TEACHER && $lesson['ordles_status'] != Lesson::CANCELLED && ($lesson['ordles_starttime_unix'] > $lesson['ordles_currenttime_unix'] || $lesson['ordles_endtime_unix'] < $lesson['ordles_currenttime_unix'])) { ?>
-                            <div class="session-resource">
-                                <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $lesson['ordles_id']; ?>', '<?php echo Plan::PLAN_TYPE_LESSONS; ?>');" class="btn btn--transparent btn--addition color-black padding-2"><?php echo Label::getLabel('LBL_ATTACH_LESSON_PLAN'); ?></a>
-                            </div>
-                        <?php } ?>
+                                                 
+                        </div>
                     </div>
                 </div>
                 <div class="col-xl-4 col-lg-4 col-sm-12">

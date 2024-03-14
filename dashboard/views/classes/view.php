@@ -29,103 +29,122 @@
     <div class="session__head">
         <div class="session-infobar">
             <div class="d-block d-sm-none">
-                <a href="<?php echo MyUtility::makeUrl('Classes'); ?>" class="page-back d-inline-block padding-top-1 padding-bottom-3">
+                <a href="<?php echo MyUtility::makeUrl('Classes'); ?>" class="page-back d-inline-block padding-top-1 padding-bottom-3 margin-0">
                     <svg class="icon icon--back margin-right-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                         <path d="M7.828,11H20v2H7.828l5.364,5.364-1.414,1.414L4,12l7.778-7.778,1.414,1.414Z"></path>
                     </svg>
 
                     <?php echo Label::getLabel('LBL_Back_to_My_Classes'); ?></a>
-            </div>
-            <div class="session-infobar__top gap-2">
-                <h4>
-                    <?php
-                    echo $class['grpcls_title'];
-                    echo ' <span class="color-primary">' . $class['statusText'] . '</span> ';
-                    echo (!empty($class['user_id'])) ? Label::getLabel('LBL_WITH') : ' ';
-                    ?>
-                </h4> 
-                <div class="d-flex align-items-center ">
-                    <div class="profile-meta flex-nowrap">
-                        <div class="profile-meta__media">
-                            <span class="avtar avtar--round avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
-                                <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                            </span>
-                        </div>
-                        <div class="profile-meta__details">
-                            <h6 class="bold-600"><?php echo $class['first_name'] . ' ' . $class['last_name']; ?></h6>
-                        </div>
-                    </div>
-                    <?php if (count($learners) > 1) { ?>
-                        <div class="more-dropdown">
-                            <a class="menu__item-trigger trigger-js color-secondary" href="#more-stud">&nbsp;<?php echo ' +' . (count($learners) - 1) . ' ' . Label::getLabel('LBL_More'); ?></a>
-                            <ul class="menu__dropdown more--dropdown" id="more-stud">
-                                <?php
-                                foreach ($learners as $learner) {
-                                    if ($learner['user_id'] == $class['order_user_id']) {
-                                        continue;
-                                    }
-                                ?>
-                                    <li>
-                                        <div class="profile-meta">
-                                            <div class="profile-meta__media">
-                                                <span class="avtar avtar--xsmall" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
-                                                    <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                                </span>
-                                            </div>
-                                            <div class="profile-meta__details">
-                                                <h4 class="bold-600"><?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?></h4>
-                                            </div>
-                                        </div>
-                                    </li>
-                                <?php } ?>
-                            </ul>
-                        </div>
-                    <?php } ?>
-                </div>                       
-            </div>      
-            <div class="row justify-content-between align-items-center margin-top-4">
+            </div>             
+            <div class="row justify-content-between align-items-center">
                 <div class="col-xl-8 col-lg-8 col-sm-12">                                 
-                    <div class="session-infobar__bottom">
-                        <?php if (!empty($class['grpcls_starttime_unix'])) { ?>
-                            <div class="session-time">
-                                <p>
-                                    <span><?php echo date('H:i', $class['grpcls_starttime_unix']) . ' - ' . date('H:i', $class['grpcls_endtime_unix']); ?>,</span>
-                                    <?php echo date('M d, Y', $class['grpcls_starttime_unix']); ?>
-                                </p>
-                            </div>
-                        <?php } ?>
-                        <?php if (!$class['isClassCanceled'] && $class['plan']['plan_id'] > 0) { ?>
-                            <div class="session-resource">
-                                <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $class['plan']['plan_id']; ?>','<?php echo $class['plan']['plancls_id']; ?>', '<?php echo AppConstant::GCLASS; ?>')" class="attachment-file padding-2">
-                                    <svg class="icon icon--issue icon--attachement icon--xsmall color-black">
-                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use>
-                                    </svg>
-                                    <?php echo $class['plan']['plan_title']; ?>
-                                </a>
-                            </div>
-                            <?php if ($siteUserType == User::TEACHER && ($class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix'] || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix'])) { ?>
-                                <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black  padding-2"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>
-                                <a href="javascript:void(0);" onclick="removeAssignedPlan('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black  padding-2"><?php echo Label::getLabel('LBL_REMOVE'); ?></a>
-                            <?php } ?>
-                            <?php
-                        } else {
-                            if ($siteUserType == User::TEACHER &&  ($class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix'] || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix'])) {
-                            ?>
-                                <div class="session-resource">
-                                    <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="btn btn--transparent btn--addition color-black padding-2"><?php echo Label::getLabel('LBL_ATTACH_LESSON_PLAN'); ?></a>
+                    <div class="session-infobar-flex">                                 
+                        <div class="session-infobar__top">
+                            <?php if (!empty($class['grpcls_starttime_unix'])) { ?>
+                                <div class="session-time">
+                                    <p>
+                                        <span><?php echo date('H:i', $class['grpcls_starttime_unix']) . ' - ' . date('H:i', $class['grpcls_endtime_unix']); ?>,</span>
+                                        <?php echo date('M d, Y', $class['grpcls_starttime_unix']); ?>
+                                    </p>
                                 </div>
-                        <?php
+                            <?php } ?>
+                            <?php if (!$class['isClassCanceled'] && $class['plan']['plan_id'] > 0) { ?>
+                                <div class="session-attachments">
+                                    <div class="session-resource">
+                                        <a href="javascript:void(0);" onclick="viewAssignedPlan('<?php echo $class['plan']['plan_id']; ?>','<?php echo $class['plan']['plancls_id']; ?>', '<?php echo AppConstant::GCLASS; ?>')" class="attachment-file">
+                                            <svg class="icon icon--issue icon--attachement icon--xsmall color-black">
+                                                <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#attach'; ?>"></use>
+                                            </svg>
+                                            <?php echo $class['plan']['plan_title']; ?>
+                                        </a>
+                                    </div>                              
+                                
+                                    <?php if ($siteUserType == User::TEACHER && ($class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix'] || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix'])) { ?>
+                                        <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>
+                                        <a href="javascript:void(0);" onclick="removeAssignedPlan('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black"><?php echo Label::getLabel('LBL_REMOVE'); ?></a>
+                                    <?php } ?>
+                                </div>
+                                <?php
+                            } else {
+                                if ($siteUserType == User::TEACHER &&  ($class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix'] || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix'])) {
+                                ?>
+                                    <div class="session-resource">
+                                        <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="btn btn--transparent btn--addition color-black"><?php echo Label::getLabel('LBL_ATTACH_LESSON_PLAN'); ?></a>
+                                    </div>
+                            <?php
+                                }
                             }
-                        }
-                        ?>
-                        <?php if ($class['canMessage']) { ?>
-                            <a href="javascript:void(0);" onClick="threadForm(<?php echo $class['grpcls_id']; ?>, <?php echo Thread::GROUP ?>);" class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
-                                <svg class="icon icon--messaging">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
-                                </svg>
-                                <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Message'); ?></div>
-                            </a>
-                        <?php  } ?>
+                            ?>
+                            <?php if ($class['canMessage']) { ?>
+                                <a href="javascript:void(0);" onClick="threadForm(<?php echo $class['grpcls_id']; ?>, <?php echo Thread::GROUP ?>);" class="btn btn--transparent color-primary btn--message">
+                                    <svg class="icon icon--messaging">
+                                        <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
+                                    </svg>
+                                    <span>Send message</span>                                    
+                                </a>
+                            <?php  } ?>
+                        </div>
+                        <div class="session-infobar__middle">
+                            <h4>
+                                <?php
+                                echo $class['grpcls_title'];
+                                echo ' <span class="color-primary badge badge--round badge--small margin-0">' . $class['statusText'] . '</span> ';
+                                echo (!empty($class['user_id'])) ? Label::getLabel('LBL_WITH') : ' ';
+                                ?>
+                            </h4>                                             
+                        </div>
+                        <div class="session-infobar__bottom gap-2">
+                            <div class="avatar-group">
+                                    <?php //print_r($class); ?>
+                                    <?php //print_r($learners); ?>
+                                <div class="avatar-group-item is-hover">
+                                    <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
+                                        <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                    </figure>
+                                    <span class="tooltip tooltip--top bg-black">
+                                        <?php echo $class['first_name'] . ' ' . $class['last_name']; ?>
+                                    </span>
+                                </div> 
+                                <?php
+                                $userCount = 1;
+                                $userList = $learners;
+                                if (count($learners) > 1) {
+                                    foreach ($learners as $key => $learner) {
+                                        unset($userList[$key]);
+                                        if ($learner['user_id'] == $class['order_user_id']) {
+                                            continue;
+                                        }
+                                        ?>
+                                        <div class="avatar-group-item is-hover">
+                                            <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
+                                            <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                            </figure>
+                                            <span class="tooltip tooltip--top bg-black">
+                                            <?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?>
+                                            </span>
+                                        </div> 
+                                        <?php
+                                        $userCount++;
+                                        if ($userCount == 3) {
+                                            break;
+                                        }
+                                        ?>
+                                    <?php } ?>
+                                <?php } ?>
+                                <div class="avatar-group-item is-hover">                               
+                                    <?php if (count($userList) > 0) { ?>
+                                        <a class="btn btn-equal btn-round btn-brand-alpha" href="javascript:void(0);" onclick="showUsers();">
+                                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="flex: 0 0 24px;">
+                                                <path d="M5 10C3.9 10 3 10.9 3 12C3 13.1 3.9 14 5 14C6.1 14 7 13.1 7 12C7 10.9 6.1 10 5 10ZM19 10C17.9 10 17 10.9 17 12C17 13.1 17.9 14 19 14C20.1 14 21 13.1 21 12C21 10.9 20.1 10 19 10ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z"></path>
+                                            </svg>
+                                        </a>
+                                        <span class="tooltip tooltip--top bg-black">
+                                            More users
+                                        </span>
+                                    <?php } ?>
+                                </div>                                           
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-xl-4 col-lg-4 col-sm-12">
@@ -201,7 +220,36 @@
         </div>
     </div>
 </div>
+<div class="usersContentJs" style="display:none;">
+    <div class="modal-header">
+        <h5><?php echo Label::getLabel('LBL_USERS'); ?></h5>
+        <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>
+    </div>
+    <div class="modal-body">
+        <div class="session-userlisting">
+            <div class="avatar-group flex-column gap-1">
+                <?php
+                foreach ($userList as $key => $learner) {
+                    ?>
+                    <div class="avatar-group-item">
+                        <div class="avatarprofile">
+                            <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
+                            <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                            </figure>
+                            <h6>
+                                <?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?>
+                            </h6>
+                        </div>
+                    </div> 
+                <?php } ?>    
+            </div>
+        </div>
+    </div>
+</div>
 <script>
+    function showUsers() {
+        $.yocoachmodal($('.usersContentJs').html());
+    }
     $(document).ready(function() {
         <?php if ($class['showTimer']) { ?>
             $("#classStartTimer").yocoachTimer({

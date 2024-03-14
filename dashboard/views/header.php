@@ -223,7 +223,7 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                                 <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $siteUserId, Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '?t=' . time() . '" alt="' . $siteUser['user_first_name'] . '" />'; ?>
                                             </div>
                                         </div>
-                                        <div class="profile__details">
+                                        <div class="profile__details d-none d-md-block">
                                             <h6 class="profile__title"><?php echo $siteUser['user_first_name'] . ' ' . $siteUser['user_last_name']; ?></h6>
                                             <?php 
 
@@ -235,6 +235,14 @@ if (FatApp::getConfig("CONF_GOOGLE_TAG_MANAGER_BODY_SCRIPT", null, '')) {
                                 </a>
                                 <div id="profile-target" class="profile__target">
                                     <div class="profile__target-details">
+                                        <div class="d-md-none">
+                                            <h6 class="profile__title"><?php echo $siteUser['user_first_name'] . ' ' . $siteUser['user_last_name']; ?></h6>
+                                            <?php 
+
+                                            ?>
+                                            <?php $loggedAs = ($siteUserType == User::TEACHER) ? 'LBL_LOGGED_IN_AS_A_TEACHER' : (($siteUserType == User::AFFILIATE) ? 'LBL_LOGGED_IN_AS_A_AFFILIATE' : 'LBL_LOGGED_IN_AS_A_LEARNER'); ?>
+                                            <small class="color-black"><?php echo Label::getLabel($loggedAs); ?></small>
+                                        </div>
                                         <table>
                                             <?php if (!empty($siteUser['country_name'])) { ?>
                                                 <tr>
