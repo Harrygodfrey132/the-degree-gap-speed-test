@@ -35,10 +35,10 @@ $frm->setFormTagAttribute('onsubmit', 'setupNotes(this); return(false);');
                 <div class="field-wraper form-buttons-group">
                     <div class="field_cover">
                         <?php
+                        echo $frm->getFieldHtml('btn_submit');
                         $fld = $frm->getField('btn_cancel');
                         $fld->setFieldTagAttribute('onclick', "$.yocoachmodal.close();");
                         echo $fld->getHtml();
-                        echo $frm->getFieldHtml('btn_submit');
                         ?>
                     </div>
                 </div>

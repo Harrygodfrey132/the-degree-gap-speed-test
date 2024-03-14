@@ -1,14 +1,49 @@
 <div class="section-layout__footer">
     <div class="container">
-        <p>
-            <?php
-            if (MyUtility::isDemoUrl()) {
-                echo CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT'), ['{YEAR}' => '&copy; ' . date("Y"), '{PRODUCT}' => '<a target="_blank"  href="https://yo-coach.com">Yo!Coach</a>', '{OWNER}' => '<a target="_blank"  class="underline color-primary" href="https://www.fatbit.com/">FATbit Technologies</a>']);
-            } else {
-                echo Label::getLabel('LBL_COPYRIGHT') . ' &copy; ' . date("Y ") . FatApp::getConfig("CONF_WEBSITE_NAME_" . MyUtility::getSiteLangId(), FatUtility::VAR_STRING);
-            }
-            ?>
-        </p>
+        <div class="row">
+            <?php if (MyUtility::isDemoUrl() || true == WHITE_LABELED) { ?>
+                <?php
+                $url = (false == WHITE_LABELED) ? '<a target="_blank"  href="http://yo-coach.com">' . FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach') . '</a>' : FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, 'Yo!Coach');
+                $replacements = array(
+                    '{year}' => '&copy; ' . date("Y"),
+                    '{product}' => '<span class="bold-600">' . $url . '</span>',
+                    '{owner}' => '<a target="_blank" rel="nofollow" class="underline color-primary" href="https://www.fatbit.com">FATbit Technologies</a>',
+                );
+                ?>
+                <div class="col-md-6">
+                    <div class="copyright mb-2 mb-md-0">
+                        <?php
+                        echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_COPYRIGHT_TEXT', $siteLangId), $replacements);
+                        ?>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="small text-md-right">
+                        <?php
+                        if (false == WHITE_LABELED) {
+                            echo $str = CommonHelper::replaceStringData(Label::getLabel('LBL_DEVELOPED_BY_TEXT', $siteLangId), $replacements);
+                        }
+                        ?>
+                    </div>
+                </div>
+            <?php } else { ?>
+                <div class="col-md-6">
+                    <div class="copyright mb-2 mb-md-0">
+                        Copyright &copy; <?php echo date("Y"); ?>
+                        <span class="bold-600">
+                            <a target="_blank" href="https://yo-coach.com">
+                                <?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?>
+                            </a>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="small text-md-right">
+                        Technology Partner: <a target="_blank" rel="nofollow" class="bold-600" href="https://www.fatbit.com">FATbit</a>
+                    </div>
+                </div>
+            <?php } ?>
+        </div>
     </div>
 </div>
 </div>
