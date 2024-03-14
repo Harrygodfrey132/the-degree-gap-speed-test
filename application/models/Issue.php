@@ -1134,7 +1134,7 @@ class Issue extends MyAppModel
                 return false;
             }
             $notifi = new Notification($data['affiliate_id'], Notification::TYPE_ORDER_COMMISSSION_CREDIT_TO_AFFILIATE);
-            $comment = str_replace(['{user}','{rewards}'], [$data['user_name'], $commission], Label::getLabel('LBL_PURCHASE_COMMISSION_{rewards}_RECEIVED_ON_REFERAL_{user}', $langId));
+            $comment = str_replace(['{user}','{rewards}'], [$data['user_name'], MyUtility::formatMoney($commission)], Label::getLabel('LBL_PURCHASE_COMMISSION_{rewards}_RECEIVED_ON_REFERAL_{user}', $langId));
             $vars = ['{message}' => $comment ];
             if (!$notifi->sendNotification($vars)) {
                 $this->error = $notifi->getError();
