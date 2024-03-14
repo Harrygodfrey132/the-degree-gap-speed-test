@@ -38,8 +38,8 @@ $btnCancel->addFieldTagAttribute('onclick', 'cancel();');
                 <div class="field-set margin-bottom-0">
                     <div class="field-wraper form-buttons-group">
                         <div class="field_cover">
-                            <?php echo $btnCancel->getHtml(); ?>
                             <?php echo $btnSubmit->getHtml(); ?>
+                            <?php echo $btnCancel->getHtml(); ?>
                         </div>
                     </div>
                 </div>

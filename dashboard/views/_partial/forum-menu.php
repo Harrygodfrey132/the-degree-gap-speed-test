@@ -3,7 +3,7 @@
     <h6 class="heading-6"><?php echo Label::getLabel('LBL_Discussion_Forum'); ?></h6>
     <nav class="menu menu--primary">
         <ul>
-            <li class="menu__item <?php echo ($controllerName == 'Forum' && $action == 'index') ? 'is-active' : ''; ?>">
+            <li class="menu__item <?php echo ($controllerName == 'Forum') ? 'is-active' : ''; ?>">
                 <a href="<?php echo MyUtility::makeUrl('Forum'); ?>">
                     <svg class="icon icon--frm-question margin-right-4 icon--small">
                     <use xlink:href="<?php echo CONF_WEBROOT_FRONT_URL . 'images/forum/sprite.svg#icon-frm-question'; ?>"></use>

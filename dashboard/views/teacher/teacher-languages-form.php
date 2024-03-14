@@ -89,9 +89,9 @@ $saveBtn = $frm->getField('submit');
         </div>
         <div class="form__actions">
             <div class="d-flex align-items-center gap-1">            
-                <?php echo $backBtn->getHTML(); ?>
                 <?php
                 echo $saveBtn->getHTML();
+                echo $backBtn->getHTML();
                 echo $nextBtn->getHTML();
                 ?>
             </div>

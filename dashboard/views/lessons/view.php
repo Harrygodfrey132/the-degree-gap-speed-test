@@ -71,7 +71,7 @@ if ($lesson['ordles_type'] == Lesson::TYPE_FTRAIL) {
                             <?php } ?>
                         </div>   
                         <div class="session-infobar__middle">
-                            <h4><?php echo $lesson['lessonTitle'] . ' ' . '<span class="color-primary badge badge--round badge--small margin-0">' . Lesson::getStatuses($lesson['ordles_status']) . '</span>' . ' ' . Label::getLabel('LBL_WITH'); ?></h4>                                          
+                            <h4><?php echo $lesson['lessonTitle'] . ' ' . '<span class="color-primary badge badge--round badge--small margin-0">' . Lesson::getStatuses($lesson['ordles_status']) . '</span>'; ?></h4>                                          
                         </div> 
                         <div class="session-infobar__bottom">                          
                              <div class="avatar-group">

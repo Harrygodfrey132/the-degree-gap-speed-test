@@ -49,8 +49,8 @@ $getAllfields = $preferencesFrm->getAllFields();
     </div>
     <div class="form__actions">
         <div class="d-flex align-items-center gap-1">         
-                <?php echo $backBtn->getHTML('btn_back'); ?>            
-                <?php echo $preferencesFrm->getFieldHTML('submit'); ?>
+            <?php echo $preferencesFrm->getFieldHTML('submit'); ?>
+            <?php echo $backBtn->getHTML('btn_back'); ?>            
                 <?php echo $preferencesFrm->getFieldHTML('btn_next'); ?>
         </div>
     </div>

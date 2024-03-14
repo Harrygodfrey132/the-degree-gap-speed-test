@@ -80,9 +80,9 @@ $systemCurrency = MyUtility::getSystemCurrency();
         </div>
         <div class="form__actions">
             <div class="d-flex align-items-center gap-1">           
-                    <?php echo $backBtn->getHTML(); ?>              
-                    <?php
+                <?php
                     echo $submitBtn->getHTML();
+                    echo $backBtn->getHTML();           
                     echo $nextBtn->getHTML();
                     ?>            
             </div>
