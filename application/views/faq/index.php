@@ -39,7 +39,7 @@
                     ?>
                         <div class="faq-row faq-group-js">
                             <a href="javascript:void(0)" class="faq-title faq__trigger faq__trigger-js">
-                                <h5 class="text-center"><?php echo $ques['faq_title']; ?></h5>
+                                <h5><?php echo $ques['faq_title']; ?></h5>
                             </a>
                             <div class="faq-answer faq__target faq__target-js iframe-content">
                                 <iframe src="<?php echo MyUtility::makeUrl('Faq', 'frame', [$ques['faq_id']]); ?>" style="border:none;width: 100%;height: 35px;"></iframe>
