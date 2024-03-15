@@ -11,7 +11,7 @@
         <div class="calendar-view__head">
             <div class="row">
                 <div class="col-sm-5">
-                    <h4><?php echo $teacher['user_first_name'] . " " . $teacher['user_last_name'] . " " . Label::getLabel('LBL_CALENDAR'); ?></h4>
+                    <h4><?php echo $teacher['user_first_name'] . " " . $teacher['user_last_name'] . "'s " . Label::getLabel('LBL_CALENDAR'); ?></h4>
                 </div>
                 <div class="col-sm-7">
                     <div class="cal-status">
