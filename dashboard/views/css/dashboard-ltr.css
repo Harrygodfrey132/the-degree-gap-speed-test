@@ -5959,15 +5959,7 @@ div.tagsinput div {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: end;
-      -ms-flex-pack: end;
-          justify-content: flex-end; }
-  .step-actions input[type="button"] {
-    border-color: transparent;
-    color: var(--color-black); }
-  .step-actions input[type="submit"] {
-    margin-right: 0;
-    margin-left: 1rem; }
+  gap: 1rem; }
   @media (max-width: 576px) {
     .step-actions {
       margin-top: var(--margin-4); }

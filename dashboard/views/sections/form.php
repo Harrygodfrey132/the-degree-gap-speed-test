@@ -53,8 +53,8 @@ if ($sectionId > 0) { ?>
         <div class="row">
             <div class="col-md-12">
                 <div class="step-actions">
-                    <?php echo $cancelFld->getHtml(); ?>
                     <?php echo $submitFld->getHtml(); ?>
+                    <?php echo $cancelFld->getHtml(); ?>
                 </div>
             </div>
         </div>
@@ -105,8 +105,8 @@ if ($sectionId > 0) { ?>
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="step-actions">
-                                        <?php echo $cancelFld->getHtml(); ?>
                                         <?php echo $submitFld->getHtml(); ?>
+                                        <?php echo $cancelFld->getHtml(); ?>
                                     </div>
                                 </div>
                             </div>

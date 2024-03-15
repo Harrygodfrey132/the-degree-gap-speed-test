@@ -620,9 +620,9 @@ $card-controls: "card-controls";
 
 $step-actions: "step-actions";
 .#{$step-actions}{
-    display: flex; justify-content:flex-end;
-    & input[type="button"]{border-color:transparent; color: theme('color.black');}
-    & input[type="submit"]{ margin-#{theme('direction.right','value')}: 0; margin-#{theme('direction.left','value')}:1rem;}
+    display: flex;
+    gap: 1rem;
+    
     @media (max-width:theme('breakpoints.sm','value')){
         &{ margin-top: theme('margin.4');
             & input[type="button"]{border-color: theme('color.gray.300'); flex: 1;}
