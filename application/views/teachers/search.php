@@ -39,7 +39,7 @@ $isCourseEnabled = Course::isEnabled();
                         <div class="geo-location_body switch-options__item" style="display: none;">                         
                             <div class="geo-location">
                                 <div class="geo-location-wrap">
-                                    <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="Address" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
+                                    <input class="geo-location_input pac-target-input" id="google-autocomplete" size="50" placeholder="<?php echo Label::getLabel('LBL_ADDRESS'); ?>" type="search" name="address" value="<?php echo $post['formatted_address'] ?>">
                                     <span class="close btn-close" id="btnCloseJs" onclick="clearLocation();" style="display:<?php echo empty($post['formatted_address']) ? 'none' : 'block' ?>"></span>
                                     <button class="btn-detect" type="button" onclick="getLocation();">
                                         <svg class="svg" height="18" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg">
