@@ -3515,7 +3515,8 @@ body.sort-active {
 
 .step-wrapper {
   max-width: 960px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  overflow: hidden; }
   .step-wrapper .slick-dots li:not(.slick-active) button {
     background: var(--color-dark);
     opacity: 0.15; }
@@ -11361,7 +11362,7 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
     width: 8px;
     height: 8px;
     pointer-events: none;
-    border-left: 2px solid #333;
+    border-right: 2px solid #333;
     border-bottom: 2px solid #333;
     -webkit-transform: rotate(45deg);
         -ms-transform: rotate(45deg);
