@@ -30,7 +30,7 @@ $netAmount = $orderPrice - ($discountTotal + $rewardDiscount);
     </div>
     <h6><?php echo Label::getLabel('LBL_ISSUE_STATUS'); ?>:</strong><?php echo Issue::getStatusArr($issue['repiss_status']); ?></h6>
 </div>
-<div class="form-edit-body">
+<div class="card">
     <div class="log-list">
         <?php foreach ($logs as $log) { ?>
             <div class="log-item <?php echo $statusClsArr[$log['reislo_added_by_type']]['cls']; ?>">
