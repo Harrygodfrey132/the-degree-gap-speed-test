@@ -5,8 +5,6 @@ $frm->setFormTagAttribute('class', 'form');
 $frm->setFormTagAttribute('onsubmit', 'setupTeacherLanguages(this, false); return(false);');
 $teachLangField = $frm->getField('teach_lang_id');
 $teachLangFieldValue = $teachLangField->value;
-$backBtn = $frm->getField('back_btn');
-$backBtn->addFieldTagAttribute("onClick", "$('.profile-Info-js').trigger('click');");
 $nextBtn = $frm->getField('next_btn');
 $nextBtn->addFieldTagAttribute("onClick", "setupTeacherLanguages(this.form, true); return(false);");
 $saveBtn = $frm->getField('submit');
@@ -91,7 +89,6 @@ $saveBtn = $frm->getField('submit');
             <div class="d-flex align-items-center gap-1">            
                 <?php
                 echo $saveBtn->getHTML();
-                echo $backBtn->getHTML();
                 echo $nextBtn->getHTML();
                 ?>
             </div>
