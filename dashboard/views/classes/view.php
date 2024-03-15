@@ -128,7 +128,7 @@
                                         ?>
                                     <?php } ?>
                                 <?php } ?>
-                                <?php if (count($userList) > 0) { ?>
+                                <?php if ($userCount > 3) { ?>
                                     <div class="avatar-group-item is-hover">                               
                                         <a class="btn btn-equal btn-round btn-brand-alpha" href="javascript:void(0);" onclick="showUsers();">
                                             <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="flex: 0 0 24px;">
