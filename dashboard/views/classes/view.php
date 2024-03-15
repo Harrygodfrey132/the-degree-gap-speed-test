@@ -95,7 +95,7 @@
                         <div class="session-infobar__bottom gap-2">
                             <div class="avatar-group">
                                 <?php
-                                $userCount = 1;
+                                $userCount = 0;
                                 $userList = $learners;
                                 if (count($learners) > 0) {
                                     foreach ($learners as $key => $learner) {
