@@ -6461,7 +6461,8 @@ img {
     border-radius: 0;
     background-color: transparent;
     height: 2rem;
-    line-height: 1.5; }
+    line-height: 1.5;
+    padding-left: 0; }
     .geo-location input[type="search"]:focus,
     .geo-location input[type="text"]:focus {
       -webkit-box-shadow: none;
@@ -6484,7 +6485,7 @@ img {
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-    gap: 1rem;
+    gap: .5rem;
     background-color: #fff;
     padding: 0;
     -webkit-box-shadow: 0px 0px 6px #00000029;
@@ -9441,29 +9442,29 @@ body[dir="rtl"] .slick-arrow.slick-next:before, body[dir="rtl"] .slick-arrow.nex
   .tooltip--top {
     right: 50%;
     top: 0;
-    -webkit-transform: translateX(-50%) translateY(-90%);
-        -ms-transform: translateX(-50%) translateY(-90%);
-            transform: translateX(-50%) translateY(-90%);
+    -webkit-transform: translateX(50%) translateY(-90%);
+        -ms-transform: translateX(50%) translateY(-90%);
+            transform: translateX(50%) translateY(-90%);
     text-align: center; }
     .tooltip--top:before {
       bottom: 0;
       right: 50%;
-      -webkit-transform: translateY(50%) translateX(-50%) rotate(45deg);
-          -ms-transform: translateY(50%) translateX(-50%) rotate(45deg);
-              transform: translateY(50%) translateX(-50%) rotate(45deg); }
+      -webkit-transform: translateY(50%) translateX(50%) rotate(45deg);
+          -ms-transform: translateY(50%) translateX(50%) rotate(45deg);
+              transform: translateY(50%) translateX(50%) rotate(45deg); }
   .tooltip--bottom {
     right: 50%;
     top: 100%;
-    -webkit-transform: translateX(-50%);
-        -ms-transform: translateX(-50%);
-            transform: translateX(-50%);
+    -webkit-transform: translateX(50%);
+        -ms-transform: translateX(50%);
+            transform: translateX(50%);
     text-align: center; }
     .tooltip--bottom:before {
       top: 0;
       right: 50%;
-      -webkit-transform: translateY(-50%) translateX(-50%) rotate(45deg);
-          -ms-transform: translateY(-50%) translateX(-50%) rotate(45deg);
-              transform: translateY(-50%) translateX(-50%) rotate(45deg); }
+      -webkit-transform: translateY(-50%) translateX(50%) rotate(45deg);
+          -ms-transform: translateY(-50%) translateX(50%) rotate(45deg);
+              transform: translateY(-50%) translateX(50%) rotate(45deg); }
   .tooltip--left {
     left: 100%;
     top: 50%;

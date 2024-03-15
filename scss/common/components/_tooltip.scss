@@ -37,23 +37,23 @@ $tooltip: "tooltip";
   &--top{
     #{theme('direction.left','value')}: 50%;
     top: 0;
-    transform: translateX(-50%) translateY(-90%);
+    transform: translateX(-50% * $transform-direction) translateY(-90%);
     text-align: center;
     &:before{
       bottom: 0;
       #{theme('direction.left','value')}: 50%;
-      transform: translateY(50%) translateX(-50%) rotate(45deg);
+      transform: translateY(50%) translateX(-50% * $transform-direction) rotate(45deg);
     }
   }
   &--bottom{
     #{theme('direction.left','value')}: 50%;
     top:100%;
-    transform: translateX(-50%);
+    transform: translateX(-50% * $transform-direction);
     text-align: center;
     &:before{
       top: 0;
       #{theme('direction.left','value')}: 50%;
-      transform: translateY(-50%) translateX(-50%) rotate(45deg);
+      transform: translateY(-50%) translateX(-50% * $transform-direction) rotate(45deg);
     }
   }
   &--left{
