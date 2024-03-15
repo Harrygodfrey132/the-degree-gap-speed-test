@@ -337,13 +337,13 @@ input[type=file] {
 .checkbox .input-helper:before, .checkbox .input-helper:after {
     content: "";
     position: absolute;
-    #{theme('direction.left','value')}: 8px;
+    left: 8px;
     bottom: 5px;
     width: 0;
     height: 2px;
     background: var(--color-secondary);
     border-radius: 3px;
-    transform-origin: center #{theme('direction.left','value')};
+    transform-origin: center left;
     transition: width 200ms ease;
 }
 
@@ -355,7 +355,7 @@ input[type=file] {
 
 .checkbox .input-helper:before{
     transform: rotate(42deg);
-    #{theme('direction.left','value')}: 5px;
+    left: 5px;
     bottom: 9.1px;
     transition-delay: 180ms;
     border-radius: 3px 0 0 3px;
@@ -484,11 +484,11 @@ textarea[disabled] {
 .checkbox{
     .input-helper{
         &::before{
-            #{theme('direction.left','value')}: 3px;
+            left: 3px;
             bottom: 6.1px;
         }
         &::after{
-            #{theme('direction.left','value')}: 6px;
+            left: 6px;
             bottom: 3px;
         }
     }
