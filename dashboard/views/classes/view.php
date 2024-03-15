@@ -100,9 +100,6 @@
                                 if (count($learners) > 0) {
                                     foreach ($learners as $key => $learner) {
                                         unset($userList[$key]);
-                                        if ($learner['user_id'] == $class['order_user_id']) {
-                                            continue;
-                                        }
                                         ?>
                                         <div class="avatar-group-item is-hover">
                                             <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
