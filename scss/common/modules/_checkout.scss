@@ -194,8 +194,8 @@
     margin: 0 auto;
     z-index: 1;
     position: absolute;
-    #{theme('direction.left','value')}: 50%;
-    transform: translateX(-50% * $transform-direction);
+    left: 50%;
+    transform: translateX(-50%);
     bottom: -10px;
     &::after{
         content: "";

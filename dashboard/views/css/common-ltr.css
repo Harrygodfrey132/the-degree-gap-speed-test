@@ -798,9 +798,9 @@ ul {
   z-index: 1;
   position: absolute;
   left: 50%;
-  -webkit-transform: translateX(50%);
-      -ms-transform: translateX(50%);
-          transform: translateX(50%);
+  -webkit-transform: translateX(-50%);
+      -ms-transform: translateX(-50%);
+          transform: translateX(-50%);
   bottom: -10px; }
   .step-nav::after {
     content: "";

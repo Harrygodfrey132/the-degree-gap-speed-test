@@ -149,7 +149,7 @@ $profile: "profile";
     padding:theme('padding.4'); position: relative; color:theme('color.primary');
     
     &__title{position: relative; font-size: 1rem;max-width: 135px; overflow: hidden; text-overflow: ellipsis;white-space: nowrap; padding-#{theme('direction.right','value')}:theme('padding.8') ;
-        &:after{position: absolute;#{theme('direction.right','value')}:7px; top: 50%;content: ""; width:7px; height:7px;border-#{theme('direction.right','value')}: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: rotate(45deg) translateY(-90%); pointer-events: none;}
+        &:after{position: absolute;#{theme('direction.right','value')}:7px; top: 50%;content: ""; width:7px; height:7px;border-right: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: rotate(45deg) translateY(-90%); pointer-events: none;}
     }
     &__meta{position: relative;z-index: 2;
         @media(max-width:theme('breakpoints.md','value')){
