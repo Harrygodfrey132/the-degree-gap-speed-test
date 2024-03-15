@@ -1538,7 +1538,7 @@ body.is-filter-show .header {
       content: "";
       height: 12px;
       width: 6px;
-      border-left: 1px solid currentColor;
+      border-right: 1px solid currentColor;
       border-bottom: 1px solid currentColor;
       -webkit-transform: translateY(-65%) rotate(45deg);
           -ms-transform: translateY(-65%) rotate(45deg);

@@ -96,12 +96,12 @@ class AdminController extends FatController
 
     private function excludeUrls ($pageKey) {
         $isExcluded =  false;
-        $excludedUrls = ['preferences/index','rating-reviews/index/3'];
-        foreach ($excludedUrls as $value) {
-            if (str_contains($pageKey,  $value)) {
-                $isExcluded = true;
-            }
-        }
+        // $excludedUrls = ['preferences/index','rating-reviews/index/3'];
+        // foreach ($excludedUrls as $value) {
+        //     if (str_contains($pageKey,  $value)) {
+        //         $isExcluded = true;
+        //     }
+        // }
         return $isExcluded;
     }
 

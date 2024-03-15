@@ -376,7 +376,7 @@ $select-option: "select-option";
      color: theme('color.gray.600');border: 1px solid theme('color.gray.200');text-transform: capitalize;
 
     
-        &:after{position: absolute; #{theme('direction.right','value')}: 1rem; top:50%; content: "";height: 12px; width: 6px; border-#{theme('direction.right','value')}: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: translateY(-65%) rotate(45deg); pointer-events: none;}
+        &:after{position: absolute; #{theme('direction.right','value')}: 1rem; top:50%; content: "";height: 12px; width: 6px; border-right: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: translateY(-65%) rotate(45deg); pointer-events: none;}
     
 
         @media(max-width:theme('breakpoints.sm','value')){

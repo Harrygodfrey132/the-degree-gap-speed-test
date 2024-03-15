@@ -798,9 +798,9 @@ ul {
   z-index: 1;
   position: absolute;
   right: 50%;
-  -webkit-transform: translateX(-50%);
-      -ms-transform: translateX(-50%);
-          transform: translateX(-50%);
+  -webkit-transform: translateX(50%);
+      -ms-transform: translateX(50%);
+          transform: translateX(50%);
   bottom: -10px; }
   .step-nav::after {
     content: "";
@@ -856,8 +856,8 @@ ul {
         height: 6px;
         position: absolute;
         top: 47%;
-        right: 40%;
-        border-right: 2px solid var(--color-white);
+        left: 40%;
+        border-left: 2px solid var(--color-white);
         border-bottom: 2px solid var(--color-white);
         content: "";
         -webkit-transform: rotate(-45deg) translate(0, -78%);
@@ -1672,7 +1672,7 @@ ul {
       width: 8px;
       height: 8px;
       content: "";
-      border-right: 2px solid currentColor;
+      border-left: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       -webkit-transform: rotate(-45deg);
           -ms-transform: rotate(-45deg);
