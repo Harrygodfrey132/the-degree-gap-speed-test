@@ -75,7 +75,7 @@ class AdminController extends FatController
             $uriPath = urldecode($requestUri['path'] ?? '');
             $pageKey = str_replace("/admin/", "", $uriPath);
         }
-        if (!str_contains($pageKey, 'preferences/index')) {
+        if (!$this->excludeUrls($pageKey)) {
             $key = explode('/', $pageKey);
             $key = array_chunk($key, 2);
             $pageKey = implode('/', $key[0]);
@@ -92,6 +92,17 @@ class AdminController extends FatController
                 'pageHelpingText' => $pageData['plang_helping_text'] ?? '',
             ]
         );
+    }
+
+    private function excludeUrls ($pageKey) {
+        $isExcluded =  false;
+        $excludedUrls = ['preferences/index','rating-reviews/index/3'];
+        foreach ($excludedUrls as $value) {
+            if (str_contains($pageKey,  $value)) {
+                $isExcluded = true;
+            }
+        }
+        return $isExcluded;
     }
 
 
