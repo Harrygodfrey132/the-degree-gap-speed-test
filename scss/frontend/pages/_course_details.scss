@@ -230,7 +230,7 @@ $check-list: 'check-list';
                 &{ margin-bottom: theme('margin.6'); }
             }
 
-            &:before{position: absolute; #{theme('direction.left','value')}:5px;top: 0.4rem; content: ""; width: 8px; height: 14px; border-bottom: 0.12rem solid theme('color.primary'); border-#{theme('direction.right','value')}: 0.12rem solid theme('color.primary'); transform: rotate(45deg);}
+            &:before{position: absolute; #{theme('direction.left','value')}:5px;top: 0.4rem; content: ""; width: 8px; height: 14px; border-bottom: 0.12rem solid theme('color.primary'); border-right: 0.12rem solid theme('color.primary'); transform: rotate(45deg);}
         }
     }
     &--half{

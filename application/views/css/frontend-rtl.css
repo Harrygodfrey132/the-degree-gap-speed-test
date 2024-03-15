@@ -10596,7 +10596,7 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
       width: 8px;
       height: 14px;
       border-bottom: 0.12rem solid var(--color-primary);
-      border-left: 0.12rem solid var(--color-primary);
+      border-right: 0.12rem solid var(--color-primary);
       -webkit-transform: rotate(45deg);
           -ms-transform: rotate(45deg);
               transform: rotate(45deg); }
