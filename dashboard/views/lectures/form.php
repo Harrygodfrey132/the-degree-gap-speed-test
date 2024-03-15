@@ -106,33 +106,32 @@ $titleLength = 255;
                         </div>
                     </div>
                     <div class="row align-items-center">
-                        <div class="col-md-6">
-
-                            <div class="d-fle align-items-center">
-                                <label class="field_label margin-right-2">
-                                    <?php echo $trialFld->getCaption(); ?>
-                                </label>
-                                <label class="switch switch--small">
-                                    <?php
-                                    $fld = $trialFld->getHtml();
-                                    $fld = str_replace("<label >", "", $fld);
-                                    $fld = str_replace("</label>", "", $fld);
-                                    $fld = str_replace($trialFld->getCaption(), "", $fld);
-                                    echo $fld;
-                                    ?>
-                                    <i class="switch__handle bg-green"></i>
+                        <div class="col-md-12">
+                            <div class="field-set">
+                                <label class="switch-group d-flex align-items-center">
+                                    <span class="switch switch--small">
+                                        <?php
+                                        $fld = $trialFld->getHtml();
+                                        $fld = str_replace("<label >", "", $fld);
+                                        $fld = str_replace("</label>", "", $fld);
+                                        $fld = str_replace($trialFld->getCaption(), "", $fld);
+                                        echo $fld;
+                                        ?>
+                                        <i class="switch__handle bg-green"></i>
+                                    </span>
+                                    <span class="switch-group__label free-trial-status-js margin-left-4"> <?php echo $trialFld->getCaption(); ?></span>
                                 </label>
                             </div>
-
                         </div>
-                        <div class="col-md-6">
+                    </div>
+                    <div class="row align-items-center">
+                        <div class="col-md-12">
                             <div class="step-actions">
                                 <?php
-                                echo $frm->getFieldHtml('btn_cancel');
                                 echo $frm->getFieldHtml('btn_submit');
+                                echo $frm->getFieldHtml('btn_cancel');
                                 ?>
                             </div>
-
                         </div>
                     </div>
                     <?php

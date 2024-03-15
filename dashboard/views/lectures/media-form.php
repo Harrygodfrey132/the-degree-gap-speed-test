@@ -120,8 +120,8 @@ $lecsrcId = $frm->getField('lecsrc_id');
                         <div class="col-md-12">
                             <div class="step-actions">
                                 <?php
-                                echo $frm->getFieldHtml('btn_cancel');
                                 echo $frm->getFieldHtml('btn_submit');
+                                echo $frm->getFieldHtml('btn_cancel');
                                 ?>
                             </div>
                         </div>
