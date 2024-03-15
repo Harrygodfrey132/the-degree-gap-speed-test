@@ -15,7 +15,7 @@
             position: absolute;
             width: 8px;
             height: 8px;
-            border-#{theme('direction.left','value')}: 2px solid currentColor;
+            border-left: 2px solid currentColor;
             border-bottom: 2px solid currentColor;
             #{theme('direction.right','value')}: 18px;
             top: 14px;

@@ -1308,7 +1308,7 @@ p {
       width: 8px;
       height: 8px;
       content: "";
-      border-left: 1px solid #999;
+      border-right: 1px solid #999;
       border-bottom: 1px solid #999;
       -webkit-transform: translateY(-50%) rotate(45deg);
           -ms-transform: translateY(-50%) rotate(45deg);
@@ -1538,7 +1538,7 @@ body.is-filter-show .header {
       content: "";
       height: 12px;
       width: 6px;
-      border-left: 1px solid currentColor;
+      border-right: 1px solid currentColor;
       border-bottom: 1px solid currentColor;
       -webkit-transform: translateY(-65%) rotate(45deg);
           -ms-transform: translateY(-65%) rotate(45deg);
@@ -1995,7 +1995,7 @@ body.is-filter-show .header {
         width: 8px;
         height: 8px;
         content: "";
-        border-left: 2px solid #999;
+        border-right: 2px solid #999;
         border-bottom: 2px solid #999;
         -webkit-transform: translateY(-50%) rotate(45deg);
             -ms-transform: translateY(-50%) rotate(45deg);
@@ -2350,7 +2350,7 @@ body.sort-active {
       position: absolute;
       width: 8px;
       height: 8px;
-      border-right: 2px solid currentColor;
+      border-left: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       left: 18px;
       top: 14px;

@@ -154,7 +154,7 @@ $filter-item: "filter-item";
     }
     &__select{position: relative; height: 30px; line-height: 30px;font-weight: theme('font.weight.normal');
         &--arrow{ padding-#{theme('direction.right','value')}: theme('padding.5');
-            &:after{position: absolute;#{theme('direction.right','value')}:0;top:48%; width:8px; height:8px; content: "";border-#{theme('direction.right','value')}: 1px solid #999; border-bottom: 1px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
+            &:after{position: absolute;#{theme('direction.right','value')}:0;top:48%; width:8px; height:8px; content: "";border-right: 1px solid #999; border-bottom: 1px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
         }
     }
    
@@ -376,7 +376,7 @@ $select-option: "select-option";
      color: theme('color.gray.600');border: 1px solid theme('color.gray.200');text-transform: capitalize;
 
     
-        &:after{position: absolute; #{theme('direction.right','value')}: 1rem; top:50%; content: "";height: 12px; width: 6px; border-#{theme('direction.right','value')}: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: translateY(-65%) rotate(45deg); pointer-events: none;}
+        &:after{position: absolute; #{theme('direction.right','value')}: 1rem; top:50%; content: "";height: 12px; width: 6px; border-right: 1px solid currentColor;border-bottom: 1px solid currentColor;transform: translateY(-65%) rotate(45deg); pointer-events: none;}
     
 
         @media(max-width:theme('breakpoints.sm','value')){
@@ -855,7 +855,7 @@ $sorting-action: "sorting-action";
         }
 
         @media (min-width:theme('breakpoints.sm','value')){
-            &:before{position: absolute;#{theme('direction.right','value')}:0.5rem;top: 50%; width:8px; height:8px; content: "";border-#{theme('direction.right','value')}: 2px solid #999; border-bottom: 2px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
+            &:before{position: absolute;#{theme('direction.right','value')}:0.5rem;top: 50%; width:8px; height:8px; content: "";border-right: 2px solid #999; border-bottom: 2px solid #999; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
         }
         &.is-active:after{position: fixed; inset: 0; background-color: rgba(0,0,0,0.5);content: "";z-index: 11;}
     }
