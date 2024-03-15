@@ -416,7 +416,7 @@ $(document).ready(function () {
             max: parseInt($('input[name="maxPrice"]').val()),
             step: 1,
             range :true,
-            values: [priceRangeMin, $('input[name="maxPrice"]').val()],
+            values: [parseInt($('input[name="minPrice"]').val()), $('input[name="maxPrice"]').val()],
             slide: function(event, ui) {
                 for (var i = 0; i < ui.values.length; ++i) {
                     if (ui.values['0']> ui.values['1']) {
