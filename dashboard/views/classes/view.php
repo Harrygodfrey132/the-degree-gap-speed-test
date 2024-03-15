@@ -105,7 +105,7 @@
                                 <?php
                                 $userCount = 1;
                                 $userList = $learners;
-                                if (count($learners) > 1) {
+                                if (count($learners) > 0) {
                                     foreach ($learners as $key => $learner) {
                                         unset($userList[$key]);
                                         if ($learner['user_id'] == $class['order_user_id']) {
@@ -128,7 +128,7 @@
                                         ?>
                                     <?php } ?>
                                 <?php } ?>
-                                <?php if (count($userList) > 3) { ?>
+                                <?php if (count($userList) > 0) { ?>
                                     <div class="avatar-group-item is-hover">                               
                                         <a class="btn btn-equal btn-round btn-brand-alpha" href="javascript:void(0);" onclick="showUsers();">
                                             <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="flex: 0 0 24px;">
