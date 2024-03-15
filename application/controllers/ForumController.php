@@ -14,13 +14,15 @@ class ForumController extends MyAppController
         if (in_array($action, ['addComment', 'markComment', 'upVote', 'downVote', 'addReaction', 'reportForm', 'setupReportQuestion'])) {
             if(empty($this->siteUserId)) {
                 $msg = Label::getLabel('LBL_SESSION_EXPIRED');
+                FatUtility::dieJsonError($msg);
             } elseif ($this->siteUserType == User::AFFILIATE) {
                 $msg = Label::getLabel('LBL_UNAUTHORIZED_ACCESS');
+                FatUtility::dieJsonError($msg);
             }
             if (!FatUtility::isAjaxCall()) {
                 http_response_code(401);
             }
-            FatUtility::dieJsonError($msg);
+            
         }
     }
 

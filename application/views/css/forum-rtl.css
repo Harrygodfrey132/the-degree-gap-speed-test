@@ -691,15 +691,7 @@
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: end;
-      -ms-flex-pack: end;
-          justify-content: flex-end; }
-  .step-actions input[type="button"], .step-actions .btn {
-    border-color: transparent;
-    color: var(--color-black); }
-  .step-actions input[type="submit"] {
-    margin-left: 0;
-    margin-right: 1rem; }
+  gap: 1rem; }
   @media (max-width: 576px) {
     .step-actions input[type="button"], .step-actions .btn {
       border: 1px solid var(--color-gray-300) !important;

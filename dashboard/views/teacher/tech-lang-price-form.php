@@ -1,7 +1,5 @@
 <?php
 defined('SYSTEM_INIT') or die('Invalid Usage.');
-$backBtn = $frm->getField('backBtn');
-$backBtn->addFieldTagAttribute('onclick', "$('.teacher-lang-form-js').trigger('click');");
 $nextBtn = $frm->getField('nextBtn');
 $nextBtn->addFieldTagAttribute('onclick', "setupLangPrice(this.form, true); return(false);");
 $submitBtn = $frm->getField('btn_submit');
@@ -82,7 +80,6 @@ $systemCurrency = MyUtility::getSystemCurrency();
             <div class="d-flex align-items-center gap-1">           
                 <?php
                     echo $submitBtn->getHTML();
-                    echo $backBtn->getHTML();           
                     echo $nextBtn->getHTML();
                     ?>            
             </div>

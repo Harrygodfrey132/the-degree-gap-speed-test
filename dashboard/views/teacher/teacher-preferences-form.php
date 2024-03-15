@@ -5,8 +5,6 @@ $preferencesFrm->setFormTagAttribute('class', 'form');
 $preferencesFrm->setFormTagAttribute('onsubmit', 'setupTeacherPreferences(this, false); return(false);');
 $preferencesFrm->developerTags['colClassPrefix'] = 'col-md-';
 $preferencesFrm->developerTags['fld_default_col'] = 12;
-$backBtn = $preferencesFrm->getField('btn_back');
-$backBtn->addFieldTagAttribute('onclick', "$('.teacher-qualification-js').trigger('click');");
 $nextBtn = $preferencesFrm->getField('btn_next');
 $nextBtn->addFieldTagAttribute('onclick', 'setupTeacherPreferences(this.form, true); return(false);');
 $getAllfields = $preferencesFrm->getAllFields();
@@ -29,7 +27,7 @@ $getAllfields = $preferencesFrm->getAllFields();
             }
             $field->developerTags['cbHtmlBeforeCheckbox'] = '<span class="checkbox">';
             $field->developerTags['cbHtmlAfterCheckbox'] = '<i class="input-helper"></i></span>';
-            ?>
+        ?>
             <div class="row">
                 <div class="col-md-12">
                     <div class="field-set">
@@ -48,12 +46,11 @@ $getAllfields = $preferencesFrm->getAllFields();
         ?>
     </div>
     <div class="form__actions">
-        <div class="d-flex align-items-center gap-1">         
+        <div class="d-flex align-items-center gap-1">
             <?php echo $preferencesFrm->getFieldHTML('submit'); ?>
-            <?php echo $backBtn->getHTML('btn_back'); ?>            
-                <?php echo $preferencesFrm->getFieldHTML('btn_next'); ?>
+            <?php echo $preferencesFrm->getFieldHTML('btn_next'); ?>
         </div>
     </div>
-</form>
+    </form>
 </div>
 <?php echo $preferencesFrm->getExternalJS(); ?>

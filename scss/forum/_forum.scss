@@ -683,9 +683,9 @@ $comment-panel: "comment-panel";
 
 $step-actions: "step-actions";
 .#{$step-actions}{
-    display: flex; justify-content:flex-end;
-    & input[type="button"], & .btn{border-color:transparent; color: theme('color.black');}
-    & input[type="submit"]{ margin-#{theme('direction.right','value')}: 0; margin-#{theme('direction.left','value')}:1rem;}
+    display: flex; gap: 1rem;
+    // & input[type="button"], & .btn{border-color:transparent; color: theme('color.black');}
+    // & input[type="submit"]{ margin-#{theme('direction.right','value')}: 0; margin-#{theme('direction.left','value')}:1rem;}
     @media (max-width:theme('breakpoints.sm','value')){
         &{
             & input[type="button"], & .btn{border:1px solid theme('color.gray.300')!important; flex: 1;}

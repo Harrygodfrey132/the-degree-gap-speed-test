@@ -1308,7 +1308,7 @@ p {
       width: 8px;
       height: 8px;
       content: "";
-      border-left: 1px solid #999;
+      border-right: 1px solid #999;
       border-bottom: 1px solid #999;
       -webkit-transform: translateY(-50%) rotate(45deg);
           -ms-transform: translateY(-50%) rotate(45deg);
@@ -1538,7 +1538,7 @@ body.is-filter-show .header {
       content: "";
       height: 12px;
       width: 6px;
-      border-left: 1px solid currentColor;
+      border-right: 1px solid currentColor;
       border-bottom: 1px solid currentColor;
       -webkit-transform: translateY(-65%) rotate(45deg);
           -ms-transform: translateY(-65%) rotate(45deg);
@@ -1995,7 +1995,7 @@ body.is-filter-show .header {
         width: 8px;
         height: 8px;
         content: "";
-        border-left: 2px solid #999;
+        border-right: 2px solid #999;
         border-bottom: 2px solid #999;
         -webkit-transform: translateY(-50%) rotate(45deg);
             -ms-transform: translateY(-50%) rotate(45deg);
@@ -2350,7 +2350,7 @@ body.sort-active {
       position: absolute;
       width: 8px;
       height: 8px;
-      border-right: 2px solid currentColor;
+      border-left: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       left: 18px;
       top: 14px;
@@ -3515,7 +3515,8 @@ body.sort-active {
 
 .step-wrapper {
   max-width: 960px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  overflow: hidden; }
   .step-wrapper .slick-dots li:not(.slick-active) button {
     background: var(--color-dark);
     opacity: 0.15; }
@@ -10596,7 +10597,7 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
       width: 8px;
       height: 14px;
       border-bottom: 0.12rem solid var(--color-primary);
-      border-left: 0.12rem solid var(--color-primary);
+      border-right: 0.12rem solid var(--color-primary);
       -webkit-transform: rotate(45deg);
           -ms-transform: rotate(45deg);
               transform: rotate(45deg); }
@@ -11361,7 +11362,7 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
     width: 8px;
     height: 8px;
     pointer-events: none;
-    border-left: 2px solid #333;
+    border-right: 2px solid #333;
     border-bottom: 2px solid #333;
     -webkit-transform: rotate(45deg);
         -ms-transform: rotate(45deg);

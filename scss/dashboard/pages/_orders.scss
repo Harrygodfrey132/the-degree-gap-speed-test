@@ -18,7 +18,7 @@ $arrow-icon: "arrow-icon";
     background-color: theme('color.white');
     &::before{
         position: absolute;
-        #{theme('direction.left','value')}: 50%;
+        left: 50%;
         top: 50%;
         content: "";
         border-#{theme('direction.left','value')}: 4px solid transparent;

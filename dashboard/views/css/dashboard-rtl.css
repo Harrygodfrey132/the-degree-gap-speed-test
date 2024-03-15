@@ -441,7 +441,7 @@ p {
       content: "";
       width: 7px;
       height: 7px;
-      border-left: 1px solid currentColor;
+      border-right: 1px solid currentColor;
       border-bottom: 1px solid currentColor;
       -webkit-transform: rotate(45deg) translateY(-90%);
           -ms-transform: rotate(45deg) translateY(-90%);
@@ -4906,7 +4906,7 @@ div.tagsinput div {
   background-color: var(--color-white); }
   .arrow-icon::before {
     position: absolute;
-    right: 50%;
+    left: 50%;
     top: 50%;
     content: "";
     border-right: 4px solid transparent;

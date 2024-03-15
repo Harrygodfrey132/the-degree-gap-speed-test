@@ -3515,7 +3515,8 @@ body.sort-active {
 
 .step-wrapper {
   max-width: 960px;
-  margin: 0 auto; }
+  margin: 0 auto;
+  overflow: hidden; }
   .step-wrapper .slick-dots li:not(.slick-active) button {
     background: var(--color-dark);
     opacity: 0.15; }

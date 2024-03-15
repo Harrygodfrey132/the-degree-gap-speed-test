@@ -168,7 +168,7 @@
                                             $fld->setFieldTagAttribute('placeholder', Label::getLabel('LBL_Add_a_comment_follow_up_question_or_thank_you_note'));
                                             $fld->setFieldTagAttribute('id', 'fcomm_comment');
                                             $fld = $commFrmObj->getField('btn_submit');
-                                            $fld->htmlBeforeField = '<a class="btn btn--transparent comment-trigger-js">' . Label::getLabel('LBL_cancel') . '</a>';
+                                            $fld->htmlAfterField = '<a href="javascript:void(0);" class="btn btn--primary-bordered comment-trigger-js">' . Label::getLabel('LBL_cancel') . '</a>';
                                             ?>
                                             <div class="form">
                                                 <?php echo $commFrmObj->getFormTag(); ?>
@@ -183,8 +183,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="row justify-content-between">
-                                                    <div class="col-md-auto"></div>
+                                                <div class="row">
                                                     <div class="col-md-auto">
                                                         <div class="step-actions">
                                                             <?php echo $commFrmObj->getFieldHtml('fcomm_fque_id'); ?>
