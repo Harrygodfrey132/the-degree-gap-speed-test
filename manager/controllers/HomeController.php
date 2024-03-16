@@ -116,7 +116,9 @@ class HomeController extends AdminBaseController
         $analytics = new GoogleAnalytics();
         $data = $analytics->getEventMeasurements($datetime['startDate'], $datetime['endDate']);
         if(FatApp::getConfig('CONF_ENABLE_COURSES') == AppConstant::NO) {
-           unset($data['book_course']);
+            if (isset($data['book_course'])) {
+                unset($data['book_course']);
+            }
         }
         if ($data === false) {
             $this->set('error', true);
