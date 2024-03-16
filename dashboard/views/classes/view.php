@@ -94,12 +94,23 @@
                         </div>
                         <div class="session-infobar__bottom gap-2">
                             <div class="avatar-group">
+                                <div class="avatar-group-item is-hover">
+                                    <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
+                                        <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                    </figure>
+                                    <span class="tooltip tooltip--top bg-black">
+                                        <?php echo $class['first_name'] . ' ' . $class['last_name']; ?>
+                                    </span>
+                                </div> 
                                 <?php
-                                $userCount = 0;
+                                $userCount = 1;
                                 $userList = $learners;
                                 if (count($learners) > 0) {
                                     foreach ($learners as $key => $learner) {
                                         unset($userList[$key]);
+                                        if ($learner['user_id'] == $class['order_user_id']) {
+                                            continue;
+                                        }
                                         ?>
                                         <div class="avatar-group-item is-hover">
                                             <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
