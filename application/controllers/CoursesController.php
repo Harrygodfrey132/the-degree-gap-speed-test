@@ -44,6 +44,7 @@ class CoursesController extends MyAppController
         $this->set('srchFrm', $srchFrm);
         $this->set('filterTypes', Course::getFilterTypes());
         $this->set('priceRange', $priceRange);
+        $this->_template->addJs('js/jquery.ui.slider-rtl.js');
         $this->_template->render();
     }
 

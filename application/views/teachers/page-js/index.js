@@ -416,6 +416,7 @@ $(document).ready(function () {
             max: parseInt($('input[name="maxPrice"]').val()),
             step: 1,
             range :true,
+            isRTL: (layoutDirection == 'ltr') ? false : true,
             values: [1, $('input[name="maxPrice"]').val()],
             slide: function(event, ui) {
                 for (var i = 0; i < ui.values.length; ++i) {

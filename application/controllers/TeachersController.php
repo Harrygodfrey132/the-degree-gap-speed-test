@@ -52,6 +52,7 @@ class TeachersController extends MyAppController
             'js/fullcalendar.min.js',
             'js/fullcalendar-luxon-global.min.js',
             'js/fateventcalendar.js',
+            'js/jquery.ui.slider-rtl.js',
         ]);
         $this->_template->render(true, true, 'teachers/index.php');
     }
