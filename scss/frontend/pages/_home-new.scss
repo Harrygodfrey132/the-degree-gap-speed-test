@@ -586,7 +586,7 @@ $vcheck-list: 'vcheck-list';
     & ul{
         & li{position: relative; padding-#{theme('direction.left','value')}: theme('padding.10');margin: theme('margin.6') 0; font-size: 1.1rem;
             &:before{width: 20px; height: 20px; border-radius: theme('radius.round'); background-color: theme('color.dark-blue');content: ""; position: absolute; #{theme('direction.left','value')}: 0;top: 0;}
-            &:after{width: 10px; height: 6px; content: ""; position: absolute; #{theme('direction.left','value')}:5px;top: 5px; border-#{theme('direction.left','value')}: 2px solid theme('color.secondary-inverse');border-bottom: 2px solid theme('color.secondary-inverse'); transform: rotate(-40deg);}
+            &:after{width: 10px; height: 6px; content: ""; position: absolute; #{theme('direction.left','value')}:5px;top: 5px; border-left: 2px solid theme('color.secondary-inverse');border-bottom: 2px solid theme('color.secondary-inverse'); transform: rotate(-40deg);}
         }
     }
 }

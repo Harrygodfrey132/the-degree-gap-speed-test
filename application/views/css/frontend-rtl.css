@@ -6404,7 +6404,7 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
       height: 10px;
       width: 10px;
       background: transparent;
-      border-left: 2px solid var(--color-dark);
+      border-right: 2px solid var(--color-dark);
       border-bottom: 2px solid var(--color-dark);
       -webkit-transform: rotate(45deg) translateY(-50%);
           -ms-transform: rotate(45deg) translateY(-50%);
@@ -9779,8 +9779,8 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
         height: 5px;
         position: absolute;
         top: 48%;
-        right: 38%;
-        border-right: 2px solid var(--color-white);
+        left: 38%;
+        border-left: 2px solid var(--color-white);
         border-bottom: 2px solid var(--color-white);
         content: "";
         -webkit-transform: rotate(-45deg) translate(0, -78%);
@@ -11821,7 +11821,7 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
       position: absolute;
       right: 5px;
       top: 5px;
-      border-right: 2px solid var(--color-secondary-inverse);
+      border-left: 2px solid var(--color-secondary-inverse);
       border-bottom: 2px solid var(--color-secondary-inverse);
       -webkit-transform: rotate(-40deg);
           -ms-transform: rotate(-40deg);

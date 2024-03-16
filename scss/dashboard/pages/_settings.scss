@@ -73,7 +73,7 @@ $infobar__media-icon--tick: "infobar__media-icon--tick";
         height: 17px;
         width: 9px;
         border-bottom: 2px solid currentColor;
-        border-#{theme('direction.right','value')}: 2px solid currentColor;
+        border-right: 2px solid currentColor;
         #{theme('direction.left','value')}: 20px;
         top: 13px;
     }
@@ -157,7 +157,7 @@ $selection: "selection";
      &-input, input{position: absolute; opacity: 0;}
      &-action{display: flex;align-items: center; justify-content: space-between; width: 100%;color: theme('color.gray.800');}
      &-icon{position: relative;width: 16px; height: 16px;display: block; border-radius: theme('radius.round'); background-color: currentColor; opacity: 0.3;
-        &:before{width:9px; height: 5px; position: absolute;top:48%; #{theme('direction.left','value')}:38%; border-#{theme('direction.left','value')}:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
+        &:before{width:9px; height: 5px; position: absolute;top:48%; left:38%; border-left:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
      }
 
     &-input:checked ~ &-action{color: theme('color.secondary'); font-weight: 600;}

@@ -177,7 +177,7 @@
         }
         li.is-active{
             & > a{opacity: 1; color: theme('color.primary'); font-weight: 600;
-                &:before{ position: absolute;#{theme('direction.right','value')}:1.4rem;top:50%;content: ""; width: 8px; height: 8px;border-#{theme('direction.right','value')}: 1px solid currentColor; border-bottom: 1px solid currentColor;transform: rotate(-45deg); margin-top: -3px;}
+                &:before{ position: absolute;#{theme('direction.right','value')}:1.4rem;top:50%;content: ""; width: 8px; height: 8px;border-#{theme('direction.right','value')}: 1px solid currentColor; border-top: 1px solid currentColor;transform: rotate(45deg * $transform-direction); margin-top: -3px;}
             }
             
         }
@@ -201,7 +201,7 @@
             & > a{opacity: 1;}
             .#{$menu}{
                 &__icon{background-color:theme('color.green'); display: block;
-                    &:before{width:9px; height: 5px; position: absolute;top:50%; #{theme('direction.left','value')}:38%; border-#{theme('direction.left','value')}:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
+                    &:before{width:9px; height: 5px; position: absolute;top:50%; left:38%; border-left:2px solid theme('color.white');border-bottom:2px solid theme('color.white'); content:"";transform: rotate(-45deg) translate(0,-78%);}
                 }
             }
         }
@@ -211,7 +211,7 @@
                 > ul{display: flex;flex-wrap: nowrap;align-items: center;white-space: nowrap;overflow: auto; ;
                     > li{flex:1;
                         > a{padding: theme('padding.6') theme('padding.6');
-                            &:before{ position: absolute;#{theme('direction.right','value')}:0.5rem;top:50%;content: ""; width: 8px; height: 8px;border-#{theme('direction.right','value')}: 1px solid currentColor; border-bottom: 1px solid currentColor;transform: rotate(-45deg); margin-top: -3px;}
+                            &:before{ position: absolute;#{theme('direction.right','value')}:0.5rem;top:50%;content: ""; width: 8px; height: 8px;border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;transform: rotate(-45deg); margin-top: -3px;}
                         }
              
                     }

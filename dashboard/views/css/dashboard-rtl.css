@@ -803,7 +803,7 @@ p {
     width: 8px;
     height: 8px;
     border-left: 1px solid currentColor;
-    border-bottom: 1px solid currentColor;
+    border-top: 1px solid currentColor;
     -webkit-transform: rotate(-45deg);
         -ms-transform: rotate(-45deg);
             transform: rotate(-45deg);
@@ -820,8 +820,8 @@ p {
     height: 5px;
     position: absolute;
     top: 50%;
-    right: 38%;
-    border-right: 2px solid var(--color-white);
+    left: 38%;
+    border-left: 2px solid var(--color-white);
     border-bottom: 2px solid var(--color-white);
     content: "";
     -webkit-transform: rotate(-45deg) translate(0, -78%);
@@ -856,7 +856,7 @@ p {
             content: "";
             width: 8px;
             height: 8px;
-            border-left: 1px solid currentColor;
+            border-right: 1px solid currentColor;
             border-bottom: 1px solid currentColor;
             -webkit-transform: rotate(-45deg);
                 -ms-transform: rotate(-45deg);
@@ -1226,7 +1226,7 @@ p {
   height: 17px;
   width: 9px;
   border-bottom: 2px solid currentColor;
-  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
   right: 20px;
   top: 13px; }
 
@@ -1355,8 +1355,8 @@ p {
         height: 5px;
         position: absolute;
         top: 48%;
-        right: 38%;
-        border-right: 2px solid var(--color-white);
+        left: 38%;
+        border-left: 2px solid var(--color-white);
         border-bottom: 2px solid var(--color-white);
         content: "";
         -webkit-transform: rotate(-45deg) translate(0, -78%);
@@ -2841,7 +2841,7 @@ div.tagsinput div {
       left: 0rem; } }
   .menu--steps .profile--progress--menu .menu__icon::before {
     position: absolute;
-    right: 0.43rem;
+    left: 0.43rem;
     font-weight: 600;
     content: "!";
     color: #fff;
