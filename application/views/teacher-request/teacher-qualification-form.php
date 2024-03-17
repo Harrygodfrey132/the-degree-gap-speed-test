@@ -30,7 +30,7 @@ $fldBtnSubmit->developerTags['col'] = 6;
 <div class="modal-header">
     <h5><?php
         $heading = Label::getLabel('LBL_{type}_YOUR_EXPERIENCE');
-        $type = ($qualificationId > 0) ? 'Edit' : 'Add';
+        $type = ($qualificationId > 0) ? Label::getLabel('LBL_EDIT') :  Label::getLabel('LBL_ADD');
         echo str_replace(['{type}'], [$type], $heading);
         ?></h5>
     <button type="button" class="btn-close yocoachmodalJs" data-bs-dismiss="modal" aria-label=""></button>

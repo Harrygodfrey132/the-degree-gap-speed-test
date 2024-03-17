@@ -362,14 +362,28 @@ if ($userRow['user_is_teacher'] == AppConstant::YES) {
 
 
     $(document).ready(function() {
-        $("[name='user_timezone'], [name='user_country_id'], [name='user_phone_code']").select2();
+        $("[name='user_timezone'], [name='user_country_id'], [name='user_phone_code']").select2({
+            formatNoMatches: function () { return 'testfound'; },
+            "language": {
+       "noResults": function(){
+        return langLbl.noresultfound;
+       }
+   },
+        });
         $("[name='user_country_id']").on('change', function() {
             $("[name='user_phone_code']").val($("[name='user_country_id']").val());
             $("[name='user_phone_code']").css({
                 width: '100%'
             });
             $("[name='user_phone_code']").next().remove();
-            $("[name='user_phone_code']").select2();
+            $("[name='user_phone_code']").select2({
+            formatNoMatches: function () { return 'testfound'; },
+            "language": {
+            "noResults": function(){
+                return langLbl.noresultfound;
+            }
+        },
+        });
         });
         $('input[name="user_username"]').on('keypress', function(e) {
             if (e.which == 32) {

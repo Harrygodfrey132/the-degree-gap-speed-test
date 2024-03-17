@@ -465,6 +465,7 @@ class MyUtility extends FatUtility
             'profileImageHeading' => Label::getLabel('LBL_SETUP_PROFILE_IMAGE'),
             //kept info video label for home page video section
             'infoVideo' => Label::getLabel('LBL_INFO_VIDEO'),
+            'noresultfound' => Label::getLabel('LBL_NO_RESULT_FOUND')
         ];
         foreach ($siteLanguages as $val) {
             $jsVariables['language' . $val['language_id']] = $val['language_direction'];
