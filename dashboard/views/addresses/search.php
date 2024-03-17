@@ -13,7 +13,7 @@
                 <table class="table table--bordered table--responsive">
                     <tr class="title-row">
                         <th><?php echo $lblAddress = Label::getLabel('LBL_Address'); ?></th>
-                        <th width="15%"><?php echo $lblAction = Label::getLabel('LBL_ACTIONS'); ?></th>
+                        <th><?php echo $lblAction = Label::getLabel('LBL_ACTIONS'); ?></th>
                     </tr>
                     <?php foreach ($records as $address) { ?>
                         <tr id="address-<?php echo $address['usradd_id']; ?>">

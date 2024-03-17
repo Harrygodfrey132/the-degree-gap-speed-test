@@ -549,12 +549,12 @@
     .slick-arrow{top: calc(50% - 160px);
         &.slick-next{#{theme('direction.right','value')}:1.2rem;
             &:before{border-color: #000;}
-            &:after{width: 24px;height: 24px;position: absolute;#{theme('direction.left','value')}: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-#{theme('direction.right','value')}: 2px solid #fff; margin-#{theme('direction.left','value')}:-15px; transform: rotate(-45deg);}
+            &:after{width: 24px;height: 24px;position: absolute;left: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-right: 2px solid #fff; margin-left:-15px; transform: rotate(-45deg);}
             
         }
         &.slick-prev{#{theme('direction.left','value')}:1.2rem;
             &:before{border-color: #000;}
-            &:after{width: 24px;height: 24px;position: absolute;#{theme('direction.left','value')}: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-#{theme('direction.right','value')}: 2px solid #fff; margin-#{theme('direction.left','value')}:-3px; transform: rotate(135deg );}
+            &:after{width: 24px;height: 24px;position: absolute;left: 50%;top: 50%;margin: -7px 0 0 0; content: "";border-bottom: 2px solid #fff;border-right: 2px solid #fff; margin-left:-3px; transform: rotate(135deg );}
         }
     }
 
@@ -565,10 +565,10 @@ body[dir="rtl"]{
     .author-slider{
         .slick-arrow{
             &.slick-next{
-              &:after{transform: rotate(45deg);margin-#{theme('direction.left','value')}:-3px;}
+              &:after{transform: rotate(45deg);margin-left:-3px;}
             }
             &.slick-prev{
-               &:after{ transform: rotate(-135deg);margin-#{theme('direction.left','value')}:-15px;}
+               &:after{ transform: rotate(-135deg);margin-left:-15px;}
             }
         }
     
@@ -1172,7 +1172,7 @@ body[dir="rtl"]{
                 position: absolute;
                 width: 7px;
                 height: 7px;
-                border-#{theme('direction.left','value')}: 2px solid theme('color.dark');
+                border-left: 2px solid theme('color.dark');
                 border-bottom: 2px solid theme('color.dark');
                 #{theme('direction.right','value')}: 9px;
                 top: 15px;

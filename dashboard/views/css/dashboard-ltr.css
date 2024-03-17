@@ -2306,9 +2306,9 @@ div.tagsinput div {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   text-align: center; }
 
 .screen-chat .btn--sticky {
@@ -2976,6 +2976,9 @@ div.tagsinput div {
   display: inline-block;
   background: #fff;
   width: 100%; }
+
+.page-panel .modal-header.cookie-consent .btn-close {
+  display: none; }
 
 .list-container {
   position: relative; }

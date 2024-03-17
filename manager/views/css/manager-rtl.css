@@ -16143,8 +16143,8 @@ a.link {
       left: 50%;
       top: 60%;
       -webkit-transform: translate(-50%, -50%);
-      -ms-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
+          -ms-transform: translate(-50%, -50%);
+              transform: translate(-50%, -50%);
       display: block;
       z-index: 1;
       color: #ffffff; }
@@ -23253,8 +23253,8 @@ button.close {
   left: 50%;
   top: 50%;
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-      transform: translate(-50%, -50%); }
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%); }
 
 @-webkit-keyframes rotate {
   from {
@@ -28773,8 +28773,8 @@ SWITCH 1 - ROUND
   left: 50%;
   top: 50%;
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   width: 20px;
   height: 20px;
   background-size: 20px 20px; }
@@ -28789,8 +28789,8 @@ SWITCH 1 - ROUND
   left: 50%;
   top: 50%;
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   width: 20px;
   height: 20px;
   background-size: 20px 20px; }
@@ -28805,8 +28805,8 @@ SWITCH 1 - ROUND
   left: 50%;
   top: 50%;
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   width: 20px;
   height: 20px;
   background-size: 20px 20px; }
@@ -28821,8 +28821,8 @@ SWITCH 1 - ROUND
   left: 50%;
   top: 50%;
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   width: 20px;
   height: 20px;
   background-size: 20px 20px; }
@@ -40162,7 +40162,7 @@ a.ui-button:active,
   margin-left: 1rem; }
   .notifications .avatar:before {
     position: absolute;
-    right: 50%;
+    left: 50%;
     top: 50%;
     -webkit-transform: translate(-50%, -50%);
         -ms-transform: translate(-50%, -50%);

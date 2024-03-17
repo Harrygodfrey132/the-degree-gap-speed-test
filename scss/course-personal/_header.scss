@@ -113,7 +113,7 @@ $percent: "percent";
         }
 
 
-        &__media{position: absolute; #{theme('direction.left','value')}: 50%; top: 50%; transform: translate(-50%,-50%); fill:theme('color.gray.400');}
+        &__media{position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); fill:theme('color.gray.400');}
 
     }
 }
@@ -224,7 +224,7 @@ $course-progress: "course-progress";
       
 
                 @media (max-width: theme("breakpoints.xl","value")) {
-                    &{#{theme('direction.left','value')}:50%; top: 50%; position: fixed; max-width: 400px; transform: translate(-50%, -50%); width: 90%; background-color: theme('color.white'); z-index: 2;padding:theme('padding.6'); opacity: 0; visibility: hidden;
+                    &{left:50%; top: 50%; position: fixed; max-width: 400px; transform: translate(-50%, -50%); width: 90%; background-color: theme('color.white'); z-index: 2;padding:theme('padding.6'); opacity: 0; visibility: hidden;
                         &:after{position: absolute; #{theme('direction.right','value')}: 0; top: -40px; width: 40px; height: 40px; content: "+"; font-size:2rem;color: theme('color.white'); transform: rotate(45deg); text-align: center; line-height: 40px; pointer-events: none;
                         }
                     }

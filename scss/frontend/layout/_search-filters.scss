@@ -935,7 +935,7 @@ $filter-panel: "filter-panel";
                 &:after{pointer-events: none; position: absolute; #{theme('direction.left','value')}: 200px;top: 0; bottom: 0; background-color: #eee; content: ""; width: 1px;}
                 &:before{pointer-events: none; position: absolute; #{theme('direction.left','value')}: 0;top: 0; bottom: 0; background-color: #F9F9F9; content: ""; width:200px;z-index: 0;}
             }
-            position: fixed; #{theme('direction.left','value')}: 50%;top: 50%; z-index: 1000; background-color: #fff; transform: translate3d(0, 100%, 0px) translate(-50%, -50%); transition: all 0.3s;
+            position: fixed; left: 50%;top: 50%; z-index: 1000; background-color: #fff; transform: translate3d(0, 100%, 0px) translate(-50%, -50%); transition: all 0.3s;
             max-width: 800px; max-height: 80px; width: 100%; opacity: 0; visibility: hidden; min-height: 84%;z-index: 10;
             &__head{display: flex; align-items: center; justify-content: space-between;padding: theme('padding.4') theme('padding.4') 0; height: 52px;position: relative; background-color: #fff;z-index: 1;}
             &__body{height: calc(100% - 52px); position: relative; padding-bottom: 60px; padding-top:70px; overflow: auto;position: relative;

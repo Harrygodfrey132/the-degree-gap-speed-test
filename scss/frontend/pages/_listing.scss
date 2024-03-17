@@ -1232,8 +1232,8 @@ $offers-ui: "offers-ui";
         visibility: hidden;
         position: absolute;
         bottom: -27px;
-        #{theme('direction.left','value')}: 50%;
-        transform: translatex(-50%);
+        left: 50%;
+        transform: translateX(-50%);
     }
 
     @media(max-width: theme('breakpoints.xl','value')){
@@ -1383,7 +1383,7 @@ $offers-ui: "offers-ui";
                     height: 2px;
                     background: theme('color.primary');
                     bottom: 0;
-                    #{theme('direction.left','value')}: 50%;
+                    left: 50%;
                     transform: translateX(-50%);
                 }
             }
@@ -1426,7 +1426,7 @@ $offers-ui: "offers-ui";
         border-radius: 8px;
         position: absolute;
         top: 50%;
-        #{theme('direction.left','value')}: 50%;
+        left: 50%;
         transform: translate(-50%, -50%);
         backdrop-filter: blur(11px);
         -webkit-backdrop-filter: blur(11px);
@@ -1745,7 +1745,7 @@ $offers-ui: "offers-ui";
 
 
                 @media(max-width: theme('breakpoints.xl','value')){
-                    &{position: fixed; #{theme('direction.left','value')}:50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000; width: auto;
+                    &{position: fixed; lefts:50%; top: 50%; transform: translate(-50%, -50%); z-index: 1000; width: auto;
                       &:before{position: absolute; #{theme('direction.right','value')}: 0;top: -50px; width: 40px; height: 40px; content: "+"; transform: rotate(45deg); color: #fff; font-size: 2.4rem; text-align: center; pointer-events: none;}
                     }
                 }

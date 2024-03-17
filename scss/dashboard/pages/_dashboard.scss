@@ -689,3 +689,10 @@ $aside--progress--menu: "aside--progress--menu";
     background: #fff; 
     width: 100%;
 }
+.page-panel{
+    .modal-header.cookie-consent{
+        .btn-close{
+            display: none;
+        }
+    }
+}

@@ -151,13 +151,14 @@ $section--value: 'section--value';
     }
 
     .slick-dots{
-        
+        position: relative;
         bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        text-align: #{theme('direction.left','value')};
         
-        @media(min-width: theme('breakpoints.lg','value')){
-            #{theme('direction.left','value')}: 30px;
-            position: absolute;
-        }
+        
         .slick-active{
             button{
                 background-color: theme('color.white');
@@ -467,10 +468,10 @@ body[dir="rtl"]{
     .slider-nav {
         .slick-arrow{
             &.prev-slide{
-                &:before{margin-#{theme('direction.left','value')}: -10px;}
+                &:before{margin-left: -10px;}
             }
             &.next-slide{
-                &:before{margin-#{theme('direction.left','value')}: -4px;}
+                &:before{margin-left: -4px;}
             }
         }
     }

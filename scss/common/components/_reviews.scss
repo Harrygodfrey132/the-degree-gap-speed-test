@@ -22,7 +22,7 @@ $reviews-media: 'reviews-media';
 .#{$reviews-media} {
     &{position: relative;width: 100%; height: 100%;
         & svg{width: 100%; height:  100%; fill: #FFAB22;}
-        .reviews-count{position: absolute; #{theme('direction.left','value')}: 50%;top: 50%; transform: translate(-50%,-50%); text-align: center; width: 100%; font-size: theme('font.size.h4'); color: theme('color.white'); font-weight: theme('font.weight.bold'); line-height: 1;}
+        .reviews-count{position: absolute; left: 50%;top: 50%; transform: translate(-50%,-50%); text-align: center; width: 100%; font-size: theme('font.size.h4'); color: theme('color.white'); font-weight: theme('font.weight.bold'); line-height: 1;}
     }
 }
 

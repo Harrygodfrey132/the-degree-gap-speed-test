@@ -424,7 +424,7 @@ $inline-content: "inline-content";
 $section: "section";
 
 .#{$section}{
-    &--random{position: relative;min-height:400px;
+    &--random{position: relative;min-height:400px;overflow:hidden;
         &:before{position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; background-color: theme('color.primary'); pointer-events: none; opacity: 0.05; content: "";}
     }
    

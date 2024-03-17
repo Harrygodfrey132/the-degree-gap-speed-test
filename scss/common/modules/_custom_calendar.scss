@@ -390,7 +390,7 @@ $dashboard-calendar: "dashboard-calendar";
                            .fc-today-button{
                                position: absolute;
                                opacity: 1;
-                               #{theme('direction.left','value')}: 50%;
+                               left: 50%;
                                transform: translatex(-50%);
                                margin-#{theme('direction.left','value')}: 0;
                            }

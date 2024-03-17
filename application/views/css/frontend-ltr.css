@@ -5033,9 +5033,9 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
       position: absolute;
       bottom: -27px;
       left: 50%;
-      -webkit-transform: translatex(-50%);
-          -ms-transform: translatex(-50%);
-              transform: translatex(-50%); } }
+      -webkit-transform: translateX(-50%);
+          -ms-transform: translateX(-50%);
+              transform: translateX(-50%); } }
   @media (max-width: 1199px) {
     .link-detail {
       display: block;
@@ -5513,7 +5513,7 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
     @media (max-width: 1199px) {
       .offers-ui__target {
         position: fixed;
-        left: 50%;
+        lefts: 50%;
         top: 50%;
         -webkit-transform: translate(-50%, -50%);
             -ms-transform: translate(-50%, -50%);
@@ -6661,9 +6661,9 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
 .blog .banner--main .banner__content.banner__content--centered {
   margin: 0;
   text-align: center;
-  transform: translate(-50%, -50%);
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   max-width: 800px; }
 
 .blog .banner--main .banner__content.banner__content--centered h1 {
@@ -9091,11 +9091,14 @@ body[dir="rtl"] .author-slider .slick-arrow.slick-prev:after {
   .slider--value .slick-current .slide-box {
     opacity: 1; }
   .slider--value .slick-dots {
-    bottom: 0; }
-    @media (min-width: 991px) {
-      .slider--value .slick-dots {
-        left: 30px;
-        position: absolute; } }
+    position: relative;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    -webkit-transform: none;
+        -ms-transform: none;
+            transform: none;
+    text-align: left; }
     .slider--value .slick-dots .slick-active button {
       background-color: var(--color-white);
       border-color: var(--color-white); }
@@ -11650,7 +11653,8 @@ body[dir="rtl"] .slider-nav .slick-arrow.next-slide:before {
 
 .section--random {
   position: relative;
-  min-height: 400px; }
+  min-height: 400px;
+  overflow: hidden; }
   .section--random:before {
     position: absolute;
     left: 0;

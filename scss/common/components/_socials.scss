@@ -419,7 +419,7 @@ $share: 'share';
 
             @media (max-width: theme("breakpoints.xl","value")) {
                 &{
-                    #{theme('direction.left','value')}:50%;
+                    left:50%;
                     top: 50%;
                     position: fixed;
                     max-width: 350px;
@@ -469,7 +469,7 @@ $share: 'share';
 
             @media (max-width: theme("breakpoints.xl","value")) {
                 &{
-                    #{theme('direction.left','value')}:50%;
+                    left:50%;
                     top: 50%;
                     position: fixed;
                     max-width: 350px;

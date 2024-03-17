@@ -273,7 +273,7 @@ $article-check: "article-check";
         @media (min-width: theme("breakpoints.sm","value")) {
             &{ margin:theme('margin.6') auto;}
         }
-        &:before{position: absolute; #{theme('direction.left','value')}:32%;top: 48%;content: ""; pointer-events: none; width: 9px; height:14px; border-bottom: 3px solid theme('color.white'); border-#{theme('direction.right','value')}: 3px solid theme('color.white'); transform: rotate(44deg) translate(-50%, -50%); transform-origin: center center; pointer-events: none;}
+        &:before{position: absolute; #{theme('direction.left','value')}:32%;top: 48%;content: ""; pointer-events: none; width: 9px; height:14px; border-bottom: 3px solid theme('color.white'); border-right: 3px solid theme('color.white'); transform: rotate(44deg) translate(-50%, -50%); transform-origin: center center; pointer-events: none;}
         & .tooltip{min-width: 80px;}
     }
 }
@@ -753,11 +753,11 @@ $article-mark: "article-mark";
             &{  margin:0 auto theme('margin.8');}
         }
        
-        &:before{position: absolute; #{theme('direction.left','value')}:32%;top: 48%;content: ""; pointer-events: none; width: 9px; height:14px; border-bottom: 3px solid theme('color.white'); border-#{theme('direction.right','value')}: 3px solid theme('color.white'); transform: rotate(44deg) translate(-50%, -50%); transform-origin: center center; pointer-events: none;}
+        &:before{position: absolute; left:32%;top: 48%;content: ""; pointer-events: none; width: 9px; height:14px; border-bottom: 3px solid theme('color.white'); border-right: 3px solid theme('color.white'); transform: rotate(44deg) translate(-50%, -50%); transform-origin: center center; pointer-events: none;}
 
         &.is-active{background-color: theme('color.success');
             
-            &:after{text-align: center;position: absolute; #{theme('direction.left','value')}: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; content: "+"; transform: rotate(45deg); font-size: theme('font.size.h3'); line-height: 32px; font-weight: theme('font.weight.bold'); display: none;}
+            &:after{text-align: center;position: absolute; left: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; content: "+"; transform: rotate(45deg); font-size: theme('font.size.h3'); line-height: 32px; font-weight: theme('font.weight.bold'); display: none;}
 
 
         

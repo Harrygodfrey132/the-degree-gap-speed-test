@@ -2304,11 +2304,11 @@ div.tagsinput div {
 
 .screen__center-content {
   position: absolute;
-  right: 50%;
+  left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
   -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
+      -ms-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
   text-align: center; }
 
 .screen-chat .btn--sticky {
@@ -2976,6 +2976,9 @@ div.tagsinput div {
   display: inline-block;
   background: #fff;
   width: 100%; }
+
+.page-panel .modal-header.cookie-consent .btn-close {
+  display: none; }
 
 .list-container {
   position: relative; }
@@ -3906,7 +3909,7 @@ div.tagsinput div {
       pointer-events: none; }
     .chat--info .span {
       position: absolute;
-      right: 50%;
+      left: 50%;
       -webkit-transform: translate(-50%, -50%);
           -ms-transform: translate(-50%, -50%);
               transform: translate(-50%, -50%);
@@ -4101,7 +4104,7 @@ div.tagsinput div {
 
 .message-display--positioned.message-display {
   position: absolute;
-  right: 50%;
+  left: 50%;
   top: 50%;
   -webkit-transform: translate(-50%, -50%);
       -ms-transform: translate(-50%, -50%);
@@ -4543,7 +4546,7 @@ div.tagsinput div {
     background-color: rgba(0, 0, 0, 0.4); }
   .sesson-window .sesson-window__content {
     position: absolute;
-    right: 50%;
+    left: 50%;
     top: 50%;
     -webkit-transform: translate(-50%, -50%);
         -ms-transform: translate(-50%, -50%);

@@ -98,7 +98,7 @@
         stroke: var(--color-green); }
   .percent__media {
     position: absolute;
-    right: 50%;
+    left: 50%;
     top: 50%;
     -webkit-transform: translate(-50%, -50%);
         -ms-transform: translate(-50%, -50%);
@@ -229,7 +229,7 @@
 
 @media (max-width: 1199px) {
   .course-progress__target {
-    right: 50%;
+    left: 50%;
     top: 50%;
     position: fixed;
     max-width: 400px;
@@ -501,7 +501,7 @@ p {
       pointer-events: none;
       width: 8px;
       height: 8px;
-      border-left: 2px solid currentColor;
+      border-right: 2px solid currentColor;
       border-bottom: 2px solid currentColor;
       -webkit-transform: rotate(45deg);
           -ms-transform: rotate(45deg);
@@ -782,7 +782,7 @@ p {
     border-left: 0; }
     .directions-next__control:before {
       position: absolute;
-      right: 50%;
+      left: 50%;
       top: 50%;
       width: 12px;
       height: 12px;
@@ -828,11 +828,11 @@ p {
     border-right: 0; }
     .directions-prev__control:before {
       position: absolute;
-      right: 50%;
+      left: 50%;
       top: 50%;
       width: 12px;
       height: 12px;
-      border-right: 2px solid currentColor;
+      border-left: 2px solid currentColor;
       border-top: 2px solid currentColor;
       -webkit-transform: translate(-50%, -50%) rotate(-45deg);
           -ms-transform: translate(-50%, -50%) rotate(-45deg);

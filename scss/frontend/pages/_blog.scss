@@ -155,7 +155,7 @@
     .blog .banner--main .banner__content h1{margin-bottom: 20px;font-size: 3.4rem; font-weight: 600;}
     .blog .banner--main .banner__content p{font-size: 1.2rem;color: rgba(255,255,255,0.8);}
     
-    .blog .banner--main .banner__content.banner__content--centered{margin: 0;text-align: center;transform: translate(-50%,-50%);-webkit-transform: translate(-50%,-50%);-ms-transform: translate(-50%,-50%);max-width:800px;}
+    .blog .banner--main .banner__content.banner__content--centered{margin: 0;text-align: center;transform: translate(-50%,-50%);max-width:800px;}
     .blog .banner--main .banner__content.banner__content--centered  h1{margin-bottom: 0;}
 
     .blog .banner--main .form-search .form__action-wrap{position: absolute; #{theme('direction.right','value')}: 0;top: 50%;width: 60px;height: 60px;}
@@ -1003,11 +1003,11 @@
         &:before{width: 16px; height: 16px;}
 
         &.slick-next{#{theme('direction.right','value')}:2%;
-            &:before{margin-#{theme('direction.left','value')}: -12px;}
+            &:before{margin-left: -12px;}
         }
 
         &.slick-prev{#{theme('direction.left','value')}:2%;
-            &:before{margin-#{theme('direction.left','value')}: -4px;}
+            &:before{margin-left: -4px;}
         }
     }
 
@@ -1019,11 +1019,11 @@ body[dir="rtl"]{
     .slider-single{
             .slick-arrow{
                 &.slick-next{
-                &:before{margin-#{theme('direction.right','value')}: -4px;}
+                &:before{margin-right: -4px;}
             }
             
             &.slick-prev{
-                &:before{margin-#{theme('direction.right','value')}: -12px;}
+                &:before{margin-right: -12px;}
             }
         }
     }

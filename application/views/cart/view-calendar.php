@@ -32,8 +32,8 @@ $steps = Cart::getSteps();
             </div>
             <div class="calendar-view scheduled-lesson-popup">
                 <div class="calendar-view__head">
-                    <div class="row ">
-                        <div class="col-sm-12 margin-top-3 d-flex align-items-center justify-content-md-end justify-content-center">
+                    <div class="row align-items-center justify-content-between margin-top-5">
+                        <div class="col-sm-auto d-flex align-items-center justify-content-md-end justify-content-center">
                             <div class="cal-status"><span class="ml-0 box-hint disabled-box">&nbsp;</span>
                                 <p><?php echo Label::getLabel('LBL_NOT_AVAILABLE'); ?></p>
                             </div>

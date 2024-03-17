@@ -28,7 +28,7 @@ $slideshow: "slideshow";
 
 .slick-dots {
     position: absolute;
-    #{theme('direction.left','value')}: 50%;
+    left: 50%;
     transform: translateX(-50%);
     button{
         width: 10px;

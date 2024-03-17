@@ -851,7 +851,7 @@ $drop-action: "drop-action";
         
     }
     &__trigger{position: relative; padding: theme('padding.3') theme('padding.6'); padding-#{theme('direction.right','value')}: theme('padding.16');  border: 1px solid theme('color.gray.200'); cursor: pointer;display: flex; align-items: center; border-radius: theme('radius.1');color: theme('color.secondary'); 
-    &:before{position: absolute;#{theme('direction.right','value')}:1.6rem;top: 50%; width:8px; height:8px; content: "";border-#{theme('direction.right','value')}: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
+    &:before{position: absolute;#{theme('direction.right','value')}:1.6rem;top: 50%; width:8px; height:8px; content: "";border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); pointer-events: none;}
 
 
         @media (max-width:theme('breakpoints.sm','value')){

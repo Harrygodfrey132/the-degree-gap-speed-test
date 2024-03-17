@@ -35,7 +35,7 @@ $spinner: "spinner";
   }
 
   &--success &__animation{border-color: currentColor; background-color: currentColor;animation: spinner-grow .55s linear ;
-     &:before{width:0.8em; height:1.5em; border-#{theme('direction.right','value')}:4px solid #fff;border-bottom: 4px solid #fff;position: absolute;#{theme('direction.left','value')}: 50%;top: 50%; transform: translate(-50%,-50%) rotate(45deg); content:"";}
+     &:before{width:0.8em; height:1.5em; border-#{theme('direction.right','value')}:4px solid #fff;border-bottom: 4px solid #fff;position: absolute;left: 50%;top: 50%; transform: translate(-50%,-50%) rotate(45deg); content:"";}
     }
 
 
