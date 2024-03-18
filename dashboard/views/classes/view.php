@@ -105,7 +105,7 @@
                                     </div>
                                 <?php } ?>
                                 <?php
-                                $userCount = 1;
+                                $userCount = 0;
                                 $userList = $learners;
                                 if (count($learners) > 0) {
                                     foreach ($learners as $key => $learner) {
