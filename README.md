@@ -1,7 +1,7 @@
 <p align="center"><a href="https://elearning.yo-coach.com/" target="_blank"><img src="https://elearning.yo-coach.com/images/yocoach-logo.svg" width="400"></a></p>
 
 
-**<p align="center">Version RV-4.1.2</p>**
+**<p align="center">Version RV-4.2</p>**
 
 ## About YoCoach
 
@@ -11,6 +11,14 @@ Yo!Coach powered online tutoring or consulting platforms incorporate a full-blow
 
 ## Features
 
+- **Group Chats** This feature allows the teacher and students of a specific group class to interact within the group. They can also share pictures and files through the group chat. Once a student purchases the group class, they will be automatically added to the group chat.
+- **Export Feature** The admin shall be able to export the data for all modules in a CSV format. Import is also allowed for the system labels allowing admin to customize the content easily.
+- **Admin Earnings** Admin can review the transaction history which includes the earnings from commissions, income from canceled orders, and any additional sources of revenue that may be introduced in the future. The admin will have the ability to review the total amount earned as profit related to lessons, classes, or courses.
+- **New Admin Theme** Introducing a new Admin Theme to improve the overall look and feel of the admin dashboard. Additionally, added a Help Section for every module to provide assistance and guidance.
+- **Offline Classes and Geo Location** Students will be able to engage with teachers outside or offline the platform by reserving the slot through the standard booking procedure. The enhanced filters allow users to search nearest teachers by using Geo Location.
+- **Refer and Earn** This program encourages users to get their friends registered on the platform by sharing the referral link across the various platforms. Both the referee and the referer receives the rewards on the signup as well as on first purchase.
+- **2 Way Calendar Syncing** Now, users can synchronize their Google Calendar with the platform's calendar to manage their availability. As a result, the platform's calendar and Google Calendar will display events based on both the calendars (platform calendar and Google Calendar).
+- **Affiliate module** Affiliates users are also allowed to register on the platform. They can refer users by sharing their unique affiliate link. Affiliates will get signup as well as purchase commission whenever a referred user registers or completes the sessions.
 - **Online Tutor** The system track activity of teachers and show online/away status to users on listing and detail pages. Users have an option to filter currently online tutors.
 - **Featured Tutor** The admin can mark the teachers as featured on the platform. Featured teachers are displayed at the top of the teacher listing and detail pages with a verified badge on the profile.
 - **Session Recording** Enables auto-recording of the session, which users can replay in their dashboards. Users can click and play the recorded sessions. It is available on Lessons & Classes listing and detail/view pages.
@@ -65,6 +73,7 @@ The following technical requirements are needed to set up Yo!Coach:
 
 ## Version History
 
+- **Version 4.2**: YoCoach now provides Offline Classes with Geo Location search and includes new features like Group Chats, 2 way calendar syncing, Refer and Earn and Affiliate module. New enhanced theme for admin with export feature available for all modules.
 - **Version 4.1.2**: Enhancements in pre-recorded courses module. Integrated VdoCipher for uploading private videos instead of public YouTube urls. Integrated Jitsi meeting tool.
 - **Version 4.1.1**: Enhancements for the deprecated module. Updated Zoom meeting tool SDK and integrated the Google Analytics 4 version.
 - **Version 4.1**: Online Tutor, Featured Tutor, Session Recording, Admin Manageable & Hourly Prices,  Login with Apple, Google Tag Manager, Text Translator API, Currency conversion(Fixer API), Globalisation of Currency formats, Auto Meta tags for Teachers/Classes/Packages, Mobile Applications Supported and  UI/UX improvements and Bug fixes.
@@ -86,7 +95,7 @@ The following technical requirements are needed to set up Yo!Coach:
 
 	- You are able to aceess the server using **SSH**.
 	- You have installed **Apache**, **MySql** and **PHP** on linux server.
-	- You have installed ioncube loader compatible to **Fatbit Library V2.4**
+	- You have installed ioncube loader compatible to **Fatbit Library V2.5**
 
 2. **Clone YoCoach**
 
@@ -107,9 +116,9 @@ The following technical requirements are needed to set up Yo!Coach:
 
 4. **Install Fatbit Library**
 
-    Download and install Fatbit library and unzip to library/core directory and then remove `core.zip`.
+    Download and install Fatbit library and unzip to library directory and then remove `core.zip`.
 
-		wget http://fatlib.4livedemo.com/download/v2.4/core.zip
+		wget http://fatlib.4livedemo.com/download/v2.5/core.zip
 		unzip core.zip -d library
 		rm core.zip
 
@@ -199,4 +208,6 @@ The following technical requirements are needed to set up Yo!Coach:
 		define('CONF_DEVELOPMENT_MODE', false);
 		define('CONF_USE_FAT_CACHE', true);
 		define('ALLOW_EMAILS', true);
+	
+    **Note:** Please ensure that SSL is enabled at database level.
 

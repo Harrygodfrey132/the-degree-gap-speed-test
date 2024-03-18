@@ -16,7 +16,7 @@ class Restore extends FatModel
 
     /* set restoration duration */
     const RESTORE_TIME_INTERVAL_HOURS = 4;
-    const RESTORATION_SETUP_DATE = '2023-05-01 00:00:00';
+    const RESTORATION_SETUP_DATE = '2023-03-18 05:50:00';
 
     private $db;
     private $restoreDb;

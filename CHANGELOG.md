@@ -1,3 +1,49 @@
+## RV-4.2 (18-03-2024)
+
+Features:
+
+	- Affiliate module
+	- Offline Sessions with Geo Location Search
+	- Refer and earn reward points module
+	- Export features for all modules in admin
+	- Lesson cancellation fee to teacher and admin
+	- Group Chats: Chats for group classes/package
+    - Admin earnings txn per lesson/class/course
+
+Enhancements:
+
+    - Admin Theme
+	- Two Way Syncing Google Calendar
+	- Zoom with and without ISV
+	- Updated copyright signatures
+	
+Fixes:
+
+	#080240 - Getting Grabbled words on the certificate in case of emojis and Chinese letters
+	#076734 - The blog category name is not coming in the latest blog section of the homepage if only its identifier is added
+	#080188 - Dashboard pages showing 404 with lang code settings
+	#073877 - Apply to teach page is not working with Arabic language
+	#079674 - Replacement variable's values are not converting in emails
+	#079487 - Showing error if teacher name is added in different language
+	#079339 - Blog listing should be in descending order for Admin under Blog Post section
+	#079336 - Pagination issue on teacher listing page
+	#079327 - Spanish content not rendering properly on checkout
+	#078959 - Unnecessary spacing for FAQs in IOS devices
+	#078478 - A random banner image showing when creating a new group class
+	#078407 - Content block background image is not manageable
+	#078403 - Inactive FAQs are still visible on the apply to teach page
+	#078110 - Course videos alignment is not correct
+	#077990 - Special character are not rendering properly on home search
+	#077535 - timezone undefined from js
+	#077435 - Kindly remove the Zoom meeting tool and related things from the platform
+	#076807 - video popup issue for mobile fixed
+	#076810 - To remove cookies dependency from language change and to fix issue with disabling cookies preferences
+	#076806 - To re-direct the learner to the orders sections, specifically, when the payment is made via Bank Transfer
+	#076623 - No further action can be performed when Sub Admin logins without Admin Dashboard permission
+	#076668 - Teacher profile page is loaded partially
+	#076619 - 404 on wallet payment with subscription
+
+
 ## TV-4.9.5.20240314
 
 Tasks:
