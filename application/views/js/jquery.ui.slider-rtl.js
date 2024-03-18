@@ -612,6 +612,11 @@
 		  this.handles.each( function( i ) {
 			valPercent = ( that.values( i ) - that._valueMin() ) / ( that._valueMax() -
 			  that._valueMin() ) * 100;
+			  if(that.options.isRTL){
+				valPercent = valPercent ? valPercent : valPercent + 5;
+			  }
+			  
+			  console.log( valPercent);
 			valPercent = ( that.options.isRTL ? 100 - valPercent : valPercent ); // RTL
 			_set[ that.orientation === "horizontal" ? "left" : "bottom" ] = valPercent + "%";
 			$( this ).stop( 1, 1 )[ animate ? "animate" : "css" ]( _set, o.animate );
