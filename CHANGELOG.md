@@ -1,3 +1,67 @@
+## TV-4.9.5.20240314
+
+Tasks:
+
+    NA
+
+Fixes:
+
+    #081258 - Content is overlapping if the content is more in the lesson plan listing
+    #080210 - Teacher and admin are getting an amount on learner class cancellation when a class is purchased with 0 amount using a reward discount
+    #081261 - The save button position is not correct in the personal info tabs
+    #080861 - The button's position is incorrect in the class and package language setup form
+    #081319 - Restore icon is missing in tags.
+    #081233 - Icons are not visible on the user panel in Firefox browser
+    #081228 - The teacher is unable to add a group class.
+    #081213 - The edit button is not working for an address containing the" ' " Character in it.
+    #081176 - The popup size is big when scheduling lessons from the payment success page
+    #081175 - More learner details should come in the popup on the class meeting page
+    #081174 - Affiliate users can comment and report forum questions
+    #081173 - Page lang data is not coming on teacher qualification, forum comment and lesson stats pages
+    #081172 - No content is coming when resetting content to the default of affiliate content block
+    #080992 - Search should work without the address after removing the address from the cross icon
+    #080985 - The design is not correct on the lesson/class meeting page on 1440*900, 1366*768, and 1280*800 resolutions
+    #080982 - The map zoom level should be the same when adding and editing an address
+    #080970 - The lesson plan view popup size changes to bigger when opening after attaching/changing the lesson plan
+    #080969 - The “Action on” column is not visible when taking action on an escalated issue
+    #080962 - Add loader when doing learner/teacher registration and login
+    #080946 - Design-related issues in the mobile portrait and landscape mode in the lesson booking process
+    #080939 - Spacing is not equal from heading top and bottom in the course notes popup
+    #080883 - Teacher calendar date row position is not correct
+    #080874 - The cross icon size is bigger in the address field in the teacher and class listing
+    #080871 - The previous style popup comes when the user uploads a profile picture
+    #080864 - The search fields size is not the same as other search forms in the refer and earn page
+    #080853 - The login and SIgnup buttons are not displayed at the correct location in the IOS device.
+    #080804 - A) For an affiliate user, the Fatbit Company details and copyright claim is displayed on the dashboard page. (B) The background color for the affiliate user profile is not consistent as for other frontend users.
+    #080790 - The save button position is incorrect in the address setup form
+    #080716 - A fatal error occurs when the admin clicks on the Google credential authorisation link
+    #080601 - The date time is not coming as per the admin timezone in all the emails which are going to the admin
+    #080558 - The UI involving curved boundaries of the table listing is distorted for the Arabic language selection.
+    #080171 - Group Chat order of different classes in a package for different platform languages is not identical.
+    #080993 - The submit button position is not on the right side when providing a lesson rating
+    #081318 - The playback option is not coming on the lesson/class which is autocompleted
+    #081317 - Website general details are not getting saved in Chinese language using auto-translate
+    #081316 - Affiliate commission should come in money format in the notification
+    #081271 - Warning and fatal errors are coming on the cron page on subscription renewal
+    #081171 - A horizontal scrollbar is coming on some of the teacher's dashboard page
+    #080213 - Need to change the price filter logic on teacher and course listing in frontend
+    #079044 - Improve offline session filter design on teachers and classes pages
+    #080989 - Repeat event meetings are not removed from the user calendar upon changing the ownership - fixed(need to check once with repeated synced event)
+    #080377 - 2-way synching cron should be modified - in progress
+    #080598 - The session count on the Affiliate report is not updating - inprogress
+    #080567 - The group chat search is not working for the names specified on the language pages as it is working for the identifiers on the general tab. - in progress
+    #078977 - While giving a rating in the RTL, the star count is displayed incorrectly
+    #081392 - The joining time on the affiliate refer and earn page of a user signed up from their referral link is displayed differently from the timezone selection by the affiliate user.
+    #081424 - A fatal error is displayed to the user while reporting a question on the forum page. 
+    #074373 - Arabic site page Scrolled horizontally to last position When the user Copy paste content in the description field of Course and Forum Question
+    #081449 - The price slider filter design is not proper in RTL mode and also, the price slider is not working correctly in RTL mode 
+    #081463 - Common issues related to RTL and design
+    #081461 - Alignment issues in RTL mode
+    #081459 - Now tooltip position is correct in the RTL but not correct in the LTR
+    #081458 - Tick mark and arrow icon issues in RTL
+    #081462 - A few content is not manageable from labels
+
+
 ## TV-4.9.4.20240312
 
 Tasks:
