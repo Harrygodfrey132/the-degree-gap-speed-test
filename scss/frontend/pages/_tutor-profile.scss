@@ -565,10 +565,10 @@ body[dir="rtl"]{
     .author-slider{
         .slick-arrow{
             &.slick-next{
-              &:after{transform: rotate(45deg);margin-left:-3px;}
+              &:after{transform: rotate(135deg);margin-left:-3px;}
             }
             &.slick-prev{
-               &:after{ transform: rotate(-135deg);margin-left:-15px;}
+               &:after{ transform: rotate(-45deg);margin-left:-15px;}
             }
         }
     

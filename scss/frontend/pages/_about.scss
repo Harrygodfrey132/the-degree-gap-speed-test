@@ -131,10 +131,7 @@ $section--value: 'section--value';
 
 .slider--value{
     overflow: visible;
-    padding-bottom: theme('padding.26');
-    @media(max-width: theme('breakpoints.xl','value')){
-        padding-bottom: theme('padding.10');
-    }
+   
     .slider__item{
         h3{
             color: theme('color.white');
@@ -157,6 +154,7 @@ $section--value: 'section--value';
         right: 0;
         transform: none;
         text-align: #{theme('direction.left','value')};
+        margin-top:2.5rem;
         
         
         .slick-active{
