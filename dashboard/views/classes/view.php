@@ -35,10 +35,10 @@
                     </svg>
 
                     <?php echo Label::getLabel('LBL_Back_to_My_Classes'); ?></a>
-            </div>             
+            </div>
             <div class="row justify-content-between align-items-center">
-                <div class="col-xl-8 col-lg-8 col-sm-12">                                 
-                    <div class="session-infobar-flex">                                 
+                <div class="col-xl-8 col-lg-8 col-sm-12">
+                    <div class="session-infobar-flex">
                         <div class="session-infobar__top">
                             <?php if (!empty($class['grpcls_starttime_unix'])) { ?>
                                 <div class="session-time">
@@ -57,8 +57,8 @@
                                             </svg>
                                             <?php echo $class['plan']['plan_title']; ?>
                                         </a>
-                                    </div>                              
-                                
+                                    </div>
+
                                     <?php if ($siteUserType == User::TEACHER && ($class['grpcls_starttime_unix'] > $class['grpcls_currenttime_unix'] || $class['grpcls_endtime_unix'] < $class['grpcls_currenttime_unix'])) { ?>
                                         <a href="javascript:void(0);" onclick="listLessonPlans('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black"><?php echo Label::getLabel('LBL_CHANGE'); ?></a>
                                         <a href="javascript:void(0);" onclick="removeAssignedPlan('<?php echo $class['grpcls_id']; ?>', '<?php echo Plan::PLAN_TYPE_CLASSES; ?>');" class="underline color-black"><?php echo Label::getLabel('LBL_REMOVE'); ?></a>
@@ -80,7 +80,7 @@
                                     <svg class="icon icon--messaging">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#message'; ?>"></use>
                                     </svg>
-                                    <span><?php echo Label::getLabel('LBL_SEND_MESSAGE'); ?></span>                                    
+                                    <span><?php echo Label::getLabel('LBL_SEND_MESSAGE'); ?></span>
                                 </a>
                             <?php  } ?>
                         </div>
@@ -90,28 +90,27 @@
                                 echo $class['grpcls_title'];
                                 echo ' <span class="color-primary badge badge--round badge--small margin-0">' . $class['statusText'] . '</span> ';
                                 ?>
-                            </h4>                                             
+                            </h4>
                         </div>
                         <div class="session-infobar__bottom gap-2">
                             <div class="avatar-group">
-                                <div class="avatar-group-item is-hover">
-                                    <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
-                                        <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
-                                    </figure>
-                                    <span class="tooltip tooltip--top bg-black">
-                                        <?php echo $class['first_name'] . ' ' . $class['last_name']; ?>
-                                    </span>
-                                </div> 
+                                <?php if ($siteUserType == User::LEARNER) { ?>
+                                    <div class="avatar-group-item is-hover">
+                                        <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($class['first_name']); ?>">
+                                            <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $class['user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
+                                        </figure>
+                                        <span class="tooltip tooltip--top bg-black">
+                                            <?php echo $class['first_name'] . ' ' . $class['last_name']; ?>
+                                        </span>
+                                    </div>
+                                <?php } ?>
                                 <?php
-                                $userCount = 1;
+                                $userCount = 0;
                                 $userList = $learners;
                                 if (count($learners) > 0) {
                                     foreach ($learners as $key => $learner) {
                                         unset($userList[$key]);
-                                        if ($learner['user_id'] == $class['order_user_id']) {
-                                            continue;
-                                        }
-                                        ?>
+                                ?>
                                         <div class="avatar-group-item is-hover">
                                             <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
                                                 <?php echo '<img src="' . FatCache::getCachedUrl(MyUtility::makeUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $learner['order_user_id'], Afile::SIZE_SMALL], CONF_WEBROOT_FRONT_URL), CONF_DEF_CACHE_TIME, '.jpg') . '" />'; ?>
@@ -119,7 +118,7 @@
                                             <span class="tooltip tooltip--top bg-black">
                                                 <?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?>
                                             </span>
-                                        </div> 
+                                        </div>
                                         <?php
                                         $userCount++;
                                         if ($userCount == 3) {
@@ -129,7 +128,7 @@
                                     <?php } ?>
                                 <?php } ?>
                                 <?php if (count($userList) > 0) { ?>
-                                    <div class="avatar-group-item is-hover">                               
+                                    <div class="avatar-group-item is-hover">
                                         <a class="btn btn-equal btn-round btn-brand-alpha" href="javascript:void(0);" onclick="showUsers();">
                                             <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="flex: 0 0 24px;">
                                                 <path d="M5 10C3.9 10 3 10.9 3 12C3 13.1 3.9 14 5 14C6.1 14 7 13.1 7 12C7 10.9 6.1 10 5 10ZM19 10C17.9 10 17 10.9 17 12C17 13.1 17.9 14 19 14C20.1 14 21 13.1 21 12C21 10.9 20.1 10 19 10ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10Z"></path>
@@ -138,7 +137,7 @@
                                         <span class="tooltip tooltip--top bg-black">
                                             <?php echo Label::getLabel('LBL_MORE_USERS'); ?>
                                         </span>
-                                    </div>                                           
+                                    </div>
                                 <?php } ?>
                             </div>
                         </div>
@@ -228,7 +227,7 @@
                 <?php if (count($userList) > 0) { ?>
                     <?php
                     foreach ($userList as $key => $learner) {
-                        ?>
+                    ?>
                         <div class="avatar-group-item">
                             <div class="avatarprofile">
                                 <figure class="avatar avatar--48 avtar--round" data-title="<?php echo CommonHelper::getFirstChar($learner['learner_first_name']); ?>">
@@ -238,9 +237,9 @@
                                     <?php echo $learner['learner_first_name'] . ' ' . $learner['learner_last_name']; ?>
                                 </h6>
                             </div>
-                        </div> 
-                    <?php } ?>    
-                <?php } ?>    
+                        </div>
+                    <?php } ?>
+                <?php } ?>
             </div>
         </div>
     </div>
