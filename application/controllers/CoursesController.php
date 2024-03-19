@@ -33,9 +33,14 @@ class CoursesController extends MyAppController
         $srchFrm->fill($data + $searchSession);
         unset($_SESSION[AppConstant::SEARCH_SESSION]);
 
-        $srch = new SearchBase(Course::DB_TBL);
+        $srch = new SearchBase(Course::DB_TBL,'course');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'course.course_user_id = teacher.user_id', 'teacher');
         $srch->addCondition('course_deleted', 'IS', 'mysql_func_NULL', 'AND', true);
         $srch->addCondition('course_active','=', AppConstant::YES);
+        $srch->addDirectCondition('teacher.user_deleted IS NULL');
+        $srch->addDirectCondition('teacher.user_verified IS NOT NULL');
+        $srch->addCondition('teacher.user_active', '=', AppConstant::ACTIVE);
+        $srch->addCondition('teacher.user_is_teacher', '=', AppConstant::YES);
         $srch->addFld('MAX(course_price) as maxPrice');
         $srch->addFld('MIN(course_price) as minPrice');
         $srch->doNotCalculateRecords();

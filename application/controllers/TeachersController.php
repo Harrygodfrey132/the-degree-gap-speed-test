@@ -37,7 +37,21 @@ class TeachersController extends MyAppController
         $srchFrm->fill($postedData + $searchSession);
         unset($_SESSION[AppConstant::SEARCH_SESSION]);
 
-        $srch = new SearchBase(TeacherStat::DB_TBL);
+        $srch = new SearchBase(TeacherStat::DB_TBL,'testat');
+        $srch->joinTable(User::DB_TBL, 'INNER JOIN', 'testat.testat_user_id = teacher.user_id', 'teacher');
+        $srch->addCondition('teacher.user_username', '!=', "");
+        $srch->addDirectCondition('teacher.user_deleted IS NULL');
+        $srch->addDirectCondition('teacher.user_verified IS NOT NULL');
+        $srch->addCondition('teacher.user_country_id', '>', AppConstant::NO);
+        $srch->addCondition('teacher.user_active', '=', AppConstant::ACTIVE);
+        $srch->addCondition('teacher.user_is_teacher', '=', AppConstant::YES);
+        $srch->addCondition('testat.testat_teachlang', '=', AppConstant::YES);
+        $srch->addCondition('testat.testat_speaklang', '=', AppConstant::YES);
+        $srch->addCondition('testat.testat_preference', '=', AppConstant::YES);
+        $srch->addCondition('testat.testat_availability', '=', AppConstant::YES);
+        $srch->addCondition('testat.testat_qualification', '=', AppConstant::YES);
+        $srch->addCondition('testat.testat_minprice', '>', 0);
+        $srch->addCondition('testat.testat_maxprice', '>', 0);
         $srch->addFld('MAX(testat_maxprice) as maxPrice');
         $srch->addFld('MIN(testat_minprice) as minPrice');
         $srch->doNotCalculateRecords();
