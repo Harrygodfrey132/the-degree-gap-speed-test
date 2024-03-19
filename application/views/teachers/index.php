@@ -171,8 +171,8 @@ $minPrice = floor(MyUtility::formatMoney($priceRange['minPrice'], false));
                                                     <!-- <span class="priceslider-min"></span> -->
                                                     <div id="priceslider"></div>
                                                     <div class="d-flex gap-1 justify-content-between margin-top-3">
-                                                        <label class="form-label mb-2">(<?php echo MyUtility::formatMoney(floor($priceRange['minPrice']), true, 0); ?>)</label>
-                                                        <label class="form-label mb-2">(<?php echo MyUtility::formatMoney(ceil($priceRange['maxPrice']), true, 0); ?>)</label>
+                                                        <label class="form-label mb-2">(<?php echo MyUtility::addSymbolToMoney($minPrice, 0); ?>)</label>
+                                                        <label class="form-label mb-2">(<?php echo MyUtility::addSymbolToMoney($maxPrice, 0); ?>)</label>
                                                     </div>
                                                     <!-- <span class="priceslider-max"></span> -->
                                                 </div>
