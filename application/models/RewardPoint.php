@@ -376,7 +376,7 @@ class RewardPoint extends MyAppModel
         }
         $notifi = new Notification($this->userId, Notification::TYPE_WALLET_CREDIT);
         $notifiVar = [
-            '{amount}' => MyUtility::formatMoney($points),
+            '{amount}' => MyUtility::formatMoney($amount),
             '{reason}' => strip_tags(Label::getLabel('LBL_REWARD_POINTS_REDEEMED_TO_WALLET', $langId))
         ];
         if (!$notifi->sendNotification($notifiVar)) {
