@@ -203,7 +203,7 @@ class TeacherSearch extends YocoachSearch
                 break;
             default:
                 $this->addOrder('testat.testat_students', 'DESC');
-                $this->addOrder('testat.testat_lessons', 'DESC');
+                $this->addOrder('(testat.testat_lessons + testat.testat_classes)', 'DESC');
                 $this->addOrder('testat.testat_reviewes', 'DESC');
                 $this->addOrder('testat.testat_ratings', 'DESC');
                 break;
