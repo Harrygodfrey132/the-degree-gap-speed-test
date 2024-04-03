@@ -41,8 +41,8 @@ class CoursesController extends MyAppController
         $srch->addDirectCondition('teacher.user_verified IS NOT NULL');
         $srch->addCondition('teacher.user_active', '=', AppConstant::ACTIVE);
         $srch->addCondition('teacher.user_is_teacher', '=', AppConstant::YES);
-        $srch->addFld('MAX(course_price) as maxPrice');
-        $srch->addFld('MIN(course_price) as minPrice');
+        $srch->addFld('IFNULL(MAX(course_price), 0) as maxPrice');
+        $srch->addFld('IFNULL(MIN(course_price), 0) as minPrice');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $priceRange = FatApp::getDb()->fetch($srch->getResultSet());

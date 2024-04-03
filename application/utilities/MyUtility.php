@@ -586,18 +586,16 @@ class MyUtility extends FatUtility
      * Format money
      * 
      * @param float $value
+     * @param bool $addsymbol
+     * @param int $value
      * @return string
      */
-    public static function formatMoney($value, bool $addsymbol = true): string
+    public static function formatMoney($value, bool $addsymbol = true, int $decimalPlace = 2): string
     {
         $value = static::convertToSiteCurrency(static::float($value));
         if (!$addsymbol) {
             return $value;
         }
-       return static::addSymbolToMoney($value, 2);
-    }
-
-    public static function  addSymbolToMoney($value, $decimalPlace)  {
         $format = (0 > $value) ? self::$siteCurrency['currency_negative_format'] : self::$siteCurrency['currency_positive_format'];
         $value = round(abs($value), $decimalPlace);
         $value = number_format($value, $decimalPlace, self::$siteCurrency['currency_decimal_symbol'], self::$siteCurrency['currency_grouping_symbol']);
