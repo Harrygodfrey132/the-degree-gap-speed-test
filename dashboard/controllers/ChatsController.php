@@ -248,9 +248,11 @@ class ChatsController extends DashboardController
 
         if ($this->siteUserType == User::TEACHER) {
             $groupId = Thread::getAttributesById($threadId, ['thread_group_id'])['thread_group_id'];
-            $bookedSeats = GroupClass::getAttributesById($groupId, ['grpcls_booked_seats'])['grpcls_booked_seats'];
-            if ($bookedSeats == 0) {
-                MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+            if ($groupId) {
+                $bookedSeats = GroupClass::getAttributesById($groupId, ['grpcls_booked_seats'])['grpcls_booked_seats'];
+                if ($bookedSeats == 0) {
+                    MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
+                }
             }
         }
         $msg = new ThreadMessage($threadId);
