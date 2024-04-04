@@ -99,32 +99,12 @@ class ForumController extends AdminBaseController
         $srch->doNotCalculateRecords();
         $srch->setPageSize(1);
         $records = current($srch->fetchAndFormat());
-        $que = new ForumQuestion($quesId, 0);
-        $queTags = $que->getTags(0, true);
+        $que = new ForumQuestion($quesId);
+        $queTags = $que->getTags([$quesId], 0);
         $this->set('queTags', $queTags);
         $this->set('records', $records);
         $this->set('statusArr', ForumQuestion::getQuestionStatusArray());
         $this->_template->render(false, false);
-    }
-
-    /**
-     * Mark As Archived
-     */
-    public function markArchived()
-    {
-        $this->objPrivilege->canEditDiscussionForum();
-        $id = FatApp::getPostedData('id', FatUtility::VAR_INT, 0);
-        if (empty($data = ForumQuestion::getAttributesById($id, 'fque_status')) || $data == ForumQuestion::FORUM_QUE_ARCHIVED) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
-        if (!FatApp::getDb()->updateFromArray(
-                        ForumQuestion::DB_TBL,
-                        ['fque_status' => ForumQuestion::FORUM_QUE_ARCHIVED, 'fque_updated_on' => date('Y-m-d H:i:s')],
-                        ['smt' => 'fque_id = ?', 'vals' => [$id]]
-                )) {
-            FatUtility::dieJsonError(FatApp::getDb()->getError());
-        }
-        FatUtility::dieJsonSuccess(Label::getLabel('LBL_Marked_As_Archived'));
     }
 
     /**

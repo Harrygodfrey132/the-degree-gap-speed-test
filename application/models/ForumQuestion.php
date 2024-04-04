@@ -158,22 +158,25 @@ class ForumQuestion extends MyAppModel
      * @param bool $assoc
      * @return array
      */
-    public function getTags(int $langId = 0, bool $assoc = false): array
+    public function getTags(array $queId, int $langId, bool $assoc = true): array
     {
         $srch = new SearchBase(ForumTag::DB_TBL_TAGS_TO_QUESTION);
         $srch->joinTable(ForumTag::DB_TBL, 'INNER JOIN', 'ftag_id = ftagque_ftag_id');
-        $srch->addCondition('ftagque_fque_id', '=', 'mysql_func_' . $this->mainTableRecordId, 'AND', true);
+        $srch->addCondition('ftagque_fque_id', 'IN', $queId);
         if (0 < $langId) {
             $srch->addCondition('ftag_language_id', '=', 'mysql_func_' . $langId, 'AND', true);
         }
-        $srch->addCondition('ftag_deleted', '=', 'mysql_func_' . AppConstant::NO, 'AND', true);
         $srch->addCondition('ftag_active', '=', 'mysql_func_' . AppConstant::YES, 'AND', true);
-        $srch->addMultipleFields(['ftag_id', 'ftag_name']);
+        $srch->addCondition('ftag_deleted', '=', 'mysql_func_' . AppConstant::NO, 'AND', true);
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
+        $srch->addOrder('ftag_name', 'ASC');
+        $srch->addOrder('ftag_id', 'DESC');
         if (true == $assoc) {
+            $srch->addMultipleFields(['ftag_id', 'ftag_name']);
             return FatApp::getDb()->fetchAllAssoc($srch->getResultSet(), 'ftag_id');
         } else {
+            $srch->addMultipleFields(['ftag_name', 'ftag_id', 'ftagque_fque_id']);
             return FatApp::getDb()->fetchAll($srch->getResultSet());
         }
     }
@@ -421,7 +424,7 @@ class ForumQuestion extends MyAppModel
             return true;
         }
         $data['author_id'] = $this->userId;
-        $queTags = $this->getTags(0, true);
+        $queTags = $this->getTags([$this->mainTableRecordId], $this->langId);
         $queTags = array_keys($queTags);
         $subscribedUsers = ForumTag::getSubscribedUsersList($queTags);
         if (1 > count($subscribedUsers)) {

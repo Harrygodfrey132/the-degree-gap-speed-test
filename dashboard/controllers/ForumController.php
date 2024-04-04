@@ -106,7 +106,7 @@ class ForumController extends AccountController
             if (ForumQuestion::FORUM_QUE_RESOLVED == $data['fque_status']) {
                 Message::addErrorMessage(Label::getLabel('ERR_Cannot_make_changes_on_Resolved_status'));
             }
-            $tags = $que->getTags();
+            $tags = $que->getTags([$id], 0, false);
         }
         $frm->fill($data);
         $this->sets(["includeEditor" => true, "tags" => $tags, "frm" => $frm, "data" => $data]);

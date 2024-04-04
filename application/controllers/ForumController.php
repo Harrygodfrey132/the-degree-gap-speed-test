@@ -191,8 +191,8 @@ class ForumController extends MyAppController
         if (!is_array($data)) {
             FatUtility::exitWithErrorCode(404);
         }
-        $que = new ForumQuestion($data['fque_id'], $this->siteUserId);
-        $queTags = $que->getTags($this->siteLangId, true);
+        $que = new ForumQuestion($data['fque_id'], $this->siteUserId, $this->siteLangId);
+        $queTags = $que->getTags([$data['fque_id']], $this->siteLangId);
         $queTagIds = [];
         if (0 < count($queTags)) {
             $queTagIds = array_keys($queTags);
@@ -590,23 +590,8 @@ class ForumController extends MyAppController
 
     private function getQuestionTags($queId)
     {
-        $srch = new SearchBase(ForumTag::DB_TBL_TAGS_TO_QUESTION);
-        $srch->joinTable(ForumTag::DB_TBL, 'INNER JOIN', 'ftag_id = ftagque_ftag_id');
-        if (is_array($queId)) {
-            $srch->addCondition('ftagque_fque_id', 'IN', $queId);
-        } else {
-            $srch->addCondition('ftagque_fque_id', '=', 'mysql_func_' . $queId, 'AND', true);
-        }
-        $srch->addCondition('ftag_active', '=', 'mysql_func_' . AppConstant::YES, 'AND', true);
-        $srch->addCondition('ftag_deleted', '=', 'mysql_func_' . AppConstant::NO, 'AND', true);
-        $srch->addMultipleFields([
-            'ftag_name',
-            'ftag_id',
-            'ftagque_fque_id'
-        ]);
-        $srch->doNotCalculateRecords();
-        $srch->doNotLimitRecords();
-        $data = FatApp::getDb()->fetchAll($srch->getResultSet());
+        $ques = new ForumQuestion(0, 0, $this->siteLangId);
+        $data = $ques->getTags($queId, $this->siteLangId, false);
         if (is_array($queId)) {
             $formattedData = [];
             foreach ($data as $val) {
@@ -615,34 +600,6 @@ class ForumController extends MyAppController
             return $formattedData;
         }
         return $data;
-    }
-
-    private function totalRecordCount($langId)
-    {
-        $srch = new ForumQuestionSearch();
-        $srch->applyPrimaryConditions();
-        $srch->addCondition('fque_status', '!=', ForumQuestion::FORUM_QUE_DRAFT);
-        $srch->addMultipleFields(['count(*) as total_questions']);
-        $srch->doNotCalculateRecords();
-        $srch->doNotLimitRecords();
-        $totalQuestions = FatApp::getDb()->fetch($srch->getResultSet());
-        $srch = new SearchBase(User::DB_TBL);
-        $srch->addDirectCondition('user_deleted IS NULL');
-        $srch->addCondition('user_is_teacher', '=', AppConstant::YES);
-        $srch->addFld('count(*) as total_tutors');
-        $srch->doNotCalculateRecords();
-        $srch->doNotLimitRecords();
-        $user = FatApp::getDb()->fetch($srch->getResultSet());
-        return $totalQuestions + $user;
-    }
-
-    private function getReactionRecord($recordId, $reactType, $userId)
-    {
-        $srch = new SearchBase(ForumReaction::DB_TBL);
-        $srch->addCondition('freact_record_id', '=', $recordId);
-        $srch->addCondition('freact_type', '=', $reactType);
-        $srch->doNotCalculateRecords();
-        return FatApp::getDb()->fetch($srch->getResultSet());
     }
 
     private function getSearchForm()

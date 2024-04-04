@@ -34,16 +34,6 @@ $(document).ready(function () {
         });
     };
 
-    markArchived = function (id) {
-        if (!confirm(langLbl.confirmArchive)) {
-            return;
-        }
-        fcom.updateWithAjax(fcom.makeUrl('Forum', 'markArchived'), {id: id}, function (res) {
-            reloadList();
-        });
-
-    };
-
     deleteRecord = function (id) {
         if (!confirm(langLbl.confirmDelete)) {
             return;
