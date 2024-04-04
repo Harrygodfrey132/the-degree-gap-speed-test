@@ -181,6 +181,25 @@ var cart = {
             $.yocoachmodal(response, { 'size': 'modal-xl' });
         });
     },
+    applyRewards: function (cb) {
+        var status = cb.checked ? 1 : 0;
+        document.checkoutForm.apply_reward.value = status;
+        if (!$(document.checkoutForm).validate()) {
+            return;
+        }
+        fcom.process();
+        fcom.ajax(fcom.makeUrl("Cart", "applyRewards", [], confFrontEndUrl), fcom.frmData(document.checkoutForm), function (response) {
+            if (isJson(response)) {
+                var res = JSON.parse(response);
+                if (res.status == 0) {
+                    $('input[name="apply_reward"]').attr('checked', false);
+                    return;
+                }
+            } else {
+                $.yocoachmodal(response, { 'size': 'modal-xl checkout--modal' });
+            }
+        }, {'failed': true});
+    },
     disableEnter: function (event) {
         if (event.keyCode == 13) {
             event.preventDefault();
