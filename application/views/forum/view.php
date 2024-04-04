@@ -108,7 +108,7 @@
                                                     <svg class="icon icon--chat">
                                                         <use xlink:href="<?php echo CONF_WEBROOT_FRONT_URL; ?>images/forum/sprite.svg#icon-chat"></use>
                                                     </svg>
-                                                    <span><pre><?php echo nl2br($data['fstat_comments']); ?></pre></span>
+                                                    <span><?php echo nl2br($data['fstat_comments']); ?></span>
                                                 </span>
                                             </a>
                                         </li>
