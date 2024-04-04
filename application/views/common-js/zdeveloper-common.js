@@ -304,6 +304,7 @@ $(document).ready(function () {
         if (!$(frm).validate()) {
             return;
         }
+        fcom.process();
         fcom.updateWithAjax(fcom.makeUrl('TeacherRequest', 'teacherSetup'), fcom.frmData(frm), function (res) {
             setTimeout(() => {
                 window.location.href = res.redirectUrl;
