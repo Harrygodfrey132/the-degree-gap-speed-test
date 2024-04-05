@@ -79,10 +79,10 @@ class MyDate extends FatDate
             $days = MyDate::dayNames(true, $langId);
             $months = MyDate::getAllMonthName(true, $langId);
             $calendarLabels = array_merge(
-                    $days['shortName'],
                     $days['longName'],
-                    $months['shortName'],
+                    $days['shortName'],
                     $months['longName'],
+                    $months['shortName'],
                     MyDate::meridiems(true, $langId)
             );
         }
