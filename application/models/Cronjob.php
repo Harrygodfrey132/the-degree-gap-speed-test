@@ -331,8 +331,8 @@ class Cronjob
             $startEndDate['ordsub_enddate'] = MyDate::convert($startEndDate['ordsub_enddate'], $value['learner_timezone']);
             $vars = [
                 '{learner_name}' => $value['learner_first_name'] . ' ' . $value['learner_last_name'],
-                '{start_time}' => MyDate::showDate($startEndDate['ordsub_startdate'], true),
-                '{end_time}' => MyDate::showDate($startEndDate['ordsub_enddate'], true),
+                '{start_time}' => MyDate::showDate($startEndDate['ordsub_startdate'], true, $value['learner_lang_id']),
+                '{end_time}' => MyDate::showDate($startEndDate['ordsub_enddate'], true, $value['learner_lang_id']),
                 '{seheduled_lessons}' => $lessons['scheduledCount'],
                 '{unscheduled_lessons}' => $lessons['unScheduledCount'],
             ];

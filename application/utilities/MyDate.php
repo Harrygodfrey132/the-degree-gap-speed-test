@@ -30,13 +30,14 @@ class MyDate extends FatDate
      *
      * @param mixed $date
      * @param bool $time
+     * @param int $langId
      * @return string
      */
-    public static function showDate($date = null, bool $time = false): string
+    public static function showDate($date = null, bool $time = false, int $langId = 0): string
     {
-        static::setCalendarLabels();
+        static::setCalendarLabels($langId);
         if (empty($date) || is_null($date) || (substr($date, 0, 10) === '0000-00-00')) {
-            return Label::getLabel('LBL_NA');
+            return Label::getLabel('LBL_NA', $langId);
         }
         $format = [0 => FatApp::getConfig('FRONTEND_DATE_FORMAT')];
         if ($time) {
@@ -51,13 +52,14 @@ class MyDate extends FatDate
      * Format Time to display
      *
      * @param mixed $date
+     * @param int $langId
      * @return string
      */
-    public static function showTime($date = null): string
+    public static function showTime($date = null, int $langId = 0): string
     {
-        static::setCalendarLabels();
+        static::setCalendarLabels($langId);
         if (empty($date) || is_null($date) || (substr($date, 0, 10) === '0000-00-00')) {
-            return Label::getLabel('LBL_NA');
+            return Label::getLabel('LBL_NA', $langId);
         }
         global $calendarLabels;
         $formattedTime = date(FatApp::getConfig('FRONTEND_TIME_FORMAT'), strtotime($date));
@@ -67,20 +69,21 @@ class MyDate extends FatDate
     /**
      * Set Calendar Labels
      *
+     * @param int $langId
      * @global array $calendarLabels
      */
-    public static function setCalendarLabels()
+    public static function setCalendarLabels(int $langId = 0)
     {
         global $calendarLabels;
         if (is_null($calendarLabels)) {
-            $days = MyDate::dayNames(true);
-            $months = MyDate::getAllMonthName(true);
+            $days = MyDate::dayNames(true, $langId);
+            $months = MyDate::getAllMonthName(true, $langId);
             $calendarLabels = array_merge(
                     $days['shortName'],
                     $days['longName'],
                     $months['shortName'],
                     $months['longName'],
-                    MyDate::meridiems(true)
+                    MyDate::meridiems(true, $langId)
             );
         }
     }
@@ -370,36 +373,36 @@ class MyDate extends FatDate
      * @param bool $getWithKeys
      * @return array
      */
-    public static function getAllMonthName(bool $getWithKeys = false): array
+    public static function getAllMonthName(bool $getWithKeys = false, int $langId = 0): array
     {
         $monthName = [
             'longName' => [
-                'January' => Label::getLabel('LBL_JANUARY'),
-                'February' => Label::getLabel('LBL_FEBRUARY'),
-                'March' => Label::getLabel('LBL_MARCH'),
-                'April' => Label::getLabel('LBL_APRIL'),
-                'May' => Label::getLabel('LBL_MAY'),
-                'June' => Label::getLabel('LBL_JUNE'),
-                'July' => Label::getLabel('LBL_JULY'),
-                'August' => Label::getLabel('LBL_AUGUST'),
-                'September' => Label::getLabel('LBL_SEPTEMBER'),
-                'October' => Label::getLabel('LBL_OCTOBER'),
-                'November' => Label::getLabel('LBL_NOVEMBER'),
-                'December' => Label::getLabel('LBL_DECEMBER')
+                'January' => Label::getLabel('LBL_JANUARY', $langId),
+                'February' => Label::getLabel('LBL_FEBRUARY', $langId),
+                'March' => Label::getLabel('LBL_MARCH', $langId),
+                'April' => Label::getLabel('LBL_APRIL', $langId),
+                'May' => Label::getLabel('LBL_MAY', $langId),
+                'June' => Label::getLabel('LBL_JUNE', $langId),
+                'July' => Label::getLabel('LBL_JULY', $langId),
+                'August' => Label::getLabel('LBL_AUGUST', $langId),
+                'September' => Label::getLabel('LBL_SEPTEMBER', $langId),
+                'October' => Label::getLabel('LBL_OCTOBER', $langId),
+                'November' => Label::getLabel('LBL_NOVEMBER', $langId),
+                'December' => Label::getLabel('LBL_DECEMBER', $langId)
             ],
             'shortName' => [
-                'Jan' => Label::getLabel('LBL_JAN'),
-                'Feb' => Label::getLabel('LBL_FEB'),
-                'Mar' => Label::getLabel('LBL_MAR'),
-                'Apr' => Label::getLabel('LBL_APR'),
-                'May' => Label::getLabel('LBL_MAY'),
-                'Jun' => Label::getLabel('LBL_JUN'),
-                'Jul' => Label::getLabel('LBL_JUL'),
-                'Aug' => Label::getLabel('LBL_AUG'),
-                'Sep' => Label::getLabel('LBL_SEP'),
-                'Oct' => Label::getLabel('LBL_OCT'),
-                'Nov' => Label::getLabel('LBL_NOV'),
-                'Dec' => Label::getLabel('LBL_DEC')
+                'Jan' => Label::getLabel('LBL_JAN', $langId),
+                'Feb' => Label::getLabel('LBL_FEB', $langId),
+                'Mar' => Label::getLabel('LBL_MAR', $langId),
+                'Apr' => Label::getLabel('LBL_APR', $langId),
+                'May' => Label::getLabel('LBL_MAY', $langId),
+                'Jun' => Label::getLabel('LBL_JUN', $langId),
+                'Jul' => Label::getLabel('LBL_JUL', $langId),
+                'Aug' => Label::getLabel('LBL_AUG', $langId),
+                'Sep' => Label::getLabel('LBL_SEP', $langId),
+                'Oct' => Label::getLabel('LBL_OCT', $langId),
+                'Nov' => Label::getLabel('LBL_NOV', $langId),
+                'Dec' => Label::getLabel('LBL_DEC', $langId)
             ]
         ];
         if (!$getWithKeys) {
@@ -414,29 +417,31 @@ class MyDate extends FatDate
     /**
      * Day Names
      *
+     * @param bool $getWithKeys
+     * @param int $langId
      * @return array
      * Note : Do not change the index of days
      */
-    public static function dayNames(bool $getWithKeys = false): array
+    public static function dayNames(bool $getWithKeys = false, int $langId = 0): array
     {
         $dayNames = [
             'longName' => [
-                'Monday' => Label::getLabel('LBL_MONDAY'),
-                'Tuesday' => Label::getLabel('LBL_TUESDAY'),
-                'Wednesday' => Label::getLabel('LBL_WEDNESDAY'),
-                'Thursday' => Label::getLabel('LBL_THURSDAY'),
-                'Friday' => Label::getLabel('LBL_FRIDAY'),
-                'Saturday' => Label::getLabel('LBL_SATURDAY'),
-                'Sunday' => Label::getLabel('LBL_SUNDAY'),
+                'Monday' => Label::getLabel('LBL_MONDAY', $langId),
+                'Tuesday' => Label::getLabel('LBL_TUESDAY', $langId),
+                'Wednesday' => Label::getLabel('LBL_WEDNESDAY', $langId),
+                'Thursday' => Label::getLabel('LBL_THURSDAY', $langId),
+                'Friday' => Label::getLabel('LBL_FRIDAY', $langId),
+                'Saturday' => Label::getLabel('LBL_SATURDAY', $langId),
+                'Sunday' => Label::getLabel('LBL_SUNDAY', $langId),
             ],
             'shortName' => [
-                'Mon' => Label::getLabel('LBL_MON'),
-                'Tue' => Label::getLabel('LBL_TUE'),
-                'Wed' => Label::getLabel('LBL_WED'),
-                'Thu' => Label::getLabel('LBL_THU'),
-                'Fri' => Label::getLabel('LBL_FRI'),
-                'Sat' => Label::getLabel('LBL_SAT'),
-                'Sun' => Label::getLabel('LBL_SUN'),
+                'Mon' => Label::getLabel('LBL_MON', $langId),
+                'Tue' => Label::getLabel('LBL_TUE', $langId),
+                'Wed' => Label::getLabel('LBL_WED', $langId),
+                'Thu' => Label::getLabel('LBL_THU', $langId),
+                'Fri' => Label::getLabel('LBL_FRI', $langId),
+                'Sat' => Label::getLabel('LBL_SAT', $langId),
+                'Sun' => Label::getLabel('LBL_SUN', $langId),
             ],
         ];
         if (!$getWithKeys) {
@@ -452,13 +457,14 @@ class MyDate extends FatDate
      * Get Meridiems
      *
      * @param bool $getWithKeys
+     * @param int $langId
      * @return type
      */
-    public static function meridiems(bool $getWithKeys = false): array
+    public static function meridiems(bool $getWithKeys = false, int $langId = 0): array
     {
         $meridiems = [
-            'AM' => Label::getLabel('LBL_AM'),
-            'PM' => Label::getLabel('LBL_PM'),
+            'AM' => Label::getLabel('LBL_AM', $langId),
+            'PM' => Label::getLabel('LBL_PM', $langId),
         ];
         if (!$getWithKeys) {
             return array_values($meridiems);

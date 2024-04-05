@@ -939,10 +939,10 @@ class Lesson extends MyAppModel
             }
             $date = MyDate::convert($record['ordles_lesson_starttime'], $record['teacher_timezone']);
             $endTime = MyDate::convert($record['ordles_lesson_endtime'], $record['teacher_timezone']);
-            $time = MyDate::showTime($date) . ' - ' . MyDate::showTime($endTime);
+            $time = MyDate::showTime($date, $lesson['teacher_lang_id']) . ' - ' . MyDate::showTime($endTime, $lesson['teacher_lang_id']);
             $list .= '<tr>                                                                                        
                 <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . $record['tlang_name'] . '</td>
-                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . MyDate::showDate($date) . '</td>
+                <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . MyDate::showDate($date, false, $lesson['teacher_lang_id']) . '</td>
                 <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . $time . '</td>
                 <td style="padding:10px;font-size:13px; color:#333;border:1px solid #ddd;">' . Label::getLabel('LBL_N/A', $lesson['teacher_lang_id']) . '</td>
             </tr>';
@@ -1003,9 +1003,9 @@ class Lesson extends MyAppModel
             '{learner_name}' => $lesson['learner_first_name'] . ' ' . $lesson['learner_last_name'],
             '{teacher_name}' => $lesson['teacher_first_name'] . ' ' . $lesson['teacher_last_name'],
             '{lesson_name}' => $lesson['tlang_name'],
-            '{lesson_date}' => MyDate::showDate($lesson['ordles_lesson_starttime']),
-            '{lesson_start_time}' => MyDate::showTime($lesson['ordles_lesson_starttime']),
-            '{lesson_end_time}' => MyDate::showTime($lesson['ordles_lesson_endtime']),
+            '{lesson_date}' => MyDate::showDate($lesson['ordles_lesson_starttime'], false, $lesson['teacher_lang_id']),
+            '{lesson_start_time}' => MyDate::showTime($lesson['ordles_lesson_starttime'], $lesson['teacher_lang_id']),
+            '{lesson_end_time}' => MyDate::showTime($lesson['ordles_lesson_endtime'], $lesson['teacher_lang_id']),
             '{action}' => Label::getLabel('LBL_RESCHEDULED', $lesson['teacher_lang_id']),
             '{lesson_url}' => $link,
             '{learner_comment}' => nl2br($lesson['comment'])
@@ -1132,9 +1132,9 @@ class Lesson extends MyAppModel
         if (!empty($lesson['ordles_lesson_starttime'])) {
             $lesson['ordles_lesson_starttime'] = MyDate::convert($lesson['ordles_lesson_starttime'], $lesson['teacher_timezone']);
             $lesson['ordles_lesson_endtime'] = MyDate::convert($lesson['ordles_lesson_endtime'], $lesson['teacher_timezone']);
-            $vars['{lesson_date}'] = MyDate::showDate($lesson['ordles_lesson_starttime']);
-            $vars['{lesson_start_time}'] = MyDate::showTime($lesson['ordles_lesson_starttime']);
-            $vars['{lesson_end_time}'] = MyDate::showTime($lesson['ordles_lesson_endtime']);
+            $vars['{lesson_date}'] = MyDate::showDate($lesson['ordles_lesson_starttime'], false, $langId);
+            $vars['{lesson_start_time}'] = MyDate::showTime($lesson['ordles_lesson_starttime'], $langId);
+            $vars['{lesson_end_time}'] = MyDate::showTime($lesson['ordles_lesson_endtime'], $langId);
         }
         $mail = new FatMailer($langId, 'learner_cancelled_lesson_email');
         $mail->setVariables($vars);

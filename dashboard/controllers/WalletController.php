@@ -362,7 +362,7 @@ class WalletController extends DashboardController
             $mail->sendMail([$to]);
         }
         $data['withdrawal_request_date'] = MyDate::convert($data['withdrawal_request_date']);
-        $vars['{request_date}'] = MyDate::showDate($data['withdrawal_request_date']);
+        $vars['{request_date}'] = MyDate::showDate($data['withdrawal_request_date'], false, $this->siteLangId);
         $mail = new FatMailer($this->siteLangId, 'new_withdrawal_request_mail_to_user');
         $mail->setVariables($vars);
         $mail->sendMail([$data['user_email']]);

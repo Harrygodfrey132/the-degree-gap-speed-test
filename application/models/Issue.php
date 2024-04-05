@@ -110,9 +110,9 @@ class Issue extends MyAppModel
             '{learner_name}' => ucwords($data['learner_full_name']),
             '{session_type}' => $sessionType,
             '{class_lesson_name}' => $data['ordles_title'],
-            '{schedule_date}' => MyDate::showDate($data['ordles_lesson_starttime']),
-            '{start_time}' => MyDate::showTime($data['ordles_lesson_starttime']),
-            '{end_time}' => MyDate::showTime($data['ordles_lesson_endtime']),
+            '{schedule_date}' => MyDate::showDate($data['ordles_lesson_starttime'], false, $teacherData['user_lang_id']),
+            '{start_time}' => MyDate::showTime($data['ordles_lesson_starttime'], $teacherData['user_lang_id']),
+            '{end_time}' => MyDate::showTime($data['ordles_lesson_endtime'], $teacherData['user_lang_id']),
             '{issue_reason}' => $data['repiss_title'],
             '{learner_comment}' => nl2br($data['repiss_comment']),
         ];
@@ -141,9 +141,9 @@ class Issue extends MyAppModel
             '{learner_name}' => $data['learner_full_name'],
             '{session_type}' => $sessionType,
             '{class_lesson_name}' => $data['ordles_title'],
-            '{schedule_date}' => MyDate::showDate($data['ordles_lesson_starttime']),
-            '{start_time}' => MyDate::showTime($data['ordles_lesson_starttime']),
-            '{end_time}' => MyDate::showTime($data['ordles_lesson_endtime']),
+            '{schedule_date}' => MyDate::showDate($data['ordles_lesson_starttime'], false, $learnerData['user_lang_id']),
+            '{start_time}' => MyDate::showTime($data['ordles_lesson_starttime'], $learnerData['user_lang_id']),
+            '{end_time}' => MyDate::showTime($data['ordles_lesson_endtime'], $learnerData['user_lang_id']),
             '{issue_resolve_type}' => self::getActionsArr($logs['reislo_action'], $learnerData['user_lang_id']),
             '{teacher_comment}' => nl2br($logs['reislo_comment']),
         ];
@@ -200,9 +200,9 @@ class Issue extends MyAppModel
             '{class_lesson_name}' => $data['ordles_title'],
             '{resolution_action}' => Issue::getActionsArr($logs['reislo_action'], $learnerData['user_lang_id']),
             '{admin_comment}' => nl2br($logs['reislo_comment']),
-            '{schedule_date}' => MyDate::showDate($learnerLessonStarttime),
-            '{start_time}' => MyDate::showTime($learnerLessonStarttime),
-            '{end_time}' => MyDate::showTime($learnerLessonEndtime),
+            '{schedule_date}' => MyDate::showDate($learnerLessonStarttime, false, $learnerData['user_lang_id']),
+            '{start_time}' => MyDate::showTime($learnerLessonStarttime, $learnerData['user_lang_id']),
+            '{end_time}' => MyDate::showTime($learnerLessonEndtime, $learnerData['user_lang_id']),
             '{user_name}' => ucwords($data['learner_full_name']),
         ];
 
@@ -221,9 +221,9 @@ class Issue extends MyAppModel
         $sessionType = ($data['repiss_record_type'] == AppConstant::LESSON) ? Label::getLabel('LBL_LESSON', $teacherData['user_lang_id']) : Label::getLabel('LBL_CLASS', $teacherData['user_lang_id']);
         $vars['{session_type}'] = $sessionType;
         $vars['{resolution_action}'] = Issue::getActionsArr($logs['reislo_action'], $teacherData['user_lang_id']);
-        $vars['{schedule_date}'] = MyDate::showDate($teacherLessonStarttime);
-        $vars['{start_time}'] = MyDate::showTime($teacherLessonStarttime);
-        $vars['{end_time}'] = MyDate::showTime($teacherLessonEndtime);
+        $vars['{schedule_date}'] = MyDate::showDate($teacherLessonStarttime, false, $teacherData['user_lang_id']);
+        $vars['{start_time}'] = MyDate::showTime($teacherLessonStarttime, $teacherData['user_lang_id']);
+        $vars['{end_time}'] = MyDate::showTime($teacherLessonEndtime, $teacherData['user_lang_id']);
         $vars['{user_name}'] = ucwords($data['teacher_full_name']);
 
         $mail = new FatMailer($teacherData['user_lang_id'], 'admin_closed_issue');

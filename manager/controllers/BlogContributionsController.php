@@ -168,7 +168,7 @@ class BlogContributionsController extends AdminBaseController
         $vars = [
             '{user_full_name}' => implode(" ", [$data['bcontributions_author_first_name'], $data['bcontributions_author_last_name']]),
             '{new_status}' => BlogPost::getContriStatuses($data['bcontributions_status'], $userLangId),
-            '{posted_on_datetime}' => MyDate::showDate($data['bcontributions_added_on'], true) . " (" . CONF_SERVER_TIMEZONE . " " . MyDate::getOffset(CONF_SERVER_TIMEZONE) . ")",
+            '{posted_on_datetime}' => MyDate::showDate($data['bcontributions_added_on'], true, $userLangId) . " (" . CONF_SERVER_TIMEZONE . " " . MyDate::getOffset(CONF_SERVER_TIMEZONE) . ")",
         ];
         $mail = new FatMailer($userLangId, 'blog_contribution_status_changed');
         $mail->setVariables($vars);

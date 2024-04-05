@@ -106,7 +106,7 @@ class Reminder extends FatModel
                 '{learner_name}' => $subscription['learner_first_name'] . ' ' . $subscription['learner_last_name'],
                 '{current_balance}' => MyUtility::formatMoney($subscription['user_wallet_balance']),
                 '{subscription_amount}' => MyUtility::formatMoney($totalAmount),
-                '{sub_recurring_date}' => MyDate::showDate($subscription['ordsub_enddate'], true),
+                '{sub_recurring_date}' => MyDate::showDate($subscription['ordsub_enddate'], true, $subscription['learner_lang_id']),
             ];
             $mail = new FatMailer($subscription['learner_lang_id'], 'wallet_balance_maintain_for_subscription');
             $mail->setVariables($vars);
@@ -283,8 +283,8 @@ class Reminder extends FatModel
             $enddate = MyDate::convert($row['end'], $row['teacher_timezone']);
             $vars = [
                 '{name}' => $row['learner_first_name'] . ' ' . $row['learner_last_name'],
-                '{start}' => MyDate::showDate($startdate, true),
-                '{end}' => MyDate::showDate($enddate, true),
+                '{start}' => MyDate::showDate($startdate, true, $row['teacher_lang_id']),
+                '{end}' => MyDate::showDate($enddate, true, $row['teacher_lang_id']),
                 '{link}' => MyUtility::makeFullUrl($controller, 'view', [$row['record_id']], CONF_WEBROOT_DASHBOARD)
             ];
             if (!empty($row['grpcls_id'])) {
@@ -307,8 +307,8 @@ class Reminder extends FatModel
             $enddate = MyDate::convert($row['end'], $row['learner_timezone']);
             $vars = [
                 '{name}' => $name,
-                '{start}' => MyDate::showDate($startdate, true),
-                '{end}' => MyDate::showDate($enddate, true),
+                '{start}' => MyDate::showDate($startdate, true, $row['learner_lang_id']),
+                '{end}' => MyDate::showDate($enddate, true, $row['learner_lang_id']),
                 '{link}' => MyUtility::makeFullUrl($controller, 'view', [$recordId], CONF_WEBROOT_DASHBOARD)
             ];
             return [

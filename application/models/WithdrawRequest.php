@@ -133,7 +133,7 @@ class WithdrawRequest extends MyAppModel
         $vars = [
             '{user_first_name}' => $data["user_first_name"],
             '{user_last_name}' => $data["user_last_name"],
-            '{request_date}' => MyDate::showDate($data['withdrawal_request_date'], true),
+            '{request_date}' => MyDate::showDate($data['withdrawal_request_date'], true, $data['user_lang_id']),
             '{withdrawal_amount}' => MyUtility::formatMoney($data['withdrawal_amount']),
             '{withdrawal_comment}' => nl2br($data["withdrawal_comments"]),
         ];
