@@ -90,7 +90,7 @@
                             } else {
                                 foreach ($requestData['coapre_srchtags'] as $key => $tag) {
                                     ?>
-                                    <span class="tag"><?php echo $tag ?></span>
+                                    <span class="badge bg-fill-dark mb-1"><?php echo $tag ?></span>
                                     <?php
                                 }
                             }
@@ -99,10 +99,18 @@
                     </td>
                 </tr>
                 <tr>
+                    <th><?php echo Label::getLabel('LBL_COURSE_PREVIEW_VIDEO'); ?></th>
+                    <td>
+                        <a class="link-text link-underline" href="<?php echo MyUtility::makeUrl('Courses', 'video', [$requestData['coapre_preview_video']]); ?>" target="_blank">
+                            <?php echo Label::getLabel('LBL_VIEW'); ?>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_CONTENT'); ?></th>
                     <td>
                         <?php if (!empty($requestData['coapre_learnings'])) { ?>
-                            <ul class="list-inline">
+                            <ul class="">
                                 <?php foreach ($requestData['coapre_learnings'] as $content) { ?>
                                     <li><?php echo $content['coinle_response']; ?></li>
                                 <?php } ?>
@@ -118,7 +126,7 @@
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_LEARNERS'); ?></th>
                     <td>
                         <?php if (!empty($requestData['coapre_learners'])) { ?>
-                            <ul class="list-inline">
+                            <ul class="">
                                 <?php foreach ($requestData['coapre_learners'] as $content) { ?>
                                     <li><?php echo $content['coinle_response']; ?></li>
                                 <?php } ?>
@@ -134,7 +142,7 @@
                     <th width="40%"><?php echo Label::getLabel('LBL_COURSE_REQUIREMENTS'); ?></th>
                     <td>
                         <?php if (!empty($requestData['coapre_requirements'])) { ?>
-                            <ul class="list-inline">
+                            <ul class="">
                                 <?php foreach ($requestData['coapre_requirements'] as $content) { ?>
                                     <li><?php echo $content['coinle_response']; ?></li>
                                 <?php } ?>

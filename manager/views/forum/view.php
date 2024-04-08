@@ -32,18 +32,18 @@
         <tr>
             <th width="40%"><?php echo Label::getLabel('LBL_Binded_Tags'); ?></th>
             <td>
-                <?php
-                $tagsList = '';
-                if (1 > count($queTags)) {
-                    $tagsList = Label::getLabel('LBL_NA');
-                } else {
-                    foreach ($queTags as $key => $tag) {
-                        $tagsList .= '<a href="javascript:void(0);" class="tags__item badge badge--curve">' . $tag . '</a>, ';
-                    }
-                }
-                ?>
                 <div class="tags">
-                    <?php echo rtrim($tagsList, ', '); ?>
+                    <?php
+                    if (1 > count($queTags)) {
+                        echo Label::getLabel('LBL_NA');
+                    } else {
+                        foreach ($queTags as $key => $tag) {
+                            ?>
+                            <a href="javascript:void(0);" class="badge bg-fill-dark mb-1"><?php echo $tag; ?></a>
+                            <?php
+                        }
+                    }
+                    ?>
                 </div>
             </td>
         </tr>
