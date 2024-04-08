@@ -1395,5 +1395,6 @@ UPDATE `tbl_content_pages_block_lang` SET `cpblocklang_text` = '\r\n<section cla
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.5.20240314' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 DELETE FROM `tbl_bible_content_lang` WHERE biblecontentlang_biblecontent_id NOT IN (SELECT biblecontent_id FROM `tbl_bible_content`); 
+DELETE FROM `tbl_attached_files` WHERE `file_type` = 42 AND file_record_id NOT IN (SELECT tlang_id FROM `tbl_teach_languages`);
 
 UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
