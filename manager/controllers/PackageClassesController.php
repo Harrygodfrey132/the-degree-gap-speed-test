@@ -59,7 +59,7 @@ class PackageClassesController extends AdminBaseController
             $cnd = $srch->addCondition($fullName, 'LIKE', '%' . $keyword . '%', 'AND', true);
             $cnd->attachCondition('teacher.user_username', 'like', '%' . $keyword . '%');
             $cnd->attachCondition('teacher.user_email', 'like', '%' . $keyword . '%');
-            $cnd =  $srch->addCondition('gclang.grpcls_title', 'like', '%' . $keyword . '%', 'OR', true);
+            $cnd->attachCondition('gclang.grpcls_title', 'like', '%' . $keyword . '%');
             $cnd->attachCondition('grpcls.grpcls_title', 'like', '%' . $keyword . '%');
         }
         if (!empty($post['teacher_id'])) {
