@@ -36,6 +36,7 @@ class Google extends FatModel
             $this->error = Label::getLabel('LBL_GOOGLE_LOGIN_IS_NOT_AVAILABLE');
             return false;
         }
+        $authConfig = !is_array($authConfig) ? (string)$authConfig : $authConfig;
         try {
             $this->client = new Client();
             $this->client->setAuthConfig($authConfig);
