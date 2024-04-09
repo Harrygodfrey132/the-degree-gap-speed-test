@@ -99,11 +99,10 @@ function sendThreadMessage(frm) {
         }
     }
     threadId = frm.thread_id.value
-    fcom.process();
     var formData = new FormData(frm);
     fcom.ajaxMultipart(fcom.makeUrl('Chats', 'messageSetup'), formData, function (data) {
         messageThreadPage = 1;
-        getThread(threadId);
+        fcom.close();
         document.frmThreadSearch.thread_id.value = threadId;
         threadListing(document.frmThreadSearch);
     }, {fOutMode: 'json'});
