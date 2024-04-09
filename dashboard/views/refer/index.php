@@ -46,7 +46,7 @@ $shareText = str_replace(['{full_name}', '{website_url}'], [$fullName, MyUtility
     <div class="page__head">
         <div class="row align-items-center justify-content-between">
             <div class="col-sm-6">
-                <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> <?php if ($creditBalance > 0) { ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1> <?php } ?>
+                <h1><?php echo Label::getLabel('LBL_REFER_AND_EARN'); ?> (<?php echo FatUtility::int($creditBalance); ?> <?php echo Label::getLabel('LBL_CREDITS'); ?>)</h1>
             </div>
             <div class="col-sm-auto">
                 <?php if ($creditBalance > 0) { ?>
