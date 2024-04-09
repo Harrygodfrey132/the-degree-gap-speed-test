@@ -655,7 +655,7 @@ class Afile extends FatModel
             case static::TYPE_FAVICON:
                 return ['ico', 'png'];
             case static::TYPE_MESSAGE_ATTACHMENT:
-                return ['png', 'jpeg', 'jpg', 'gif', 'pdf', 'doc', 'docx', 'zip', 'txt'];
+                return ['png', 'jpeg', 'jpg', 'gif', 'pdf', 'doc', 'docx', 'zip', 'txt', 'rtf', 'mp3'];
             case static::TYPE_COURSE_IMAGE:
                 return ['png', 'jpeg', 'jpg', 'gif'];
             case static::TYPE_COURSE_PREVIEW_VIDEO:
