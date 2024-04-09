@@ -436,9 +436,11 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
             if (startTime - currentTime < 1) {
                 clearInterval(interval);
                 $.cookie(key, 0);
-                fcom.ajax(fcom.makeUrl('Home', 'requestDemo', [], '/'), '', function (res) {
-                    $.facebox(res);
-                });
+                if ($('.checkout--modal').length < 1) {
+                    fcom.ajax(fcom.makeUrl('Home', 'requestDemo', [], '/'), '', function (res) {
+                        $.facebox(res);
+                    });
+                }
                 return;
             }
         }, 1000);
