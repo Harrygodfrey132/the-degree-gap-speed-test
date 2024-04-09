@@ -58,7 +58,20 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                     </div>
                     <div class="card-landscape__colum card-landscape__colum--second">
                         <div class="card-landscape__head">
-                            <span class="card-landscape__title"><?php echo $lesson['lessonTitle']; ?></span>
+                            <span class="card-landscape__title">
+                                <?php
+                                $tooltip = Label::getLabel('LBL_ONLINE_SESSION');
+                                $classLbl = 'bg-success';
+                                if ($lesson['ordles_offline'] == AppConstant::YES) {
+                                    $tooltip = Label::getLabel('LBL_OFFLINE_SESSION');
+                                    $classLbl = 'bg-gray-500';
+                                }
+                                ?>
+
+                                <span class="status__badge badge--round list-inline-item <?php echo $classLbl; ?>" style="width: 13px;height: 13px; " title="<?php echo $tooltip; ?>">
+                                </span>
+                                <?php echo $lesson['lessonTitle']; ?>
+                            </span>
                             <span class="card-landscape__status badge color-secondary badge--curve badge--small margin-left-0"><?php echo Lesson::getStatuses($lesson['ordles_status']); ?></span>
                             <?php if ($lesson['order_type'] == Order::TYPE_SUBSCR) { ?>
                                 <span class="card-landscape__status badge color-secondary badge--curve badge--small margin-left-0"><?php echo $subscriptionLabel; ?></span>
