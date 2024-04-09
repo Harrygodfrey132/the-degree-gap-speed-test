@@ -29,13 +29,16 @@ $max = 99;
     <div class="box box--checkout">        
         <div class="box__body">
             <div class="checkout-title">
-                <p><?php echo Label::getLabel('LBL_CHECKOUT_SLAB_TITLE'); ?></p>
+                <p> </p>
             </div>
             <div class="d-flex justify-content-center">
                 <div class="col-lg-6 col-md-10 col-xl-4">
                     <div class="total-price">
                         <?php if (User::offlineSessionsEnabled($teacher['user_id'])) { ?>
                             <div class="selector-switch  margin-bottom-12">
+                                <span class="selector-switch__info mb-3">
+                                    <?php echo Label::getLabel('LBL_CHECKOUT_OFFLINE_TITLE'); ?>
+                                </span>
                                 <label class="selector-switch__control">
                                     <span class="selector-switch__label"><?php echo Label::getLabel('LBL_OFFLINE_LESSON'); ?></span>
                                     <span class="selector-switch__action">
@@ -58,6 +61,9 @@ $max = 99;
                                 </span>
                             </div>
                         <?php } ?>
+                        <span class="selector-switch__info mb-3">
+                            <?php echo Label::getLabel('LBL_CHECKOUT_SLAB_TITLE'); ?>
+                        </span>
                         <div class="qty-option">
                             <button class="btn btn--count" onclick="cart.updateQuantity('-')"><?php echo Label::getLabel('LBL_-'); ?></button>
                             <input type="text" name="ordles_quantity" onchange="cart.prop.ordles_quantity = parseInt(this.value)" min="<?php echo $min; ?>" max="<?php echo $max; ?>" value="<?php echo $quantity; ?>" readonly="readonly" />

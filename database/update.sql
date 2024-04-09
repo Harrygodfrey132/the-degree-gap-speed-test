@@ -1398,4 +1398,10 @@ DELETE FROM `tbl_bible_content_lang` WHERE biblecontentlang_biblecontent_id NOT 
 DELETE FROM `tbl_attached_files` WHERE `file_type` = 42 AND file_record_id NOT IN (SELECT tlang_id FROM `tbl_teach_languages`);
 DELETE  FROM `tbl_attached_files` WHERE `file_type` = 23 AND file_record_id NOT IN (SELECT post_id FROM `tbl_blog_post`);
 
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_CHECKOUT_OFFLINE_TITLE', 'Turn on the toggle button to opt for offline sessions.');
+UPDATE `tbl_language_labels` SET `label_caption` = 'Select Lesson Type' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 1;
+UPDATE `tbl_language_labels` SET `label_caption` = 'حدد نوع الدرس' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 2;
+UPDATE `tbl_language_labels` SET `label_caption` = 'Seleccione el tipo de lección' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 3;
+
+
 UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
