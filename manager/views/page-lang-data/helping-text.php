@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if (isset($this->variables['pageText']['pageHelpingText']) && !empty($this->variables['pageText']['pageHelpingText'])) { ?>
     <div id="helpCenterJs">
-        <button class="help-btn btn btn-light" data-bs-toggle="modal" data-bs-target="#help">
+        <button class="help-btn btn btn-primary" data-bs-toggle="modal" data-bs-target="#help">
             <span class="help_label"><?php echo Label::getLabel('LBL_HELP', $siteLangId); ?></span>
         </button>
 
