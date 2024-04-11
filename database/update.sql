@@ -1415,4 +1415,7 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Courses' WHERE `label_key` =
 UPDATE `tbl_language_labels` SET `label_caption` = 'الدورات' WHERE `label_key` = 'LBL_COURSES_OVERVIEW'  AND `label_lang_id` = 2;
 UPDATE `tbl_language_labels` SET `label_caption` = 'CURSOS' WHERE `label_key` = 'LBL_COURSES_OVERVIEW'  AND `label_lang_id` = 3;
 
+DELETE FROM `tbl_blog_post_to_category` WHERE ptc_post_id NOT IN (SELECT post_id FROM `tbl_blog_post`);
+DELETE FROM `tbl_blog_post_to_category` WHERE ptc_bpcategory_id NOT IN (SELECT bpcategory_id FROM `tbl_blog_post_categories`);
+
 UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
