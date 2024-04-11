@@ -1407,5 +1407,12 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Lessons' WHERE `label_key` =
 UPDATE `tbl_language_labels` SET `label_caption` = 'دروس' WHERE `label_key` = 'LBL_LESSONS_OVERVIEW'  AND `label_lang_id` = 2;
 UPDATE `tbl_language_labels` SET `label_caption` = 'Lecciones' WHERE `label_key` = 'LBL_LESSONS_OVERVIEW'  AND `label_lang_id` = 3;
 
+UPDATE `tbl_language_labels` SET `label_caption` = 'Classes' WHERE `label_key` = 'LBL_CLASSES_OVERVIEW'  AND `label_lang_id` = 1;
+UPDATE `tbl_language_labels` SET `label_caption` = 'الطبقات' WHERE `label_key` = 'LBL_CLASSES_OVERVIEW'  AND `label_lang_id` = 2;
+UPDATE `tbl_language_labels` SET `label_caption` = 'Clases' WHERE `label_key` = 'LBL_CLASSES_OVERVIEW'  AND `label_lang_id` = 3;
+
+UPDATE `tbl_language_labels` SET `label_caption` = 'Courses' WHERE `label_key` = 'LBL_COURSES_OVERVIEW'  AND `label_lang_id` = 1;
+UPDATE `tbl_language_labels` SET `label_caption` = 'الدورات' WHERE `label_key` = 'LBL_COURSES_OVERVIEW'  AND `label_lang_id` = 2;
+UPDATE `tbl_language_labels` SET `label_caption` = 'CURSOS' WHERE `label_key` = 'LBL_COURSES_OVERVIEW'  AND `label_lang_id` = 3;
 
 UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
