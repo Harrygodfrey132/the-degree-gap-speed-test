@@ -1403,5 +1403,9 @@ UPDATE `tbl_language_labels` SET `label_caption` = 'Select Lesson Type' WHERE `l
 UPDATE `tbl_language_labels` SET `label_caption` = 'حدد نوع الدرس' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 2;
 UPDATE `tbl_language_labels` SET `label_caption` = 'Seleccione el tipo de lección' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 3;
 
+UPDATE `tbl_language_labels` SET `label_caption` = 'Lessons' WHERE `label_key` = 'LBL_LESSONS_OVERVIEW'  AND `label_lang_id` = 1;
+UPDATE `tbl_language_labels` SET `label_caption` = 'دروس' WHERE `label_key` = 'LBL_LESSONS_OVERVIEW'  AND `label_lang_id` = 2;
+UPDATE `tbl_language_labels` SET `label_caption` = 'Lecciones' WHERE `label_key` = 'LBL_LESSONS_OVERVIEW'  AND `label_lang_id` = 3;
+
 
 UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
