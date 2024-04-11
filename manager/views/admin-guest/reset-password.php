@@ -4,10 +4,10 @@
     <div class="container">
         <div class="login-block">
             <div class="card">
-                <div class="card-head">
+                <div class="card-head d-block">
                     <figure class="logo"><?php echo MyUtility::getLogo(); ?></figure>
                     <h3><?php echo Label::getLabel('LBL_Reset_Password'); ?> </h3>
-                    <?php echo Label::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account') ?>
+                    <p><?php echo Label::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account') ?></p>
                 </div>
                 <div class="card-body">
                     <?php echo $frmResetPassword->getFormTag(); ?>
