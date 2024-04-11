@@ -102,7 +102,7 @@
                                                 </div>
                                                 <div class="profile__detail">
                                                     <h6><?php echo Label::getLabel('LBL_HI'); ?>, <?php echo $adminName; ?></h6>
-                                                    <span><a href="mailto:"><?php echo $adminEmail; ?></a></span>
+                                                    <span><a><?php echo $adminEmail; ?></a></span>
                                                 </div>
                                             </div>
                                         </div>
