@@ -259,7 +259,7 @@ class BlogPostCategoriesController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
 
-        $ptcSrch = new SearchBase(BlogPost::DB_POST_TO_CAT_TBL, 'ptc');
+        $ptcSrch = BlogPost::getSearchObject();
         $getSubIds = $bpCat::getSubIds($bpcategory_id);
         if($getSubIds) {
             $ptcSrch->addCondition('ptc_bpcategory_id', 'IN', [$bpcategory_id, implode(',', $getSubIds)]);
@@ -350,7 +350,7 @@ class BlogPostCategoriesController extends AdminBaseController
         }
         $data = $blogPostCategory->getFlds();
         
-        $ptcSrch = new SearchBase(BlogPost::DB_POST_TO_CAT_TBL, 'ptc');
+        $ptcSrch = BlogPost::getSearchObject();
         $ptcSrch->addCondition('ptc_bpcategory_id', '=', $bpcategoryId);
         $ptcSrch->doNotCalculateRecords();
         $ptcSrch->doNotLimitRecords();
