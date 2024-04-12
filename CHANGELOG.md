@@ -1,3 +1,44 @@
+
+## TV-4.9.6.20240412
+
+Tasks:
+
+    NA
+
+Fixes:
+
+    #082561 - Unable to delete blog categorie(s) that do not have any blog post linked with them
+    #082500 - The empty mailto link is available on the admin email address
+    #082403 - Processing message is shown twice
+    #082376 - The logo and heading are not proper on the admin reset password page. Also the sub-heading is not relevant
+    #082375 - Records display order is different in the app labels exported file
+    #082373 - A category is attached by default with a newly added blog post
+    #082369 - The blog post "added date" is not coming in the exported file
+    #082364 - The global commission history option is not available in commission settings
+    #082357 - Warnings are coming after adding random details on general settings > third-party APIs
+    #082282 - Course tags are not coming properly in the course approval request detail
+    #082280 - The “Netherlands Antilles” country icon is not available
+    #082279 - Packages are also coming in classes listing if search with teacher name in the keyword field
+    #082278 - The delete option is coming with the newly added teach language media
+    #082276 - If adding a slash after the domain in the external page field, the frontend URL is incorrect
+    #082273 - A random video title is coming after adding new video content
+    #082272 - A random image is coming by default with the newly added blog post
+    #082242 - Day and months labels not converting into other languages.
+    #082165 - Column sequence is not the same in the exported file of states
+    #082164 - Discount and reward points help text is coming always when the teacher provides issue resolution
+    #082154 - Tutor lsting not coming properly as per the parameters defined.
+    #081998 - The warning is coming when the teacher is deleting message attachment
+    #081995 - The amount is coming incorrect in notification after reward points are redeemed
+    #081913 - Twitter's old logo is coming in the emails
+    #081911 - Random biography is coming when viewing the learner details in admin panel
+    #081910 - Content is not coming properly on the Apply to Teach page
+    #081877 - A deprecated error is coming on the price filter on the teacher and course listing
+    #081875 - Add loader when teacher and affiliate doing registration
+    #081866 - The tags sequence is different in the forum listing and detail page
+    #081842 - The user is unable to apply reward points when booking a course from the favorite course page
+    #081747 - Banner content alignment is incorrect in the blog listing page in RTL
+
+
 ## RV-4.2 (18-03-2024)
 
 Features:

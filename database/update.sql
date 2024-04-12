@@ -1461,4 +1461,5 @@ INSERT INTO `tbl_language_labels`(`label_key`, `label_caption`, `label_lang_id`)
 INSERT INTO `tbl_language_labels`(`label_key`, `label_caption`, `label_lang_id`) values('NOTIFI_DESC_TYPE_SIGNUP_COMMISSSION_{rewards}_CREDIT_TO_AFFILIATE_{message}', 'Registration Commisssion {rewards} Credited - {message}', 1)  ON DUPLICATE KEY UPDATE `label_caption` = 'Registration Commisssion {rewards} Credited - {message}'; 
 INSERT INTO `tbl_language_labels`(`label_key`, `label_caption`, `label_lang_id`) values('NOTIFI_DESC_TYPE_ORDER_COMMISSSION_AMOUNT_CREDIT_{message}', 'Order Commission Received. {message}', 1)  ON DUPLICATE KEY UPDATE `label_caption` = 'Order Commission Received. {message}'; 
 
-UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.6.20240412' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
