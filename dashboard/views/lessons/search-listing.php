@@ -16,6 +16,16 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
 
 ?>
 <div class="results">
+    <div class="-float-right">
+        <div class="list-inline-item">
+            <span class="box-hint badge--round bg-info  m-0">&nbsp;</span>
+            <?php echo Label::getLabel('LBL_ONLINE_SESSION'); ?>
+        </div>
+        <div class="list-inline-item">
+            <span class="box-hint badge--round bg-yellow  m-0">&nbsp;</span>
+            <?php echo Label::getLabel('LBL_IN-PERSON_SESSION'); ?>
+        </div>
+    </div>
     <?php foreach ($allLessons as $key => $lessons) { ?>
         <div class="lessons-group margin-top-10">
             <date class="date uppercase small bold-600"><?php echo $key; ?></date>
@@ -58,7 +68,20 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                     </div>
                     <div class="card-landscape__colum card-landscape__colum--second">
                         <div class="card-landscape__head">
-                            <span class="card-landscape__title"><?php echo $lesson['lessonTitle']; ?></span>
+                            <span class="card-landscape__title">
+                                <?php
+                                $tooltip = Label::getLabel('LBL_ONLINE_SESSION');
+                                $classLbl = 'bg-info';
+                                if ($lesson['ordles_offline'] == AppConstant::YES) {
+                                    $tooltip = Label::getLabel('LBL_IN-PERSON_SESSION');
+                                    $classLbl = 'bg-yellow';
+                                }
+                                ?>
+
+                                <span class="badge--round box-hint list-inline-item m-0 <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>">
+                                </span>
+                                <?php echo $lesson['lessonTitle']; ?>
+                            </span>
                             <span class="card-landscape__status badge color-secondary badge--curve badge--small margin-left-0"><?php echo Lesson::getStatuses($lesson['ordles_status']); ?></span>
                             <?php if ($lesson['order_type'] == Order::TYPE_SUBSCR) { ?>
                                 <span class="card-landscape__status badge color-secondary badge--curve badge--small margin-left-0"><?php echo $subscriptionLabel; ?></span>
@@ -71,9 +94,9 @@ $subscriptionLabel = Order::getTypeArr(Order::TYPE_SUBSCR);
                                     <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_PLAYBACK'); ?></span>
                                 </a>
                             <?php }
-                            if ($lesson['ordles_offline'] == AppConstant::YES) {; ?>
+                            /* if ($lesson['ordles_offline'] == AppConstant::YES) {; ?>
                                 <span title="<?php echo $lesson['ordles_address'] ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
-                            <?php } ?>
+                            <?php } */ ?>
                         </div>
                         <?php if ($lesson['ordles_status'] != Lesson::CANCELLED) { ?>
                             <div class="card-landscape__docs">

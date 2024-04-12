@@ -1402,6 +1402,7 @@ INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`
 UPDATE `tbl_language_labels` SET `label_caption` = 'Select Lesson Type' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 1;
 UPDATE `tbl_language_labels` SET `label_caption` = 'حدد نوع الدرس' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 2;
 UPDATE `tbl_language_labels` SET `label_caption` = 'Seleccione el tipo de lección' WHERE `label_key` = 'LBL_SELECT_LESSON_QUANTITY'  AND `label_lang_id` = 3;
+INSERT INTO `tbl_language_labels` (`label_lang_id`, `label_key`, `label_caption`) VALUES (1, 'LBL_IN-PERSON_SESSION', 'In-Person Session');
 
 UPDATE `tbl_language_labels` SET `label_caption` = 'Lessons' WHERE `label_key` = 'LBL_LESSONS_OVERVIEW'  AND `label_lang_id` = 1;
 UPDATE `tbl_language_labels` SET `label_caption` = 'دروس' WHERE `label_key` = 'LBL_LESSONS_OVERVIEW'  AND `label_lang_id` = 2;
