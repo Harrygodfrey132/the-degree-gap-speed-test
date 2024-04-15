@@ -11,7 +11,7 @@
         <div class="breadcrumb-wrap">
             <?php $this->includeTemplate('_partial/header/header-breadcrumb.php'); ?>
             <div class="action-toolbar">
-                <span class="-color-secondary span-right" id="regendatedtime"><?php echo $regendatedtime; ?></span>
+                <span class="-color-secondary span-right pt-2" id="regendatedtime"><?php echo $regendatedtime; ?></span>
                 <?php if($canEditReportStatsRegenerate) { ?> 
                     <a href="javascript:void(0);" onclick="regenerate();" class="btn  btn-primary"><?php echo Label::getLabel('LBL_REGENERATE'); ?></a>
                  <?php } ?>
