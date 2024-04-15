@@ -8,7 +8,7 @@ if (empty($statsInfo)) {
     <ul class="list list--table">
         <?php
         foreach ($statsInfo as $row) {
-            echo '<li>' . $row['category'] . ' <span class="count">' . $row['totalsold'] . Label::getLabel('LBL_SOLD').' </span></li>';
+            echo '<li>' . $row['category'] . ' <span class="count">' . $row['totalsold'] . " " . Label::getLabel('LBL_SOLD').' </span></li>';
         }
         ?>
     </ul>
