@@ -44,6 +44,7 @@ class LabelController extends AdminBaseController
         $srch = Label::getSearchObject();
         $srch->joinTable('tbl_languages', 'inner join', 'label_lang_id = language_id and language_active = ' . AppConstant::ACTIVE);
         $srch->addCondition('label_lang_id', '=', $this->siteLangId);
+        $srch->addOrder('lbl.label_key', 'ASC');
         $srch->addOrder('lbl.label_id', 'DESC');
         $srch->addGroupBy('lbl.label_key');
         $srch->setPageNumber($page);
@@ -83,6 +84,7 @@ class LabelController extends AdminBaseController
         $frm = $this->getForm($labelKey);
         $srch = Label::getSearchObject();
         $srch->addCondition('lbl.label_key', '=', $labelKey);
+        $srch->addOrder('lbl.label_id', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $record = FatApp::getDb()->fetchAll($srch->getResultSet(), 'label_lang_id');
@@ -115,6 +117,7 @@ class LabelController extends AdminBaseController
         $labelKey = $post['label_key'];
         $srch = Label::getSearchObject();
         $srch->addCondition('lbl.label_key', '=', $labelKey);
+        $srch->addOrder('lbl.label_id', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $rs = $srch->getResultSet();
@@ -162,6 +165,7 @@ class LabelController extends AdminBaseController
             $cond = $srch->addCondition('lbl.label_key', 'like', '%' . $post['keyword'] . '%', 'AND');
             $cond->attachCondition('lbl.label_caption', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        $srch->addOrder('lbl.label_key', 'ASC');
         $srch->addOrder('lbl.label_id', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();

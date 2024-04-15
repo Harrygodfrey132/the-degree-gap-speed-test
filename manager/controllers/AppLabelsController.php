@@ -50,6 +50,7 @@ class AppLabelsController extends AdminBaseController
             $cond = $srch->addCondition('lbl.applbl_key', 'like', '%' . $post['keyword'] . '%', 'AND');
             $cond->attachCondition('lbl.applbl_value', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        $srch->addOrder('lbl.applbl_key', 'ASC');
         $srch->addOrder('lbl.applbl_id', 'DESC');
         $srch->setPageSize($pagesize);
         $srch->setPageNumber($page);
@@ -96,6 +97,7 @@ class AppLabelsController extends AdminBaseController
             $cond = $srch->addCondition('lbl.applbl_key', 'like', '%' . $post['keyword'] . '%', 'AND');
             $cond->attachCondition('lbl.applbl_value', 'like', '%' . $post['keyword'] . '%', 'OR');
         }
+        $srch->addOrder('lbl.applbl_key', 'ASC');
         $srch->addOrder('lbl.applbl_id', 'DESC');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();

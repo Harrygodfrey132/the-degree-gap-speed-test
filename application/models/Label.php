@@ -35,7 +35,6 @@ class Label extends MyAppModel
         if ($langId > 0) {
             $srch->addCondition('lbl.label_lang_id', '=', $langId);
         }
-        $srch->addOrder('lbl.label_id', 'DESC');
         return $srch;
     }
 
