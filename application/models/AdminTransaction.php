@@ -102,7 +102,7 @@ class AdminTransaction extends MyAppModel
         $vars = [$this->recordId, static::getTypes($this->recordType)];
         $label = Label::getLabel('LBL_EARNINGS_ON_{RECORDTYPE}_ID_:_{RECORDID}');
         if($comment == '') {
-            $comments = str_replace(['{RECORDID}', '{RECORDTYPE}'], $vars, $label);
+            $comments = str_ireplace(['{RECORDID}', '{RECORDTYPE}'], $vars, $label);
         } else {
             $comments = $comment;
         }
