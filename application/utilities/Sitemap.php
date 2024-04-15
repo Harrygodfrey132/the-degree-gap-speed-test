@@ -77,7 +77,7 @@ class Sitemap
         $srch = Navigations::getLinkSearchObj($langId);
         $srch->addCondition('nlink_deleted', '=', AppConstant::NO);
         $srch->addCondition('nav_active', '=', AppConstant::ACTIVE);
-        $srch->addMultipleFields(['nav_id', 'nlink_type', 'nlink_cpage_id', 'nlink_url', 'nlink_identifier']);
+        $srch->addMultipleFields(['nav_id', 'nlink_type', 'nlink_cpage_id', 'nlink_url', 'IFNULL(nlink_caption, nlink_identifier) as nlink_identifier']);
         $srch->addOrder('nlink_order', 'ASC');
         $srch->addGroupBy('nlink_cpage_id');
         $srch->addGroupBy('nlink_url');
