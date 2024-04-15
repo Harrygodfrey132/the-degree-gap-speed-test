@@ -40,12 +40,15 @@ $dimensionsLabel = Label::getLabel('LBL_PREFERRED_DIMENSIONS_{dimensions}', $lan
         foreach ($displayTypes as $type => $display) {
             $field = $form->getField('slide_image_' . $type);
         ?>
-
             <div class="col-md-6">
                 <div class="form-group">
                     <h6><?php $field->getCaption(); ?></h6>
                     <span class="form-text text-muted">
-                        <strong><?php echo Label::getLabel("LBL_IMAGE_DISCLAIMER", $langIdFld->value) ?></strong> <?php echo str_replace('{dimensions}', $dimensions[$type], $dimensionsLabel) ?><?php echo str_replace('{ext}', $imageExts, $extensionLabel) ?></span>
+                        <strong>
+                            <?php echo str_replace('{device}', Label::getLabel("LBL_" . $display, $langIdFld->value), Label::getLabel("LBL_{device}_IMAGE", $langIdFld->value)); ?>
+                        </strong> 
+                        <p><?php echo str_replace('{dimensions}', $dimensions[$type], $dimensionsLabel) ?>. <?php echo str_replace('{ext}', $imageExts, $extensionLabel) ?></p>
+                    </span>
                 </div>
             </div>
             <div class="col-md-6">
