@@ -145,7 +145,7 @@ class CountriesController extends AdminBaseController
         if (empty($country)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        $data = ['countrylang_country_id' => $countryId, 'countrylang_lang_id' => $lang_id, 'country_name' => $country['country_identifier']];
+        $data = ['countrylang_country_id' => $countryId, 'countrylang_lang_id' => $lang_id];
         $langFrm = $this->getLangForm($lang_id, $countryId);
         $langData = Country::getAttributesByLangId($lang_id, $countryId);
         if (!empty($langData)) {
