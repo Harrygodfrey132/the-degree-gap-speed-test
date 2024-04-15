@@ -21,7 +21,7 @@ class ExportAffiliateReport extends Export
         ];
         $fields = [
             'CONCAT(user_first_name, " ", user_last_name) as affiliate_name',
-            'afstat_referees', 'afstat_referee_sessions', 'afstat_signup_revenue', 'afstat_order_revenue','(afstat_signup_revenue + afstat_order_revenue)'
+            'afstat_referees', 'afstat_referee_sessions', 'afstat_signup_revenue', 'afstat_order_revenue','(afstat_signup_revenue + afstat_order_revenue) as total_revenue'
         ];
         $this->headers = $headers;
         return $fields;
@@ -32,7 +32,14 @@ class ExportAffiliateReport extends Export
         $count = 0;
         fputcsv($fh, array_values($this->headers));
         while ($row = FatApp::getDb()->fetch($rs)) {
-            fputcsv($fh, $row);
+            fputcsv($fh, [
+                'affiliate_name' => $row['affiliate_name'],
+                'afstat_referees' => $row['afstat_referees'],
+                'afstat_referee_sessions' => $row['afstat_referee_sessions'],
+                'afstat_signup_revenue' => MyUtility::formatMoney($row['afstat_signup_revenue']),
+                'afstat_order_revenue' => MyUtility::formatMoney($row['afstat_order_revenue']),
+                'total_revenue' => MyUtility::formatMoney($row['total_revenue']),
+            ]);
             $count++;
         }
         return $count;
