@@ -1832,3 +1832,5 @@ INSERT INTO `tbl_course_languages_lang` (`clanglang_clang_id`, `clanglang_lang_i
 (181, 2, 'الصينية'),
 (182, 1, 'Zulu'),
 (182, 2, 'الزولوية');
+
+UPDATE `tbl_seo_urls` SET seourl_original = 'videos' WHERE seourl_custom = 'video-content'; 
