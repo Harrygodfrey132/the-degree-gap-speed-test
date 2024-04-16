@@ -1,4 +1,6 @@
-<?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
+<?php defined('SYSTEM_INIT') or die('Invalid Usage.');
+$frmResetPassword->setFormTagAttribute('class', 'form form-login');
+?>
 <div id="particles-js"></div>
 <div class="login-page login-1">
     <div class="container">
@@ -7,7 +9,7 @@
                 <div class="card-head d-block">
                     <figure class="logo"><?php echo MyUtility::getLogo(); ?></figure>
                     <h3><?php echo Label::getLabel('LBL_Reset_Password'); ?> </h3>
-                    <p><?php echo Label::getLabel('LBL_Enter_The_E-mail_Address_Associated_With_Your_Account') ?></p>
+                    <p><?php echo Label::getLabel('LBL_PLEASE_ENTER_THE_NEW_PASSWORD') ?></p>
                 </div>
                 <div class="card-body">
                     <?php echo $frmResetPassword->getFormTag(); ?>
