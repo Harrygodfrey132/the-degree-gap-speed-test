@@ -757,7 +757,7 @@ $article-mark: "article-mark";
 
         &.is-active{background-color: theme('color.success');
             
-            &:after{text-align: center;position: absolute; left: 0; #{theme('direction.right','value')}: 0;top: 0; bottom: 0; content: "+"; transform: rotate(45deg); font-size: theme('font.size.h3'); line-height: 32px; font-weight: theme('font.weight.bold'); display: none;}
+            &:after{text-align: center;position: absolute; left: 0; right: 0;top: 0; bottom: 0; content: "+"; transform: rotate(45deg); font-size: theme('font.size.h3'); line-height: 1.4; font-weight: theme('font.weight.bold'); display: none;}
 
 
         
