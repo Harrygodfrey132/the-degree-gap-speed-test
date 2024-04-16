@@ -150,7 +150,7 @@
 }
 
 
-.blog .banner--main .banner__content{position: absolute;#{theme('direction.left','value')}: 50%;top: 50%;max-width:450px;color: #fff; margin-#{theme('direction.left','value')}: 0 -600px;
+.blog .banner--main .banner__content{position: absolute;left: 50%;top: 50%;max-width:450px;color: #fff; margin-#{theme('direction.left','value')}: 0 -600px;
     transform: translate(0,-50%);-webkit-transform: translate(0,-50%);-ms-transform: translate(0,-50%);}
     .blog .banner--main .banner__content h1{margin-bottom: 20px;font-size: 3.4rem; font-weight: 600;}
     .blog .banner--main .banner__content p{font-size: 1.2rem;color: rgba(255,255,255,0.8);}
