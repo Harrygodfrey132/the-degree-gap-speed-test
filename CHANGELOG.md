@@ -3,7 +3,16 @@
 
 Tasks:
 
-    NA
+    Task-119122 - Feedback pointers
+        => Update labels for offline sessions option on checkout.
+        => Display zero reward points also on the refer and earn page.
+        => Help Text button design in admin. Updated color to highlight.
+        => Do not display a demo popup if the checkout popup is already open.
+        => Remove "Plus" keyword from elearning meta details.
+        => Chats - Allow more text file types.
+        => Enter classroom icon for online sessions can be updated.
+        => In sessions listing, added a round flag to showcase the type of lesson i.e Offline and Online.
+        => Remove "Overview" keyword from admin dashboard stats. 
 
 Fixes:
 
