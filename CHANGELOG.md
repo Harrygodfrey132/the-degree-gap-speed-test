@@ -1,4 +1,31 @@
 
+## TV-4.9.7.20240417
+
+Tasks:
+
+    NA
+
+Fixes:
+
+    #082512 - There should be some heading or help text about which image is for what type of device
+    #082503 - A few images are not available in Arabic and Spanish languages
+    #082502 - The country's identifiers are coming as names in English, Arabic and Spanish languages
+    #082499 - Course language names are not available by default
+    #082498 - Blog posts are not available but their SEO URLs are available
+    #082496 - The site name and link are not dynamic in the copyright text
+    #082429 - Space is missing between count and text in the admin dashboard
+    #082428 - Report regenerate content is not aligned with other content in sales and settlement reports
+    #082427 - Revenues are not coming in currency format in the exported affiliate report
+    #082426 - Variables are not rendering correctly on the admin earnings page
+    #082381 - Images are not correct when resetting the "services what we offering" content to the default
+    #082380 - In the sitemap, the page identifier is coming instead of the name
+    #082379 - Records display order is different in language labels exported file
+    #082378 - Video content SEO URL is different in the Spanish language
+    #082376 - The logo and heading are not proper on the admin reset password page. Also the sub-heading is not relevant
+    #081873 - The table row line is not coming if there is only one language selected in the price tab
+    #081846 - Question comment count alignment is incorrect on the question detail page
+    #081747 - Banner content alignment is incorrect in the blog listing page in RTL
+
 ## TV-4.9.6.20240412
 
 Tasks:
