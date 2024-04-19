@@ -1897,3 +1897,5 @@ INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VAL
 INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`, `plang_title`, `plang_summary`, `plang_warring_msg`, `plang_recommendations`, `plang_replacements`, `plang_helping_text`) VALUES (NULL, 'profile/change-password', '3', 'Cambiar la contraseña', '', '', '', '', ''), (NULL, 'profile/change-password', '1', 'Change Password', '', '', '', '', ''), (NULL, 'profile/change-password', '2', 'تغيير كلمة المرور', '', '', '', '', ''); 
 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.7.20240417' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+DELETE FROM `tbl_language_labels` WHERE `label_key` = '' AND `label_caption` = '';
