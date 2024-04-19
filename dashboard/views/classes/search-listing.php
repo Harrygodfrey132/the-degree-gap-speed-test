@@ -11,6 +11,16 @@ if (count($allClasses) == 0) {
 }
 ?>
 <div class="results">
+    <div class="-float-right">
+        <div class="list-inline-item">
+            <span class="box-hint badge--round bg-info  m-0">&nbsp;</span>
+            <?php echo Label::getLabel('LBL_ONLINE_SESSION'); ?>
+        </div>
+        <div class="list-inline-item">
+            <span class="box-hint badge--round bg-yellow  m-0">&nbsp;</span>
+            <?php echo Label::getLabel('LBL_IN-PERSON_SESSION'); ?>
+        </div>
+    </div>
     <?php foreach ($allClasses as $key => $classes) { ?>
         <div class="lessons-group margin-top-10">
             <date class="date uppercase small bold-600"><?php echo $key; ?></date>
@@ -75,7 +85,19 @@ if (count($allClasses) == 0) {
                     </div>
                     <div class="card-landscape__colum card-landscape__colum--second">
                         <div class="card-landscape__head">
-                            <span class="card-landscape__title"><?php echo $class['grpcls_title']; ?></span>
+                            <span class="card-landscape__title">
+                                <?php
+                                $tooltip = Label::getLabel('LBL_ONLINE_SESSION');
+                                $classLbl = 'bg-info';
+                                if ($class['grpcls_offline'] == AppConstant::YES) {
+                                    $tooltip = Label::getLabel('LBL_IN-PERSON_SESSION');
+                                    $classLbl = 'bg-yellow';
+                                }
+                                ?>
+                                <span class="badge--round box-hint list-inline-item m-0 <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>">
+                                </span>
+                                <?php echo $class['grpcls_title']; ?>
+                            </span>
                             <span class="card-landscape__status badge color-secondary badge--curve badge--small margin-left-0">
                                 <?php echo $class['statusText']; ?>
                             </span>
@@ -85,13 +107,6 @@ if (count($allClasses) == 0) {
                                         <?php echo Label::getLabel('LBL_PLAYBACK'); ?>
                                     </span>
                                 </a>
-                            <?php } ?>
-                            <?php
-                            $address = '';
-                            if ($class['grpcls_offline'] == AppConstant::YES) {
-                                $address = UserAddresses::format($class['grpcls_address']);
-                            ?>
-                                <span title="<?php echo $address; ?>" class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
                             <?php } ?>
                             <?php if ($siteUserType == User::TEACHER) { ?>
                                 <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_ENTRY_FEE') . ': ' . MyUtility::formatMoney($class['grpcls_entry_fee']); ?></span>
@@ -151,7 +166,8 @@ if (count($allClasses) == 0) {
                                         <div class="tooltip tooltip--top bg-black"><?php echo Label::getLabel('LBL_Message'); ?></div>
                                     </a>
                                 <?php } ?>
-                                <?php if ($class['grpcls_offline'] == AppConstant::YES) {; ?>
+                                <?php if ($class['grpcls_offline'] == AppConstant::YES) { ?>
+                                    <?php $address = UserAddresses::format($class['grpcls_address']); ?>
                                     <a href="javascript:void(0);" onclick='copyText("<?php echo $address ?>", this);' class="btn btn--bordered btn--shadow btn--equal margin-1 is-hover">
                                         <svg class="icon icon--enter icon--18">
                                             <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#address'; ?>"></use>

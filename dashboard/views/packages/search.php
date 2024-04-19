@@ -14,8 +14,19 @@ if (count($packages) == 0) {
 }
 ?>
 <div class="results">
+    <div class="-float-right">
+        <div class="list-inline-item">
+            <span class="box-hint badge--round bg-info  m-0">&nbsp;</span>
+            <?php echo Label::getLabel('LBL_ONLINE_SESSION'); ?>
+        </div>
+        <div class="list-inline-item">
+            <span class="box-hint badge--round bg-yellow  m-0">&nbsp;</span>
+            <?php echo Label::getLabel('LBL_IN-PERSON_SESSION'); ?>
+        </div>
+    </div>
     <?php foreach ($packages as $package) { ?>
         <div class="lessons-group margin-top-10">
+        <date class="date uppercase small bold-600">&nbsp;</date>
             <!-- [ LESSON CARD ========= -->
             <div class="card-landscape">
                 <div class="card-landscape__colum card-landscape__colum--first">
@@ -28,7 +39,18 @@ if (count($packages) == 0) {
                     <div class="gcard-landscape__body">
                         <div class="detal-list">
                             <div class="detal-list__item">
-                                <span class="card-landscape__title"><?php echo $package['grpcls_title']; ?></span>
+                                <?php
+                                $tooltip = Label::getLabel('LBL_ONLINE_SESSION');
+                                $classLbl = 'bg-info';
+                                if ($package['grpcls_offline'] == AppConstant::YES) {
+                                    $tooltip = Label::getLabel('LBL_IN-PERSON_SESSION');
+                                    $classLbl = 'bg-yellow';
+                                }
+                                ?>
+                                <span class="card-landscape__title">
+                                    <span class="badge--round box-hint list-inline-item m-0 <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>"></span>
+                                    <?php echo $package['grpcls_title']; ?>
+                                </span>
                             </div>
                             <div class="detal-list__item">
                                 <?php if ($siteUserType == User::LEARNER) { ?>
