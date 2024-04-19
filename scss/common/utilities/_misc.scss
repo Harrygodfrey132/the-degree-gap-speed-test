@@ -386,7 +386,7 @@ img {
     background-color: theme('color.primary');
     color: theme('color.primary-inverse');
     position: fixed;
-    bottom: 16px;
+    bottom: 150px;
     #{theme('direction.right','value')}: 16px; border-radius: theme('radius.2');
 
     -webkit-transition: background-color .1s ease-in-out;

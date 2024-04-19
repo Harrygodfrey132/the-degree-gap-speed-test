@@ -3308,7 +3308,7 @@ img {
   background-color: var(--color-primary);
   color: var(--color-primary-inverse);
   position: fixed;
-  bottom: 16px;
+  bottom: 150px;
   right: 16px;
   border-radius: var(--radius-2);
   -webkit-transition: background-color .1s ease-in-out;
