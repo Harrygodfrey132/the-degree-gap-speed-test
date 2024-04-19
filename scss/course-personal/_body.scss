@@ -197,7 +197,7 @@ $lecture-checkbox: 'lecture-checkbox';
        
         &__view{position: relative;width:18px; height:18px; display: block;border: 1px solid theme('color.gray.300');  border-radius: theme('radius.round'); transition: all 0.4s; background-color: theme('color.white'); z-index: 1;
             &:before{border: 1px solid transparent; border-radius: theme('radius.round'); position: absolute; #{theme('direction.left','value')}: -4px; top: -4px; bottom: -4px; #{theme('direction.right','value')}: -4px; content: "";transition: all 0.4s;pointer-events: none;}
-            &:after{position: absolute; #{theme('direction.left','value')}:6px; top:1px;  content: ""; width:5px; height: 10px; border-#{theme('direction.right','value')}: 1px solid theme('color.white');border-bottom: 1px solid theme('color.white'); transform: rotate(45deg); visibility: hidden; opacity: 0;transition: all 0.4s;pointer-events: none;}
+            &:after{position: absolute; left:6px; top:1px;  content: ""; width:5px; height: 10px; border-right: 1px solid theme('color.white');border-bottom: 1px solid theme('color.white'); transform: rotate(45deg); visibility: hidden; opacity: 0;transition: all 0.4s;pointer-events: none;}
         }
 
 
@@ -393,7 +393,7 @@ $directions: 'directions';
 
     &-next{position: absolute; #{theme('direction.right','value')}: 0; top: 50%; transform: translateY(-50%); color: theme('color.white'); display: flex; align-items: center;z-index: 1;
         &__control{width: 40px;height: 50px; position: relative; display: block; border: 1px solid theme('color.gray.800'); background-color:rgba(0,0,0,0.6); border-#{theme('direction.right','value')}: 0; 
-            &:before{position: absolute;left: 50%; top: 50%; width: 12px; height: 12px; border-#{theme('direction.right','value')}: 2px solid currentColor;border-bottom: 2px solid currentColor; transform: translate(-50%,-50%) rotate(-45deg);content: "";}
+            &:before{position: absolute;left: 50%; top: 50%; width: 12px; height: 12px; border-right: 2px solid currentColor;border-bottom: 2px solid currentColor; transform: translate(-50%,-50%) rotate(-45deg);content: "";}
         }
         @media(min-width:theme('breakpoints.xl','value')){
             &:hover{background-color:rgba(0,0,0,1);
@@ -434,6 +434,12 @@ $directions: 'directions';
 
 }
 
+html[dir="rtl"]{
+    .directions-prev__control:before,
+    .directions-next__control:before{
+        transform: translate(-50%, -50%) rotate(135deg);
+    }
+}
 
 $course-video: 'course-video';
 

@@ -2510,17 +2510,20 @@ div.tagsinput div {
   margin-bottom: var(--margin-3); }
   .lesson-list:after {
     position: absolute;
-    left: 10px;
+    left: 1.5rem;
     top: 50%;
     content: "";
     width: 7px;
     height: 7px;
-    border-left: 1px solid var(--color-dark);
+    border-right: 1px solid var(--color-dark);
     border-bottom: 1px solid var(--color-dark);
-    -webkit-transform: rotate(-45deg) translate(0, -100%);
-        -ms-transform: rotate(-45deg) translate(0, -100%);
-            transform: rotate(-45deg) translate(0, -100%);
-    pointer-events: none; }
+    -webkit-transform: rotate(-45deg);
+        -ms-transform: rotate(-45deg);
+            transform: rotate(-45deg);
+    pointer-events: none;
+    -webkit-transform-origin: 0 0;
+        -ms-transform-origin: 0 0;
+            transform-origin: 0 0; }
   .lesson-list .lesson-list__left {
     width: 40px; }
   .lesson-list .lesson-list__right {
@@ -2559,6 +2562,11 @@ div.tagsinput div {
     top: 0;
     bottom: 0;
     display: block; }
+
+html[dir="rtl"] .lesson-list:after {
+  -webkit-transform: rotate(135deg);
+      -ms-transform: rotate(135deg);
+          transform: rotate(135deg); }
 
 .lesson-list-container {
   margin-bottom: var(--margin-12); }
@@ -5333,7 +5341,7 @@ div.tagsinput div {
             top: 3px;
             width: 5px;
             height: 9px;
-            border-left: 2px solid #fff;
+            border-right: 2px solid #fff;
             border-bottom: 2px solid #fff;
             -webkit-transform: rotate(45deg);
                 -ms-transform: rotate(45deg);
@@ -5813,7 +5821,7 @@ div.tagsinput div {
     position: absolute;
     right: 50%;
     top: 50%;
-    border-left: 2px solid currentColor;
+    border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
     content: "";
     -webkit-transform: rotate(45deg);

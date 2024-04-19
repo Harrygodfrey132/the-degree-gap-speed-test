@@ -1,7 +1,7 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 
-<div class="modal-header">
-    <h5 class="mr-4"><?php echo Label::getLabel('LBL_ISSUE_DETAIL'); ?></h5>
+<div class="modal-header gap-2">
+    <h5><?php echo Label::getLabel('LBL_ISSUE_DETAIL'); ?></h5>
     <?php if ($order['order_discount_value'] > 0 || $order['order_reward_value'] > 0) { ?>
         <span class="-color-primary color-secondary ms-4"><?php echo Label::getLabel('LBL_NOTE_REFUND_WITH_DISCOUNT_OR_REWARDS'); ?></span>
     <?php } ?>

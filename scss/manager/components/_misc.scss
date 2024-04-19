@@ -4329,3 +4329,11 @@ SWITCH 1 - ROUND
   justify-content: center;
   align-items: center;
 }
+.flex-btns{
+ .field_cover{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  * {margin: 0 !important}
+ }
+}

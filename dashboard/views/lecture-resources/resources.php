@@ -5,9 +5,9 @@ $frm->setFormTagAttribute('onsubmit', 'searchResources(this); return(false);');
 $keywordFld = $frm->getField('keyword');
 $keywordFld->addFieldTagAttribute('placeholder', Label::getLabel('LBL_KEYWORD'));
 ?>
-<div class="modal-header">
+<div class="modal-header gap-2">
     <h5 class="flex-1"><?php echo Label::getLabel('LBL_ATTACH_COURSE_RESOURCES'); ?></h5>   
-    <a href="javascript:void(0);" onclick="uploadResource('frmLectureForm');" class="btn btn--bordered color-secondary mr-4">
+    <a href="javascript:void(0);" onclick="uploadResource('frmLectureForm');" class="btn btn--bordered color-secondary">
         <svg class="icon">
             <use xlink:href="<?php echo CONF_WEBROOT_DASHBOARD ?>images/sprite.svg#plus-more"></use>
         </svg>

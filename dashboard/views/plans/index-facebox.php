@@ -11,9 +11,9 @@ $btnReset->addFieldTagAttribute('onclick', 'clearPlanSearch()');
 ?>
 <!-- [ PAGE ========= -->
 <!-- <main class="page"> -->
-<div class="modal-header">
+<div class="modal-header gap-2">
     <h5 class="flex-1"><?php echo Label::getLabel('LBL_Attach_Lessons_Plans'); ?></h5>
-    <div class="buttons-group d-flex align-items-center mr-5">
+    <div class="buttons-group d-flex align-items-center">
         <a href="javascript:void(0)" class="btn btn--secondary btn--block-mobile slide-toggle-js">
             <svg class="icon icon--search icon--small margin-right-2">
                 <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#search'; ?>"></use>

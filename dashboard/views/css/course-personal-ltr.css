@@ -863,6 +863,12 @@ p {
   overflow: hidden;
   text-overflow: ellipsis; }
 
+html[dir="rtl"] .directions-prev__control:before,
+html[dir="rtl"] .directions-next__control:before {
+  -webkit-transform: translate(-50%, -50%) rotate(135deg);
+      -ms-transform: translate(-50%, -50%) rotate(135deg);
+          transform: translate(-50%, -50%) rotate(135deg); }
+
 @media (max-width: 991px) {
   .course-video:before {
     padding-bottom: 75%; } }

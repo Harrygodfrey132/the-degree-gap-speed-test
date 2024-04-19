@@ -92,7 +92,7 @@ $page-steps: "page-steps";
                             &:before{
                                 content: "";
                                 position: absolute; #{theme('direction.left','value')}:6px;top: 3px;
-                                width: 5px; height: 9px; border-#{theme('direction.right','value')}: 2px solid #fff;border-bottom: 2px solid #fff;
+                                width: 5px; height: 9px; border-right: 2px solid #fff;border-bottom: 2px solid #fff;
                                 transform: rotate(45deg);
                             }
                         }
@@ -490,7 +490,7 @@ $card-title: "card-title";
 $card-toggle: "card-toggle";
 
 .#{$card-toggle}{position: relative;
-    &:after{position: absolute; #{theme('direction.left','value')}: 50%; top: 50%; border-#{theme('direction.right','value')}: 2px solid currentColor;border-bottom: 2px solid currentColor;content: ""; transform: rotate(45deg);
+    &:after{position: absolute; #{theme('direction.left','value')}: 50%; top: 50%; border-right: 2px solid currentColor;border-bottom: 2px solid currentColor;content: ""; transform: rotate(45deg);
         width:10px; height: 10px; margin-top: -7px; margin-#{theme('direction.left','value')}: -5px;}
 }
 
