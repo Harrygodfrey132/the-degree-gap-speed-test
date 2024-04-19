@@ -1899,3 +1899,5 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.7.20240417' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 DELETE FROM `tbl_language_labels` WHERE `label_key` = '' AND `label_caption` = '';
+INSERT INTO `tbl_countries` (`country_id`, `country_code`, `country_identifier`, `country_dial_code`, `country_active`) VALUES (NULL, 'NG', 'Nigeria', '+234', '1'); 
+INSERT INTO `tbl_countries_lang` (`countrylang_country_id`, `countrylang_lang_id`, `country_name`) VALUES ((SELECT `country_id` FROM `tbl_countries` WHERE `country_code` = 'NG'), '1', 'Nigeria');
