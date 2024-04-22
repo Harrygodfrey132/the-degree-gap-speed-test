@@ -171,15 +171,16 @@ $lesson-list: "lesson-list";
     margin-bottom: theme('margin.3');
     &:after{
         position: absolute;
-        #{theme('direction.right','value')}: 10px;
+        #{theme('direction.right','value')}: 1.5rem;
         top: 50%;
         content: "";
         width: 7px;
         height: 7px;
-        border-#{theme('direction.right','value')}: 1px solid theme('color.dark');
+        border-right: 1px solid theme('color.dark');
         border-bottom: 1px solid theme('color.dark');
-        transform: rotate(-45deg) translate(0, -100%);
+        transform: rotate(-45deg);
         pointer-events: none;
+        transform-origin: 0 0;
     }
     .lesson-list__left {
         width: 40px;
@@ -233,6 +234,14 @@ $lesson-list: "lesson-list";
         display: block;
     }
 }
+html[dir="rtl"]{
+    .lesson-list{ 
+        &:after{          
+            transform: rotate(135deg); 
+        }
+    }       
+}
+
 
 .lesson-list-container{
     margin-bottom: theme('margin.12');

@@ -151,7 +151,7 @@ $course-progress: "course-progress";
         .#{$course-progress} {
            &__content{
                 & h6{display: inline-block; position: relative;padding-#{theme('direction.right','value')}: theme('padding.4');
-                    &:after{position: absolute; #{theme('direction.right','value')}: 0;top: 6px;content: ""; width: 5px; height: 5px; transform: rotate(45deg); border-#{theme('direction.right','value')}: 1px solid currentColor;border-bottom: 1px solid currentColor;}
+                    &:after{position: absolute; #{theme('direction.right','value')}: 0;top: 6px;content: ""; width: 5px; height: 5px; transform: rotate(45deg); border-right: 1px solid currentColor;border-bottom: 1px solid currentColor;}
                 }
                
             }

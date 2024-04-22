@@ -5,7 +5,11 @@ $langFrm->setFormTagAttribute('onsubmit', 'setupEtplLang(this); return(false);')
 $langFrm->developerTags['colClassPrefix'] = 'col-md-';
 $langFrm->developerTags['fld_default_col'] = 12;
 
+$fld = $langFrm->getField('btn_submit');
+$fld->setWrapperAttribute('class', 'flex-btns');
+
 $fld = $langFrm->getField('btn_preview');
+
 if ($etplCode == 'emails_header_footer_layout') {
     $fld->setFieldTagAttribute('style', 'display:none;');
 } else {
