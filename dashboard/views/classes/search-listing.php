@@ -13,11 +13,11 @@ if (count($allClasses) == 0) {
 <div class="results">
     <div class="-float-right">
         <div class="list-inline-item">
-            <span class="box-hint badge--round bg-info  m-0">&nbsp;</span>
+            <span class="box-hint badge--round bg-info  m-0 -no-border">&nbsp;</span>
             <?php echo Label::getLabel('LBL_ONLINE_SESSION'); ?>
         </div>
         <div class="list-inline-item">
-            <span class="box-hint badge--round bg-yellow  m-0">&nbsp;</span>
+            <span class="box-hint badge--round bg-yellow  m-0 -no-border">&nbsp;</span>
             <?php echo Label::getLabel('LBL_IN-PERSON_SESSION'); ?>
         </div>
     </div>
@@ -94,7 +94,7 @@ if (count($allClasses) == 0) {
                                     $classLbl = 'bg-yellow';
                                 }
                                 ?>
-                                <span class="badge--round box-hint list-inline-item m-0 <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>">
+                                <span class="badge--round box-hint list-inline-item m-0 -no-border <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>">&nbsp;
                                 </span>
                                 <?php echo $class['grpcls_title']; ?>
                             </span>

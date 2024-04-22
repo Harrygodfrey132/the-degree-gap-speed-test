@@ -22,10 +22,16 @@ foreach ($allLessons as $key => $lessons) {
                     </div>
                     <div class="lesson-list__right">
                         <p>
+                            <?php
+                            $tooltip = Label::getLabel('LBL_ONLINE_SESSION');
+                            $classLbl = 'bg-info';
+                            if ($lesson['ordles_offline'] == AppConstant::YES) {
+                                $tooltip = Label::getLabel('LBL_IN-PERSON_SESSION');
+                                $classLbl = 'bg-yellow';
+                            }
+                            ?>
+                            <span class="badge--round box-hint list-inline-item m-0 -no-border <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>">&nbsp;</span>
                             <?php echo ucwords(implode(" ", [$lesson['first_name'], $lesson['last_name']])); ?>
-                            <?php if ($lesson['ordles_offline'] == AppConstant::YES) { ?>
-                                <span class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_OFFLINE'); ?></span>
-                            <?php } ?>
                         </p>
                         <p class="lesson-time">
                             <span><?php echo date('H:i', $lesson['ordles_starttime_unix']); ?></span><?php echo $lesson['lessonTitle']; ?>

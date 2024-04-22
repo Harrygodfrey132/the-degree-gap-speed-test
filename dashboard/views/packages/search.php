@@ -16,11 +16,11 @@ if (count($packages) == 0) {
 <div class="results">
     <div class="-float-right">
         <div class="list-inline-item">
-            <span class="box-hint badge--round bg-info  m-0">&nbsp;</span>
+            <span class="box-hint badge--round bg-info  m-0 -no-border">&nbsp;</span>
             <?php echo Label::getLabel('LBL_ONLINE_SESSION'); ?>
         </div>
         <div class="list-inline-item">
-            <span class="box-hint badge--round bg-yellow  m-0">&nbsp;</span>
+            <span class="box-hint badge--round bg-yellow m-0 -no-border">&nbsp;</span>
             <?php echo Label::getLabel('LBL_IN-PERSON_SESSION'); ?>
         </div>
     </div>
@@ -48,7 +48,7 @@ if (count($packages) == 0) {
                                 }
                                 ?>
                                 <span class="card-landscape__title">
-                                    <span class="badge--round box-hint list-inline-item m-0 <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>"></span>
+                                    <span class="badge--round box-hint list-inline-item m-0 -no-border <?php echo $classLbl; ?>" title="<?php echo $tooltip; ?>">&nbsp;</span>
                                     <?php echo $package['grpcls_title']; ?>
                                 </span>
                             </div>
