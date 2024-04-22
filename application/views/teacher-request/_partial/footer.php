@@ -33,9 +33,7 @@
                     <div class="copyright">
                         Copyright &copy; <?php echo date("Y"); ?>
                         <span class="bold-600">
-                            <a target="_blank" href="https://yo-coach.com">
-                                <?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?>
-                            </a>
+                            <?php echo FatApp::getConfig('CONF_WEBSITE_NAME_1', FatUtility::VAR_STRING, ''); ?>
                         </span>
                     </div>
                 </div>
