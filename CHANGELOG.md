@@ -1,4 +1,24 @@
 
+## TV-4.9.8.20240422
+
+Tasks:
+
+    Task-119122 - Feedback pointers
+        - Delete blank label entry from labels list
+        - Online/offline label for classes, lessons and packages.
+
+Fixes:
+
+    #082743 - Nigeria country missing
+    #082510 - Some Content related issues in the platform
+    #082496 - The site name and link are not dynamic in the copyright text
+    #082407 - Back to top icon overlapped by chat icon
+    #081914 - Course reviews page lang data is not available
+    #081872 - Buttons are not aligned properly in the email template setup form
+    #081863 - Space is not available between the content in view issue detail in RTL
+    #081861 - Tick mark and arrow icon issues in RTL mode
+    #081844 - Content is not fully visible on the tooltip if it is long on the forum page
+
 ## TV-4.9.7.20240417
 
 Tasks:
