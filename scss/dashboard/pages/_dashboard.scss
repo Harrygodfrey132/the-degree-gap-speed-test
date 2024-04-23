@@ -176,7 +176,7 @@ $lesson-list: "lesson-list";
         content: "";
         width: 7px;
         height: 7px;
-        border-right: 1px solid theme('color.dark');
+        border-#{theme('direction.right','value')}: 1px solid theme('color.dark');
         border-bottom: 1px solid theme('color.dark');
         transform: rotate(-45deg);
         pointer-events: none;

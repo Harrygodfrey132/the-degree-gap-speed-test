@@ -50,18 +50,26 @@ class GoogleCalendar extends Google
             $this->client->setApprovalPrompt("force");
             $this->client->setRedirectUri($authRedirectUri);
             if (empty($code)) {
+                if (API_CALL) {
+                    $this->error = Label::getLabel('LBL_AUTHENTICATION_CODE_MISSING');
+                    return false;
+                }
                 $this->redirect = $this->client->createAuthUrl();
                 return true;
             }
-            $accessToken = $this->client->fetchAccessTokenWithAuthCode($code);
-            if (array_key_exists('error', $accessToken)) {
-                $this->error = Label::getLabel('LBL_SOMETHING_WENT_WRONG_PLEASE_TRY_AGAIN_LATER');
-                $this->redirect = $redirectUrl;
-                return false;
-            }
-            if ($isAdmin == true) {
-                (new Configurations())->updateConf('GOOGLE_AUTH_TOKEN', json_encode($accessToken));
-                return true;
+            if (API_CALL) {
+                $accessToken = $code;
+            } else {
+                $accessToken = $this->client->fetchAccessTokenWithAuthCode($code);
+                if (array_key_exists('error', $accessToken)) {
+                    $this->error = Label::getLabel('LBL_SOMETHING_WENT_WRONG_PLEASE_TRY_AGAIN_LATER');
+                    $this->redirect = $redirectUrl;
+                    return false;
+                }
+                if ($isAdmin == true) {
+                    (new Configurations())->updateConf('GOOGLE_AUTH_TOKEN', json_encode($accessToken));
+                    return true;
+                }
             }
             $this->client->setAccessToken($accessToken);
         } catch (Exception $exc) {

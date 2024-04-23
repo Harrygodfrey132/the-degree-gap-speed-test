@@ -113,6 +113,7 @@ class TeachersController extends MyAppController
         $srch->applyPrimaryConditions();
 		$srch->joinSettingTabel();
         /*$post['verify_zoom'] = 1;*/	
+		
         $srch->applySearchConditions($post);
         $srch->applyOrderBy($post['sorting']);
         $srch->setPageSize($post['pagesize']);
@@ -193,6 +194,7 @@ class TeachersController extends MyAppController
         $cart = new Cart($this->siteUserId, $this->siteLangId);
         $checkoutForm = $cart->getCheckoutForm([0 => Label::getLabel('LBL_NA')]);
         $checkoutForm->fill(['order_type' => Order::TYPE_COURSE]);
+        $teacher['user_minimum_duration'] = min(FatUtility::int($teacher['user_slots']));
         $this->sets([
             'teacher' => $teacher,
             'isFreeTrailAvailed' => $isFreeTrailAvailed,

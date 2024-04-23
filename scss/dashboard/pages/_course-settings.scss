@@ -92,7 +92,7 @@ $page-steps: "page-steps";
                             &:before{
                                 content: "";
                                 position: absolute; #{theme('direction.left','value')}:6px;top: 3px;
-                                width: 5px; height: 9px; border-right: 2px solid #fff;border-bottom: 2px solid #fff;
+                                width: 5px; height: 9px; border-#{theme('direction.right','value')}: 2px solid #fff;border-bottom: 2px solid #fff;
                                 transform: rotate(45deg);
                             }
                         }

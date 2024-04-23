@@ -121,6 +121,7 @@ $autoTranslateFld = $frm->getField('update_langs_data') ?? null;
                 </div>
             <?php } ?>
 
+
             <div class="row">
                 <div class="col-12">
                     <div class="field-set margin-bottom-0">

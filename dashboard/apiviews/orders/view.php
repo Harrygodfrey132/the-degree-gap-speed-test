@@ -9,6 +9,7 @@ $order['order_status_text'] = Order::getStatusArr($order['order_status']);
 $order['order_payment_status'] = Order::getPaymentArr($order['order_payment_status']);
 $order['order_total_amount'] = MyUtility::formatMoney($order['order_total_amount']);
 $order['order_discount_value'] = MyUtility::formatMoney($order['order_discount_value']);
+$order['order_reward_value'] = MyUtility::formatMoney($order['order_reward_value']);
 $order['order_net_amount'] = MyUtility::formatMoney($order['order_net_amount']);
 $order['order_details'] = [];
 $items = [];
@@ -69,11 +70,11 @@ switch ($order['order_type']) {
                 ],
                 [
                     'title' => Label::getLabel('LBL_LESSON_TYPE'),
-                    'value' => (int)$subOrder['is_offline']?Label::getLabel('LBL_OFFLINE'):'',
+                    'value' => (int)$subOrder['is_offline']?Label::getLabel('LBL_OFFLINE'):Label::getLabel('LBL_ONLINE'),
                 ],
                 [
                     'title' => Label::getLabel('LBL_ADDRESS'),
-                    'value' => $subOrder['teacher_address'],
+                    'value' => !empty($subOrder['teacher_address'])?$subOrder['teacher_address']:Label::getLabel('LBL_N/A'),
                 ]
         );
         break;
@@ -98,11 +99,11 @@ switch ($order['order_type']) {
                 ],
                 [
                     'title' => Label::getLabel('LBL_CLASS_TYPE'),
-                    'value' => (int)$subOrder['is_offline']?Label::getLabel('LBL_OFFLINE'):'',
+                    'value' => (int)$subOrder['is_offline']?Label::getLabel('LBL_OFFLINE'):Label::getLabel('LBL_ONLINE'),
                 ],
                 [
                     'title' => Label::getLabel('LBL_ADDRESS'),
-                    'value' => $subOrder['teacher_address'],
+                    'value' =>  !empty($subOrder['teacher_address'])?$subOrder['teacher_address']:Label::getLabel('LBL_N/A')
                 ]
         );
         break;
@@ -135,6 +136,10 @@ array_push($summaryItems,
         [
             'title' => Label::getLabel('LBL_DISCOUNT'),
             'value' => $order["order_discount_value"],
+        ],
+        [
+            'title' => Label::getLabel('LBL_REWARD_DISCOUNT'),
+            'value' => $order["order_reward_value"],
         ],
         [
             'title' => Label::getLabel('LBL_TOTAL'),

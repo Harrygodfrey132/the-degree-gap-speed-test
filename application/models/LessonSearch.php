@@ -20,6 +20,7 @@ class LessonSearch extends YocoachSearch
     {
         $this->table = Lesson::DB_TBL;
         $this->alias = 'ordles';
+       
         parent::__construct($langId, $userId, $userType);
         $this->joinTable(Order::DB_TBL, 'INNER JOIN', 'orders.order_id = ordles.ordles_order_id', 'orders');
         $this->joinTable(User::DB_TBL, 'INNER JOIN', 'learner.user_id = orders.order_user_id', 'learner');

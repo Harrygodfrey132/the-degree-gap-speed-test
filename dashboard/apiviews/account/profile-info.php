@@ -10,7 +10,7 @@ foreach ($payoutMethods as &$payoutMethod) {
         $payoutMethod['pmethod_fees']['fee'] = $payoutFee;
     }
 }
-
+$siteUser['user_offline_sessions'] = (int)FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS');
 $siteUser['isProfileImageEmpty'] = empty($userImage);
 $siteUser['payoutMethods'] = array_values($payoutMethods);
 $siteUser['user_wallet_balance'] = MyUtility::formatMoney($siteUser['user_wallet_balance']);

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * This class is used to handle States
  * 
@@ -57,7 +56,7 @@ class State extends MyAppModel
         $srch->addCondition('st.state_country_id', '=', $countryId);
         $srch->addCondition('st.state_active', '=', AppConstant::YES);
         $srch->addMultipleFields(['st.state_id', 'IFNULL(stlang.state_name, st.state_identifier) AS state_name']);
-        $srch->addOrder('stlang.state_name', 'ASC');
+        $srch->addOrder('state_name', 'ASC');
         $srch->doNotCalculateRecords();
         return FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
     }

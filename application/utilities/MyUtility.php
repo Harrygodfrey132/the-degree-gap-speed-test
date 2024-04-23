@@ -596,6 +596,10 @@ class MyUtility extends FatUtility
         if (!$addsymbol) {
             return $value;
         }
+       return static::addSymbolToMoney($value, 2);
+    }
+
+    public static function  addSymbolToMoney($value, $decimalPlace)  {
         $format = (0 > $value) ? self::$siteCurrency['currency_negative_format'] : self::$siteCurrency['currency_positive_format'];
         $value = round(abs($value), $decimalPlace);
         $value = number_format($value, $decimalPlace, self::$siteCurrency['currency_decimal_symbol'], self::$siteCurrency['currency_grouping_symbol']);

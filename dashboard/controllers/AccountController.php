@@ -592,8 +592,14 @@ class AccountController extends DashboardController
     public function googleCalendarAuthorize()
     {
         $code = $_GET['code'] ?? null;
+        if (API_CALL) {
+            $code = FatApp::getPostedData('code', FatUtility::VAR_STRING, '');
+        }
         $error = $_GET['error'] ?? null;
         if (!empty($error)) {
+            if (API_CALL) {
+                MyUtility::dieJsonError(Label::getLabel('LBL_AN_ERROR_HAS_OCCURRED'));
+            }
             FatApp::redirectUser(MyUtility::makeUrl('Account', 'ProfileInfo', [], CONF_WEBROOT_DASHBOARD));
         }
         $googleCalendar = new GoogleCalendar($this->siteUserId);
@@ -602,6 +608,9 @@ class AccountController extends DashboardController
         $msg = $googleCalendar->getError();
 
         if (!$authorize) {
+            if (API_CALL) {
+                MyUtility::dieJsonError(Label::getLabel('LBL_AUTHORIZATION_FAILED'));
+            }
             if (empty($code)) {
                 FatUtility::dieJsonError(['msg' => $msg, 'redirectUrl' => $redirectUrl]);
             }
@@ -609,7 +618,13 @@ class AccountController extends DashboardController
             FatApp::redirectUser($redirectUrl);
         }
         if (empty($code)) {
+            if (API_CALL) {
+                MyUtility::dieJsonError(Label::getLabel('LBL_AUTHENTICATION_CODE_MISSING'));
+            }
             FatUtility::dieJsonSuccess(['redirectUrl' => $googleCalendar->getRedirectUrl()]);
+        }
+        if (API_CALL) {
+            MyUtility::dieJsonSuccess(Label::getLabel('LBL_GOOGLE_CALENDAR_SYNC_SCCESSFULY'));
         }
         Message::addMessage(Label::getLabel('LBL_GOOGLE_CALENDAR_SYNC_SCCESSFULY'));
         FatApp::redirectUser($redirectUrl);

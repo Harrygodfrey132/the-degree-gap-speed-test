@@ -5,7 +5,7 @@ $durationLabel = Label::getLabel('LBL_({n}_MINS)');
 $seatsLabel = Label::getLabel('LBL_{n}_SEATS');
 $classesLabel = Label::getLabel('LBL_{n}_CLASSES');
 $offerPriceLabel = Label::getLabel('LBL_{percentages}%_OFF_ON_{duration}_MINUTES_SESSION');
-foreach ($classes as &$class) {
+foreach ($classes as $key => $class) {
     $class = [
         'grpcls_id' => $class['grpcls_id'],
         'grpcls_type' => $class['grpcls_type'],
@@ -30,13 +30,16 @@ foreach ($classes as &$class) {
         'canBookClass' => $class['canBookClass'],
         'offline_session' => $class['grpcls_offline'],
         'grpcls_address' => $class['grpcls_address']??new stdClass(),
+        'grpcls_formatted_address' => (isset($class['grpcls_address']) && !empty($class['grpcls_address']))?UserAddresses::format($class['grpcls_address']):'',
         'canBookTill' => date('Y-m-d H:i:s', strtotime($class['grpcls_start_datetime'] . ' - ' . $bookingBefore . ' minute')),
         'offers' => ($class['class_offer'] > 0) ? str_replace(['{duration}', '{percentages}'], [$class['grpcls_duration'], $class['class_offer']], $offerPriceLabel) : '',
     ];
+    $classes[$key] = $class;
 }
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_CLASS_SEARCH_LISTING'),
     'classes' => $classes,
     'recordCount' => intval($recordCount),
     'pageCount' => intval(ceil($recordCount / $post['pagesize'])),
+    'post' => $post
 ]);

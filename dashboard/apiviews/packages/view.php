@@ -18,6 +18,7 @@ foreach ($subclasses as &$class) {
         'grpcls_startDate' => MyDate::showDate($class['grpcls_start_datetime']),
         'grpcls_startTime' => MyDate::showTime($class['grpcls_start_datetime']),
         'grpcls_duration' => str_replace(['{n}'], [$class['grpcls_duration']], Label::getLabel('LBL_({n}_MINS)')),
+        'grpcls_offline' => $class['grpcls_offline']
     ]);
 }
 $package['msg'] = Label::getLabel('API_PACKAGE_DETAILS');

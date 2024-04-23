@@ -1860,7 +1860,8 @@ ul {
     color: var(--color-third);
     font-weight: var(--font-weight-medium);
     text-decoration: underline;
-    text-decoration-style: dashed;
+    -webkit-text-decoration-style: dashed;
+            text-decoration-style: dashed;
     text-underline-offset: 4px; }
 
 .custom-select-search {

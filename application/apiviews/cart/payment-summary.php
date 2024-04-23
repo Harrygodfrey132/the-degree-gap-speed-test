@@ -104,9 +104,8 @@ foreach ($cartItems[Cart::PACKGE] as $key => $package) {
             'title' => Label::getLabel('LBL_TOTAL_CLASSES'),
             'value' => count($package['classes'])
         ],
-
     ];
-    if ($class['grpcls_address_id']) {
+    if ($package['grpcls_address_id']) {
         $summary[] =    [
             'title' => Label::getLabel('LBL_PACKAGE_ADDRESS'),
             'value' => $package['ordcls_address']
@@ -175,5 +174,6 @@ MyUtility::dieJsonSuccess([
     'addAndPayText' => str_replace(['{remaining}'], [MyUtility::formatMoney($walletBalance)], Label::getLabel('LBL_PAY_{remaining}_FROM_WALLET_BALANCE')),
     'appliedCoupon' => (!empty($appliedCoupon)) ? $appliedCoupon : new stdClass(),
     'rewards' => $rewards,
-    'minimumRewardPointUsage' => FatUtility::int(FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE'))
+    'minimumRewardPointUsage' => FatUtility::int(FatApp::getConfig('CONF_REWARD_POINT_MINIMUM_USE')),
+    'isRewardEnabled' => FatUtility::int(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'))
 ]);

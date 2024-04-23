@@ -121,6 +121,9 @@ class JitsiMeeting extends AbstractMeeting
         if (!$jwt = $this->getJwtToken($meet, $user)) {
             return false;
         }
+        $apptoken = (new AppToken())->getToken($user['user_id']);
+        $token = $apptoken['apptkn_token'] ?? '';
+        $rootUrl = API_CALL ? '/api' . CONF_WEBROOT_DASHBOARD : CONF_WEBROOT_DASHBOARD;
         $roomName = $this->settings['app_id'] . '/' . CommonHelper::removeSpecialChars($meet['default_title']);
         return [
             'jwt' => $jwt,
@@ -128,7 +131,7 @@ class JitsiMeeting extends AbstractMeeting
             'roomName' => $roomName,
             'id' => $meet['id'],
             'title' => MyUtility::createSlug($meet['title']),
-            'joinUrl' => MyUtility::makeUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']]),
+            'joinUrl' => MyUtility::makeUrl('Meeting', 'start', [$meet['recordId'], $meet['recordType']], $rootUrl) . '?token=' . $token,
             'appUrl' => null
         ];
     }

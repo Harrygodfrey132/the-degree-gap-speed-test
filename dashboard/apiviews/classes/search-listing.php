@@ -7,6 +7,15 @@ $cancelDuration = FatApp::getConfig('CONF_CLASS_CANCEL_DURATION');
 $reportIssueDuration = FatApp::getConfig('CONF_REPORT_ISSUE_HOURS_AFTER_COMPLETION');
 $escalateIssueDuration = FatApp::getConfig('CONF_ESCALATED_ISSUE_HOURS_AFTER_RESOLUTION');
 foreach ($allClasses as $class) {
+    $address = new stdClass();
+    if (!empty($class['grpcls_address'])) {
+        $address = [
+            'usradd_id' => $class['grpcls_address']['usradd_id'],
+            'usradd_latitude' => $class['grpcls_address']['usradd_latitude'],
+            'usradd_longitude' => $class['grpcls_address']['usradd_longitude'],
+            'usradd_address' => UserAddresses::format($class['grpcls_address']),
+        ];
+    }
     array_push($classes, [
         'plan' => $class['plan'],
         'ordcls_id' => $class['ordcls_id'],
@@ -39,7 +48,7 @@ foreach ($allClasses as $class) {
         'repiss_id' => $class['repiss_id'],
         'playback_url' => $class['playback_url'],
         'offline_session' => $class['grpcls_offline'],
-        'grpcls_address' => $class['grpcls_address']??new stdClass(),
+        'grpcls_address' => $address,
     ]);
 }
 MyUtility::dieJsonSuccess([

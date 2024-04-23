@@ -20,6 +20,7 @@ foreach ($teachers as &$teacher) {
 MyUtility::dieJsonSuccess([
     'msg' => Label::getLabel('API_TEACHERS_SEARCH_LISTING'),
     'teachers' => $teachers,
+    'post' => $post,
     'pageCount' => intval($pageCount),
     'recordCount' => intval($recordCount),
 ]);

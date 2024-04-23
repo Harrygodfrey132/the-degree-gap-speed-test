@@ -39,7 +39,8 @@ $class = [
     'groupClassLink' => MyUtility::makeFullUrl('GroupClasses', 'view', [$class['grpcls_slug']]),
     'canBookClass' => $class['canBookClass'],
     'offline_session' => $class['grpcls_offline'],
-    'grpcls_address' => $class['grpcls_address'] ?? new stdClass(),
+    'grpcls_address' => $class['grpcls_address']??new stdClass(),
+    'grpcls_formatted_address' => isset($class['grpcls_address']) ? UserAddresses::format($class['grpcls_address']): '',
     'package_classes' => []
 ];
 foreach ($pkgclses as $pkgcls) {

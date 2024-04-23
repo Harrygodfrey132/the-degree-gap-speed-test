@@ -16,6 +16,7 @@ foreach ($packages as &$package) {
         'grpcls_sub_classes' => $classCounts[$package['grpcls_id']] ?? 0,
         'teacher_country' => $package['teacher_country'],
         'user_photo' => User::getPhoto($package['grpcls_teacher_id']),
+        'offline_session' => $package['grpcls_offline']
     ];
 }
 

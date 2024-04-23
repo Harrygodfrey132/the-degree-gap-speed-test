@@ -39,6 +39,9 @@ class LearnerController extends DashboardController
         ]);
 		$this->zoomVerificationCheck();
         if (API_CALL) {
+            $file = new Afile(Afile::TYPE_USER_PROFILE_IMAGE);
+            $this->set('userImage', $file->getFile($this->siteUserId));
+            $this->set('payoutMethods', PaymentMethod::getPayouts());
             $this->sets([
                 'topRatedTeachers' => TeacherSearch::getTopRatedTeachers($this->siteLangId, 0),
                 'upComingLessons' => (new Lesson(0, $this->siteUserId, User::LEARNER))->getUpComingLesson($this->siteLangId),

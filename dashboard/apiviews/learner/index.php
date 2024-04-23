@@ -10,7 +10,7 @@ if (!empty($upComingLessons)) {
     $reportIssueDuration = FatApp::getConfig('CONF_REPORT_ISSUE_HOURS_AFTER_COMPLETION');
     $escalateIssueDuration = FatApp::getConfig('CONF_ESCALATED_ISSUE_HOURS_AFTER_RESOLUTION');
     $lessonTitle = Label::getLabel('LBL_{title}_WITH_{name}');
-foreach ($upComingLessons as $lesson) {
+    foreach ($upComingLessons as $lesson) {
         array_push($lessons, [
             'ordles_id' => $lesson['ordles_id'],
             'user_id' => $lesson['user_id'],
@@ -48,8 +48,8 @@ foreach ($upComingLessons as $lesson) {
             'canRescheduleTill' => date('Y-m-d H:i:s', strtotime($lesson['ordles_lesson_starttime'] . ' - ' . $rescheduleDuration . ' hour')),
             'canReportIssueTill' => date('Y-m-d H:i:s', strtotime($lesson['ordles_lesson_endtime'] . ' + ' . $reportIssueDuration . ' hour')),
             'canEscalateIssueTill' => 'To be updated',
-            'offline' => $lesson['ordles_offline'],
-            'address' => $lesson['ordles_address'],
+            'ordles_offline' => $lesson['ordles_offline'],
+            'ordles_address' => $lesson['ordles_address'],
         ]);
     }
     $upcomingSession = [
@@ -65,7 +65,8 @@ foreach ($upComingLessons as $lesson) {
         'startDate' => MyDate::showDate($lesson['ordles_lesson_starttime']),
         'startTime' => MyDate::showTime($lesson['ordles_lesson_starttime']),
         'title' => str_replace(['{title}', '{name}'], [$lessons[0]['ordles_title'], $lessons[0]['user_name']], $lessonTitle),
-        'user_photo' => User::getPhoto($lessons[0]['user_id'])
+        'user_photo' => User::getPhoto($lessons[0]['user_id']),
+        'offline_session' => $lessons[0]['ordles_offline'],
     ];
     $lessonStartUnix = $lessons[0]['ordles_starttime_unix'];
 }
@@ -113,6 +114,30 @@ foreach ($topRatedTeachers as &$teacher) {
     $teacher['user_photo'] = FatCache::getCachedUrl(MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_USER_PROFILE_IMAGE, $teacher['user_id'], Afile::SIZE_MEDIUM], CONF_WEBROOT_FRONT_URL), CONF_IMG_CACHE_TIME, '.jpg') . '?t=' . time();
     $teacher['user_country_name'] = $teacher['country_name']['name'];
 }
+
+foreach ($payoutMethods as &$payoutMethod) {
+    $payoutMethod['pmethod_fees'] = json_decode(html_entity_decode($payoutMethod['pmethod_fees']), true);
+    if (!empty($payoutMethod['pmethod_fees']['fee'])) {
+        $payoutFee = MyUtility::formatMoney($payoutMethod['pmethod_fees']['fee']);
+        if ($payoutMethod['pmethod_fees']['type'] == AppConstant::PERCENTAGE) {
+            $payoutFee = MyUtility::formatPercent($payoutMethod['pmethod_fees']['fee']);
+        }
+        $payoutMethod['pmethod_fees']['fee'] = $payoutFee;
+    }
+}
+$siteUser['user_offline_sessions'] = (int)FatApp::getConfig('CONF_ENABLE_OFFLINE_SESSIONS');
+$siteUser['isProfileImageEmpty'] = empty($userImage);
+$siteUser['payoutMethods'] = array_values($payoutMethods);
+$siteUser['user_wallet_balance'] = MyUtility::formatMoney($siteUser['user_wallet_balance']);
+$siteUser['user_timezone_text'] = MyDate::timeZoneListing()[$siteUser['user_timezone']] ?? Label::getLabel('LBL_NA');
+$siteUser['user_photo'] = User::getPhoto($siteUserId);
+$siteUser['enable_refer_rewards'] =  FatUtility::int(FatApp::getConfig('CONF_ENABLE_REFERRAL_REWARDS'));
+$siteUser['zoom_verification_required'] = $zoomVerificationRequired;
+if (isset($zoomVerificationStatus)) {
+    $siteUser['zoom_verification_status'] = $zoomVerificationStatus;
+}
+unset($siteUser['profile_progress'], $siteUser['user_google_id'], $siteUser['user_facebook_id'], $siteUser['user_google_token'], $siteUser['user_facebook_token']);
+
 
 $detail = [
     [
@@ -165,6 +190,19 @@ $detail = [
         'layout_type' => 'topteachers',
         'lists' => array_values($topRatedTeachers)
     ],
+    [
+        'title' => Label::getLabel('LBL_PROFILE_INFO'),
+        'layout_type' => '',
+        'value' => $siteUser
+    ],
 ];
+if ($zoomVerificationRequired && (isset($zoomVerificationStatus) && ($zoomVerificationStatus != ZoomMeeting::ACC_SYNCED_AND_VERIFIED))) {
+    array_splice($detail, 2, 0, [[
+        'title' => Label::getLabel('LBL_ZOOM_STATUS'),
+        'layout_type' => 'zoom_status',
+        'lists' => []
+    ]]);
+}
+
 $detail['msg'] = Label::getLabel('API_DASHBOARD_DETAILS');
 MyUtility::dieJsonSuccess($detail);

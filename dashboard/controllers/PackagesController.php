@@ -20,8 +20,12 @@ class PackagesController extends DashboardController
         $frm = PackageSearch::getSearchForm();
         $frm->fill(FatApp::getQueryStringData());
         $this->set('frm', $frm);
-        $this->_template->addJs(['js/jquery.datetimepicker.js', 'js/moment.min.js', 'js/translate.fill.js']);
-        $this->_template->render();
+        if (API_CALL) {
+            $this->_template->render(false, false);
+        } else {
+            $this->_template->addJs(['js/jquery.datetimepicker.js', 'js/moment.min.js', 'js/translate.fill.js']);
+            $this->_template->render();
+        }
     }
 
     public function search()

@@ -2515,7 +2515,7 @@ div.tagsinput div {
     content: "";
     width: 7px;
     height: 7px;
-    border-right: 1px solid var(--color-dark);
+    border-left: 1px solid var(--color-dark);
     border-bottom: 1px solid var(--color-dark);
     -webkit-transform: rotate(-45deg);
         -ms-transform: rotate(-45deg);
@@ -5341,7 +5341,7 @@ html[dir="rtl"] .lesson-list:after {
             top: 3px;
             width: 5px;
             height: 9px;
-            border-right: 2px solid #fff;
+            border-left: 2px solid #fff;
             border-bottom: 2px solid #fff;
             -webkit-transform: rotate(45deg);
                 -ms-transform: rotate(45deg);

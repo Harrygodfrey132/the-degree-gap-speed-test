@@ -80,6 +80,7 @@ class AddressesController extends DashboardController
             }
         }
         $post['usradd_country_id'] = $this->siteUser['user_country_id'];
+        $post['usradd_default'] = FatApp::getPostedData('usradd_default', FatUtility::VAR_INT, 0);
         if (!$usrAdd->saveRecord($post)) {
             FatUtility::dieJsonError($usrAdd->getError());
         }
@@ -118,14 +119,14 @@ class AddressesController extends DashboardController
         }
         $frm = new Form('frmAddressInfo');
         $frm->addHiddenField('', 'usradd_id', '');
-        $frm->addHiddenField('', 'usradd_country_id', '');
+        $frm->addHiddenField('', 'usradd_country_id', 0);
         $frm->addHiddenField('', 'usradd_place_name', '');
         $frm->addHiddenField('', 'usradd_place_id', '');
         $frm->addRequiredField(Label::getLabel('LBL_Street'), 'usradd_address', '');
         $fld = $frm->addRequiredField(Label::getLabel('LBL_Phone'), 'usradd_phone');
         $fld->requirements()->setRegularExpressionToValidate(AppConstant::PHONE_NO_REGEX);
         $fld->requirements()->setCustomErrorMessage(Label::getLabel('LBL_PHONE_NO_VALIDATION_MSG'));
-        $fld = $frm->addSelectBox(Label::getLabel('LBL_State'), 'usradd_state_id', $data, '', [], '');
+        $fld = $frm->addSelectBox(Label::getLabel('LBL_State'), 'usradd_state_id', $data, 0, [], '');
         $fld->requirements()->setRequired(true);
         $frm->addRequiredField(Label::getLabel('LBL_City'), 'usradd_city');
         $frm->addRequiredField(Label::getLabel('LBL_Zipcode'), 'usradd_zipcode');

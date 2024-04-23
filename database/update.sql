@@ -758,7 +758,6 @@ DELETE FROM `tbl_attached_files` WHERE file_type = 55 AND file_record_id > (SELE
 
 
 
-
 DELETE From `tbl_language_labels` WHERE `label_key` = 'LBL_ENABLE_OFFLINE_CLASS';
 DELETE From `tbl_language_labels` WHERE `label_key` = 'LBL_ENABLE_OFFLINE_LESSON';
 DELETE FROM `tbl_configurations` WHERE `conf_name` = 'CONF_ENABLE_OFFLINE_CLASS';
@@ -1902,3 +1901,34 @@ DELETE FROM `tbl_language_labels` WHERE `label_key` = '' AND `label_caption` = '
 INSERT INTO `tbl_countries` (`country_id`, `country_code`, `country_identifier`, `country_dial_code`, `country_active`) VALUES (NULL, 'NG', 'Nigeria', '+234', '1'); 
 INSERT INTO `tbl_countries_lang` (`countrylang_country_id`, `countrylang_lang_id`, `country_name`) VALUES ((SELECT `country_id` FROM `tbl_countries` WHERE `country_code` = 'NG'), '1', 'Nigeria');
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-4.9.8.20240422' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+
+INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `applbl_value`) VALUES (NULL, '1', 'appTimeZoneAm', 'AM'), (NULL, '1', 'appTimeZonePM', 'PM');
+
+INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `applbl_value`) VALUES (NULL, '2', 'appTimeZoneAm', 'أكون'), (NULL, '2', 'appTimeZonePM', 'مساءً');
+
+
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appOfflineSessions';
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appMyOrders';
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appWithdraws';
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appMyNotes';
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appGiftCards';
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appFavourites';
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appAddresses';
+DELETE FROM `tbl_app_labels` WHERE `tbl_app_labels`.`applbl_key` = 'appPayments';
+INSERT INTO `tbl_app_labels` (`applbl_lang_id`, `applbl_key`, `applbl_value`) VALUES
+(1, 'appOfflineSessions', 'Offline Sessions'),
+(2, 'appOfflineSessions', 'جلسات دون اتصال'),
+(1, 'appMyOrders', 'My Orders'),
+(2, 'appMyOrders', 'طلباتي'),
+(1, 'appWithdraws', 'Withdraws'),
+(2, 'appWithdraws', 'ينسحب'),
+(1, 'appMyNotes', 'My Notes'),
+(2, 'appMyNotes', 'ملاحظاتي'),
+(1, 'appGiftCards', 'Gift Cards'),
+(2, 'appGiftCards', 'بطاقات الهدايا'),
+(1, 'appFavourites', 'Favourites'),
+(2, 'appFavourites', 'المفضلة'),
+(1, 'appAddresses', 'Addresses'),
+(2, 'appAddresses', 'عناوين'),
+(1, 'appPayments', 'Payments'),
+(2, 'appPayments', 'المدفوعات');

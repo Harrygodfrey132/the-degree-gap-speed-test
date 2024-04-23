@@ -5020,8 +5020,10 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
   padding: var(--padding-3);
   color: var(--color-primary);
   font-weight: 600;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--color-primary);
+  -webkit-text-decoration-style: dotted;
+          text-decoration-style: dotted;
+  -webkit-text-decoration-color: var(--color-primary);
+          text-decoration-color: var(--color-primary);
   text-decoration: underline;
   white-space: nowrap; }
   @media (min-width: 1199px) {
@@ -5480,7 +5482,8 @@ body[dir="rtl"] .quote-slider .quote .quote__content .quote__icon, body[dir="rtl
     color: var(--color-third);
     font-weight: var(--font-weight-medium);
     text-decoration: underline;
-    text-decoration-style: dashed;
+    -webkit-text-decoration-style: dashed;
+            text-decoration-style: dashed;
     text-underline-offset: 3px;
     cursor: pointer;
     padding: var(--padding-2); }

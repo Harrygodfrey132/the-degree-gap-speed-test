@@ -147,6 +147,13 @@ class ReferController extends DashboardController
 
     public function redeemPoints()
     {
+        if (!$this->validateReferRequest()) {
+            if (API_CALL) {
+                MyUtility::dieJsonError(Label::getLabel('LBL_REFERRAL_REWARDS_MODULE_DISBALE_BY_ADMIN'));
+            }
+            FatUtility::exitWithErrorCode(404);
+        }
+
         if ($this->siteUserType == USER::AFFILIATE) {
             MyUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }

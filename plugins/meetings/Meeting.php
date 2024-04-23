@@ -462,7 +462,7 @@ class Meeting extends FatModel
             if ($returnStatus) {
                 return false;
             }
-            if (FatUtility::isAjaxCall()) {
+            if (FatUtility::isAjaxCall() || API_CALL) {
                 FatUtility::dieJsonError($msg);
             } else {
                 Message::addErrorMessage($msg);
@@ -487,7 +487,7 @@ class Meeting extends FatModel
                 if ($returnStatus) {
                     return false;
                 }
-                if (FatUtility::isAjaxCall()) {
+                if (FatUtility::isAjaxCall() || API_CALL) {
                     FatUtility::dieJsonError($msg);
                 } else {
                     Message::addErrorMessage($msg);
