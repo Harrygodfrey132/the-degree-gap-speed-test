@@ -1,100 +1,3 @@
-
-## TV-4.9.8.20240422
-
-Tasks:
-
-    Task-119122 - Feedback pointers
-        - Delete blank label entry from labels list
-        - Online/offline label for classes, lessons and packages.
-
-Fixes:
-
-    #082743 - Nigeria country missing
-    #082510 - Some Content related issues in the platform
-    #082496 - The site name and link are not dynamic in the copyright text
-    #082407 - Back to top icon overlapped by chat icon
-    #081914 - Course reviews page lang data is not available
-    #081872 - Buttons are not aligned properly in the email template setup form
-    #081863 - Space is not available between the content in view issue detail in RTL
-    #081861 - Tick mark and arrow icon issues in RTL mode
-    #081844 - Content is not fully visible on the tooltip if it is long on the forum page
-
-## TV-4.9.7.20240417
-
-Tasks:
-
-    Task-119122 - Feedback pointers
-        => Update labels for offline sessions option on checkout.
-        => Display zero reward points also on the refer and earn page.
-        => Help Text button design in admin. Updated color to highlight.
-        => Do not display a demo popup if the checkout popup is already open.
-        => Remove "Plus" keyword from elearning meta details.
-        => Chats - Allow more text file types.
-        => Enter classroom icon for online sessions can be updated.
-        => In sessions listing, added a round flag to showcase the type of lesson i.e Offline and Online.
-        => Remove "Overview" keyword from admin dashboard stats. 
-
-Fixes:
-
-    #082512 - There should be some heading or help text about which image is for what type of device
-    #082503 - A few images are not available in Arabic and Spanish languages
-    #082502 - The country's identifiers are coming as names in English, Arabic and Spanish languages
-    #082499 - Course language names are not available by default
-    #082498 - Blog posts are not available but their SEO URLs are available
-    #082496 - The site name and link are not dynamic in the copyright text
-    #082429 - Space is missing between count and text in the admin dashboard
-    #082428 - Report regenerate content is not aligned with other content in sales and settlement reports
-    #082427 - Revenues are not coming in currency format in the exported affiliate report
-    #082426 - Variables are not rendering correctly on the admin earnings page
-    #082381 - Images are not correct when resetting the "services what we offering" content to the default
-    #082380 - In the sitemap, the page identifier is coming instead of the name
-    #082379 - Records display order is different in language labels exported file
-    #082378 - Video content SEO URL is different in the Spanish language
-    #082376 - The logo and heading are not proper on the admin reset password page. Also the sub-heading is not relevant
-    #081873 - The table row line is not coming if there is only one language selected in the price tab
-    #081846 - Question comment count alignment is incorrect on the question detail page
-    #081747 - Banner content alignment is incorrect in the blog listing page in RTL
-
-## TV-4.9.6.20240412
-
-Tasks:
-
-    NA
-
-Fixes:
-
-    #082561 - Unable to delete blog categorie(s) that do not have any blog post linked with them
-    #082500 - The empty mailto link is available on the admin email address
-    #082403 - Processing message is shown twice
-    #082376 - The logo and heading are not proper on the admin reset password page. Also the sub-heading is not relevant
-    #082375 - Records display order is different in the app labels exported file
-    #082373 - A category is attached by default with a newly added blog post
-    #082369 - The blog post "added date" is not coming in the exported file
-    #082364 - The global commission history option is not available in commission settings
-    #082357 - Warnings are coming after adding random details on general settings > third-party APIs
-    #082282 - Course tags are not coming properly in the course approval request detail
-    #082280 - The “Netherlands Antilles” country icon is not available
-    #082279 - Packages are also coming in classes listing if search with teacher name in the keyword field
-    #082278 - The delete option is coming with the newly added teach language media
-    #082276 - If adding a slash after the domain in the external page field, the frontend URL is incorrect
-    #082273 - A random video title is coming after adding new video content
-    #082272 - A random image is coming by default with the newly added blog post
-    #082242 - Day and months labels not converting into other languages.
-    #082165 - Column sequence is not the same in the exported file of states
-    #082164 - Discount and reward points help text is coming always when the teacher provides issue resolution
-    #082154 - Tutor lsting not coming properly as per the parameters defined.
-    #081998 - The warning is coming when the teacher is deleting message attachment
-    #081995 - The amount is coming incorrect in notification after reward points are redeemed
-    #081913 - Twitter's old logo is coming in the emails
-    #081911 - Random biography is coming when viewing the learner details in admin panel
-    #081910 - Content is not coming properly on the Apply to Teach page
-    #081877 - A deprecated error is coming on the price filter on the teacher and course listing
-    #081875 - Add loader when teacher and affiliate doing registration
-    #081866 - The tags sequence is different in the forum listing and detail page
-    #081842 - The user is unable to apply reward points when booking a course from the favorite course page
-    #081747 - Banner content alignment is incorrect in the blog listing page in RTL
-
-
 ## RV-4.2 (18-03-2024)
 
 Features:
@@ -139,7 +42,12 @@ Fixes:
 	#076623 - No further action can be performed when Sub Admin logins without Admin Dashboard permission
 	#076668 - Teacher profile page is loaded partially
 	#076619 - 404 on wallet payment with subscription
-
+    #082561 - Unable to delete blog categorie(s) that do not have any blog post linked with them
+    #082403 - Processing message is shown twice
+    #082242 - Day and months labels not converting into other languages.
+    #082154 - Tutor lsting not coming properly as per the parameters defined.
+    #082743 - Nigeria country missing
+    #082407 - Back to top icon overlapped by chat icon
 
 ## TV-4.9.5.20240314
 

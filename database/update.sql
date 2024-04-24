@@ -1932,3 +1932,5 @@ INSERT INTO `tbl_app_labels` (`applbl_lang_id`, `applbl_key`, `applbl_value`) VA
 (2, 'appAddresses', 'عناوين'),
 (1, 'appPayments', 'Payments'),
 (2, 'appPayments', 'المدفوعات');
+
+UPDATE `tbl_configurations` SET `conf_val` = 'RV-4.2' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
