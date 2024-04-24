@@ -127,13 +127,13 @@ The following technical requirements are needed to set up Yo!Coach:
     Download and unzip user-uploads to root directory and then remove `user-uploads.zip`.
 
 		URLs:
-		Language        https://download.yo-coach.com/4.1/language/user-uploads.zip
-		Business        https://download.yo-coach.com/4.1/business/user-uploads.zip
-		Elearning       https://download.yo-coach.com/4.1/elearning/user-uploads.zip
-		Online Tutoring https://download.yo-coach.com/4.1/tutoring/user-uploads.zip
-		Wellness        https://download.yo-coach.com/4.1/wellness/user-uploads.zip
+		Language        https://download.yo-coach.com/4.2/language/user-uploads.zip
+		Business        https://download.yo-coach.com/4.2/business/user-uploads.zip
+		Elearning       https://download.yo-coach.com/4.2/elearning/user-uploads.zip
+		Online Tutoring https://download.yo-coach.com/4.2/tutoring/user-uploads.zip
+		Wellness        https://download.yo-coach.com/4.2/wellness/user-uploads.zip
 
-		wget <URL>
+		wget --http-user=USERNAME --http-password=PASSWORD <URL>
 		unzip user-uploads.zip -d .
 		rm user-uploads.zip
 
@@ -152,12 +152,12 @@ The following technical requirements are needed to set up Yo!Coach:
 
     **Note:** For niche specific installations, download the required database from the following links, import and remove the file.
 
-		Business        https://download.yo-coach.com/4.1/business/sample.sql
-		Elearning       https://download.yo-coach.com/4.1/elearning/sample.sql
-		Online Tutoring https://download.yo-coach.com/4.1/tutoring/sample.sql
-		Wellness        https://download.yo-coach.com/4.1/wellness/sample.sql
+		Business        https://download.yo-coach.com/4.2/business/sample.sql
+		Elearning       https://download.yo-coach.com/4.2/elearning/sample.sql
+		Online Tutoring https://download.yo-coach.com/4.2/tutoring/sample.sql
+		Wellness        https://download.yo-coach.com/4.2/wellness/sample.sql
 
-		wget <URL>
+		wget --http-user=USERNAME --http-password=PASSWORD <URL>
 		mysql -u mysqlUsername -p mysqlDatabase < sample.sql
 		mysqlPassword
 		rm sample.sql
