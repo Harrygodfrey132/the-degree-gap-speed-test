@@ -28,9 +28,62 @@ class ImageController extends MyAppController
      */
     public function show($fileType, $recordId = 0, $size = '', $langId = 0)
     {
+        if (!$this->canAccess($fileType, $recordId)) {
+            FatUtility::exitWithErrorCode(404);
+        }
         $langId = empty($langId) ? MyUtility::getSiteLangId() : $langId;
         $file = new Afile(FatUtility::int($fileType), $langId);
         $file->showByRecordId($size, FatUtility::int($recordId));
+    }
+
+    /**
+     * Validate if files can be accessed or not
+     *
+     * @param integer $fileType
+     * @param integer $recordId
+     * @return void
+     */
+    private function canAccess(int $fileType, int $recordId)
+    {
+        $restrictedTypes = [
+            Afile::TYPE_TEACHER_APPROVAL_PROOF,
+            Afile::TYPE_USER_QUALIFICATION_FILE,
+            Afile::TYPE_LESSON_PLAN_FILE,
+            Afile::TYPE_BLOG_CONTRIBUTION,
+            Afile::TYPE_MESSAGE_ATTACHMENT,
+            Afile::TYPE_ORDER_PAY_RECEIPT,
+            Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE,
+            Afile::TYPE_CERTIFICATE_IMAGE,
+            Afile::TYPE_CERTIFICATE_PDF,
+            Afile::TYPE_COURSE_LECTURE_VIDEO,
+        ];
+        if (!in_array($fileType, $restrictedTypes)) {
+            return true;
+        }
+        switch ($fileType) {
+            case Afile::TYPE_TEACHER_APPROVAL_PROOF:
+                if (!isset($_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id']) || $_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id'] != $recordId) {
+                    return false;
+                }
+            case Afile::TYPE_USER_QUALIFICATION_FILE:
+                if (
+                    !isset($_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id']) ||
+                    UserQualification::getAttributesById($recordId, 'uqualification_user_id') != $_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id']
+                ) {
+                    return false;
+                }
+            case Afile::TYPE_LESSON_PLAN_FILE:
+            case Afile::TYPE_BLOG_CONTRIBUTION:
+            case Afile::TYPE_MESSAGE_ATTACHMENT:
+            case Afile::TYPE_ORDER_PAY_RECEIPT:
+            case Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE:
+            case Afile::TYPE_CERTIFICATE_IMAGE:
+            case Afile::TYPE_CERTIFICATE_PDF:
+            case Afile::TYPE_COURSE_LECTURE_VIDEO:
+                return false;
+            break;
+        }
+        return true;
     }
 
     /**
@@ -54,6 +107,9 @@ class ImageController extends MyAppController
      */
     public function download($fileType, $recordId)
     {
+        if (!$this->canAccess($fileType, $recordId)) {
+            FatUtility::exitWithErrorCode(404);
+        }
         $file = new Afile(FatUtility::int($fileType), MyUtility::getSiteLangId());
         $file->downloadByRecordId(FatUtility::int($recordId));
     }
@@ -81,18 +137,6 @@ class ImageController extends MyAppController
          */
         $file = new Afile(0);
         $file->displayOriginalImage('editor/' . $fileNamewithPath);
-    }
-
-    /**
-     * Show Image
-     * 
-     * @param int $fileType
-     * @param int $recordId
-     */
-    public function showVideo($fileType, $recordId, $langId = 0)
-    {
-        $file = new Afile(FatUtility::int($fileType), $langId);
-        $file->showVideo(FatUtility::int($recordId));
     }
 
     /**
