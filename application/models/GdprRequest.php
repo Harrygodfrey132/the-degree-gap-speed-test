@@ -159,6 +159,10 @@ class GdprRequest extends MyAppModel
             $db->rollbackTransaction();
             return false;
         }
+        if (!$this->removeCommissionSettings($userId)) {
+            $db->rollbackTransaction();
+            return false;
+        }
         $this->sendStatusUpdateMailToUser($userData, $status);
         $db->commitTransaction();
         return true;
@@ -438,6 +442,37 @@ class GdprRequest extends MyAppModel
     {
         $stmt = ['smt' => 'apptkn_user_id = ?', 'vals' => [$userId]];
         if (!FatApp::getDb()->deleteRecords(AppToken::DB_TBL, $stmt)) {
+            $this->error = FatApp::getDb()->getError();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Remove App Tokens
+     * 
+     * @param int $userId
+     * @return bool
+     */
+    private function removeCommissionSettings(int $userId): bool
+    {
+        $stmt = ['smt' => 'comm_user_id = ?', 'vals' => [$userId]];
+        if (!FatApp::getDb()->deleteRecords(Commission::DB_TBL, $stmt)) {
+            $this->error = FatApp::getDb()->getError();
+            return false;
+        }
+        $stmt = ['smt' => 'comhis_user_id = ?', 'vals' => [$userId]];
+        if (!FatApp::getDb()->deleteRecords(Commission::DB_TBL_HISTORY, $stmt)) {
+            $this->error = FatApp::getDb()->getError();
+            return false;
+        }
+        $stmt = ['smt' => 'afcomm_user_id = ?', 'vals' => [$userId]];
+        if (!FatApp::getDb()->deleteRecords(AffiliateCommission::DB_TBL, $stmt)) {
+            $this->error = FatApp::getDb()->getError();
+            return false;
+        }
+        $stmt = ['smt' => 'afcomhis_user_id = ?', 'vals' => [$userId]];
+        if (!FatApp::getDb()->deleteRecords(AffiliateCommission::DB_TBL_HISTORY, $stmt)) {
             $this->error = FatApp::getDb()->getError();
             return false;
         }
