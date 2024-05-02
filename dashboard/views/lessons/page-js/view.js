@@ -5,7 +5,7 @@
         var apiCall = api ? '/api' : '';
         meetUrl = apiCall + meeting.meet_join_url;
         if (joinFromApp) {
-            window.open(meetUrl, "_blank");
+            window.open(meeting.meet_app_url, "_blank");
         } else if (parseInt(meeting.metool_iframe) != 1) {
             window.open(meetUrl, "_blank");
         } else {
