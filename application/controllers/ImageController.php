@@ -54,7 +54,6 @@ class ImageController extends MyAppController
             Afile::TYPE_ORDER_PAY_RECEIPT,
             Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE,
             Afile::TYPE_CERTIFICATE_IMAGE,
-            Afile::TYPE_CERTIFICATE_PDF,
             Afile::TYPE_COURSE_LECTURE_VIDEO,
         ];
         if (!in_array($fileType, $restrictedTypes)) {
@@ -78,7 +77,6 @@ class ImageController extends MyAppController
             case Afile::TYPE_ORDER_PAY_RECEIPT:
             case Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE:
             case Afile::TYPE_CERTIFICATE_IMAGE:
-            case Afile::TYPE_CERTIFICATE_PDF:
             case Afile::TYPE_COURSE_LECTURE_VIDEO:
                 return false;
             break;
