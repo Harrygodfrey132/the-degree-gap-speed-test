@@ -160,7 +160,7 @@ class PlansController extends DashboardController
         }
         $planId = $plan->getMainTableRecordId();
         for ($i = 0; $i < count($_FILES['plan_file']['name']); $i++) {
-            if (!empty($_FILES['plan_file']['tmp_name'][$i])) {
+            if (!empty($_FILES['plan_file']['name'][$i])) {
                 $fileData = [
                     'name' => $_FILES['plan_file']['name'][$i],
                     'type' => $_FILES['plan_file']['type'][$i],

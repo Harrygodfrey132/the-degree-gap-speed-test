@@ -291,9 +291,6 @@ class ContentPagesController extends AdminBaseController
         if (!$file_type || !$pageId) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        if (!is_uploaded_file($_FILES['file']['tmp_name'])) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_PLEASE_SELECT_A_FILE'));
-        }
         $file = new Afile(Afile::TYPE_CPAGE_BACKGROUND_IMAGE, $lang_id);
         if (!$file->saveFile($_FILES['file'], $pageId, true)) {
             FatUtility::dieJsonError($file->getError());

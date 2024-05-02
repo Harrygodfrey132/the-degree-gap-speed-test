@@ -447,7 +447,7 @@ class ClassesController extends DashboardController
             $post['grpcls_slug'] = CommonHelper::seoUrl($post['grpcls_slug']);
         }
         $form = $this->getAddForm(true);
-        $post['grpcls_slug'] = MyUtility::createSlug($post['grpcls_slug']);
+        $post['grpcls_slug'] = MyUtility::createSlug($post['grpcls_slug'] ?? '');
         if (!$post = $form->getFormDataFromArray($post + $_FILES, ['grpcls_address_id', 'grpcls_offline'])) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }

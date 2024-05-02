@@ -166,7 +166,7 @@ class CertificatesController extends AdminBaseController
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
         
-        if (!$code = CertificateTemplate::getAttributesById($post['certpl_id'], 'certpl_code')) {
+        if (!$code = CertificateTemplate::getAttributesById(FatApp::getPostedData('certpl_id', FatUtility::VAR_INT, 0), 'certpl_code')) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
 

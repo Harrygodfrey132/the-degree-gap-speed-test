@@ -248,7 +248,7 @@ class CoursesController extends DashboardController
     public function setupMedia()
     {
         $file = new Afile(Afile::TYPE_COURSE_IMAGE);
-        $image = $file->getFile(FatApp::getPostedData('course_id'));
+        $image = $file->getFile(FatApp::getPostedData('course_id', FatUtility::VAR_INT, 0));
         $frm = $this->getMediaForm($image['file_id'] ?? 0);
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));

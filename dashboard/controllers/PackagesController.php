@@ -118,7 +118,7 @@ class PackagesController extends DashboardController
     {
         $form = $this->getForm(true);
         $post = FatApp::getPostedData() + $_FILES;
-        $post['grpcls_slug'] = MyUtility::createSlug($post['grpcls_slug']);
+        $post['grpcls_slug'] = MyUtility::createSlug($post['grpcls_slug'] ?? '');
         if (!$post = $form->getFormDataFromArray($post, ['grpcls_address_id', 'grpcls_offline'])) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }

@@ -228,11 +228,7 @@ class TeacherController extends DashboardController
             $db->rollbackTransaction();
             FatUtility::dieJsonError($qualification->getError());
         }
-        if (!empty($_FILES['certificate']['tmp_name'])) {
-            if (!is_uploaded_file($_FILES['certificate']['tmp_name'])) {
-                $db->rollbackTransaction();
-                FatUtility::dieJsonError(Label::getLabel('LBL_PLEASE_SELECT_A_FILE'));
-            }
+        if (!empty($_FILES['certificate']['name'])) {
             $file = new Afile(Afile::TYPE_USER_QUALIFICATION_FILE);
             if (!$file->saveFile($_FILES['certificate'], $qualification->getMainTableRecordId(), true)) {
                 $db->rollbackTransaction();

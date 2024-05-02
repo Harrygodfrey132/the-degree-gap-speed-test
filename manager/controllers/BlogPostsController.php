@@ -435,9 +435,6 @@ class BlogPostsController extends AdminBaseController
         if (empty($post)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST_OR_FILE_NOT_SUPPORTED'));
         }
-        if (!is_uploaded_file($_FILES['file']['tmp_name'])) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_PLEASE_SELECT_A_FILE'));
-        }
         $file = new Afile(Afile::TYPE_BLOG_POST_IMAGE, $langId);
         if (!$file->saveFile($_FILES['file'], $postId)) {
             FatUtility::dieJsonError($file->getError());

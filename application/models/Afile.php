@@ -163,6 +163,10 @@ class Afile extends FatModel
      */
     public function saveFile(array $file, int $recordId, bool $unique = false): bool
     {
+        if (!is_uploaded_file($file['tmp_name'])) {
+            $this->error = Label::getLabel('LBL_FILE_CANNOT_BE_UPLOADED');
+            return false;
+        }
         if (!$this->validateUploadedFile($file)) {
             return false;
         }

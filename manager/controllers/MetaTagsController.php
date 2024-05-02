@@ -300,8 +300,8 @@ class MetaTagsController extends AdminBaseController
         if (empty($metaTag) || in_array($metaTag['meta_type'], [MetaTag::META_GROUP_GRP_CLASS, MetaTag::META_GROUP_TEACHER])) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        $langId = FatUtility::int($post['lang_id']);
-        if (!is_uploaded_file($_FILES['file']['tmp_name'])) {
+        $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
+        if (empty($_FILES['file']['name'])) {
             FatUtility::dieJsonError(Label::getLabel('MSG_PLEASE_SELECT_A_FILE'));
         }
         $file = new Afile(Afile::TYPE_OPENGRAPH_IMAGE, $langId);

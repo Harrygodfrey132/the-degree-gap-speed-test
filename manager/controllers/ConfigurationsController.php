@@ -152,7 +152,7 @@ class ConfigurationsController extends AdminBaseController
     {
         $this->objPrivilege->canEditGeneralSettings();
         $post = FatApp::getPostedData();
-        $frmType = FatUtility::int($post['form_type']);
+        $frmType = FatApp::getPostedData('form_type', FatUtility::VAR_INT, 0);
         if (1 > $frmType) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
@@ -362,9 +362,6 @@ class ConfigurationsController extends AdminBaseController
         }
         if (!in_array($fileType, $allowedFileTypeArr)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
-        }
-        if (!is_uploaded_file($_FILES['file']['tmp_name'])) {
-            FatUtility::dieJsonError(Label::getLabel('MSG_PLEASE_SELECT_A_FILE'));
         }
         $file = new Afile($fileType, $lang_id);
         if (!$file->saveFile($_FILES['file'], 0, true)) {
