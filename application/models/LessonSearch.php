@@ -279,7 +279,8 @@ class LessonSearch extends YocoachSearch
             $lessonData[] = [
                 'start' => MyDate::formatDate($lesson['ordles_lesson_starttime']),
                 'end' => MyDate::formatDate($lesson['ordles_lesson_endtime']),
-                'title' => str_replace(['{teach-lang}', '{n}'], [$langName, $lesson['ordles_duration']], $title)
+                'title' => str_replace(['{teach-lang}', '{n}'], [$langName, $lesson['ordles_duration']], $title),
+                'className' => ($lesson['ordles_offline'] == AppConstant::YES) ? 'fc-offline' : 'fc-online'
             ];
         }
         return $lessonData;

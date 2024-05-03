@@ -183,7 +183,7 @@ class ClassesController extends DashboardController
         $srch->addMultipleFields([
             'IFNULL(gclang.grpcls_title, grpcls.grpcls_title) as title',
             'grpcls.grpcls_start_datetime as start',
-            'grpcls.grpcls_end_datetime as end'
+            'grpcls.grpcls_end_datetime as end', 'grpcls_offline'
         ]);
         $db = FatApp::getDb();
         $resultSet = $srch->getResultSet();
@@ -191,6 +191,7 @@ class ClassesController extends DashboardController
         while ($row = $db->fetch($resultSet)) {
             $row['start'] = MyDate::formatDate($row['start']);
             $row['end'] = MyDate::formatDate($row['end']);
+            $row['className'] = ($row['grpcls_offline'] == AppConstant::YES) ? 'fc-offline' : 'fc-online';
             $response[] = $row;
         }
         FatUtility::dieJsonSuccess(['data' => $response]);

@@ -112,7 +112,7 @@ class LessonsController extends DashboardController
         }
         $srch = new LessonSearch($this->siteLangId, $this->siteUserId, $this->siteUserType);
         $srch->addMultipleFields(['ordles_type', 'ordles_tlang_id', 'ordles_duration',
-            'ordles_lesson_starttime', 'ordles_lesson_endtime']);
+            'ordles_lesson_starttime', 'ordles_lesson_endtime', 'ordles_offline']);
         $srch->applySearchConditions($post);
         $srch->applyPrimaryConditions();
         $srch->doNotCalculateRecords();

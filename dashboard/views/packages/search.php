@@ -60,9 +60,6 @@ if (count($packages) == 0) {
                                     <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_ENTRY_FEE') . ' : ' . MyUtility::formatMoney($package['grpcls_entry_fee']); ?></span>
                                     <span class="card-landscape__status badge color-primary badge--curve badge--small margin-left-0"><?php echo Label::getLabel('LBL_BOOKED_SEATS') . ' : ' . $package['grpcls_booked_seats'] . '/' . $package['grpcls_total_seats']; ?></span>
                                 <?php } ?>
-                                <?php if ($package['grpcls_offline'] == AppConstant::YES) { ?>
-                                    <span class="card-landscape__status badge bg-green-40 badge--curve badge--small margin-left-0"><?php echo AppConstant::getServiceType($package['grpcls_offline']); ?></span>
-                                <?php } ?>
                             </div>
                         </div>
                     </div>
