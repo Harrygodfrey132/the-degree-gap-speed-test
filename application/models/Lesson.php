@@ -932,6 +932,7 @@ class Lesson extends MyAppModel
         
         $count = 0;
         $list = '';
+								
         $lesson = current($lessons);
         foreach ($lessons as $record) {
             if (empty($record['ordles_lesson_starttime'])) {
@@ -951,12 +952,14 @@ class Lesson extends MyAppModel
         if (empty($list)) {
             return true;
         }
-        $list = '<tr>                                                                                        
+        $list = '<table style="border:1px solid #ddd; border-collapse:collapse; width:100%" cellspacing="0" cellpadding="0" border="0">
+        <tr>                                                                                        
                 <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Lesson Name</td>
                 <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Scheduled On</td>
                 <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Time Slot</td>
                 <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Comment</td>
-            </tr>' . $list;
+            </tr>' . $list . '</table>';
+        
         $link = MyUtility::makeUrl('lessons', '', [], CONF_WEBROOT_DASHBOARD);
         $vars = [
             '{lesson_count}' => $count,

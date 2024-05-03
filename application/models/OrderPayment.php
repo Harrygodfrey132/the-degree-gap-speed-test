@@ -270,9 +270,7 @@ class OrderPayment extends FatModel
             $this->error = $mail->getError();
             return false;
         }
-        $langId = MyUtility::getSystemLanguage()['language_id'] ?? 1;
-        $mail = new FatMailer($langId, 'order_paid_to_admin');
-
+        $mail = new FatMailer(FatApp::getConfig("CONF_DEFAULT_LANG"), 'order_paid_to_admin');
         $mail->setVariables($variables);
         if (!$mail->sendMail([FatApp::getConfig('CONF_SITE_OWNER_EMAIL')])) {
             $this->error = $mail->getError();
