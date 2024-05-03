@@ -290,9 +290,6 @@ class TestimonialsController extends AdminBaseController
         if (!$testimonialId) {
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
-        if (!is_uploaded_file($_FILES['file']['tmp_name'])) {
-            FatUtility::dieJsonError(Label::getLabel('MSG_Please_Select_A_File'));
-        }
         $file = new Afile(Afile::TYPE_TESTIMONIAL_IMAGE);
         if (!$file->saveFile($_FILES['file'], $testimonialId, true)) {
             FatUtility::dieJsonError($file->getError());

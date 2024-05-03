@@ -78,7 +78,6 @@ $(document).ready(function () {
         if (!$(frm).validate()) {
             return;
         }
-        fcom.process();
         var data = new FormData(frm);
         fcom.ajaxMultipart(fcom.makeUrl('Slides', 'setupMedia'), data, function (response) {
             let element = $('.tabs-nav a.active').parent().next('li');

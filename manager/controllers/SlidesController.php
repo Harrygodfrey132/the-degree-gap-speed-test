@@ -168,10 +168,9 @@ class SlidesController extends AdminBaseController
         $db = FatApp::getDb();
         $db->startTransaction();
         foreach (Slide::getDisplaysArr() as $type => $display) {
-            if (empty($post['slide_image_' . $type]['tmp_name'])) {
+            if (empty($post['slide_image_' . $type]['name'])) {
                 continue;
             }
-
             $file = new Afile($type, $post['lang_id']);
             if (!$file->saveFile($post['slide_image_' . $type], $post['slide_id'], true)) {
                 FatUtility::dieJsonError($file->getError());

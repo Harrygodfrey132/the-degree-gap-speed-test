@@ -332,7 +332,7 @@ class TeachLanguageController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $type = FatApp::getPostedData('imageType', FatUtility::VAR_INT, Afile::TYPE_TEACHING_LANGUAGES);
-        if (!is_uploaded_file($_FILES['file']['tmp_name'])) {
+        if (empty($_FILES['file']['name'])) {
             FatUtility::dieJsonError(Label::getLabel('MSG_Please_Select_A_File'));
         }
         $file = new Afile($type);
@@ -341,7 +341,7 @@ class TeachLanguageController extends AdminBaseController
         }
         FatUtility::dieJsonSuccess([
             'tlang_id' => $tlanguageId,
-            'msg' => $_FILES['file']['name'] . Label::getLabel('MSG_FILE_UPLOADED_SUCCESSFULLY')
+            'msg' => Label::getLabel('MSG_FILE_UPLOADED_SUCCESSFULLY')
         ]);
     }
 

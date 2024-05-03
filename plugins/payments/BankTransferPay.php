@@ -123,7 +123,7 @@ class BankTransferPay extends Payment implements PaymentInterface
         $recordId = $record->getId();
         $langId = MyUtility::getSystemLanguage()['language_id'] ?? 1;
         $mail = new FatMailer($langId, 'bank_transfer_payment_detail');
-        if (!empty($_FILES['bnktras_receipt']['tmp_name'])) {
+        if (!empty($_FILES['bnktras_receipt']['name'])) {
             $file = new Afile(Afile::TYPE_ORDER_PAY_RECEIPT);
             if (!$file->saveFile($_FILES['bnktras_receipt'], $recordId, true)) {
                 $this->error = $file->getError();
