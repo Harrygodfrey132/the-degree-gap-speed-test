@@ -105,8 +105,10 @@ if (!empty($upComingClasses)) {
         ]);
     }
     $classStartUnix = $classes[0]['grpcls_starttime_unix'];
-    if (!empty($lessonStartUnix) && $lessonStartUnix > $classStartUnix) {
+    if (empty($upComingLessons) || (!empty($lessonStartUnix) && $lessonStartUnix > $classStartUnix)) {
         $upcomingSession = $classes[0];
+        $upcomingSession['offline_session'] = $upcomingSession['offline'];
+        unset($upcomingSession['offline']);
     }
 }
 
@@ -191,7 +193,7 @@ $detail = [
         'lists' => array_values($topRatedTeachers)
     ],
     [
-        'title' => Label::getLabel('LBL_PROFILE_INFO'),
+        'title' => 'Profile Info',
         'layout_type' => '',
         'value' => $siteUser
     ],

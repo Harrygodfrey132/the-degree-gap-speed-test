@@ -52,8 +52,8 @@ class TeachersController extends MyAppController
         $srch->addCondition('testat.testat_qualification', '=', AppConstant::YES);
         $srch->addCondition('testat.testat_minprice', '>', 0);
         $srch->addCondition('testat.testat_maxprice', '>', 0);
-        $srch->addFld('IFNULL(MAX(testat_maxprice), 0) as maxPrice');
-        $srch->addFld('IFNULL(MIN(testat_minprice), 0) as minPrice');
+        $srch->addFld('MAX(testat_maxprice) as maxPrice');
+        $srch->addFld('MIN(testat_minprice) as minPrice');
         $srch->doNotCalculateRecords();
         $srch->doNotLimitRecords();
         $priceRange = FatApp::getDb()->fetch($srch->getResultSet());
