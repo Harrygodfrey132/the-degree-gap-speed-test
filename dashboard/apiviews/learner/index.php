@@ -139,6 +139,30 @@ if (isset($zoomVerificationStatus)) {
     $siteUser['zoom_verification_status'] = $zoomVerificationStatus;
 }
 unset($siteUser['profile_progress'], $siteUser['user_google_id'], $siteUser['user_facebook_id'], $siteUser['user_google_token'], $siteUser['user_facebook_token']);
+$lists = [
+        [
+            'title' => Label::getLabel('LBL_SCHEDULED_LESSONS'),
+            'value' => $schLessonCount,
+            'type' => 'scheduled_lessons'
+        ],
+        [
+            'title' => Label::getLabel('LBL_TOTAL_LESSONS'),
+            'value' => $totalLesson,
+            'type' => 'total_lessons',
+        ],
+        [
+            'title' => Label::getLabel('LBL_WALLET_BALANCE'),
+            'value' => MyUtility::formatMoney($walletBalance),
+            'type' => 'wallet_balance'
+        ]
+    ];
+if (FatApp::getConfig('CONF_GROUP_CLASSES_DISABLED', FatUtility::VAR_INT, 0)) {
+    $lists[] = [
+        'title' => Label::getLabel('LBL_TOTAL_CLASSES'),
+        'value' => $totalClasses,
+        'type' => 'total_classes',
+    ];
+}
 
 
 $detail = [
@@ -150,28 +174,7 @@ $detail = [
     [
         'title' => Label::getLabel('LBL_STATS'),
         'layout_type' => 'stats',
-        'lists' => [
-            [
-                'title' => Label::getLabel('LBL_SCHEDULED_LESSONS'),
-                'value' => $schLessonCount,
-                'type' => 'scheduled_lessons'
-            ],
-            [
-                'title' => Label::getLabel('LBL_TOTAL_LESSONS'),
-                'value' => $totalLesson,
-                'type' => 'total_lessons',
-            ],
-            [
-                'title' => Label::getLabel('LBL_TOTAL_CLASSES'),
-                'value' => $totalClasses,
-                'type' => 'total_classes',
-            ],
-            [
-                'title' => Label::getLabel('LBL_WALLET_BALANCE'),
-                'value' => MyUtility::formatMoney($walletBalance),
-                'type' => 'wallet_balance'
-            ]
-        ]
+        'lists' => $lists
     ],
     [
         'title' => Label::getLabel('LBL_MY_LESSONS'),
@@ -199,6 +202,13 @@ $detail = [
     ],
 ];
 if ($zoomVerificationRequired && (isset($zoomVerificationStatus) && ($zoomVerificationStatus != ZoomMeeting::ACC_SYNCED_AND_VERIFIED))) {
+    array_splice($detail, 2, 0, [[
+        'title' => Label::getLabel('LBL_ZOOM_STATUS'),
+        'layout_type' => 'zoom_status',
+        'lists' => []
+    ]]);
+}
+if (FatApp::getConfig('CONF_GROUP_CLASSES_DISABLED', FatUtility::VAR_INT, 0)) {
     array_splice($detail, 2, 0, [[
         'title' => Label::getLabel('LBL_ZOOM_STATUS'),
         'layout_type' => 'zoom_status',
