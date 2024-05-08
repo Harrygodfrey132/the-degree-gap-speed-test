@@ -38,3 +38,7 @@ INSERT INTO `tbl_app_labels` (`applbl_lang_id`, `applbl_key`, `applbl_value`) VA
 (1, 'appPayments', 'Payments'),
 (2, 'appPayments', 'المدفوعات');
 
+INSERT INTO `tbl_countries` (`country_id`, `country_code`, `country_identifier`, `country_dial_code`, `country_active`) VALUES (NULL, 'HK', 'Hong Kong', '+852', '1');
+INSERT INTO `tbl_countries_lang` (`countrylang_country_id`, `countrylang_lang_id`, `country_name`) VALUES
+((SELECT `country_id` FROM `tbl_countries` WHERE `country_code` = 'HK'), 2, 'هونغ كونغ'),
+((SELECT `country_id` FROM `tbl_countries` WHERE `country_code` = 'HK'), 1, 'Hong Kong');
