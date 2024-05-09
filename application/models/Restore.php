@@ -94,7 +94,7 @@ class Restore extends FatModel
         $rs = $db->query("SHOW TABLES FROM $this->restoreDb");
         while ($row = $rs->fetchArray()) {
             $tableName = $row[0];
-            if (in_array($tableName, ['tbl_availability', 'tbl_user_preferences'])) {
+            if (in_array($tableName, ['tbl_availability', 'tbl_user_preferences', 'tbl_user_settings'])) {
                 continue;
             }
             $db->query('TRUNCATE ' . $this->restoreDb . '.' . $tableName);

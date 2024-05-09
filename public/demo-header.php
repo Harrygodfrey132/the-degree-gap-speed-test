@@ -445,10 +445,10 @@ if (strpos($requestUrl, $mobileUrl) > -1) {
             }
         }, 1000);
     }
-    requestDemoPopup('DEMO_REQUEST1', 60);
+    /* requestDemoPopup('DEMO_REQUEST1', 60);
     requestDemoPopup('DEMO_REQUEST2', 180);
     requestDemoPopup('DEMO_REQUEST3', 300);
-    requestDemoPopup('DEMO_REQUEST4', 480);
+    requestDemoPopup('DEMO_REQUEST4', 480); */
 
     function closePreview() {
         $('.preview-header').slideUp();

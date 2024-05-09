@@ -32,7 +32,11 @@ class BotsController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('MSG_READ_PERMISSION_DENIED'));
         }
         $this->set('canEdit', $this->objPrivilege->canEditRobotsSection(true));
-        $this->set('frm', $this->getForm());
+        $frm = $this->getForm();
+        if (MyUtility::isDemoUrl()) {
+            MyUtility::maskAndDisableFormFields($frm, []);
+        }
+        $this->set('frm', $frm);
         $this->_template->render();
     }
 
