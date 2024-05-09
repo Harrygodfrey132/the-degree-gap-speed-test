@@ -132,7 +132,8 @@ class FatMailer extends FatModel
 
         $layout = $this->getLayout();
         $dir = Language::getAttributesById($this->langId, 'language_direction');
-        $this->setVariables(['{email_body}' => $tempalte['etpl_body'], '{dir}' => $dir]);
+        $class = ($dir == 'rtl') ? 'left' : 'right';
+        $this->setVariables(['{email_body}' => $tempalte['etpl_body'], '{dir}' => $dir, '{stylecls}' => $class]);
         $body = $this->replaceVariables($layout['etpl_body']);
 
         $this->setCommonVariables();
@@ -350,7 +351,7 @@ class FatMailer extends FatModel
             $url = empty($link) ? 'javascript:void(0)' : $link;
             $title = Label::getLabel('LBL_' . $name, $this->langId);
             $img = MyUtility::makeFullUrl('images', strtolower($name) . '.png', [], CONF_WEBROOT_FRONTEND);
-            $socialIcons .= '<a style="display:inline-block;vertical-align:top; width:35px; height:35px; margin:0 0 0 5px; border-radius:100%;" href="' . $url . '" ' . $target . '>'
+            $socialIcons .= '<a style="display:inline-block;vertical-align:top; width:35px; height:35px; margin:0 0 0 0; border-radius:100%;" href="' . $url . '" ' . $target . '>'
                     . '<img src="' . $img . '" style="width: 25px;height: 25px; margin:5px auto 0; display:block;" /></a>';
         }
         return $socialIcons;

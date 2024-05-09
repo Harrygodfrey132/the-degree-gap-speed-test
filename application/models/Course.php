@@ -1258,7 +1258,7 @@ class Course extends MyAppModel
             }
             $txn = new AdminTransaction($course['order_id'], AppConstant::COURSE);
             $comment = Label::getLabel('LBL_EARNINGS_ON_ORDER_COURSE_ID_:_') . $course['order_id'];
-            if (!$txn->logEarningTxn($earnings)) {
+            if (!$txn->logEarningTxn($earnings, $comment)) {
                 $this->error = $txn->getError();
                 return false;
             }

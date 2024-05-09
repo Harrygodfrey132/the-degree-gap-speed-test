@@ -954,10 +954,10 @@ class Lesson extends MyAppModel
         }
         $list = '<table style="border:1px solid #ddd; border-collapse:collapse; width:100%" cellspacing="0" cellpadding="0" border="0">
         <tr>                                                                                        
-                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Lesson Name</td>
-                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Scheduled On</td>
-                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Time Slot</td>
-                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">Comment</td>
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">' . Label::getLabel('LBL_LESSON_NAME', $lesson['teacher_lang_id']) . '</td>
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">' . Label::getLabel('LBL_SCHEDULED_ON', $lesson['teacher_lang_id']) . '</td>
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">' . Label::getLabel('LBL_TIME_SLOT', $lesson['teacher_lang_id']) . '</td>
+                <td style="padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;" width="25%">' . Label::getLabel('LBL_COMMENT', $lesson['teacher_lang_id']) . '</td>
             </tr>' . $list . '</table>';
         
         $link = MyUtility::makeUrl('lessons', '', [], CONF_WEBROOT_DASHBOARD);
