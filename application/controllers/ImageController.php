@@ -59,18 +59,21 @@ class ImageController extends MyAppController
         if (!in_array($fileType, $restrictedTypes)) {
             return true;
         }
+        $return = true;
         switch ($fileType) {
             case Afile::TYPE_TEACHER_APPROVAL_PROOF:
                 if (!isset($_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id']) || $_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id'] != $recordId) {
-                    return false;
+                    $return = false;
                 }
+                break;
             case Afile::TYPE_USER_QUALIFICATION_FILE:
                 if (
                     !isset($_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id']) ||
                     UserQualification::getAttributesById($recordId, 'uqualification_user_id') != $_SESSION[TeacherRequest::SESSION_ELEMENT]['user_id']
                 ) {
-                    return false;
+                    $return = false;
                 }
+                break;
             case Afile::TYPE_LESSON_PLAN_FILE:
             case Afile::TYPE_BLOG_CONTRIBUTION:
             case Afile::TYPE_MESSAGE_ATTACHMENT:
@@ -78,12 +81,12 @@ class ImageController extends MyAppController
             case Afile::TYPE_CERTIFICATE_BACKGROUND_IMAGE:
             case Afile::TYPE_CERTIFICATE_IMAGE:
             case Afile::TYPE_COURSE_LECTURE_VIDEO:
-                return false;
-            break;
+                $return = false;
+                break;
         }
-        return true;
+        return $return;
     }
-
+    
     /**
      * Show By Id
      *

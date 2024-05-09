@@ -131,6 +131,9 @@ class Plan extends MyAppModel
         if ($teacherId == $userId) {
             return true;
         }
+        if ($type == -1) {
+            return true;
+        }
 
         if ($type == AppConstant::LESSON) {
             $srch = new SearchBase(Plan::DB_TBL_LESSON, 'planles');
