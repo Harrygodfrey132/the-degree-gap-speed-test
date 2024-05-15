@@ -131,7 +131,7 @@ class Plan extends MyAppModel
         if ($teacherId == $userId) {
             return true;
         }
-        if ($type == -1) {
+        if ($type == -1 && $teacherId == $userId) {
             return true;
         }
 
