@@ -476,7 +476,8 @@ p {
     @media (max-width: 1199px) {
       .profile__target {
         top: 100%;
-        border-radius: 0 0 var(--radius-1) var(--radius-1); } }
+        border-radius: 0 0 var(--radius-1) var(--radius-1);
+        z-index: 2; } }
   .profile__target-details {
     position: relative;
     border-top: 1px solid #ddd;
