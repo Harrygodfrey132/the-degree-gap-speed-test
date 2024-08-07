@@ -275,4 +275,9 @@ class HomeController extends MyAppController
         $srch->setPageSize(5);
         return FatApp::getDb()->fetchAll($srch->getResultSet());
     }
+
+    public function consultationPopup()
+    {
+        $this->_template->render(false, false);
+    }
 }

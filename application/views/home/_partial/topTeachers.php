@@ -1,6 +1,6 @@
 <?php defined('SYSTEM_INIT') or die('Invalid Usage.'); ?>
 <?php if ($topRatedTeachers) { ?>
-    <section class="section">
+    <section class="section" id="top-rated-teacher-section">
         <div class="container container--narrow">
             <div class="section__head">
                 <h2><?php echo Label::getLabel('LBL_HOME_TOP_RATED_TEACHERS_TITLE'); ?></h2>

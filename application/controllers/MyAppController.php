@@ -81,6 +81,7 @@ class MyAppController extends FatController
                     }
                 }
                 $this->_template->addCss([
+                    'css/zdeveloper-common.css',
                     'css/common-' . $this->siteLanguage['language_direction'] . '.css',
                     'css/' . $viewType . '-' . $this->siteLanguage['language_direction'] . '.css'
                 ]);

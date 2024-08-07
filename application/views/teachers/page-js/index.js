@@ -450,6 +450,7 @@ $(document).ready(function () {
     initSlider();
     search(document.frmSearch);
     document.frmSearch.pageno.value = 1;
+    consultationPopup();
 });
 /* Search Fileter Sticky */
 shrinkFilters = function () {
