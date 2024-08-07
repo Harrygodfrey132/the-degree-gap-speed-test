@@ -364,18 +364,18 @@ class TeacherRequestController extends MyAppController
         }
         $teachLangs = json_encode(array_filter(FatUtility::int($post['tereq_teach_langs'])));
         $speakLangs = [];
-        $speakLangArr = array_filter(FatUtility::int(array_values($post['tereq_speak_langs'])));
+        $speakLangArr = array_filter(FatUtility::int(array_values($post['tereq_speak_langs'] ?? [])));
         foreach ($speakLangArr as $key => $value) {
             array_push($speakLangs, $value);
         }
         $speakLangsProf = [];
-        $speakLangsProfArr = array_filter(FatUtility::int(array_values($post['tereq_slang_proficiency'])));
+        $speakLangsProfArr = array_filter(FatUtility::int(array_values($post['tereq_slang_proficiency'] ?? [])));
         foreach ($speakLangsProfArr as $key => $value) {
             array_push($speakLangsProf, $value);
         }
-        if (empty($speakLangs) || empty($speakLangsProf)) {
+        /*if (empty($speakLangs) || empty($speakLangsProf)) {
             FatUtility::dieJsonError(Label::getLabel('LBL_SPEAK_LANGUAGE_AND_PROFICIENCY_REQUIRED'));
-        }
+        }*/
         $record = new TableRecord(TeacherRequest::DB_TBL);
         $data = [
             'tereq_step' => 4,

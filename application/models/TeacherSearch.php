@@ -63,7 +63,7 @@ class TeacherSearch extends YocoachSearch
         $this->addCondition('teacher.user_active', '=', AppConstant::ACTIVE);
         $this->addCondition('teacher.user_is_teacher', '=', AppConstant::YES);
         $this->addCondition('testat.testat_teachlang', '=', AppConstant::YES);
-        $this->addCondition('testat.testat_speaklang', '=', AppConstant::YES);
+        // $this->addCondition('testat.testat_speaklang', '=', AppConstant::YES);
         $this->addCondition('testat.testat_preference', '=', AppConstant::YES);
         $this->addCondition('testat.testat_availability', '=', AppConstant::YES);
         $this->addCondition('testat.testat_qualification', '=', AppConstant::YES);

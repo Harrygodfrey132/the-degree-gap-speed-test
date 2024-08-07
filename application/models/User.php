@@ -119,7 +119,7 @@ class User extends MyAppModel
         $srch->joinTable(TeacherStat::DB_TBL, 'LEFT JOIN', 'testat.testat_user_id = user.user_id', 'testat');
         $srch->addMultiplefields([
             'if(IFNULL(testat.testat_minprice,0) > 0 && IFNULL(testat.testat_maxprice,0) > 0,1,0) as priceCount',
-            'if(IFNULL(testat.testat_teachlang,0) = 1 && IFNULL(testat.testat_speaklang,0) = 1,1,0) as languagesCount',
+            'if(IFNULL(testat.testat_teachlang,0) = 1,1,0) as languagesCount',
             'if(user.user_country_id > 0 && user.user_timezone != "" && user.user_username != "",1,0) as generalProfile',
             'IFNULL(testat.testat_preference,0) as preferenceCount',
             'IFNULL(testat.testat_qualification,0) as uqualificationCount',
@@ -695,7 +695,6 @@ class User extends MyAppModel
                     $teacher['user_country_id'] <= AppConstant::NO ||
                     $teacher['user_active'] == AppConstant::INACTIVE ||
                     $teacher['testat_teachlang'] == AppConstant::INACTIVE ||
-                    $teacher['testat_speaklang'] == AppConstant::INACTIVE ||
                     $teacher['testat_preference'] == AppConstant::INACTIVE ||
                     $teacher['testat_availability'] == AppConstant::INACTIVE ||
                     $teacher['testat_qualification'] == AppConstant::INACTIVE

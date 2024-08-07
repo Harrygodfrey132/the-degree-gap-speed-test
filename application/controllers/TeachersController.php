@@ -46,7 +46,7 @@ class TeachersController extends MyAppController
         $srch->addCondition('teacher.user_active', '=', AppConstant::ACTIVE);
         $srch->addCondition('teacher.user_is_teacher', '=', AppConstant::YES);
         $srch->addCondition('testat.testat_teachlang', '=', AppConstant::YES);
-        $srch->addCondition('testat.testat_speaklang', '=', AppConstant::YES);
+        // $srch->addCondition('testat.testat_speaklang', '=', AppConstant::YES);
         $srch->addCondition('testat.testat_preference', '=', AppConstant::YES);
         $srch->addCondition('testat.testat_availability', '=', AppConstant::YES);
         $srch->addCondition('testat.testat_qualification', '=', AppConstant::YES);

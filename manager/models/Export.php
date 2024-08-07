@@ -239,7 +239,7 @@ abstract class Export extends MyAppModel
         header('Content-Type: application/octet-stream');
         header('Content-Disposition: attachment; filename="' . $export['export_file'] . '"');
         header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
-        echo mb_convert_encoding(file_get_contents($file), 'UTF-16LE', 'UTF-8');
+        echo iconv(mb_detect_encoding(file_get_contents($file), mb_detect_order(), true), "UTF-8",file_get_contents($file));
         unlink($file);
     }
 

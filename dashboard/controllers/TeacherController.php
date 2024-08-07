@@ -136,9 +136,9 @@ class TeacherController extends DashboardController
         if (!$post = $frm->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($frm->getValidationErrors()));
         }
-        $speakLangs = array_filter(FatUtility::int($post['uslang_slang_id']));
-        if (empty($speakLangs)) {
-            FatUtility::dieJsonError(Label::getLabel('LBL_SPEAK_LANGUAGE_IS_REQUIRED'));
+        $speakLangs = [];
+        if(!empty($post['uslang_slang_id'])){
+            $speakLangs = array_filter(FatUtility::int($post['uslang_slang_id']));
         }
         $db = FatApp::getDb();
         $db->startTransaction();
@@ -532,6 +532,10 @@ class TeacherController extends DashboardController
      */
     private function deleteUserSpeakLang(array $langIds = [], &$error = ''): bool
     {
+        if(empty($langIds)){
+            return true;
+        }
+        
         $teacherId = $this->siteUserId;
         $query = 'DELETE  FROM ' . UserSpeakLanguage::DB_TBL . ' WHERE uslang_user_id = ' . $teacherId;
         if (!empty($langIds)) {

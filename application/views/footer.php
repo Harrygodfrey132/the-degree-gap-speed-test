@@ -113,8 +113,8 @@ $address = FatApp::getConfig('CONF_ADDRESS_' . $siteLangId, FatUtility::VAR_STRI
                                             <?php foreach ($socialPlatforms as $name => $link) { ?>
                                                 <li>
                                                     <a href="<?php echo $link; ?>" target="_blank">
-                                                        <svg class="icon icon--<?php echo strtolower($name) ?>">
-                                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#' . strtolower($name); ?>"></use>
+                                                        <svg class="icon icon--<?php echo str_replace(" ", "-", strtolower($name)) ?>">
+                                                            <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#' . str_replace(" ", "-", strtolower($name)); ?>"></use>
                                                         </svg>
                                                         <span><?php echo $name; ?></span>
                                                     </a>

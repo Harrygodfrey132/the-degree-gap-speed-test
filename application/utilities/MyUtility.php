@@ -970,6 +970,7 @@ class MyUtility extends FatUtility
             $langId = empty($langId) ? MyUtility::getSiteLangId() : $langId;
             $src = MyUtility::makeFullUrl('Image', 'show', [Afile::TYPE_FRONT_LOGO, 0, Afile::SIZE_LARGE, $langId], CONF_WEBROOT_FRONT_URL) . '?t=' . time();
         }
+        $src = CONF_WEBROOT_FRONTEND . 'images/final-logo.svg';
         return '<img src="' . $src . '" />';
     }
 

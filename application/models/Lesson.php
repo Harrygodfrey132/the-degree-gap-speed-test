@@ -878,7 +878,7 @@ class Lesson extends MyAppModel
         $srch->addDirectCondition('teacher.user_verified IS NOT NULL');
         $srch->addCondition('testat.testat_preference', '=', 1);
         $srch->addCondition('testat.testat_teachlang', '=', 1);
-        $srch->addCondition('testat.testat_speaklang', '=', 1);
+        // $srch->addCondition('testat.testat_speaklang', '=', 1);
         $srch->addCondition('testat.testat_availability', '=', 1);
         $srch->addCondition('testat.testat_qualification', '=', 1);
         $srch->addFld('ustelg.utlang_price');
