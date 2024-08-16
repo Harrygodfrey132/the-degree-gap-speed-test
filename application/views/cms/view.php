@@ -44,7 +44,7 @@
     /* for faq toggles */
     $(".accordian__body-js").hide();
     $(".accordian__body-js:first").show();
-    $(".accordian__title-js").click(function () {
+    $(".accordian__title-js").click(function() {
         if ($(this).parents('.accordian-js').hasClass('is-active')) {
             $(this).siblings('.accordian__body-js').slideUp();
             $('.accordian-js').removeClass('is-active');
@@ -63,9 +63,22 @@
         nextArrow: $('.next-slide'),
         rtl: layoutDirection == 'rtl',
         dots: true,
-        responsive: [
-            {breakpoint: 768, settings: {centerPadding: '0px', slidesToShow: 2, arrows: false}},
-            {breakpoint: 480, settings: {centerPadding: '0px', slidesToShow: 1, arrows: false}}
+        responsive: [{
+                breakpoint: 768,
+                settings: {
+                    centerPadding: '0px',
+                    slidesToShow: 2,
+                    arrows: false
+                }
+            },
+            {
+                breakpoint: 480,
+                settings: {
+                    centerPadding: '0px',
+                    slidesToShow: 1,
+                    arrows: false
+                }
+            }
         ]
     });
     /* [ FOR PRODUCTS */
@@ -87,9 +100,13 @@
         focusOnSelect: true
     });
     /* FOR NAV TOGGLES */
-    $('.btn--filters-js').click(function () {
+    $('.btn--filters-js').click(function() {
         $(this).toggleClass("is-active");
         $('html').toggleClass("show-filters-js");
     });
+
+    <?php if ($cPage['cpage_id'] == 4) { ?>
+        consultationPopup();
+    <?php } ?>
 </script>
 </div>
