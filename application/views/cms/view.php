@@ -105,7 +105,7 @@
         $('html').toggleClass("show-filters-js");
     });
 
-    <?php if ($cPage['cpage_id'] == 4) { ?>
+    <?php if ($cPage['cpage_id'] == 6) { ?>
         consultationPopup();
     <?php } ?>
 </script>
