@@ -140,13 +140,13 @@ $("document").ready(function () {
     });
 
     $('input[name=\'language\']').autocomplete({
-        focus: function(event, ui) {
+        focus: function (event, ui) {
             event.preventDefault();
         }
     });
 
-    $(window).scroll(function () { 
-        if($(window).scrollTop() > $('#top-rated-teacher-section').offset().top){
+    $(window).scroll(function () {
+        if ($(window).scrollTop() > $('#top-rated-teacher-section').offset().top) {
             consultationPopup();
         }
     });

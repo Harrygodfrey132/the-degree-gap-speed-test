@@ -6,13 +6,13 @@ $("document").ready(function () {
         dots: true,
         fade: true,
         rtl: (langLbl.layoutDirection == 'rtl') ? true : false,
-        responsive: [{breakpoint: 767, settings: {arrows: false, dots: true}}]
+        responsive: [{ breakpoint: 767, settings: { arrows: false, dots: true } }]
     });
     /* Common Carousel */
     var _carousel = $('.js-carousel');
     _carousel.each(function () {
         var _this = $(this),
-                _slidesToShow = (_this.data("slides")).toString().split(',');
+            _slidesToShow = (_this.data("slides")).toString().split(',');
         /* slick common carousel init */
         _this.slick({
             slidesToShow: parseInt(_slidesToShow.length > 0 ? _slidesToShow[0] : "3"),
@@ -24,9 +24,9 @@ $("document").ready(function () {
             autoplay: true,
             pauseOnHover: true,
             responsive: [
-                {breakpoint: 1200, settings: {slidesToShow: parseInt(parseInt(_slidesToShow.length > 1 ? _slidesToShow[1] : "2"))}},
-                {breakpoint: 768, settings: {slidesToShow: parseInt(parseInt(_slidesToShow.length > 2 ? _slidesToShow[2] : "1"))}},
-                {breakpoint: 576, settings: {slidesToShow: parseInt(parseInt(_slidesToShow.length > 3 ? _slidesToShow[3] : "1"))}}
+                { breakpoint: 1200, settings: { slidesToShow: parseInt(parseInt(_slidesToShow.length > 1 ? _slidesToShow[1] : "2")) } },
+                { breakpoint: 768, settings: { slidesToShow: parseInt(parseInt(_slidesToShow.length > 2 ? _slidesToShow[2] : "1")) } },
+                { breakpoint: 576, settings: { slidesToShow: parseInt(parseInt(_slidesToShow.length > 3 ? _slidesToShow[3] : "1")) } }
             ]
         });
     });
@@ -62,10 +62,10 @@ $("document").ready(function () {
         prevArrow: '<button class="slick-prev cursor-hide" aria-label="Previous" type="button">Previous</button>',
         nextArrow: '<button class="slick-next cursor-hide" aria-label="Next" type="button">Next</button>',
         responsive: [
-            {breakpoint: 1199, settings: {slidesToShow: 2, arrows: false, dots: true}},
-            {breakpoint: 1023, settings: {slidesToShow: 2, arrows: false, dots: true}},
-            {breakpoint: 767, settings: {slidesToShow: 2, arrows: false, dots: true}},
-            {breakpoint: 576, settings: {slidesToShow: 1, arrows: false, dots: true}}
+            { breakpoint: 1199, settings: { slidesToShow: 2, arrows: false, dots: true } },
+            { breakpoint: 1023, settings: { slidesToShow: 2, arrows: false, dots: true } },
+            { breakpoint: 767, settings: { slidesToShow: 2, arrows: false, dots: true } },
+            { breakpoint: 576, settings: { slidesToShow: 1, arrows: false, dots: true } }
         ]
     });
     $('.step-slider-js').slick({
@@ -96,10 +96,10 @@ $("document").ready(function () {
         prevArrow: '<button class="slick-prev cursor-hide" aria-label="Previous" type="button">Previous</button>',
         nextArrow: '<button class="slick-next cursor-hide" aria-label="Next" type="button">Next</button>',
         responsive: [
-            {breakpoint: 1199, settings: {fade: false, infinite: true, centerMode: true, centerPadding: '15%', arrows: false, dots: true}},
-            {breakpoint: 1023, settings: {fade: false, infinite: true, centerMode: true, centerPadding: '15%', arrows: false, dots: true}},
-            {breakpoint: 767, settings: {fade: false, infinite: true, centerMode: true, centerPadding: '15%', arrows: false, dots: true}},
-            {breakpoint: 576, settings: {fade: false, infinite: true, centerMode: true, centerPadding: '5%', arrows: false, dots: true}}
+            { breakpoint: 1199, settings: { fade: false, infinite: true, centerMode: true, centerPadding: '15%', arrows: false, dots: true } },
+            { breakpoint: 1023, settings: { fade: false, infinite: true, centerMode: true, centerPadding: '15%', arrows: false, dots: true } },
+            { breakpoint: 767, settings: { fade: false, infinite: true, centerMode: true, centerPadding: '15%', arrows: false, dots: true } },
+            { breakpoint: 576, settings: { fade: false, infinite: true, centerMode: true, centerPadding: '5%', arrows: false, dots: true } }
         ]
     });
     $('.slider-onehalf-js').slick({
@@ -110,11 +110,11 @@ $("document").ready(function () {
         arrows: true,
         adaptiveHeight: true,
         dots: false,
-        pauseOnHover:false,
+        pauseOnHover: false,
         responsive: [
-            {breakpoint: 1199, settings: {slidesToShow: 2, dots: true, arrows: false}},
-            {breakpoint: 1023, settings: {slidesToShow: 2, dots: true, arrows: false}},
-            {breakpoint: 767, settings: {slidesToShow: 1, dots: true, arrows: false}},
+            { breakpoint: 1199, settings: { slidesToShow: 2, dots: true, arrows: false } },
+            { breakpoint: 1023, settings: { slidesToShow: 2, dots: true, arrows: false } },
+            { breakpoint: 767, settings: { slidesToShow: 1, dots: true, arrows: false } },
         ]
     });
 
@@ -139,10 +139,10 @@ $("document").ready(function () {
             container2.hide();
         }
     });
-    $('body').on('focus', '#homeSearchFld', function() {
+    $('body').on('focus', '#homeSearchFld', function () {
         $('html, body').animate({ scrollTop: $('.site-search').offset().top - 100 }, 1000);
     });
-    
+
     function keywordSrch() {
         var keyword = $('#homeSearchFld').val();
         var type = $('input[name="type"]').val();
@@ -163,7 +163,7 @@ $("document").ready(function () {
         debounceSearch();
     });
 
-    if( $(window).width() > 576 ){
+    if ($(window).width() > 576) {
         $(".expand-trigger-js").click(function () {
             $('.search-dropdown').toggleClass("is-active");
             $(".expand-target-js").slideToggle();
@@ -243,5 +243,11 @@ $("document").ready(function () {
             },
 
         ]
+    });
+
+    $(window).scroll(function () {
+        if ($(window).scrollTop() > $('#top-rated-teacher-section').offset().top) {
+            consultationPopup();
+        }
     });
 });
