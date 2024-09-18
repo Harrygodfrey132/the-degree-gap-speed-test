@@ -164,8 +164,8 @@ class TeacherSearch extends YocoachSearch
         if (!empty($post['verify_zoom']) && $post['verify_zoom'] == 1) {
             $this->joinSettingTabel();
             $this->addCondition('us.user_zoom_status', '=', ZoomMeeting::ACC_SYNCED_AND_VERIFIED)
-            ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);
-        }	
+                ->attachCondition('us.user_zoom_status', '=', AppConstant::INACTIVE);
+        }
         if (!empty($post['user_offline_sessions'])) {
             $this->addCondition('teacher.user_offline_sessions', '=', AppConstant::YES);
         }
@@ -237,7 +237,7 @@ class TeacherSearch extends YocoachSearch
         $userProfileImages = static::getUserProfileImages($teacherIds);
         $offers = OfferPrice::getOffers($this->userId, $teacherIds);
         $courses = static::getCourses($teacherIds);
-		$freeTrialConf = FatApp::getConfig('CONF_ENABLE_FREE_TRIAL', FatUtility::VAR_INT, 0);
+        $freeTrialConf = FatApp::getConfig('CONF_ENABLE_FREE_TRIAL', FatUtility::VAR_INT, 0);
         foreach ($records as $key => $record) {
             $record['uft_id'] = $favorites[$record['user_id']] ?? 0;
             $record['thread_id'] = $threads[$record['user_id']] ?? 0;
@@ -259,8 +259,8 @@ class TeacherSearch extends YocoachSearch
             $record['user_online'] = MyUtility::getOnlineStatus($record['user_lastseen']);
             $record['canBookLesson'] = $this->userId != $record['user_id'];
             $record['testat_ratings'] = $record['testat_ratings'];
-			$record['freeTrialEnabled'] = ($record['user_trial_enabled'] && $freeTrialConf);
-            $record['isFreeTrailAvailed'] = Lesson::isTrailAvailed($this->userId, $record['user_id']);			
+            $record['freeTrialEnabled'] = ($record['user_trial_enabled'] && $freeTrialConf);
+            $record['isFreeTrailAvailed'] = Lesson::isTrailAvailed($this->userId, $record['user_id']);
             $records[$key] = $record;
         }
         return $records;
@@ -367,7 +367,8 @@ class TeacherSearch extends YocoachSearch
         $on = 'clang.countrylang_country_id = country.country_id AND clang.countrylang_lang_id = ' . $langId;
         $srch->joinTable(Country::DB_TBL_LANG, 'LEFT JOIN', $on, 'clang');
         $srch->addMultipleFields([
-            'country_id', 'country_code',
+            'country_id',
+            'country_code',
             'IFNULL(country_name, country_identifier) AS country_name'
         ]);
         $srch->addCondition('country.country_id', 'IN', $countryIds);
@@ -523,9 +524,12 @@ class TeacherSearch extends YocoachSearch
             $users[$row['gavail_user_id']][] = $row;
         }
         $timeSlots = [
-            ['00:00:00', '04:00:00'], ['04:00:00', '08:00:00'],
-            ['08:00:00', '12:00:00'], ['12:00:00', '16:00:00'],
-            ['16:00:00', '20:00:00'], ['20:00:00', '00:00:00'],
+            ['00:00:00', '04:00:00'],
+            ['04:00:00', '08:00:00'],
+            ['08:00:00', '12:00:00'],
+            ['12:00:00', '16:00:00'],
+            ['16:00:00', '20:00:00'],
+            ['20:00:00', '00:00:00'],
         ];
         $userTimeslots = [];
         $emptySlots = AppConstant::getEmptyDaySlots();
@@ -665,14 +669,21 @@ class TeacherSearch extends YocoachSearch
         $srch = new TeacherSearch($langId, $userId, User::LEARNER);
         $srch->addMultipleFields([
             'teacher.user_id',
-            'user_username', 'user_first_name', 'user_last_name',
-            'user_country_id', 'testat_ratings', 'testat_reviewes',
-            'testat_lessons', 'testat_classes', 'testat_students'
+            'user_username',
+            'user_first_name',
+            'user_last_name',
+            'user_country_id',
+            'testat_ratings',
+            'testat_reviewes',
+            'testat_lessons',
+            'testat_classes',
+            'testat_students'
         ]);
         $srch->applyPrimaryConditions();
-        $srch->addCondition('testat_ratings', '>', 0);
+        $srch->addCondition('user_featured', '=', AppConstant::YES);
         $srch->addOrder('testat_ratings', 'DESC');
         $srch->addOrder('testat_reviewes', 'DESC');
+        $srch->addOrder('teacher.user_id', 'DESC');
         $srch->setPageSize($limit);
         $srch->doNotCalculateRecords();
         $records = FatApp::getDb()->fetchAll($srch->getResultSet(), 'user_id');
