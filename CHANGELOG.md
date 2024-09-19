@@ -1,8 +1,8 @@
-## TV-1.0.0.20240816 (16-08-2024)
+## TV-1.0.1.20240919 (19-09-2024)
 
 Features:
 
-    - task-123871-meeting-link-addition-on-homepage-teacher-lngng
+    - task-125276-top-rated-section-homepage-updates
 
 Enhancements:
 
