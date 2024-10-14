@@ -76,7 +76,7 @@ $isCourseEnabled = Course::isEnabled();
                                     </svg>
                                     <span class="lacation__name"><?php echo $teacher['user_country_name']; ?></span>
                                 </div>
-                                <div class="info-tag ratings">
+                                <!-- <div class="info-tag ratings">
                                     <svg class="icon icon--rating">
                                         <use xlink:href="<?php echo CONF_WEBROOT_URL . 'images/sprite.svg#rating' ?>"></use>
                                     </svg>
@@ -89,7 +89,7 @@ $isCourseEnabled = Course::isEnabled();
                                     <?php if ($isCourseEnabled) { ?>
                                         <div class="total-count"><span class="value"><?php echo $teacher['courses']; ?></span><?php echo Label::getLabel('LBL_COURSES'); ?></div>
                                     <?php } ?>
-                                </div>
+                                </div> -->
                             </div>
                             <div class="har-rate"><?php echo Label::getLabel('LBL_TEACHER_PRICING'); ?><b> <?php echo MyUtility::formatMoney($teacher['testat_minprice']); ?> - <?php echo MyUtility::formatMoney($teacher['testat_maxprice']); ?></b></div>
                             <div class="tutor-lang"><b><?php echo Label::getLabel('LBL_TEACHES:'); ?></b> <?php echo $teacher['teacherTeachLanguageName']; ?></div>

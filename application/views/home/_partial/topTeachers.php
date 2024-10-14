@@ -22,7 +22,7 @@
                                         <a class="tile__title" href="<?php echo MyUtility::makeUrl('Teachers', 'view', [$teacher['user_username']]); ?>">
                                             <h4><?php echo $teacher['full_name']; ?></h4>
                                         </a>
-                                        <div class="card-element justify-content-center margin-bottom-5 margin-top-2">
+                                        <!-- <div class="card-element justify-content-center margin-bottom-5 margin-top-2">
                                             <span class="card-element__item">
                                                 <?php echo $teacher['testat_students']; ?> <?php echo Label::getLabel('LBL_STUDENTS'); ?>
                                             </span>
@@ -51,7 +51,7 @@
                                                 <span class="value"><?php echo $teacher['testat_ratings']; ?></span>
                                                 <span class="count">(<?php echo $teacher['testat_reviewes']; ?>)</span>
                                             </div>
-                                        </div>
+                                        </div> -->
                                         <div class="card__row--action ">
                                             <a href="<?php echo MyUtility::makeUrl('Teachers', 'view', [$teacher['user_username']]); ?>" class="btn btn--primary btn--block">
                                                 <?php echo Label::getLabel('LBL_VIEW_PROFILE'); ?>
