@@ -34,7 +34,7 @@
                                                     <?php echo $teacher['courses']; ?> <?php echo Label::getLabel('LBL_COURSES'); ?>
                                                 </span>
                                             <?php } ?>
-                                        </div>
+                                        </div> -->
                                         <div class="info-wrapper">
                                             <div class="info-tag location">
                                                 <svg class="icon icon--location">
@@ -44,14 +44,14 @@
                                                     <?php echo $teacher['country_name']['name'] ?? ''; ?>
                                                 </span>
                                             </div>
-                                            <div class="info-tag ratings">
+                                            <!-- <div class="info-tag ratings">
                                                 <svg class="icon icon--rating">
                                                     <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/sprite.svg#rating"></use>
                                                 </svg>
                                                 <span class="value"><?php echo $teacher['testat_ratings']; ?></span>
                                                 <span class="count">(<?php echo $teacher['testat_reviewes']; ?>)</span>
-                                            </div>
-                                        </div> -->
+                                            </div> -->
+                                        </div>
                                         <div class="card__row--action ">
                                             <a href="<?php echo MyUtility::makeUrl('Teachers', 'view', [$teacher['user_username']]); ?>" class="btn btn--primary btn--block">
                                                 <?php echo Label::getLabel('LBL_VIEW_PROFILE'); ?>
