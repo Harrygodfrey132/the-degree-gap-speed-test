@@ -104,9 +104,5 @@
         $(this).toggleClass("is-active");
         $('html').toggleClass("show-filters-js");
     });
-
-    <?php if ($cPage['cpage_id'] == 6) { ?>
-        consultationPopup();
-    <?php } ?>
 </script>
 </div>

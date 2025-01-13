@@ -23,6 +23,9 @@
     </nav>
 </div>
 <div class="menu-group">
+    <h6 class="heading-7 mb-4">
+        <a href="https://www.thelessonspace.com/demo"  target="__blank"><?php echo Label::getLabel('LBL_LESSON_SPACE_DEMO'); ?></a>
+    </h6>
     <h6 class="heading-6"><?php echo Label::getLabel('LBL_BOOKING'); ?></h6>
     <nav class="menu menu--primary">
         <ul>

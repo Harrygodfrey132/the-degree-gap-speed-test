@@ -244,10 +244,4 @@ $("document").ready(function () {
 
         ]
     });
-
-    $(window).scroll(function () {
-        if ($(window).scrollTop() > $('#top-rated-teacher-section').offset().top) {
-            consultationPopup();
-        }
-    });
 });
