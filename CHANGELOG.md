@@ -1,13 +1,5 @@
-## TV-1.0.1.20240919 (19-09-2024)
-
+## TV-1.2.0.20250113 (13-01-2025)
 Features:
-
-    - task-125276-top-rated-section-homepage-updates
-
-Enhancements:
-
-    - NA
-
-Fixes:
-
-    - NA
+    - Task-129082 Pop Up Removal & Demo Link Addition on User Dashboard
+Enhancements: NA
+Fixes: NA

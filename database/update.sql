@@ -49,3 +49,4 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.0.20240816' WHERE `tbl_conf
 
 -- TV-1.0.1.20240919 
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.0.1.20240919' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.2.0.20250113' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
