@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.1
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Apr 24, 2024 at 07:38 AM
--- Server version: 5.7.36
--- PHP Version: 8.1.0
+-- Host: localhost
+-- Generation Time: Jan 14, 2025 at 03:08 PM
+-- Server version: 8.0.40-0ubuntu0.20.04.1
+-- PHP Version: 8.1.23
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,9 +28,9 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `tbl_abusive_words` (
-  `abusive_id` int(11) NOT NULL,
-  `abusive_lang_id` int(11) NOT NULL,
-  `abusive_keyword` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `abusive_id` int NOT NULL,
+  `abusive_lang_id` int NOT NULL,
+  `abusive_keyword` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -40,13 +40,13 @@ CREATE TABLE `tbl_abusive_words` (
 --
 
 CREATE TABLE `tbl_admin` (
-  `admin_id` int(11) NOT NULL,
-  `admin_username` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `admin_password` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `admin_email` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `admin_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `admin_timezone` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `admin_active` tinyint(4) NOT NULL
+  `admin_id` int NOT NULL,
+  `admin_username` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admin_password` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admin_email` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admin_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admin_timezone` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admin_active` tinyint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -63,12 +63,12 @@ INSERT INTO `tbl_admin` (`admin_id`, `admin_username`, `admin_password`, `admin_
 --
 
 CREATE TABLE `tbl_admin_auth_token` (
-  `admauth_admin_id` int(11) NOT NULL,
-  `admauth_token` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admauth_admin_id` int NOT NULL,
+  `admauth_token` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `admauth_expiry` datetime NOT NULL,
-  `admauth_browser` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `admauth_browser` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `admauth_last_access` datetime NOT NULL,
-  `admauth_last_ip` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL
+  `admauth_last_ip` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='To store admin cookies information, Remember Me functionality';
 
 -- --------------------------------------------------------
@@ -78,8 +78,8 @@ CREATE TABLE `tbl_admin_auth_token` (
 --
 
 CREATE TABLE `tbl_admin_commissions` (
-  `comm_id` int(11) NOT NULL,
-  `comm_user_id` int(11) DEFAULT NULL,
+  `comm_id` int NOT NULL,
+  `comm_user_id` int DEFAULT NULL,
   `comm_lessons` decimal(10,2) NOT NULL,
   `comm_classes` decimal(10,2) NOT NULL,
   `comm_courses` decimal(10,2) NOT NULL,
@@ -91,7 +91,7 @@ CREATE TABLE `tbl_admin_commissions` (
 --
 
 INSERT INTO `tbl_admin_commissions` (`comm_id`, `comm_user_id`, `comm_lessons`, `comm_classes`, `comm_courses`, `comm_created`) VALUES
-(1, NULL, '10.00', '10.00', '10.00', '2023-08-20 14:36:17');
+(1, NULL, 10.00, 10.00, 10.00, '2023-08-20 14:36:17');
 
 -- --------------------------------------------------------
 
@@ -100,8 +100,8 @@ INSERT INTO `tbl_admin_commissions` (`comm_id`, `comm_user_id`, `comm_lessons`, 
 --
 
 CREATE TABLE `tbl_admin_password_reset_requests` (
-  `aprr_admin_id` int(11) NOT NULL,
-  `aprr_token` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `aprr_admin_id` int NOT NULL,
+  `aprr_token` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `aprr_expiry` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -112,9 +112,9 @@ CREATE TABLE `tbl_admin_password_reset_requests` (
 --
 
 CREATE TABLE `tbl_admin_permissions` (
-  `admperm_admin_id` int(11) NOT NULL,
-  `admperm_section_id` int(11) NOT NULL,
-  `admperm_value` int(11) NOT NULL
+  `admperm_admin_id` int NOT NULL,
+  `admperm_section_id` int NOT NULL,
+  `admperm_value` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -124,12 +124,12 @@ CREATE TABLE `tbl_admin_permissions` (
 --
 
 CREATE TABLE `tbl_admin_transactions` (
-  `admtxn_id` int(11) NOT NULL,
-  `admtxn_record_id` int(11) NOT NULL,
-  `admtxn_record_type` tinyint(4) NOT NULL,
+  `admtxn_id` int NOT NULL,
+  `admtxn_record_id` int NOT NULL,
+  `admtxn_record_type` tinyint NOT NULL,
   `admtxn_amount` decimal(10,2) NOT NULL DEFAULT '0.00',
   `admtxn_datetime` datetime DEFAULT NULL,
-  `admtxn_comment` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `admtxn_comment` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -139,8 +139,8 @@ CREATE TABLE `tbl_admin_transactions` (
 --
 
 CREATE TABLE `tbl_affiliate_commissions` (
-  `afcomm_id` int(11) NOT NULL,
-  `afcomm_user_id` int(11) DEFAULT NULL,
+  `afcomm_id` int NOT NULL,
+  `afcomm_user_id` int DEFAULT NULL,
   `afcomm_commission` decimal(10,2) NOT NULL,
   `afcomm_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -150,7 +150,7 @@ CREATE TABLE `tbl_affiliate_commissions` (
 --
 
 INSERT INTO `tbl_affiliate_commissions` (`afcomm_id`, `afcomm_user_id`, `afcomm_commission`, `afcomm_created`) VALUES
-(1, NULL, '10.00', '2023-12-27 14:36:17');
+(1, NULL, 10.00, '2023-12-27 14:36:17');
 
 -- --------------------------------------------------------
 
@@ -159,8 +159,8 @@ INSERT INTO `tbl_affiliate_commissions` (`afcomm_id`, `afcomm_user_id`, `afcomm_
 --
 
 CREATE TABLE `tbl_affiliate_commission_history` (
-  `afcomhis_id` int(11) NOT NULL,
-  `afcomhis_user_id` int(11) DEFAULT NULL,
+  `afcomhis_id` int NOT NULL,
+  `afcomhis_user_id` int DEFAULT NULL,
   `afcomhis_commission` decimal(10,2) NOT NULL,
   `afcomhis_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -172,9 +172,9 @@ CREATE TABLE `tbl_affiliate_commission_history` (
 --
 
 CREATE TABLE `tbl_affiliate_stats` (
-  `afstat_user_id` int(11) NOT NULL,
-  `afstat_referees` int(11) NOT NULL,
-  `afstat_referee_sessions` int(11) NOT NULL,
+  `afstat_user_id` int NOT NULL,
+  `afstat_referees` int NOT NULL,
+  `afstat_referee_sessions` int NOT NULL,
   `afstat_signup_revenue` decimal(10,2) NOT NULL,
   `afstat_order_revenue` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -186,10 +186,10 @@ CREATE TABLE `tbl_affiliate_stats` (
 --
 
 CREATE TABLE `tbl_app_labels` (
-  `applbl_id` int(11) NOT NULL,
-  `applbl_lang_id` int(11) NOT NULL,
-  `applbl_key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `applbl_value` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `applbl_id` int NOT NULL,
+  `applbl_lang_id` int NOT NULL,
+  `applbl_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `applbl_value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -642,7 +642,27 @@ INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `appl
 (443, 1, 'appTrackRewards', 'Track Your Reward Points'),
 (444, 2, 'appTrackRewards', 'Track Your Reward Points'),
 (445, 1, 'appConfirmRedeemRewards', 'Are you sure you want to redeem these points to wallet?'),
-(446, 2, 'appConfirmRedeemRewards', 'Are you sure you want to redeem these points to wallet?');
+(446, 2, 'appConfirmRedeemRewards', 'Are you sure you want to redeem these points to wallet?'),
+(447, 1, 'appTimeZoneAm', 'AM'),
+(448, 1, 'appTimeZonePM', 'PM'),
+(449, 2, 'appTimeZoneAm', 'أكون'),
+(450, 2, 'appTimeZonePM', 'مساءً'),
+(451, 1, 'appOfflineSessions', 'Offline Sessions'),
+(452, 2, 'appOfflineSessions', 'جلسات دون اتصال'),
+(453, 1, 'appMyOrders', 'My Orders'),
+(454, 2, 'appMyOrders', 'طلباتي'),
+(455, 1, 'appWithdraws', 'Withdraws'),
+(456, 2, 'appWithdraws', 'ينسحب'),
+(457, 1, 'appMyNotes', 'My Notes'),
+(458, 2, 'appMyNotes', 'ملاحظاتي'),
+(459, 1, 'appGiftCards', 'Gift Cards'),
+(460, 2, 'appGiftCards', 'بطاقات الهدايا'),
+(461, 1, 'appFavourites', 'Favourites'),
+(462, 2, 'appFavourites', 'المفضلة'),
+(463, 1, 'appAddresses', 'Addresses'),
+(464, 2, 'appAddresses', 'عناوين'),
+(465, 1, 'appPayments', 'Payments'),
+(466, 2, 'appPayments', 'المدفوعات');
 
 -- --------------------------------------------------------
 
@@ -651,9 +671,9 @@ INSERT INTO `tbl_app_labels` (`applbl_id`, `applbl_lang_id`, `applbl_key`, `appl
 --
 
 CREATE TABLE `tbl_app_tokens` (
-  `apptkn_token` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `apptkn_device` varchar(80) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `apptkn_user_id` int(11) NOT NULL,
+  `apptkn_token` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `apptkn_device` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `apptkn_user_id` int NOT NULL,
   `apptkn_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -664,13 +684,13 @@ CREATE TABLE `tbl_app_tokens` (
 --
 
 CREATE TABLE `tbl_app_versions` (
-  `app_id` int(11) NOT NULL,
-  `app_package` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `app_type` int(11) NOT NULL COMMENT '1 => Android, 2 => Ios',
-  `app_version` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `app_critical` int(11) NOT NULL COMMENT '0 => NO, 1 => Yes',
-  `app_description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `app_server_key` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `app_id` int NOT NULL,
+  `app_package` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `app_type` int NOT NULL COMMENT '1 => Android, 2 => Ios',
+  `app_version` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `app_critical` int NOT NULL COMMENT '0 => NO, 1 => Yes',
+  `app_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `app_server_key` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `app_created` datetime NOT NULL,
   `app_updated` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -682,13 +702,13 @@ CREATE TABLE `tbl_app_versions` (
 --
 
 CREATE TABLE `tbl_attached_files` (
-  `file_id` int(11) NOT NULL,
-  `file_type` int(11) NOT NULL,
-  `file_record_id` int(11) NOT NULL,
-  `file_lang_id` int(11) NOT NULL,
-  `file_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `file_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `file_order` int(11) NOT NULL,
+  `file_id` int NOT NULL,
+  `file_type` int NOT NULL,
+  `file_record_id` int NOT NULL,
+  `file_lang_id` int NOT NULL,
+  `file_path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `file_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `file_order` int NOT NULL,
   `file_added` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -794,8 +814,8 @@ INSERT INTO `tbl_attached_files` (`file_id`, `file_type`, `file_record_id`, `fil
 --
 
 CREATE TABLE `tbl_availability` (
-  `avail_id` int(11) NOT NULL,
-  `avail_user_id` int(11) NOT NULL,
+  `avail_id` int NOT NULL,
+  `avail_user_id` int NOT NULL,
   `avail_starttime` datetime NOT NULL,
   `avail_endtime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -807,12 +827,12 @@ CREATE TABLE `tbl_availability` (
 --
 
 CREATE TABLE `tbl_bank_transfers` (
-  `bnktras_id` bigint(20) NOT NULL,
-  `bnktras_order_id` bigint(20) NOT NULL,
+  `bnktras_id` bigint NOT NULL,
+  `bnktras_order_id` bigint NOT NULL,
   `bnktras_amount` decimal(10,2) NOT NULL,
-  `bnktras_txn_id` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bnktras_status` int(11) NOT NULL,
-  `bnktras_response` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bnktras_txn_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bnktras_status` int NOT NULL,
+  `bnktras_response` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `bnktras_datetime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -823,11 +843,11 @@ CREATE TABLE `tbl_bank_transfers` (
 --
 
 CREATE TABLE `tbl_bible_content` (
-  `biblecontent_id` int(11) NOT NULL,
-  `biblecontent_title` varchar(250) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `biblecontent_url` varchar(250) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `biblecontent_order` int(11) NOT NULL,
-  `biblecontent_active` tinyint(4) NOT NULL
+  `biblecontent_id` int NOT NULL,
+  `biblecontent_title` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `biblecontent_url` varchar(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `biblecontent_order` int NOT NULL,
+  `biblecontent_active` tinyint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -864,9 +884,9 @@ INSERT INTO `tbl_bible_content` (`biblecontent_id`, `biblecontent_title`, `bible
 --
 
 CREATE TABLE `tbl_bible_content_lang` (
-  `biblecontentlang_biblecontent_id` int(11) NOT NULL,
-  `biblecontentlang_lang_id` int(11) NOT NULL,
-  `biblecontentlang_biblecontent_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `biblecontentlang_biblecontent_id` int NOT NULL,
+  `biblecontentlang_lang_id` int NOT NULL,
+  `biblecontentlang_biblecontent_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -943,14 +963,14 @@ INSERT INTO `tbl_bible_content_lang` (`biblecontentlang_biblecontent_id`, `bible
 --
 
 CREATE TABLE `tbl_blog_contributions` (
-  `bcontributions_id` int(11) NOT NULL,
-  `bcontributions_author_first_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bcontributions_author_last_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bcontributions_author_email` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `bcontributions_author_phone` varchar(25) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `bcontributions_id` int NOT NULL,
+  `bcontributions_author_first_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bcontributions_author_last_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bcontributions_author_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `bcontributions_author_phone` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `bcontributions_status` tinyint(1) NOT NULL,
   `bcontributions_added_on` datetime NOT NULL,
-  `bcontributions_user_id` int(11) NOT NULL
+  `bcontributions_user_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -960,14 +980,14 @@ CREATE TABLE `tbl_blog_contributions` (
 --
 
 CREATE TABLE `tbl_blog_post` (
-  `post_id` int(11) NOT NULL,
-  `post_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `post_id` int NOT NULL,
+  `post_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `post_published` tinyint(1) NOT NULL,
   `post_comment_opened` tinyint(1) NOT NULL,
   `post_added_on` datetime NOT NULL,
   `post_published_on` datetime DEFAULT NULL,
   `post_updated_on` datetime NOT NULL,
-  `post_view_count` bigint(20) NOT NULL,
+  `post_view_count` bigint NOT NULL,
   `post_deleted` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -978,10 +998,10 @@ CREATE TABLE `tbl_blog_post` (
 --
 
 CREATE TABLE `tbl_blog_post_categories` (
-  `bpcategory_id` int(11) NOT NULL,
-  `bpcategory_identifier` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bpcategory_parent` int(11) NOT NULL,
-  `bpcategory_order` int(11) NOT NULL,
+  `bpcategory_id` int NOT NULL,
+  `bpcategory_identifier` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bpcategory_parent` int NOT NULL,
+  `bpcategory_order` int NOT NULL,
   `bpcategory_active` tinyint(1) NOT NULL,
   `bpcategory_deleted` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1001,9 +1021,9 @@ INSERT INTO `tbl_blog_post_categories` (`bpcategory_id`, `bpcategory_identifier`
 --
 
 CREATE TABLE `tbl_blog_post_categories_lang` (
-  `bpcategorylang_bpcategory_id` int(11) NOT NULL,
-  `bpcategorylang_lang_id` int(11) NOT NULL,
-  `bpcategory_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `bpcategorylang_bpcategory_id` int NOT NULL,
+  `bpcategorylang_lang_id` int NOT NULL,
+  `bpcategory_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1023,17 +1043,17 @@ INSERT INTO `tbl_blog_post_categories_lang` (`bpcategorylang_bpcategory_id`, `bp
 --
 
 CREATE TABLE `tbl_blog_post_comments` (
-  `bpcomment_id` int(11) NOT NULL,
-  `bpcomment_post_id` int(11) NOT NULL,
-  `bpcomment_user_id` int(11) NOT NULL,
-  `bpcomment_author_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bpcomment_author_email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bpcomment_content` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bpcomment_id` int NOT NULL,
+  `bpcomment_post_id` int NOT NULL,
+  `bpcomment_user_id` int NOT NULL,
+  `bpcomment_author_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bpcomment_author_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bpcomment_content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `bpcomment_approved` tinyint(1) NOT NULL,
   `bpcomment_deleted` tinyint(1) NOT NULL,
   `bpcomment_added_on` datetime NOT NULL,
-  `bpcomment_user_ip` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bpcomment_user_agent` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `bpcomment_user_ip` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `bpcomment_user_agent` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -1043,12 +1063,12 @@ CREATE TABLE `tbl_blog_post_comments` (
 --
 
 CREATE TABLE `tbl_blog_post_lang` (
-  `postlang_post_id` int(11) NOT NULL,
-  `postlang_lang_id` int(11) NOT NULL,
-  `post_author_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `post_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `post_short_description` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `post_description` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `postlang_post_id` int NOT NULL,
+  `postlang_lang_id` int NOT NULL,
+  `post_author_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `post_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `post_short_description` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `post_description` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -1058,8 +1078,8 @@ CREATE TABLE `tbl_blog_post_lang` (
 --
 
 CREATE TABLE `tbl_blog_post_to_category` (
-  `ptc_bpcategory_id` int(11) NOT NULL,
-  `ptc_post_id` int(11) NOT NULL
+  `ptc_bpcategory_id` int NOT NULL,
+  `ptc_post_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -1069,14 +1089,14 @@ CREATE TABLE `tbl_blog_post_to_category` (
 --
 
 CREATE TABLE `tbl_categories` (
-  `cate_id` int(11) NOT NULL,
-  `cate_type` int(11) NOT NULL,
-  `cate_identifier` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cate_parent` int(11) NOT NULL,
-  `cate_subcategories` int(11) NOT NULL,
-  `cate_records` int(11) NOT NULL COMMENT 'Courses count or Questions count ',
+  `cate_id` int NOT NULL,
+  `cate_type` int NOT NULL,
+  `cate_identifier` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cate_parent` int NOT NULL,
+  `cate_subcategories` int NOT NULL,
+  `cate_records` int NOT NULL COMMENT 'Courses count or Questions count ',
   `cate_featured` tinyint(1) NOT NULL,
-  `cate_order` int(11) NOT NULL,
+  `cate_order` int NOT NULL,
   `cate_status` tinyint(1) NOT NULL,
   `cate_created` datetime NOT NULL,
   `cate_updated` datetime DEFAULT NULL,
@@ -1168,11 +1188,11 @@ INSERT INTO `tbl_categories` (`cate_id`, `cate_type`, `cate_identifier`, `cate_p
 --
 
 CREATE TABLE `tbl_categories_lang` (
-  `catelang_id` int(11) NOT NULL,
-  `catelang_lang_id` int(11) NOT NULL,
-  `catelang_cate_id` int(11) NOT NULL,
-  `cate_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cate_details` text COLLATE utf8mb4_unicode_ci
+  `catelang_id` int NOT NULL,
+  `catelang_lang_id` int NOT NULL,
+  `catelang_cate_id` int NOT NULL,
+  `cate_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cate_details` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1342,12 +1362,12 @@ INSERT INTO `tbl_categories_lang` (`catelang_id`, `catelang_lang_id`, `catelang_
 --
 
 CREATE TABLE `tbl_certificate_templates` (
-  `certpl_id` int(11) NOT NULL,
-  `certpl_lang_id` int(11) NOT NULL,
-  `certpl_code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `certpl_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `certpl_body` longtext COLLATE utf8mb4_unicode_ci,
-  `certpl_vars` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `certpl_id` int NOT NULL,
+  `certpl_lang_id` int NOT NULL,
+  `certpl_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `certpl_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `certpl_body` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `certpl_vars` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `certpl_status` tinyint(1) NOT NULL,
   `certpl_created` datetime NOT NULL,
   `certpl_updated` datetime NOT NULL,
@@ -1373,8 +1393,8 @@ INSERT INTO `tbl_certificate_templates` (`certpl_id`, `certpl_lang_id`, `certpl_
 --
 
 CREATE TABLE `tbl_commission_history` (
-  `comhis_id` int(11) NOT NULL,
-  `comhis_user_id` int(11) DEFAULT NULL,
+  `comhis_id` int NOT NULL,
+  `comhis_user_id` int DEFAULT NULL,
   `comhis_lessons` decimal(10,2) NOT NULL,
   `comhis_classes` double(10,2) NOT NULL,
   `comhis_courses` decimal(10,2) NOT NULL,
@@ -1388,9 +1408,9 @@ CREATE TABLE `tbl_commission_history` (
 --
 
 CREATE TABLE `tbl_configurations` (
-  `conf_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `conf_val` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `conf_common` tinyint(4) NOT NULL
+  `conf_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `conf_val` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `conf_common` tinyint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1551,7 +1571,7 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 ('CONF_WEBSITE_NAME_2', 'اسم الموقع', 1),
 ('CONF_WEBSITE_NAME_3', 'Nombre del sitio', 0),
 ('CONF_WELCOME_EMAIL_REGISTRATION', '1', 0),
-('CONF_YOCOACH_VERSION', 'RV-4.2', 1),
+('CONF_YOCOACH_VERSION', 'RV-1.0.0', 1),
 ('CONF_YOUTUBE_DATA_API_KEY', '', 0),
 ('CONF_ZOOM_ISV_ENABLED', '0', 1),
 ('FORUM_SEND_SYSTEM_NOTIFICATIONS', '1', 1),
@@ -1569,9 +1589,9 @@ INSERT INTO `tbl_configurations` (`conf_name`, `conf_val`, `conf_common`) VALUES
 --
 
 CREATE TABLE `tbl_content_pages` (
-  `cpage_id` int(11) NOT NULL,
-  `cpage_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cpage_layout` tinyint(4) NOT NULL,
+  `cpage_id` int NOT NULL,
+  `cpage_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cpage_layout` tinyint NOT NULL,
   `cpage_deleted` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1591,11 +1611,11 @@ INSERT INTO `tbl_content_pages` (`cpage_id`, `cpage_identifier`, `cpage_layout`,
 --
 
 CREATE TABLE `tbl_content_pages_block_lang` (
-  `cpblocklang_id` int(11) NOT NULL,
-  `cpblocklang_lang_id` int(11) NOT NULL,
-  `cpblocklang_cpage_id` int(11) NOT NULL,
-  `cpblocklang_block_id` int(11) NOT NULL,
-  `cpblocklang_text` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `cpblocklang_id` int NOT NULL,
+  `cpblocklang_lang_id` int NOT NULL,
+  `cpblocklang_cpage_id` int NOT NULL,
+  `cpblocklang_block_id` int NOT NULL,
+  `cpblocklang_text` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1620,12 +1640,12 @@ INSERT INTO `tbl_content_pages_block_lang` (`cpblocklang_id`, `cpblocklang_lang_
 --
 
 CREATE TABLE `tbl_content_pages_lang` (
-  `cpagelang_cpage_id` int(11) NOT NULL,
-  `cpagelang_lang_id` int(11) NOT NULL,
-  `cpage_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cpage_content` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cpage_image_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cpage_image_content` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `cpagelang_cpage_id` int NOT NULL,
+  `cpagelang_lang_id` int NOT NULL,
+  `cpage_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cpage_content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cpage_image_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cpage_image_content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1654,10 +1674,10 @@ INSERT INTO `tbl_content_pages_lang` (`cpagelang_cpage_id`, `cpagelang_lang_id`,
 --
 
 CREATE TABLE `tbl_countries` (
-  `country_id` int(10) UNSIGNED NOT NULL,
-  `country_code` varchar(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `country_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `country_dial_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country_id` int UNSIGNED NOT NULL,
+  `country_code` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country_dial_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `country_active` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1861,7 +1881,8 @@ INSERT INTO `tbl_countries` (`country_id`, `country_code`, `country_identifier`,
 (204, 'VN', 'Vietnam', '+84', 1),
 (205, 'ZM', 'Zambia', '+260', 1),
 (206, 'ZW', 'Zimbabwe', '+263', 1),
-(207, 'NG', 'Nigeria', '+234', 1);
+(207, 'NG', 'Nigeria', '+234', 1),
+(208, 'HK', 'Hong Kong', '+852', 1);
 
 -- --------------------------------------------------------
 
@@ -1870,9 +1891,9 @@ INSERT INTO `tbl_countries` (`country_id`, `country_code`, `country_identifier`,
 --
 
 CREATE TABLE `tbl_countries_lang` (
-  `countrylang_country_id` int(11) NOT NULL,
-  `countrylang_lang_id` int(11) NOT NULL,
-  `country_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `countrylang_country_id` int NOT NULL,
+  `countrylang_lang_id` int NOT NULL,
+  `country_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1957,6 +1978,7 @@ INSERT INTO `tbl_countries_lang` (`countrylang_country_id`, `countrylang_lang_id
 (86, 1, 'Guyana'),
 (87, 1, 'Haiti'),
 (88, 1, 'Honduras'),
+(208, 1, 'Hong Kong'),
 (89, 1, 'Hungary'),
 (90, 1, 'Iceland'),
 (91, 1, 'India'),
@@ -2076,7 +2098,8 @@ INSERT INTO `tbl_countries_lang` (`countrylang_country_id`, `countrylang_lang_id
 (203, 1, 'Venezuela'),
 (204, 1, 'Vietnam'),
 (205, 1, 'Zambia'),
-(206, 1, 'Zimbabwe');
+(206, 1, 'Zimbabwe'),
+(208, 2, 'هونغ كونغ');
 
 -- --------------------------------------------------------
 
@@ -2085,16 +2108,16 @@ INSERT INTO `tbl_countries_lang` (`countrylang_country_id`, `countrylang_lang_id
 --
 
 CREATE TABLE `tbl_coupons` (
-  `coupon_id` int(11) NOT NULL,
-  `coupon_identifier` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coupon_code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coupon_id` int NOT NULL,
+  `coupon_identifier` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coupon_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `coupon_min_order` decimal(10,2) NOT NULL,
   `coupon_max_discount` decimal(10,2) NOT NULL,
-  `coupon_discount_type` int(11) NOT NULL,
+  `coupon_discount_type` int NOT NULL,
   `coupon_discount_value` decimal(10,2) DEFAULT NULL,
-  `coupon_max_uses` int(11) NOT NULL,
-  `coupon_user_uses` int(11) NOT NULL,
-  `coupon_used_uses` int(11) NOT NULL,
+  `coupon_max_uses` int NOT NULL,
+  `coupon_user_uses` int NOT NULL,
+  `coupon_used_uses` int NOT NULL,
   `coupon_start_date` datetime NOT NULL,
   `coupon_end_date` datetime NOT NULL,
   `coupon_active` tinyint(1) NOT NULL,
@@ -2109,10 +2132,10 @@ CREATE TABLE `tbl_coupons` (
 --
 
 CREATE TABLE `tbl_coupons_history` (
-  `couhis_id` int(11) NOT NULL,
-  `couhis_order_id` int(11) NOT NULL,
-  `couhis_coupon_id` int(11) NOT NULL,
-  `couhis_coupon` longtext COLLATE utf8mb4_unicode_ci,
+  `couhis_id` int NOT NULL,
+  `couhis_order_id` int NOT NULL,
+  `couhis_coupon_id` int NOT NULL,
+  `couhis_coupon` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `couhis_created` datetime NOT NULL,
   `couhis_released` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2124,10 +2147,10 @@ CREATE TABLE `tbl_coupons_history` (
 --
 
 CREATE TABLE `tbl_coupons_lang` (
-  `couponlang_coupon_id` int(11) NOT NULL,
-  `couponlang_lang_id` int(11) NOT NULL,
-  `coupon_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coupon_description` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `couponlang_coupon_id` int NOT NULL,
+  `couponlang_lang_id` int NOT NULL,
+  `coupon_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coupon_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2137,25 +2160,25 @@ CREATE TABLE `tbl_coupons_lang` (
 --
 
 CREATE TABLE `tbl_courses` (
-  `course_id` int(11) NOT NULL,
-  `course_slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `course_level` int(11) NOT NULL,
-  `course_cate_id` int(11) NOT NULL,
-  `course_subcate_id` int(11) NOT NULL,
+  `course_id` int NOT NULL,
+  `course_slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `course_level` int NOT NULL,
+  `course_cate_id` int NOT NULL,
+  `course_subcate_id` int NOT NULL,
   `course_price` decimal(15,8) NOT NULL,
   `course_type` tinyint(1) NOT NULL,
-  `course_currency_id` int(11) NOT NULL,
-  `course_user_id` int(11) NOT NULL,
-  `course_clang_id` int(11) NOT NULL,
-  `course_duration` int(11) NOT NULL,
-  `course_sections` int(11) NOT NULL,
-  `course_lectures` int(11) NOT NULL,
-  `course_reviews` int(11) NOT NULL,
-  `course_students` int(11) NOT NULL,
+  `course_currency_id` int NOT NULL,
+  `course_user_id` int NOT NULL,
+  `course_clang_id` int NOT NULL,
+  `course_duration` int NOT NULL,
+  `course_sections` int NOT NULL,
+  `course_lectures` int NOT NULL,
+  `course_reviews` int NOT NULL,
+  `course_students` int NOT NULL,
   `course_ratings` decimal(10,2) NOT NULL,
   `course_certificate` tinyint(1) NOT NULL,
-  `course_preview_video` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `course_video_ready` tinyint(4) NOT NULL,
+  `course_preview_video` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `course_video_ready` tinyint NOT NULL,
   `course_status` tinyint(1) NOT NULL,
   `course_active` tinyint(1) NOT NULL,
   `course_created` datetime NOT NULL,
@@ -2170,11 +2193,11 @@ CREATE TABLE `tbl_courses` (
 --
 
 CREATE TABLE `tbl_courses_intended_learners` (
-  `coinle_id` int(11) NOT NULL,
+  `coinle_id` int NOT NULL,
   `coinle_type` tinyint(1) NOT NULL,
-  `coinle_course_id` int(11) NOT NULL,
-  `coinle_response` varchar(155) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coinle_order` int(11) NOT NULL,
+  `coinle_course_id` int NOT NULL,
+  `coinle_response` varchar(155) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coinle_order` int NOT NULL,
   `coinle_created` datetime NOT NULL,
   `coinle_updated` datetime DEFAULT NULL,
   `coinle_deleted` datetime DEFAULT NULL
@@ -2187,25 +2210,25 @@ CREATE TABLE `tbl_courses_intended_learners` (
 --
 
 CREATE TABLE `tbl_course_approval_requests` (
-  `coapre_id` int(11) NOT NULL,
-  `coapre_course_id` int(11) NOT NULL,
-  `coapre_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_subtitle` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_details` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_cate_id` int(11) NOT NULL,
-  `coapre_subcate_id` int(11) NOT NULL,
-  `coapre_clang_id` int(11) NOT NULL,
-  `coapre_level` int(11) NOT NULL,
+  `coapre_id` int NOT NULL,
+  `coapre_course_id` int NOT NULL,
+  `coapre_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_subtitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_details` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_cate_id` int NOT NULL,
+  `coapre_subcate_id` int NOT NULL,
+  `coapre_clang_id` int NOT NULL,
+  `coapre_level` int NOT NULL,
   `coapre_price` decimal(15,8) NOT NULL,
-  `coapre_duration` int(11) NOT NULL,
+  `coapre_duration` int NOT NULL,
   `coapre_certificate` tinyint(1) NOT NULL,
-  `coapre_srchtags` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_learners` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_requirements` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_learnings` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_preview_video` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coapre_status` tinyint(4) NOT NULL,
-  `coapre_remark` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_srchtags` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_learners` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_requirements` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_learnings` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_preview_video` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coapre_status` tinyint NOT NULL,
+  `coapre_remark` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `coapre_created` datetime NOT NULL,
   `coapre_updated` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2217,13 +2240,13 @@ CREATE TABLE `tbl_course_approval_requests` (
 --
 
 CREATE TABLE `tbl_course_details` (
-  `course_id` int(11) NOT NULL,
-  `course_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `course_subtitle` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `course_details` text COLLATE utf8mb4_unicode_ci,
-  `course_welcome` text COLLATE utf8mb4_unicode_ci,
-  `course_congrats` text COLLATE utf8mb4_unicode_ci,
-  `course_srchtags` longtext COLLATE utf8mb4_unicode_ci
+  `course_id` int NOT NULL,
+  `course_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `course_subtitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `course_details` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `course_welcome` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `course_congrats` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `course_srchtags` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2233,10 +2256,10 @@ CREATE TABLE `tbl_course_details` (
 --
 
 CREATE TABLE `tbl_course_languages` (
-  `clang_id` int(11) NOT NULL,
-  `clang_order` int(11) NOT NULL,
+  `clang_id` int NOT NULL,
+  `clang_order` int NOT NULL,
   `clang_active` tinyint(1) NOT NULL,
-  `clang_identifier` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `clang_identifier` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `clang_deleted` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2435,9 +2458,9 @@ INSERT INTO `tbl_course_languages` (`clang_id`, `clang_order`, `clang_active`, `
 --
 
 CREATE TABLE `tbl_course_languages_lang` (
-  `clanglang_clang_id` int(11) NOT NULL,
-  `clanglang_lang_id` int(11) NOT NULL,
-  `clang_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `clanglang_clang_id` int NOT NULL,
+  `clanglang_lang_id` int NOT NULL,
+  `clang_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2817,11 +2840,11 @@ INSERT INTO `tbl_course_languages_lang` (`clanglang_clang_id`, `clanglang_lang_i
 --
 
 CREATE TABLE `tbl_course_progresses` (
-  `crspro_id` int(11) NOT NULL,
-  `crspro_ordcrs_id` int(11) NOT NULL,
-  `crspro_lecture_id` int(11) NOT NULL COMMENT 'Current lecture',
+  `crspro_id` int NOT NULL,
+  `crspro_ordcrs_id` int NOT NULL,
+  `crspro_lecture_id` int NOT NULL COMMENT 'Current lecture',
   `crspro_progress` decimal(10,2) NOT NULL COMMENT 'In Percent',
-  `crspro_covered` longtext COLLATE utf8mb4_unicode_ci,
+  `crspro_covered` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `crspro_started` datetime DEFAULT NULL,
   `crspro_status` tinyint(1) NOT NULL,
   `crspro_completed` datetime DEFAULT NULL
@@ -2834,12 +2857,12 @@ CREATE TABLE `tbl_course_progresses` (
 --
 
 CREATE TABLE `tbl_course_refund_requests` (
-  `corere_id` int(11) NOT NULL,
-  `corere_ordcrs_id` int(11) NOT NULL,
-  `corere_user_id` int(11) NOT NULL,
+  `corere_id` int NOT NULL,
+  `corere_ordcrs_id` int NOT NULL,
+  `corere_user_id` int NOT NULL,
   `corere_status` tinyint(1) NOT NULL,
-  `corere_remark` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `corere_comment` text COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Admin Decline Comment',
+  `corere_remark` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `corere_comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Admin Decline Comment',
   `corere_created` datetime NOT NULL,
   `corere_updated` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2851,11 +2874,11 @@ CREATE TABLE `tbl_course_refund_requests` (
 --
 
 CREATE TABLE `tbl_cron_log` (
-  `cronlog_id` int(11) NOT NULL,
-  `cronlog_cron_id` int(11) NOT NULL,
+  `cronlog_id` int NOT NULL,
+  `cronlog_cron_id` int NOT NULL,
   `cronlog_started_at` datetime NOT NULL,
   `cronlog_ended_at` datetime DEFAULT NULL,
-  `cronlog_details` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `cronlog_details` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2865,11 +2888,11 @@ CREATE TABLE `tbl_cron_log` (
 --
 
 CREATE TABLE `tbl_cron_schedules` (
-  `cron_id` int(11) NOT NULL,
-  `cron_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cron_command` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cron_duration` int(11) NOT NULL COMMENT 'Minutes',
-  `cron_active` tinyint(4) NOT NULL
+  `cron_id` int NOT NULL,
+  `cron_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cron_command` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cron_duration` int NOT NULL COMMENT 'Minutes',
+  `cron_active` tinyint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2912,18 +2935,18 @@ INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_
 --
 
 CREATE TABLE `tbl_currencies` (
-  `currency_id` int(11) NOT NULL,
-  `currency_code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `currency_positive_format` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `currency_negative_format` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `currency_decimal_symbol` varchar(5) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `currency_grouping_symbol` varchar(5) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `currency_symbol` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_id` int NOT NULL,
+  `currency_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_positive_format` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_negative_format` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_decimal_symbol` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_grouping_symbol` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_symbol` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `currency_value` decimal(12,8) NOT NULL,
   `currency_active` tinyint(1) NOT NULL,
   `currency_is_default` tinyint(1) NOT NULL,
   `currency_updated` datetime NOT NULL,
-  `currency_order` int(11) NOT NULL
+  `currency_order` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2931,13 +2954,13 @@ CREATE TABLE `tbl_currencies` (
 --
 
 INSERT INTO `tbl_currencies` (`currency_id`, `currency_code`, `currency_positive_format`, `currency_negative_format`, `currency_decimal_symbol`, `currency_grouping_symbol`, `currency_symbol`, `currency_value`, `currency_active`, `currency_is_default`, `currency_updated`, `currency_order`) VALUES
-(1, 'USD', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '$', '1.00000000', 1, 1, '2018-09-28 19:02:00', 1),
-(2, 'CAD', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', 'C$', '0.76000000', 1, 0, '2018-09-28 19:11:00', 3),
-(3, 'INR', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', 'Rs.', '2.00000000', 1, 0, '2022-04-25 08:32:00', 4),
-(4, 'EUR', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '€', '1.20000000', 1, 0, '2023-03-30 10:28:50', 5),
-(5, 'Yen', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '¥', '0.00910000', 1, 0, '2023-03-30 10:29:03', 6),
-(6, 'NGN', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', 'NGN', '1.00000000', 0, 0, '2019-05-20 03:03:20', 7),
-(7, 'AUD', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '$', '1.00000000', 1, 0, '2022-10-09 00:56:35', 2);
+(1, 'USD', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '$', 1.00000000, 1, 1, '2018-09-28 19:02:00', 1),
+(2, 'CAD', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', 'C$', 0.76000000, 1, 0, '2018-09-28 19:11:00', 3),
+(3, 'INR', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', 'Rs.', 2.00000000, 1, 0, '2022-04-25 08:32:00', 4),
+(4, 'EUR', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '€', 1.20000000, 1, 0, '2023-03-30 10:28:50', 5),
+(5, 'Yen', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '¥', 0.00910000, 1, 0, '2023-03-30 10:29:03', 6),
+(6, 'NGN', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', 'NGN', 1.00000000, 0, 0, '2019-05-20 03:03:20', 7),
+(7, 'AUD', '{currency_symbol}{currency_number}', '-{currency_number}{currency_symbol}', '.', ',', '$', 1.00000000, 1, 0, '2022-10-09 00:56:35', 2);
 
 -- --------------------------------------------------------
 
@@ -2946,9 +2969,9 @@ INSERT INTO `tbl_currencies` (`currency_id`, `currency_code`, `currency_positive
 --
 
 CREATE TABLE `tbl_currencies_lang` (
-  `currencylang_currency_id` int(11) NOT NULL,
-  `currencylang_lang_id` int(11) NOT NULL,
-  `currency_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `currencylang_currency_id` int NOT NULL,
+  `currencylang_lang_id` int NOT NULL,
+  `currency_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2978,16 +3001,16 @@ INSERT INTO `tbl_currencies_lang` (`currencylang_currency_id`, `currencylang_lan
 --
 
 CREATE TABLE `tbl_email_archives` (
-  `earch_id` int(11) NOT NULL,
-  `earch_tpl_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_from_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_from_email` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_to_email` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_cc_email` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_bcc_email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_subject` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_body` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `earch_attachemnts` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_id` int NOT NULL,
+  `earch_tpl_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_from_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_from_email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_to_email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_cc_email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_bcc_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_subject` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_body` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `earch_attachemnts` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `earch_attempted` datetime DEFAULT NULL,
   `earch_senton` datetime DEFAULT NULL,
   `earch_added` datetime NOT NULL
@@ -3000,14 +3023,14 @@ CREATE TABLE `tbl_email_archives` (
 --
 
 CREATE TABLE `tbl_email_templates` (
-  `etpl_code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `etpl_lang_id` int(11) NOT NULL,
-  `etpl_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `etpl_subject` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `etpl_body` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `etpl_vars` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `etpl_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `etpl_lang_id` int NOT NULL,
+  `etpl_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `etpl_subject` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `etpl_body` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `etpl_vars` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `etpl_status` tinyint(1) NOT NULL,
-  `etpl_quick_send` tinyint(4) NOT NULL
+  `etpl_quick_send` tinyint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3092,9 +3115,9 @@ INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `et
 ('delete_account_request_status_update_email', 2, 'تحديث حالة طلب حذف الحساب', 'تمت معالجة طلب حذف الحساب', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\">                                </h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">                                    تحديث طلب اللائحة العامة لحماية البيانات (GDPR)</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">                                    عزيزي {اسم المستخدم}</h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">حذف حسابك\r\n                                    تمت معالجة الطلب المرتبط بمعرف الحساب {email} بواسطة\r\n                                    المشرف.<br />\r\n									                                    <br />فيما يلي التفاصيل المحدثة:                                </p>                                \r\n								<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">حالة الطلب</td>                                            \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{request_status}</td>                                        \r\n										</tr>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">البيانات التي تمت إزالتها</td>                                            \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{data_removal_status}</td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{username} User Full Name<br>\n{email} User Email<br>\n{request_status} Request Stauts<br>\n{data_removal_status} Data is removed or not<br>', 1, 0),
 ('delete_account_request_status_update_email', 3, 'Actualización del estado de la solicitud de eliminación de la cuenta', 'Solicitud de eliminación de cuenta procesada', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\">                                </h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">                                    Actualización de la solicitud del RGPD</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">                                    Estimado {nombre de usuario}</h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">Eliminación de tu cuenta\r\n                                    La solicitud asociada con el ID de cuenta {email} ha sido procesada por el\r\n                                    Admin.<br />\r\n									                                    <br />A continuación se muestran los detalles actualizados:                                </p>                                \r\n								<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Estado de la solicitud</td>                                            \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{request_status}</td>                                        \r\n										</tr>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Datos eliminados</td>                                            \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{data_removal_status}</td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 0, 0);
 INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `etpl_subject`, `etpl_body`, `etpl_vars`, `etpl_status`, `etpl_quick_send`) VALUES
-('emails_header_footer_layout', 1, 'Email Header/Footer Layout', 'Email Header/Footer Layout', '\r\n<table style=\"font-family:Arial; color:#333; line-height:26px;\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#f5f5f5\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:30px 0;\"><br />\r\n				</td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:0 0 0;\">                \r\n				<!--\r\n				header start here\r\n				-->\r\n				                \r\n				<table style=\"background: #fff;border-bottom: 1px solid #eee;\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 40px;\"><a href=\"#\" style=\"display: block;\">{Company_Logo}</a></td>                            \r\n							<td style=\"text-align:right;padding: 40px;\"> {social_media_icons}\r\n                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				header end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page body start here\r\n				-->\r\n				                {email_body}\r\n\r\n                \r\n				<!--\r\n				page body end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page footer start here\r\n				-->\r\n				                \r\n				<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						                       \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04);padding:0 30px; text-align:center; color:#999;vertical-align:top;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:30px 0; font-size:20px; color:#000; text-align:center;\">                                                Need more help?<br />\r\n												                                                <a href=\"{contact_us_url}\" style=\"color:{primary-color};\">We‘re here,\r\n                                                    ready to talk</a>                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04); padding:0 40px; color:#999;vertical-align:top; line-height:20px; text-align: center;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:20px 0 30px; font-size:13px; color:#999; text-align:center;\">                                                Be sure to add <a href=\"#\" style=\"color: {primary-color}\">{notifcation_email}</a> to your\r\n                                                address book or safe sender list so our emails get to your inbox.<br />\r\n												                                                <br />\r\n												                                                &copy; {current_year}, {website_name}. All Rights Reserved.\r\n                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"padding:0; height:50px;\"><br />\r\n								</td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				page footer end here\r\n				-->\r\n				            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{email_body} Email content will be rendered here.', 1, 1),
-('emails_header_footer_layout', 2, 'تخطيط رأس / تذييل البريد الإلكتروني', 'تخطيط رأس / تذييل البريد الإلكتروني', '\r\n<table style=\"font-family:Arial; color:#333; line-height:26px;\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#f5f5f5\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:30px 0;\"><br />\r\n				</td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:0 0 0;\">                \r\n				<!--\r\n				header start here\r\n				-->\r\n				                \r\n				<table style=\"background: #fff;border-bottom: 1px solid #eee;\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 40px;\"><a href=\"#\" style=\"display: block;\">{Company_Logo}</a></td>                            \r\n							<td style=\"text-align:right;padding: 40px;\"> {social_media_icons}                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				header end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page body start here\r\n				-->{email_body}<!--\r\n				page body end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page footer start here\r\n				-->\r\n				                \r\n				<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						                       \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04);padding:0 30px; text-align:center; color:#999;vertical-align:top;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:30px 0; font-size:20px; color:#000; text-align:center;\">                                                هل تحتاج إلى مزيد من المساعدة؟<br />\r\n												                                                <a href=\"{contact_us_url}\" style=\"color:{primary-color};\">نحن هنا\r\n                                                    جاهز للتحدث</a>                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04); padding:0 40px; color:#999;vertical-align:top; line-height:20px; text-align: center;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:20px 0 30px; font-size:13px; color:#999; text-align:center;\">                                                تأكد من إضافة <a href=\"#\" style=\"color: {primary-color}\">{notifcation_email}</a> إلى\r\n                                                دفتر العناوين أو قائمة المرسلين الآمنين حتى تصل رسائل البريد الإلكتروني الخاصة بنا إلى صندوق الوارد الخاص بك.<br />\r\n												                                                <br />© {current_year}، {website_name}. جميع الحقوق محفوظة.                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"padding:0; height:50px;\"><br />\r\n								</td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				page footer end here\r\n				-->\r\n				            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{email_body} Email content will be rendered here.', 1, 1),
-('emails_header_footer_layout', 3, 'Diseño de encabezado/pie de página de correo electrónico', 'Diseño de encabezado/pie de página de correo electrónico', '\r\n<table style=\"font-family:Arial; color:#333; line-height:26px;\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#f5f5f5\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:30px 0;\"><br />\r\n				</td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:0 0 0;\">                \r\n				<!--\r\n				header start here\r\n				-->\r\n				                \r\n				<table style=\"background: #fff;border-bottom: 1px solid #eee;\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 40px;\"><a href=\"#\" style=\"display: block;\">{Company_Logo}</a></td>                            \r\n							<td style=\"text-align:right;padding: 40px;\"> {social_media_icons}                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				header end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page body start here\r\n				-->{email_body}<!--\r\n				page body end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page footer start here\r\n				-->\r\n				                \r\n				<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						                       \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04);padding:0 30px; text-align:center; color:#999;vertical-align:top;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:30px 0; font-size:20px; color:#000; text-align:center;\">                                                ¿Necesitas más ayuda?<br />\r\n												                                                <a href=\"{contact_us_url}\" style=\"color:{primary-color};\">Estamos aquí\r\n                                                    Listo para hablar</a>                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04); padding:0 40px; color:#999;vertical-align:top; line-height:20px; text-align: center;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:20px 0 30px; font-size:13px; color:#999; text-align:center;\">                                                Asegúrese de agregar <a href=\"#\" style=\"color: {primary-color}\">{notifcation_email}</a> a su archivo\r\n                                                libreta de direcciones o lista de remitentes seguros para que nuestros correos electrónicos lleguen a su bandeja de entrada.<br />\r\n												                                                <br />© {current_year}, {website_name}. Todos los derechos reservados.                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"padding:0; height:50px;\"><br />\r\n								</td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				page footer end here\r\n				-->\r\n				            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 0, 0),
+('emails_header_footer_layout', 1, 'Email Header/Footer Layout', 'Email Header/Footer Layout', '<table dir=\"{dir}\" style=\"font-family:Arial; color:#333; line-height:26px;\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#f5f5f5\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:30px 0;\"><br />\r\n				</td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:0 0 0;\">                \r\n				<!--\r\n				header start here\r\n				-->\r\n				                \r\n				<table style=\"background: #fff;border-bottom: 1px solid #eee;\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 40px;\"><a href=\"#\" style=\"display: block;\">{Company_Logo}</a></td>                            \r\n							<td style=\"text-align:{stylecls}; padding: 40px;\"> {social_media_icons}\r\n                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				header end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page body start here\r\n				-->\r\n				                {email_body}\r\n\r\n                \r\n				<!--\r\n				page body end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page footer start here\r\n				-->\r\n				                \r\n				<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						                       \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04);padding:0 30px; text-align:center; color:#999;vertical-align:top;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:30px 0; font-size:20px; color:#000; text-align:center;\">                                                Need more help?<br />\r\n												                                                <a href=\"{contact_us_url}\" style=\"color:{primary-color};\">We‘re here,\r\n                                                    ready to talk</a>                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04); padding:0 40px; color:#999;vertical-align:top; line-height:20px; text-align: center;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:20px 0 30px; font-size:13px; color:#999; text-align:center;\">                                                Be sure to add <a href=\"#\" style=\"color: {primary-color}\">{notifcation_email}</a> to your\r\n                                                address book or safe sender list so our emails get to your inbox.<br />\r\n												                                                <br />\r\n												                                                &copy; {current_year}, {website_name}. All Rights Reserved.\r\n                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"padding:0; height:50px;\"><br />\r\n								</td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				page footer end here\r\n				-->\r\n				            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{email_body} Email content will be rendered here.', 1, 1),
+('emails_header_footer_layout', 2, 'تخطيط رأس / تذييل البريد الإلكتروني', 'تخطيط رأس / تذييل البريد الإلكتروني', '<table dir=\"{dir}\"  style=\"font-family:Arial; color:#333; line-height:26px;\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#f5f5f5\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:30px 0;\"><br />\r\n				</td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:0 0 0;\">                \r\n				<!--\r\n				header start here\r\n				-->\r\n				                \r\n				<table style=\"background: #fff;border-bottom: 1px solid #eee;\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 40px;\"><a href=\"#\" style=\"display: block;\">{Company_Logo}</a></td>                            \r\n							<td style=\"text-align:{stylecls}; padding: 40px;\"> {social_media_icons}                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				header end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page body start here\r\n				-->{email_body}<!--\r\n				page body end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page footer start here\r\n				-->\r\n				                \r\n				<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						                       \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04);padding:0 30px; text-align:center; color:#999;vertical-align:top;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:30px 0; font-size:20px; color:#000; text-align:center;\">                                                هل تحتاج إلى مزيد من المساعدة؟<br />\r\n												                                                <a href=\"{contact_us_url}\" style=\"color:{primary-color};\">نحن هنا\r\n                                                    جاهز للتحدث</a>                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04); padding:0 40px; color:#999;vertical-align:top; line-height:20px; text-align: center;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:20px 0 30px; font-size:13px; color:#999; text-align:center;\">                                                تأكد من إضافة <a href=\"#\" style=\"color: {primary-color}\">{notifcation_email}</a> إلى\r\n                                                دفتر العناوين أو قائمة المرسلين الآمنين حتى تصل رسائل البريد الإلكتروني الخاصة بنا إلى صندوق الوارد الخاص بك.<br />\r\n												                                                <br />© {current_year}، {website_name}. جميع الحقوق محفوظة.                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"padding:0; height:50px;\"><br />\r\n								</td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				page footer end here\r\n				-->\r\n				            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{email_body} Email content will be rendered here.', 1, 1),
+('emails_header_footer_layout', 3, 'Diseño de encabezado/pie de página de correo electrónico', 'Diseño de encabezado/pie de página de correo electrónico', '<table dir=\"{dir}\" style=\"font-family:Arial; color:#333; line-height:26px;\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" bgcolor=\"#f5f5f5\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:30px 0;\"><br />\r\n				</td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:{primary-color};padding:0 0 0;\">                \r\n				<!--\r\n				header start here\r\n				-->\r\n				                \r\n				<table style=\"background: #fff;border-bottom: 1px solid #eee;\" width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 40px;\"><a href=\"#\" style=\"display: block;\">{Company_Logo}</a></td>                            \r\n							<td style=\"text-align:{stylecls}; padding: 40px;\"> {social_media_icons}                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				header end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page body start here\r\n				-->{email_body}<!--\r\n				page body end here\r\n				-->\r\n				            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td>                \r\n				<!--\r\n				page footer start here\r\n				-->\r\n				                \r\n				<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						                       \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04);padding:0 30px; text-align:center; color:#999;vertical-align:top;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:30px 0; font-size:20px; color:#000; text-align:center;\">                                                需要更多帮助？<br />\r\n												                                                <a href=\"{contact_us_url}\" style=\"color:{primary-color};\">我们到了\r\n                                                    准备说话</a>                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"background:rgba(0,0,0,0.04); padding:0 40px; color:#999;vertical-align:top; line-height:20px; text-align: center;\">                                \r\n								<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                                    \r\n									<tbody>                                        \r\n										<tr>                                            \r\n											<td style=\"padding:20px 0 30px; font-size:13px; color:#999; text-align:center;\">                                                请务必将 <a href=\"#\" style=\"color: {primary-color}\">{notifcation_email}</a> 添加到您的\r\n                                                地址簿或安全发件人列表，以便我们的电子邮件到达您的收件箱。<br />\r\n												                                                <br />© {current_year}， {website_name}.保留所有权利。                                            </td>                                        \r\n										</tr>                                    \r\n									</tbody>                                \r\n								</table>                            </td>                        \r\n						</tr>                        \r\n						<tr>                            \r\n							<td style=\"padding:0; height:50px;\"><br />\r\n								</td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>                \r\n				<!--\r\n				page footer end here\r\n				-->\r\n				            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 0, 0),
 ('failed_login_attempt', 1, 'Failed Login Attempt', 'Failed Login Attempt', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\">                                </h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">                                    Login Attempt Failed!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">                                    Dear {user_full_name}</h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">A failed login attempt has\r\n                                    been recorded from your account.</p>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">If you are facing problem\r\n                                    with logging in to your account then please consider the following :<br />\r\n									                                    * Username and password are both case sensitive.<br />\r\n									                                    * You can reset password using \"Forgot Password\" feature.<br />\r\n									                                    * Or you can contact admin to get a temporary password.<br />\r\n									                                </p>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">If it\'s not you then we\r\n                                    recommend you to reset your password immediately and use a secure password.</p>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{user_full_name} User name', 1, 0),
 ('failed_login_attempt', 2, 'محاولة تسجيل الدخول الفاشلة', 'محاولة تسجيل الدخول الفاشلة', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\">                                </h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">                                    فشلت محاولة تسجيل الدخول!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">                                    عزيزي {user_full_name}</h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">محاولة تسجيل الدخول الفاشلة لديها\r\n                                    تم تسجيله من حسابك.</p>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">إذا كنت تواجه مشكلة\r\n                                    مع تسجيل الدخول إلى حسابك ، يرجى مراعاة ما يلي:<br />* اسم المستخدم وكلمة المرور كلاهما حساس لحالة الأحرف.<br />* يمكنك إعادة تعيين كلمة المرور باستخدام ميزة \"نسيت كلمة المرور\".<br />* أو يمكنك الاتصال بالمسؤول للحصول على كلمة مرور مؤقتة.<br />\r\n									                                </p>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">إذا لم تكن أنت ، فنحن\r\n                                    نوصيك بإعادة تعيين كلمة المرور الخاصة بك على الفور واستخدام كلمة مرور آمنة.</p>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{user_full_name} User name', 1, 0),
 ('failed_login_attempt', 3, 'Intento fallido de inicio de sesión', 'Intento fallido de inicio de sesión', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\">                                </h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">                                    ¡Error en el intento de inicio de sesión!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">                                    Estimado {user_full_name}</h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">Un intento fallido de inicio de sesión ha\r\n                                    se ha registrado desde su cuenta.</p>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">Si te enfrentas a un problema\r\n                                    Al iniciar sesión en su cuenta, tenga en cuenta lo siguiente:<br />* El nombre de usuario y la contraseña distinguen entre mayúsculas y minúsculas.<br />* Puede restablecer la contraseña usando la función \"Olvidé mi contraseña\".<br />* O puede ponerse en contacto con el administrador para obtener una contraseña temporal.<br />\r\n									                                </p>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\">Si no eres tú, entonces nosotros\r\n                                    Le recomendamos que restablezca su contraseña inmediatamente y utilice una contraseña segura.</p>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 0, 0),
@@ -3145,10 +3168,10 @@ INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `et
 ('learner_reschedule_email', 1, 'Learner Rescheduled Lesson', 'Lesson Rescheduled at {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">Lesson {action}!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">Dear {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> \"{learner_name}\" has {action} a lesson with you. Please see the details below:</p>                                                                \r\n								<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">                                                                        \r\n									<tbody>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Lesson Name</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_name}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Scheduled On</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_date}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Time Slot</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_start_time} - {lesson_end_time}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Comment</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{learner_comment}</td>                                                                                \r\n										</tr>                                                                        \r\n									</tbody>                                                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{learner_name} Learner name <br>\r\n{teacher_name} Teacher name <br>\r\n{lesson_name} Scheduled Lesson <br>\r\n{learner_comment} Learner message <br>\r\n{lesson_date} Scheduled Date <br>\r\n{lesson_start_time} Scheduled Start Time <br>\r\n{lesson_end_time} Lesson end time <br>\r\n{action} Scheduled or Rescheduled', 1, 1),
 ('learner_reschedule_email', 2, 'درس المتعلم المعاد جدولته', 'تمت إعادة جدولة الدرس في {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">الدرس {العمل}!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">عزيزي {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> \"{learner_name}\" لديه {عمل} درس معك. يرجى الاطلاع على التفاصيل أدناه:</p>                                                                \r\n								<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">                                                                        \r\n									<tbody>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">اسم الدرس</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_name}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">مجدول في</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_date}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">الفترة الزمنية</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_start_time} - {lesson_end_time}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">التعليق</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{learner_comment}</td>                                                                                \r\n										</tr>                                                                        \r\n									</tbody>                                                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{learner_name} Learner name <br>\r\n{teacher_name} Teacher name <br>\r\n{lesson_name} Scheduled Lesson <br>\r\n{learner_comment} Learner message <br>\r\n{lesson_date} Scheduled Date <br>\r\n{lesson_start_time} Scheduled Start Time <br>\r\n{lesson_end_time} Lesson end time <br>\r\n{action} Scheduled or Rescheduled', 1, 1),
 ('learner_reschedule_email', 3, 'Lección reprogramada por el alumno', 'Lección reprogramada en {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">¡Lección {acción}!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">Estimado {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> \"{learner_name}\" tiene {acción} una lección contigo. Consulte los detalles a continuación:</p>                                                                \r\n								<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">                                                                        \r\n									<tbody>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Nombre de la lección</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_name}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Programado el</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_date}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Franja horaria</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{lesson_start_time} - {lesson_end_time}</td>                                                                                \r\n										</tr>                                                                                \r\n										<tr>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px;border:1px solid #ddd; color:#333; font-weight:bold;\" width=\"40%\">Comentario</td>                                                                                        \r\n											<td style=\"padding:10px;font-size:13px; color:#333;border:1px solid #ddd;\" width=\"60%\">{learner_comment}</td>                                                                                \r\n										</tr>                                                                        \r\n									</tbody>                                                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 0, 0),
-('learner_schedule_email', 1, 'Learner Scheduled/Rescheduled Lesson', 'Lesson(s) Scheduled at {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">Lesson(s) Scheduled!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">Dear {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> \"{learner_name}\" has scheduled lesson(s) with you. Please see the details below:</p>                                                                                \r\n										\r\n										{lessons_list}\r\n								<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\r\n									<tbody>\r\n									</tbody>                                                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{learner_name} Learner name <br>\r\n{teacher_name} Teacher name <br>\r\n{lesson_name} Scheduled Lesson <br>\r\n{learner_comment} Learner message <br>\r\n{lesson_date} Scheduled Date <br>\r\n{lesson_start_time} Scheduled Start Time <br>\r\n{lesson_end_time} Lesson end time <br>\r\n{action} Scheduled or Rescheduled', 1, 1),
-('learner_schedule_email', 2, 'درس المتعلم المجدول / المعاد جدولته', 'الدرس (الدروس) المجدولة في {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">الدرس (الدروس) المجدولة!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">عزيزي {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> قام \"{learner_name}\" بجدولة درس (دروس) معك. يرجى الاطلاع على التفاصيل أدناه:</p>                                                                                {lessons_list}<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\r\n									<tbody>\r\n									</tbody>                                                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{learner_name} Learner name <br>\n{teacher_name} Teacher name <br>\n{lesson_name} Scheduled Lesson <br>\n{learner_comment} Learner message <br>\n{lesson_date} Scheduled Date <br>\n{lesson_start_time} Scheduled Start Time <br>\n{lesson_end_time} Lesson end time <br>\n{action} Scheduled or Rescheduled', 1, 1);
+('learner_schedule_email', 1, 'Learner Scheduled/Rescheduled Lesson', 'Lesson(s) Scheduled at {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">Lesson(s) Scheduled!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">Dear {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> \"{learner_name}\" has scheduled lesson(s) with you. Please see the details below</p>                                \r\n									{lessons_list}                           \r\n	                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{learner_name} Learner name <br>\r\n{teacher_name} Teacher name <br>\r\n{lesson_name} Scheduled Lesson <br>\r\n{learner_comment} Learner message <br>\r\n{lesson_date} Scheduled Date <br>\r\n{lesson_start_time} Scheduled Start Time <br>\r\n{lesson_end_time} Lesson end time <br>\r\n{action} Scheduled or Rescheduled', 1, 1),
+('learner_schedule_email', 2, 'درس المتعلم المجدول / المعاد جدولته', 'الدرس (الدروس) المجدولة في {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">الدرس (الدروس) المجدولة!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">عزيزي {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> قام \"{learner_name}\" بجدولة درس (دروس) معك. يرجى الاطلاع على التفاصيل أدناه</p>                                {lessons_list} \r\n          </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{learner_name} Learner name <br>\n{teacher_name} Teacher name <br>\n{lesson_name} Scheduled Lesson <br>\n{learner_comment} Learner message <br>\n{lesson_date} Scheduled Date <br>\n{lesson_start_time} Scheduled Start Time <br>\n{lesson_end_time} Lesson end time <br>\n{action} Scheduled or Rescheduled', 1, 1);
 INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `etpl_subject`, `etpl_body`, `etpl_vars`, `etpl_status`, `etpl_quick_send`) VALUES
-('learner_schedule_email', 3, 'Lección programada/reprogramada por el alumno', 'Lección(es) programada(s) en {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">Lección(es) programada(s)!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">Estimado {teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> \"{learner_name}\" tiene lección(es) programada(s) contigo. Consulte los detalles a continuación:</p>                                                                                {lessons_list}<table style=\"border:1px solid #ddd; border-collapse:collapse; width:100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\r\n									<tbody>\r\n									</tbody>                                                                \r\n								</table>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 0, 0),
+('learner_schedule_email', 3, 'Lección programada/reprogramada por el alumno', 'Lección(es) programada(s) en {website_name}', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\">                                \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">课程安排好了！</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:left; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">亲爱的{teacher_name} </h3>                                \r\n								<p style=\"font-size: 14px; line-height: 20px;color: #676767;\"> “{learner_name}”已为您安排课程。详情请看下面</p>                                {lessons_list}  \r\n                     </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 1, 0),
 ('new_question_tag_request_to_admin', 1, 'New Tag Request - Admin', 'New Tag Request', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\"> \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">New Tag Request!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">Dear Admin</h3> \r\n \r\n								<p>A new Tag ({tag_name}) request has been sent by {user_full_name}.</p></td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{user_full_name} Full Name of Requester<br>\r\n{tag_name} - Tag Name', 1, 0),
 ('new_question_tag_request_to_admin', 2, 'طلب علامة جديدة - مشرف', 'طلب بطاقة جديدة', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\"> \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">طلب بطاقة جديدة!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">عزيزي المشرف</h3> \r\n \r\n								<p>تم إرسال طلب علامة جديدة ({tag_name}) بواسطة {user_full_name}.</p></td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '{user_full_name} Full Name of Requester<br>\r\n{tag_name} - Tag Name', 1, 0),
 ('new_question_tag_request_to_admin', 3, 'Nueva solicitud de etiqueta - Admin', 'Nueva solicitud de etiqueta', '\r\n<table width=\"600\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">    \r\n	<tbody>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee;\">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:20px 0;\"> \r\n								<h5 style=\"margin: 0;padding: 0; text-transform: uppercase; font-size: 16px;font-weight: 500;color: #333;\"></h5>                                \r\n								<h2 style=\"margin:8px 0 0;padding: 0; font-size:30px;font-weight: 700;color: {primary-color};text-align:center;\">¡Nueva solicitud de etiqueta!</h2>                            </td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>        \r\n		<tr>            \r\n			<td style=\"background:#fff;padding:0 40px; text-align:center; color:#999;vertical-align:top; border-bottom:1px solid #eee; \">                \r\n				<table width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" align=\"center\">                    \r\n					<tbody>                        \r\n						<tr>                            \r\n							<td style=\"padding:40px 0 60px;\">                                \r\n								<h3 style=\"margin: 0 0 10px;font-size: 24px; font-weight: 500; padding: 0;color: #333;text-align:center;\">Estimado administrador</h3> \r\n \r\n								<p>{tag_name}) ha enviado una nueva solicitud de etiqueta ({user_full_name}.</p></td>                        \r\n						</tr>                    \r\n					</tbody>                \r\n				</table>            </td>        \r\n		</tr>    \r\n	</tbody>\r\n</table>', '', 0, 0),
@@ -3276,13 +3299,13 @@ INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `et
 --
 
 CREATE TABLE `tbl_export_logs` (
-  `export_id` int(11) NOT NULL,
-  `export_file` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `export_sql` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `export_type` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `export_records` int(11) NOT NULL,
+  `export_id` int NOT NULL,
+  `export_file` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `export_sql` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `export_type` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `export_records` int NOT NULL,
   `export_filters` json DEFAULT NULL,
-  `export_status` int(11) NOT NULL,
+  `export_status` int NOT NULL,
   `export_headers` json NOT NULL,
   `export_started` datetime DEFAULT NULL,
   `export_finished` datetime DEFAULT NULL,
@@ -3298,14 +3321,14 @@ CREATE TABLE `tbl_export_logs` (
 --
 
 CREATE TABLE `tbl_extra_pages` (
-  `epage_id` int(11) NOT NULL,
-  `epage_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `epage_block_type` tinyint(4) NOT NULL,
+  `epage_id` int NOT NULL,
+  `epage_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `epage_block_type` tinyint NOT NULL,
   `epage_type` tinyint(1) NOT NULL,
   `epage_editable` tinyint(1) NOT NULL,
   `epage_active` tinyint(1) NOT NULL,
-  `epage_default_content` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `epage_order` int(11) NOT NULL
+  `epage_default_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `epage_order` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3340,10 +3363,10 @@ INSERT INTO `tbl_extra_pages` (`epage_id`, `epage_identifier`, `epage_block_type
 --
 
 CREATE TABLE `tbl_extra_pages_lang` (
-  `epagelang_epage_id` int(11) NOT NULL,
-  `epagelang_lang_id` int(11) NOT NULL,
-  `epage_label` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `epage_content` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `epagelang_epage_id` int NOT NULL,
+  `epagelang_lang_id` int NOT NULL,
+  `epage_label` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `epage_content` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3409,8 +3432,8 @@ INSERT INTO `tbl_extra_pages_lang` (`epagelang_epage_id`, `epagelang_lang_id`, `
 --
 
 CREATE TABLE `tbl_failed_login_attempts` (
-  `attempt_username` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `attempt_ip` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `attempt_username` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `attempt_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `attempt_time` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3421,8 +3444,8 @@ CREATE TABLE `tbl_failed_login_attempts` (
 --
 
 CREATE TABLE `tbl_faq` (
-  `faq_id` int(11) NOT NULL,
-  `faq_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `faq_id` int NOT NULL,
+  `faq_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `faq_category` tinyint(1) NOT NULL,
   `faq_active` tinyint(1) NOT NULL,
   `faq_added_on` datetime NOT NULL
@@ -3450,11 +3473,11 @@ INSERT INTO `tbl_faq` (`faq_id`, `faq_identifier`, `faq_category`, `faq_active`,
 --
 
 CREATE TABLE `tbl_faq_categories` (
-  `faqcat_id` int(11) NOT NULL,
-  `faqcat_identifier` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `faqcat_id` int NOT NULL,
+  `faqcat_identifier` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `faqcat_active` tinyint(1) NOT NULL,
   `faqcat_deleted` tinyint(1) NOT NULL,
-  `faqcat_order` int(11) NOT NULL,
+  `faqcat_order` int NOT NULL,
   `faqcat_featured` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3475,9 +3498,9 @@ INSERT INTO `tbl_faq_categories` (`faqcat_id`, `faqcat_identifier`, `faqcat_acti
 --
 
 CREATE TABLE `tbl_faq_categories_lang` (
-  `faqcatlang_faqcat_id` int(11) NOT NULL,
-  `faqcatlang_lang_id` int(11) NOT NULL,
-  `faqcat_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `faqcatlang_faqcat_id` int NOT NULL,
+  `faqcatlang_lang_id` int NOT NULL,
+  `faqcat_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3505,10 +3528,10 @@ INSERT INTO `tbl_faq_categories_lang` (`faqcatlang_faqcat_id`, `faqcatlang_lang_
 --
 
 CREATE TABLE `tbl_faq_lang` (
-  `faqlang_faq_id` int(11) NOT NULL,
-  `faqlang_lang_id` int(11) NOT NULL,
-  `faq_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `faq_description` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `faqlang_faq_id` int NOT NULL,
+  `faqlang_lang_id` int NOT NULL,
+  `faq_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `faq_description` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3550,13 +3573,13 @@ INSERT INTO `tbl_faq_lang` (`faqlang_faq_id`, `faqlang_lang_id`, `faq_title`, `f
 --
 
 CREATE TABLE `tbl_flashcards` (
-  `flashcard_id` int(11) NOT NULL,
-  `flashcard_type` int(11) DEFAULT NULL,
-  `flashcard_type_id` int(11) DEFAULT NULL,
-  `flashcard_user_id` int(11) NOT NULL,
-  `flashcard_tlang_id` int(11) DEFAULT NULL,
-  `flashcard_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `flashcard_detail` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `flashcard_id` int NOT NULL,
+  `flashcard_type` int DEFAULT NULL,
+  `flashcard_type_id` int DEFAULT NULL,
+  `flashcard_user_id` int NOT NULL,
+  `flashcard_tlang_id` int DEFAULT NULL,
+  `flashcard_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `flashcard_detail` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `flashcard_addedon` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3567,12 +3590,12 @@ CREATE TABLE `tbl_flashcards` (
 --
 
 CREATE TABLE `tbl_forum_questions` (
-  `fque_id` bigint(20) NOT NULL,
-  `fque_lang_id` int(11) NOT NULL,
-  `fque_user_id` bigint(20) NOT NULL,
-  `fque_title` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fque_slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fque_description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fque_id` bigint NOT NULL,
+  `fque_lang_id` int NOT NULL,
+  `fque_user_id` bigint NOT NULL,
+  `fque_title` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fque_slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fque_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `fque_comments_allowed` tinyint(1) NOT NULL DEFAULT '0',
   `fque_status` tinyint(1) NOT NULL DEFAULT '1' COMMENT 'Defined in ForumQuestion Model',
   `fque_deleted` tinyint(1) NOT NULL DEFAULT '0',
@@ -3588,16 +3611,16 @@ CREATE TABLE `tbl_forum_questions` (
 --
 
 CREATE TABLE `tbl_forum_question_comments` (
-  `fquecom_id` int(11) NOT NULL,
-  `fquecom_fque_id` int(11) NOT NULL,
-  `fquecom_comment` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fquecom_user_id` int(11) NOT NULL,
-  `fquecom_accepted` tinyint(4) NOT NULL,
-  `fquecom_likes` int(11) NOT NULL,
-  `fquecom_dislikes` int(11) NOT NULL,
+  `fquecom_id` int NOT NULL,
+  `fquecom_fque_id` int NOT NULL,
+  `fquecom_comment` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fquecom_user_id` int NOT NULL,
+  `fquecom_accepted` tinyint NOT NULL,
+  `fquecom_likes` int NOT NULL,
+  `fquecom_dislikes` int NOT NULL,
   `fquecom_added_on` datetime NOT NULL,
-  `fquecom_status` tinyint(4) NOT NULL,
-  `fquecom_deleted` tinyint(4) NOT NULL
+  `fquecom_status` tinyint NOT NULL,
+  `fquecom_deleted` tinyint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3607,13 +3630,13 @@ CREATE TABLE `tbl_forum_question_comments` (
 --
 
 CREATE TABLE `tbl_forum_question_reported` (
-  `fquerep_id` int(11) NOT NULL,
-  `fquerep_frireason_id` int(11) NOT NULL,
-  `fquerep_fque_id` int(11) NOT NULL,
-  `fquerep_user_id` int(11) NOT NULL,
-  `fquerep_status` tinyint(4) NOT NULL,
-  `fquerep_comments` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fquerep_admin_comments` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fquerep_id` int NOT NULL,
+  `fquerep_frireason_id` int NOT NULL,
+  `fquerep_fque_id` int NOT NULL,
+  `fquerep_user_id` int NOT NULL,
+  `fquerep_status` tinyint NOT NULL,
+  `fquerep_comments` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fquerep_admin_comments` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `fquerep_added_on` datetime NOT NULL,
   `fquerep_updated_on` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -3625,11 +3648,11 @@ CREATE TABLE `tbl_forum_question_reported` (
 --
 
 CREATE TABLE `tbl_forum_question_views` (
-  `fqueview_id` int(11) NOT NULL,
-  `fqueview_fque_id` int(11) NOT NULL,
-  `fqueview_user_ip` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fqueview_user_id` int(11) NOT NULL,
-  `fqueview_session_id` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fqueview_id` int NOT NULL,
+  `fqueview_fque_id` int NOT NULL,
+  `fqueview_user_ip` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fqueview_user_id` int NOT NULL,
+  `fqueview_session_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `fqueview_added_on` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3640,11 +3663,11 @@ CREATE TABLE `tbl_forum_question_views` (
 --
 
 CREATE TABLE `tbl_forum_reactions` (
-  `freact_id` int(11) NOT NULL,
-  `freact_user_id` int(11) NOT NULL,
-  `freact_type` tinyint(4) NOT NULL,
-  `freact_record_id` int(11) NOT NULL,
-  `freact_reaction` tinyint(4) NOT NULL,
+  `freact_id` int NOT NULL,
+  `freact_user_id` int NOT NULL,
+  `freact_type` tinyint NOT NULL,
+  `freact_record_id` int NOT NULL,
+  `freact_reaction` tinyint NOT NULL,
   `freact_added_on` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3655,8 +3678,8 @@ CREATE TABLE `tbl_forum_reactions` (
 --
 
 CREATE TABLE `tbl_forum_report_issue_reasons` (
-  `frireason_id` int(11) NOT NULL,
-  `frireason_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `frireason_id` int NOT NULL,
+  `frireason_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `frireason_order` tinyint(1) NOT NULL,
   `frireason_active` tinyint(1) NOT NULL DEFAULT '1'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -3676,9 +3699,9 @@ INSERT INTO `tbl_forum_report_issue_reasons` (`frireason_id`, `frireason_identif
 --
 
 CREATE TABLE `tbl_forum_report_issue_reasons_lang` (
-  `frireasonlang_frireason_id` int(11) NOT NULL,
-  `frireasonlang_lang_id` int(11) NOT NULL,
-  `frireason_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `frireasonlang_frireason_id` int NOT NULL,
+  `frireasonlang_lang_id` int NOT NULL,
+  `frireason_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3698,13 +3721,13 @@ INSERT INTO `tbl_forum_report_issue_reasons_lang` (`frireasonlang_frireason_id`,
 --
 
 CREATE TABLE `tbl_forum_stats` (
-  `fstat_id` int(11) NOT NULL,
-  `fstat_record_type` tinyint(4) NOT NULL,
-  `fstat_record_id` int(11) NOT NULL,
-  `fstat_comments` int(11) NOT NULL,
-  `fstat_likes` int(11) NOT NULL,
-  `fstat_dislikes` int(11) NOT NULL,
-  `fstat_views` bigint(20) UNSIGNED NOT NULL
+  `fstat_id` int NOT NULL,
+  `fstat_record_type` tinyint NOT NULL,
+  `fstat_record_id` int NOT NULL,
+  `fstat_comments` int NOT NULL,
+  `fstat_likes` int NOT NULL,
+  `fstat_dislikes` int NOT NULL,
+  `fstat_views` bigint UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3714,8 +3737,8 @@ CREATE TABLE `tbl_forum_stats` (
 --
 
 CREATE TABLE `tbl_forum_subscribed_tags` (
-  `fsubsctag_user_id` int(11) NOT NULL,
-  `fsubsctag_ftag_id` int(11) NOT NULL
+  `fsubsctag_user_id` int NOT NULL,
+  `fsubsctag_ftag_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Tags subscribed by users to get notifications on new que';
 
 -- --------------------------------------------------------
@@ -3725,10 +3748,10 @@ CREATE TABLE `tbl_forum_subscribed_tags` (
 --
 
 CREATE TABLE `tbl_forum_tags` (
-  `ftag_id` int(11) NOT NULL,
-  `ftag_user_id` int(11) NOT NULL DEFAULT '0',
-  `ftag_language_id` int(11) NOT NULL,
-  `ftag_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ftag_id` int NOT NULL,
+  `ftag_user_id` int NOT NULL DEFAULT '0',
+  `ftag_language_id` int NOT NULL,
+  `ftag_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ftag_active` tinyint(1) NOT NULL DEFAULT '1',
   `ftag_deleted` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Admin defined Forum Tags';
@@ -3740,8 +3763,8 @@ CREATE TABLE `tbl_forum_tags` (
 --
 
 CREATE TABLE `tbl_forum_tags_to_question` (
-  `ftagque_ftag_id` bigint(20) NOT NULL,
-  `ftagque_fque_id` bigint(20) NOT NULL
+  `ftagque_ftag_id` bigint NOT NULL,
+  `ftagque_fque_id` bigint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3751,10 +3774,10 @@ CREATE TABLE `tbl_forum_tags_to_question` (
 --
 
 CREATE TABLE `tbl_forum_tag_requests` (
-  `ftagreq_id` int(11) NOT NULL,
-  `ftagreq_user_id` bigint(20) NOT NULL,
+  `ftagreq_id` int NOT NULL,
+  `ftagreq_user_id` bigint NOT NULL,
   `ftagreq_language_id` tinyint(1) NOT NULL,
-  `ftagreq_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ftagreq_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ftagreq_status` tinyint(1) NOT NULL,
   `ftagreq_added_on` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -3766,10 +3789,10 @@ CREATE TABLE `tbl_forum_tag_requests` (
 --
 
 CREATE TABLE `tbl_gdpr_requests` (
-  `gdpreq_id` int(11) NOT NULL,
-  `gdpreq_user_id` int(11) NOT NULL,
+  `gdpreq_id` int NOT NULL,
+  `gdpreq_user_id` int NOT NULL,
   `gdpreq_type` tinyint(1) NOT NULL,
-  `gdpreq_reason` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `gdpreq_reason` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `gdpreq_status` tinyint(1) NOT NULL,
   `gdpreq_added_on` datetime NOT NULL,
   `gdpreq_updated_on` datetime DEFAULT NULL
@@ -3782,8 +3805,8 @@ CREATE TABLE `tbl_gdpr_requests` (
 --
 
 CREATE TABLE `tbl_general_availability` (
-  `gavail_id` int(11) NOT NULL,
-  `gavail_user_id` int(11) NOT NULL,
+  `gavail_id` int NOT NULL,
+  `gavail_user_id` int NOT NULL,
   `gavail_starttime` datetime NOT NULL,
   `gavail_endtime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -3795,13 +3818,13 @@ CREATE TABLE `tbl_general_availability` (
 --
 
 CREATE TABLE `tbl_google_calendar_events` (
-  `gocaev_id` int(11) NOT NULL,
-  `gocaev_user_id` int(11) NOT NULL,
-  `gocaev_event_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `gocaev_id` int NOT NULL,
+  `gocaev_user_id` int NOT NULL,
+  `gocaev_event_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `gocaev_starttime` datetime DEFAULT NULL,
   `gocaev_endtime` datetime DEFAULT NULL,
-  `gocaev_record_id` int(11) NOT NULL,
-  `gocaev_record_type` int(11) NOT NULL
+  `gocaev_record_id` int NOT NULL,
+  `gocaev_record_type` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3811,27 +3834,27 @@ CREATE TABLE `tbl_google_calendar_events` (
 --
 
 CREATE TABLE `tbl_group_classes` (
-  `grpcls_id` int(11) NOT NULL,
-  `grpcls_type` int(11) NOT NULL,
-  `grpcls_parent` int(11) NOT NULL,
-  `grpcls_slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `grpcls_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `grpcls_description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `grpcls_teacher_id` int(11) NOT NULL,
-  `grpcls_tlang_id` int(11) NOT NULL,
-  `grpcls_duration` int(11) NOT NULL,
+  `grpcls_id` int NOT NULL,
+  `grpcls_type` int NOT NULL,
+  `grpcls_parent` int NOT NULL,
+  `grpcls_slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `grpcls_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `grpcls_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `grpcls_teacher_id` int NOT NULL,
+  `grpcls_tlang_id` int NOT NULL,
+  `grpcls_duration` int NOT NULL,
   `grpcls_start_datetime` datetime NOT NULL,
   `grpcls_end_datetime` datetime NOT NULL,
   `grpcls_teacher_starttime` datetime DEFAULT NULL,
   `grpcls_teacher_endtime` datetime DEFAULT NULL,
-  `grpcls_total_seats` int(11) NOT NULL,
-  `grpcls_booked_seats` int(11) NOT NULL,
+  `grpcls_total_seats` int NOT NULL,
+  `grpcls_booked_seats` int NOT NULL,
   `grpcls_entry_fee` float(10,2) NOT NULL,
-  `grpcls_status` int(11) NOT NULL,
-  `grpcls_metool_id` int(11) NOT NULL,
+  `grpcls_status` int NOT NULL,
+  `grpcls_metool_id` int NOT NULL,
   `grpcls_added_on` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `grpcls_address_id` int(11) DEFAULT NULL,
-  `grpcls_offline` tinyint(4) DEFAULT '0'
+  `grpcls_address_id` int DEFAULT NULL,
+  `grpcls_offline` tinyint DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3841,10 +3864,10 @@ CREATE TABLE `tbl_group_classes` (
 --
 
 CREATE TABLE `tbl_group_classes_lang` (
-  `gclang_grpcls_id` int(11) NOT NULL,
-  `gclang_lang_id` int(11) NOT NULL,
-  `grpcls_title` varchar(300) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `grpcls_description` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `gclang_grpcls_id` int NOT NULL,
+  `gclang_lang_id` int NOT NULL,
+  `grpcls_title` varchar(300) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `grpcls_description` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3854,10 +3877,10 @@ CREATE TABLE `tbl_group_classes_lang` (
 --
 
 CREATE TABLE `tbl_issue_report_options` (
-  `tissueopt_id` int(11) NOT NULL,
-  `tissueopt_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tissueopt_order` int(11) NOT NULL,
-  `tissueopt_active` int(11) NOT NULL
+  `tissueopt_id` int NOT NULL,
+  `tissueopt_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tissueopt_order` int NOT NULL,
+  `tissueopt_active` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3879,9 +3902,9 @@ INSERT INTO `tbl_issue_report_options` (`tissueopt_id`, `tissueopt_identifier`, 
 --
 
 CREATE TABLE `tbl_issue_report_options_lang` (
-  `tissueoptlang_tissueopt_id` int(11) NOT NULL,
-  `tissueoptlang_lang_id` int(11) NOT NULL,
-  `tissueoptlang_title` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `tissueoptlang_tissueopt_id` int NOT NULL,
+  `tissueoptlang_lang_id` int NOT NULL,
+  `tissueoptlang_title` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3909,12 +3932,12 @@ INSERT INTO `tbl_issue_report_options_lang` (`tissueoptlang_tissueopt_id`, `tiss
 --
 
 CREATE TABLE `tbl_languages` (
-  `language_id` int(11) NOT NULL,
-  `language_code` varchar(8) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `language_flag` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `language_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `language_id` int NOT NULL,
+  `language_code` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `language_flag` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `language_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `language_active` tinyint(1) NOT NULL DEFAULT '1',
-  `language_direction` varchar(3) COLLATE utf8mb4_unicode_ci NOT NULL
+  `language_direction` varchar(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3933,10 +3956,10 @@ INSERT INTO `tbl_languages` (`language_id`, `language_code`, `language_flag`, `l
 --
 
 CREATE TABLE `tbl_language_labels` (
-  `label_id` int(11) NOT NULL,
-  `label_lang_id` int(11) NOT NULL,
-  `label_key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `label_caption` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `label_id` int NOT NULL,
+  `label_lang_id` int NOT NULL,
+  `label_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `label_caption` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -14600,14 +14623,14 @@ INSERT INTO `tbl_language_labels` (`label_id`, `label_lang_id`, `label_key`, `la
 --
 
 CREATE TABLE `tbl_lectures` (
-  `lecture_id` int(11) NOT NULL,
-  `lecture_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lecture_details` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lecture_id` int NOT NULL,
+  `lecture_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lecture_details` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `lecture_is_trial` tinyint(1) NOT NULL,
-  `lecture_duration` int(11) NOT NULL,
-  `lecture_course_id` int(11) NOT NULL,
-  `lecture_section_id` int(11) NOT NULL,
-  `lecture_order` int(11) NOT NULL,
+  `lecture_duration` int NOT NULL,
+  `lecture_course_id` int NOT NULL,
+  `lecture_section_id` int NOT NULL,
+  `lecture_order` int NOT NULL,
   `lecture_created` datetime NOT NULL,
   `lecture_updated` datetime DEFAULT NULL,
   `lecture_deleted` datetime DEFAULT NULL
@@ -14620,14 +14643,14 @@ CREATE TABLE `tbl_lectures` (
 --
 
 CREATE TABLE `tbl_lectures_resources` (
-  `lecsrc_id` int(11) NOT NULL,
-  `lecsrc_type` int(11) NOT NULL,
-  `lecsrc_link` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lecsrc_link_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lecsrc_duration` bigint(20) NOT NULL,
-  `lecsrc_resrc_id` int(11) NOT NULL,
-  `lecsrc_course_id` int(11) NOT NULL,
-  `lecsrc_lecture_id` int(11) NOT NULL,
+  `lecsrc_id` int NOT NULL,
+  `lecsrc_type` int NOT NULL,
+  `lecsrc_link` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lecsrc_link_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lecsrc_duration` bigint NOT NULL,
+  `lecsrc_resrc_id` int NOT NULL,
+  `lecsrc_course_id` int NOT NULL,
+  `lecsrc_lecture_id` int NOT NULL,
   `lecsrc_created` datetime NOT NULL,
   `lecsrc_updated` datetime DEFAULT NULL,
   `lecsrc_deleted` datetime DEFAULT NULL
@@ -14640,11 +14663,11 @@ CREATE TABLE `tbl_lectures_resources` (
 --
 
 CREATE TABLE `tbl_lecture_notes` (
-  `lecnote_id` int(11) NOT NULL,
-  `lecnote_user_id` int(11) NOT NULL,
-  `lecnote_course_id` int(11) NOT NULL,
-  `lecnote_lecture_id` int(11) NOT NULL,
-  `lecnote_notes` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lecnote_id` int NOT NULL,
+  `lecnote_user_id` int NOT NULL,
+  `lecnote_course_id` int NOT NULL,
+  `lecnote_lecture_id` int NOT NULL,
+  `lecnote_notes` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `lecnote_created` datetime NOT NULL,
   `lecnote_updated` datetime NOT NULL,
   `lecnote_deleted` datetime NOT NULL
@@ -14657,15 +14680,15 @@ CREATE TABLE `tbl_lecture_notes` (
 --
 
 CREATE TABLE `tbl_meetings` (
-  `meet_id` int(11) NOT NULL,
-  `meet_user_id` int(11) NOT NULL,
-  `meet_metool_id` int(11) NOT NULL,
-  `meet_record_id` int(11) NOT NULL,
-  `meet_record_type` int(11) NOT NULL,
-  `meet_join_url` text COLLATE utf8mb4_unicode_ci,
-  `meet_app_url` text COLLATE utf8mb4_unicode_ci,
-  `meet_details` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meet_playback_url` text COLLATE utf8mb4_unicode_ci,
+  `meet_id` int NOT NULL,
+  `meet_user_id` int NOT NULL,
+  `meet_metool_id` int NOT NULL,
+  `meet_record_id` int NOT NULL,
+  `meet_record_type` int NOT NULL,
+  `meet_join_url` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `meet_app_url` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `meet_details` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meet_playback_url` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `meet_created` datetime NOT NULL,
   `meet_updated` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -14677,12 +14700,12 @@ CREATE TABLE `tbl_meetings` (
 --
 
 CREATE TABLE `tbl_meeting_tools` (
-  `metool_id` int(11) NOT NULL,
-  `metool_code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `metool_status` int(11) NOT NULL,
-  `metool_iframe` tinyint(4) NOT NULL DEFAULT '1',
-  `metool_settings` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `metool_info` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `metool_id` int NOT NULL,
+  `metool_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `metool_status` int NOT NULL,
+  `metool_iframe` tinyint NOT NULL DEFAULT '1',
+  `metool_settings` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `metool_info` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -14702,12 +14725,12 @@ INSERT INTO `tbl_meeting_tools` (`metool_id`, `metool_code`, `metool_status`, `m
 --
 
 CREATE TABLE `tbl_meta_tags` (
-  `meta_id` int(11) NOT NULL,
-  `meta_controller` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_action` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_id` int NOT NULL,
+  `meta_controller` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_action` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `meta_type` tinyint(1) NOT NULL,
-  `meta_record_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_identifier` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL
+  `meta_record_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_identifier` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -14724,15 +14747,15 @@ INSERT INTO `tbl_meta_tags` (`meta_id`, `meta_controller`, `meta_action`, `meta_
 --
 
 CREATE TABLE `tbl_meta_tags_lang` (
-  `metalang_meta_id` int(11) NOT NULL,
-  `metalang_lang_id` int(11) NOT NULL,
-  `meta_title` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_keywords` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_other_meta_tags` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_og_title` varchar(90) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_og_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_og_description` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `metalang_meta_id` int NOT NULL,
+  `metalang_lang_id` int NOT NULL,
+  `meta_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_keywords` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_other_meta_tags` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_og_title` varchar(90) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_og_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_og_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -14742,8 +14765,8 @@ CREATE TABLE `tbl_meta_tags_lang` (
 --
 
 CREATE TABLE `tbl_navigations` (
-  `nav_id` int(11) NOT NULL,
-  `nav_identifier` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `nav_id` int NOT NULL,
+  `nav_identifier` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `nav_active` tinyint(1) DEFAULT NULL,
   `nav_is_multilevel` tinyint(1) NOT NULL,
   `nav_type` tinyint(1) NOT NULL,
@@ -14767,9 +14790,9 @@ INSERT INTO `tbl_navigations` (`nav_id`, `nav_identifier`, `nav_active`, `nav_is
 --
 
 CREATE TABLE `tbl_navigations_lang` (
-  `navlang_nav_id` int(11) NOT NULL,
-  `navlang_lang_id` int(11) NOT NULL,
-  `nav_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `navlang_nav_id` int NOT NULL,
+  `navlang_lang_id` int NOT NULL,
+  `nav_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -14794,18 +14817,18 @@ INSERT INTO `tbl_navigations_lang` (`navlang_nav_id`, `navlang_lang_id`, `nav_na
 --
 
 CREATE TABLE `tbl_navigation_links` (
-  `nlink_id` int(11) NOT NULL,
-  `nlink_nav_id` int(11) NOT NULL,
-  `nlink_cpage_id` int(11) NOT NULL,
-  `nlink_category_id` int(11) NOT NULL,
-  `nlink_identifier` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `nlink_target` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `nlink_type` tinyint(4) NOT NULL,
-  `nlink_parent_id` int(11) NOT NULL,
+  `nlink_id` int NOT NULL,
+  `nlink_nav_id` int NOT NULL,
+  `nlink_cpage_id` int NOT NULL,
+  `nlink_category_id` int NOT NULL,
+  `nlink_identifier` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nlink_target` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nlink_type` tinyint NOT NULL,
+  `nlink_parent_id` int NOT NULL,
   `nlink_login_protected` tinyint(1) NOT NULL,
   `nlink_deleted` tinyint(1) NOT NULL,
-  `nlink_url` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `nlink_order` int(11) NOT NULL
+  `nlink_url` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `nlink_order` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -14836,9 +14859,9 @@ INSERT INTO `tbl_navigation_links` (`nlink_id`, `nlink_nav_id`, `nlink_cpage_id`
 --
 
 CREATE TABLE `tbl_navigation_links_lang` (
-  `nlinklang_nlink_id` int(11) NOT NULL,
-  `nlinklang_lang_id` int(11) NOT NULL,
-  `nlink_caption` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `nlinklang_nlink_id` int NOT NULL,
+  `nlinklang_lang_id` int NOT NULL,
+  `nlink_caption` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -14896,13 +14919,13 @@ INSERT INTO `tbl_navigation_links_lang` (`nlinklang_nlink_id`, `nlinklang_lang_i
 --
 
 CREATE TABLE `tbl_notifications` (
-  `notifi_id` int(11) NOT NULL,
-  `notifi_user_id` int(11) NOT NULL,
-  `notifi_user_type` tinyint(4) NOT NULL,
-  `notifi_type` int(11) NOT NULL,
-  `notifi_title` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `notifi_desc` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `notifi_link` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `notifi_id` int NOT NULL,
+  `notifi_user_id` int NOT NULL,
+  `notifi_user_type` tinyint NOT NULL,
+  `notifi_type` int NOT NULL,
+  `notifi_title` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `notifi_desc` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `notifi_link` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `notifi_read` datetime DEFAULT NULL,
   `notifi_added` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -14914,13 +14937,13 @@ CREATE TABLE `tbl_notifications` (
 --
 
 CREATE TABLE `tbl_offer_prices` (
-  `offpri_id` int(11) NOT NULL,
-  `offpri_teacher_id` int(11) NOT NULL,
-  `offpri_learner_id` int(11) NOT NULL,
-  `offpri_classes` int(11) NOT NULL,
-  `offpri_lessons` int(11) NOT NULL,
-  `offpri_class_price` longtext COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]',
-  `offpri_lesson_price` longtext COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]	',
+  `offpri_id` int NOT NULL,
+  `offpri_teacher_id` int NOT NULL,
+  `offpri_learner_id` int NOT NULL,
+  `offpri_classes` int NOT NULL,
+  `offpri_lessons` int NOT NULL,
+  `offpri_class_price` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]',
+  `offpri_lesson_price` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT '[{duration:30, offer:20},{duration:60,offer:10}]	',
   `offpri_package_price` decimal(10,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -14931,22 +14954,22 @@ CREATE TABLE `tbl_offer_prices` (
 --
 
 CREATE TABLE `tbl_orders` (
-  `order_id` bigint(20) NOT NULL,
-  `order_display_id` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `order_type` tinyint(4) NOT NULL,
-  `order_user_id` int(11) NOT NULL,
-  `order_item_count` int(11) NOT NULL,
-  `order_pmethod_id` int(11) DEFAULT NULL,
+  `order_id` bigint NOT NULL,
+  `order_display_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `order_type` tinyint NOT NULL,
+  `order_user_id` int NOT NULL,
+  `order_item_count` int NOT NULL,
+  `order_pmethod_id` int DEFAULT NULL,
   `order_discount_value` decimal(10,2) DEFAULT NULL,
   `order_reward_value` decimal(10,2) NOT NULL DEFAULT '0.00',
-  `order_currency_code` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `order_currency_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `order_currency_value` decimal(10,8) DEFAULT NULL,
-  `order_payment_status` tinyint(4) NOT NULL,
-  `order_status` tinyint(4) NOT NULL,
+  `order_payment_status` tinyint NOT NULL,
+  `order_status` tinyint NOT NULL,
   `order_total_amount` decimal(20,8) NOT NULL,
   `order_net_amount` decimal(20,8) NOT NULL,
   `order_addedon` datetime NOT NULL,
-  `order_related_order_id` bigint(20) DEFAULT NULL
+  `order_related_order_id` bigint DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -14956,11 +14979,11 @@ CREATE TABLE `tbl_orders` (
 --
 
 CREATE TABLE `tbl_order_classes` (
-  `ordcls_id` bigint(20) NOT NULL,
-  `ordcls_type` int(11) NOT NULL,
-  `ordcls_order_id` bigint(20) NOT NULL,
-  `ordcls_grpcls_id` int(11) NOT NULL,
-  `ordcls_address` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordcls_id` bigint NOT NULL,
+  `ordcls_type` int NOT NULL,
+  `ordcls_order_id` bigint NOT NULL,
+  `ordcls_grpcls_id` int NOT NULL,
+  `ordcls_address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ordcls_starttime` datetime DEFAULT NULL,
   `ordcls_endtime` datetime DEFAULT NULL,
   `ordcls_teacher_paid` decimal(10,2) DEFAULT NULL,
@@ -14971,10 +14994,10 @@ CREATE TABLE `tbl_order_classes` (
   `ordcls_discount` decimal(10,2) DEFAULT NULL,
   `ordcls_reward_discount` decimal(10,2) DEFAULT '0.00',
   `ordcls_refund` decimal(10,2) DEFAULT NULL,
-  `ordcls_status` int(11) NOT NULL,
-  `ordcls_reviewed` int(11) NOT NULL,
+  `ordcls_status` int NOT NULL,
+  `ordcls_reviewed` int NOT NULL,
   `ordcls_updated` datetime DEFAULT NULL,
-  `ordcls_ended_by` tinyint(4) DEFAULT NULL,
+  `ordcls_ended_by` tinyint DEFAULT NULL,
   `ordcls_affiliate_commission` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -14985,9 +15008,9 @@ CREATE TABLE `tbl_order_classes` (
 --
 
 CREATE TABLE `tbl_order_courses` (
-  `ordcrs_id` bigint(20) NOT NULL,
-  `ordcrs_order_id` bigint(20) NOT NULL,
-  `ordcrs_course_id` int(11) NOT NULL,
+  `ordcrs_id` bigint NOT NULL,
+  `ordcrs_order_id` bigint NOT NULL,
+  `ordcrs_course_id` int NOT NULL,
   `ordcrs_commission` decimal(10,2) NOT NULL,
   `ordcrs_commission_amount` decimal(10,2) NOT NULL,
   `ordcrs_earnings` decimal(10,2) DEFAULT NULL,
@@ -14997,8 +15020,8 @@ CREATE TABLE `tbl_order_courses` (
   `ordcrs_status` tinyint(1) NOT NULL,
   `ordcrs_teacher_paid` decimal(10,2) DEFAULT NULL,
   `ordcrs_payment` tinyint(1) NOT NULL,
-  `ordcrs_certificate_number` varchar(25) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ordcrs_reviewed` int(11) NOT NULL,
+  `ordcrs_certificate_number` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordcrs_reviewed` int NOT NULL,
   `ordcrs_updated` datetime DEFAULT NULL,
   `ordcrs_affiliate_commission` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -15010,12 +15033,12 @@ CREATE TABLE `tbl_order_courses` (
 --
 
 CREATE TABLE `tbl_order_giftcards` (
-  `ordgift_id` int(11) NOT NULL,
-  `ordgift_order_id` bigint(20) NOT NULL,
-  `ordgift_code` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ordgift_receiver_id` int(11) NOT NULL,
-  `ordgift_receiver_name` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ordgift_receiver_email` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordgift_id` int NOT NULL,
+  `ordgift_order_id` bigint NOT NULL,
+  `ordgift_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordgift_receiver_id` int NOT NULL,
+  `ordgift_receiver_name` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordgift_receiver_email` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ordgift_status` tinyint(1) NOT NULL,
   `ordgift_expiry` datetime NOT NULL,
   `ordgift_usedon` datetime DEFAULT NULL
@@ -15028,14 +15051,14 @@ CREATE TABLE `tbl_order_giftcards` (
 --
 
 CREATE TABLE `tbl_order_lessons` (
-  `ordles_id` bigint(20) NOT NULL,
-  `ordles_type` int(11) NOT NULL,
-  `ordles_offline` tinyint(4) NOT NULL DEFAULT '0',
-  `ordles_address` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ordles_order_id` bigint(20) NOT NULL,
-  `ordles_teacher_id` int(11) NOT NULL,
-  `ordles_tlang_id` int(11) DEFAULT NULL,
-  `ordles_duration` int(11) NOT NULL,
+  `ordles_id` bigint NOT NULL,
+  `ordles_type` int NOT NULL,
+  `ordles_offline` tinyint NOT NULL DEFAULT '0',
+  `ordles_address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordles_order_id` bigint NOT NULL,
+  `ordles_teacher_id` int NOT NULL,
+  `ordles_tlang_id` int DEFAULT NULL,
+  `ordles_duration` int NOT NULL,
   `ordles_lesson_starttime` datetime DEFAULT NULL,
   `ordles_lesson_endtime` datetime DEFAULT NULL,
   `ordles_teacher_starttime` datetime DEFAULT NULL,
@@ -15050,11 +15073,11 @@ CREATE TABLE `tbl_order_lessons` (
   `ordles_discount` decimal(10,2) DEFAULT NULL,
   `ordles_reward_discount` decimal(10,2) DEFAULT '0.00',
   `ordles_refund` decimal(10,2) DEFAULT NULL,
-  `ordles_status` int(11) NOT NULL,
+  `ordles_status` int NOT NULL,
   `ordles_updated` datetime DEFAULT NULL,
-  `ordles_reviewed` tinyint(4) NOT NULL,
-  `ordles_ended_by` int(11) DEFAULT NULL,
-  `ordles_metool_id` int(11) NOT NULL,
+  `ordles_reviewed` tinyint NOT NULL,
+  `ordles_ended_by` int DEFAULT NULL,
+  `ordles_metool_id` int NOT NULL,
   `ordles_affiliate_commission` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -15065,15 +15088,15 @@ CREATE TABLE `tbl_order_lessons` (
 --
 
 CREATE TABLE `tbl_order_packages` (
-  `ordpkg_id` bigint(20) NOT NULL,
-  `ordpkg_offline` tinyint(4) NOT NULL DEFAULT '0',
-  `ordpkg_order_id` bigint(20) NOT NULL,
-  `ordpkg_package_id` int(11) NOT NULL,
+  `ordpkg_id` bigint NOT NULL,
+  `ordpkg_offline` tinyint NOT NULL DEFAULT '0',
+  `ordpkg_order_id` bigint NOT NULL,
+  `ordpkg_package_id` int NOT NULL,
   `ordpkg_commission` decimal(10,2) NOT NULL,
   `ordpkg_amount` decimal(10,2) NOT NULL,
   `ordpkg_discount` decimal(10,2) DEFAULT NULL,
   `ordpkg_reward_discount` decimal(10,2) NOT NULL DEFAULT '0.00',
-  `ordpkg_status` int(11) NOT NULL
+  `ordpkg_status` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -15083,13 +15106,13 @@ CREATE TABLE `tbl_order_packages` (
 --
 
 CREATE TABLE `tbl_order_payments` (
-  `ordpay_id` bigint(20) NOT NULL,
-  `ordpay_order_id` bigint(20) NOT NULL,
+  `ordpay_id` bigint NOT NULL,
+  `ordpay_order_id` bigint NOT NULL,
   `ordpay_amount` decimal(20,8) NOT NULL,
-  `ordpay_pmethod_id` int(11) NOT NULL,
-  `ordpay_txn_id` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ordpay_status` int(11) NOT NULL,
-  `ordpay_response` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordpay_pmethod_id` int NOT NULL,
+  `ordpay_txn_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordpay_status` int NOT NULL,
+  `ordpay_response` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `ordpay_datetime` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -15100,14 +15123,14 @@ CREATE TABLE `tbl_order_payments` (
 --
 
 CREATE TABLE `tbl_order_subscriptions` (
-  `ordsub_id` int(11) NOT NULL,
-  `ordsub_offline` tinyint(4) NOT NULL DEFAULT '0',
-  `ordsub_order_id` bigint(20) NOT NULL,
-  `ordsub_teacher_id` int(11) NOT NULL,
+  `ordsub_id` int NOT NULL,
+  `ordsub_offline` tinyint NOT NULL DEFAULT '0',
+  `ordsub_order_id` bigint NOT NULL,
+  `ordsub_teacher_id` int NOT NULL,
   `ordsub_startdate` datetime NOT NULL,
   `ordsub_enddate` datetime NOT NULL,
-  `ordsub_recurring` tinyint(4) NOT NULL,
-  `ordsub_status` int(11) NOT NULL,
+  `ordsub_recurring` tinyint NOT NULL,
+  `ordsub_status` int NOT NULL,
   `ordsub_created` datetime NOT NULL,
   `ordsub_updated` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -15119,9 +15142,9 @@ CREATE TABLE `tbl_order_subscriptions` (
 --
 
 CREATE TABLE `tbl_pages_data` (
-  `pdata_id` int(11) NOT NULL,
-  `pdata_key` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `pdata_helping_text` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `pdata_id` int NOT NULL,
+  `pdata_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pdata_helping_text` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -15230,15 +15253,15 @@ INSERT INTO `tbl_pages_data` (`pdata_id`, `pdata_key`, `pdata_helping_text`) VAL
 --
 
 CREATE TABLE `tbl_pages_language_data` (
-  `plang_id` int(11) NOT NULL,
-  `plang_key` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plang_lang_id` int(11) NOT NULL,
-  `plang_title` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plang_summary` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plang_warring_msg` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plang_recommendations` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plang_replacements` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plang_helping_text` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `plang_id` int NOT NULL,
+  `plang_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_lang_id` int NOT NULL,
+  `plang_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_summary` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_warring_msg` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_recommendations` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_replacements` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plang_helping_text` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -15537,9 +15560,9 @@ INSERT INTO `tbl_pages_language_data` (`plang_id`, `plang_key`, `plang_lang_id`,
 --
 
 CREATE TABLE `tbl_payment_gateway_response` (
-  `pgres_id` int(11) NOT NULL,
-  `pgres_order_id` bigint(20) NOT NULL,
-  `pgres_response` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pgres_id` int NOT NULL,
+  `pgres_order_id` bigint NOT NULL,
+  `pgres_response` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `pgres_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -15550,14 +15573,14 @@ CREATE TABLE `tbl_payment_gateway_response` (
 --
 
 CREATE TABLE `tbl_payment_methods` (
-  `pmethod_id` int(11) NOT NULL,
-  `pmethod_type` tinyint(4) NOT NULL,
-  `pmethod_code` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pmethod_id` int NOT NULL,
+  `pmethod_type` tinyint NOT NULL,
+  `pmethod_code` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `pmethod_active` tinyint(1) NOT NULL,
-  `pmethod_order` int(11) NOT NULL,
-  `pmethod_info` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `pmethod_fees` longtext COLLATE utf8mb4_unicode_ci,
-  `pmethod_settings` longtext COLLATE utf8mb4_unicode_ci
+  `pmethod_order` int NOT NULL,
+  `pmethod_info` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pmethod_fees` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `pmethod_settings` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -15582,13 +15605,13 @@ INSERT INTO `tbl_payment_methods` (`pmethod_id`, `pmethod_type`, `pmethod_code`,
 --
 
 CREATE TABLE `tbl_plans` (
-  `plan_id` int(11) NOT NULL,
-  `plan_teacher_id` int(11) NOT NULL,
-  `plan_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plan_detail` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plan_level` int(11) NOT NULL,
-  `plan_tags` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `plan_links` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plan_id` int NOT NULL,
+  `plan_teacher_id` int NOT NULL,
+  `plan_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plan_detail` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plan_level` int NOT NULL,
+  `plan_tags` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `plan_links` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `plan_added` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -15599,9 +15622,9 @@ CREATE TABLE `tbl_plans` (
 --
 
 CREATE TABLE `tbl_plan_classes` (
-  `plancls_id` int(11) NOT NULL,
-  `plancls_plan_id` int(11) NOT NULL,
-  `plancls_grpcls_id` int(11) NOT NULL
+  `plancls_id` int NOT NULL,
+  `plancls_plan_id` int NOT NULL,
+  `plancls_grpcls_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -15611,9 +15634,9 @@ CREATE TABLE `tbl_plan_classes` (
 --
 
 CREATE TABLE `tbl_plan_lessons` (
-  `planles_id` int(11) NOT NULL,
-  `planles_plan_id` int(11) NOT NULL,
-  `planles_ordles_id` int(11) NOT NULL
+  `planles_id` int NOT NULL,
+  `planles_plan_id` int NOT NULL,
+  `planles_ordles_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -15623,10 +15646,10 @@ CREATE TABLE `tbl_plan_lessons` (
 --
 
 CREATE TABLE `tbl_preferences` (
-  `prefer_id` int(11) NOT NULL,
-  `prefer_type` int(11) NOT NULL,
-  `prefer_order` int(11) NOT NULL,
-  `prefer_identifier` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `prefer_id` int NOT NULL,
+  `prefer_type` int NOT NULL,
+  `prefer_order` int NOT NULL,
+  `prefer_identifier` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -15750,9 +15773,9 @@ INSERT INTO `tbl_preferences` (`prefer_id`, `prefer_type`, `prefer_order`, `pref
 --
 
 CREATE TABLE `tbl_preferences_lang` (
-  `preferlang_prefer_id` int(11) NOT NULL,
-  `preferlang_lang_id` int(11) NOT NULL,
-  `prefer_title` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `preferlang_prefer_id` int NOT NULL,
+  `preferlang_lang_id` int NOT NULL,
+  `prefer_title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -15913,16 +15936,16 @@ INSERT INTO `tbl_preferences_lang` (`preferlang_prefer_id`, `preferlang_lang_id`
 --
 
 CREATE TABLE `tbl_rating_reviews` (
-  `ratrev_id` int(11) NOT NULL,
-  `ratrev_type` int(11) NOT NULL,
-  `ratrev_type_id` int(11) NOT NULL,
-  `ratrev_lang_id` int(11) NOT NULL,
-  `ratrev_user_id` int(11) NOT NULL,
-  `ratrev_teacher_id` int(11) NOT NULL,
+  `ratrev_id` int NOT NULL,
+  `ratrev_type` int NOT NULL,
+  `ratrev_type_id` int NOT NULL,
+  `ratrev_lang_id` int NOT NULL,
+  `ratrev_user_id` int NOT NULL,
+  `ratrev_teacher_id` int NOT NULL,
   `ratrev_overall` float(4,1) DEFAULT NULL,
-  `ratrev_title` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `ratrev_detail` text COLLATE utf8mb4_unicode_ci,
-  `ratrev_status` tinyint(4) NOT NULL,
+  `ratrev_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `ratrev_detail` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `ratrev_status` tinyint NOT NULL,
   `ratrev_teacher_notify` tinyint(1) NOT NULL,
   `ratrev_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -15934,11 +15957,11 @@ CREATE TABLE `tbl_rating_reviews` (
 --
 
 CREATE TABLE `tbl_reminders` (
-  `rem_id` int(11) NOT NULL,
-  `rem_minutes` int(11) NOT NULL,
-  `rem_user_id` int(11) NOT NULL,
-  `rem_record_type` int(11) NOT NULL,
-  `rem_record_id` int(11) NOT NULL,
+  `rem_id` int NOT NULL,
+  `rem_minutes` int NOT NULL,
+  `rem_user_id` int NOT NULL,
+  `rem_record_type` int NOT NULL,
+  `rem_record_id` int NOT NULL,
   `rem_senton` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -15949,15 +15972,15 @@ CREATE TABLE `tbl_reminders` (
 --
 
 CREATE TABLE `tbl_reported_issues` (
-  `repiss_id` int(11) NOT NULL,
-  `repiss_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `repiss_record_id` int(11) NOT NULL,
-  `repiss_record_type` int(11) NOT NULL,
+  `repiss_id` int NOT NULL,
+  `repiss_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `repiss_record_id` int NOT NULL,
+  `repiss_record_type` int NOT NULL,
   `repiss_reported_on` datetime NOT NULL,
-  `repiss_reported_by` int(11) NOT NULL,
-  `repiss_status` int(11) NOT NULL,
-  `repiss_last_action` tinyint(4) DEFAULT NULL,
-  `repiss_comment` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `repiss_reported_by` int NOT NULL,
+  `repiss_status` int NOT NULL,
+  `repiss_last_action` tinyint DEFAULT NULL,
+  `repiss_comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `repiss_updated_on` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -15968,13 +15991,13 @@ CREATE TABLE `tbl_reported_issues` (
 --
 
 CREATE TABLE `tbl_reported_issues_log` (
-  `reislo_id` int(11) NOT NULL,
-  `reislo_repiss_id` int(11) NOT NULL,
-  `reislo_action` int(11) NOT NULL,
-  `reislo_comment` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reislo_id` int NOT NULL,
+  `reislo_repiss_id` int NOT NULL,
+  `reislo_action` int NOT NULL,
+  `reislo_comment` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `reislo_added_on` datetime NOT NULL,
-  `reislo_added_by` int(11) NOT NULL,
-  `reislo_added_by_type` int(11) NOT NULL
+  `reislo_added_by` int NOT NULL,
+  `reislo_added_by_type` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -15984,12 +16007,12 @@ CREATE TABLE `tbl_reported_issues_log` (
 --
 
 CREATE TABLE `tbl_resources` (
-  `resrc_id` int(11) NOT NULL,
-  `resrc_user_id` int(11) NOT NULL,
-  `resrc_type` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `resrc_size` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `resrc_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `resrc_path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `resrc_id` int NOT NULL,
+  `resrc_user_id` int NOT NULL,
+  `resrc_type` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `resrc_size` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `resrc_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `resrc_path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `resrc_created` datetime DEFAULT NULL,
   `resrc_deleted` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -16001,12 +16024,12 @@ CREATE TABLE `tbl_resources` (
 --
 
 CREATE TABLE `tbl_reward_points` (
-  `repnt_id` int(11) NOT NULL,
-  `repnt_type` int(11) NOT NULL,
-  `repnt_user_id` int(11) NOT NULL,
-  `repnt_points` int(11) NOT NULL,
+  `repnt_id` int NOT NULL,
+  `repnt_type` int NOT NULL,
+  `repnt_user_id` int NOT NULL,
+  `repnt_points` int NOT NULL,
   `repnt_datetime` datetime NOT NULL,
-  `repnt_comment` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `repnt_comment` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -16016,7 +16039,7 @@ CREATE TABLE `tbl_reward_points` (
 --
 
 CREATE TABLE `tbl_sales_stats` (
-  `slstat_id` int(11) NOT NULL,
+  `slstat_id` int NOT NULL,
   `slstat_date` date NOT NULL,
   `slstat_les_sales` decimal(10,2) DEFAULT NULL,
   `slstat_les_refund` decimal(10,2) DEFAULT NULL,
@@ -16045,13 +16068,13 @@ CREATE TABLE `tbl_sales_stats` (
 --
 
 CREATE TABLE `tbl_sections` (
-  `section_id` int(11) NOT NULL,
-  `section_course_id` int(11) NOT NULL,
-  `section_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `section_details` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `section_lectures` int(11) NOT NULL,
-  `section_duration` int(11) NOT NULL,
-  `section_order` int(11) NOT NULL,
+  `section_id` int NOT NULL,
+  `section_course_id` int NOT NULL,
+  `section_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `section_details` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `section_lectures` int NOT NULL,
+  `section_duration` int NOT NULL,
+  `section_order` int NOT NULL,
   `section_created` datetime NOT NULL,
   `section_updated` datetime DEFAULT NULL,
   `section_deleted` datetime DEFAULT NULL
@@ -16064,11 +16087,11 @@ CREATE TABLE `tbl_sections` (
 --
 
 CREATE TABLE `tbl_seo_urls` (
-  `seourl_id` int(11) NOT NULL,
-  `seourl_lang_id` int(11) NOT NULL DEFAULT '1',
-  `seourl_original` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `seourl_custom` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `seourl_httpcode` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL
+  `seourl_id` int NOT NULL,
+  `seourl_lang_id` int NOT NULL DEFAULT '1',
+  `seourl_original` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `seourl_custom` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `seourl_httpcode` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -16099,18 +16122,18 @@ INSERT INTO `tbl_seo_urls` (`seourl_id`, `seourl_lang_id`, `seourl_original`, `s
 --
 
 CREATE TABLE `tbl_session_logs` (
-  `sesslog_id` int(11) NOT NULL,
-  `sesslog_record_id` int(11) NOT NULL,
-  `sesslog_record_type` int(11) NOT NULL,
-  `sesslog_user_id` int(11) NOT NULL,
-  `sesslog_user_type` int(11) NOT NULL,
-  `sesslog_prev_status` int(11) NOT NULL,
-  `sesslog_changed_status` int(11) NOT NULL,
+  `sesslog_id` int NOT NULL,
+  `sesslog_record_id` int NOT NULL,
+  `sesslog_record_type` int NOT NULL,
+  `sesslog_user_id` int NOT NULL,
+  `sesslog_user_type` int NOT NULL,
+  `sesslog_prev_status` int NOT NULL,
+  `sesslog_changed_status` int NOT NULL,
   `sesslog_prev_starttime` datetime DEFAULT NULL,
   `sesslog_prev_endtime` datetime DEFAULT NULL,
   `sesslog_changed_starttime` datetime DEFAULT NULL,
   `sesslog_changed_endtime` datetime DEFAULT NULL,
-  `sesslog_comment` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sesslog_comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `sesslog_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -16121,13 +16144,13 @@ CREATE TABLE `tbl_session_logs` (
 --
 
 CREATE TABLE `tbl_slides` (
-  `slide_id` int(11) NOT NULL,
-  `slide_identifier` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slide_record_id` int(11) NOT NULL,
-  `slide_url` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slide_target` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slide_id` int NOT NULL,
+  `slide_identifier` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slide_record_id` int NOT NULL,
+  `slide_url` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slide_target` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `slide_active` tinyint(1) NOT NULL,
-  `slide_order` int(11) NOT NULL
+  `slide_order` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -16146,10 +16169,10 @@ INSERT INTO `tbl_slides` (`slide_id`, `slide_identifier`, `slide_record_id`, `sl
 --
 
 CREATE TABLE `tbl_social_platforms` (
-  `splatform_id` int(11) NOT NULL,
-  `splatform_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `splatform_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `splatform_order` int(11) NOT NULL,
+  `splatform_id` int NOT NULL,
+  `splatform_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `splatform_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `splatform_order` int NOT NULL,
   `splatform_active` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -16175,10 +16198,10 @@ INSERT INTO `tbl_social_platforms` (`splatform_id`, `splatform_identifier`, `spl
 --
 
 CREATE TABLE `tbl_speak_languages` (
-  `slang_id` int(11) NOT NULL,
-  `slang_order` int(11) NOT NULL,
+  `slang_id` int NOT NULL,
+  `slang_order` int NOT NULL,
   `slang_active` tinyint(1) NOT NULL,
-  `slang_identifier` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `slang_identifier` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -16376,9 +16399,9 @@ INSERT INTO `tbl_speak_languages` (`slang_id`, `slang_order`, `slang_active`, `s
 --
 
 CREATE TABLE `tbl_speak_languages_lang` (
-  `slanglang_slang_id` int(11) NOT NULL,
-  `slanglang_lang_id` int(11) NOT NULL,
-  `slang_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `slanglang_slang_id` int NOT NULL,
+  `slanglang_lang_id` int NOT NULL,
+  `slang_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -16580,11 +16603,11 @@ INSERT INTO `tbl_speak_languages_lang` (`slanglang_slang_id`, `slanglang_lang_id
 --
 
 CREATE TABLE `tbl_states` (
-  `state_id` int(11) NOT NULL,
-  `state_country_id` int(11) NOT NULL,
-  `state_identifier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `state_code` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `state_active` int(11) NOT NULL,
+  `state_id` int NOT NULL,
+  `state_country_id` int NOT NULL,
+  `state_identifier` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `state_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `state_active` int NOT NULL,
   `state_created` datetime NOT NULL,
   `state_updated` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -16596,9 +16619,9 @@ CREATE TABLE `tbl_states` (
 --
 
 CREATE TABLE `tbl_states_lang` (
-  `stlang_state_id` int(11) NOT NULL,
-  `stlang_lang_id` int(11) NOT NULL,
-  `state_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `stlang_state_id` int NOT NULL,
+  `stlang_lang_id` int NOT NULL,
+  `state_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -16608,27 +16631,27 @@ CREATE TABLE `tbl_states_lang` (
 --
 
 CREATE TABLE `tbl_teacher_requests` (
-  `tereq_id` bigint(20) NOT NULL,
-  `tereq_user_id` bigint(20) NOT NULL,
-  `tereq_reference` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_language_id` int(11) NOT NULL,
+  `tereq_id` bigint NOT NULL,
+  `tereq_user_id` bigint NOT NULL,
+  `tereq_reference` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_language_id` int NOT NULL,
   `tereq_date` datetime NOT NULL,
   `tereq_status` tinyint(1) NOT NULL,
   `tereq_status_updated` datetime NOT NULL,
-  `tereq_comments` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_attempts` int(11) NOT NULL,
-  `tereq_step` int(11) NOT NULL DEFAULT '1',
-  `tereq_terms` tinyint(4) NOT NULL,
-  `tereq_first_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_last_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_gender` int(11) NOT NULL,
-  `tereq_phone_code` varchar(6) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_phone_number` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_video_link` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_biography` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_teach_langs` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_speak_langs` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tereq_slang_proficiency` longtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `tereq_comments` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_attempts` int NOT NULL,
+  `tereq_step` int NOT NULL DEFAULT '1',
+  `tereq_terms` tinyint NOT NULL,
+  `tereq_first_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_last_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_gender` int NOT NULL,
+  `tereq_phone_code` varchar(6) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_phone_number` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_video_link` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_biography` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_teach_langs` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_speak_langs` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tereq_slang_proficiency` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -16638,20 +16661,20 @@ CREATE TABLE `tbl_teacher_requests` (
 --
 
 CREATE TABLE `tbl_teacher_stats` (
-  `testat_user_id` int(11) NOT NULL,
+  `testat_user_id` int NOT NULL,
   `testat_ratings` decimal(10,2) NOT NULL,
-  `testat_reviewes` int(11) NOT NULL,
-  `testat_students` int(11) NOT NULL,
-  `testat_lessons` int(11) NOT NULL,
-  `testat_classes` int(11) NOT NULL,
-  `testat_courses` int(11) NOT NULL,
+  `testat_reviewes` int NOT NULL,
+  `testat_students` int NOT NULL,
+  `testat_lessons` int NOT NULL,
+  `testat_classes` int NOT NULL,
+  `testat_courses` int NOT NULL,
   `testat_minprice` decimal(10,2) NOT NULL,
   `testat_maxprice` decimal(10,2) NOT NULL,
-  `testat_preference` int(11) NOT NULL,
-  `testat_qualification` int(11) NOT NULL,
-  `testat_teachlang` int(11) NOT NULL,
-  `testat_speaklang` int(11) NOT NULL,
-  `testat_availability` int(11) NOT NULL
+  `testat_preference` int NOT NULL,
+  `testat_qualification` int NOT NULL,
+  `testat_teachlang` int NOT NULL,
+  `testat_speaklang` int NOT NULL,
+  `testat_availability` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -16661,11 +16684,11 @@ CREATE TABLE `tbl_teacher_stats` (
 --
 
 CREATE TABLE `tbl_teach_languages` (
-  `tlang_id` int(11) NOT NULL,
-  `tlang_order` int(11) DEFAULT NULL,
+  `tlang_id` int NOT NULL,
+  `tlang_order` int DEFAULT NULL,
   `tlang_active` tinyint(1) NOT NULL,
-  `tlang_identifier` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tlang_slug` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `tlang_identifier` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tlang_slug` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `tlang_min_price` decimal(10,2) NOT NULL DEFAULT '1.00',
   `tlang_max_price` decimal(10,2) NOT NULL DEFAULT '9999.00',
   `tlang_hourly_price` decimal(10,2) NOT NULL DEFAULT '0.00'
@@ -16676,20 +16699,20 @@ CREATE TABLE `tbl_teach_languages` (
 --
 
 INSERT INTO `tbl_teach_languages` (`tlang_id`, `tlang_order`, `tlang_active`, `tlang_identifier`, `tlang_slug`, `tlang_min_price`, `tlang_max_price`, `tlang_hourly_price`) VALUES
-(1, 1, 1, 'English', 'English', '20.00', '999.00', '60.00'),
-(2, 2, 1, 'Chinese', 'Chinese', '20.00', '999.00', '60.00'),
-(3, 3, 1, 'Spanish', 'Spanish', '20.00', '999.00', '60.00'),
-(4, 4, 1, 'Hindi', 'hindi', '20.00', '999.00', '60.00'),
-(5, 5, 1, 'Arabic', 'Arabic', '20.00', '999.00', '60.00'),
-(6, 7, 1, 'Portuguese', 'Portuguese', '20.00', '999.00', '60.00'),
-(7, 8, 1, 'Russian', 'Russian', '20.00', '999.00', '60.00'),
-(8, 9, 1, 'Japanese', 'Japanese', '20.00', '999.00', '60.00'),
-(9, 11, 1, 'French', 'French', '20.00', '999.00', '60.00'),
-(10, 0, 1, 'German', 'German', '20.00', '999.00', '60.00'),
-(11, 0, 1, 'Italian', 'Italian', '20.00', '999.00', '60.00'),
-(12, 0, 1, 'Hebrew', 'Hebrew', '20.00', '999.00', '60.00'),
-(13, 0, 1, 'Finnish', 'Finnish', '20.00', '999.00', '60.00'),
-(14, 0, 1, 'Swedish', 'Swedish', '20.00', '999.00', '60.00');
+(1, 1, 1, 'English', 'English', 20.00, 999.00, 60.00),
+(2, 2, 1, 'Chinese', 'Chinese', 20.00, 999.00, 60.00),
+(3, 3, 1, 'Spanish', 'Spanish', 20.00, 999.00, 60.00),
+(4, 4, 1, 'Hindi', 'hindi', 20.00, 999.00, 60.00),
+(5, 5, 1, 'Arabic', 'Arabic', 20.00, 999.00, 60.00),
+(6, 7, 1, 'Portuguese', 'Portuguese', 20.00, 999.00, 60.00),
+(7, 8, 1, 'Russian', 'Russian', 20.00, 999.00, 60.00),
+(8, 9, 1, 'Japanese', 'Japanese', 20.00, 999.00, 60.00),
+(9, 11, 1, 'French', 'French', 20.00, 999.00, 60.00),
+(10, 0, 1, 'German', 'German', 20.00, 999.00, 60.00),
+(11, 0, 1, 'Italian', 'Italian', 20.00, 999.00, 60.00),
+(12, 0, 1, 'Hebrew', 'Hebrew', 20.00, 999.00, 60.00),
+(13, 0, 1, 'Finnish', 'Finnish', 20.00, 999.00, 60.00),
+(14, 0, 1, 'Swedish', 'Swedish', 20.00, 999.00, 60.00);
 
 -- --------------------------------------------------------
 
@@ -16698,9 +16721,9 @@ INSERT INTO `tbl_teach_languages` (`tlang_id`, `tlang_order`, `tlang_active`, `t
 --
 
 CREATE TABLE `tbl_teach_languages_lang` (
-  `tlanglang_tlang_id` int(11) NOT NULL,
-  `tlanglang_lang_id` int(11) NOT NULL,
-  `tlang_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL
+  `tlanglang_tlang_id` int NOT NULL,
+  `tlanglang_lang_id` int NOT NULL,
+  `tlang_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -16756,12 +16779,12 @@ INSERT INTO `tbl_teach_languages_lang` (`tlanglang_tlang_id`, `tlanglang_lang_id
 --
 
 CREATE TABLE `tbl_testimonials` (
-  `testimonial_id` int(11) NOT NULL,
-  `testimonial_identifier` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `testimonial_id` int NOT NULL,
+  `testimonial_identifier` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `testimonial_active` tinyint(1) NOT NULL,
   `testimonial_deleted` tinyint(1) NOT NULL,
   `testimonial_added_on` datetime NOT NULL,
-  `testimonial_user_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL
+  `testimonial_user_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -16780,9 +16803,9 @@ INSERT INTO `tbl_testimonials` (`testimonial_id`, `testimonial_identifier`, `tes
 --
 
 CREATE TABLE `tbl_testimonials_lang` (
-  `testimoniallang_testimonial_id` int(11) NOT NULL,
-  `testimoniallang_lang_id` int(11) NOT NULL,
-  `testimonial_text` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL
+  `testimoniallang_testimonial_id` int NOT NULL,
+  `testimoniallang_lang_id` int NOT NULL,
+  `testimonial_text` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -16807,15 +16830,15 @@ INSERT INTO `tbl_testimonials_lang` (`testimoniallang_testimonial_id`, `testimon
 --
 
 CREATE TABLE `tbl_themes` (
-  `theme_id` int(11) NOT NULL,
-  `theme_title` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme_primary_color` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme_primary_inverse_color` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme_secondary_color` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme_secondary_inverse_color` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme_footer_color` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme_footer_inverse_color` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `theme_is_default` tinyint(4) NOT NULL,
+  `theme_id` int NOT NULL,
+  `theme_title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_primary_color` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_primary_inverse_color` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_secondary_color` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_secondary_inverse_color` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_footer_color` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_footer_inverse_color` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_is_default` tinyint NOT NULL,
   `theme_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -16836,10 +16859,10 @@ INSERT INTO `tbl_themes` (`theme_id`, `theme_title`, `theme_primary_color`, `the
 --
 
 CREATE TABLE `tbl_threads` (
-  `thread_id` bigint(20) NOT NULL,
-  `thread_type` tinyint(4) DEFAULT NULL,
-  `thread_user_id` int(11) NOT NULL DEFAULT '0',
-  `thread_group_id` int(11) DEFAULT NULL,
+  `thread_id` bigint NOT NULL,
+  `thread_type` tinyint DEFAULT NULL,
+  `thread_user_id` int NOT NULL DEFAULT '0',
+  `thread_group_id` int DEFAULT NULL,
   `thread_created` datetime NOT NULL,
   `thread_updated` datetime DEFAULT NULL,
   `thread_deleted` datetime DEFAULT NULL
@@ -16852,10 +16875,10 @@ CREATE TABLE `tbl_threads` (
 --
 
 CREATE TABLE `tbl_thread_msgs` (
-  `msg_id` int(11) NOT NULL,
-  `msg_thread_id` int(11) NOT NULL,
-  `msg_user_id` int(11) NOT NULL,
-  `msg_text` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `msg_id` int NOT NULL,
+  `msg_thread_id` int NOT NULL,
+  `msg_user_id` int NOT NULL,
+  `msg_text` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `msg_created` datetime NOT NULL,
   `msg_deleted` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -16867,10 +16890,10 @@ CREATE TABLE `tbl_thread_msgs` (
 --
 
 CREATE TABLE `tbl_thread_users` (
-  `thusr_thread_id` int(11) NOT NULL,
-  `thusr_user_id` int(11) NOT NULL,
-  `thusr_color` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `thusr_read` tinyint(4) NOT NULL DEFAULT '0',
+  `thusr_thread_id` int NOT NULL,
+  `thusr_user_id` int NOT NULL,
+  `thusr_color` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `thusr_read` tinyint NOT NULL DEFAULT '0',
   `thusr_last_read` datetime DEFAULT NULL,
   `thusr_reminder` datetime DEFAULT NULL,
   `thusr_deleted` datetime DEFAULT NULL
@@ -16883,22 +16906,22 @@ CREATE TABLE `tbl_thread_users` (
 --
 
 CREATE TABLE `tbl_users` (
-  `user_id` int(11) NOT NULL,
-  `user_first_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_last_name` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_email` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_username` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_password` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_timezone` varchar(50) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_id` int NOT NULL,
+  `user_first_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_last_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_username` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_password` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_timezone` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `user_gender` tinyint(1) DEFAULT NULL,
-  `user_lang_id` int(11) NOT NULL,
-  `user_currency_id` int(11) NOT NULL,
-  `user_country_id` int(11) NOT NULL,
+  `user_lang_id` int NOT NULL,
+  `user_currency_id` int NOT NULL,
+  `user_country_id` int NOT NULL,
   `user_is_teacher` tinyint(1) DEFAULT NULL,
   `user_is_affiliate` tinyint(1) NOT NULL DEFAULT '0',
   `user_lastseen` datetime DEFAULT NULL,
-  `user_featured` tinyint(4) NOT NULL DEFAULT '0' COMMENT '1=featured,0=not featured',
-  `user_offline_sessions` tinyint(4) NOT NULL DEFAULT '0',
+  `user_featured` tinyint NOT NULL DEFAULT '0' COMMENT '1=featured,0=not featured',
+  `user_offline_sessions` tinyint NOT NULL DEFAULT '0',
   `user_active` tinyint(1) NOT NULL,
   `user_verified` datetime DEFAULT NULL,
   `user_created` datetime NOT NULL,
@@ -16912,9 +16935,9 @@ CREATE TABLE `tbl_users` (
 --
 
 CREATE TABLE `tbl_users_lang` (
-  `userlang_user_id` int(11) NOT NULL,
-  `userlang_lang_id` int(11) NOT NULL,
-  `user_biography` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `userlang_user_id` int NOT NULL,
+  `userlang_lang_id` int NOT NULL,
+  `user_biography` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -16924,22 +16947,22 @@ CREATE TABLE `tbl_users_lang` (
 --
 
 CREATE TABLE `tbl_user_addresses` (
-  `usradd_id` int(11) NOT NULL,
-  `usradd_user_id` int(11) NOT NULL,
-  `usradd_phone` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usradd_address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usradd_city` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usradd_state_id` int(11) NOT NULL,
-  `usradd_country_id` int(11) NOT NULL,
-  `usradd_zipcode` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usradd_place_id` int(11) NOT NULL,
-  `usradd_place_name` int(11) NOT NULL,
+  `usradd_id` int NOT NULL,
+  `usradd_user_id` int NOT NULL,
+  `usradd_phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_city` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_state_id` int NOT NULL,
+  `usradd_country_id` int NOT NULL,
+  `usradd_zipcode` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usradd_place_id` int NOT NULL,
+  `usradd_place_name` int NOT NULL,
   `usradd_latitude` decimal(12,8) DEFAULT NULL,
   `usradd_longitude` decimal(12,8) DEFAULT NULL,
-  `usradd_default` tinyint(4) DEFAULT '0',
+  `usradd_default` tinyint DEFAULT '0',
   `usradd_created` datetime DEFAULT NULL,
   `usradd_updated` datetime DEFAULT NULL,
-  `usradd_type` tinyint(4) NOT NULL,
+  `usradd_type` tinyint NOT NULL,
   `usradd_deleted` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -16950,12 +16973,12 @@ CREATE TABLE `tbl_user_addresses` (
 --
 
 CREATE TABLE `tbl_user_auth_token` (
-  `usrtok_id` int(11) NOT NULL,
-  `usrtok_user_id` int(11) NOT NULL,
-  `usrtok_token` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usrtok_id` int NOT NULL,
+  `usrtok_user_id` int NOT NULL,
+  `usrtok_token` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `usrtok_expiry` datetime NOT NULL,
-  `usrtok_browser` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usrtok_last_ip` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usrtok_browser` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usrtok_last_ip` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `usrtok_last_access` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -16966,13 +16989,13 @@ CREATE TABLE `tbl_user_auth_token` (
 --
 
 CREATE TABLE `tbl_user_bank_details` (
-  `ub_user_id` int(11) NOT NULL,
-  `ub_bank_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ub_account_holder_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ub_account_number` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ub_ifsc_swift_code` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ub_bank_address` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ub_paypal_email_address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `ub_user_id` int NOT NULL,
+  `ub_bank_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ub_account_holder_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ub_account_number` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ub_ifsc_swift_code` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ub_bank_address` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ub_paypal_email_address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -16982,10 +17005,10 @@ CREATE TABLE `tbl_user_bank_details` (
 --
 
 CREATE TABLE `tbl_user_cart` (
-  `cart_user_id` int(11) NOT NULL,
-  `cart_items` longtext COLLATE utf8mb4_unicode_ci,
-  `cart_coupon` longtext COLLATE utf8mb4_unicode_ci,
-  `cart_reward` tinyint(4) NOT NULL DEFAULT '0' COMMENT '0 = Not Applied, 1 = Applied',
+  `cart_user_id` int NOT NULL,
+  `cart_items` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `cart_coupon` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `cart_reward` tinyint NOT NULL DEFAULT '0' COMMENT '0 = Not Applied, 1 = Applied',
   `cart_updated` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -16996,8 +17019,8 @@ CREATE TABLE `tbl_user_cart` (
 --
 
 CREATE TABLE `tbl_user_cookie_consent` (
-  `usercc_user_id` int(11) NOT NULL,
-  `usercc_settings` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usercc_user_id` int NOT NULL,
+  `usercc_settings` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `usercc_added_on` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -17008,14 +17031,14 @@ CREATE TABLE `tbl_user_cookie_consent` (
 --
 
 CREATE TABLE `tbl_user_email_change_request` (
-  `uecreq_id` int(11) NOT NULL,
-  `uecreq_user_id` int(11) NOT NULL,
-  `uecreq_email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `uecreq_status` int(11) NOT NULL,
+  `uecreq_id` int NOT NULL,
+  `uecreq_user_id` int NOT NULL,
+  `uecreq_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uecreq_status` int NOT NULL,
   `uecreq_created` datetime NOT NULL,
   `uecreq_updated` datetime NOT NULL,
   `uecreq_expire` datetime NOT NULL,
-  `uecreq_token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `uecreq_token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17025,9 +17048,9 @@ CREATE TABLE `tbl_user_email_change_request` (
 --
 
 CREATE TABLE `tbl_user_favourite_courses` (
-  `ufc_id` int(11) NOT NULL,
-  `ufc_user_id` int(11) NOT NULL,
-  `ufc_course_id` int(11) NOT NULL
+  `ufc_id` int NOT NULL,
+  `ufc_user_id` int NOT NULL,
+  `ufc_course_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17037,9 +17060,9 @@ CREATE TABLE `tbl_user_favourite_courses` (
 --
 
 CREATE TABLE `tbl_user_favourite_teachers` (
-  `uft_id` int(11) NOT NULL,
-  `uft_user_id` int(11) NOT NULL,
-  `uft_teacher_id` int(11) NOT NULL
+  `uft_id` int NOT NULL,
+  `uft_user_id` int NOT NULL,
+  `uft_teacher_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17049,8 +17072,8 @@ CREATE TABLE `tbl_user_favourite_teachers` (
 --
 
 CREATE TABLE `tbl_user_password_reset_requests` (
-  `uprr_user_id` int(11) NOT NULL,
-  `uprr_token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uprr_user_id` int NOT NULL,
+  `uprr_token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `uprr_expiry` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -17061,8 +17084,8 @@ CREATE TABLE `tbl_user_password_reset_requests` (
 --
 
 CREATE TABLE `tbl_user_preferences` (
-  `uprefer_user_id` int(11) NOT NULL,
-  `uprefer_prefer_id` int(11) NOT NULL
+  `uprefer_user_id` int NOT NULL,
+  `uprefer_prefer_id` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17072,15 +17095,15 @@ CREATE TABLE `tbl_user_preferences` (
 --
 
 CREATE TABLE `tbl_user_qualifications` (
-  `uqualification_id` int(11) NOT NULL,
-  `uqualification_user_id` int(11) NOT NULL,
-  `uqualification_experience_type` int(11) NOT NULL COMMENT 'defined in model',
-  `uqualification_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `uqualification_institute_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `uqualification_institute_address` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `uqualification_description` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `uqualification_start_year` int(11) NOT NULL,
-  `uqualification_end_year` int(11) NOT NULL,
+  `uqualification_id` int NOT NULL,
+  `uqualification_user_id` int NOT NULL,
+  `uqualification_experience_type` int NOT NULL COMMENT 'defined in model',
+  `uqualification_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uqualification_institute_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uqualification_institute_address` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uqualification_description` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uqualification_start_year` int NOT NULL,
+  `uqualification_end_year` int NOT NULL,
   `uqualification_active` tinyint(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -17091,35 +17114,35 @@ CREATE TABLE `tbl_user_qualifications` (
 --
 
 CREATE TABLE `tbl_user_settings` (
-  `user_id` int(11) NOT NULL,
+  `user_id` int NOT NULL,
   `user_dashboard` tinyint(1) NOT NULL,
   `user_registered_as` tinyint(1) NOT NULL,
   `user_trial_enabled` tinyint(1) DEFAULT NULL,
   `user_availability_date` datetime DEFAULT NULL,
   `user_book_before` tinyint(1) DEFAULT NULL,
-  `user_phone_code` int(11) DEFAULT NULL,
-  `user_phone_number` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_phone_code` int DEFAULT NULL,
+  `user_phone_number` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `user_wallet_balance` decimal(10,2) NOT NULL,
-  `user_video_link` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_google_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_facebook_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_apple_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_google_token` longtext COLLATE utf8mb4_unicode_ci,
-  `user_google_refresh_token` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_google_event_sync_token` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_video_link` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_google_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_facebook_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_apple_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_google_token` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `user_google_refresh_token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_google_event_sync_token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `user_google_event_sync_date` datetime DEFAULT NULL,
-  `user_google_event_watch_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_google_event_watch_resource_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_google_event_watch_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_google_event_watch_resource_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `user_google_event_watch_expiration` datetime DEFAULT NULL,
-  `user_facebook_token` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_apple_token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_device_type` int(11) DEFAULT NULL,
-  `user_device_token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_facebook_token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_apple_token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_device_type` int DEFAULT NULL,
+  `user_device_token` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `user_slots` json DEFAULT NULL,
   `user_zoom_status` tinyint(1) NOT NULL DEFAULT '0',
-  `user_reward_points` int(11) NOT NULL,
-  `user_referral_code` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_referred_by` int(11) DEFAULT NULL
+  `user_reward_points` int NOT NULL,
+  `user_referral_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `user_referred_by` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17129,9 +17152,9 @@ CREATE TABLE `tbl_user_settings` (
 --
 
 CREATE TABLE `tbl_user_speak_languages` (
-  `uslang_user_id` int(11) NOT NULL,
-  `uslang_slang_id` int(11) NOT NULL,
-  `uslang_proficiency` int(11) NOT NULL
+  `uslang_user_id` int NOT NULL,
+  `uslang_slang_id` int NOT NULL,
+  `uslang_proficiency` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17141,9 +17164,9 @@ CREATE TABLE `tbl_user_speak_languages` (
 --
 
 CREATE TABLE `tbl_user_teach_languages` (
-  `utlang_id` int(11) NOT NULL,
-  `utlang_user_id` int(11) NOT NULL,
-  `utlang_tlang_id` int(11) NOT NULL,
+  `utlang_id` int NOT NULL,
+  `utlang_user_id` int NOT NULL,
+  `utlang_tlang_id` int NOT NULL,
   `utlang_price` decimal(10,2) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -17154,12 +17177,12 @@ CREATE TABLE `tbl_user_teach_languages` (
 --
 
 CREATE TABLE `tbl_user_transactions` (
-  `usrtxn_id` bigint(20) NOT NULL,
-  `usrtxn_type` int(11) NOT NULL,
-  `usrtxn_user_id` int(11) NOT NULL,
+  `usrtxn_id` bigint NOT NULL,
+  `usrtxn_type` int NOT NULL,
+  `usrtxn_user_id` int NOT NULL,
   `usrtxn_amount` decimal(10,2) NOT NULL,
   `usrtxn_datetime` datetime NOT NULL,
-  `usrtxn_comment` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `usrtxn_comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17169,10 +17192,10 @@ CREATE TABLE `tbl_user_transactions` (
 --
 
 CREATE TABLE `tbl_user_verifications` (
-  `usrver_token` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usrver_user_id` int(11) NOT NULL,
-  `usrver_email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `usrver_type` tinyint(4) NOT NULL,
+  `usrver_token` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usrver_user_id` int NOT NULL,
+  `usrver_email` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `usrver_type` tinyint NOT NULL,
   `usrver_expire` datetime NOT NULL,
   `usrver_created` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -17184,21 +17207,21 @@ CREATE TABLE `tbl_user_verifications` (
 --
 
 CREATE TABLE `tbl_user_withdrawal_requests` (
-  `withdrawal_id` bigint(20) NOT NULL,
-  `withdrawal_user_id` int(11) NOT NULL,
+  `withdrawal_id` bigint NOT NULL,
+  `withdrawal_user_id` int NOT NULL,
   `withdrawal_amount` decimal(10,2) NOT NULL,
   `withdrawal_transaction_fee` decimal(10,4) NOT NULL,
-  `withdrawal_payment_method_id` int(11) NOT NULL,
-  `withdrawal_bank` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `withdrawal_account_holder_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `withdrawal_account_number` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `withdrawal_ifc_swift_code` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `withdrawal_bank_address` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `withdrawal_comments` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `withdrawal_payment_method_id` int NOT NULL,
+  `withdrawal_bank` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `withdrawal_account_holder_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `withdrawal_account_number` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `withdrawal_ifc_swift_code` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `withdrawal_bank_address` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `withdrawal_comments` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `withdrawal_request_date` datetime NOT NULL,
   `withdrawal_status` tinyint(1) NOT NULL,
-  `withdrawal_paypal_email_id` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `withdrawal_response` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `withdrawal_paypal_email_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `withdrawal_response` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17208,11 +17231,11 @@ CREATE TABLE `tbl_user_withdrawal_requests` (
 --
 
 CREATE TABLE `tbl_weekly_availability` (
-  `wavail_id` int(11) NOT NULL,
-  `wavail_user_id` int(11) NOT NULL,
+  `wavail_id` int NOT NULL,
+  `wavail_user_id` int NOT NULL,
   `wavail_startdate` datetime NOT NULL,
   `wavail_enddate` datetime NOT NULL,
-  `wavail_availability` longtext COLLATE utf8mb4_unicode_ci
+  `wavail_availability` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -17222,10 +17245,10 @@ CREATE TABLE `tbl_weekly_availability` (
 --
 
 CREATE TABLE `tbl_zoom_users` (
-  `zmusr_user_id` int(11) NOT NULL,
-  `zmusr_zoom_id` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `zmusr_zoom_type` int(11) NOT NULL,
-  `zmusr_details` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `zmusr_user_id` int NOT NULL,
+  `zmusr_zoom_id` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `zmusr_zoom_type` int NOT NULL,
+  `zmusr_details` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `zmusr_verified` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -18227,685 +18250,685 @@ ALTER TABLE `tbl_zoom_users`
 -- AUTO_INCREMENT for table `tbl_abusive_words`
 --
 ALTER TABLE `tbl_abusive_words`
-  MODIFY `abusive_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `abusive_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_admin`
 --
 ALTER TABLE `tbl_admin`
-  MODIFY `admin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `admin_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `tbl_admin_commissions`
 --
 ALTER TABLE `tbl_admin_commissions`
-  MODIFY `comm_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `comm_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `tbl_admin_transactions`
 --
 ALTER TABLE `tbl_admin_transactions`
-  MODIFY `admtxn_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `admtxn_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_affiliate_commissions`
 --
 ALTER TABLE `tbl_affiliate_commissions`
-  MODIFY `afcomm_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `afcomm_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `tbl_affiliate_commission_history`
 --
 ALTER TABLE `tbl_affiliate_commission_history`
-  MODIFY `afcomhis_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `afcomhis_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_app_labels`
 --
 ALTER TABLE `tbl_app_labels`
-  MODIFY `applbl_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=447;
+  MODIFY `applbl_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=467;
 
 --
 -- AUTO_INCREMENT for table `tbl_app_versions`
 --
 ALTER TABLE `tbl_app_versions`
-  MODIFY `app_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `app_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_attached_files`
 --
 ALTER TABLE `tbl_attached_files`
-  MODIFY `file_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2179;
+  MODIFY `file_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2179;
 
 --
 -- AUTO_INCREMENT for table `tbl_availability`
 --
 ALTER TABLE `tbl_availability`
-  MODIFY `avail_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `avail_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_bank_transfers`
 --
 ALTER TABLE `tbl_bank_transfers`
-  MODIFY `bnktras_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `bnktras_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_bible_content`
 --
 ALTER TABLE `tbl_bible_content`
-  MODIFY `biblecontent_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `biblecontent_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `tbl_blog_contributions`
 --
 ALTER TABLE `tbl_blog_contributions`
-  MODIFY `bcontributions_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `bcontributions_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_blog_post`
 --
 ALTER TABLE `tbl_blog_post`
-  MODIFY `post_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `post_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_blog_post_categories`
 --
 ALTER TABLE `tbl_blog_post_categories`
-  MODIFY `bpcategory_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `bpcategory_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `tbl_blog_post_comments`
 --
 ALTER TABLE `tbl_blog_post_comments`
-  MODIFY `bpcomment_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `bpcomment_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_categories`
 --
 ALTER TABLE `tbl_categories`
-  MODIFY `cate_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
+  MODIFY `cate_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73;
 
 --
 -- AUTO_INCREMENT for table `tbl_categories_lang`
 --
 ALTER TABLE `tbl_categories_lang`
-  MODIFY `catelang_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
+  MODIFY `catelang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=155;
 
 --
 -- AUTO_INCREMENT for table `tbl_certificate_templates`
 --
 ALTER TABLE `tbl_certificate_templates`
-  MODIFY `certpl_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `certpl_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `tbl_commission_history`
 --
 ALTER TABLE `tbl_commission_history`
-  MODIFY `comhis_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `comhis_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_content_pages`
 --
 ALTER TABLE `tbl_content_pages`
-  MODIFY `cpage_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `cpage_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `tbl_content_pages_block_lang`
 --
 ALTER TABLE `tbl_content_pages_block_lang`
-  MODIFY `cpblocklang_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `cpblocklang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `tbl_countries`
 --
 ALTER TABLE `tbl_countries`
-  MODIFY `country_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=208;
+  MODIFY `country_id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=209;
 
 --
 -- AUTO_INCREMENT for table `tbl_coupons`
 --
 ALTER TABLE `tbl_coupons`
-  MODIFY `coupon_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `coupon_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_coupons_history`
 --
 ALTER TABLE `tbl_coupons_history`
-  MODIFY `couhis_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `couhis_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_courses`
 --
 ALTER TABLE `tbl_courses`
-  MODIFY `course_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `course_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_courses_intended_learners`
 --
 ALTER TABLE `tbl_courses_intended_learners`
-  MODIFY `coinle_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `coinle_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_course_approval_requests`
 --
 ALTER TABLE `tbl_course_approval_requests`
-  MODIFY `coapre_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `coapre_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_course_languages`
 --
 ALTER TABLE `tbl_course_languages`
-  MODIFY `clang_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=183;
+  MODIFY `clang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=183;
 
 --
 -- AUTO_INCREMENT for table `tbl_course_progresses`
 --
 ALTER TABLE `tbl_course_progresses`
-  MODIFY `crspro_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `crspro_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_course_refund_requests`
 --
 ALTER TABLE `tbl_course_refund_requests`
-  MODIFY `corere_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `corere_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_cron_log`
 --
 ALTER TABLE `tbl_cron_log`
-  MODIFY `cronlog_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `cronlog_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_cron_schedules`
 --
 ALTER TABLE `tbl_cron_schedules`
-  MODIFY `cron_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `cron_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `tbl_currencies`
 --
 ALTER TABLE `tbl_currencies`
-  MODIFY `currency_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `currency_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `tbl_email_archives`
 --
 ALTER TABLE `tbl_email_archives`
-  MODIFY `earch_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `earch_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_export_logs`
 --
 ALTER TABLE `tbl_export_logs`
-  MODIFY `export_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `export_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_extra_pages`
 --
 ALTER TABLE `tbl_extra_pages`
-  MODIFY `epage_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `epage_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `tbl_faq`
 --
 ALTER TABLE `tbl_faq`
-  MODIFY `faq_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `faq_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `tbl_faq_categories`
 --
 ALTER TABLE `tbl_faq_categories`
-  MODIFY `faqcat_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `faqcat_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `tbl_flashcards`
 --
 ALTER TABLE `tbl_flashcards`
-  MODIFY `flashcard_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `flashcard_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_questions`
 --
 ALTER TABLE `tbl_forum_questions`
-  MODIFY `fque_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `fque_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_question_comments`
 --
 ALTER TABLE `tbl_forum_question_comments`
-  MODIFY `fquecom_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `fquecom_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_question_reported`
 --
 ALTER TABLE `tbl_forum_question_reported`
-  MODIFY `fquerep_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `fquerep_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_question_views`
 --
 ALTER TABLE `tbl_forum_question_views`
-  MODIFY `fqueview_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `fqueview_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_reactions`
 --
 ALTER TABLE `tbl_forum_reactions`
-  MODIFY `freact_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `freact_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_report_issue_reasons`
 --
 ALTER TABLE `tbl_forum_report_issue_reasons`
-  MODIFY `frireason_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `frireason_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_stats`
 --
 ALTER TABLE `tbl_forum_stats`
-  MODIFY `fstat_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `fstat_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_tags`
 --
 ALTER TABLE `tbl_forum_tags`
-  MODIFY `ftag_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `ftag_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_forum_tag_requests`
 --
 ALTER TABLE `tbl_forum_tag_requests`
-  MODIFY `ftagreq_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `ftagreq_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_gdpr_requests`
 --
 ALTER TABLE `tbl_gdpr_requests`
-  MODIFY `gdpreq_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `gdpreq_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_general_availability`
 --
 ALTER TABLE `tbl_general_availability`
-  MODIFY `gavail_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `gavail_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_google_calendar_events`
 --
 ALTER TABLE `tbl_google_calendar_events`
-  MODIFY `gocaev_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `gocaev_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_group_classes`
 --
 ALTER TABLE `tbl_group_classes`
-  MODIFY `grpcls_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `grpcls_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_issue_report_options`
 --
 ALTER TABLE `tbl_issue_report_options`
-  MODIFY `tissueopt_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=87;
+  MODIFY `tissueopt_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=87;
 
 --
 -- AUTO_INCREMENT for table `tbl_issue_report_options_lang`
 --
 ALTER TABLE `tbl_issue_report_options_lang`
-  MODIFY `tissueoptlang_tissueopt_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=87;
+  MODIFY `tissueoptlang_tissueopt_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=87;
 
 --
 -- AUTO_INCREMENT for table `tbl_languages`
 --
 ALTER TABLE `tbl_languages`
-  MODIFY `language_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `language_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `tbl_language_labels`
 --
 ALTER TABLE `tbl_language_labels`
-  MODIFY `label_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56650;
+  MODIFY `label_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56650;
 
 --
 -- AUTO_INCREMENT for table `tbl_lectures`
 --
 ALTER TABLE `tbl_lectures`
-  MODIFY `lecture_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `lecture_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_lectures_resources`
 --
 ALTER TABLE `tbl_lectures_resources`
-  MODIFY `lecsrc_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `lecsrc_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_lecture_notes`
 --
 ALTER TABLE `tbl_lecture_notes`
-  MODIFY `lecnote_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `lecnote_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_meetings`
 --
 ALTER TABLE `tbl_meetings`
-  MODIFY `meet_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `meet_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_meeting_tools`
 --
 ALTER TABLE `tbl_meeting_tools`
-  MODIFY `metool_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `metool_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `tbl_meta_tags`
 --
 ALTER TABLE `tbl_meta_tags`
-  MODIFY `meta_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `meta_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `tbl_navigations`
 --
 ALTER TABLE `tbl_navigations`
-  MODIFY `nav_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `nav_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `tbl_navigation_links`
 --
 ALTER TABLE `tbl_navigation_links`
-  MODIFY `nlink_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `nlink_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `tbl_notifications`
 --
 ALTER TABLE `tbl_notifications`
-  MODIFY `notifi_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `notifi_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_offer_prices`
 --
 ALTER TABLE `tbl_offer_prices`
-  MODIFY `offpri_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `offpri_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_orders`
 --
 ALTER TABLE `tbl_orders`
-  MODIFY `order_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `order_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_order_classes`
 --
 ALTER TABLE `tbl_order_classes`
-  MODIFY `ordcls_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `ordcls_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_order_courses`
 --
 ALTER TABLE `tbl_order_courses`
-  MODIFY `ordcrs_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `ordcrs_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_order_giftcards`
 --
 ALTER TABLE `tbl_order_giftcards`
-  MODIFY `ordgift_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `ordgift_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_order_lessons`
 --
 ALTER TABLE `tbl_order_lessons`
-  MODIFY `ordles_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `ordles_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_order_packages`
 --
 ALTER TABLE `tbl_order_packages`
-  MODIFY `ordpkg_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `ordpkg_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_order_payments`
 --
 ALTER TABLE `tbl_order_payments`
-  MODIFY `ordpay_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `ordpay_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_order_subscriptions`
 --
 ALTER TABLE `tbl_order_subscriptions`
-  MODIFY `ordsub_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `ordsub_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_pages_data`
 --
 ALTER TABLE `tbl_pages_data`
-  MODIFY `pdata_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=106;
+  MODIFY `pdata_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=106;
 
 --
 -- AUTO_INCREMENT for table `tbl_pages_language_data`
 --
 ALTER TABLE `tbl_pages_language_data`
-  MODIFY `plang_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=348;
+  MODIFY `plang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=348;
 
 --
 -- AUTO_INCREMENT for table `tbl_payment_gateway_response`
 --
 ALTER TABLE `tbl_payment_gateway_response`
-  MODIFY `pgres_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `pgres_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_payment_methods`
 --
 ALTER TABLE `tbl_payment_methods`
-  MODIFY `pmethod_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `pmethod_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `tbl_plans`
 --
 ALTER TABLE `tbl_plans`
-  MODIFY `plan_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `plan_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_plan_classes`
 --
 ALTER TABLE `tbl_plan_classes`
-  MODIFY `plancls_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `plancls_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_plan_lessons`
 --
 ALTER TABLE `tbl_plan_lessons`
-  MODIFY `planles_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `planles_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_preferences`
 --
 ALTER TABLE `tbl_preferences`
-  MODIFY `prefer_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
+  MODIFY `prefer_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
 
 --
 -- AUTO_INCREMENT for table `tbl_rating_reviews`
 --
 ALTER TABLE `tbl_rating_reviews`
-  MODIFY `ratrev_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `ratrev_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_reminders`
 --
 ALTER TABLE `tbl_reminders`
-  MODIFY `rem_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `rem_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_reported_issues`
 --
 ALTER TABLE `tbl_reported_issues`
-  MODIFY `repiss_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `repiss_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_reported_issues_log`
 --
 ALTER TABLE `tbl_reported_issues_log`
-  MODIFY `reislo_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `reislo_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_resources`
 --
 ALTER TABLE `tbl_resources`
-  MODIFY `resrc_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `resrc_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_reward_points`
 --
 ALTER TABLE `tbl_reward_points`
-  MODIFY `repnt_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `repnt_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_sales_stats`
 --
 ALTER TABLE `tbl_sales_stats`
-  MODIFY `slstat_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `slstat_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_sections`
 --
 ALTER TABLE `tbl_sections`
-  MODIFY `section_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `section_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_seo_urls`
 --
 ALTER TABLE `tbl_seo_urls`
-  MODIFY `seourl_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `seourl_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT for table `tbl_session_logs`
 --
 ALTER TABLE `tbl_session_logs`
-  MODIFY `sesslog_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `sesslog_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_slides`
 --
 ALTER TABLE `tbl_slides`
-  MODIFY `slide_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `slide_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `tbl_social_platforms`
 --
 ALTER TABLE `tbl_social_platforms`
-  MODIFY `splatform_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `splatform_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `tbl_speak_languages`
 --
 ALTER TABLE `tbl_speak_languages`
-  MODIFY `slang_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=183;
+  MODIFY `slang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=183;
 
 --
 -- AUTO_INCREMENT for table `tbl_states`
 --
 ALTER TABLE `tbl_states`
-  MODIFY `state_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `state_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_teacher_requests`
 --
 ALTER TABLE `tbl_teacher_requests`
-  MODIFY `tereq_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `tereq_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_teach_languages`
 --
 ALTER TABLE `tbl_teach_languages`
-  MODIFY `tlang_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `tlang_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `tbl_testimonials`
 --
 ALTER TABLE `tbl_testimonials`
-  MODIFY `testimonial_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `testimonial_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `tbl_themes`
 --
 ALTER TABLE `tbl_themes`
-  MODIFY `theme_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `theme_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `tbl_threads`
 --
 ALTER TABLE `tbl_threads`
-  MODIFY `thread_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `thread_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_thread_msgs`
 --
 ALTER TABLE `tbl_thread_msgs`
-  MODIFY `msg_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `msg_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_users`
 --
 ALTER TABLE `tbl_users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_addresses`
 --
 ALTER TABLE `tbl_user_addresses`
-  MODIFY `usradd_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `usradd_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_auth_token`
 --
 ALTER TABLE `tbl_user_auth_token`
-  MODIFY `usrtok_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `usrtok_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_email_change_request`
 --
 ALTER TABLE `tbl_user_email_change_request`
-  MODIFY `uecreq_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `uecreq_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_favourite_courses`
 --
 ALTER TABLE `tbl_user_favourite_courses`
-  MODIFY `ufc_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `ufc_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_favourite_teachers`
 --
 ALTER TABLE `tbl_user_favourite_teachers`
-  MODIFY `uft_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `uft_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_qualifications`
 --
 ALTER TABLE `tbl_user_qualifications`
-  MODIFY `uqualification_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `uqualification_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_teach_languages`
 --
 ALTER TABLE `tbl_user_teach_languages`
-  MODIFY `utlang_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `utlang_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_transactions`
 --
 ALTER TABLE `tbl_user_transactions`
-  MODIFY `usrtxn_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `usrtxn_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_user_withdrawal_requests`
 --
 ALTER TABLE `tbl_user_withdrawal_requests`
-  MODIFY `withdrawal_id` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `withdrawal_id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `tbl_weekly_availability`
 --
 ALTER TABLE `tbl_weekly_availability`
-  MODIFY `wavail_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `wavail_id` int NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
