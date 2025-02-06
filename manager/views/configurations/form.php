@@ -65,6 +65,10 @@ switch ($frmType) {
         $affiliateEnable->setFieldTagAttribute('onchange', 'checkAffiliates(this)');
         $affiliateEnable->setFieldTagAttribute('id', 'confEnableAffiliatesJs');
         break;
+    case Configurations::FORM_DASHBOARD_LESSONS:
+        $lessonSlot = $frm->getField('CONF_PAID_LESSON_DURATION');
+        $lessonSlot->setFieldTagAttribute('onchange', 'enableDefaultSlot()');
+        break;
 }
 ?>
 

@@ -41,4 +41,5 @@
     var YES = <?php echo AppConstant::YES; ?>;
     var NO = <?php echo AppConstant::NO; ?>;
     var pwaFormType = <?php echo Configurations::FORM_PWA_SETTINGS; ?>;
+    var dashLessFormType = <?php echo Configurations::FORM_DASHBOARD_LESSONS; ?>;
 </script>

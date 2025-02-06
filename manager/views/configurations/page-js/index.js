@@ -32,6 +32,9 @@ $(document).ready(function () {
         fcom.resetEditorInstance();
         fcom.ajax(fcom.makeUrl('Configurations', 'form', [frmType]), '', function (t) {
             $(dv).html(t);
+            if(frmType == dashLessFormType){
+                enableDefaultSlot();
+            }
         });
     };
     getLangForm = function (frmType, langId) {
@@ -216,3 +219,12 @@ disableAffiliates = function () {
     setup(document.frmConfiguration);
     $.yocoachmodal.close();
 };
+
+enableDefaultSlot = function () {
+    let checkedSlots = $('[name="CONF_PAID_LESSON_DURATION[]"]:checked');
+    $('[name="CONF_DEFAULT_LESSON_DURATION"]').attr('disabled', 'disabled');
+    $.each(checkedSlots, function (ind, elem) { 
+        $(`[name="CONF_DEFAULT_LESSON_DURATION"][value="${elem.value}"]`).removeAttr('disabled');
+    });
+    $('[name="CONF_DEFAULT_LESSON_DURATION"]:disabled').prop('checked', false);
+}

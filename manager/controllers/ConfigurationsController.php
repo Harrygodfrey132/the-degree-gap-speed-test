@@ -249,6 +249,12 @@ class ConfigurationsController extends AdminBaseController
             }
         }
 
+        if (array_key_exists('CONF_DEFAULT_LESSON_DURATION', $post)) {
+            if (!(!empty($post['CONF_PAID_LESSON_DURATION']) && in_array($post['CONF_DEFAULT_LESSON_DURATION'], $post['CONF_PAID_LESSON_DURATION']))) {
+                $post['CONF_DEFAULT_LESSON_DURATION'] = '';
+            }
+        }
+        
         $unselectedSlot = [];
         if (array_key_exists('CONF_PAID_LESSON_DURATION', $post)) {
             $bookingSlots = FatApp::getConfig('CONF_PAID_LESSON_DURATION');
@@ -619,6 +625,8 @@ class ConfigurationsController extends AdminBaseController
                 $bookingSlots = AppConstant::getBookingSlots();
                 $fld = $frm->addCheckBoxes(Label::getLabel("LBL_ALLOWED_LESSON_SLOTS"), "CONF_PAID_LESSON_DURATION", $bookingSlots, [], ['class' => 'list-inline']);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ALLOWED_LESSON_SLOTS") . "</small>";
+                $fld = $frm->addRadioButtons(Label::getLabel("LBL_ALLOWED_DEFAULT_LESSON_SLOTS"), "CONF_DEFAULT_LESSON_DURATION", $bookingSlots, '', ['class' => 'list-inline']);
+                $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_DEFAULT_LESSON_SLOTS") . "</small>";
                 $fld = $frm->addRadioButtons(Label::getLabel("LBL_ALLOWED_TRAIL_LESSON_SLOT"), "CONF_TRIAL_LESSON_DURATION", $bookingSlots, '', ['class' => 'list-inline']);
                 $fld->requirements()->setRequired();
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ALLOWED_TRIAL_LESSON_SLOTS") . "</small>";
