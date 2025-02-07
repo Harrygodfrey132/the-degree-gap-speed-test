@@ -479,6 +479,10 @@ class ConfigurationsController extends AdminBaseController
                 $fld->requirements()->setIntPositive();
                 $fld->requirements()->setRange(1, 99999);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_MINIMUM_GIFTCARD_AMOUNT") . "</small>";
+                $fld = $frm->addIntegerField(Label::getLabel("LBL_LESSON_BOOKING_REMINDER_INTERVAL[Days]"), 'CONF_REMINDER_INTERVAL_DAYS', 1, [], false, 0);
+                $fld->requirements()->setRequired();
+                $fld->requirements()->setRange(1, 99999);
+                $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_LESSON_BOOKING_REMINDER_INTERVAL[Days]") . "</small>";
                 $fld = $frm->addRadioButtons(Label::getLabel("LBL_MANAGE_LANGUAGE_PRICES"), 'CONF_MANAGE_PRICES', AppConstant::managePrices(), AppConstant::MANAGE_PRICE_TEACHER, ['class' => 'list-inline']);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_MANAGE_LANGUAGE_PRICES") . "</small>";
                 $fld = $frm->addCheckBox(Label::getLabel("LBL_ENABLE_USER_NOTES"), 'CONF_ENABLE_FLASHCARD', 1, [], false, 0);

@@ -1,0 +1,2 @@
+-- ---- task-130061-development-of-cr-points ---- --
+INSERT INTO `tbl_cron_schedules` (`cron_id`, `cron_name`, `cron_command`, `cron_duration`, `cron_active`) VALUES (NULL, 'Book Lesson reminder', 'sendBookLessonReminder/5', '2', '1');

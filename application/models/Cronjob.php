@@ -697,4 +697,18 @@ class Cronjob
         return 'Google Calendar Watch Success';
     }
 
+    /**
+     * Send Book Lesson Reminder
+     * 
+     * @param int $type
+     * @return string
+     */
+    public function sendBookLessonReminder(int $type): string
+    {
+        $reminder = new Reminder();
+        if (!$reminder->sendBookLessonReminder($type)) {
+            return $reminder->getError();
+        }
+        return 'lessons reminder sent successfully';
+    }
 }
