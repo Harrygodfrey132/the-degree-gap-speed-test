@@ -71,6 +71,12 @@ class TeacherController extends DashboardController
         if (!$post = $form->getFormDataFromArray(FatApp::getPostedData())) {
             FatUtility::dieJsonError(current($form->getValidationErrors()));
         }
+        
+        $defaultSlot = FatApp::getConfig('CONF_DEFAULT_LESSON_DURATION', MyUtility::VAR_STRING, '');
+        if(!empty($defaultSlot) && !in_array($defaultSlot, $post['slots'])) {
+            $post['slots'][] = $defaultSlot;
+        }
+
         $db = FatApp::getDb();
         $db->startTransaction();
         foreach ($post['utlang_price'] as $recordID => $price) {

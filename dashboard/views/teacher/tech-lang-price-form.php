@@ -35,11 +35,17 @@ $systemCurrency = MyUtility::getSystemCurrency();
                             <tr class="table-controls__row ">
                                 <th class="table-controls__colum first-child"><?php echo Label::getLabel('LBL_Subjects'); ?></th>
                                 <th class=" table-controls__colum color1"><label class="position-relative"><?php echo Label::getLabel('LBL_HOURLY_PRICE'); ?></label></th>
+                                <?php
+                                    $defaultSlot = FatApp::getConfig('CONF_DEFAULT_LESSON_DURATION', MyUtility::VAR_STRING, '');
+                                    if($defaultSlot && !in_array($defaultSlot, $slots->value)){
+                                        $slots->value[] = $defaultSlot;
+                                    }
+                                ?>
                                 <?php foreach ($slots->options as $slot => $label) { ?>
                                     <th class="table-controls__colum duration_<?php echo $slot; ?> <?php echo in_array($slot, $slots->value) ? 'is-selected' : 'color1' ?>">
                                         <label class="position-relative">
                                             <span class="checkbox">
-                                                <input type="checkbox" name="slots[]" <?php echo in_array($slot, $slots->value) ? 'checked' : ''; ?> value="<?php echo $slot; ?>" onclick="updateStatus(this);"><i class="input-helper"></i>
+                                                <input type="checkbox" name="slots[]" <?php echo in_array($slot, $slots->value) ? 'checked' : ''; ?> value="<?php echo $slot; ?>" onclick="updateStatus(this);" <?php echo $defaultSlot == $slot ? 'disabled="true"' : ''?>><i class="input-helper"></i>
                                             </span>
                                             <?php echo $label; ?>
                                         </label>
