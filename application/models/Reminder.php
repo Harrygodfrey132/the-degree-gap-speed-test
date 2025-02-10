@@ -458,20 +458,27 @@ class Reminder extends FatModel
         $duration = $this->getMinutes($type);
         $srch = new SearchBase(User::DB_TBL, 'learner');
         $srch->joinTable(Order::DB_TBL, 'LEFT JOIN', 'orders.order_user_id = learner.user_id', 'orders');
-        $srch->joinTable(Lesson::DB_TBL, 'LEFT JOIN', 'ordles.ordles_order_id = orders.order_id AND ordles.ordles_status IN ('.Lesson::SCHEDULED.','.Lesson::COMPLETED.')', 'ordles');
-        $srch->joinTable(static::DB_TBL, 'LEFT JOIN', 'rem.rem_user_id = learner.user_id and rem.rem_record_type = ' . static::TYPE_BOOK_LESSON, 'rem');
-        $srch->addDirectCondition('learner.user_deleted IS NULL AND COALESCE(learner.user_is_teacher, 0) = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
-        $srch->addDirectCondition("(ordles.ordles_id IS NULL OR ordles.ordles_lesson_endtime < '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."')");
-        $srch->addDirectCondition("(rem.rem_id IS NULL OR rem_senton < '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."')");
-        $srch->addCondition('learner.user_created', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
-        $srch->setPageSize(15);
-        $srch->doNotCalculateRecords();
+
+        $on = "ordles.ordles_order_id = orders.order_id AND ordles.ordles_lesson_endtime > '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."'";
+        $srch->joinTable(Lesson::DB_TBL, 'LEFT JOIN', $on, 'ordles');
+
+        $on = "rem.rem_user_id = learner.user_id and rem.rem_record_type = ".static::TYPE_BOOK_LESSON." AND rem_senton > '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."'";
+        $srch->joinTable(static::DB_TBL, 'LEFT JOIN', $on, 'rem');
+        
         $srch->addMultipleFields([
             'learner.user_email as learner_email', 'learner.user_first_name as learner_first_name', 
             'learner.user_last_name as learner_last_name', 'learner.user_lang_id as learner_lang_id', 
-            'learner.user_id as learner_id', 'ordles.ordles_lesson_endtime'
+            'learner.user_id as learner_id', 'ordles.ordles_lesson_endtime', 'SUM(COALESCE(ordles.ordles_id , 0)) as sumlesnid'
         ]);
+
+        $srch->addDirectCondition('learner.user_deleted IS NULL AND COALESCE(learner.user_is_teacher, 0) = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
+        $srch->addDirectCondition("em.rem_id IS NULL");
+        $srch->addCondition('learner.user_created', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
+        
+        $srch->setPageSize(15);
+        $srch->doNotCalculateRecords();
         $srch->addGroupBy('learner.user_id');
+        $srch->addHaving('sumlesnid', '=', 0);
         return $srch;
     }
 }
