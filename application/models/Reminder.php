@@ -464,7 +464,7 @@ class Reminder extends FatModel
         $srch->addDirectCondition('learner.user_deleted IS NULL AND learner.user_active = '.AppConstant::YES);
         $srch->addDirectCondition("(ordles.ordles_id IS NULL OR ordles.ordles_lesson_endtime < '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."')");
         $srch->addDirectCondition("(rem.rem_id IS NULL OR rem_senton < '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."')");
-        $srch->setPageSize(150);
+        $srch->setPageSize(15);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields([
             'learner.user_email as learner_email', 'learner.user_first_name as learner_first_name', 
