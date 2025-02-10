@@ -44,6 +44,9 @@ class CartController extends LoggedUserController
         $tlangs = array_keys($langslots);
         $tlangId = (!in_array($tlangId, $tlangs)) ? current($tlangs) : $tlangId;
         $slots = $langslots[$tlangId]['slots'] ?? [];
+        if(empty($duration)){
+            $duration = FatApp::getConfig('CONF_DEFAULT_LESSON_DURATION', MyUtility::VAR_STRING, '');
+        }
         $duration = (!in_array($duration, $slots)) ? current($slots) : $duration;
         $this->sets([
             'teacher' => $teacher, 'langslots' => $langslots,

@@ -250,7 +250,11 @@ class ConfigurationsController extends AdminBaseController
         }
 
         if (array_key_exists('CONF_DEFAULT_LESSON_DURATION', $post)) {
-            if (!(!empty($post['CONF_PAID_LESSON_DURATION']) && in_array($post['CONF_DEFAULT_LESSON_DURATION'], $post['CONF_PAID_LESSON_DURATION']))) {
+            if(!empty($post['CONF_PAID_LESSON_DURATION'])){
+                if(!in_array($post['CONF_DEFAULT_LESSON_DURATION'], $post['CONF_PAID_LESSON_DURATION'])){
+                    $post['CONF_DEFAULT_LESSON_DURATION'] = '';
+                }
+            } else {
                 $post['CONF_DEFAULT_LESSON_DURATION'] = '';
             }
         }
@@ -278,6 +282,9 @@ class ConfigurationsController extends AdminBaseController
         }
         if (!$record->update($post)) {
             FatUtility::dieJsonError($record->getError());
+        }
+        if(!empty($post['CONF_DEFAULT_LESSON_DURATION'])){
+            $this->updateDefaultSlotTeacher();
         }
         if (array_key_exists('CONF_SITE_CURRENCY', $post)) {
             $siteCurrency = Currency::getData($post['CONF_SITE_CURRENCY'], $this->siteLangId);
@@ -962,5 +969,49 @@ class ConfigurationsController extends AdminBaseController
         $stats = $config->getAffiliateStats();
         $this->set('stats', $stats);
         $this->_template->render(false, false);
+    }
+
+    private function updateDefaultSlotTeacher()
+    {
+        $defaultDurr = FatApp::getConfig('CONF_DEFAULT_LESSON_DURATION', MyUtility::VAR_STRING, '');
+        if(empty($defaultDurr)){
+            return true;
+        }
+
+        $srch = new SearchBase(User::DB_TBL, 'u');
+        $srch->joinTable(User::DB_TBL_SETTING, 'INNER JOIN', 'us.user_id = u.user_id AND us.user_slots IS NOT NULL', 'us');
+        $srch->addMultipleFields(['us.user_id', 'us.user_slots']);
+        $srch->addCondition('user_is_teacher', '=', AppConstant::YES);
+        $srch->doNotLimitRecords();
+        $srch->doNotCalculateRecords();
+        $rows = FatApp::getDb()->fetchAllAssoc($srch->getResultSet());
+        
+        if(empty($rows)){
+            return true;
+        }
+
+        $db = FatApp::getDb();
+        $db->startTransaction();
+        foreach ($rows as $userId => $slots) {
+            $slots = json_decode($slots, true);
+            $slots[] = $defaultDurr;
+            $slots = array_unique($slots);
+            sort($slots);
+            
+            $userSetting = new UserSetting($userId);
+            $data = ['user_slots' => json_encode($slots)];
+            if (!$userSetting->saveData($data)) {
+                $db->rollbackTransaction();
+                MyUtility::dieJsonError($userSetting->getError());
+            }
+
+            $stat = new TeacherStat($userId);
+            if (!$stat->setTeachLangPrices()) {
+                $db->rollbackTransaction();
+                MyUtility::dieJsonError($stat->getError());
+            }
+        }
+        $db->commitTransaction();
+        return true;
     }
 }

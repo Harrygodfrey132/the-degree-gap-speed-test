@@ -75,6 +75,7 @@ class TeacherController extends DashboardController
         $defaultSlot = FatApp::getConfig('CONF_DEFAULT_LESSON_DURATION', MyUtility::VAR_STRING, '');
         if(!empty($defaultSlot) && !in_array($defaultSlot, $post['slots'])) {
             $post['slots'][] = $defaultSlot;
+            sort($post['slots']);
         }
 
         $db = FatApp::getDb();
@@ -445,7 +446,7 @@ class TeacherController extends DashboardController
         foreach ($slots as $slot) {
             $slotOptions[$slot] = str_replace('{minute}', $slot, Label::getLabel('LBL_{minute}_MINUTES'));
         }
-        $selectedSlots = json_decode(User::getDetail($this->siteUserId)['user_slots'] ?? '') ?? [];
+        $selectedSlots = json_decode((User::getDetail($this->siteUserId)['user_slots'] ?? ''), true) ?? [];
         $fld = $frm->addCheckBoxes(Label::getLabel('LBL_SLOTS'), 'slots', $slotOptions, $selectedSlots);
         $fld->requirements()->setRequired();
         $frm->addSubmitButton('', 'btn_submit', Label::getLabel('LBL_SAVE'));
