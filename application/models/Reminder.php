@@ -437,7 +437,6 @@ class Reminder extends FatModel
             $vars = [
                 '{user_full_name}' => $row['learner_first_name'].' '.($row['learner_last_name'] ?? ''),
                 '{teacher_url}' => MyUtility::makeFullUrl('Teachers', '', [], CONF_WEBROOT_URL),
-                '{days}' => $row['ordles_lesson_endtime'] ? MyDate::diff($row['ordles_lesson_endtime']) : '',
             ];
             $mail->setVariables($vars);
             if (!$mail->sendMail([$row['learner_email']])) {
