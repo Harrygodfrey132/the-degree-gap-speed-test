@@ -430,14 +430,14 @@ class Reminder extends FatModel
         $resultSet = $srch->getResultSet();
         $db = FatApp::getDb();
         while ($row = $db->fetch($resultSet)) {
-            if (!$this->setup(static::TYPE_BOOK_LESSON, $row['learner_id'], $row['learner_id'], $minutes)) {
+            if (!$this->setup(static::TYPE_BOOK_LESSON, date('Ymd'), $row['learner_id'], $minutes)) {
                 return false;
             }
             $mail = new FatMailer($row['learner_lang_id'], 'book_lesson_reminder');
             $vars = [
                 '{user_full_name}' => $row['learner_first_name'].' '.($row['learner_last_name'] ?? ''),
                 '{teacher_url}' => MyUtility::makeFullUrl('Teachers', '', [], CONF_WEBROOT_URL),
-                '{days}' => MyDate::diff($row['ordles_lesson_endtime']),
+                '{days}' => $row['ordles_lesson_endtime'] ? MyDate::diff($row['ordles_lesson_endtime']) : '',
             ];
             $mail->setVariables($vars);
             if (!$mail->sendMail([$row['learner_email']])) {
@@ -460,16 +460,16 @@ class Reminder extends FatModel
         $srch = new SearchBase(User::DB_TBL, 'learner');
         $srch->joinTable(Order::DB_TBL, 'LEFT JOIN', 'orders.order_user_id = learner.user_id', 'orders');
         $srch->joinTable(Lesson::DB_TBL, 'LEFT JOIN', 'ordles.ordles_order_id = orders.order_id AND ordles.ordles_status IN ('.Lesson::SCHEDULED.','.Lesson::COMPLETED.')', 'ordles');
-        $srch->joinTable(static::DB_TBL, 'LEFT JOIN', 'rem.rem_record_id = learner.user_id and rem.rem_minutes = ' . $duration . ' and rem.rem_record_type = ' . static::TYPE_BOOK_LESSON, 'rem');
-        $srch->addDirectCondition('learner.user_deleted IS NULL AND learner.user_is_teacher = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
-        $srch->addCondition('ordles.ordles_lesson_endtime', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
+        $srch->joinTable(static::DB_TBL, 'LEFT JOIN', 'rem.rem_user_id = learner.user_id and rem.rem_record_type = ' . static::TYPE_BOOK_LESSON, 'rem');
+        $srch->addDirectCondition('learner.user_deleted IS NULL AND learner.user_active = '.AppConstant::YES);
+        $srch->addDirectCondition("(ordles.ordles_id IS NULL OR ordles.ordles_lesson_endtime < '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."')");
         $srch->addDirectCondition("(rem.rem_id IS NULL OR rem_senton < '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."')");
-        $srch->setPageSize(15);
+        $srch->setPageSize(150);
         $srch->doNotCalculateRecords();
         $srch->addMultipleFields([
             'learner.user_email as learner_email', 'learner.user_first_name as learner_first_name', 
             'learner.user_last_name as learner_last_name', 'learner.user_timezone as learner_timezone', 
-            'learner.user_lang_id as learner_lang_id', 'order_user_id as learner_id', 'ordles.ordles_lesson_endtime',
+            'learner.user_lang_id as learner_lang_id', 'learner.user_id as learner_id', 'ordles.ordles_lesson_endtime',
             'ordles.ordles_id', 'rem_id', 'rem_senton'
         ]);
         $srch->addGroupBy('learner.user_id');
