@@ -474,13 +474,15 @@ class Reminder extends FatModel
         ]);
 
         $srch->addDirectCondition('learner.user_deleted IS NULL AND COALESCE(learner.user_is_teacher, 0) = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
-        $srch->addDirectCondition("rem.rem_id IS NULL");
         $srch->addCondition('learner.user_created', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
         
         $srch->setPageSize(15);
         $srch->doNotCalculateRecords();
         $srch->addGroupBy('learner.user_id');
+
         $srch->addHaving('sumlesnid', '=', 0);
+        $srch->addDirectCondition("rem.rem_id IS NULL");
+        
         return $srch;
     }
 }
