@@ -157,7 +157,9 @@ class ConfigurationsController extends AdminBaseController
             FatUtility::dieJsonError(Label::getLabel('LBL_INVALID_REQUEST'));
         }
         $frm = $this->getForm($frmType);
-        $post = $frm->getFormDataFromArray($post, ['CONF_COUNTRY']);
+        if(!$post = $frm->getFormDataFromArray($post, ['CONF_COUNTRY'])){
+            MyUtility::dieJsonError(current($frm->getValidationErrors()));
+        }
         if (array_key_exists('CONF_COUNTRY', $post)) {
             $country = Country::getAttributesById($post['CONF_COUNTRY'], ['country_active']);
             if ($country['country_active'] == AppConstant::NO) {
@@ -252,10 +254,8 @@ class ConfigurationsController extends AdminBaseController
         if (array_key_exists('CONF_DEFAULT_LESSON_DURATION', $post)) {
             if(!empty($post['CONF_PAID_LESSON_DURATION'])){
                 if(!in_array($post['CONF_DEFAULT_LESSON_DURATION'], $post['CONF_PAID_LESSON_DURATION'])){
-                    $post['CONF_DEFAULT_LESSON_DURATION'] = '';
+                    MyUtility::dieJsonError(Label::getLabel('ERR_DEFAULT_DURATION_SHOULD_BE_IN_ALLOWED_LESSON'));
                 }
-            } else {
-                $post['CONF_DEFAULT_LESSON_DURATION'] = '';
             }
         }
         
