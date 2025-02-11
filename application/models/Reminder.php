@@ -457,7 +457,9 @@ class Reminder extends FatModel
     {
         $duration = $this->getMinutes($type);
         $srch = new SearchBase(User::DB_TBL, 'learner');
-        $srch->joinTable(Order::DB_TBL, 'LEFT JOIN', 'orders.order_user_id = learner.user_id', 'orders');
+
+        $on = 'orders.order_user_id = learner.user_id AND orders.order_type = '.Order::TYPE_LESSON.' AND orders.order_status = '.Order::STATUS_COMPLETED;
+        $srch->joinTable(Order::DB_TBL, 'LEFT JOIN', $on, 'orders');
 
         $on = "ordles.ordles_order_id = orders.order_id AND ordles.ordles_lesson_endtime > '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."'";
         $srch->joinTable(Lesson::DB_TBL, 'LEFT JOIN', $on, 'ordles');
@@ -472,7 +474,7 @@ class Reminder extends FatModel
         ]);
 
         $srch->addDirectCondition('learner.user_deleted IS NULL AND COALESCE(learner.user_is_teacher, 0) = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
-        $srch->addDirectCondition("em.rem_id IS NULL");
+        $srch->addDirectCondition("rem.rem_id IS NULL");
         $srch->addCondition('learner.user_created', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
         
         $srch->setPageSize(15);
