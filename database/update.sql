@@ -10,4 +10,4 @@ UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.3.0.20250210' WHERE `tbl_conf
 
 -- ------ TV-1.3.0.20250210  ----------------
 
-UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.3.1.20250210' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.3.1.20250211' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
