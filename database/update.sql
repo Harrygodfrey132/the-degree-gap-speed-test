@@ -9,3 +9,5 @@ INSERT INTO `tbl_email_templates` (`etpl_code`, `etpl_lang_id`, `etpl_name`, `et
 UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.3.0.20250210' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
 
 -- ------ TV-1.3.0.20250210  ----------------
+
+UPDATE `tbl_configurations` SET `conf_val` = 'TV-1.3.1.20250210' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';
