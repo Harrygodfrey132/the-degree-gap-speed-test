@@ -637,6 +637,7 @@ class ConfigurationsController extends AdminBaseController
                 $fld = $frm->addCheckBoxes(Label::getLabel("LBL_ALLOWED_LESSON_SLOTS"), "CONF_PAID_LESSON_DURATION", $bookingSlots, [], ['class' => 'list-inline']);
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_ALLOWED_LESSON_SLOTS") . "</small>";
                 $fld = $frm->addRadioButtons(Label::getLabel("LBL_ALLOWED_DEFAULT_LESSON_SLOTS"), "CONF_DEFAULT_LESSON_DURATION", $bookingSlots, '', ['class' => 'list-inline']);
+                $fld->requirements()->setRequired();
                 $fld->htmlAfterField = "<small>" . Label::getLabel("HAF_DEFAULT_LESSON_SLOTS") . "</small>";
                 $fld = $frm->addRadioButtons(Label::getLabel("LBL_ALLOWED_TRAIL_LESSON_SLOT"), "CONF_TRIAL_LESSON_DURATION", $bookingSlots, '', ['class' => 'list-inline']);
                 $fld->requirements()->setRequired();
