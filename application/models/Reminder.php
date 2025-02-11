@@ -473,7 +473,7 @@ class Reminder extends FatModel
             'learner.user_id as learner_id', 'ordles.ordles_lesson_endtime', 'SUM(COALESCE(ordles.ordles_id , 0)) as sumlesnid'
         ]);
 
-        $srch->addDirectCondition('learner.user_deleted IS NULL AND COALESCE(learner.user_is_teacher, 0) = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
+        $srch->addDirectCondition('learner.user_deleted IS NULL AND learner.user_verified IS NOT NULL AND COALESCE(learner.user_is_teacher, 0) = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
         $srch->addCondition('learner.user_created', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
         
         $srch->setPageSize(15);
