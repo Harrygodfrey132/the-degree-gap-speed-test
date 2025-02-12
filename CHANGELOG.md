@@ -1,3 +1,17 @@
+## RV-1.2.0 (12-02-2025)
+Features:
+
+    - Task 130061 Development of CR Points
+
+Enhancements: 
+    
+    NA
+
+Fixes: 
+    
+    NA
+
+
 ## TV-1.3.1.20250211 (11-02-2025)
 
 Features:
