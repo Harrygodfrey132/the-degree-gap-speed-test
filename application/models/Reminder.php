@@ -411,7 +411,7 @@ class Reminder extends FatModel
             static::ONE_DAY => 1440,
             static::THREE_DAY => 4320,
             static::SEVEN_DAY => 10080,
-            static::CONFIG_DAY => FatApp::getConfig('CONF_REMINDER_INTERVAL_DAYS', MyUtility::VAR_INT, 0) * 24 * 60
+            static::CONFIG_DAY => FatApp::getConfig('CONF_REMINDER_INTERVAL_DAYS', MyUtility::VAR_INT, 1) * 24 * 60
         ];
         return $minutes[$duration];
     }
@@ -439,7 +439,7 @@ class Reminder extends FatModel
                 '{teacher_url}' => MyUtility::makeFullUrl('Teachers', '', [], CONF_WEBROOT_URL),
             ];
             $mail->setVariables($vars);
-            if (!$mail->sendMail([$row['learner_email']])) {
+            if (!$mail->sendMail([$row['learner_email'], FatApp::getConfig('CONF_SITE_OWNER_EMAIL')])) {
                 $this->error = $mail->getError();
                 return false;
             }
