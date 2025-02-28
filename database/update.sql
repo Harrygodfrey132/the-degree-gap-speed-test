@@ -1,0 +1,1 @@
+UPDATE `tbl_configurations` SET `conf_val` = 'BR-TV-1.3.2.20250228' WHERE `tbl_configurations`.`conf_name` = 'CONF_YOCOACH_VERSION';

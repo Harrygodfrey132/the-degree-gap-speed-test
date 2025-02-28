@@ -1,3 +1,16 @@
+## TV-1.3.2 (28-02-2025)
+Features:
+
+    NA
+
+Enhancements: 
+    
+    - Task 130061 Development of CR Points (Reminder mail will go admion as well)
+
+Fixes: 
+    
+    NA
+
 ## RV-1.2.0 (12-02-2025)
 Features:
 
