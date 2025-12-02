@@ -461,7 +461,8 @@ class Reminder extends FatModel
         $on = 'orders.order_user_id = learner.user_id AND orders.order_type = '.Order::TYPE_LESSON.' AND orders.order_status = '.Order::STATUS_COMPLETED;
         $srch->joinTable(Order::DB_TBL, 'LEFT JOIN', $on, 'orders');
 
-        $on = "ordles.ordles_order_id = orders.order_id AND ordles.ordles_lesson_endtime > '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."'";
+        // $on = "ordles.ordles_order_id = orders.order_id AND ordles.ordles_lesson_endtime > '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."'";
+        $on = "ordles.ordles_order_id = orders.order_id AND TIMESTAMPDIFF(MINUTE, ordles.ordles_lesson_endtime, NOW()) <= ".($duration*2)." AND  ordles.ordles_lesson_endtime > '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."'";
         $srch->joinTable(Lesson::DB_TBL, 'LEFT JOIN', $on, 'ordles');
 
         $on = "rem.rem_user_id = learner.user_id and rem.rem_record_type = ".static::TYPE_BOOK_LESSON." AND rem_senton > '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."'";
@@ -474,7 +475,8 @@ class Reminder extends FatModel
         ]);
 
         $srch->addDirectCondition('learner.user_deleted IS NULL AND learner.user_verified IS NOT NULL AND COALESCE(learner.user_is_teacher, 0) = '.AppConstant::NO.' AND learner.user_active = '.AppConstant::YES);
-        $srch->addCondition('learner.user_created', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
+        // $srch->addCondition('learner.user_created', '<', date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes')));
+        $srch->addDirectCondition("learner.user_created < '".date('Y-m-d H:i:s', strtotime('-' . $duration . ' minutes'))."' AND TIMESTAMPDIFF(MINUTE, learner.user_created, NOW()) <= ".($duration*2));
         
         $srch->setPageSize(15);
         $srch->doNotCalculateRecords();

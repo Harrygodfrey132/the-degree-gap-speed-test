@@ -82,7 +82,7 @@ if (!empty($appliedCoupon['coupon_id'])) {
                     <div class="col-md-6  col-xl-6">
                         <div class="selection-title">
                             <p><?php echo Label::getLabel('LBL_HAVE_A_COUPON?'); ?></p>
-                            <?php if (count($availableCoupons) > 0) { ?>
+                            <?php if (false) { ?>
                                 <a href="javascript:void(0);" class="color-primary btn--link slide-toggle-coupon-js"><?php echo Label::getLabel('LBL_VIEW_COUPONS'); ?></a>
                             <?php } ?>
                         </div>
